@@ -7,11 +7,9 @@
 #include "framework/global/async/async.h"
 #include "framework/global/types/ratio.h"
 
-#include "au3-audio-io/ProjectAudioIO.h"
 #include "au3-project-rate/ProjectRate.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometerfactory.h"
 
 #include "audio/audiotypes.h"
 
@@ -21,7 +19,7 @@ using namespace au::playback;
 using namespace au::au3;
 
 Au3AudioOutput::Au3AudioOutput(const muse::modularity::ContextPtr& ctx)
-    : muse::Contextable(ctx), m_outputMeter{au::au3::createAudioMeter()}
+    : muse::Contextable(ctx)
 {
     globalContext()->currentProjectChanged().onNotify(this, [this](){
         auto currentProject = globalContext()->currentProject();
@@ -29,20 +27,8 @@ Au3AudioOutput::Au3AudioOutput(const muse::modularity::ContextPtr& ctx)
             return;
         }
 
-        initMeter();
         notifyAboutSampleRateChanged();
     });
-}
-
-void Au3AudioOutput::initMeter()
-{
-    Au3Project* project = projectRef();
-    if (!project) {
-        return;
-    }
-
-    auto& projectAudioIO = ProjectAudioIO::Get(*project);
-    projectAudioIO.SetPlaybackMeter(m_outputMeter);
 }
 
 void Au3AudioOutput::notifyAboutSampleRateChanged()
@@ -85,13 +71,13 @@ muse::async::Channel<au::audio::sample_rate_t> Au3AudioOutput::sampleRateChanged
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioOutput::playbackSignalChanges() const
 {
-    return m_outputMeter->dataChanged();
+    return meters()->playbackMeter()->dataChanged();
 }
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioOutput::playbackTrackSignalChanges(
     int64_t key) const
 {
-    return m_outputMeter->dataChanged(audio::IAudioMeter::TrackId { key });
+    return meters()->playbackMeter()->dataChanged(audio::IAudioMeter::TrackId { key });
 }
 
 Au3Project* Au3AudioOutput::projectRef() const

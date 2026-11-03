@@ -15,6 +15,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mocks/playermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/playbackconfigurationmock.h
     ${CMAKE_CURRENT_LIST_DIR}/../../audio/tests/mocks/audiodrivercontrollermock.h
+    ${CMAKE_CURRENT_LIST_DIR}/../../audio/tests/mocks/audiometersmock.h
     ${CMAKE_CURRENT_LIST_DIR}/../../au3audio/tests/mocks/audioenginemock.h
     )
 

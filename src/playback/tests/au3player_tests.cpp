@@ -5,6 +5,7 @@
 #include <gmock/gmock.h>
 
 #include "au3audio/tests/mocks/audioenginemock.h"
+#include "audio/tests/mocks/audiometersmock.h"
 #include "context/tests/mocks/globalcontextmock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "project/tests/testtools.h"
@@ -46,6 +47,7 @@ public:
         m_ctx = std::make_shared<muse::modularity::Context>(301);
         muse::modularity::ioc(m_ctx)->registerExport<context::IGlobalContext>("utests", m_globalContext);
         muse::modularity::ioc(m_ctx)->registerExport<trackedit::ISelectionController>("utests", m_selectionController);
+        muse::modularity::ioc(m_ctx)->registerExport<audio::IAudioMeters>("utests", std::make_shared<NiceMock<audio::AudioMetersMock> >());
         muse::modularity::globalIoc()->registerExport<audio::IAudioEngine>("utests", m_audioEngine);
 
         ON_CALL(*m_globalContext, currentProject())

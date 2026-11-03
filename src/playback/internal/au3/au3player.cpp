@@ -253,6 +253,7 @@ muse::Ret Au3Player::doPlayTracks(TrackList& trackList, double startTime, double
     engineOptions.isDefaultPolicy = options.isDefaultPolicy;
     engineOptions.sampleRate = ProjectRate::Get(project).GetRate();
     engineOptions.streamStartTime = options.streamStartTime;
+    engineOptions.playbackMeter = meters()->playbackMeter();
 
     int token = audioEngine()->startTransport(seqs, startTime, endTime, mixerEndTime, project, engineOptions);
     bool success = token > 0;
@@ -319,19 +320,6 @@ void Au3Player::stop()
     // close, causing a use-after-free in updatePlaybackPosition().
     m_timer.stop();
 
-    // So that we continue monitoring after playing or recording.
-    // also clean the MeterQueues
-    Au3Project& project = projectRef();
-    auto& projectAudioIO = ProjectAudioIO::Get(project);
-    auto playbackMeter = projectAudioIO.GetPlaybackMeter();
-    if (playbackMeter) {
-        playbackMeter->stop();
-    }
-
-    auto captureMeter= projectAudioIO.GetCaptureMeter();
-    if (captureMeter) {
-        captureMeter->stop();
-    }
 }
 
 void Au3Player::pause()
