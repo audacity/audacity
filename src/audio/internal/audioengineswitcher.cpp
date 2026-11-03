@@ -3,6 +3,9 @@
  */
 #include "audioengineswitcher.h"
 
+#include <algorithm>
+#include <cstdlib>
+
 #include "framework/global/log.h"
 
 #include "audio/driver/au3audiodrivercontroller.h"
@@ -22,7 +25,15 @@ void AudioEngineSwitcher::onAllInited()
         LOGE() << "No audio engine registered";
         return;
     }
-    if (activate(m_backends.back())) {
+
+    // TODO: replace with a persistent user setting
+    const char* const requested = std::getenv("AU_AUDIO_BACKEND");
+    const auto backend = std::find_if(m_backends.begin(), m_backends.end(), [requested](const auto& b) {
+        return requested && b.id == requested;
+    });
+    const AudioBackend& chosen = backend != m_backends.end() ? *backend : m_backends.back();
+    if (activate(chosen)) {
+        LOGI() << "audio backend: " << chosen.id;
         return;
     }
     for (const auto& other : m_backends) {
