@@ -3,7 +3,10 @@
 */
 #include "au3audiomodule.h"
 
+#include "framework/global/log.h"
 #include "framework/global/modularity/ioc.h"
+
+#include "audio/iaudiobackendregister.h"
 
 #include "internal/au3audioengine.h"
 #include "internal/au3audiodrivercontroller.h"
@@ -30,9 +33,6 @@ std::string Au3AudioModule::moduleName() const
 
 void Au3AudioModule::registerExports()
 {
-    m_audioEngine = std::make_shared<Au3AudioEngine>();
-    m_audioDriverController = std::make_shared<Au3AudioDriverController>();
-
 #if defined(Q_OS_MAC)
     m_systemAudioDevicesListener = std::make_shared<MacosSystemAudioDevicesListener>();
 #elif defined(Q_OS_WIN)
@@ -43,20 +43,30 @@ void Au3AudioModule::registerExports()
     m_systemAudioDevicesListener = std::make_shared<StubSystemAudioDevicesListener>();
 #endif
 
-    globalIoc()->registerExport<audio::IAudioEngine>(mname, m_audioEngine);
-    globalIoc()->registerExport<audio::IAudioDriverController>(mname, m_audioDriverController);
     globalIoc()->registerExport<ISystemAudioDevicesListener>(mname, m_systemAudioDevicesListener);
+}
+
+void Au3AudioModule::resolveImports()
+{
+    const auto backendRegister = globalIoc()->resolve<audio::IAudioBackendRegister>(mname);
+    IF_ASSERT_FAILED(backendRegister) {
+        return;
+    }
+    backendRegister->registerBackend({ "portaudio", [] {
+            const auto driverController = std::make_shared<Au3AudioDriverController>();
+            driverController->init();
+            return audio::AudioBackendInstance { std::make_shared<Au3AudioEngine>(), driverController };
+        } });
 }
 
 void Au3AudioModule::onInit(const muse::IApplication::RunMode&)
 {
-    m_audioEngine->init();
-    m_audioDriverController->init();
+    Au3AudioEngine::initAudioIO();
     m_systemAudioDevicesListener->startListening();
 }
 
 void Au3AudioModule::onDeinit()
 {
     m_systemAudioDevicesListener->stopListening();
-    m_audioEngine->deinit();
+    Au3AudioEngine::deinitAudioIO();
 }

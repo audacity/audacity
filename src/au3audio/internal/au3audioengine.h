@@ -23,12 +23,14 @@ class Au3AudioMeter;
 class Au3AudioEngine final : public au::audio::IAudioEngine
 {
 public:
-    Au3AudioEngine() = default;
+    //! NOTE: initAudioIO() must have been called
+    Au3AudioEngine();
+    ~Au3AudioEngine() override;
 
     muse::GlobalInject<au::record::IRecordConfiguration> recordConfiguration;
 
-    void init();
-    void deinit();
+    static void initAudioIO();
+    static void deinitAudioIO();
 
     //! The AudioIO transport options of a project (the ProjectAudioIO::DefaultOptions hook).
     //! With `newDefault` the stream is driven by a DefaultPlaybackPolicy

@@ -93,10 +93,19 @@ AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityPro
     return options;
 }
 
-void Au3AudioEngine::init()
+void Au3AudioEngine::initAudioIO()
 {
     s_audioIOListener = std::make_shared<Au3AudioIOListener>();
     AudioIO::Init();
+}
+
+void Au3AudioEngine::deinitAudioIO()
+{
+    AudioIO::Deinit();
+}
+
+Au3AudioEngine::Au3AudioEngine()
+{
     s_varispeedDevice = &m_varispeedDevice;
     s_heardFrames = &m_heardFrames;
 
@@ -107,10 +116,9 @@ void Au3AudioEngine::init()
     });
 }
 
-void Au3AudioEngine::deinit()
+Au3AudioEngine::~Au3AudioEngine()
 {
     m_streamStatusSubscription.Reset();
-    AudioIO::Deinit();
     s_varispeedDevice = nullptr;
     s_heardFrames = nullptr;
 }
