@@ -14,7 +14,6 @@
 #include "framework/global/containers.h"
 
 #include "au3-audio-io/AudioIO.h"
-#include "au3-audio-io/ProjectAudioIO.h"
 #include "au3-label-track/LabelTrack.h"
 #include "au3-mixer/Envelope.h"
 #include "au3-time-frequency-selection/ViewInfo.h"
@@ -327,20 +326,6 @@ muse::Ret Au3Record::stop()
     audioEngine()->stopTransport();
     //Make sure to unpause
     audioEngine()->pauseTransport(false);
-
-    // So that we continue monitoring after playing or recording.
-    // also clean the MeterQueues
-    Au3Project& project = projectRef();
-    auto& projectAudioIO = ProjectAudioIO::Get(project);
-    auto playbackMeter = projectAudioIO.GetPlaybackMeter();
-    if (playbackMeter) {
-        playbackMeter->stop();
-    }
-
-    auto captureMeter = projectAudioIO.GetCaptureMeter();
-    if (captureMeter) {
-        captureMeter->stop();
-    }
 
     return make_ok();
 }
@@ -702,6 +687,8 @@ Ret Au3Record::doRecord(Au3Project& project,
     options.soundActivationLevelDb = std::max(recordConfiguration()->soundActivationLevel(),
                                               playback::meterLowerBoundDb(playbackConfiguration()->playbackMeterType(),
                                                                           playbackConfiguration()->playbackMeterDbRange()));
+    options.playbackMeter = meters()->playbackMeter();
+    options.captureMeter = meters()->captureMeter();
 
     int token = audioEngine()->startTransport(transportSequences, t0, t1, t1, project, options);
 

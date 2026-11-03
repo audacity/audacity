@@ -3,6 +3,7 @@
 */
 #include "audiomodule.h"
 
+#include "internal/audiometers.h"
 #include "internal/audiothreadsecurer.h"
 
 namespace au::audio {
@@ -29,5 +30,15 @@ void AudioModule::onInit(const muse::IApplication::RunMode&)
     //! NOTE At the moment this is needed for VST plugins
     //! and everything is done in the main thread.
     m_audioThreadSecurer->setupAudioEngineThread();
+}
+
+muse::modularity::IContextSetup* AudioModule::newContext(const muse::modularity::ContextPtr& ctx) const
+{
+    return new AudioContext(ctx);
+}
+
+void AudioContext::registerExports()
+{
+    ioc()->registerExport<IAudioMeters>("audio", std::make_shared<AudioMeters>());
 }
 }

@@ -15,6 +15,7 @@
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 
 #include "au3audio/tests/mocks/audioenginemock.h"
+#include "audio/tests/mocks/audiometersmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -83,6 +84,7 @@ public:
 
         auto ioc = muse::modularity::ioc(m_context);
         ioc->registerExport<context::IGlobalContext>(MODULE_NAME, m_globalContext);
+        ioc->registerExport<audio::IAudioMeters>(MODULE_NAME, std::make_shared<NiceMock<audio::AudioMetersMock> >());
         ioc->registerExport<playback::IPlaybackController>(MODULE_NAME, m_playbackController);
         ioc->registerExport<IRecordController>(MODULE_NAME, m_recordController);
         ioc->registerExport<trackedit::ISelectionController>(MODULE_NAME, m_selectionController);
