@@ -27,6 +27,8 @@ class IAudioBackendRegister : MODULE_GLOBAL_INTERFACE
 public:
     virtual ~IAudioBackendRegister() = default;
 
+    //! Once all modules are inited, the backend the AU_AUDIO_BACKEND environment variable names is activated, or else
+    //! the last registered.
     virtual void registerBackend(const AudioBackend& backend) = 0;
 };
 }
