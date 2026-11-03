@@ -34,6 +34,7 @@ public:
 
 private:
     AudioConfigurationSnapshot m_values;
+    uint64_t m_optimalSampleRate = 0;
     muse::async::Channel<AudioConfigurationDelta> m_configurationChanged;
 };
 }

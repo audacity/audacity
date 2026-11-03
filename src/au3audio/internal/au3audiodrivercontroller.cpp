@@ -14,7 +14,6 @@
 #include "framework/global/defer.h"
 #include "framework/global/log.h"
 #include "framework/global/realfn.h"
-#include "framework/global/settings.h"
 
 #include "audio/iaudiostreamsuspender.h"
 #include "context/iglobalcontext.h"
@@ -22,7 +21,6 @@
 #include "au3wrap/au3types.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
-#include "au3-audio-devices/DeviceManager.h"
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-project-rate/QualitySettings.h"
 
@@ -32,33 +30,6 @@ using namespace au::au3;
 using namespace au::au3audio;
 
 namespace {
-const muse::Settings::Key RECORDING_SOURCE("au3audio", "AudioIO/RecordingSource");
-const muse::Settings::Key RECORDING_SOURCE_INDEX("au3audio", "AudioIO/RecordingSourceIndex");
-
-std::string preferredAudioHost(const std::vector<std::string>& hosts)
-{
-    if (hosts.empty()) {
-        return {};
-    }
-
-#if defined(_WIN32)
-    constexpr const char* preferred[] = { "Windows WASAPI", "ASIO", "Windows DirectSound", "MME" };
-#elif defined(__APPLE__)
-    constexpr const char* preferred[] = { "Core Audio" };
-#elif defined(__linux__)
-    constexpr const char* preferred[] = { "ALSA", "JACK", "OSS" };
-#else
-    constexpr const char* preferred[] = {};
-#endif
-
-    for (const auto candidate : preferred) {
-        if (muse::contains(hosts, std::string(candidate))) {
-            return candidate;
-        }
-    }
-    return hosts.front();
-}
-
 bool restoreSafely(const AudioStreamRestorer& restoreStream) noexcept
 {
     if (!restoreStream) {
@@ -77,74 +48,47 @@ bool changesRouting(const AudioConfigurationDelta& delta)
            || delta.contains(AudioConfigurationField::OutputDevice)
            || delta.contains(AudioConfigurationField::InputDevice);
 }
-
-std::string systemDefaultOutputDevice(const std::string& api)
-{
-    const auto& maps = DeviceManager::Instance()->GetOutputDeviceMaps();
-    const int hostIndex = DeviceManager::Instance()->GetHostIndex(api);
-    return MakeDeviceSourceString(DeviceManager::Instance()->GetDefaultOutputDevice(hostIndex), maps);
 }
 
-std::string systemDefaultInputDevice(const std::string& api)
+Au3AudioDriverController::Au3AudioDriverController(std::unique_ptr<IAudioDevices> devices,
+                                                   std::shared_ptr<AudioConfiguration> configuration)
+    : m_devices{std::move(devices)}, m_configuration{std::move(configuration)}
 {
-    const auto& maps = DeviceManager::Instance()->GetInputDeviceMaps();
-    const int hostIndex = DeviceManager::Instance()->GetHostIndex(api);
-    return MakeDeviceSourceString(DeviceManager::Instance()->GetDefaultInputDevice(hostIndex), maps);
 }
 
-const DeviceSourceMap* findDevice(const std::vector<DeviceSourceMap>& maps,
-                                  const std::string& api, const std::string& device)
+std::string Au3AudioDriverController::effectiveOutputDevice(const std::string& api, const AudioDeviceSelection& selection) const
 {
-    if (device.empty()) {
-        return nullptr;
-    }
-    const auto it = std::find_if(maps.begin(), maps.end(), [&](const DeviceSourceMap& candidate) {
-        return candidate.hostString == api && MakeDeviceSourceString(&candidate, maps) == device;
-    });
-    return it == maps.end() ? nullptr : &*it;
-}
-
-std::string effectiveOutputDevice(const std::string& api, const AudioDeviceSelection& selection)
-{
-    const auto& maps = DeviceManager::Instance()->GetOutputDeviceMaps();
-    if (selection && findDevice(maps, api, selection.value())) {
+    if (selection && !selection->empty() && muse::contains(m_devices->outputDevices(api), selection.value())) {
         return selection.value();
     }
-    return systemDefaultOutputDevice(api);
+    return m_devices->systemDefaultOutputDevice(api);
 }
 
-std::string effectiveInputDevice(const std::string& api, const AudioDeviceSelection& selection)
+std::string Au3AudioDriverController::effectiveInputDevice(const std::string& api, const AudioDeviceSelection& selection) const
 {
-    const auto& maps = DeviceManager::Instance()->GetInputDeviceMaps();
-    if (selection && findDevice(maps, api, selection.value())) {
+    if (selection && !selection->empty() && muse::contains(m_devices->inputDevices(api), selection.value())) {
         return selection.value();
     }
-    return systemDefaultInputDevice(api);
-}
-
-}
-
-Au3AudioDriverController::Au3AudioDriverController(std::shared_ptr<AudioConfiguration> configuration)
-    : m_configuration{std::move(configuration)}
-{
+    return m_devices->systemDefaultInputDevice(api);
 }
 
 void Au3AudioDriverController::init()
 {
     const auto availableApis = apis();
-    m_configuration->setDeviceDefaults(preferredAudioHost(availableApis), DeviceManager::GetOptimalSupportedSampleRate());
+    m_configuration->setDeviceDefaults(m_devices->preferredApi(availableApis), m_devices->optimalSampleRate());
 
     AudioConfigurationSnapshot value = m_configuration->fromSettings();
     AudioConfigurationDelta corrected;
 
     if (!availableApis.empty() && !muse::contains(availableApis, value.api)) {
-        value.api = preferredAudioHost(availableApis);
+        value.api = m_devices->preferredApi(availableApis);
         corrected.fields |= fieldMask(AudioConfigurationField::Api);
     }
 
     refreshInputDeviceSettings(value.api, value.inputDevice);
     const auto availableChannels = inputChannelsAvailable(value.api, value.inputDevice);
     value.inputChannels = availableChannels > 0 ? std::clamp(value.inputChannels, 1, availableChannels) : 0;
+    corrected.fields |= fieldMask(AudioConfigurationField::InputChannels);
     m_configuration->write(value, corrected);
 
     systemAudioDevicesListener()->systemDevicesChanged().onNotify(this, [this]() {
@@ -193,18 +137,7 @@ void Au3AudioDriverController::onSystemDevicesChanged()
 
 std::vector<std::string> Au3AudioDriverController::apis() const
 {
-    std::vector<std::string> result;
-    const auto appendHosts = [&result](const auto& devices) {
-        for (const auto& device : devices) {
-            const auto host = wxToStdString(device.hostString);
-            if (!muse::contains(result, host)) {
-                result.push_back(host);
-            }
-        }
-    };
-    appendHosts(DeviceManager::Instance()->GetInputDeviceMaps());
-    appendHosts(DeviceManager::Instance()->GetOutputDeviceMaps());
-    return result;
+    return m_devices->apis();
 }
 
 std::vector<std::string> Au3AudioDriverController::outputDevices() const
@@ -214,19 +147,12 @@ std::vector<std::string> Au3AudioDriverController::outputDevices() const
 
 std::vector<std::string> Au3AudioDriverController::outputDevices(const std::string& api) const
 {
-    const auto& maps = DeviceManager::Instance()->GetOutputDeviceMaps();
-    std::vector<std::string> result;
-    for (const auto& device : maps) {
-        if (device.hostString == api) {
-            result.push_back(MakeDeviceSourceString(&device, maps));
-        }
-    }
-    return result;
+    return m_devices->outputDevices(api);
 }
 
 std::string Au3AudioDriverController::systemDefaultOutputDevice(const std::string& api) const
 {
-    return ::systemDefaultOutputDevice(api);
+    return m_devices->systemDefaultOutputDevice(api);
 }
 
 std::vector<std::string> Au3AudioDriverController::inputDevices() const
@@ -236,19 +162,12 @@ std::vector<std::string> Au3AudioDriverController::inputDevices() const
 
 std::vector<std::string> Au3AudioDriverController::inputDevices(const std::string& api) const
 {
-    const auto& maps = DeviceManager::Instance()->GetInputDeviceMaps();
-    std::vector<std::string> result;
-    for (const auto& device : maps) {
-        if (device.hostString == api) {
-            result.push_back(MakeDeviceSourceString(&device, maps));
-        }
-    }
-    return result;
+    return m_devices->inputDevices(api);
 }
 
 std::string Au3AudioDriverController::systemDefaultInputDevice(const std::string& api) const
 {
-    return ::systemDefaultInputDevice(api);
+    return m_devices->systemDefaultInputDevice(api);
 }
 
 int Au3AudioDriverController::inputChannelsAvailable() const
@@ -258,18 +177,12 @@ int Au3AudioDriverController::inputChannelsAvailable() const
 
 int Au3AudioDriverController::inputChannelsAvailable(const std::string& api, const AudioDeviceSelection& inputDevice) const
 {
-    const auto& maps = DeviceManager::Instance()->GetInputDeviceMaps();
-    const DeviceSourceMap* device = findDevice(maps, api, effectiveInputDevice(api, inputDevice));
-    return device ? device->numChannels : 0;
+    return m_devices->inputChannels(api, effectiveInputDevice(api, inputDevice));
 }
 
 std::vector<uint64_t> Au3AudioDriverController::sampleRates() const
 {
-    std::vector<uint64_t> rates;
-    for (int i = 0; i < DeviceManager::NumStandardRates; ++i) {
-        rates.push_back(DeviceManager::StandardRates[i]);
-    }
-    return rates;
+    return m_devices->sampleRates();
 }
 
 std::vector<std::string> Au3AudioDriverController::sampleFormats() const
@@ -637,12 +550,12 @@ ApplyResult Au3AudioDriverController::rescan()
             }
         }
 
-        DeviceManager::Instance()->Rescan();
+        m_devices->rescan();
 
         AudioConfigurationChange availableConfiguration;
         const auto availableApis = apis();
         if (!muse::contains(availableApis, before.api)) {
-            availableConfiguration.api = preferredAudioHost(availableApis);
+            availableConfiguration.api = m_devices->preferredApi(availableApis);
         }
         const auto normalized = normalizedConfiguration(before, availableConfiguration);
         if (!normalized) {
@@ -655,7 +568,7 @@ ApplyResult Au3AudioDriverController::rescan()
         writeStarted = true;
         writeConfiguration(*normalized, delta, {});
         if (audioEngine()) {
-            // Rescan restarts PortAudio even if the selected names are unchanged.
+            // Rescan restarts the backend even if the selected names are unchanged.
             audioEngine()->handleDeviceChange();
         }
         const bool restored = restoreSafely(restoreStream);
@@ -717,11 +630,9 @@ ApplyResult Au3AudioDriverController::openAsioDriverSettings(const AudioRoutingC
     const auto& after = *normalized;
     const auto routingDelta = makeDelta(before, after);
 
-    int paIndex = DeviceManager::Instance()->GetOutputDevicePaIndex(after.api, effectiveOutputDevice(after.api, after.outputDevice));
-    if (paIndex < 0) {
-        paIndex = DeviceManager::Instance()->GetInputDevicePaIndex(after.api, effectiveInputDevice(after.api, after.inputDevice));
-    }
-    if (paIndex < 0) {
+    const auto asioOutputDevice = effectiveOutputDevice(after.api, after.outputDevice);
+    const auto asioInputDevice = effectiveInputDevice(after.api, after.inputDevice);
+    if (!m_devices->hasAsioControlPanel(after.api, asioOutputDevice, asioInputDevice)) {
         return { ApplyStatus::NoAsioDevice };
     }
 
@@ -752,7 +663,7 @@ ApplyResult Au3AudioDriverController::openAsioDriverSettings(const AudioRoutingC
             audioEngine()->handleDeviceChange();
         }
 
-        DeviceManager::ShowAsioControlPanel(paIndex);
+        m_devices->showAsioControlPanel(after.api, asioOutputDevice, asioInputDevice);
         refreshInputDeviceSettings(after.api, after.inputDevice);
 
         const auto afterPanel = normalizedConfiguration(after, {});
@@ -806,14 +717,5 @@ muse::async::Channel<std::string> Au3AudioDriverController::usedInputDeviceChang
 void Au3AudioDriverController::refreshInputDeviceSettings(const std::string& api,
                                                           const AudioDeviceSelection& inputDevice)
 {
-    const auto& maps = DeviceManager::Instance()->GetInputDeviceMaps();
-    const DeviceSourceMap* device = findDevice(maps, api, effectiveInputDevice(api, inputDevice));
-    if (!device) {
-        return;
-    }
-
-    DeviceManager::Instance()->UpdateAsioDeviceCaps(device->deviceIndex);
-    settings()->setLocalValue(RECORDING_SOURCE_INDEX, muse::Val(device->sourceIndex));
-    settings()->setLocalValue(RECORDING_SOURCE,
-                              muse::Val(device->totalSources >= 1 ? wxToStdString(device->sourceString) : std::string()));
+    m_devices->refreshInputDevice(api, effectiveInputDevice(api, inputDevice));
 }

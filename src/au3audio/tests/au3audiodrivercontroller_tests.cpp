@@ -3,6 +3,8 @@
  */
 #include <stdexcept>
 
+#include "framework/global/settings.h"
+
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
@@ -14,6 +16,7 @@
 #include "mocks/audioenginemock.h"
 
 #include "../internal/au3audiodrivercontroller.h"
+#include "../internal/portaudiodevices.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
@@ -113,7 +116,7 @@ public:
     }
 
     const std::shared_ptr<audio::AudioConfiguration> m_configuration = std::make_shared<audio::AudioConfiguration>();
-    Au3AudioDriverController m_controller { m_configuration };
+    Au3AudioDriverController m_controller { std::make_unique<PortAudioDevices>(), m_configuration };
     std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine;
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
     muse::modularity::ContextPtr m_ownerContext;
@@ -268,5 +271,23 @@ TEST_F(Au3AudioDriverControllerTests, Apply_ReentrantRequestIsRejectedWithoutCha
 
     EXPECT_EQ(result.status, audio::ApplyStatus::Busy);
     EXPECT_EQ(m_configuration->bufferLength(), 100.0);
+}
+
+TEST_F(Au3AudioDriverControllerTests, ConfigurationFromSettings_UnsetDefaultSampleRateIsTheDevicesOptimalRate)
+{
+    const muse::Settings::Key defaultSampleRateKey("au3audio", "SamplingRate/DefaultProjectSampleRate");
+    const muse::Val previous = muse::settings()->value(defaultSampleRateKey);
+    constexpr uint64_t optimalSampleRate = 96000;
+    constexpr uint64_t storedSampleRate = 22050;
+    audio::AudioConfiguration configuration;
+    configuration.setDeviceDefaults({}, optimalSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, muse::Val(0));
+    EXPECT_EQ(configuration.fromSettings().defaultSampleRate, optimalSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, muse::Val(static_cast<int>(storedSampleRate)));
+    EXPECT_EQ(configuration.fromSettings().defaultSampleRate, storedSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, previous);
 }
 }

@@ -3,6 +3,7 @@
 */
 #pragma once
 
+#include <memory>
 #include <optional>
 
 #include "framework/global/async/asyncable.h"
@@ -15,6 +16,8 @@
 #include "audio/internal/audioconfiguration.h"
 #include "au3audio/isystemaudiodeviceslistener.h"
 
+#include "iaudiodevices.h"
+
 namespace au::au3audio {
 class Au3AudioDriverController final : public audio::IAudioDriverController, public muse::async::Asyncable
 {
@@ -23,7 +26,7 @@ class Au3AudioDriverController final : public audio::IAudioDriverController, pub
     muse::GlobalInject<ISystemAudioDevicesListener> systemAudioDevicesListener;
 
 public:
-    Au3AudioDriverController(std::shared_ptr<audio::AudioConfiguration> configuration);
+    Au3AudioDriverController(std::unique_ptr<IAudioDevices> devices, std::shared_ptr<audio::AudioConfiguration> configuration);
 
     void init();
 
@@ -51,6 +54,9 @@ public:
 private:
     friend class Au3AudioDriverControllerTests;
 
+    std::string effectiveOutputDevice(const std::string& api, const audio::AudioDeviceSelection& selection) const;
+    std::string effectiveInputDevice(const std::string& api, const audio::AudioDeviceSelection& selection) const;
+
     void onSystemDevicesChanged();
     void refreshInputDeviceSettings(const std::string& api, const audio::AudioDeviceSelection& inputDevice);
 
@@ -71,7 +77,9 @@ private:
                             const muse::modularity::ContextPtr& requester, std::optional<double> requesterProjectRate,
                             bool refreshDeviceState, bool writeStarted, const audio::AudioStreamRestorer& restoreStream) noexcept;
     void publish(const audio::AudioConfigurationDelta& delta, bool deviceListChanged = false) noexcept;
+    const std::unique_ptr<IAudioDevices> m_devices;
     const std::shared_ptr<audio::AudioConfiguration> m_configuration;
+
     bool m_applying = false;
     bool m_pendingSystemDevicesChange = false;
 

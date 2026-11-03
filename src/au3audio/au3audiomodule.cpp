@@ -10,6 +10,7 @@
 
 #include "internal/au3audioengine.h"
 #include "internal/au3audiodrivercontroller.h"
+#include "internal/portaudiodevices.h"
 
 #if defined(Q_OS_MAC)
 #include "internal/platform/macos/macossystemaudiodeviceslistener.h"
@@ -53,7 +54,7 @@ void Au3AudioModule::resolveImports()
         return;
     }
     backendRegister->registerBackend({ "portaudio", [](const std::shared_ptr<audio::AudioConfiguration>& configuration) {
-            const auto driverController = std::make_shared<Au3AudioDriverController>(configuration);
+            const auto driverController = std::make_shared<Au3AudioDriverController>(std::make_unique<PortAudioDevices>(), configuration);
             driverController->init();
             return audio::AudioBackendInstance { std::make_shared<Au3AudioEngine>(), driverController };
         } });

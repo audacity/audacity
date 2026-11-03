@@ -68,7 +68,7 @@ void AudioConfiguration::init()
 void AudioConfiguration::setDeviceDefaults(const std::string& api, uint64_t optimalSampleRate)
 {
     settings()->setDefaultValue(AUDIO_HOST, Val(api));
-    settings()->setDefaultValue(DEFAULT_PROJECT_SAMPLE_RATE, Val(static_cast<int>(optimalSampleRate)));
+    m_optimalSampleRate = optimalSampleRate;
 }
 
 AudioConfigurationSnapshot AudioConfiguration::snapshot() const
@@ -86,7 +86,8 @@ AudioConfigurationSnapshot AudioConfiguration::fromSettings() const
     result.bufferLength = settings()->value(LATENCY_DURATION).toDouble();
     result.automaticLatencyCompensation = settings()->value(AUTOMATIC_LATENCY_COMPENSATION).toBool();
     result.latencyCompensation = settings()->value(LATENCY_COMPENSATION).toDouble();
-    result.defaultSampleRate = settings()->value(DEFAULT_PROJECT_SAMPLE_RATE).toInt();
+    const int defaultSampleRate = settings()->value(DEFAULT_PROJECT_SAMPLE_RATE).toInt();
+    result.defaultSampleRate = defaultSampleRate > 0 ? defaultSampleRate : m_optimalSampleRate;
     result.defaultSampleFormat = displaySampleFormat(settings()->value(DEFAULT_PROJECT_SAMPLE_FORMAT).toString());
     result.asioUseDeviceSampleRate = settings()->value(ASIO_USE_DEVICE_SAMPLE_RATE).toBool();
     return result;
