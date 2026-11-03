@@ -14,6 +14,7 @@
 #include "mocks/audioenginemock.h"
 
 #include "../internal/au3audiodrivercontroller.h"
+#include "../internal/portaudiodevices.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
@@ -113,7 +114,7 @@ public:
     }
 
     const std::shared_ptr<audio::AudioConfiguration> m_configuration = std::make_shared<audio::AudioConfiguration>();
-    Au3AudioDriverController m_controller { m_configuration };
+    Au3AudioDriverController m_controller { std::make_unique<PortAudioDevices>(), m_configuration };
     std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine;
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
     muse::modularity::ContextPtr m_ownerContext;
