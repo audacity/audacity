@@ -57,6 +57,8 @@
 #include "legacycompressor/legacycompressorviewmodel.h"
 #include "distortion/distortioneffect.h"
 #include "distortion/distortionviewmodel.h"
+#include "cpuload/cpuloadeffect.h"
+#include "cpuload/cpuloadviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -119,6 +121,7 @@ void BuiltinCollectionLoader::preInit()
     static BuiltinEffectsModule::Registration< WahWahEffect > regWahWah;
     static BuiltinEffectsModule::Registration< LegacyCompressorEffect > regLegacyCompressor;
     static BuiltinEffectsModule::Registration< DistortionEffect > regDistortion;
+    static BuiltinEffectsModule::Registration< CpuLoadEffect > regCpuLoad;
     static BuiltinEffectsModule::Registration< PaulstretchEffect > regPaulstretch;
     static BuiltinEffectsModule::Registration< SilenceGenerator > regSilence;
     static BuiltinEffectsModule::Registration< SlidingStretchEffect > regSlidingStretch;
@@ -204,6 +207,9 @@ void BuiltinCollectionLoader::init()
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
     regView(DistortionEffect::Symbol, u"qrc:/distortion/DistortionView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(CpuLoadViewModelFactory);
+    regView(CpuLoadEffect::Symbol, u"qrc:/cpuload/CpuLoadView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
