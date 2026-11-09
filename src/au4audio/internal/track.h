@@ -17,15 +17,20 @@ namespace au::au4audio {
 class BlockContext;
 class IEffectsContext;
 class IMuteSoloContext;
+class MeterTapNode;
 
 //! A track as a callback keeps it: its chain, by its last node, and what the callback needs of it
 struct Track {
     //! What the mix reads; it owns the chain
     std::shared_ptr<ISequenceProcessingNode> output;
+    //! Its meter's tap, in the chain
+    std::shared_ptr<MeterTapNode> tap;
     //! What reads its chain up to its effects ahead, if anything, in the chain
     std::shared_ptr<LockFreeQueueNode> queue;
     //! How far ahead of what plays the queue is read: by the latency of the effects after it
     int64_t queueLead = 0;
+    //! Its meter's, if it has one
+    std::optional<int64_t> meterId;
 };
 
 //! How a track renders its chain ahead, up to its effects, on a worker, behind a LockFreeQueueNode
@@ -43,6 +48,8 @@ struct TrackSettings {
     double sampleRate = 0.0;
     //! The most the chain renders at once, as the effects are initialized for
     size_t maxFrames = 0;
+    //! The most its meter's tap keeps: what a block reads of it
+    size_t meterCapacity = 0;
     //! If it renders its chain ahead
     std::optional<TrackReadAhead> readAhead;
     //! If it renders its chain ahead: what sets the state of its blocks, which must then be its effects context
@@ -52,7 +59,7 @@ struct TrackSettings {
 };
 
 //! The chain of `sequence`, read as it processes its clips: where the playhead reads, the end of the track, its effects,
-//! ahead up to there if it renders ahead, mute/solo and volume/pan
+//! ahead up to there if it renders ahead, mute/solo and volume/pan, and its meter
 //! @param stop where the track stops, in the timeline, in samples, if it does
 Track buildTrack(std::shared_ptr<const PlayableSequence> sequence, const TrackSettings& settings,
                  std::optional<int64_t> stop = std::nullopt);
