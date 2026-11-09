@@ -105,6 +105,8 @@ public:
     muse::async::Notification recordingCommitRequested() const override;
     muse::async::Notification recordingFinished() const override;
     muse::async::Notification streamStopped() const override;
+    std::optional<audio::DeviceLatency> deviceLatency() const override;
+    muse::async::Notification deviceLatencyChanged() const override;
 
 private:
     void onPlayRegionChanged();
@@ -151,5 +153,7 @@ private:
     //! Notified of recordings, as AudioIO notifies its listener
     const std::shared_ptr<au3::Au3AudioIOListener> m_listener = std::make_shared<au3::Au3AudioIOListener>();
     muse::async::Notification m_streamStopped;
+    std::optional<audio::DeviceLatency> m_deviceLatency;
+    muse::async::Notification m_deviceLatencyChanged;
 };
 }
