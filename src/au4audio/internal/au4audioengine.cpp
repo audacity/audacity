@@ -95,7 +95,7 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     const double softwareBufferLength = m_driverController->configuration().softwareBufferLength / 1000.0;
     auto stream = std::make_unique<IoCallback>(project, m_nextStreamToken, std::move(device), options.playbackMapper,
                                                m_callbackInfoQueue, m_playedRanges, m_playbackVolume, softwareBufferLength);
-    stream->build(sequences);
+    stream->build(sequences, muse::value(m_playbackMeters, &project));
 
     stream->prepareToPlay();
 
