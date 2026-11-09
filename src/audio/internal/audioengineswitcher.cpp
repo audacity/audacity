@@ -175,6 +175,9 @@ bool AudioEngineSwitcher::activate(const AudioBackend& backend)
     m_engine->recordingCommitRequested().onNotify(subscriptions, [this] { m_recordingCommitRequested.notify(); });
     m_engine->recordingFinished().onNotify(subscriptions, [this] { m_recordingFinished.notify(); });
     m_engine->streamStopped().onNotify(subscriptions, [this] { m_streamStopped.notify(); });
+    m_engine->deviceLatencyChanged().onNotify(subscriptions, [this] { m_deviceLatencyChanged.notify(); });
+    // Its engine's device, if it opened one
+    m_deviceLatencyChanged.notify();
 
     m_driver->audioDeviceListChanged().onNotify(subscriptions, [this] { m_audioDeviceListChanged.notify(); });
     m_driver->usedOutputDeviceChanged().onReceive(subscriptions, [this](const std::string& device) {
@@ -377,6 +380,16 @@ muse::async::Notification AudioEngineSwitcher::recordingFinished() const
 muse::async::Notification AudioEngineSwitcher::streamStopped() const
 {
     return m_streamStopped;
+}
+
+std::optional<DeviceLatency> AudioEngineSwitcher::deviceLatency() const
+{
+    return engine().deviceLatency();
+}
+
+muse::async::Notification AudioEngineSwitcher::deviceLatencyChanged() const
+{
+    return m_deviceLatencyChanged;
 }
 
 // IAudioDriverController
