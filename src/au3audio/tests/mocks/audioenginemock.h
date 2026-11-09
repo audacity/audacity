@@ -59,5 +59,7 @@ public:
     MOCK_METHOD(muse::async::Notification, recordingCommitRequested, (), (const, override));
     MOCK_METHOD(muse::async::Notification, recordingFinished, (), (const, override));
     MOCK_METHOD(muse::async::Notification, streamStopped, (), (const, override));
+    MOCK_METHOD(std::optional<DeviceLatency>, deviceLatency, (), (const, override));
+    MOCK_METHOD(muse::async::Notification, deviceLatencyChanged, (), (const, override));
 };
 }

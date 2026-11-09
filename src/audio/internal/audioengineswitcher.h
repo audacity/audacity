@@ -82,6 +82,8 @@ public:
     muse::async::Notification recordingCommitRequested() const override;
     muse::async::Notification recordingFinished() const override;
     muse::async::Notification streamStopped() const override;
+    std::optional<DeviceLatency> deviceLatency() const override;
+    muse::async::Notification deviceLatencyChanged() const override;
 
     // IAudioDriverController
     AudioConfiguration configuration() const override;
@@ -132,6 +134,7 @@ private:
     muse::async::Notification m_recordingCommitRequested;
     muse::async::Notification m_recordingFinished;
     muse::async::Notification m_streamStopped;
+    muse::async::Notification m_deviceLatencyChanged;
 
     muse::async::Channel<AudioConfigurationDelta> m_configurationChanged;
     muse::async::Notification m_audioDeviceListChanged;

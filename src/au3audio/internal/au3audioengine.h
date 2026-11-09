@@ -83,9 +83,12 @@ public:
     muse::async::Notification recordingCommitRequested() const override;
     muse::async::Notification recordingFinished() const override;
     muse::async::Notification streamStopped() const override;
+    std::optional<audio::DeviceLatency> deviceLatency() const override;
+    muse::async::Notification deviceLatencyChanged() const override;
 
 private:
     void setUpVarispeedDevice(AudioIOStartTransportOptions& options, bool streamOnlyPlays);
+    void updateDeviceLatency();
 
     Observer::Subscription m_streamStatusSubscription;
     muse::async::Notification m_streamStopped;
@@ -98,5 +101,8 @@ private:
      * @brief How much of what AudioIO gave the varispeed device let hear, for the playback position.
      */
     HeardFrames m_heardFrames;
+    //! As AudioIO took it from PortAudio, at the stream's start
+    std::optional<audio::DeviceLatency> m_deviceLatency;
+    muse::async::Notification m_deviceLatencyChanged;
 };
 }
