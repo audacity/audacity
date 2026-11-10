@@ -186,6 +186,10 @@ void Audacity4Project::setupProjectNotifications()
         m_displayNameChanged.notify();
         setNeedSave(true);
     }, muse::async::Asyncable::Mode::SetReplace);
+
+    globalContext()->isRecordingChanged().onNotify(this, [this]() {
+        m_needSaveNotification.notify();
+    }, muse::async::Asyncable::Mode::SetReplace);
 }
 
 Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMode) const
@@ -316,6 +320,10 @@ ValNt<bool> Audacity4Project::needSave() const
         needSave.val = m_au3Project->hasUnsavedChanges();
 
         if (m_isNewlyCreated) {
+            needSave.val = true;
+        }
+
+        if (globalContext()->isRecording()) {
             needSave.val = true;
         }
     } else {
