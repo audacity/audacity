@@ -132,8 +132,10 @@ void Au3Record::init()
         if (m_recordingClipKeys.empty()) {
             return;
         }
-        // Autosave project during recording to keep the document synchronized with the recorded data
-        ProjectFileIO::Get(projectRef()).AutoSave();
+        if (const auto prj = globalContext()->currentProject()) {
+            // Autosave project during recording to keep the document synchronized with the recorded data
+            prj->autoSave();
+        }
     });
 
     audioEngine()->recordingFinished().onNotify(this, [this]() {
