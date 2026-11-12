@@ -12,9 +12,9 @@
 
 #include "au3-recording/AudioIOListener.h"
 
-#include "au3wrap/au3types.h"
+#include "au3types.h"
 
-namespace au::au3audio {
+namespace au::au3 {
 class Au3AudioIOListener : public AudioIOListener, public muse::async::Asyncable
 {
 public:
