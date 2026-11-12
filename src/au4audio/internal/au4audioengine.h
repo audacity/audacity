@@ -95,6 +95,8 @@ public:
 private:
     //! Opened with as many of the requested channels as it has, or null, with `m_lastError` set
     std::unique_ptr<audio::IDevice> openDevice(int numInputChannels, int numOutputChannels, double sampleRate);
+    //! What the device's hardware volume can't set of the input volume, the callbacks apply
+    void updateInputGain();
     //! Where realtime effects added to `project` while streaming are initialized, if anywhere
     RealtimeEffects::InitializationScope* effectsInitialization(AudacityProject& project) const;
 
@@ -108,7 +110,10 @@ private:
     std::vector<std::pair<double, double> > m_lostCaptureIntervals;
 
     std::atomic<float> m_playbackVolume { 1.f };
-    std::atomic<float> m_inputVolume { 1.f };
+    //! As set, applied to the samples unless the device's hardware volume can set it
+    float m_inputVolume = 1.f;
+    //! What the callbacks apply to the input
+    std::atomic<float> m_inputGain { 1.f };
 
     // Filled by the device callback, consumed by the main thread
     LockFreeQueue<audio::AudioCallbackInfo> m_callbackInfoQueue { 512 };

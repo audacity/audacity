@@ -128,7 +128,7 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     stream->build(sequences, options.playbackMeter, recordingRange);
     if (capture) {
         auto recordingCapture = std::make_unique<RecordingCapture>(project, std::move(*capture), m_listener,
-                                                                   options.captureMeter, m_inputVolume,
+                                                                   options.captureMeter, m_inputGain,
                                                                    recordConfiguration()->isInputMonitoringOn(),
                                                                    [this] { stopTransport(); });
         if (!recordingCapture->start()) {
@@ -218,7 +218,7 @@ void Au4AudioEngine::startMonitoring(AudacityProject& project, const audio::IAud
         LOGE() << "cannot monitor the input: " << m_lastError;
         return;
     }
-    m_monitoring = std::make_unique<MonitoringCallback>(project, std::move(device), playThrough, captureMeter, m_inputVolume);
+    m_monitoring = std::make_unique<MonitoringCallback>(project, std::move(device), playThrough, captureMeter, m_inputGain);
     m_monitoring->start();
 }
 
@@ -243,13 +243,25 @@ std::unique_ptr<au::audio::IDevice> Au4AudioEngine::openDevice(int numInputChann
 
 void Au4AudioEngine::setInputVolume(float newInputVolume)
 {
-    // Applied to the input, as AudioIO does where it can't set the volume of the device
     m_inputVolume = newInputVolume;
+    // As AudioIO: on the device where its hardware volume can, else applied to the input
+    const auto hardwareVolume = m_deviceOpener->hardwareVolume();
+    if (hardwareVolume && hardwareVolume->inputVolumeWorks() && hardwareVolume->inputVolume() != newInputVolume) {
+        hardwareVolume->setInputVolume(newInputVolume);
+    }
+    updateInputGain();
 }
 
 float Au4AudioEngine::getInputVolume() const
 {
-    return m_inputVolume;
+    const auto hardwareVolume = m_deviceOpener->hardwareVolume();
+    return hardwareVolume && hardwareVolume->inputVolumeWorks() ? hardwareVolume->inputVolume() : m_inputVolume;
+}
+
+void Au4AudioEngine::updateInputGain()
+{
+    const auto hardwareVolume = m_deviceOpener->hardwareVolume();
+    m_inputGain = hardwareVolume && hardwareVolume->inputVolumeWorks() ? 1.f : m_inputVolume;
 }
 
 void Au4AudioEngine::setPlaybackVolume(float newPlaybackVolume)
@@ -269,7 +281,12 @@ bool Au4AudioEngine::canStopTransport(AudacityProject& project) const
 
 void Au4AudioEngine::handleDeviceChange()
 {
-    // The device is opened for each stream, and the driver controller suspends streams before changing it
+    // The device is opened for each stream, and the driver controller suspends streams before changing it; its mixer is
+    // that of the selected devices
+    if (const auto hardwareVolume = m_deviceOpener->hardwareVolume()) {
+        hardwareVolume->reopen();
+    }
+    updateInputGain();
 }
 
 muse::String Au4AudioEngine::lastErrorString() const
