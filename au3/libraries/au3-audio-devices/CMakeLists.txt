@@ -1,6 +1,7 @@
 #[[
 A library linking PortAudio and sufficient for querying the existing audio
-input/output devices and finding their preferred sample rates.
+input/output devices and finding their preferred sample rates, and for opening
+streams on them as the audio settings say.
 
 Also a place to store global settings related to the preferred device.
 
@@ -26,6 +27,8 @@ set( SOURCES
    InterleavedSpeedChanger.h
    VarispeedDevice.cpp
    VarispeedDevice.h
+   PortAudioStream.cpp
+   PortAudioStream.h
 )
 set( LIBRARIES
 PUBLIC
@@ -33,10 +36,10 @@ PUBLIC
    au3-time-and-pitch
    au3-utility
 PRIVATE
+   portaudio::portaudio
    $<$<BOOL:${AU_USE_PORTMIXER}>:portmixer>
    au3-basic-ui
    au3-strings
-   portaudio::portaudio
    wxBase
 )
 audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
