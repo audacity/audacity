@@ -13,11 +13,11 @@
 
 #include "au3audiometer.h"
 #include "defaultplaybackpolicy.h"
-#include "au3audioiolistener.h"
+#include "au3wrap/au3audioiolistener.h"
 
 using namespace au::au3audio;
 
-std::shared_ptr<Au3AudioIOListener> s_audioIOListener;
+std::shared_ptr<au::au3::Au3AudioIOListener> s_audioIOListener;
 
 namespace {
 /**
@@ -73,7 +73,7 @@ AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityPro
 
 void Au3AudioEngine::init()
 {
-    s_audioIOListener = std::make_shared<Au3AudioIOListener>();
+    s_audioIOListener = std::make_shared<au::au3::Au3AudioIOListener>();
     AudioIO::Init();
     s_varispeedDevice = &m_varispeedDevice;
     s_heardFrames = &m_heardFrames;
