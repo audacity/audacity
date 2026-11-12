@@ -22,16 +22,20 @@
 #include "playedrange.h"
 #include "playheadmapper.h"
 #include "stereo.h"
+#include "track.h"
 
 class AudacityProject;
 class ISequenceProcessingNode;
 
 namespace au::au4audio {
+class BlockContext;
 
 //! A stream on a device: what it plays
 /*!
- * It plays as the playhead says, applies the playback volume, and reports what plays. For now, it plays silence: the
- * tracks are to come.
+ * It builds the tracks' chains and the master's, plays them as the playhead says, applies the playback volume, and
+ * reports what plays.
+ *
+ * For now, the tracks' chains and the master's render in the device callback.
  */
 class IoCallback final : public audio::IDeviceCallback
 {
@@ -45,7 +49,7 @@ public:
 
     double sampleRate() const { return m_sampleRate; }
 
-    //! What plays `sequences`
+    //! The tracks and the master's chain, for `sequences`
     void build(const TransportSequences& sequences);
     //! Once built: plays from where the playback mapper was seeked to
     void prepareToPlay();
@@ -98,7 +102,11 @@ private:
     std::unique_ptr<audio::IDevice> m_device;
 
     const std::shared_ptr<PlayheadMapper> m_mapper;
-    bool m_built = false;
+    std::optional<RealtimeEffects::InitializationScope> m_effectsInitialization;
+    std::unique_ptr<BlockContext> m_blockContext;
+    std::vector<Track> m_tracks;
+    //! What plays: the master's chain
+    std::shared_ptr<ISequenceProcessingNode> m_top;
 
     std::atomic<bool> m_paused { false };
     //! Incremented once a seek is applied: a range played as of a count is played from where the seek moved it
