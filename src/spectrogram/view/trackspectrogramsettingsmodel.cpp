@@ -71,12 +71,17 @@ void TrackSpectrogramSettingsModel::componentComplete()
     emit windowTypeChanged();
     emit windowSizeChanged();
     emit zeroPaddingFactorChanged();
+    emit bandwidthModeChanged();
+    emit qfactorChanged();
     emit useGlobalSettingsChanged();
 }
 
-void TrackSpectrogramSettingsModel::onSettingChanged()
+void TrackSpectrogramSettingsModel::onSettingChanged(bool resetUseGlobalSettings)
 {
-    setUseGlobalSettings(false);
+    if (resetUseGlobalSettings)
+    {
+        setUseGlobalSettings(false);
+    }
     spectrogramService()->notifyAboutTrackSpectrogramConfigurationChanged(m_trackId);
 }
 
@@ -121,6 +126,9 @@ void TrackSpectrogramSettingsModel::setUseGlobalSettings(bool value)
         emit windowTypeChanged();
         emit windowSizeChanged();
         emit zeroPaddingFactorChanged();
+        emit bandwidthModeChanged();
+        emit qfactorChanged();
+        onSettingChanged(false); // At least this is highly likely...
     }
     emit useGlobalSettingsChanged();
 }
@@ -137,7 +145,7 @@ void TrackSpectrogramSettingsModel::doSetMinFreq(int value)
     }
     m_trackConfig->setMinFreq(value);
     emit minFreqChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::maxFreq() const
@@ -152,7 +160,7 @@ void TrackSpectrogramSettingsModel::doSetMaxFreq(int value)
     }
     m_trackConfig->setMaxFreq(value);
     emit maxFreqChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::colorGainDb() const
@@ -168,7 +176,7 @@ void TrackSpectrogramSettingsModel::setColorGainDb(int value)
 
     m_trackConfig->setColorGainDb(value);
     emit colorGainDbChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::colorRangeDb() const
@@ -183,7 +191,7 @@ void TrackSpectrogramSettingsModel::setColorRangeDb(int value)
     }
     m_trackConfig->setColorRangeDb(value);
     emit colorRangeDbChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::colorHighBoostDbPerDec() const
@@ -198,7 +206,7 @@ void TrackSpectrogramSettingsModel::setColorHighBoostDbPerDec(int value)
     }
     m_trackConfig->setColorHighBoostDbPerDec(value);
     emit colorHighBoostDbPerDecChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::colorScheme() const
@@ -214,7 +222,7 @@ void TrackSpectrogramSettingsModel::setColorScheme(int value)
     }
     m_trackConfig->setColorScheme(scheme);
     emit colorSchemeChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::scale() const
@@ -230,7 +238,7 @@ void TrackSpectrogramSettingsModel::setScale(int value)
     }
     m_trackConfig->setScale(scale);
     emit scaleChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::algorithm() const
@@ -246,7 +254,7 @@ void TrackSpectrogramSettingsModel::setAlgorithm(int value)
     }
     m_trackConfig->setAlgorithm(algorithm);
     emit algorithmChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::windowType() const
@@ -262,7 +270,7 @@ void TrackSpectrogramSettingsModel::setWindowType(int value)
     }
     m_trackConfig->setWindowType(windowType);
     emit windowTypeChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::windowSize() const
@@ -278,7 +286,7 @@ void TrackSpectrogramSettingsModel::setWindowSize(int value)
     }
     m_trackConfig->setWinSizeLog2(logTwo(value));
     emit windowSizeChanged();
-    onSettingChanged();
+    onSettingChanged(true);
 }
 
 int TrackSpectrogramSettingsModel::zeroPaddingFactor() const
@@ -293,6 +301,38 @@ void TrackSpectrogramSettingsModel::setZeroPaddingFactor(int value)
     }
     m_trackConfig->setZeroPaddingFactor(value);
     emit zeroPaddingFactorChanged();
-    onSettingChanged();
+    onSettingChanged(true);
+}
+
+int TrackSpectrogramSettingsModel::bandwidthMode() const
+{
+    return static_cast<int>(m_trackConfig ? m_trackConfig->bandwidthMode() : SpectrogramBandwidthMode::Constant);
+}
+
+void TrackSpectrogramSettingsModel::setBandwidthMode(int value)
+{
+    const auto bw = static_cast<SpectrogramBandwidthMode>(value);
+    if (m_trackConfig->bandwidthMode() == bw) {
+        return;
+    }
+    m_trackConfig->setBandwidthMode(bw);
+    emit bandwidthModeChanged();
+    onSettingChanged(true);
+}
+
+int TrackSpectrogramSettingsModel::qfactor() const
+{
+    return static_cast<int>(m_trackConfig ? m_trackConfig->qfactor() : SpectrogramQfactor::Cpb_24);
+}
+
+void TrackSpectrogramSettingsModel::setQfactor(int value)
+{
+    const auto q = static_cast<SpectrogramQfactor>(value);
+    if (m_trackConfig->qfactor() == q) {
+        return;
+    }
+    m_trackConfig->setQfactor(q);
+    emit qfactorChanged();
+    onSettingChanged(true);
 }
 } // namespace au::spectrogram

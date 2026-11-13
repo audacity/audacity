@@ -48,7 +48,19 @@ public:
     SpectrogramScale scaleType = static_cast<SpectrogramScale>(0);
     SpectrogramAlgorithm algorithm = static_cast<SpectrogramAlgorithm>(0);
 
-    bool isConstantQ() const { return false; }  // If you want to play around with ConstantQ analysis, you can Change to for instance WindowType() == SpectrogramWindowType::Gaussian45
+    bool isConstantQ() const { return bandwidthMode() != SpectrogramBandwidthMode::Constant && algorithm == SpectrogramAlgorithm::Frequencies; }
+    bool matches(std::optional<SpectrogramAlgorithm> _algorithm, std::optional<SpectrogramWindowType> _windowType, int _windowSize, int _zeroPaddingFactor, std::optional<SpectrogramBandwidthMode> _bandwidthMode, std::optional<SpectrogramQfactor> _qfactor) const {
+        if (_bandwidthMode != bandwidthMode()) return false;
+        if (algorithm != _algorithm) return false;
+        if (isConstantQ())
+        {
+            return   _qfactor == qfactor();
+        }
+        else
+        {
+            return _windowType == WindowType() && _windowSize == WindowSize() && _zeroPaddingFactor == ZeroPaddingFactor();
+        }
+    }
 
     SpectrogramWindowType WindowType() const { return m_windowType; }
     void SetWindowType(SpectrogramWindowType type);
@@ -59,8 +71,15 @@ public:
     int ZeroPaddingFactor() const;
     void SetZeroPaddingFactor(int factor);
 
+    SpectrogramBandwidthMode bandwidthMode() const { return m_bandwidthMode; }
+    void setBandwidthMode(SpectrogramBandwidthMode mode);
+
+    SpectrogramQfactor qfactor() const { return m_qfactor; }
+    void setQfactor(SpectrogramQfactor q);
+
     size_t GetFFTLength() const;
     size_t NBins() const;
+    float calculateQ() const;
 
     // Variables used for computing the spectrum
     HFFT hFFT;
@@ -72,6 +91,7 @@ public:
 
     // calculator needed for constant-Q spectrogram
     std::unique_ptr<TFT::ITimeFrequencyCalculator> pTFCalculator;
+
 
 private:
     enum {
@@ -93,5 +113,7 @@ private:
     SpectrogramWindowType m_windowType = static_cast<SpectrogramWindowType>(0);
     int m_windowSize = 0;
     int m_zeroPaddingFactor = 0;
+    SpectrogramBandwidthMode m_bandwidthMode = SpectrogramBandwidthMode::Constant;
+    SpectrogramQfactor m_qfactor = SpectrogramQfactor::Cpb_24;
 };
 }

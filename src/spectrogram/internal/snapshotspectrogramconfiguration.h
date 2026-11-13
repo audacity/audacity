@@ -23,6 +23,8 @@ public:
         m_windowType{config.windowType()},
         m_winSizeLog2{config.winSizeLog2()},
         m_zeroPaddingFactor{config.zeroPaddingFactor()},
+        m_bandwidthMode{config.bandwidthMode()},
+        m_qfactor{config.qfactor()},
         m_useGlobalSettings{config.useGlobalSettings()}
     {
     }
@@ -62,6 +64,12 @@ public:
     int zeroPaddingFactor() override { return m_zeroPaddingFactor; }
     void setZeroPaddingFactor(int) override { assert(false); }
 
+    SpectrogramBandwidthMode bandwidthMode() override { return m_bandwidthMode; }
+    void setBandwidthMode(SpectrogramBandwidthMode) override { assert(false); }
+
+    SpectrogramQfactor qfactor() override { return m_qfactor; }
+    void setQfactor(SpectrogramQfactor) override { assert(false); }
+
     bool useGlobalSettings() override { return m_useGlobalSettings; }
     void setUseGlobalSettings(bool) override { assert(false); }
 
@@ -77,6 +85,8 @@ private:
     const SpectrogramWindowType m_windowType;
     const int m_winSizeLog2;
     const int m_zeroPaddingFactor;
+    const SpectrogramBandwidthMode m_bandwidthMode;
+    const SpectrogramQfactor m_qfactor;
     const bool m_useGlobalSettings;
 };
 }

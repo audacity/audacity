@@ -33,6 +33,8 @@ class AbstractSpectrogramSettingsModel : public QObject
     Q_PROPERTY(int windowType READ windowType WRITE setWindowType NOTIFY windowTypeChanged)
     Q_PROPERTY(int windowSize READ windowSize WRITE setWindowSize NOTIFY windowSizeChanged)
     Q_PROPERTY(int zeroPaddingFactor READ zeroPaddingFactor WRITE setZeroPaddingFactor NOTIFY zeroPaddingFactorChanged)
+    Q_PROPERTY(int bandwidthMode READ bandwidthMode WRITE setBandwidthMode NOTIFY bandwidthModeChanged)
+    Q_PROPERTY(int qfactor READ qfactor WRITE setQfactor NOTIFY qfactorChanged)
 
 public:
     explicit AbstractSpectrogramSettingsModel(QObject* parent = nullptr);
@@ -76,6 +78,12 @@ public:
     virtual int zeroPaddingFactor() const = 0;
     virtual void setZeroPaddingFactor(int value) = 0;
 
+    virtual int bandwidthMode() const = 0;
+    virtual void setBandwidthMode(int value) = 0;
+
+    virtual int qfactor() const = 0;
+    virtual void setQfactor(int value) = 0;
+
 signals:
     void minFreqChanged();
     void maxFreqChanged();
@@ -88,6 +96,9 @@ signals:
     void windowTypeChanged();
     void windowSizeChanged();
     void zeroPaddingFactorChanged();
+    void bandwidthModeChanged();
+    void qfactorChanged();
+    void useGlobalSettingsChanged();
 
 private:
     virtual void doSetMinFreq(int value) = 0;

@@ -85,14 +85,12 @@ bool SpecCache::Matches(
     // a sample period.
     const bool sppMatch = (fabs(samplesPerPixel - spp) * len < 1.0);
 
+    const bool settingsMatch = settings.matches(algorithm, windowType, windowSize, zeroPaddingFactor, bandwidthMode, qfactor);
     return
         sppMatch
         && dirty == dirty_
-        && windowType == settings.WindowType()
-        && windowSize == settings.WindowSize()
-        && zeroPaddingFactor == settings.ZeroPaddingFactor()
-        && frequencyGain == settings.frequencyGain
-        && algorithm == settings.algorithm;
+        && settingsMatch
+        && frequencyGain == settings.frequencyGain;
 }
 
 bool SpecCache::CalculateOneSpectrum(const Au3SpectrogramSettings& settings, IClipChannelReader& reader,
@@ -341,6 +339,8 @@ void SpecCache::Grow(
 
     len = len_;
     algorithm = settings.algorithm;
+    bandwidthMode = settings.bandwidthMode();
+    qfactor = settings.qfactor();
     spp = samplesPerPixel;
     start = start_;
     windowType = settings.WindowType();
