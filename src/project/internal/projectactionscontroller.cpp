@@ -460,12 +460,24 @@ muse::Ret ProjectActionsController::closeProject()
 
 bool ProjectActionsController::closeOpenedProject(const bool quitApp)
 {
-    return doCloseOpenedProject(quitApp, false);
+    const IAudacityProjectPtr project = globalContext()->currentProject();
+    if (!project) {
+        return true;
+    }
+
+    // In case the user pressed Ctrl+W while dragging something ...
+    trackeditInteraction()->notifyAboutCancelDragEdit();
+
+    if (!confirmCloseWithUnsavedChanges(project)) {
+        return false;
+    }
+
+    return doCloseOpenedProject(quitApp);
 }
 
 bool ProjectActionsController::quitDiscardingUnsavedChanges()
 {
-    if (!doCloseOpenedProject(false, true)) {
+    if (!doCloseOpenedProject(false)) {
         return false;
     }
 
@@ -473,7 +485,32 @@ bool ProjectActionsController::quitDiscardingUnsavedChanges()
     return true;
 }
 
-bool ProjectActionsController::doCloseOpenedProject(const bool quitApp, const bool discardUnsavedChanges)
+bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project)
+{
+    if (!project->hasUnsavedChanges()) {
+        return true;
+    }
+
+    const IInteractive::Button btn = askAboutSavingProject(project);
+
+    if (btn == IInteractive::Button::Cancel) {
+        return false;
+    }
+
+    if (btn == IInteractive::Button::Save) {
+        if (!saveProject()) {
+            return false;
+        }
+
+        if (audioComService()->syncingInProgressChanged().val) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool ProjectActionsController::doCloseOpenedProject(const bool quitApp)
 {
     if (m_isProjectClosing) {
         return false;
@@ -491,24 +528,6 @@ bool ProjectActionsController::doCloseOpenedProject(const bool quitApp, const bo
 
     // In case the user pressed Ctrl+W while dragging something ...
     trackeditInteraction()->notifyAboutCancelDragEdit();
-
-    if (!discardUnsavedChanges && project->hasUnsavedChanges()) {
-        const IInteractive::Button btn = askAboutSavingProject(project);
-
-        if (btn == IInteractive::Button::Cancel) {
-            return false;
-        }
-
-        if (btn == IInteractive::Button::Save) {
-            if (!saveProject()) {
-                return false;
-            }
-
-            if (audioComService()->syncingInProgressChanged().val) {
-                return false;
-            }
-        }
-    }
 
     if (project->isCloudProject() && !askAboutStoppingCloudSync()) {
         return false;
@@ -1854,8 +1873,9 @@ void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)
     }
     case IOpenSaveProjectScenario::RET_CODE_CLOSE_AND_OPEN_CLOUD_FORCE: {
         const io::path_t localPath = project->path();
-        closeOpenedProject(false);
-        openCloudProject(localPath, {}, {}, true);
+        if (doCloseOpenedProject(false)) {
+            openCloudProject(localPath, {}, {}, true);
+        }
         break;
     }
     default:
