@@ -2,16 +2,18 @@
 
 ```mermaid
 flowchart LR
-    T1["track chain (w/ fx)"] --> Q1[LockFreeQueueNode] --> M1["MeterTapNode"]
-    T2["track chain (w/ fx)"] --> Q2[LockFreeQueueNode] --> M2["MeterTapNode"]
+    T1["track chain, up to fx"] --> Q1[LockFreeQueueNode] --> MG1["MuteSoloNode, GainPanNode"] --> M1["MeterTapNode"]
+    T2["track chain, up to fx"] --> Q2[LockFreeQueueNode] --> MG2["MuteSoloNode, GainPanNode"] --> M2["MeterTapNode"]
     W((a worker per track)) -.->|render into| Q1 & Q2
     S3[PlayheadMappingNode] --> Q3[LockFreeQueueNode] --> E3[EndOfTrackNode] --> IM3[SequentialMixNode]
     I3[MonitoredInputNode] --> IM3 --> FX3[EffectsNode] --> MS3[MuteSoloNode] --> GP3[GainPanNode] --> M3["MeterTapNode"]
     W3((worker)) -.->|reads into| Q3
     M1 & M2 & M3 -->|one after the other| Mix[SequentialMixNode] --> MFX["EffectsNode (master)"] --> MMeter["MeterTapNode (master)"] --> MSend[MeterSendNode] -->|callback| D(device)
     style Q1 fill:#a5c9a1,stroke:#4f7a4a,color:#000
+    style MG1 fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style M1 fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style Q2 fill:#a5c9a1,stroke:#4f7a4a,color:#000
+    style MG2 fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style M2 fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style S3 fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style Q3 fill:#a5c9a1,stroke:#4f7a4a,color:#000
@@ -28,9 +30,9 @@ flowchart LR
     style MSend fill:#a5c9a1,stroke:#4f7a4a,color:#000
 ```
 
-Here the playback tracks' chains, mute/solo and volume/pan included, stop before their meter's tap, which the callback reads
-after the queue, where the device is. The monitored track's chain runs in the callback from its `EndOfTrackNode` on: its
-mute/solo and volume/pan are heard at once.
+Here the playback tracks' workers render their chains up to their effects; their mute/solo, volume/pan and meter's tap are
+after the queue, where the device is, so that changes to them are heard at once. The monitored track's chain runs in the
+callback from its `EndOfTrackNode` on, so that the input is heard through its effects at once.
 
 Here is the track chain:
 
@@ -65,7 +67,6 @@ What a node needs beyond its input, it gets from a context it's given at constru
 
 - `IEffectsContext`: processes a group's effects on buffers, in the current block's processing scope; their latency.
 - `IMuteSoloContext`: whether any track solos, this block.
-- `IEndOfTrackContext`: where the play range ends, unless looping.
 
 ## New building blocks
 
@@ -80,15 +81,16 @@ What a node needs beyond its input, it gets from a context it's given at constru
 | `CaptureSink` (au3, from AudioIO)                           | Moves the captured input into the sequences being recorded; dropouts, latency compensation                                                                                                                                                 |
 | `IoCallback`                                                | Implements `IDeviceCallback` while playing or recording: builds the chains, renders the mix, the master's and the monitored track's chains, and waits for the tracks' workers; applies the playback volume, reports what plays             |
 | `MonitoringCallback`                                        | Idle monitoring: meters the input, plays it through, raw or through the effects                                                                                                                                                            |
+| `SpeedChangingDevice`                                       | A device that only plays, through master's `VarispeedDevice`: its clock runs as fast as the speed set                                                                                                                                      |
 | `RecordingCapture`                                          | Records the device's input as AudioIO does: a `CaptureSink` filled by the device callback, drained by a worker; sound activated recording                                                                                                  |
 | `CaptureInput`                                              | The device's input as captured: with the input volume applied, and metered                                                                                                                                                                 |
-| `PlayheadMapper : IPlayheadMapper`                          | Maps linear stream indices to the timeline positions the playhead reads: seeks, loops                                                                                                                                                      |
+| `PlayheadMapper : IPlayheadMapper`                          | Maps stream indices to the timeline as the player's `IPlaybackMapper` says, as AudioIO's policy does: seeks, loops, the end                                                                                                                |
 | `PlayheadMappingNode` (au3)                                 | Reads a sequence's graph by stream index, where an `IPlayheadMapper` says                                                                                                                                                                  |
 | `ResamplingNode` (au3)                                      | Converts a sequence's rate to the device's                                                                                                                                                                                                 |
-| `LockFreeQueueNode` (au3)                                   | Renders its input ahead on its own worker thread, into a lock-free queue read by stream index; on a seek, drops what it queued                                                                                                             |
+| `LockFreeQueueNode` (au3)                                   | Renders its input ahead on its own worker thread, into a lock-free queue read by stream index; on a seek, drops what it queued; fills up to a target, for the speed set                                                                    |
 | `Track`                                                     | Not a node: a track's chain as the callback keeps it: its output for the mix, its queue, its meter tap                                                                                                                                     |
-| `BlockContext`, `BlockContextNode`                          | The state of the block being rendered, which the chains' nodes share (`IEffectsContext`, `IMuteSoloContext`, `IEndOfTrackContext`); one per worker rendering a whole chain, one for the device callback; set around each block by the node |
-| `EndOfTrackNode`                                            | Silences the track where it ends: past the play range's end unless looping, or where a lead-in recording starts; before the effects, so that their tails ring out                                                                          |
+| `BlockContext`, `BlockContextNode`                          | The state of the block being rendered, which the chains' nodes share (`IEffectsContext`, `IMuteSoloContext`); one per worker rendering a whole chain, one for the device callback; set around each block by the node |
+| `EndOfTrackNode`                                            | Silences the track past where it stops: where the recording ends, or where a lead-in recording starts; before the effects, so that their tails ring out. Not at the play range's end: as AudioIO's mixers, tracks play on, and the device stops there |
 | `EffectsNode`                                               | A group's realtime effects (a track's or the master's): reads its input ahead by their latency and primes them when reading jumps                                                                                                          |
 | `MuteSoloNode`                                              | Silences the track as mute/solo say, whether another track solos coming from its `IMuteSoloContext`                                                                                                                                        |
 | `GainPanNode`                                               | Volume/pan; where a mono track becomes stereo                                                                                                                                                                                              |
@@ -145,7 +147,7 @@ rect rgba(127,127,127,0.12)
 Device ->> CB: AudioCallback, 149 lines
 opt seeking
 note over CB: CallbackDoSeek, 67 lines
-CB ->> PS: OffsetSequenceTime
+CB ->> PS: HasPendingSeek, ApplyPendingSeek<br/>[PlayheadMapper]
 CB ->> RB: Discard
 end
 CB ->> CS: Push (DrainInputBuffers, 77 lines)<br/>[RecordingCapture]
