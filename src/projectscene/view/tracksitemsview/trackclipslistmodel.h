@@ -98,6 +98,7 @@ private:
 
     void update();
     void updatePendingTitleEdit();
+    void onSelectionTimeChanged();
     void onMoveActiveChanged() override;
     void updateItemMetrics(ViewTrackItem* item) override;
     ViewTrackItem* createDragGhost(const trackedit::TrackItemKey& key) override;
@@ -120,5 +121,7 @@ private:
     ClipStyles::Style m_clipStyle = ClipStyles::Style::COLORFUL;
     bool m_isStereo = false;
     trackedit::ClipKeyList m_clipsMovingWithSelection;
+    double m_selectionStartTime = 0.0;
+    double m_selectionEndTime = 0.0;
 };
 }
