@@ -16,6 +16,7 @@
 #include "imutesolocontext.h"
 
 class AudacityProject;
+class BusTrack;
 
 namespace au::au4audio {
 //! The state of the block being rendered, which the chains' nodes share: set by BlockContextNode, around each block
@@ -25,9 +26,11 @@ public:
     //! @param effects where the effects of the sequences and of the master are initialized; must outlive this
     //! @param groups if given, the only groups whose effects it processes, the master's for a null group: those of the
     //! others may be processed in other threads meanwhile
+    //! @param busses those that mix some of the sequences, which may solo too
     BlockContext(std::weak_ptr<AudacityProject> project, RealtimeEffects::InitializationScope& effects,
                  ConstPlayableSequences sequences, double sampleRate,
-                 std::optional<std::vector<const ChannelGroup*> > groups = std::nullopt);
+                 std::optional<std::vector<const ChannelGroup*> > groups = std::nullopt,
+                 std::vector<std::shared_ptr<const BusTrack> > busses = {});
 
     //! The rendering thread, before and after a block
     void begin();
@@ -46,6 +49,7 @@ private:
     const ConstPlayableSequences m_sequences;
     const double m_sampleRate;
     const std::optional<std::vector<const ChannelGroup*> > m_groups;
+    const std::vector<std::shared_ptr<const BusTrack> > m_busses;
 
     // Set by begin(), for the block
     std::optional<RealtimeEffects::ProcessingScope> m_scope;
