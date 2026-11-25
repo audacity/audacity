@@ -226,9 +226,10 @@ muse::Ret Au3ProjectAccessor::load(const muse::io::path_t& filePath, bool ignore
         return ret;
     }
 
-    // Once all the tracks are loaded: the busses they go to
+    // Once all the tracks are loaded: the busses they go and send to
     for (auto pTrack : tracks) {
         TrackOutput::Get(*pTrack).ResolveSaved();
+        TrackSends::Get(*pTrack).ResolveSaved();
     }
 
     conn->Commit();
