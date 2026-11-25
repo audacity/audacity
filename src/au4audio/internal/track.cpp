@@ -84,7 +84,7 @@ au::au4audio::Track au::au4audio::buildTrack(std::shared_ptr<const PlayableSeque
                                                     resyncLead);
         node = queue;
     }
-    node = std::make_shared<MuteSoloNode>(std::move(node), sequence, *settings.muteSolo);
+    node = std::make_shared<MuteSoloNode>(std::move(node), sequence, *settings.muteSolo, settings.soloedWith);
     node = std::make_shared<GainPanNode>(std::move(node), sequence);
     auto tap = std::make_shared<MeterTapNode>(std::move(node), numSequenceChannels, settings.meterCapacity);
     std::optional<int64_t> meterId;
@@ -110,6 +110,6 @@ std::shared_ptr<ISequenceProcessingNode> au::au4audio::buildMonitoredInput(std::
     std::shared_ptr<ISequenceProcessingNode> node = std::make_shared<MonitoredInputNode>(
         settings.monitoredInput, numTrackChannels, settings.masterLatency + settings.effects->latency(group));
     node = std::make_shared<EffectsNode>(std::move(node), numTrackChannels, group, *settings.effects, settings.maxFrames);
-    node = std::make_shared<MuteSoloNode>(std::move(node), track, *settings.muteSolo);
+    node = std::make_shared<MuteSoloNode>(std::move(node), track, *settings.muteSolo, settings.soloedWith);
     return std::make_shared<GainPanNode>(std::move(node), track);
 }
