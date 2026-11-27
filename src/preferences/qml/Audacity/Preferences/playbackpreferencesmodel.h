@@ -28,6 +28,8 @@ class PlaybackPreferencesModel : public QObject, public muse::async::Asyncable, 
     Q_PROPERTY(double shortSkip READ shortSkip NOTIFY shortSkipChanged)
     Q_PROPERTY(double longSkip READ longSkip NOTIFY longSkipChanged)
 
+    Q_PROPERTY(bool preservePitchAtSpeed READ preservePitchAtSpeed NOTIFY preservePitchAtSpeedChanged)
+
     muse::GlobalInject<playback::IPlaybackConfiguration> playbackConfiguration;
 
 public:
@@ -49,11 +51,16 @@ public:
     double longSkip() const;
     Q_INVOKABLE void setLongSkip(double seconds);
 
+    bool preservePitchAtSpeed() const;
+    Q_INVOKABLE void setPreservePitchAtSpeed(bool preserve);
+
 signals:
     void currentPlaybackQualityChanged();
     void currentDitheringChanged();
 
     void shortSkipChanged();
     void longSkipChanged();
+
+    void preservePitchAtSpeedChanged();
 };
 }
