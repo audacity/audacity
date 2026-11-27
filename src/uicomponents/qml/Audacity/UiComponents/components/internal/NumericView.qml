@@ -49,8 +49,22 @@ RowLayout {
 
     property string accessibleName: ""
 
+    property string title: ""
+    readonly property real fieldsX: row.x
+    readonly property real editableFieldsWidth: {
+        let result = 0
+        for (let i = 0; i < repeater.count; ++i) {
+            const field = repeater.itemAt(i)
+            if (field && field.isEditable) {
+                result += field.width
+            }
+        }
+        return result
+    }
+
     signal valueChangeRequested(var newValue)
     signal valueEditingFinished
+    signal fieldDoubleClicked
 
     implicitHeight: 28
 
@@ -99,15 +113,31 @@ RowLayout {
             id: contentItem
 
             property int margin: 6
+            property int titleSpacing: 4
 
-            width: row.width + margin * 2
+            width: row.x + row.width + margin
             height: parent.height
+
+            StyledTextLabel {
+                id: titleLabel
+
+                anchors.left: parent.left
+                anchors.leftMargin: parent.margin
+                anchors.verticalCenter: parent.verticalCenter
+
+                visible: root.title.length > 0
+
+                text: root.title
+                font: ui.theme.tabBoldFont
+                color: root.textColor
+                opacity: 0.75 * (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled)
+            }
 
             Row {
                 id: row
 
-                anchors.left: parent.left
-                anchors.leftMargin: parent.margin
+                anchors.left: titleLabel.visible ? titleLabel.right : parent.left
+                anchors.leftMargin: titleLabel.visible ? parent.titleSpacing : parent.margin
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
 
@@ -151,6 +181,10 @@ RowLayout {
 
                         onClicked: {
                             root.model.currentEditedFieldIndex = model.index
+                        }
+
+                        onDoubleClicked: {
+                            root.fieldDoubleClicked()
                         }
                     }
                 }

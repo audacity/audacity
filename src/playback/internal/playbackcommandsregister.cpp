@@ -403,6 +403,16 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::Internal
     },
     CommandInfo{
+        PLAYBACK_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Set playback speed"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal
+    },
+    CommandInfo{
         PLAYBACK_TIME_SIGNATURE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Time signature"),
