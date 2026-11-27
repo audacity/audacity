@@ -53,6 +53,16 @@ public:
     void setSelectionFollowsLoopRegion(bool follows) override;
     muse::async::Notification selectionFollowsLoopRegionChanged() const override;
 
+    double playbackSpeed() const override;
+    void setPlaybackSpeed(double speed) override;
+    muse::async::Notification playbackSpeedChanged() const override;
+
+    double lastAlteredPlaybackSpeed() const override;
+
+    bool preservePitchAtSpeed() const override;
+    void setPreservePitchAtSpeed(bool preserve) override;
+    muse::async::Notification preservePitchAtSpeedChanged() const override;
+
 private:
     muse::async::Notification m_playbackTimeItemFormatChanged;
     muse::async::Notification m_playbackMeterStyleChanged;
@@ -64,5 +74,7 @@ private:
     muse::async::Notification m_shortSkipChanged;
     muse::async::Notification m_longSkipChanged;
     muse::async::Notification m_selectionFollowsLoopRegionChanged;
+    muse::async::Notification m_playbackSpeedChanged;
+    muse::async::Notification m_preservePitchAtSpeedChanged;
 };
 }

@@ -182,7 +182,10 @@
             { "command": "command://playback/clear-loop-region", "sequences": ["Shift+Alt+L"] },
             { "command": "command://playback/set-loop-region-to-selection", "sequences": ["Shift+L"] },
             { "command": "command://playback/set-loop-region-in-out", "sequences": ["I"] },
-            { "command": "command://playback/toggle-play-stop", "sequences": ["Space"] }
+            { "command": "command://playback/toggle-play-stop", "sequences": ["Space"] },
+            { "command": "command://playback/decrease-speed", "sequences": ["-"] },
+            { "command": "command://playback/increase-speed", "sequences": ["="] },
+            { "command": "command://playback/toggle-normal-speed", "sequences": ["0"] }
         ]
     },
     {

@@ -55,6 +55,10 @@ inline static const muse::rcommand::Command PLAYBACK_UNMUTE_ALL_TRACKS_COMMAND("
 inline static const muse::rcommand::Command PLAYBACK_MUTE_SELECTED_TRACKS_COMMAND("command://playback/mute-selected-tracks");
 inline static const muse::rcommand::Command PLAYBACK_UNMUTE_SELECTED_TRACKS_COMMAND("command://playback/unmute-selected-tracks");
 
+inline static const muse::rcommand::Command PLAYBACK_INCREASE_SPEED_COMMAND("command://playback/increase-speed");
+inline static const muse::rcommand::Command PLAYBACK_DECREASE_SPEED_COMMAND("command://playback/decrease-speed");
+inline static const muse::rcommand::Command PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND("command://playback/toggle-normal-speed");
+
 inline static const muse::rcommand::Command PLAYBACK_LEVEL_COMMAND("command://playback/level");
 inline static const muse::rcommand::Command PLAYBACK_METRONOME_COMMAND("command://playback/metronome");
 inline static const muse::rcommand::Command PLAYBACK_TIME_COMMAND("command://playback/time");

@@ -111,6 +111,12 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
         return CommandState(!isRecording && (!controller()->isStopped() || !selectionController()->timeSelectionIsEmpty()), false);
     }
 
+    if (command == PLAYBACK_INCREASE_SPEED_COMMAND
+        || command == PLAYBACK_DECREASE_SPEED_COMMAND
+        || command == PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND) {
+        return CommandState(!isRecording, false);
+    }
+
     if (command == PLAYBACK_REWIND_START_COMMAND || command == PLAYBACK_REWIND_END_COMMAND) {
         return CommandState(!controller()->isPlaying() && !isRecording, false);
     }

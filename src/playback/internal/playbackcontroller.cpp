@@ -3,6 +3,10 @@
 */
 #include "playbackcontroller.h"
 
+#include <algorithm>
+
+#include "framework/global/realfn.h"
+
 #include "record/recordcommands.h"
 
 #include "../playbackcommands.h"
@@ -92,6 +96,10 @@ void PlaybackController::init()
     cd->onRequest(this, PLAYBACK_SET_LOOP_REGION_IN_OUT_COMMAND, [this]() { return setLoopRegionInOut(); });
     cd->onRequest(this, PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND, [this]() { return setSelectionFollowsLoopRegion(); });
 
+    cd->onRequest(this, PLAYBACK_INCREASE_SPEED_COMMAND, [this]() { return stepPlaybackSpeed(true); });
+    cd->onRequest(this, PLAYBACK_DECREASE_SPEED_COMMAND, [this]() { return stepPlaybackSpeed(false); });
+    cd->onRequest(this, PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND, [this]() { return toggleNormalPlaybackSpeed(); });
+
     cd->onRequest(this, PLAYBACK_TOGGLE_MUTE_FOCUSED_TRACK_COMMAND, [this]() { return toggleMuteFocusedTrack(); });
     cd->onRequest(this, PLAYBACK_TOGGLE_SOLO_FOCUSED_TRACK_COMMAND, [this]() { return toggleSoloFocusedTrack(); });
     cd->onRequest(this, PLAYBACK_MUTE_ALL_TRACKS_COMMAND, [this]() { return muteAllTracks(); });
@@ -128,6 +136,16 @@ void PlaybackController::init()
 
     selectionController()->dataSelectedEndTimeChanged().onReceive(this, [this](trackedit::secs_t) {
         onSelectionChanged();
+    });
+
+    audioEngine()->setPlaybackSpeed(playbackConfiguration()->playbackSpeed());
+    playbackConfiguration()->playbackSpeedChanged().onNotify(this, [this]() {
+        audioEngine()->setPlaybackSpeed(playbackConfiguration()->playbackSpeed());
+    });
+
+    audioEngine()->setPlaybackPreservePitch(playbackConfiguration()->preservePitchAtSpeed());
+    playbackConfiguration()->preservePitchAtSpeedChanged().onNotify(this, [this]() {
+        audioEngine()->setPlaybackPreservePitch(playbackConfiguration()->preservePitchAtSpeed());
     });
 
     recordController()->isRecordingChanged().onNotify(this, [this]() {
@@ -923,6 +941,39 @@ muse::Ret PlaybackController::setLoopRegionInOut()
 muse::Ret PlaybackController::setSelectionFollowsLoopRegion()
 {
     playbackConfiguration()->setSelectionFollowsLoopRegion(!playbackConfiguration()->selectionFollowsLoopRegion());
+    return make_ok();
+}
+
+muse::Ret PlaybackController::stepPlaybackSpeed(const bool faster)
+{
+    constexpr double tolerance = 0.001;
+    const double speed = playbackConfiguration()->playbackSpeed();
+    const std::vector<double>& presets = PLAYBACK_SPEED_PRESETS;
+
+    if (faster) {
+        const auto it = std::find_if(presets.begin(), presets.end(), [&](const double preset) {
+            return preset > speed + tolerance;
+        });
+        if (it != presets.end()) {
+            playbackConfiguration()->setPlaybackSpeed(*it);
+        }
+    } else {
+        const auto it = std::find_if(presets.rbegin(), presets.rend(), [&](const double preset) {
+            return preset < speed - tolerance;
+        });
+        if (it != presets.rend()) {
+            playbackConfiguration()->setPlaybackSpeed(*it);
+        }
+    }
+
+    return make_ok();
+}
+
+muse::Ret PlaybackController::toggleNormalPlaybackSpeed()
+{
+    const bool isNormal = muse::is_equal(playbackConfiguration()->playbackSpeed(), NORMAL_PLAYBACK_SPEED);
+    playbackConfiguration()->setPlaybackSpeed(isNormal ? playbackConfiguration()->lastAlteredPlaybackSpeed() : NORMAL_PLAYBACK_SPEED);
+
     return make_ok();
 }
 
