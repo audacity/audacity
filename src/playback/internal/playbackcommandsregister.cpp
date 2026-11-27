@@ -363,6 +363,36 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::Internal
     },
     CommandInfo{
+        PLAYBACK_INCREASE_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Increase playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Play at the next faster speed"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PLAYBACK_DECREASE_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Decrease playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Play at the next slower speed"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Toggle normal playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Switch between the normal speed and the last speed that was set"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         PLAYBACK_BPM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Tempo"),

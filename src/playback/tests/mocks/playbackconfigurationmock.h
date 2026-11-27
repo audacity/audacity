@@ -53,5 +53,15 @@ public:
     MOCK_METHOD(bool, selectionFollowsLoopRegion, (), (const, override));
     MOCK_METHOD(void, setSelectionFollowsLoopRegion, (bool follows), (override));
     MOCK_METHOD(muse::async::Notification, selectionFollowsLoopRegionChanged, (), (const, override));
+
+    MOCK_METHOD(double, playbackSpeed, (), (const, override));
+    MOCK_METHOD(void, setPlaybackSpeed, (double speed), (override));
+    MOCK_METHOD(muse::async::Notification, playbackSpeedChanged, (), (const, override));
+
+    MOCK_METHOD(double, lastAlteredPlaybackSpeed, (), (const, override));
+
+    MOCK_METHOD(bool, preservePitchAtSpeed, (), (const, override));
+    MOCK_METHOD(void, setPreservePitchAtSpeed, (bool preserve), (override));
+    MOCK_METHOD(muse::async::Notification, preservePitchAtSpeedChanged, (), (const, override));
 };
 }

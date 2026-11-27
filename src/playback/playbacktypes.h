@@ -17,6 +17,11 @@ using TrackId = int32_t;
 using TrackSequenceId = int32_t;
 using TrackSequenceIdList = std::vector<TrackSequenceId>;
 
+constexpr double MIN_PLAYBACK_SPEED = 0.01;
+constexpr double MAX_PLAYBACK_SPEED = 3.0;
+constexpr double NORMAL_PLAYBACK_SPEED = 1.0;
+inline const std::vector<double> PLAYBACK_SPEED_PRESETS { 0.25, 0.5, 1.0, 2.0, 3.0 };
+
 enum class PlaybackStatus {
     Stopped = 0,
     Paused,
