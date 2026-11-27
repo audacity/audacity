@@ -113,7 +113,8 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
 
     if (command == PLAYBACK_INCREASE_SPEED_COMMAND
         || command == PLAYBACK_DECREASE_SPEED_COMMAND
-        || command == PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND) {
+        || command == PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND
+        || command == PLAYBACK_SPEED_COMMAND) {
         return CommandState(!isRecording, false);
     }
 

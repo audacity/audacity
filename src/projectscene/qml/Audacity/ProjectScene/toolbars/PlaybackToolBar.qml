@@ -70,6 +70,8 @@ Item {
                 return playbackTimeComp
             case PlaybackToolBarModel.PLAYBACK_BPM:
                 return playbackBPMComp
+            case PlaybackToolBarModel.PLAYBACK_SPEED:
+                return playbackSpeedComp
             case PlaybackToolBarModel.PLAYBACK_TIME_SIGNATURE:
                 return playbackTimeSignatureComp
             case PlaybackToolBarModel.RECORD_LEVEL:
@@ -212,6 +214,40 @@ Item {
                     }
 
                     itemData.currentValue = newValue
+                }
+            }
+        }
+
+        Component {
+            id: playbackSpeedComp
+
+            PlaybackSpeed {
+                property var itemData: null
+
+                minValue: Boolean(itemData) ? itemData.minPercent : 0
+                maxValue: Boolean(itemData) ? itemData.maxPercent : 100
+                value: Boolean(itemData) ? itemData.percent : 100
+
+                enabled: Boolean(itemData) ? itemData.enabled : false
+
+                onValueChangeRequested: function (newValue) {
+                    if (!Boolean(itemData)) {
+                        return
+                    }
+
+                    itemData.percent = newValue
+                }
+
+                onStepUpRequested: {
+                    if (Boolean(itemData)) {
+                        itemData.stepUp()
+                    }
+                }
+
+                onStepDownRequested: {
+                    if (Boolean(itemData)) {
+                        itemData.stepDown()
+                    }
                 }
             }
         }

@@ -63,6 +63,7 @@ inline static const muse::rcommand::Command PLAYBACK_LEVEL_COMMAND("command://pl
 inline static const muse::rcommand::Command PLAYBACK_METRONOME_COMMAND("command://playback/metronome");
 inline static const muse::rcommand::Command PLAYBACK_TIME_COMMAND("command://playback/time");
 inline static const muse::rcommand::Command PLAYBACK_BPM_COMMAND("command://playback/bpm");
+inline static const muse::rcommand::Command PLAYBACK_SPEED_COMMAND("command://playback/speed");
 inline static const muse::rcommand::Command PLAYBACK_TIME_SIGNATURE_COMMAND("command://playback/time-signature");
 
 struct PlayFromStartCommand {
