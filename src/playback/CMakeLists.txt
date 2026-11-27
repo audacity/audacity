@@ -55,6 +55,8 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackstatemodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackstatemodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackstatusmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackstatusmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackmetermodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/common/playbackmetermodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/common/metermodel.cpp
