@@ -255,6 +255,7 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeSeparator(),
 
         makeMenuItem(PROJECT_EXPORT_AUDIO_COMMAND),
+        makeMenuItem(PROJECT_EXPORT_NO_REENCODE_COMMAND),
         makeMenuItem(PROJECT_EXPORT_LABELS_COMMAND),
         makeMenuItem(PROJECT_SHARE_AUDIO_COMMAND),
 

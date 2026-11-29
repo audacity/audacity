@@ -188,7 +188,7 @@ void Audacity4Project::setupProjectNotifications()
     }, muse::async::Asyncable::Mode::SetReplace);
 }
 
-Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMode) const
+Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMode)
 {
     TRACEFUNC;
 
@@ -199,6 +199,9 @@ Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMod
     }
 
     const bool ok = importer()->import(path);
+    if (ok && m_importedFilePath.empty()) {
+        m_importedFilePath = path;
+    }
     m_trackeditProject->reload();
 
     return ok ? muse::make_ret(Ret::Code::Ok) : muse::make_ret(Ret::Code::InternalError);
@@ -213,6 +216,9 @@ Ret Audacity4Project::doImportIntoTrack(const muse::io::path_t& path, trackedit:
     }
 
     const bool ok = importer()->importIntoTrack(path, dstTrackId, startTime);
+    if (ok && m_importedFilePath.empty()) {
+        m_importedFilePath = path;
+    }
     m_trackeditProject->reload();
 
     return ok ? muse::make_ret(Ret::Code::Ok) : muse::make_ret(Ret::Code::InternalError);

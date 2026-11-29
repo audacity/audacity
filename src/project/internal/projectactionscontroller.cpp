@@ -1,6 +1,8 @@
 #include "projectactionscontroller.h"
 
+#include <QDir>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QWindow>
 
 #include <variant>
@@ -104,6 +106,7 @@ void ProjectActionsController::init()
     });
 
     cd->onRequest(this, PROJECT_EXPORT_AUDIO_COMMAND, [this]() { return exportAudio(); });
+    cd->onRequest(this, PROJECT_EXPORT_NO_REENCODE_COMMAND, [this]() { return exportWithoutReencoding(); });
     cd->onRequest(this, PROJECT_EXPORT_LABELS_COMMAND, [this](const Params& params) { return exportLabels(params); });
     cd->onRequest(this, PROJECT_EXPORT_MIDI_COMMAND, [this]() { return exportMIDI(); });
 
@@ -1606,6 +1609,122 @@ muse::Ret ProjectActionsController::exportAudio()
     }
 
     interactive()->open(EXPORT_URI);
+    return make_ok();
+}
+
+muse::Ret ProjectActionsController::exportWithoutReencoding()
+{
+    const std::string dialogTitle = trc("export", "Export without re-encoding");
+
+    std::vector<muse::io::path_t> recentPaths;
+    if (recentFilesController()) {
+        for (const RecentFile& rf : recentFilesController()->recentFilesList()) {
+            if (!rf.path.empty()) {
+                recentPaths.push_back(rf.path);
+            }
+        }
+    }
+
+    RetVal<importexport::NoReencodePreparation> prep = exporter()->prepareExportWithoutReencoding(muse::io::path_t(), recentPaths);
+    if (!prep.ret) {
+        interactive()->errorSync(dialogTitle, prep.ret.text());
+        return prep.ret;
+    }
+
+    if (prep.val.sourcePath.empty()) {
+        const std::vector<std::string> openFilter {
+            trc("project", "Audio and media files")
+            + " (*.mp3 *.m4a *.aac *.opus *.ogg *.oga *.flac *.wav *.aif *.aiff *.mp2 *.wma *.ac3 *.wv *.mka *.mp4 *.mkv *.mov)",
+            trc("project", "All files") + " (*)"
+        };
+        const muse::io::path_t selectedSource = interactive()->selectOpeningFileSync(
+            trc("export", "Select original source audio file"),
+            configuration()->lastOpenedProjectsPath(),
+            openFilter);
+        if (selectedSource.empty()) {
+            return make_ret(Ret::Code::Cancel);
+        }
+
+        prep = exporter()->prepareExportWithoutReencoding(selectedSource, recentPaths);
+        if (!prep.ret) {
+            interactive()->errorSync(dialogTitle, prep.ret.text());
+            return prep.ret;
+        }
+    }
+
+    if (!prep.val.plan.ok()) {
+        const std::string msg = !prep.val.plan.error.empty()
+                                ? prep.val.plan.error
+                                : trc("export", "Could not build a stream-copy export plan for this project.");
+        interactive()->errorSync(dialogTitle, msg);
+        return make_ret(Ret::Code::InternalError, msg);
+    }
+
+    if (!prep.val.plan.warnings.empty()) {
+        std::string warningText;
+        for (size_t i = 0; i < prep.val.plan.warnings.size(); ++i) {
+            if (i > 0) {
+                warningText += "\n";
+            }
+            warningText += "• " + prep.val.plan.warnings[i];
+        }
+        warningText += "\n\n" + trc("export", "Continue exporting without re-encoding?");
+
+        constexpr int continueButton = int(IInteractive::Button::CustomButton) + 1;
+        const IInteractive::ButtonDatas buttons {
+            IInteractive::ButtonData(IInteractive::Button::Cancel, trc("global", "Cancel")),
+            IInteractive::ButtonData(continueButton, trc("export", "Continue"), true /*accent*/),
+        };
+        const IInteractive::Result warnResult = interactive()->warningSync(
+            dialogTitle,
+            warningText,
+            buttons,
+            continueButton,
+            { IInteractive::Option::WithIcon });
+        if (warnResult.button() != continueButton) {
+            return make_ret(Ret::Code::Cancel);
+        }
+    }
+
+    const QFileInfo sourceInfo(prep.val.sourcePath.toQString());
+    const std::string suffix = sourceInfo.suffix().toStdString();
+    const QString defaultFileName = suffix.empty()
+                                    ? (sourceInfo.completeBaseName() + "_no_reencode")
+                                    : (sourceInfo.completeBaseName() + "_no_reencode." + QString::fromStdString(suffix));
+    const muse::io::path_t defaultOutPath(QDir(sourceInfo.absolutePath()).filePath(defaultFileName));
+
+    std::vector<std::string> saveFilter;
+    if (!suffix.empty()) {
+        saveFilter.push_back("*." + suffix + " (*." + suffix + ")");
+    }
+    saveFilter.push_back(trc("project", "All files") + " (*)");
+
+    muse::io::path_t outputPath = interactive()->selectSavingFileSync(dialogTitle, defaultOutPath, saveFilter);
+    if (outputPath.empty()) {
+        return make_ret(Ret::Code::Cancel);
+    }
+
+    if (!suffix.empty() && io::suffix(outputPath).empty()) {
+        outputPath = outputPath.appendingSuffix(suffix);
+    }
+
+    const RetVal<Val> metaRv = interactive()->openSync(UriQuery(METADATA_DIALOG_URI));
+    if (!metaRv.ret) {
+        return make_ret(Ret::Code::Cancel);
+    }
+
+    const Ret exportRet = exporter()->exportWithoutReencoding(prep.val.sourcePath, prep.val.plan.segments, outputPath);
+    if (!exportRet) {
+        interactive()->errorSync(dialogTitle, exportRet.text());
+        return exportRet;
+    }
+
+    if (toastService()) {
+        toastService()->show(trc("export", "Audio exported without re-encoding"),
+                             outputPath.toStdString(),
+                             muse::ui::IconCode::Code::TICK);
+    }
+
     return make_ok();
 }
 

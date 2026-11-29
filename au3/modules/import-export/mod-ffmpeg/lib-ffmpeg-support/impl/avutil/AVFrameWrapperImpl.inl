@@ -125,6 +125,12 @@ public:
       return {};
    }
 
+   void SetPresentationTimestamp(int64_t pts) noexcept override
+   {
+      if (mAVFrame != nullptr)
+         mAVFrame->pts = pts;
+   }
+
    int64_t GetPacketPresentationTimestamp() const noexcept override
    {
       if (mAVFrame != nullptr)
@@ -220,6 +226,12 @@ public:
          return mAVFrame->sample_rate;
 
       return {};
+   }
+
+   void SetSampleRate(int sampleRate) noexcept override
+   {
+      if (mAVFrame != nullptr)
+         mAVFrame->sample_rate = sampleRate;
    }
 
    const AVChannelLayoutWrapper* GetChannelLayout() const noexcept override
