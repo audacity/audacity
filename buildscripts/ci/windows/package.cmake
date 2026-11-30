@@ -205,10 +205,8 @@ if(PACK_TYPE STREQUAL "msi")
   message(STATUS "Finished MSI packing")
 endif()
 
-# Package file names, for the later CI steps (checksum, release), one per line:
-# the MSI when one is built, then the 7z; releases ship both.
+# Package file names for the later CI steps (checksum, release), one per line.
+file(WRITE "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARCHIVE_NAME}\n")
 if(PACK_TYPE STREQUAL "msi")
-  file(WRITE "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARTIFACT_NAME}\n${ARCHIVE_NAME}")
-else()
-  file(WRITE "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARTIFACT_NAME}")
+  file(APPEND "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARTIFACT_NAME}\n")
 endif()
