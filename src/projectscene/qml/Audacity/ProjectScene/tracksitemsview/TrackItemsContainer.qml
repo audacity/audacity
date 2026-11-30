@@ -224,11 +224,34 @@ Item {
     }
 
     SeparatorLine {
+        id: sepTop
+
+        // The separators always sit just inside the track's focus outline at a
+        // fixed position (they only move when the track is resized). Drawn above
+        // the track content so they stay visible.
+        z: 2
+
+        color: ui.theme.extra["track_separator_color"]
+        anchors.top: parent.top
+        // Touches the focus outline's top border (which extends above the track),
+        // mirroring how the bottom separator meets the bottom border.
+        anchors.topMargin: 0
+        anchors.leftMargin: trackFocusState.border.width
+        anchors.rightMargin: trackFocusState.border.width
+        thickness: 1
+    }
+
+    SeparatorLine {
         id: sep
 
-        color: "transparent"
+        z: 2
+
+        color: ui.theme.extra["track_separator_color"]
         anchors.bottom: parent.bottom
-        thickness: 2
+        anchors.bottomMargin: trackFocusState.border.width
+        anchors.leftMargin: trackFocusState.border.width
+        anchors.rightMargin: trackFocusState.border.width
+        thickness: 1
     }
 
     Connections {
