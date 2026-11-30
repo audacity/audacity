@@ -130,6 +130,8 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressoreffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressoreffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.h
