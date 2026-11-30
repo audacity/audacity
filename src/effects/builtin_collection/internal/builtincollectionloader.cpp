@@ -61,7 +61,7 @@
 #include "silencegen/silenceviewmodel.h"
 #include "slidingstretch/slidingstretcheffect.h"
 #include "slidingstretch/slidingstretchviewmodel.h"
-#include "slidingstretch/slidingstretchsettingmodel.h"
+#include "slidingstretch/slidingstretchsettingspecs.h"
 #include "noisegen/noisegenerator.h"
 #include "noisegen/noiseviewmodel.h"
 #include "noisereduction/noisereductioneffect.h"
@@ -206,7 +206,7 @@ void BuiltinCollectionLoader::init()
     regView(SilenceGenerator::Symbol, u"qrc:/silencegen/SilenceView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(SlidingStretchViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(SlidingStretchSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<SlidingStretchSettingSpecs>, "SlidingStretchSettingModelFactory");
     regView(SlidingStretchEffect::Symbol, u"qrc:/slidingstretch/SlidingStretchView.qml");
 
     qmlRegisterType<DynamicsTimeline>("Audacity.BuiltinEffectsCollection", 1, 0, "DynamicsTimeline");

@@ -40,7 +40,7 @@ BuiltinEffectBase {
             width: prv.cardWidth
             height: prv.shortCardHeight
             mode: "tempo"
-            tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "initialTempo")
+            tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "RatePercentChangeStart")
             viewModel: slidingStretch
             title: qsTrc("effects/slidingstretch", "Initial tempo change")
 
@@ -53,7 +53,7 @@ BuiltinEffectBase {
             width: prv.cardWidth
             height: prv.shortCardHeight
             mode: "tempo"
-            tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "finalTempo")
+            tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "RatePercentChangeEnd")
             viewModel: slidingStretch
             title: qsTrc("effects/slidingstretch", "Final tempo change")
 
@@ -66,8 +66,8 @@ BuiltinEffectBase {
             width: prv.cardWidth
             height: prv.tallCardHeight
             mode: "pitch"
-            pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "initialPitchSemitones")
-            pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "initialPitchPct")
+            pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchHalfStepsStart")
+            pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchPercentChangeStart")
             viewModel: slidingStretch
             title: qsTrc("effects/slidingstretch", "Initial pitch shift")
 
@@ -80,8 +80,8 @@ BuiltinEffectBase {
             width: prv.cardWidth
             height: prv.tallCardHeight
             mode: "pitch"
-            pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "finalPitchSemitones")
-            pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "finalPitchPct")
+            pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchHalfStepsEnd")
+            pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchPercentChangeEnd")
             viewModel: slidingStretch
             title: qsTrc("effects/slidingstretch", "Final pitch shift")
 
