@@ -41,15 +41,15 @@ BuiltinEffectBase {
         spacing: prv.columnSpacing
 
         Repeater {
-            model: ["Delay", "Decay"]
+            model: EchoSettingModelFactory.createModels(root, root.instanceId)
 
             delegate: ColumnLayout {
                 id: setting
 
-                required property string modelData
+                required property var modelData
                 required property int index
 
-                readonly property var settingModel: EchoSettingModelFactory.createModel(root, root.instanceId, modelData)
+                readonly property var settingModel: modelData
 
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1

@@ -47,7 +47,7 @@
 #include "basstreble/basstrebleeffect.h"
 #include "basstreble/basstrebleviewmodel.h"
 #include "echo/echoeffect.h"
-#include "echo/echosettingmodel.h"
+#include "echo/echosettingspecs.h"
 #include "phaser/phasereffect.h"
 #include "phaser/phasersettingmodel.h"
 #include "wahwah/wahwaheffect.h"
@@ -181,7 +181,7 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(BassTrebleViewModelFactory);
     regView(BassTrebleEffect::Symbol, u"qrc:/basstreble/BassTrebleView.qml");
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(EchoSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<EchoSettingSpecs>, "EchoSettingModelFactory");
     regView(EchoEffect::Symbol, u"qrc:/echo/EchoView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PhaserSettingModelFactory);

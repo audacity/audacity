@@ -115,8 +115,8 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/echo/echoeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/echo/echoeffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.h
