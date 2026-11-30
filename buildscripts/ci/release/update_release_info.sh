@@ -8,6 +8,10 @@
 #   GH_TOKEN           GitHub token that can read the release
 #   GITHUB_REPOSITORY  owner/repo of the release
 #   S3_KEY, S3_SECRET  credentials of the feed's bucket
+#   UPDATE_FEED_LATEST_RELEASE, UPDATE_FEED_ALL_RELEASE,
+#   UPDATE_FEED_LATEST_TESTING, UPDATE_FEED_ALL_TESTING
+#                      s3:// URLs of the feed files: the release offered to the
+#                      updater and the notes of the previous releases, per mode
 set -euo pipefail
 
 MODE="${MODE:-}"
@@ -17,6 +21,15 @@ case "${MODE}" in
   stable|testing) ;;
   *) echo "::error ::Mode must be stable or testing, not '${MODE}'"; exit 1 ;;
 esac
+
+# The feed files of the mode
+if [[ "${MODE}" == 'testing' ]]; then
+  latest="${UPDATE_FEED_LATEST_TESTING:?set the organisation variable}"
+  all="${UPDATE_FEED_ALL_TESTING:?set the organisation variable}"
+else
+  latest="${UPDATE_FEED_LATEST_RELEASE:?set the organisation variable}"
+  all="${UPDATE_FEED_ALL_RELEASE:?set the organisation variable}"
+fi
 
 if [[ -n "${TAG}" ]]; then
   # A draft is not visible to a read-only token, so "not found" means draft or wrong tag.
@@ -64,15 +77,6 @@ mv "${file}.tmp" "${file}"
 echo "assets: $(jq -r '[.assets[].name] | join(" ")' "${file}")"
 
 echo "::group::Push the release info to S3"
-feed='s3://audacity-updates/feed'
-if [[ "${MODE}" == 'testing' ]]; then
-  latest="${feed}/latest.test.json"
-  all="${feed}/all.test.json"
-else
-  latest="${feed}/latest.json"
-  all="${feed}/all.json"
-fi
-
 # The bucket rejects ACLs (public read comes from its policy); --s3_bucket is the S3 host
 s3_args=(--s3_key "${S3_KEY}" --s3_secret "${S3_SECRET}" --s3_bucket s3.amazonaws.com)
 push=(bash muse/buildscripts/ci/release/push_file_to_s3.sh --no_acl_public "${s3_args[@]}")
