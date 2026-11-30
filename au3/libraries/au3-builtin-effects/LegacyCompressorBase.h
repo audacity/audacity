@@ -98,16 +98,16 @@ protected:
         -40.0,
         -80.0,
         -20.0,
-        0.2
+        1
     };
     static constexpr EffectParameter Ratio {
-        &LegacyCompressorBase::mRatio, L"Ratio", 2.0, 1.1, 10.0, 10
+        &LegacyCompressorBase::mRatio, L"Ratio", 2.0, 1.1, 10.0, 0.1, 1
     };
     static constexpr EffectParameter AttackTime {
-        &LegacyCompressorBase::mAttackTime, L"AttackTime", 0.2, 0.1, 5.0, 100
+        &LegacyCompressorBase::mAttackTime, L"AttackTime", 0.2, 0.1, 5.0, 0.01, 2
     };
     static constexpr EffectParameter ReleaseTime {
-        &LegacyCompressorBase::mDecayTime, L"ReleaseTime", 1.0, 1.0, 30.0, 10
+        &LegacyCompressorBase::mDecayTime, L"ReleaseTime", 1.0, 1.0, 30.0, 0.1, 1
     };
     static constexpr EffectParameter Normalize {
         &LegacyCompressorBase::mNormalize, L"Normalize", true, false, true, 1
