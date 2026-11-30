@@ -105,8 +105,8 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.h

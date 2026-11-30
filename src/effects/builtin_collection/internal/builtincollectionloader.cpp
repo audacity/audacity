@@ -43,7 +43,7 @@
 #include "tonegen/chirpeffect.h"
 #include "tonegen/toneeffect.h"
 #include "reverb/reverbeffect.h"
-#include "reverb/reverbviewmodel.h"
+#include "reverb/reverbsettingspecs.h"
 #include "basstreble/basstrebleeffect.h"
 #include "basstreble/basstrebleviewmodel.h"
 #include "echo/echoeffect.h"
@@ -175,7 +175,7 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(ToneViewModelFactory);
     regView(ToneEffect::Symbol, u"qrc:/tonegen/ToneView.qml");
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(ReverbViewModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<ReverbSettingSpecs>, "ReverbSettingModelFactory");
     regView(ReverbEffect::Symbol, u"qrc:/reverb/ReverbView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(BassTrebleViewModelFactory);
