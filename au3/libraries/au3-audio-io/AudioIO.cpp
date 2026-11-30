@@ -3528,9 +3528,9 @@ int AudioIoCallback::CallbackDoSeek()
     mPlaybackSchedule.SetSequenceTime(time);
     mSeek = 0.0;
 
-    // Reset mixer positions and flush buffers for all sequences
+    // Reset mixer bounds and positions, and flush buffers, for all sequences.
     for (auto& mixer : mPlaybackMixers) {
-        mixer->Reposition(time, true);
+        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
     }
     for (auto& buffer : mPlaybackBuffers) {
         const auto toDiscard = buffer->AvailForGet();
