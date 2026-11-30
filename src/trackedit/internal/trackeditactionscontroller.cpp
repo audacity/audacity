@@ -1908,21 +1908,11 @@ muse::Ret TrackeditActionsController::setTrackRate(const Params& params)
 
 muse::Ret TrackeditActionsController::resampleTracksToRate(const Params& params)
 {
-    const TrackIdList tracks = selectionController()->selectedTracks();
-    if (tracks.empty()) {
-        return make_ret(Ret::Code::NotSupported);
-    }
-
     if (!params.contains(TRACKEDIT_RATE_PARAM)) {
         return make_ret(Ret::Code::BadArgs);
     }
 
-    const int rate = params.at(TRACKEDIT_RATE_PARAM).toInt();
-    if (rate <= 0) {
-        return make_ret(Ret::Code::BadArgs);
-    }
-
-    return Ret(trackeditInteraction()->resampleTracks(tracks, rate));
+    return resampleSelectedTracks(params.at(TRACKEDIT_RATE_PARAM).toInt());
 }
 
 muse::Ret TrackeditActionsController::toggleGlobalSpectrogramView()
@@ -2054,12 +2044,21 @@ muse::Ret TrackeditActionsController::resampleTracks()
         return rv.ret;
     }
 
-    const int customRate = rv.val.toInt();
-    if (customRate <= 0) {
+    return resampleSelectedTracks(rv.val.toInt());
+}
+
+muse::Ret TrackeditActionsController::resampleSelectedTracks(int rate)
+{
+    const TrackIdList tracks = selectionController()->selectedTracks();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    if (rate <= 0) {
         return make_ret(Ret::Code::BadArgs);
     }
 
-    return Ret(trackeditInteraction()->resampleTracks(selectedTracks, customRate));
+    return Ret(trackeditInteraction()->resampleTracks(tracks, rate));
 }
 
 muse::Ret TrackeditActionsController::mixAndRender(bool toNewTrack)
