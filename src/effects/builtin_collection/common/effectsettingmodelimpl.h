@@ -27,21 +27,8 @@ public:
 
     using LabelMap = std::unordered_map<QString /*param ID*/, Labels>;
 
-    struct Setting {
-        const QString title;
-        const QString unit;
-        const SettingAccess<SettingsType> access;
-    };
-
-    using SettingMap = std::unordered_map<QString /*param ID*/, Setting>;
-
-    //! For settings that are all doubles
     EffectSettingModelImpl(QObject* parent, int instanceId, LabelMap labelMap, ParamGetter<EffectType> getter)
         : BuiltinEffectSettingModel{parent, instanceId}, m_labelMap{std::move(labelMap)}, m_getter{std::move(getter)} {}
-
-    //! For settings of any numeric type
-    EffectSettingModelImpl(QObject* parent, int instanceId, const SettingMap& settingMap)
-        : BuiltinEffectSettingModel{parent, instanceId}, m_labelMap{labelMap(settingMap)}, m_accessMap{accessMap(settingMap)} {}
 
     double value() const final override
     {
@@ -88,40 +75,12 @@ public:
     }
 
 private:
-    using AccessMap = std::unordered_map<QString /*param ID*/, SettingAccess<SettingsType> >;
-
-    static LabelMap labelMap(const SettingMap& settingMap)
-    {
-        LabelMap labels;
-        for (const auto& [paramId, setting] : settingMap) {
-            labels.emplace(paramId, Labels { setting.title, setting.unit });
-        }
-        return labels;
-    }
-
-    static AccessMap accessMap(const SettingMap& settingMap)
-    {
-        AccessMap accesses;
-        for (const auto& [paramId, setting] : settingMap) {
-            accesses.emplace(paramId, setting.access);
-        }
-        return accesses;
-    }
-
     SettingAccess<SettingsType> access() const
     {
-        if (m_getter) {
-            return makeSettingAccess(m_getter(effect<EffectType>()));
-        }
-        const auto it = m_accessMap.find(m_paramId);
-        IF_ASSERT_FAILED(it != m_accessMap.end()) {
-            return { [](const SettingsType&) { return 0.0; }, [](SettingsType&, double) {} };
-        }
-        return it->second;
+        return makeSettingAccess(m_getter(effect<EffectType>()));
     }
 
     const LabelMap m_labelMap;
     const ParamGetter<EffectType> m_getter;
-    const AccessMap m_accessMap;
 };
 }
