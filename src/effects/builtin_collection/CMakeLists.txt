@@ -57,8 +57,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressoreffect.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitereffect.cpp

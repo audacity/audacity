@@ -34,7 +34,7 @@
 #include "dynamics/timeline/dynamicsplaystatemodel.h"
 #include "dynamics/compressor/compressoreffect.h"
 #include "dynamics/compressor/compressorviewmodel.h"
-#include "dynamics/compressor/compressorsettingmodel.h"
+#include "dynamics/compressor/compressorsettingspecs.h"
 #include "dynamics/limiter/limitereffect.h"
 #include "dynamics/limiter/limiterviewmodel.h"
 #include "dynamics/limiter/limitersettingmodel.h"
@@ -152,7 +152,7 @@ void BuiltinCollectionLoader::init()
     regView(ClickRemovalEffect::Symbol, u"qrc:/clickremoval/ClickRemovalView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(CompressorViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(CompressorSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<CompressorSettingSpecs>, "CompressorSettingModelFactory");
     regView(CompressorEffect::Symbol, u"qrc:/dynamics/compressor/CompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LimiterViewModelFactory);
