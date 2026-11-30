@@ -21,6 +21,10 @@ on:
     inputs:
       mode:
         description: 'Mode: stable, or testing (alpha, beta, rc)'
+        type: choice
+        options:
+          - testing
+          - stable
         required: true
         default: 'testing'
       tag:
