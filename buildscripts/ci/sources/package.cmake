@@ -30,41 +30,28 @@ file(MAKE_DIRECTORY "${SOURCES_DIR}")
 execute_process(
     COMMAND git ls-files --recurse-submodules
     OUTPUT_FILE "${STAGING_DIR}/files.txt"
-    RESULT_VARIABLE rc
+    COMMAND_ERROR_IS_FATAL ANY
 )
-if (NOT rc EQUAL 0)
-    message(FATAL_ERROR "git ls-files failed (exit ${rc})")
-endif()
 execute_process(
     COMMAND rsync --archive --files-from=${STAGING_DIR}/files.txt . ${SOURCES_DIR}
-    RESULT_VARIABLE rc
+    COMMAND_ERROR_IS_FATAL ANY
 )
-if (NOT rc EQUAL 0)
-    message(FATAL_ERROR "rsync failed (exit ${rc})")
-endif()
 
 # The dependency sources, for a build without network
 execute_process(
     COMMAND ${CMAKE_COMMAND}
         -DEXTDEPS_CACHE=${ROOT_DIR}/${SOURCES_DIR}/offline-deps
         -P ${ROOT_DIR}/buildscripts/cmake/PrepareDepsSources.cmake
-    RESULT_VARIABLE rc
+    COMMAND_ERROR_IS_FATAL ANY
 )
-if (NOT rc EQUAL 0)
-    message(FATAL_ERROR "PrepareDepsSources.cmake failed (exit ${rc})")
-endif()
 
 # The note of the snapshot
 execute_process(
     COMMAND git rev-parse HEAD
     OUTPUT_VARIABLE COMMIT
     OUTPUT_STRIP_TRAILING_WHITESPACE
-    RESULT_VARIABLE rc
+    COMMAND_ERROR_IS_FATAL ANY
 )
-string(LENGTH "${COMMIT}" COMMIT_LENGTH)
-if (NOT rc EQUAL 0 OR NOT COMMIT MATCHES "^[0-9a-f]+$" OR NOT COMMIT_LENGTH EQUAL 40) # CMake regexes have no {40}
-    message(FATAL_ERROR "git rev-parse HEAD failed (exit ${rc}): '${COMMIT}'")
-endif()
 string(SUBSTRING "${COMMIT}" 0 12 COMMIT_SHORT)
 set(VERSION "${MUSE_APP_VERSION}")
 if (MUSE_APP_VERSION_LABEL)
@@ -92,11 +79,8 @@ set(ENV{XZ_OPT} "-T0")
 execute_process(
     COMMAND tar --create --xz --file ${ROOT_DIR}/${ARTIFACTS_DIR}/${ARCHIVE_NAME} ${TOP_DIR}
     WORKING_DIRECTORY ${STAGING_DIR}
-    RESULT_VARIABLE rc
+    COMMAND_ERROR_IS_FATAL ANY
 )
-if (NOT rc EQUAL 0)
-    message(FATAL_ERROR "tar failed (exit ${rc})")
-endif()
 file(REMOVE_RECURSE "${STAGING_DIR}")
 
 # Package file name, for the later CI steps (checksum, release)
