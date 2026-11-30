@@ -1,17 +1,20 @@
 name: '[AU4] Update: Release Info'
 run-name: "[AU4] Update: Release Info (${{ inputs.mode }}${{ inputs.tag && format(', {0}', inputs.tag) || '' }})"
 
-# Update the in-app updater feed on updates.audacityteam.org from a published
-# GitHub release, with the framework's release scripts (muse/buildscripts/ci/release,
-# shared with MuseScore):
-#   feed/latest.json       the release offered to users, mode stable
-#   feed/latest.test.json  the same for the test channel, mode testing
-#   feed/all.json, feed/all.test.json  the notes of the previous releases
+# Publish a GitHub release to the in-app updater feed (using the framework's release scripts).
 #
-# The release must be published: the GitHub API returns no draft by tag.
-# au4_deploy.yml calls this after creating the draft release: publish the
-# release, then approve. Run it by hand to redo a feed. Either way the job
-# waits for the production gate: the feed is what every user's updater reads.
+# Modes:
+# - "stable" serves every user
+# - "testing" only serves the test channel
+#
+# IMPORTANT: the GitHub release must be published, not a draft, and have release notes.
+#
+# This workflow is called by au4_deploy.yml after creating the draft release:
+# publish the release, then approve the gate.
+#
+# You can always run this workflow by hand to redo a feed.
+#
+# Either way the job waits for the "production" environment gate.
 
 on:
   workflow_dispatch:
