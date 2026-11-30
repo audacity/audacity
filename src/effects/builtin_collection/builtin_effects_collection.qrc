@@ -45,6 +45,7 @@
         <file>echo/EchoView.qml</file>
         <file>phaser/PhaserView.qml</file>
         <file>wahwah/WahWahView.qml</file>
+        <file>legacycompressor/LegacyCompressorView.qml</file>
         <file>paulstretch/PaulstretchView.qml</file>
         <file>noisegen/NoiseView.qml</file>
         <file>noisereduction/NoiseReductionSlider.qml</file>

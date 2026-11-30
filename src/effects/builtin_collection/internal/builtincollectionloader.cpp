@@ -197,6 +197,7 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LegacyCompressorViewModelFactory);
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LegacyCompressorSettingSpecs>,
                                                 "LegacyCompressorSettingModelFactory");
+    regView(LegacyCompressorEffect::Symbol, u"qrc:/legacycompressor/LegacyCompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
