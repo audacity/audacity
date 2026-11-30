@@ -574,6 +574,22 @@ const std::vector<CommandInfo> commandInfos = {
         Availability::Internal | Availability::API
     },
     CommandInfo{
+        TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Resample track"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Resample the selected tracks to a new sample rate"),
+        InputSchema({
+                { TRACKEDIT_RATE_PARAM, Arg(DataType::Int,
+                                            //: Command parameter label: shown in the command parameters dialog and in the macro step summary
+                                            TranslatableString("command_param", "Sample rate in Hz"),
+                                            TranslatableString("command_param", "Sample rate in Hz"),
+                                            Presence::Required, std::nullopt, Val(1)) },
+            }),
+        Decoration(),
+        Availability::Internal | Availability::API
+    },
+    CommandInfo{
         TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Toggle spectral view"),

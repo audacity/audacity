@@ -176,6 +176,7 @@ private:
     muse::Ret setTrackColor(const muse::rcommand::Params& params);
     muse::Ret setTrackFormat(const muse::rcommand::Params& params);
     muse::Ret setTrackRate(const muse::rcommand::Params& params);
+    muse::Ret resampleTracksToRate(const muse::rcommand::Params& params);
 
     muse::Ret toggleGlobalSpectrogramView();
     muse::Ret changeTrackView(const TrackId& trackId, TrackViewType trackView);

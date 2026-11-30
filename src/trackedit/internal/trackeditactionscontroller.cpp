@@ -244,6 +244,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, [this](const Params& params) { return setTrackColor(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, [this](const Params& params) { return setTrackFormat(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_COMMAND, [this](const Params& params) { return setTrackRate(params); });
+    cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND, [this](const Params& params) { return resampleTracksToRate(params); });
 
     cd->onRequest(this, TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, [this]() { return toggleGlobalSpectrogramView(); });
     cd->onRequest(this, TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND, applyToTrack([this](const TrackId& trackId) {
@@ -1903,6 +1904,25 @@ muse::Ret TrackeditActionsController::setTrackRate(const Params& params)
     const int rate = params.at(TRACKEDIT_RATE_PARAM).toInt();
     const bool changed = trackeditInteraction()->changeTracksRate(tracks, rate);
     return Ret(changed);
+}
+
+muse::Ret TrackeditActionsController::resampleTracksToRate(const Params& params)
+{
+    const TrackIdList tracks = selectionController()->selectedTracks();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    if (!params.contains(TRACKEDIT_RATE_PARAM)) {
+        return make_ret(Ret::Code::BadArgs);
+    }
+
+    const int rate = params.at(TRACKEDIT_RATE_PARAM).toInt();
+    if (rate <= 0) {
+        return make_ret(Ret::Code::BadArgs);
+    }
+
+    return Ret(trackeditInteraction()->resampleTracks(tracks, rate));
 }
 
 muse::Ret TrackeditActionsController::toggleGlobalSpectrogramView()
