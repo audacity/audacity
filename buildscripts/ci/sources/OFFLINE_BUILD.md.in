@@ -1,0 +1,14 @@
+# Audacity @VERSION@ source snapshot
+
+This source tree was created from audacity/audacity commit `@COMMIT@`.
+
+Dependency source archives and source-delivery repositories are in `offline-deps/downloads`.
+
+To build using the bundled dependency source cache:
+
+```sh
+export EXTDEPS_CACHE="$PWD/offline-deps"
+cmake -S . -B build -DEXTDEPS_CACHE="$EXTDEPS_CACHE" # add the normal build options for your platform
+```
+
+Snapshot revision: @COMMIT_SHORT@

@@ -57,21 +57,7 @@ set(VERSION "${MUSE_APP_VERSION}")
 if (MUSE_APP_VERSION_LABEL)
     string(APPEND VERSION "-${MUSE_APP_VERSION_LABEL}")
 endif()
-file(WRITE "${SOURCES_DIR}/OFFLINE_BUILD.md" "# Audacity ${VERSION} source snapshot
-
-This source tree was created from audacity/audacity commit `${COMMIT}`.
-
-Dependency source archives and source-delivery repositories are in `offline-deps/downloads`.
-
-To build using the bundled dependency source cache:
-
-```sh
-export EXTDEPS_CACHE=\"$PWD/offline-deps\"
-cmake -S . -B build -DEXTDEPS_CACHE=\"$EXTDEPS_CACHE\" # add the normal build options for your platform
-```
-
-Snapshot revision: ${COMMIT_SHORT}
-")
+configure_file("${CMAKE_CURRENT_LIST_DIR}/OFFLINE_BUILD.md.in" "${SOURCES_DIR}/OFFLINE_BUILD.md" @ONLY)
 
 # The archive
 message(STATUS "Compressing ${ARCHIVE_NAME}...")
