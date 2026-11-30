@@ -24,9 +24,8 @@ void GridLines::paint(QPainter* painter)
     const qreal h = height();
     QPen pen = painter->pen();
     pen.setWidth(2);
-    QColor beatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    beatStrokeColor.setAlpha(static_cast<int>(0.1 * 256));
-    pen.setColor(beatStrokeColor);
+    const QColor borderColor = uiconfiguration()->currentTheme().extra.value("timeline_gridline_major_color").value<QColor>();
+    pen.setColor(borderColor);
     painter->setPen(pen);
     painter->drawLine(QLineF(0, 0, 0, h));
 
@@ -69,10 +68,8 @@ void GridLines::setTimelineRuler(TimelineRuler* newTimelineRuler)
 void GridLines::drawGridLines(QPainter* painter)
 {
     const qreal h = height();
-    QColor beatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    beatStrokeColor.setAlpha(static_cast<int>(0.06 * 256));
-    QColor majorBeatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    majorBeatStrokeColor.setAlpha(static_cast<int>(0.1 * 256));
+    const QColor beatStrokeColor = uiconfiguration()->currentTheme().extra.value("timeline_gridline_minor_color").value<QColor>();
+    const QColor majorBeatStrokeColor = uiconfiguration()->currentTheme().extra.value("timeline_gridline_major_color").value<QColor>();
 
     QPen pen = painter->pen();
     pen.setWidth(1);
