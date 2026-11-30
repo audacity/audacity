@@ -37,7 +37,7 @@
 #include "dynamics/compressor/compressorsettingspecs.h"
 #include "dynamics/limiter/limitereffect.h"
 #include "dynamics/limiter/limiterviewmodel.h"
-#include "dynamics/limiter/limitersettingmodel.h"
+#include "dynamics/limiter/limitersettingspecs.h"
 #include "normalize/normalizeeffect.h"
 #include "normalize/normalizeviewmodel.h"
 #include "tonegen/chirpeffect.h"
@@ -156,7 +156,7 @@ void BuiltinCollectionLoader::init()
     regView(CompressorEffect::Symbol, u"qrc:/dynamics/compressor/CompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LimiterViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LimiterSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LimiterSettingSpecs>, "LimiterSettingModelFactory");
     regView(LimiterEffect::Symbol, u"qrc:/dynamics/limiter/LimiterView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(NormalizeViewModelFactory);
