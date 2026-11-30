@@ -64,4 +64,8 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         S3_KEY: ${{ secrets.AU_S3_KEY }}
         S3_SECRET: ${{ secrets.AU_S3_SECRET }}
+        UPDATE_FEED_LATEST_RELEASE: ${{ vars.UPDATE_FEED_LATEST_RELEASE }}
+        UPDATE_FEED_ALL_RELEASE: ${{ vars.UPDATE_FEED_ALL_RELEASE }}
+        UPDATE_FEED_LATEST_TESTING: ${{ vars.UPDATE_FEED_LATEST_TESTING }}
+        UPDATE_FEED_ALL_TESTING: ${{ vars.UPDATE_FEED_ALL_TESTING }}
       run: bash buildscripts/ci/release/update_release_info.sh
