@@ -54,6 +54,7 @@
 #include "wahwah/wahwahsettingspecs.h"
 #include "legacycompressor/legacycompressoreffect.h"
 #include "legacycompressor/legacycompressorsettingspecs.h"
+#include "legacycompressor/legacycompressorviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -193,6 +194,7 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<WahWahSettingSpecs>, "WahWahSettingModelFactory");
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
 
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LegacyCompressorViewModelFactory);
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LegacyCompressorSettingSpecs>,
                                                 "LegacyCompressorSettingModelFactory");
 

@@ -6,6 +6,8 @@ GridPlot {
     id: root
 
     property alias model: painter.model
+    property int min: -36
+    property int step: 6
 
     function requestPaint() {
         painter.requestPaint()
@@ -14,16 +16,14 @@ GridPlot {
     QtObject {
         id: prv
 
-        readonly property int min: -36
         readonly property int max: 0
-        readonly property int step: 6
         readonly property var ticks: (function () {
                 const result = []
-                const span = prv.max - prv.min
-                for (let i = prv.min; i <= prv.max; i += prv.step) {
+                const span = prv.max - root.min
+                for (let i = root.min; i <= prv.max; i += root.step) {
                     result.push({
                         label: String(i),
-                        position: (i - prv.min) / span
+                        position: (i - root.min) / span
                     })
                 }
                 return result
@@ -36,7 +36,7 @@ GridPlot {
     CompressionCurvePainter {
         id: painter
         anchors.fill: parent
-        min: -36
-        max: 0
+        min: root.min
+        max: prv.max
     }
 }
