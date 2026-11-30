@@ -58,8 +58,8 @@ on:
         default: ''
 
 concurrency:
-  # When called by another workflow, github.workflow is the caller's name: a '[AU4] Build: All'
-  # run and a direct run of this workflow on the same ref must not cancel each other.
+  # A newer run on the same ref cancels the one in progress. Keyed by the calling
+  # workflow too, so a '[AU4] Build: All' run and a direct run do not cancel each other.
   group: ${{ github.workflow }}-au4_build_linux-${{ github.ref }}-${{ github.event.issue.number }}
   cancel-in-progress: true
 
