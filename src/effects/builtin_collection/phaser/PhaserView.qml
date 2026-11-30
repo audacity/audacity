@@ -17,7 +17,7 @@ BuiltinEffectBase {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
-    builtinEffectModel: PhaserViewModelFactory.createModel(root, root.instanceId)
+    builtinEffectModel: BuiltinEffectModelFactory.createModel(root, root.instanceId)
     numNavigationPanels: 2
 
     property NavigationPanel mainNavigationPanel: NavigationPanel {

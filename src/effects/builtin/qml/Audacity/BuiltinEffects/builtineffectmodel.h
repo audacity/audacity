@@ -21,7 +21,7 @@ class BuiltinEffectModel : public AbstractEffectViewModel, public BuiltinEffectI
 {
     Q_OBJECT
     QML_ELEMENT;
-    QML_UNCREATABLE("Not creatable abstract type");
+    QML_UNCREATABLE("Created by BuiltinEffectModelFactory");
 
     Q_PROPERTY(QString effectId READ effectId NOTIFY effectIdChanged FINAL)
     Q_PROPERTY(bool usesPresets READ usesPresets CONSTANT FINAL)
@@ -43,12 +43,16 @@ signals:
     void effectIdChanged();
 
 protected:
-    virtual void doReload() = 0;
+    virtual void doReload() {}
     virtual void doUpdateSettings() {}
 
 private:
     void doInit() override;
     void doStartPreview() override;
     void doStopPreview() override;
+};
+
+class BuiltinEffectModelFactory : public EffectViewModelFactory<BuiltinEffectModel>
+{
 };
 }

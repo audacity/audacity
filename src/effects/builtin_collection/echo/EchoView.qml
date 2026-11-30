@@ -25,7 +25,7 @@ BuiltinEffectBase {
         readonly property real focusBorderSpace: ui.theme.navCtrlBorderWidth
     }
 
-    builtinEffectModel: EchoViewModelFactory.createModel(root, root.instanceId)
+    builtinEffectModel: BuiltinEffectModelFactory.createModel(root, root.instanceId)
     property NavigationPanel echoNavigationPanel: NavigationPanel {
         name: "EchoControls"
         enabled: root.enabled && root.visible

@@ -116,22 +116,16 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/echo/echoeffect.h
     ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/echo/echoviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/echo/echoviewmodel.h
 
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.h
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/phaser/phaserviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/phaser/phaserviewmodel.h
 
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.h
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahviewmodel.h
 
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.h
