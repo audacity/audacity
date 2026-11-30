@@ -14,10 +14,23 @@ set(ARTIFACTS_DIR "build.artifacts")
 set(STAGING_DIR "build.sources")
 
 get_filename_component(ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
-include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../common/package_name.cmake)
 include(${ROOT_DIR}/version.cmake)
 
-audacity_package_name(ARCHIVE_NAME sources "" tar.xz)
+set(VERSION "${MUSE_APP_VERSION}")
+if (MUSE_APP_VERSION_LABEL)
+    string(APPEND VERSION "-${MUSE_APP_VERSION_LABEL}")
+endif()
+
+# No os and no arch in the name, unlike the binary packages of audacity_package_name()
+muse_package_name(ARCHIVE_NAME
+    APP audacity
+    VERSION "${VERSION}"
+    EXT tar.xz
+    PATTERN "{app}-sources-{version}.{ext}"
+    NIGHTLY_PATTERN "{app}-nightly-sources-{version}.{build}.{ext}"
+    ARTIFACTS_DIR "${ARTIFACTS_DIR}"
+)
 string(REGEX REPLACE "\\.tar\\.xz$" "" TOP_DIR "${ARCHIVE_NAME}")
 string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # audacity-<version>, audacity-nightly-<version>.<build>
 message(STATUS "Packaging the sources as ${ARCHIVE_NAME}, top directory ${TOP_DIR}")
@@ -53,10 +66,6 @@ execute_process(
     COMMAND_ERROR_IS_FATAL ANY
 )
 string(SUBSTRING "${COMMIT}" 0 12 COMMIT_SHORT)
-set(VERSION "${MUSE_APP_VERSION}")
-if (MUSE_APP_VERSION_LABEL)
-    string(APPEND VERSION "-${MUSE_APP_VERSION_LABEL}")
-endif()
 configure_file("${CMAKE_CURRENT_LIST_DIR}/OFFLINE_BUILD.md.in" "${SOURCES_DIR}/OFFLINE_BUILD.md" @ONLY)
 
 # The archive
