@@ -1,7 +1,7 @@
 
 # Package the sources: the tracked files of the repository and its submodules
 # with the dependency sources of an offline build, in the layout of the
-# audacity-sources-4.0.2.tar.xz release asset:
+# audacity-sources-<version>.tar.xz release asset:
 #
 #   audacity-<version>/              every tracked file, no .git
 #   audacity-<version>/offline-deps/ PrepareDepsSources.cmake's cache, crashpad left out
@@ -19,7 +19,7 @@ include(${ROOT_DIR}/version.cmake)
 
 audacity_package_name(ARCHIVE_NAME sources "" tar.xz)
 string(REGEX REPLACE "\\.tar\\.xz$" "" TOP_DIR "${ARCHIVE_NAME}")
-string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # audacity-4.0.2, audacity-nightly-4.0.2.260831071
+string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # audacity-<version>, audacity-nightly-<version>.<build>
 message(STATUS "Packaging the sources as ${ARCHIVE_NAME}, top directory ${TOP_DIR}")
 
 set(SOURCES_DIR "${STAGING_DIR}/${TOP_DIR}")
@@ -55,7 +55,7 @@ if (NOT rc EQUAL 0)
     message(FATAL_ERROR "PrepareDepsSources.cmake failed (exit ${rc})")
 endif()
 
-# The note of the snapshot, OFFLINE_BUILD.md as in the 4.0.2 archive
+# The note of the snapshot
 execute_process(
     COMMAND git rev-parse HEAD
     OUTPUT_VARIABLE COMMIT
