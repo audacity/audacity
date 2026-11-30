@@ -62,7 +62,7 @@
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="220"/>
         <source>Repeat %1</source>
-        <translation type="unfinished"/>
+        <translation>Vòng lặp %1</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="291"/>
@@ -715,7 +715,7 @@ Sau khi khôi phục, bạn hãy lưu lại thêm một lần nữa để đảm
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="157"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Thoát Audacity</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="176"/>
@@ -3651,7 +3651,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="207"/>
         <source>Custom FFmpeg options</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Tùy chọn FFmpeg tùy biến</translation>
+        <translation>Tùy chọn FFmpeg Tùy biến</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="217"/>
@@ -3873,7 +3873,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="333"/>
         <source>Move realtime effect up</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Di chuyển hiệu ứng thời gian thực lên trên</translation>
+        <translation>Di chuyển Hiệu ứng Thời gian thực Lên Trên</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="342"/>
@@ -4241,7 +4241,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="203"/>
         <source>New mono track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Tạo track mono mới</translation>
+        <translation>Tạo Track Đơn Mới</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="212"/>
@@ -4278,7 +4278,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="257"/>
         <source>Move track to top</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Di chuyển track lên phía đầu</translation>
+        <translation>Di chuyển Track Lên Trên</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="266"/>
@@ -4494,7 +4494,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="626"/>
         <source>Move item up</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Di chuyển mục lên trên</translation>
+        <translation>Di chuyển Mục Lên trên</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="636"/>
@@ -4518,7 +4518,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="666"/>
         <source>Reduce item left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Thu gọn mục bên trái</translation>
+        <translation>Thu gọn Mục Bên Trái</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="676"/>
@@ -4542,7 +4542,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="714"/>
         <source>Delete</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Xóa bỏ</translation>
+        <translation>Xóa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="759"/>
@@ -4626,7 +4626,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="889"/>
         <source>Next panel</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Bảng tiếp theo</translation>
+        <translation>Bảng Tiếp theo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="899"/>
@@ -4638,7 +4638,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="909"/>
         <source>First track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Track đầu tiên</translation>
+        <translation>Track Đầu tiên</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="919"/>
@@ -5013,7 +5013,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="137"/>
         <source>Open cloud audio file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Mở tệp audio đám mây</translation>
+        <translation>Mở tệp Audio Đám mây</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="149"/>
@@ -5668,7 +5668,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="232"/>
         <source>Duplicate track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Nhân đôi track</translation>
+        <translation>Nhân đôi Track</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="241"/>
@@ -5698,7 +5698,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="277"/>
         <source>Swap stereo channels</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Hoán đổi kênh stereo</translation>
+        <translation>Hoán đổi Kênh Nổi</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="286"/>
@@ -5722,13 +5722,13 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="314"/>
         <source>Make stereo track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Tạo stereo track</translation>
+        <translation>Tạo Track Nổi</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="323"/>
         <source>Resample track…</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Lấy mẫu lại track</translation>
+        <translation>Lấy mẫu lại Track</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="333"/>
@@ -5896,7 +5896,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="608"/>
         <source>Move item left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Di chuyển mục về phía bên trái</translation>
+        <translation>Di chuyển Mục về Bên Trái</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="618"/>
@@ -5926,7 +5926,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="658"/>
         <source>Extend item right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Mở rộng mục bên phải</translation>
+        <translation>Mở rộng Mục Bên Phải</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="668"/>
@@ -5998,7 +5998,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="818"/>
         <source>Cut and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cắt để lại khoảng cách</translation>
+        <translation>Cắt và Để Khoảng cách</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="827"/>
@@ -6076,7 +6076,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="941"/>
         <source>Below item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Mục bên dưới</translation>
+        <translation>Mục Dưới</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="951"/>
@@ -6100,7 +6100,7 @@ Hãy thử đặt lại bất kỳ đoạn clip bị kéo dài nào hoặc trộ
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="981"/>
         <source>Multi track selection previous</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Chọn nhiều track trước đó</translation>
+        <translation>Chọn Nhiều track Trước đó</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="991"/>
@@ -15358,7 +15358,7 @@ Ngoài ra, Mastering MuseScore còn có một cộng đồng nhạc sĩ hỗ tr�
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="405"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="159"/>
         <source>Delete</source>
-        <translation>Xóa bỏ</translation>
+        <translation>Xóa</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="412"/>
@@ -17579,7 +17579,7 @@ Nó sẽ không được tải.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="208"/>
         <source>Tracks</source>
-        <translation>Các track</translation>
+        <translation>Các Track</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="211"/>
@@ -19161,8 +19161,8 @@ Bạn cần phiên bản Audacity đó để khôi phục dự án.</translation
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="218"/>
         <source>The project was not saved because the selected project is open in another window.
 Please try again and select an original name.</source>
-        <translation>Dự án này sẽ không được lưu vì dự án được lựa chọn đang mở ở một cửa sổ khác.
-Hãy thử lại và đặt một cái tên không bị trùng.</translation>
+        <translation>Không lưu Dự án vì Tồn tại Cửa sổ Khác Đang Mở Dự án.
+Hãy Thử lại và Đặt Tên Khác Không Trùng.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="504"/>
@@ -20053,7 +20053,7 @@ Vui lòng kết nối thiết bị đầu vào và quét lại.</translation>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="417"/>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="430"/>
         <source>Duration</source>
-        <translation>Duration - Độ dài</translation>
+        <translation>Thời lượng</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="170"/>
@@ -20115,7 +20115,7 @@ Vui lòng kết nối thiết bị đầu vào và quét lại.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="524"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Thoát Audacity</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="563"/>
