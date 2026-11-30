@@ -1417,7 +1417,6 @@ void WaveTrack::ClearAndPasteAtSameTempo(
     const auto srcStartTime = SnapToSample(src.GetStartTime());
     const auto srcEndTime = SnapToSample(src.GetEndTime());
     const double dur = std::min(t1 - t0, srcEndTime);
-    const auto joinEnds = merge && std::abs((srcEndTime - srcStartTime) - dur) < LongSamplesToTime(1);
 
     // If duration is 0, then it's just a plain paste
     if (dur == 0.0) {
@@ -1489,6 +1488,9 @@ void WaveTrack::ClearAndPasteAtSameTempo(
         }
     }
 
+    const auto mergeLeft = merge && std::all_of(splits.begin(), splits.end(), [t0](const auto& split) { return split.time != t0; });
+    const auto mergeRight = merge && std::all_of(splits.begin(), splits.end(), [t1](const auto& split) { return split.time != t1; });
+
     const auto tolerance = 2.0 / track.GetRate();
 
     // Removes the fades from the track until the end
@@ -1513,12 +1515,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
     // And paste in the new data
     track.PasteWaveTrackAtSameTempo(t0, src, merge, moveClips);
 
-    // First, merge the new clip(s) in with the existing clips
-    if (merge && splits.size() > 0) {
-        {
-            // Now t1 represents the absolute end of the pasted data.
-            t1 = t0 + srcEndTime;
+    const auto warpedT1 = t0 + srcEndTime;
 
+    // First, merge the new clip(s) in with the existing clips
+    // Splits that were there before the operation are not ours to merge.
+    if (merge && splits.size() > 0) {
+        if (mergeRight) {
             // Get a sorted array of the clips
             auto clips = track.SortedIntervalArray();
 
@@ -1528,10 +1530,9 @@ void WaveTrack::ClearAndPasteAtSameTempo(
             for (const auto clip : clips) {
                 // Merge this clip and the previous clip if the end time
                 // falls within it and this isn't the first clip in the track.
-                if (fabs(t1 - clip->GetPlayStartTime()) < tolerance) {
+                if (fabs(warpedT1 - clip->GetPlayStartTime()) < tolerance) {
                     if (prev && clip->HasEqualPitchAndSpeed(*prev)) {
-                        track.MergeClips(
-                            track.GetClipIndex(*prev), track.GetClipIndex(*clip));
+                        track.MergeClips(track.GetClipIndex(*prev), track.GetClipIndex(*clip));
                     }
                     break;
                 }
@@ -1539,7 +1540,7 @@ void WaveTrack::ClearAndPasteAtSameTempo(
             }
         }
 
-        {
+        if (mergeLeft) {
             // Refill the array since clips have changed.
             auto clips = track.SortedIntervalArray();
 
@@ -1552,8 +1553,7 @@ void WaveTrack::ClearAndPasteAtSameTempo(
                     // prev ends.
                     // use Weak-guarantee
                     if (clip->HasEqualPitchAndSpeed(*prev)) {
-                        track.MergeClips(
-                            track.GetClipIndex(*prev), track.GetClipIndex(*clip));
+                        track.MergeClips(track.GetClipIndex(*prev), track.GetClipIndex(*clip));
                     }
                     break;
                 }
@@ -1665,10 +1665,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
         }
     }
 
-    if (joinEnds) {
-        const auto delta = LongSamplesToTime(1);
+    const auto delta = LongSamplesToTime(1);
+    if (mergeLeft) {
         track.Join(t0 - delta, t0 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
-        track.Join(t1 - delta, t1 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
+    }
+    if (mergeRight) {
+        track.Join(warpedT1 - delta, warpedT1 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
     }
 
     edgeFades.Restore(track, newTime);
