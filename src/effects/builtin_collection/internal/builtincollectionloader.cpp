@@ -49,9 +49,9 @@
 #include "echo/echoeffect.h"
 #include "echo/echosettingspecs.h"
 #include "phaser/phasereffect.h"
-#include "phaser/phasersettingmodel.h"
+#include "phaser/phasersettingspecs.h"
 #include "wahwah/wahwaheffect.h"
-#include "wahwah/wahwahsettingmodel.h"
+#include "wahwah/wahwahsettingspecs.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -184,10 +184,10 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<EchoSettingSpecs>, "EchoSettingModelFactory");
     regView(EchoEffect::Symbol, u"qrc:/echo/EchoView.qml");
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PhaserSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<PhaserSettingSpecs>, "PhaserSettingModelFactory");
     regView(PhaserEffect::Symbol, u"qrc:/phaser/PhaserView.qml");
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(WahWahSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<WahWahSettingSpecs>, "WahWahSettingModelFactory");
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);

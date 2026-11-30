@@ -120,13 +120,13 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.h
