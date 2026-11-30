@@ -4,7 +4,7 @@
 # audacity-sources-<version>.tar.xz release asset:
 #
 #   audacity-<version>/              every tracked file, no .git
-#   audacity-<version>/offline-deps/ PrepareDepsSources.cmake's cache, crashpad left out
+#   audacity-<version>/offline-deps/ PrepareDepsSources.cmake's cache
 #   audacity-<version>/OFFLINE_BUILD.md
 #
 # Run from the repository root after ci_configure.cmake:
@@ -47,7 +47,6 @@ endif()
 execute_process(
     COMMAND ${CMAKE_COMMAND}
         -DEXTDEPS_CACHE=${ROOT_DIR}/${SOURCES_DIR}/offline-deps
-        -DMUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT=OFF
         -P ${ROOT_DIR}/buildscripts/cmake/PrepareDepsSources.cmake
     RESULT_VARIABLE rc
 )
@@ -81,7 +80,7 @@ To build using the bundled dependency source cache:
 
 ```sh
 export EXTDEPS_CACHE=\"$PWD/offline-deps\"
-cmake -S . -B build -DEXTDEPS_CACHE=\"$EXTDEPS_CACHE\" -DMUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT=OFF # add the normal build options for your platform
+cmake -S . -B build -DEXTDEPS_CACHE=\"$EXTDEPS_CACHE\" # add the normal build options for your platform
 ```
 
 Snapshot revision: ${COMMIT_SHORT}
