@@ -51,8 +51,4 @@ private:
     void doStartPreview() override;
     void doStopPreview() override;
 };
-
-class BuiltinEffectModelFactory : public EffectViewModelFactory<BuiltinEffectModel>
-{
-};
 }

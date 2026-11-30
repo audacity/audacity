@@ -128,7 +128,7 @@ void BuiltinCollectionLoader::init()
         builtinEffectsViewRegister()->regUrl(au3::wxToString(symbol.Internal()), url);
     };
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(BuiltinEffectModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(EffectViewModelFactory<BuiltinEffectModel>, "BuiltinEffectModelFactory");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(AmplifyViewModelFactory);
     regView(AmplifyEffect::Symbol, u"qrc:/amplify/AmplifyView.qml");

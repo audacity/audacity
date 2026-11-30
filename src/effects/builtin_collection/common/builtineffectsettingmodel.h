@@ -90,4 +90,25 @@ public:
         return new T(parent, instanceId);
     }
 };
+
+class AbstractSettingSpecModelFactory : public QObject
+{
+    Q_OBJECT
+public:
+    virtual ~AbstractSettingSpecModelFactory() = default;
+
+    Q_INVOKABLE BuiltinEffectSettingModel* createModel(QObject* parent, int instanceId, const QString& paramId) const
+    {
+        return doCreateModel(parent, instanceId, paramId);
+    }
+
+    Q_INVOKABLE QList<QObject*> createModels(QObject* parent, int instanceId) const
+    {
+        return doCreateModels(parent, instanceId);
+    }
+
+private:
+    virtual BuiltinEffectSettingModel* doCreateModel(QObject* parent, int instanceId, const QString& paramId) const = 0;
+    virtual QList<QObject*> doCreateModels(QObject* parent, int instanceId) const = 0;
+};
 }
