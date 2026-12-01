@@ -52,6 +52,7 @@
 #include "phaser/phasersettingspecs.h"
 #include "wahwah/wahwaheffect.h"
 #include "wahwah/wahwahsettingspecs.h"
+#include "distortion/distortioneffect.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -112,6 +113,7 @@ void BuiltinCollectionLoader::preInit()
     static BuiltinEffectsModule::Registration< EchoEffect > regEcho;
     static BuiltinEffectsModule::Registration< PhaserEffect > regPhaser;
     static BuiltinEffectsModule::Registration< WahWahEffect > regWahWah;
+    static BuiltinEffectsModule::Registration< DistortionEffect > regDistortion;
     static BuiltinEffectsModule::Registration< PaulstretchEffect > regPaulstretch;
     static BuiltinEffectsModule::Registration< SilenceGenerator > regSilence;
     static BuiltinEffectsModule::Registration< SlidingStretchEffect > regSlidingStretch;
