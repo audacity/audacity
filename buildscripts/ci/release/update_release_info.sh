@@ -68,11 +68,17 @@ jq --arg version "${version}" '.tag_name = $version' "${file}" > "${file}.tmp"
 mv "${file}.tmp" "${file}"
 echo "${tag} -> ${version}"
 
-# The updater takes the first asset of its platform's file type and checks the
-# architecture on Linux only; GitHub lists the assets by name, ARM first. Until the
-# updater is architecture-aware everywhere, list the universal macOS package and
-# the x86_64 packages first, so that Intel machines are not offered an ARM build.
-jq '.assets |= sort_by([(if (.name | test("-universal\\.")) then 0 elif (.name | test("-x86_64\\.")) then 1 else 2 end), .name])' "${file}" > "${file}.tmp"
+# The updater takes the first asset of its platform's file type.
+# Currently it only checks the architecture on Linux, it doesn't check on macOS and Windows (audacity/audacity#12679).
+# GitHub lists the assets by name, ARM first.
+# Until the updater is architecture-aware everywhere, put first the package that runs on every machine of the platform.
+jq '.assets |= sort_by([
+      (if (.name | endswith(".dmg")) then                   # macOS: universal runs on both
+         (if (.name | test("-universal\\.")) then 0 else 1 end)
+       elif (.name | endswith(".msi")) then                 # Windows: x86_64 runs on ARM too, not the reverse
+         (if (.name | test("-x86_64\\.")) then 0 else 1 end)
+       else 1 end),                                         # Linux: the updater already checks the architecture
+      .name])' "${file}" > "${file}.tmp"
 mv "${file}.tmp" "${file}"
 echo "assets: $(jq -r '[.assets[].name] | join(" ")' "${file}")"
 
