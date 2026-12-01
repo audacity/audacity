@@ -203,6 +203,7 @@ void BuiltinCollectionLoader::init()
     regView(LegacyCompressorEffect::Symbol, u"qrc:/legacycompressor/LegacyCompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
+    regView(DistortionEffect::Symbol, u"qrc:/distortion/DistortionView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
