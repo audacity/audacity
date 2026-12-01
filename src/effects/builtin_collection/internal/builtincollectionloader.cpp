@@ -194,6 +194,7 @@ void BuiltinCollectionLoader::init()
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
+    regView(DistortionEffect::Symbol, u"qrc:/distortion/DistortionView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
