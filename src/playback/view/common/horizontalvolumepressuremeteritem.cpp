@@ -5,7 +5,9 @@
 
 #include <QLinearGradient>
 #include <QPainter>
+#include <QPainterPath>
 
+#include <algorithm>
 #include <cmath>
 
 #include "playbacktypes.h"
@@ -31,6 +33,10 @@ void HorizontalVolumePressureMeterItem::paint(QPainter* painter)
     }
 
     drawMeterBar(*painter);
+
+    if (hasOutline()) {
+        drawOutline(*painter);
+    }
 }
 
 void HorizontalVolumePressureMeterItem::setShowOverload(bool v)
@@ -80,17 +86,57 @@ qreal HorizontalVolumePressureMeterItem::sampleValueToWidth(qreal sampleValue) c
     if (!meterModel()) {
         return 0.0;
     }
-    return std::floor(indicatorWidth() * meterModel()->sampleToPosition(sampleValue));
+    return std::floor(barRect().width() * meterModel()->sampleToPosition(sampleValue));
+}
+
+//! Area the bar and the peak markers are drawn in, inside the outline if there is one
+QRectF HorizontalVolumePressureMeterItem::barRect() const
+{
+    const qreal inset = outlineWidth();
+    return QRectF(inset, inset, indicatorWidth() - 2 * inset, height() - 2 * inset);
+}
+
+qreal HorizontalVolumePressureMeterItem::outlineWidth() const
+{
+    qreal smallestSide = std::min(indicatorWidth(), height());
+    if (m_showOverload) {
+        smallestSide = std::min<qreal>(smallestSide, m_overloadWidth);
+    }
+
+    return outlineWidthFor(smallestSide);
+}
+
+bool HorizontalVolumePressureMeterItem::hasOutline() const
+{
+    return outlineWidth() > 0;
 }
 
 void HorizontalVolumePressureMeterItem::drawBackground(QPainter& p) const
 {
     const QRectF rect(0, 0, indicatorWidth(), height());
     p.fillRect(rect, meterBackgroundColor());
-    if (meterStrokeColor().isValid() && meterStrokeColor().alpha() > 0) {
+    // An outline is drawn last instead, see drawOutline()
+    if (!hasOutline() && meterStrokeColor().isValid() && meterStrokeColor().alpha() > 0) {
         p.setPen(QPen(meterStrokeColor(), 1));
         p.drawRect(rect);
     }
+}
+
+void HorizontalVolumePressureMeterItem::drawOutline(QPainter& p) const
+{
+    // The stroke is filled as a frame that falls entirely inside each shape
+    const qreal strokeWidth = outlineWidth();
+    const auto addFrame = [strokeWidth](QPainterPath& path, const QRectF& rect) {
+        path.addRect(rect);
+        path.addRect(rect.adjusted(strokeWidth, strokeWidth, -strokeWidth, -strokeWidth));
+    };
+
+    QPainterPath path;
+    addFrame(path, QRectF(0, 0, indicatorWidth(), height()));
+    if (m_showOverload) {
+        addFrame(path, QRectF(indicatorWidth() + m_overloadSpacing, 0, m_overloadWidth, height()));
+    }
+    p.fillPath(path, meterStrokeColor());
 }
 
 void HorizontalVolumePressureMeterItem::drawClippedIndicator(QPainter& p) const
@@ -125,7 +171,8 @@ void HorizontalVolumePressureMeterItem::drawBarStyleDefault(QPainter& p)
     }
     const qreal w = sampleValueToWidth(currentVolumePressure());
     if (w > 0) {
-        p.fillRect(QRectF(0, 0, w, height()), defaultColor());
+        const QRectF area = barRect();
+        p.fillRect(QRectF(area.left(), area.top(), w, area.height()), defaultColor());
     }
     drawPeakMarkers(p);
 }
@@ -139,8 +186,9 @@ void HorizontalVolumePressureMeterItem::drawBarStyleRMS(QPainter& p)
     const qreal xRMS = sampleValueToWidth(currentRMS());
     const qreal xPeak = sampleValueToWidth(currentVolumePressure());
 
-    p.fillRect(QRectF(0, 0, xPeak, height()), rmsColor());
-    p.fillRect(QRectF(xRMS, 0, xPeak - xRMS, height()), rmsOverlayColor());
+    const QRectF area = barRect();
+    p.fillRect(QRectF(area.left(), area.top(), xPeak, area.height()), rmsColor());
+    p.fillRect(QRectF(area.left() + xRMS, area.top(), xPeak - xRMS, area.height()), rmsOverlayColor());
 
     drawPeakMarkers(p);
 }
@@ -154,24 +202,28 @@ void HorizontalVolumePressureMeterItem::drawBarStyleGradient(QPainter& p)
 
     const qreal w = sampleValueToWidth(currentVolumePressure());
     if (w > 0) {
-        QLinearGradient grad(0, 0, indicatorWidth(), 0);
+        const QRectF area = barRect();
+        QLinearGradient grad(area.left(), 0, area.right(), 0);
         grad.setColorAt(0.0, gradientColorGreen());
         grad.setColorAt(0.8, gradientColorYellow());
         grad.setColorAt(1.0, gradientColorRed());
-        p.fillRect(QRectF(0, 0, w, height()), grad);
+        p.fillRect(QRectF(area.left(), area.top(), w, area.height()), grad);
     }
     drawPeakMarkers(p);
 }
 
 void HorizontalVolumePressureMeterItem::drawPeakMarkers(QPainter& p)
 {
+    const QRectF area = barRect();
+    // A marker at full scale stays inside the meter
+    const qreal lastX = area.right() - 1;
     const qreal recentX = sampleValueToWidth(recentPeak());
     if (recentX > 0) {
-        p.fillRect(QRectF(recentX, 0, 1, height()), recentPeakMarkerColor());
+        p.fillRect(QRectF(std::min(area.left() + recentX, lastX), area.top(), 1, area.height()), recentPeakMarkerColor());
     }
     const qreal maxX = sampleValueToWidth(maxPeak());
     if (maxX > 0) {
-        p.fillRect(QRectF(maxX, 0, 1, height()), maxPeakMarkerColor());
+        p.fillRect(QRectF(std::min(area.left() + maxX, lastX), area.top(), 1, area.height()), maxPeakMarkerColor());
     }
 }
 }
