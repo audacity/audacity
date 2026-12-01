@@ -15,6 +15,17 @@ public:
     EffectGroup GetGroup() const override;
 
     using DistortionBase::kTableType;
+    using DistortionBase::kHardClip;
+    using DistortionBase::kSoftClip;
+    using DistortionBase::kHalfSinCurve;
+    using DistortionBase::kExpCurve;
+    using DistortionBase::kLogCurve;
+    using DistortionBase::kCubic;
+    using DistortionBase::kEvenHarmonics;
+    using DistortionBase::kSinCurve;
+    using DistortionBase::kLeveller;
+    using DistortionBase::kRectifier;
+    using DistortionBase::kHardLimiter;
     using DistortionBase::nTableTypes;
     using DistortionBase::kTableTypeStrings;
     using DistortionBase::TableTypeIndx;

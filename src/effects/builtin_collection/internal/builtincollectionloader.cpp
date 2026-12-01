@@ -56,6 +56,7 @@
 #include "legacycompressor/legacycompressorsettingspecs.h"
 #include "legacycompressor/legacycompressorviewmodel.h"
 #include "distortion/distortioneffect.h"
+#include "distortion/distortionviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -200,6 +201,8 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LegacyCompressorSettingSpecs>,
                                                 "LegacyCompressorSettingModelFactory");
     regView(LegacyCompressorEffect::Symbol, u"qrc:/legacycompressor/LegacyCompressorView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
