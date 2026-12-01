@@ -161,8 +161,8 @@ StyledDialogView {
 
                         IncrementalPropertyControl {
                             currentValue: row.value
-                            minValue: row.min !== undefined && row.min !== null ? row.min : -Number.MAX_VALUE
-                            maxValue: row.max !== undefined && row.max !== null ? row.max : Number.MAX_VALUE
+                            minValue: row.min
+                            maxValue: row.max
                             decimals: row.type === CommandParamsModel.Float ? 2 : 0
                             step: 1
 

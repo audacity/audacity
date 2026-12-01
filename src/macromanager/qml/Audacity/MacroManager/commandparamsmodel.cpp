@@ -4,6 +4,7 @@
 #include "commandparamsmodel.h"
 
 #include <algorithm>
+#include <limits>
 #include <ranges>
 #include <vector>
 
@@ -39,6 +40,32 @@ QVariant defaultValue(CommandParamsModel::ParamType type, const QVariant& min)
 QVariant boundValue(const std::optional<Val>& val)
 {
     return val ? val->toQVariant() : QVariant();
+}
+
+QVariant minBound(CommandParamsModel::ParamType type, const std::optional<Val>& min)
+{
+    if (min) {
+        return min->toQVariant();
+    }
+
+    switch (type) {
+    case CommandParamsModel::ParamType::Integer: return -std::numeric_limits<int>::max();
+    case CommandParamsModel::ParamType::Float: return std::numeric_limits<double>::lowest();
+    default: return QVariant();
+    }
+}
+
+QVariant maxBound(CommandParamsModel::ParamType type, const std::optional<Val>& max)
+{
+    if (max) {
+        return max->toQVariant();
+    }
+
+    switch (type) {
+    case CommandParamsModel::ParamType::Integer: return std::numeric_limits<int>::max();
+    case CommandParamsModel::ParamType::Float: return std::numeric_limits<double>::max();
+    default: return QVariant();
+    }
 }
 
 QVariant toParamValue(CommandParamsModel::ParamType type, const QVariant& value)
@@ -130,8 +157,8 @@ void CommandParamsModel::load(const QString& command, const QVariantMap& params)
         item.key = QString::fromStdString(key);
         item.description = arg.label.isEmpty() ? arg.description.qTranslated() : arg.label.qTranslated();
         item.type = toParamType(arg.dataType);
-        item.min = boundValue(arg.min);
-        item.max = boundValue(arg.max);
+        item.min = minBound(item.type, arg.min);
+        item.max = maxBound(item.type, arg.max);
         item.options = Val(arg.allowedValues.value_or(ValList())).toQVariant().toList();
         item.optional = arg.presence == Presence::Optional;
         item.included = !item.optional || params.contains(item.key);
@@ -142,7 +169,7 @@ void CommandParamsModel::load(const QString& command, const QVariantMap& params)
         } else if (item.type == ParamType::Enum) {
             item.value = item.options.contains(stored) ? stored : item.options.value(0, QString());
         } else {
-            item.value = stored.isValid() ? stored : defaultValue(item.type, item.min);
+            item.value = stored.isValid() ? stored : defaultValue(item.type, boundValue(arg.min));
         }
 
         m_items.append(item);
