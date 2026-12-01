@@ -6,7 +6,18 @@
 
 #include "timeformat.h"
 
+#include <cmath>
+
+#include "global/types/number.h"
+
 using namespace au::projectscene;
+
+namespace {
+bool isMultipleOf(double value, double unit)
+{
+    return muse::is_zero(std::remainder(value, unit));
+}
+}
 
 const std::vector<std::pair<double, IntervalInfo> > zoomToIntervalInfo = {
     // { min pixel width per minorMinor tick, {major, minor, minorMinor, digits} }
@@ -78,6 +89,10 @@ QString TimeFormat::label(double d, const IntervalInfo& intervalInfo, TickType t
             int secs = (int)(d + 0.5);
             return QString("%1:%2:00").arg(secs / 3600).arg((secs / 60) % 60, 2, 10, QChar('0'));
         } else if (intervalInfo.minor >= 60.0) {
+            //! NOTE Shown in whole minutes: a tick between two of them gets no label
+            if (!isMultipleOf(d, 60.0)) {
+                return QString();
+            }
             int minutes = (int)(d / 60.0 + 0.5);
             if (minutes >= 60) {
                 return QString("%1:%2:00").arg(minutes / 60).arg(minutes % 60, 2, 10, QChar('0'));
@@ -86,6 +101,10 @@ QString TimeFormat::label(double d, const IntervalInfo& intervalInfo, TickType t
                        .arg(0, 2, 10, QChar('0'));
             }
         } else if (intervalInfo.minor > 0.5) {
+            //! NOTE Shown in whole seconds: a tick between two of them gets no label
+            if (!isMultipleOf(d, 1.0)) {
+                return QString();
+            }
             int secs = (int)(d + 0.5);
             if (secs >= 3600) {
                 return QString("%1:%2:%3")
