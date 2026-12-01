@@ -47,6 +47,8 @@ inline static const muse::rcommand::Command TRACKEDIT_TRACK_SWAP_CHANNELS_COMMAN
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_SPLIT_STEREO_TO_LR_COMMAND("command://trackedit/track-split-stereo-to-lr");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_SPLIT_STEREO_TO_CENTER_COMMAND(
     "command://trackedit/track-split-stereo-to-center");
+inline static const muse::rcommand::Command TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND(
+    "command://trackedit/track-mix-stereo-down-to-mono");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND("command://trackedit/track-change-rate-custom");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_MAKE_STEREO_COMMAND("command://trackedit/track-make-stereo");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_RESAMPLE_COMMAND("command://trackedit/track-resample");

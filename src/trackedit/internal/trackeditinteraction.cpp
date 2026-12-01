@@ -427,6 +427,11 @@ bool TrackeditInteraction::splitStereoTracksToCenterMono(const TrackIdList& trac
     return withPlaybackStop(&ITrackeditInteraction::splitStereoTracksToCenterMono, tracksIds);
 }
 
+bool TrackeditInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksIds)
+{
+    return withPlaybackStop(&ITrackeditInteraction::mixStereoTracksDownToMono, tracksIds);
+}
+
 bool TrackeditInteraction::makeStereoTrack(const TrackId left, const TrackId right)
 {
     return withPlaybackStop(&ITrackeditInteraction::makeStereoTrack, left, right);

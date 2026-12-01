@@ -9,6 +9,7 @@
 #include "mocks/selectioncontrollermock.h"
 #include "mocks/tracknavigationcontrollermock.h"
 #include "mocks/trackeditinteractionmock.h"
+#include "mocks/trackeditprojectmock.h"
 #include "context/tests/mocks/globalcontextmock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 
@@ -87,5 +88,34 @@ TEST_F(TrackeditCommandsStateTests, UngroupIsAvailableForASingleGroupedItem)
     //! [THEN] Neither command applies to it alone
     EXPECT_FALSE(enabled(TRACKEDIT_UNGROUP_ITEMS_COMMAND));
     EXPECT_FALSE(enabled(TRACKEDIT_GROUP_ITEMS_COMMAND));
+}
+
+TEST_F(TrackeditCommandsStateTests, MixStereoDownToMonoNeedsASelectedStereoTrack)
+{
+    //! [GIVEN] A project with a mono track and a stereo track
+    const auto trackeditProject = std::make_shared<NiceMock<TrackeditProjectMock> >();
+    ON_CALL(*m_globalContext, currentTrackeditProject()).WillByDefault(Return(trackeditProject));
+
+    Track monoTrack;
+    monoTrack.id = 1;
+    monoTrack.type = TrackType::Mono;
+    Track stereoTrack;
+    stereoTrack.id = 2;
+    stereoTrack.type = TrackType::Stereo;
+    ON_CALL(*trackeditProject, track(TrackId(1))).WillByDefault(Return(std::optional<Track>(monoTrack)));
+    ON_CALL(*trackeditProject, track(TrackId(2))).WillByDefault(Return(std::optional<Track>(stereoTrack)));
+
+    //! [WHEN] No track is selected, or the mono track only
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList {}));
+    EXPECT_FALSE(enabled(TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND));
+
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 1 }));
+    EXPECT_FALSE(enabled(TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND));
+
+    //! [WHEN] The stereo track is among the selected ones
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 1, 2 }));
+
+    //! [THEN] There is something to mix down
+    EXPECT_TRUE(enabled(TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND));
 }
 }

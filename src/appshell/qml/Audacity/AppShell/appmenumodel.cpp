@@ -632,6 +632,7 @@ MenuItemList AppMenuModel::makeMixItems()
     };
 
     return MenuItemList {
+        makeMenuItem(trackedit::TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND),
         makeMixItem(false, {}),
         makeMixItem(true, TranslatableString("appshell-menu-mix", "Mix and render to new track")),
     };
