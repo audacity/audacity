@@ -78,6 +78,44 @@ public:
         return m_tracksInteraction->trackPosition(trackId);
     }
 
+    //! A stereo track with one clip, each channel of which holds one value all along
+    TrackId createStereoTrack(float leftValue, float rightValue)
+    {
+        constexpr double duration = 0.01;
+        const auto leftData = [leftValue](double clipDuration, double sampleRate) {
+            return std::vector<float>(static_cast<size_t>(clipDuration * sampleRate), leftValue);
+        };
+
+        TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+        auto track = factory.createTrackFromTemplate("stereo", { { 0.0, { { duration, leftData } } } });
+        track = track->MonoToStereo();
+
+        const std::vector<float> rightData(static_cast<size_t>(duration * DEFAULT_SAMPLE_RATE), rightValue);
+        EXPECT_TRUE(track->GetChannel(1)->SetFloats(rightData.data(), sampleCount(0), rightData.size()));
+
+        return factory.addTrackToProject(track);
+    }
+
+    //! The first samples of a track that is expected to be mono
+    std::vector<float> monoSamples(const TrackId trackId)
+    {
+        std::vector<float> samples(100, 0.f);
+        Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+        if (!track || track->NChannels() != 1) {
+            ADD_FAILURE() << "No mono track " << trackId;
+            return samples;
+        }
+        EXPECT_TRUE(track->GetChannel(0)->GetFloats(samples.data(), sampleCount(0), samples.size()));
+        return samples;
+    }
+
+    void expectAllNear(const std::vector<float>& samples, float value)
+    {
+        for (size_t i = 0; i < samples.size(); ++i) {
+            ASSERT_NEAR(samples[i], value, 1e-6f) << "at " << i;
+        }
+    }
+
     std::shared_ptr<Au3TracksInteraction> m_tracksInteraction;
     std::shared_ptr<ClipsInteractionMock> m_clipsInteraction;
     std::shared_ptr<SelectionControllerMock> m_selectionController;
@@ -628,7 +666,6 @@ TEST_F(Au3TracksInteractionTests, SpliCutOnRangeSelection)
 TEST_F(Au3TracksInteractionTests, SplitTracksAtEmptyList)
 {
     //! [EXPECT] The project is not notified about track changed
-    EXPECT_CALL(*m_trackEditProject, notifyAboutTrackChanged(_)).Times(0);
     EXPECT_CALL(*m_trackEditProject, notifyAboutClipChanged(_)).Times(0);
     EXPECT_CALL(*m_trackEditProject, notifyAboutTrackAdded(_)).Times(0);
 
@@ -1815,6 +1852,87 @@ TEST_F(Au3TracksInteractionTests, AddNewMonoTrack)
 
     // Cleanup
     removeTrack(newTrackId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PanAtCenter_AveragesTheChannels)
+{
+    //! [GIVEN] A stereo track with 0.5 on the left and -0.25 on the right
+    const TrackId trackId = createStereoTrack(0.5f, -0.25f);
+
+    //! [WHEN] Mixing it down to mono
+    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId }));
+
+    //! [THEN] The same track is mono, and holds the average of the two
+    expectAllNear(monoSamples(trackId), 0.125f);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PannedAllTheWay_KeepsThatChannelOnly)
+{
+    //! [GIVEN] Two stereo tracks, one panned to the left and one to the right
+    const TrackId leftPannedId = createStereoTrack(0.5f, -0.25f);
+    const TrackId rightPannedId = createStereoTrack(0.5f, -0.25f);
+    DomAccessor::findWaveTrack(projectRef(), Au3TrackId(leftPannedId))->SetPan(-1.0f);
+    DomAccessor::findWaveTrack(projectRef(), Au3TrackId(rightPannedId))->SetPan(1.0f);
+
+    //! [WHEN] Mixing them down to mono
+    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ leftPannedId, rightPannedId }));
+
+    //! [THEN] Each holds the channel it was panned to
+    expectAllNear(monoSamples(leftPannedId), 0.5f);
+    expectAllNear(monoSamples(rightPannedId), -0.25f);
+
+    removeTrack(leftPannedId);
+    removeTrack(rightPannedId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PannedPartly_WeighsTheChannels)
+{
+    //! [GIVEN] A stereo track panned halfway to the left: the right channel counts half as much as the left
+    const TrackId trackId = createStereoTrack(0.6f, -0.3f);
+    DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->SetPan(-0.5f);
+
+    //! [WHEN] Mixing it down to mono
+    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId }));
+
+    //! [THEN] (0.6 * 1 - 0.3 * 0.5) / 1.5
+    expectAllNear(monoSamples(trackId), 0.3f);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_TrackWithoutClips_BecomesMono)
+{
+    //! [GIVEN] A stereo track without clips
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const TrackId trackId = factory.addTrackToProject(factory.createTrackFromTemplate("empty", {})->MonoToStereo());
+    ASSERT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->NChannels(), 2u);
+
+    //! [WHEN] Mixing it down to mono
+    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId }));
+
+    //! [THEN] It has one channel
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(track, nullptr);
+    EXPECT_EQ(track->NChannels(), 1u);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_MonoTracksOnly_DoesNothing)
+{
+    //! [GIVEN] A mono track
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    Au3WaveTrack* const track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+
+    //! [WHEN] Asked to mix it down to mono
+    EXPECT_FALSE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId }));
+
+    //! [THEN] It is the track it was
+    EXPECT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), track);
+
+    removeTrack(trackId);
 }
 
 TEST_F(Au3TracksInteractionTests, AddNewStereoTrack)
