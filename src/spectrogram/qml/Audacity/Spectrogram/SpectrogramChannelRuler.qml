@@ -93,9 +93,9 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 1
-        // The guide sits over the (always dark) spectrogram image, so it uses a
-        // dedicated light guide color per theme rather than the app foreground.
-        color: ui.theme.extra["spectrogram_ruler_guide_color"]
+        // The guide sits over the (always dark) spectrogram image, so light and dark
+        // set a dedicated light guide color. A theme that sets none follows the text color.
+        color: ui.theme.extra["spectrogram_ruler_guide_color"] ?? ui.theme.fontPrimaryColor
         y: rulerModel.rulerGuideYPos - height / 2
 
         SpectrogramRulerCustomizePopup {
