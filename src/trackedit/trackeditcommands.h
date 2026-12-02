@@ -82,6 +82,7 @@ inline static const muse::rcommand::Command TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND(
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND("command://trackedit/track/change-color");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND("command://trackedit/track/change-format");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_RATE_COMMAND("command://trackedit/track/change-rate");
+inline static const muse::rcommand::Command TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND("command://trackedit/track/resample");
 
 inline static const muse::rcommand::Command TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND("command://trackedit/global-view-spectrogram");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND("command://trackedit/track-view-waveform");

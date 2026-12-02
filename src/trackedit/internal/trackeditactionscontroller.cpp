@@ -244,6 +244,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, [this](const Params& params) { return setTrackColor(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, [this](const Params& params) { return setTrackFormat(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_COMMAND, [this](const Params& params) { return setTrackRate(params); });
+    cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND, [this](const Params& params) { return resampleTracksToRate(params); });
 
     cd->onRequest(this, TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, [this]() { return toggleGlobalSpectrogramView(); });
     cd->onRequest(this, TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND, applyToTrack([this](const TrackId& trackId) {
@@ -1905,6 +1906,15 @@ muse::Ret TrackeditActionsController::setTrackRate(const Params& params)
     return Ret(changed);
 }
 
+muse::Ret TrackeditActionsController::resampleTracksToRate(const Params& params)
+{
+    if (!params.contains(TRACKEDIT_RATE_PARAM)) {
+        return make_ret(Ret::Code::BadArgs);
+    }
+
+    return resampleSelectedTracks(params.at(TRACKEDIT_RATE_PARAM).toInt());
+}
+
 muse::Ret TrackeditActionsController::toggleGlobalSpectrogramView()
 {
     const auto project = globalContext()->currentProject();
@@ -2034,12 +2044,21 @@ muse::Ret TrackeditActionsController::resampleTracks()
         return rv.ret;
     }
 
-    const int customRate = rv.val.toInt();
-    if (customRate <= 0) {
+    return resampleSelectedTracks(rv.val.toInt());
+}
+
+muse::Ret TrackeditActionsController::resampleSelectedTracks(int rate)
+{
+    const TrackIdList tracks = selectionController()->selectedTracks();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    if (rate <= 0) {
         return make_ret(Ret::Code::BadArgs);
     }
 
-    return Ret(trackeditInteraction()->resampleTracks(selectedTracks, customRate));
+    return Ret(trackeditInteraction()->resampleTracks(tracks, rate));
 }
 
 muse::Ret TrackeditActionsController::mixAndRender(bool toNewTrack)
