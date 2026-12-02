@@ -82,7 +82,6 @@ struct AudioIOStartTransportOptions
     PolicyFactory policyFactory;
 
     bool loopEnabled{ false };
-    bool variableSpeed{ false };
 
     /**
      * @brief Called once, just before the stream opens, with what it opens with.

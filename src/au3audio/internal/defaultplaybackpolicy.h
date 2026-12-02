@@ -15,12 +15,10 @@ class DefaultPlaybackPolicy final : public PlaybackPolicy, public NonInterfering
 {
 public:
     DefaultPlaybackPolicy(AudacityProject& project, double trackEndTime, double loopEndTime, std::optional<double> pStartTime,
-                          bool loopEnabled, bool variableSpeed);
+                          bool loopEnabled);
     ~DefaultPlaybackPolicy() override = default;
 
     void Initialize(PlaybackSchedule& schedule, double rate) override;
-
-    Mixer::WarpOptions MixerWarpOptions(PlaybackSchedule& schedule) override;
 
     BufferTimes SuggestedBufferTimes(PlaybackSchedule& schedule) override;
 
@@ -42,29 +40,24 @@ public:
 private:
     bool RevertToOldDefault(const PlaybackSchedule& schedule) const;
     void WriteMessage();
-    double GetPlaySpeed();
 
     AudacityProject& mProject;
 
     // The main thread writes changes in response to user events, and
     // the audio thread later reads, and changes the playback.
     struct SlotData {
-        double mPlaySpeed;
         double mT0;
         double mT1;
         bool mLoopEnabled;
     };
     MessageBuffer<SlotData> mMessageChannel;
 
-    Observer::Subscription mRegionSubscription,
-                           mSpeedSubscription;
+    Observer::Subscription mRegionSubscription;
 
-    double mLastPlaySpeed{ 1.0 };
     const double mTrackEndTime;
     double mLoopEndTime;
     std::optional<double> mpStartTime;
     size_t mRemaining{ 0 };
     bool mLoopEnabled{ true };
-    bool mVariableSpeed{ false };
 };
 }

@@ -35,7 +35,7 @@ static ProjectAudioIO::DefaultOptions::Scope s_defaultOptionsScope {
             {
                 return std::make_unique<DefaultPlaybackPolicy>(project,
                                                                trackEndTime, loopEndTime, options.pStartTime,
-                                                               options.loopEnabled, options.variableSpeed);
+                                                               options.loopEnabled);
             };
 
             double startTime = playRegion.GetStart();

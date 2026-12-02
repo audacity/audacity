@@ -13,21 +13,17 @@ Paul Licameli split from AudacityProject.h
 
 #include "au3-registries/ClientData.h" // to inherit
 #include "au3-utility/GlobalVariable.h"
-#include "au3-utility/Observer.h" // to inherit
 #include "au3-audio-devices/IMeterSender.h"
 #include <wx/weakref.h>
 
-#include <atomic>
 #include <memory>
 class AudacityProject;
 struct AudioIOStartTransportOptions;
 class Meter;
 
-struct SpeedChangeMessage {};
-
 ///\ brief Holds per-project state needed for interaction with AudioIO,
 /// including the audio stream token and pointers to meters
-class AUDIO_IO_API ProjectAudioIO final : public ClientData::Base, public Observer::Publisher<SpeedChangeMessage>
+class AUDIO_IO_API ProjectAudioIO final : public ClientData::Base
 {
 public:
     //! Default factory function ignores the second argument
@@ -66,24 +62,12 @@ public:
     void SetCaptureMeter(
         const std::shared_ptr<IMeterSender>& capture);
 
-    // Speed play
-    double GetPlaySpeed() const
-    {
-        return mPlaySpeed.load(std::memory_order_relaxed);
-    }
-
-    void SetPlaySpeed(double value);
-
 private:
     AudacityProject& mProject;
 
     // Project owned meters
     std::shared_ptr<IMeterSender> mPlaybackMeter;
     std::shared_ptr<IMeterSender> mCaptureMeter;
-
-    // This is atomic because scrubber may read it in a separate thread from
-    // the main
-    std::atomic<double> mPlaySpeed{};
 
     int mAudioIOToken{ -1 };
 };
