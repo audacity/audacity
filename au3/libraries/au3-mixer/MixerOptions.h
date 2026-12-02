@@ -65,17 +65,7 @@ struct MIXER_API Warp final {
     //! Construct with an explicit warp
     explicit Warp(const BoundedEnvelope* e);
 
-    //! Construct with no time warp
-    /*!
-    @pre `min >= 0`
-    @pre `max >= 0`
-    @pre `min <= max`
-    */
-    Warp(double min, double max, double initial = 1.0);
-
     const BoundedEnvelope* const envelope = nullptr;
-    const double minSpeed, maxSpeed;
-    const double initialSpeed{ 1.0 };
 };
 
 // Information derived from Warp and other data
@@ -86,14 +76,12 @@ struct ResampleParameters final {
     double mMinFactor, mMaxFactor;
 };
 
-//! Reassignable bounds and speed for a Mixer's fetch from tracks, and a
+//! Reassignable bounds for a Mixer's fetch from tracks, and a
 //! readout of last fetched time
-struct TimesAndSpeed final {
+struct Times final {
     // Bounds for fetch position in the sample source
     double mT0;          // Start time
     double mT1;          // Stop time (none if mT0==mT1)
-    // Varying scrub speed is one cause for resampling
-    double mSpeed;
 
     // For output purposes only (like progress indicator update)
     double mTime;           // Current time (renamed from mT to mTime for
