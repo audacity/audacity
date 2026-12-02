@@ -85,6 +85,10 @@ public:
     virtual void setPlaybackVolume(float newPlaybackVolume) = 0;
     virtual float getPlaybackVolume() const = 0;
 
+    //! A stream that records plays back at speed 1, whatever is set here.
+    virtual void setPlaybackSpeed(double speed) = 0;
+    virtual void setPlaybackPreservePitch(bool preserve) = 0;
+
     virtual bool canStopTransport(AudacityProject& project) const = 0;
 
     virtual void handleDeviceChange() = 0;

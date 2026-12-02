@@ -1021,10 +1021,7 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     mListener = options.listener;
     mRate    = options.rate;
 
-    // Discard callback info left unconsumed by the previous stream: the
-    // consumer stops reading before the callbacks stop pushing, and a stale
-    // backlog would be misattributed to this stream's timeline.
-    mAudioCallbackInfoQueue.Clear();
+    mNumFramesThroughCallback = 0;
 
     mSeek    = 0;
     mLastRecordingOffset = 0;
@@ -2882,10 +2879,7 @@ bool AudioIoCallback::FillOutputBuffers(
         // output channels.
         if (numberOfRetrievedFrames > 0) {
             if (n == 0) {
-                using namespace std::chrono;
-                const auto now = steady_clock::now();
-                const auto adcTime = now + milliseconds(static_cast<int>(mHardwarePlaybackLatencyMs));
-                mAudioCallbackInfoQueue.Put({ adcTime, static_cast<int>(numberOfRetrievedFrames) });
+                mNumFramesThroughCallback += numberOfRetrievedFrames;
             }
 
             // Output volume emulation: possibly copy meter samples, then
@@ -3503,11 +3497,7 @@ int AudioIoCallback::AudioCallback(
             keptFrames -= static_cast<unsigned long>(skip);
         }
         if (keptFrames > 0) {
-            // The "dacTime" here is really the capture-completion time; the
-            // consumer adds the payload duration on top, so the UI clock
-            // deliberately trails the input by one buffer.
-            mAudioCallbackInfoQueue.Put(
-                { std::chrono::steady_clock::now(), static_cast<int>(keptFrames) });
+            mNumFramesThroughCallback += keptFrames;
         }
     }
 
