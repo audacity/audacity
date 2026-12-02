@@ -4,6 +4,7 @@
 #pragma once
 
 #include "builtineffectsettingmodel.h"
+#include "settingaccess.h"
 #include "au3-components/SettingsVisitor.h"
 
 #include <functional>
@@ -31,10 +32,7 @@ public:
 
     double value() const final override
     {
-        const auto& s = settings<SettingsType>();
-        const auto& param = m_getter(effect<EffectType>());
-        const double v = s.*param.mem;
-        return v;
+        return access().get(settings<SettingsType>());
     }
 
     void setValue(double newValue) final override
@@ -47,41 +45,16 @@ public:
             IF_ASSERT_FAILED(s) {
                 return;
             }
-            const auto& param = m_getter(effect<EffectType>());
-            s->*param.mem = newValue;
+            access().set(*s, newValue);
         });
         emit valueChanged();
     }
 
-    double min() const final override
-    {
-        const auto& param = m_getter(effect<EffectType>());
-        return param.min;
-    }
-
-    double max() const final override
-    {
-        const auto& param = m_getter(effect<EffectType>());
-        return param.max;
-    }
-
-    double step() const final override
-    {
-        const auto& param = m_getter(effect<EffectType>());
-        return param.step;
-    }
-
-    int decimals() const final override
-    {
-        const auto& param = m_getter(effect<EffectType>());
-        return param.decimals;
-    }
-
-    double defaultValue() const final override
-    {
-        const auto& param = m_getter(effect<EffectType>());
-        return param.def;
-    }
+    double min() const final override { return access().min; }
+    double max() const final override { return access().max; }
+    double step() const final override { return access().step; }
+    int decimals() const final override { return access().decimals; }
+    double defaultValue() const final override { return access().def; }
 
     QString title() const final override
     {
@@ -102,6 +75,11 @@ public:
     }
 
 private:
+    SettingAccess<SettingsType> access() const
+    {
+        return makeSettingAccess(m_getter(effect<EffectType>()));
+    }
+
     const LabelMap m_labelMap;
     const ParamGetter<EffectType> m_getter;
 };

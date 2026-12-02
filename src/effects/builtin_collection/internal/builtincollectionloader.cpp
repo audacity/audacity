@@ -16,6 +16,7 @@
 #include "effects/effects_base/internal/au3/au3effectsutils.h"
 #include "effects/effects_base/internal/effectsutils.h"
 #include "effects/effects_base/view/effectsviewutils.h"
+#include "effects/builtin/qml/Audacity/BuiltinEffects/builtineffectmodel.h"
 
 #include "amplify/amplifyeffect.h"
 #include "amplify/amplifyviewmodel.h"
@@ -45,6 +46,12 @@
 #include "reverb/reverbviewmodel.h"
 #include "basstreble/basstrebleeffect.h"
 #include "basstreble/basstrebleviewmodel.h"
+#include "echo/echoeffect.h"
+#include "echo/echosettingspecs.h"
+#include "phaser/phasereffect.h"
+#include "phaser/phasersettingspecs.h"
+#include "wahwah/wahwaheffect.h"
+#include "wahwah/wahwahsettingspecs.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -102,6 +109,9 @@ void BuiltinCollectionLoader::preInit()
     static BuiltinEffectsModule::Registration< ToneEffect > regTone;
     static BuiltinEffectsModule::Registration< ReverbEffect > regReverb;
     static BuiltinEffectsModule::Registration< BassTrebleEffect > regBassTreble;
+    static BuiltinEffectsModule::Registration< EchoEffect > regEcho;
+    static BuiltinEffectsModule::Registration< PhaserEffect > regPhaser;
+    static BuiltinEffectsModule::Registration< WahWahEffect > regWahWah;
     static BuiltinEffectsModule::Registration< PaulstretchEffect > regPaulstretch;
     static BuiltinEffectsModule::Registration< SilenceGenerator > regSilence;
     static BuiltinEffectsModule::Registration< SlidingStretchEffect > regSlidingStretch;
@@ -117,6 +127,8 @@ void BuiltinCollectionLoader::init()
     auto regView = [this](const ::ComponentInterfaceSymbol& symbol, const muse::String& url) {
         builtinEffectsViewRegister()->regUrl(au3::wxToString(symbol.Internal()), url);
     };
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(EffectViewModelFactory<BuiltinEffectModel>, "BuiltinEffectModelFactory");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(AmplifyViewModelFactory);
     regView(AmplifyEffect::Symbol, u"qrc:/amplify/AmplifyView.qml");
@@ -168,6 +180,15 @@ void BuiltinCollectionLoader::init()
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(BassTrebleViewModelFactory);
     regView(BassTrebleEffect::Symbol, u"qrc:/basstreble/BassTrebleView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<EchoSettingSpecs>, "EchoSettingModelFactory");
+    regView(EchoEffect::Symbol, u"qrc:/echo/EchoView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<PhaserSettingSpecs>, "PhaserSettingModelFactory");
+    regView(PhaserEffect::Symbol, u"qrc:/phaser/PhaserView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<WahWahSettingSpecs>, "WahWahSettingModelFactory");
+    regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
