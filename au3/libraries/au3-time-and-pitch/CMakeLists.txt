@@ -7,8 +7,11 @@ Based on the more versatile time-stretching from StaffPad, but tailored for the 
 set( TARGET au3-time-and-pitch )
 
 set( SOURCES
+   SpeedChangers/PassthroughSpeedChanger.cpp
+   SpeedChangers/PassthroughSpeedChanger.h
    SpeedChangers/ResamplingSpeedChanger.cpp
    SpeedChangers/ResamplingSpeedChanger.h
+   SpeedChangers/SpeedChangerFactory.cpp
    SpeedChangers/TimeStretchingSpeedChanger.cpp
    SpeedChangers/TimeStretchingSpeedChanger.h
    StaffPad/CircularSampleBuffer.h
@@ -34,6 +37,7 @@ set( SOURCES
    FormantShifterLogger.h
    FormantShifterLoggerInterface.h
    ISpeedChanger.h
+   SpeedChangerFactory.h
    StaffPadTimeAndPitch.cpp
    StaffPadTimeAndPitch.h
    TimeAndPitchExperimentalSettings.cpp
