@@ -19541,7 +19541,7 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="162"/>
         <source>Realtime effects are non-destructive and can be changed at any time.</source>
-        <translation>Os efeitos em tempo real são não destrutivos e podem ser alterados a qualquer momento.</translation>
+        <translation>Os efeitos em tempo real não são destrutivos e podem ser alterados a qualquer momento.</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="163"/>
