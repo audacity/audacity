@@ -4,6 +4,7 @@
 #pragma once
 
 #include "builtineffectsettingmodel.h"
+#include "measureunits.h"
 #include "settingaccess.h"
 
 #include "framework/global/log.h"
@@ -22,14 +23,14 @@ template<typename Settings>
 struct SettingSpec
 {
     template<typename Member, typename Type, typename Value>
-    SettingSpec(const EffectParameter<Settings, Member, Type, Value>& param, QString title, QString unit,
+    SettingSpec(const EffectParameter<Settings, Member, Type, Value>& param, QString title, Unit unit,
                 std::function<double(double)> adjust = nullptr)
         : id{QString::fromWCharArray(param.key)}, title{std::move(title)}, unit{std::move(unit)},
         access{makeSettingAccess(param, std::move(adjust))} {}
 
     QString id;
     QString title;
-    QString unit;
+    Unit unit;
     SettingAccess<Settings> access;
 };
 
@@ -69,7 +70,7 @@ public:
     int decimals() const override { return m_spec.access.decimals; }
     double defaultValue() const override { return m_spec.access.def; }
     QString title() const override { return m_spec.title; }
-    QString unit() const override { return m_spec.unit; }
+    QString unit() const override { return m_spec.unit.m_symbol; }
 
 private:
     const SettingSpec<Settings> m_spec;

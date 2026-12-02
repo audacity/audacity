@@ -15,11 +15,11 @@ std::vector<SettingSpec<EchoSettings> > EchoSettingSpecs::specs()
         { EchoEffect::Delay,
           //: Label of the Echo effect control that sets the time between the original sound and each echo, in seconds
           muse::qtrc("effects/echo", "Delay time"),
-          units::seconds().m_symbol },
+          units::seconds() },
         { EchoEffect::Decay,
           //: Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.
           muse::qtrc("effects/echo", "Decay factor"),
-          units::none().m_symbol },
+          units::none() },
     };
 }
 }
