@@ -12,8 +12,6 @@ RoundedRectangle {
     property var pitchSemitonesParam: null
     property var pitchPctParam: null
 
-    property alias title: titleLabel.text
-
     property NavigationPanel navPanel: NavigationPanel {}
 
     color: ui.theme.backgroundSecondaryColor
@@ -30,7 +28,7 @@ RoundedRectangle {
         spacing: 16
 
         StyledTextLabel {
-            id: titleLabel
+            text: (root.mode === "tempo" ? root.tempoParam?.title : root.pitchSemitonesParam?.title) ?? ""
             font: ui.theme.bodyBoldFont
         }
 

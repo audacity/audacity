@@ -42,7 +42,6 @@ BuiltinEffectBase {
             mode: "tempo"
             tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "RatePercentChangeStart")
             viewModel: slidingStretch
-            title: qsTrc("effects/slidingstretch", "Initial tempo change")
 
             navPanel.section: root.dialogView.navigationSection
             navPanel.order: 0
@@ -55,7 +54,6 @@ BuiltinEffectBase {
             mode: "tempo"
             tempoParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "RatePercentChangeEnd")
             viewModel: slidingStretch
-            title: qsTrc("effects/slidingstretch", "Final tempo change")
 
             navPanel.section: root.dialogView.navigationSection
             navPanel.order: 1
@@ -69,7 +67,6 @@ BuiltinEffectBase {
             pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchHalfStepsStart")
             pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchPercentChangeStart")
             viewModel: slidingStretch
-            title: qsTrc("effects/slidingstretch", "Initial pitch shift")
 
             navPanel.section: root.dialogView.navigationSection
             navPanel.order: 2
@@ -83,7 +80,6 @@ BuiltinEffectBase {
             pitchSemitonesParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchHalfStepsEnd")
             pitchPctParam: SlidingStretchSettingModelFactory.createModel(root, root.instanceId, "PitchPercentChangeEnd")
             viewModel: slidingStretch
-            title: qsTrc("effects/slidingstretch", "Final pitch shift")
 
             navPanel.section: root.dialogView.navigationSection
             navPanel.order: 3
