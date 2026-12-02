@@ -656,6 +656,10 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
         }
     }
 
+    if (options.onStreamOpening) {
+        options.onStreamOpening(mRate, numPlaybackChannels, numCaptureChannels);
+    }
+
     StartMeters();
 
 #ifdef USE_PORTMIXER
@@ -691,7 +695,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
                                      usePlayback ? &playbackParameters : NULL,
                                      mRate, paFramesPerBufferUnspecified,
                                      paNoFlag,
-                                     audacityAudioCallback, lpUserData);
+                                     options.deviceCallback ? options.deviceCallback : audacityAudioCallback, lpUserData);
         if (mLastPaError == paNoError) {
             const auto stream = Pa_GetStreamInfo(mPortStreamV19);
             // Use the reported latency as a hint about the hardware buffer size

@@ -39,6 +39,7 @@ class Meter;
 using PRCrossfadeData = std::vector< std::vector < float > >;
 
 class PlaybackPolicy;
+struct PaStreamCallbackTimeInfo;
 
 // To avoid growing the argument list of StartStream, add fields here
 struct AudioIOStartTransportOptions
@@ -82,6 +83,23 @@ struct AudioIOStartTransportOptions
 
     bool loopEnabled{ false };
     bool variableSpeed{ false };
+
+    /**
+     * @brief Called once, just before the stream opens, with what it opens with.
+     */
+    std::function<void(double sampleRate, unsigned numPlaybackChannels, unsigned numCaptureChannels)> onStreamOpening;
+
+    /**
+     * @brief A PaStreamCallback.
+     */
+    using DeviceCallback = int (*)(const void* input, void* output, unsigned long numFrames,
+                                   const PaStreamCallbackTimeInfo* timeInfo, unsigned long statusFlags, void* userData);
+
+    /**
+     * @brief What the device calls back in place of audacityAudioCallback, if not null. It is to call it in turn,
+     * or AudioIO::AudioCallback.
+     */
+    DeviceCallback deviceCallback{};
 };
 
 struct AudioIODiagnostics {
