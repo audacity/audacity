@@ -3,6 +3,8 @@
  */
 #include "reverbsettingspecs.h"
 
+#include "../common/measureunits.h"
+
 #include "framework/global/translation.h"
 
 namespace au::effects {
@@ -11,35 +13,34 @@ std::vector<SettingSpec<ReverbSettings> > ReverbSettingSpecs::specs()
     return {
         { ReverbEffect::RoomSize,
           muse::qtrc("effects/reverb", "Room size"),
-          //: Percent sign, used as a unit suffix
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::PreDelay,
           muse::qtrc("effects/reverb", "Pre-delay"),
-          muse::qtrc("effects/reverb", "ms") },
+          units::milliseconds().m_symbol },
         { ReverbEffect::Reverberance,
           muse::qtrc("effects/reverb", "Reverberance"),
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::HfDamping,
           muse::qtrc("effects/reverb", "Damping"),
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::ToneLow,
           muse::qtrc("effects/reverb", "Low tone"),
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::ToneHigh,
           muse::qtrc("effects/reverb", "High tone"),
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::WetGain,
           muse::qtrc("effects/reverb", "Wet gain"),
-          muse::qtrc("global", "dB") },
+          units::decibels().m_symbol },
         { ReverbEffect::DryGain,
           muse::qtrc("effects/reverb", "Dry gain"),
-          muse::qtrc("global", "dB") },
+          units::decibels().m_symbol },
         { ReverbEffect::StereoWidth,
           muse::qtrc("effects/reverb", "Stereo width"),
-          muse::qtrc("global", "%") },
+          units::percent().m_symbol },
         { ReverbEffect::WetOnly,
           muse::qtrc("effects/reverb", "Wet only"),
-          QString() },
+          units::none().m_symbol },
     };
 }
 }

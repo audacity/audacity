@@ -3,30 +3,26 @@
  */
 #include "compressorsettingspecs.h"
 
+#include "../../common/measureunits.h"
+
 #include "framework/global/translation.h"
 
 namespace au::effects {
 std::vector<SettingSpec<CompressorSettings> > CompressorSettingSpecs::specs()
 {
     return {
-        { CompressorEffect::thresholdDb,
-          muse::qtrc("effects", "Threshold"),
-          //: Abbreviation of decibels, used as a unit suffix
-          muse::qtrc("effects", "dB") },
-        { CompressorEffect::makeupGainDb, muse::qtrc("effects", "Make-up gain"), muse::qtrc("effects", "dB") },
-        { CompressorEffect::kneeWidthDb, muse::qtrc("effects", "Knee width"), muse::qtrc("effects", "dB") },
-        { CompressorEffect::compressionRatio, muse::qtrc("effects", "Ratio"), QString() },
-        { CompressorEffect::lookaheadMs,
-          muse::qtrc("effects", "Lookahead"),
-          //: Abbreviation of milliseconds, used as a unit suffix
-          muse::qtrc("effects", "ms") },
-        { CompressorEffect::attackMs, muse::qtrc("effects", "Attack"), muse::qtrc("effects", "ms") },
-        { CompressorEffect::releaseMs, muse::qtrc("effects", "Release"), muse::qtrc("effects", "ms") },
+        { CompressorEffect::thresholdDb, muse::qtrc("effects", "Threshold"), units::decibels().m_symbol },
+        { CompressorEffect::makeupGainDb, muse::qtrc("effects", "Make-up gain"), units::decibels().m_symbol },
+        { CompressorEffect::kneeWidthDb, muse::qtrc("effects", "Knee width"), units::decibels().m_symbol },
+        { CompressorEffect::compressionRatio, muse::qtrc("effects", "Ratio"), units::none().m_symbol },
+        { CompressorEffect::lookaheadMs, muse::qtrc("effects", "Lookahead"), units::milliseconds().m_symbol },
+        { CompressorEffect::attackMs, muse::qtrc("effects", "Attack"), units::milliseconds().m_symbol },
+        { CompressorEffect::releaseMs, muse::qtrc("effects", "Release"), units::milliseconds().m_symbol },
         // The view has its own labels for the "show" settings
-        { CompressorEffect::showInput, QString(), QString() },
-        { CompressorEffect::showOutput, QString(), QString() },
-        { CompressorEffect::showActual, QString(), QString() },
-        { CompressorEffect::showTarget, QString(), QString() },
+        { CompressorEffect::showInput, QString(), units::none().m_symbol },
+        { CompressorEffect::showOutput, QString(), units::none().m_symbol },
+        { CompressorEffect::showActual, QString(), units::none().m_symbol },
+        { CompressorEffect::showTarget, QString(), units::none().m_symbol },
     };
 }
 }
