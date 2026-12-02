@@ -66,7 +66,9 @@ var testCase = {
         u.step("Create a project with a 2 s clip", function () {
             u.run("command://project/close")
             Home.goToHome()
-            Home.createNewProject()
+            //! NOTE: one project/new, as the Home tile dispatches: triggering the tile itself fires it twice,
+            //! and the second new project opens at a random later time, in the middle of a step
+            u.run("command://project/new")
             u.sleep(2000)
             Create.newMonoTrack()
             u.selectTrack(0)
