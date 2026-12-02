@@ -571,7 +571,7 @@ void Au3Player::updatePlaybackPosition()
     while (const auto callbackInfo = audioEngine()->consumeNextCallbackInfo()) {
         const auto targetConsumedSamples = static_cast<unsigned long long>(callbackInfo->numSamples)
                                            + (m_currentTarget ? m_currentTarget->consumedSamples : 0);
-        const nanoseconds payloadDuration{ static_cast<long>(callbackInfo->numSamples * 1e9 / sampleRate + .5) };
+        const nanoseconds payloadDuration = callbackInfo->duration;
 
         auto dacTime = callbackInfo->dacTime;
         if (m_currentTarget && m_currentTarget->time > callbackInfo->dacTime) {

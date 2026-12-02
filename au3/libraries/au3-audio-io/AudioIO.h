@@ -178,13 +178,11 @@ public:
     { return mListener.lock(); }
     void SetListener(const std::shared_ptr< AudioIOListener >& listener);
 
-    struct AudioCallbackInfo {
-        TimePoint dacTime;
-        int numSamples = 0;
-    };
-    using AudioCallbackInfoQueue = LockFreeQueue<AudioCallbackInfo>;
-
-    AudioCallbackInfoQueue& GetAudioCallbackInfoQueue() { return mAudioCallbackInfoQueue; }
+    /**
+     * @brief How many frames the callback gave to play, or kept of what was recorded if nothing plays, since the
+     * stream opened. Padding isn't counted. For the device thread only.
+     */
+    long long NumFramesThroughCallback() const { return mNumFramesThroughCallback; }
 
     // Part of the callback
     int CallbackDoSeek();
@@ -431,11 +429,7 @@ protected:
     std::unique_ptr<TransportState> mpTransportState;
 
     // In a jitter-free world, the size of this queue only has to be `ceil(producerRate / consumerRate)`.
-    // If we assume a minimum of 30fps for the consumer (this is supposed to be read by a entity occupied with
-    // smooth rendering of the playback cursor), and a callback pushing maybe as little as 10 samples per
-    // callback (I've just seen 14 samples per callback, on MacOS with a requested buffer size of 10ms),
-    // we get ceil(96000 / 10 / 30) = 360. The rounding to the next power of two should accommodate jitter.
-    AudioCallbackInfoQueue mAudioCallbackInfoQueue { 512 };
+    long long mNumFramesThroughCallback = 0;
 
     //! Captured frames the audio callback must skip before feeding the queue
     //! above for recording-only streams; mirrors the leading frames that
