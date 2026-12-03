@@ -25,6 +25,8 @@ namespace au::audio {
 struct AudioCallbackInfo {
     std::chrono::steady_clock::time_point dacTime;
     int numSamples = 0;
+    //! Accounts for playback speed
+    std::chrono::nanoseconds duration { 0 };
 };
 
 class IAudioEngine : MODULE_GLOBAL_INTERFACE
