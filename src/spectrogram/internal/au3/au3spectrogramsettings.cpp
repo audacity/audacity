@@ -303,9 +303,7 @@ void Au3SpectrogramSettings::SetWindowSize(int size)
 {
     assert(isPowerOfTwo(size));
     m_windowSize = size;
-    if (!isConstantQ()) {
-        DestroyWindows();
-    }
+    DestroyWindows();
 }
 
 float Au3SpectrogramSettings::findBin(float frequency, float binUnit) const
@@ -362,17 +360,13 @@ void Au3SpectrogramSettings::SetZeroPaddingFactor(int factor)
 {
     assert(isPowerOfTwo(factor));
     m_zeroPaddingFactor = factor;
-    if (!isConstantQ()) {
-        DestroyWindows();
-    }
+    DestroyWindows();
 }
 
 void Au3SpectrogramSettings::SetWindowType(SpectrogramWindowType type)
 {
     m_windowType = type;
-    if (!isConstantQ()) {
-        DestroyWindows();
-    }
+    DestroyWindows();
 }
 
 int Au3SpectrogramSettings::ZeroPaddingFactor() const
@@ -397,24 +391,22 @@ bool Au3SpectrogramSettings::isConstantQ() const
     return bandwidthMode() != SpectrogramBandwidthMode::Constant && algorithm == SpectrogramAlgorithm::Frequencies;
 }
 
-bool Au3SpectrogramSettings::matches(std::optional<SpectrogramAlgorithm> _algorithm, std::optional<SpectrogramWindowType> _windowType, int _windowSize,
-             int _zeroPaddingFactor, std::optional<SpectrogramBandwidthMode> _bandwidthMode,
-             std::optional<SpectrogramQfactor> _qfactor) const
+bool Au3SpectrogramSettings::matches(std::optional<SpectrogramAlgorithm> _algorithm,
+                                     std::optional<SpectrogramWindowType> _windowType,
+                                     int _windowSize,
+                                     int _zeroPaddingFactor,
+                                     std::optional<SpectrogramBandwidthMode> _bandwidthMode,
+                                     std::optional<SpectrogramQfactor> _qfactor) const
 {
-    if (_bandwidthMode != bandwidthMode())
-    {
+    if (_bandwidthMode != bandwidthMode()) {
         return false;
     }
-    if (algorithm != _algorithm)
-    {
+    if (algorithm != _algorithm) {
         return false;
     }
-    if (isConstantQ())
-    {
+    if (isConstantQ()) {
         return _qfactor == qfactor();
-    }
-    else
-    {
+    } else {
         return _windowType == WindowType() && _windowSize == WindowSize() && _zeroPaddingFactor == ZeroPaddingFactor();
     }
 }

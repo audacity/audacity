@@ -23,7 +23,7 @@ private:
         _count,         // Will be equal to number of Constant Bandwith elements
         BandwidthQ = 2, // Deliberate overlap with WindowSize. Here just a placeholder to allow for _countQ being correct
         _countQ         // Will be equal to number of ConstantQ Bandwidth elements
-     };
+    };
 
     int rowCount(const QModelIndex&) const override;
     QVariant data(const QModelIndex& index, int role) const override;
