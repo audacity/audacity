@@ -95,7 +95,6 @@ void AlgorithmSectionParameterListModel::onSettingsModelSet(AbstractSpectrogramS
         endResetModel();
     });
 
-
     // In case our model has a signal for signalling a global change of settings, we will listen to that and request a complete model reset
     // A model reset is provoked by setting bandwidth selection (Constant/ConstantQ) since this will reset all GUI element
     QObject::connect(m_settingsModel, &AbstractSpectrogramSettingsModel::useGlobalSettingsChanged, this, [this]() {
@@ -140,7 +139,7 @@ QString AlgorithmSectionParameterListModel::controlLabel(Control control) const
         return muse::qtrc("spectrogram/preferences", "Algorithm");
     case WindowSize_or_BandwidthQ:
         return isConstantQ() ? muse::qtrc("spectrogram/preferences", "Relative bandwidth")
-                             : muse::qtrc("spectrogram/preferences", "Window size");
+               : muse::qtrc("spectrogram/preferences", "Window size");
     case WindowType:
         return muse::qtrc("spectrogram/preferences", "Window type");
     case ZeroPaddingFactor:
@@ -189,9 +188,9 @@ QVariantList AlgorithmSectionParameterListModel::controlPossibleValues(Control c
 {
     switch (control) {
     case Algorithm_or_AlgorithmQ: return isConstantQ() ? toQVariantList(propertyNames(algorithmTableQ))
-                                                       : toQVariantList(propertyNames(algorithmTable));
+                                         : toQVariantList(propertyNames(algorithmTable));
     case WindowSize_or_BandwidthQ: return isConstantQ() ? toQVariantList(propertyNames(bandwidthQTable))
-                                                        : toQVariantList(propertyNames(windowSizeTable));
+                                          : toQVariantList(propertyNames(windowSizeTable));
     case WindowType: return toQVariantList(propertyNames(windowTypeTable));
     case ZeroPaddingFactor: return toQVariantList(propertyNames(zeroPaddingFactorTable));
     case BandwidthSelection: return toQVariantList(propertyNames(bandwidthModeSelectionTable));
@@ -208,7 +207,8 @@ int AlgorithmSectionParameterListModel::controlCurrentValue(Control control) con
         return m_settingsModel->algorithm();
     }
     case WindowSize_or_BandwidthQ: {
-        return isConstantQ() ? m_settingsModel->qfactor() : m_settingsModel->windowSize();
+        return isConstantQ() ? m_settingsModel->qfactor()
+               : m_settingsModel->windowSize();
     }
     case WindowType: {
         return m_settingsModel->windowType();
@@ -231,12 +231,12 @@ int AlgorithmSectionParameterListModel::controlCurrentIndex(Control control) con
     case Algorithm_or_AlgorithmQ:
         return isConstantQ() ? propertyIndex(algorithmTableQ,
                                              static_cast<SpectrogramAlgorithm>(m_settingsModel->algorithm()))
-                             : propertyIndex(algorithmTable,
-                                             static_cast<SpectrogramAlgorithm>(m_settingsModel->algorithm()));
+               : propertyIndex(algorithmTable,
+                               static_cast<SpectrogramAlgorithm>(m_settingsModel->algorithm()));
     case WindowSize_or_BandwidthQ:
         return isConstantQ() ? propertyIndex(bandwidthQTable,
                                              static_cast<SpectrogramQfactor>(m_settingsModel->qfactor()))
-                             :  propertyIndex(windowSizeTable, m_settingsModel->windowSize());
+                :  propertyIndex(windowSizeTable, m_settingsModel->windowSize());
     case WindowType:
         return propertyIndex(windowTypeTable, static_cast<SpectrogramWindowType>(m_settingsModel->windowType()));
     case ZeroPaddingFactor:
@@ -305,5 +305,4 @@ bool AlgorithmSectionParameterListModel::isConstantQ() const
     return m_settingsModel
            && m_settingsModel->bandwidthMode() == static_cast<int>(SpectrogramBandwidthMode::ConstantQ);
 }
-
 }
