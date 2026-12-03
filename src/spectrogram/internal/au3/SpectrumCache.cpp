@@ -495,10 +495,8 @@ void SpecCache::PopulateConstantQ(const Au3SpectrogramSettings& settings, const 
     // Various variables
     const auto sampleRate = clip.GetRate();
     const int& frequencyGainSetting = settings.frequencyGain;
-    const size_t windowSizeSetting = settings.WindowSize();
-    const size_t zeroPaddingFactorSetting = settings.ZeroPaddingFactor();
-    const size_t fftLen = windowSizeSetting * zeroPaddingFactorSetting;
     const auto nBins = settings.NBins();
+    const size_t fftLen = settings.GetFFTLength();
     std::vector<float> gainFactors;
     const auto stretchRatio = clip.GetStretchRatio();
     const auto samplesPerPixel = sampleRate / pixelsPerSecond / stretchRatio;
