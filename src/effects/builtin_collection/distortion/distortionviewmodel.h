@@ -37,6 +37,8 @@ signals:
 
 private:
     void doReload() override;
+    //! Undo and redo restore the settings of a realtime effect
+    void doUpdateSettings() override { doReload(); }
     void updateKnobs();
 
     QList<QObject*> m_knobs;
