@@ -34,16 +34,16 @@
 #include "dynamics/timeline/dynamicsplaystatemodel.h"
 #include "dynamics/compressor/compressoreffect.h"
 #include "dynamics/compressor/compressorviewmodel.h"
-#include "dynamics/compressor/compressorsettingmodel.h"
+#include "dynamics/compressor/compressorsettingspecs.h"
 #include "dynamics/limiter/limitereffect.h"
 #include "dynamics/limiter/limiterviewmodel.h"
-#include "dynamics/limiter/limitersettingmodel.h"
+#include "dynamics/limiter/limitersettingspecs.h"
 #include "normalize/normalizeeffect.h"
 #include "normalize/normalizeviewmodel.h"
 #include "tonegen/chirpeffect.h"
 #include "tonegen/toneeffect.h"
 #include "reverb/reverbeffect.h"
-#include "reverb/reverbviewmodel.h"
+#include "reverb/reverbsettingspecs.h"
 #include "basstreble/basstrebleeffect.h"
 #include "basstreble/basstrebleviewmodel.h"
 #include "echo/echoeffect.h"
@@ -61,7 +61,7 @@
 #include "silencegen/silenceviewmodel.h"
 #include "slidingstretch/slidingstretcheffect.h"
 #include "slidingstretch/slidingstretchviewmodel.h"
-#include "slidingstretch/slidingstretchsettingmodel.h"
+#include "slidingstretch/slidingstretchsettingspecs.h"
 #include "noisegen/noisegenerator.h"
 #include "noisegen/noiseviewmodel.h"
 #include "noisereduction/noisereductioneffect.h"
@@ -152,11 +152,11 @@ void BuiltinCollectionLoader::init()
     regView(ClickRemovalEffect::Symbol, u"qrc:/clickremoval/ClickRemovalView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(CompressorViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(CompressorSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<CompressorSettingSpecs>, "CompressorSettingModelFactory");
     regView(CompressorEffect::Symbol, u"qrc:/dynamics/compressor/CompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LimiterViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LimiterSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LimiterSettingSpecs>, "LimiterSettingModelFactory");
     regView(LimiterEffect::Symbol, u"qrc:/dynamics/limiter/LimiterView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(NormalizeViewModelFactory);
@@ -175,7 +175,7 @@ void BuiltinCollectionLoader::init()
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(ToneViewModelFactory);
     regView(ToneEffect::Symbol, u"qrc:/tonegen/ToneView.qml");
 
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(ReverbViewModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<ReverbSettingSpecs>, "ReverbSettingModelFactory");
     regView(ReverbEffect::Symbol, u"qrc:/reverb/ReverbView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(BassTrebleViewModelFactory);
@@ -206,7 +206,7 @@ void BuiltinCollectionLoader::init()
     regView(SilenceGenerator::Symbol, u"qrc:/silencegen/SilenceView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(SlidingStretchViewModelFactory);
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(SlidingStretchSettingModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<SlidingStretchSettingSpecs>, "SlidingStretchSettingModelFactory");
     regView(SlidingStretchEffect::Symbol, u"qrc:/slidingstretch/SlidingStretchView.qml");
 
     qmlRegisterType<DynamicsTimeline>("Audacity.BuiltinEffectsCollection", 1, 0, "DynamicsTimeline");

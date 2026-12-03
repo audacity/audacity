@@ -57,14 +57,14 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressoreffect.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitereffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitereffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingspecs.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/dynamicseffectsmacros.h
 
     ${CMAKE_CURRENT_LIST_DIR}/normalize/normalizeeffect.cpp
@@ -105,8 +105,8 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.h
@@ -148,8 +148,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretcheffect.h
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchviewmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/noisegen/noisegenerator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/noisegen/noisegenerator.h
