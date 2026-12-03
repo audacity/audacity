@@ -696,16 +696,16 @@ SakiPapa 2022-2026</translation>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="17"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="168"/>
         <source>Automatic crash recovery</source>
-        <translation>クラッシュ自動復旧</translation>
+        <translation>クラッシュを自動復旧</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="62"/>
         <source>The following projects were not saved properly the last time Audacity was run and can be automatically recovered.
 
 After recovery, save the projects to ensure changes are written to disk.</source>
-        <translation>次のプロジェクトは、Audacityを前回使用したときに正しく保存ませんでした。自動的に復旧を行うことができます。
+        <translation>次のプロジェクトは、Audacityを前回使用したときに正しく保存されませんでした。自動的に復旧を行うことができます。
 
-リカバリ後は、変更内容を確実にストレージへ書き込むために、プロジェクトを保存してください。</translation>
+復旧後は、変更内容を確実にストレージへ書き込むために、プロジェクトを保存してください。</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
@@ -1032,12 +1032,12 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="85"/>
         <source>Clip visualization</source>
-        <translation>クリップの表示形式</translation>
+        <translation>クリップ表示形式</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="90"/>
         <source>Clip visualization options</source>
-        <translation>クリップの表示形式のオプション</translation>
+        <translation>クリップ表示形式のオプション</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="95"/>
@@ -3699,7 +3699,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="66"/>
         <source>Update display while playing</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生中も表示を更新</translation>
+        <translation>再生中も表示をアップデート</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="75"/>
@@ -3965,7 +3965,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="115"/>
         <source>Change play region</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生範囲を変更</translation>
+        <translation>再生領域を変更</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="128"/>
@@ -4055,7 +4055,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="269"/>
         <source>Solo/unsolo focused track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>対象トラックのソロ/ソロ解除</translation>
+        <translation>対象トラックをソロ/ソロ解除</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="279"/>
@@ -4175,13 +4175,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="58"/>
         <source>Paste (overlaps other clips)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>ペースト（ほかのクリップにオーバーラップする）</translation>
+        <translation>ペースト（ほかのクリップにオーバーラップ）</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="67"/>
         <source>Paste (preserves synchronization on all tracks)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>ペースト（すべてのトラックの同期を維持する）</translation>
+        <translation>ペースト（すべてのトラックの同期を維持）</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="76"/>
@@ -4686,13 +4686,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="979"/>
         <source>Multi track selection previous</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>複数トラックを前へ選択</translation>
+        <translation>複数トラック選択を前へ拡張</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="989"/>
         <source>Multi track selection next</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>複数トラックを次へ選択</translation>
+        <translation>複数トラック選択を次へ拡張</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1009"/>
@@ -5103,7 +5103,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="68"/>
         <source>Update display while playing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>再生中も表示を更新する</translation>
+        <translation>再生中も表示をアップデートする</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="77"/>
@@ -5458,7 +5458,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="271"/>
         <source>Solo/unsolo focused track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>対象トラックのソロ/ソロ解除する</translation>
+        <translation>対象トラックをソロ/ソロ解除する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="281"/>
@@ -5572,7 +5572,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="41"/>
         <source>Cancel the current interaction or clear the selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>現在の操作をキャンセルするか、選択を解除する</translation>
+        <translation>現在の操作をキャンセルするか、選択を解除</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="51"/>
@@ -5584,13 +5584,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="60"/>
         <source>Paste (overlaps other clips)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>ペーストする（ほかのクリップにオーバーラップする）</translation>
+        <translation>ペーストする（ほかのクリップにオーバーラップ）</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="69"/>
         <source>Paste (preserves synchronization on all tracks)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>ペーストする（すべてのトラックの同期を維持する）</translation>
+        <translation>ペーストする（すべてのトラックの同期を維持）</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="78"/>
@@ -6178,7 +6178,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="172"/>
         <source>Apply %1 with the given parameters</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence. %1 is the effect name</extracomment>
-        <translation>指定されたパラメータで %1を適用する</translation>
+        <translation>指定されたパラメータで%1を適用する</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="183"/>
@@ -9497,7 +9497,7 @@ Daulton</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="339"/>
         <source>Error.~%Track sample rate below 100 Hz is not supported.</source>
-        <translation>エラー。~%トラックにおける100 Hz未満のサンプルレートは対応していません。</translation>
+        <translation>エラー。~%トラックにおける100 Hz未満のサンプルレートには対応していません。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="340"/>
@@ -9706,7 +9706,7 @@ or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
     <message>
         <location filename="../../src/effects/builtin_collection/repair/repaireffect.cpp" line="71"/>
         <source>The Repair effect cannot be applied within stretched or shrunk clips</source>
-        <translation>修復エフェクトは、伸縮されたクリップ内では使用できません</translation>
+        <translation>修復エフェクトは、ストレッチ（伸縮）されたクリップ内では使用できません</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/repair/repaireffect.cpp" line="77"/>
@@ -14175,7 +14175,7 @@ file format. </source>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1571"/>
         <source>The project sample rate (%1) and bit rate (%2 kbps) combination is not
 supported by the current output file format. </source>
-        <translation>プロジェクトのサンプルレート（%1）とビットレート（%2 kbps）の組み合わせは
+        <translation>プロジェクトのサンプルレート（%1）とビットレート（%2 kbps）の組み合わせは、
 現在のファイルフォーマットには対応していません。 </translation>
     </message>
     <message>
@@ -18796,7 +18796,7 @@ For tips on freeing up space, click the help button.</source>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1762"/>
         <source>(Recovered)</source>
         <extracomment>E.g this is recovered audio that had been lost.</extracomment>
-        <translation>（回復済）</translation>
+        <translation>（復旧済み）</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1862"/>
