@@ -15,6 +15,8 @@ set(MODULE_SRC
     # AU3
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3audioengine.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3audioengine.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/heardframes.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/heardframes.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3audiodrivercontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3audiodrivercontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3audioiolistener.h
