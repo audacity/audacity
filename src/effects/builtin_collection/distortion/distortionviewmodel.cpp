@@ -30,11 +30,10 @@ DistortionViewModel::DistortionViewModel(QObject* parent, int instanceId)
 void DistortionViewModel::doReload()
 {
     if (dcBlockUsed()) {
-        m_savedDcBlock = dcBlock();
+        m_savedDcBlock = settings<EffectDistortionSettings>().mDCBlock;
     }
     updateKnobs();
     emit typeChanged();
-    emit dcBlockChanged();
 }
 
 void DistortionViewModel::updateKnobs()
@@ -46,7 +45,7 @@ void DistortionViewModel::updateKnobs()
     m_knobsType = currentType;
 
     const QList<QObject*> oldKnobs = std::exchange(m_knobs, {});
-    std::ranges::transform(DistortionSettingSpecs::specs(currentType), std::back_inserter(m_knobs),
+    std::ranges::transform(DistortionSettingSpecs::knobSpecs(currentType), std::back_inserter(m_knobs),
                            [this](SettingSpec<EffectDistortionSettings> spec) -> QObject* {
         return new SettingSpecModel<EffectDistortionSettings>(this, m_instanceId, std::move(spec));
     });
@@ -95,20 +94,4 @@ QList<QObject*> DistortionViewModel::knobs() const
 bool DistortionViewModel::dcBlockUsed() const
 {
     return usesDcBlock(type());
-}
-
-bool DistortionViewModel::dcBlock() const
-{
-    return settings<EffectDistortionSettings>().mDCBlock;
-}
-
-void DistortionViewModel::setDcBlock(bool newDcBlock)
-{
-    if (dcBlock() == newDcBlock) {
-        return;
-    }
-    modifySettings<EffectDistortionSettings>([newDcBlock](EffectSettings& settings) {
-        settings.cast<EffectDistortionSettings>()->mDCBlock = newDcBlock;
-    });
-    emit dcBlockChanged();
 }

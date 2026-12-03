@@ -53,6 +53,7 @@
 #include "wahwah/wahwaheffect.h"
 #include "wahwah/wahwahsettingspecs.h"
 #include "distortion/distortioneffect.h"
+#include "distortion/distortionsettingspecs.h"
 #include "distortion/distortionviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
@@ -194,6 +195,7 @@ void BuiltinCollectionLoader::init()
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<DistortionSettingSpecs>, "DistortionSettingModelFactory");
     regView(DistortionEffect::Symbol, u"qrc:/distortion/DistortionView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
