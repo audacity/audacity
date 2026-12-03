@@ -46,6 +46,8 @@ private:
 
     QList<QObject*> m_knobs;
     std::optional<int> m_knobsType;
+    //! What the user chose for a type that uses the DC blocking filter, to restore it when coming back to one
+    bool m_savedDcBlock = false;
 };
 
 class DistortionViewModelFactory : public EffectViewModelFactory<DistortionViewModel>
