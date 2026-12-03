@@ -377,12 +377,14 @@ public:
     void MakeMono();
 
     /*!
-     * @brief Mixes down to mono by averaging. Returns `true` on complete conversion.
+     * @brief Mixes down to mono, by averaging unless weights are given. Returns `true` on complete conversion.
      * @details Converts all clips to mono by mixdown.
+     * Each sample of the result is the left one times `leftWeight` plus the right one times `rightWeight`.
      * No care is taken to restore the initial state if convertion gets interrupted between clips,
      * in which case `false` is returned and the track should be disposed of.
      */
-    bool MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel);
+    bool MixDownToMono(const std::function<void(double)>& progress,
+                       const std::function<bool()>& cancel, float leftWeight = 0.5f, float rightWeight = 0.5f);
 
     /*!
      * @brief If stereo/mono, ensures all clips within it are stereo/mono, converting them if necessary.
