@@ -98,7 +98,7 @@ void AlgorithmSectionParameterListModel::onSettingsModelSet(AbstractSpectrogramS
     // In case our model has a signal for signalling a global change of settings, we will listen to that and request a complete model reset
     // A model reset is provoked by setting bandwidth selection (Constant/ConstantQ) since this will reset all GUI element
     QObject::connect(m_settingsModel, &AbstractSpectrogramSettingsModel::useGlobalSettingsChanged, this, [this]() {
-        setData(createIndex(static_cast<int>(BandwidthSelection), 0) ,m_settingsModel->bandwidthMode(), ControlCurrentIndexRole);
+        setData(createIndex(static_cast<int>(BandwidthSelection), 0), m_settingsModel->bandwidthMode(), ControlCurrentIndexRole);
     });
 }
 
