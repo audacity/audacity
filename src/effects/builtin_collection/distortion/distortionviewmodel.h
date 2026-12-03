@@ -19,7 +19,6 @@ class DistortionViewModel : public BuiltinEffectModel
     Q_PROPERTY(int type READ type WRITE setType NOTIFY typeChanged FINAL)
     Q_PROPERTY(QList<QObject*> knobs READ knobs NOTIFY knobsChanged FINAL)
     Q_PROPERTY(bool dcBlockUsed READ dcBlockUsed NOTIFY typeChanged FINAL)
-    Q_PROPERTY(bool dcBlock READ dcBlock WRITE setDcBlock NOTIFY dcBlockChanged FINAL)
 
 public:
     DistortionViewModel(QObject* parent, int instanceId);
@@ -32,13 +31,9 @@ public:
     QList<QObject*> knobs() const;
     bool dcBlockUsed() const;
 
-    bool dcBlock() const;
-    void setDcBlock(bool newDcBlock);
-
 signals:
     void typeChanged();
     void knobsChanged();
-    void dcBlockChanged();
 
 private:
     void doReload() override;
