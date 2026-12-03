@@ -99,6 +99,18 @@ struct AudioIOStartTransportOptions
      * or AudioIO::AudioCallback.
      */
     DeviceCallback deviceCallback{};
+
+    /**
+     * @brief The most frames `deviceCallback` may ask for per frame that the device plays, as when it makes the
+     * engine play at another speed. The playback queue is given room for as much.
+     */
+    double maxDeviceClockRatio{ 1.0 };
+
+    /**
+     * @brief If not null, how many frames `deviceCallback` asks for per frame that the device plays, at the time of
+     * the call. Called from the audio thread, which keeps the playback queue as many times deeper.
+     */
+    std::function<double()> deviceClockRatio;
 };
 
 struct AudioIODiagnostics {
