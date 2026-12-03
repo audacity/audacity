@@ -78,8 +78,7 @@ void TrackSpectrogramSettingsModel::componentComplete()
 
 void TrackSpectrogramSettingsModel::onSettingChanged(bool resetUseGlobalSettings)
 {
-    if (resetUseGlobalSettings)
-    {
+    if (resetUseGlobalSettings) {
         setUseGlobalSettings(false);
     }
     spectrogramService()->notifyAboutTrackSpectrogramConfigurationChanged(m_trackId);

@@ -331,7 +331,7 @@ size_t Au3SpectrogramSettings::NBins() const
 
 float Au3SpectrogramSettings::calculateQ() const
 {
-    float nth = 0;
+    float nth = 24; // Safe default
     switch (m_qfactor) {
     case SpectrogramQfactor::Cpb_1:
         nth = 1.0;
@@ -354,11 +354,9 @@ float Au3SpectrogramSettings::calculateQ() const
     default:
         break;
     }
-    wxASSERT(nth > 0); // Expect to be populated by now
 
     return 1.0 / (2.0 * sinh(log(2) / 2 * nth));
 }
-
 
 void Au3SpectrogramSettings::SetZeroPaddingFactor(int factor)
 {
@@ -392,5 +390,32 @@ void Au3SpectrogramSettings::setQfactor(SpectrogramQfactor q)
 {
     m_qfactor = q;
     DestroyWindows();
+}
+
+bool Au3SpectrogramSettings::isConstantQ() const
+{
+    return bandwidthMode() != SpectrogramBandwidthMode::Constant && algorithm == SpectrogramAlgorithm::Frequencies;
+}
+
+bool Au3SpectrogramSettings::matches(std::optional<SpectrogramAlgorithm> _algorithm, std::optional<SpectrogramWindowType> _windowType, int _windowSize,
+             int _zeroPaddingFactor, std::optional<SpectrogramBandwidthMode> _bandwidthMode,
+             std::optional<SpectrogramQfactor> _qfactor) const
+{
+    if (_bandwidthMode != bandwidthMode())
+    {
+        return false;
+    }
+    if (algorithm != _algorithm)
+    {
+        return false;
+    }
+    if (isConstantQ())
+    {
+        return _qfactor == qfactor();
+    }
+    else
+    {
+        return _windowType == WindowType() && _windowSize == WindowSize() && _zeroPaddingFactor == ZeroPaddingFactor();
+    }
 }
 } // namespace au::spectrogram

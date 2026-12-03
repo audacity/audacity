@@ -48,19 +48,11 @@ public:
     SpectrogramScale scaleType = static_cast<SpectrogramScale>(0);
     SpectrogramAlgorithm algorithm = static_cast<SpectrogramAlgorithm>(0);
 
-    bool isConstantQ() const { return bandwidthMode() != SpectrogramBandwidthMode::Constant && algorithm == SpectrogramAlgorithm::Frequencies; }
-    bool matches(std::optional<SpectrogramAlgorithm> _algorithm, std::optional<SpectrogramWindowType> _windowType, int _windowSize, int _zeroPaddingFactor, std::optional<SpectrogramBandwidthMode> _bandwidthMode, std::optional<SpectrogramQfactor> _qfactor) const {
-        if (_bandwidthMode != bandwidthMode()) return false;
-        if (algorithm != _algorithm) return false;
-        if (isConstantQ())
-        {
-            return   _qfactor == qfactor();
-        }
-        else
-        {
-            return _windowType == WindowType() && _windowSize == WindowSize() && _zeroPaddingFactor == ZeroPaddingFactor();
-        }
-    }
+    bool isConstantQ() const;
+
+    bool matches(std::optional<SpectrogramAlgorithm> _algorithm, std::optional<SpectrogramWindowType> _windowType, int _windowSize,
+                 int _zeroPaddingFactor, std::optional<SpectrogramBandwidthMode> _bandwidthMode,
+                 std::optional<SpectrogramQfactor> _qfactor) const;
 
     SpectrogramWindowType WindowType() const { return m_windowType; }
     void SetWindowType(SpectrogramWindowType type);
@@ -91,7 +83,6 @@ public:
 
     // calculator needed for constant-Q spectrogram
     std::unique_ptr<TFT::ITimeFrequencyCalculator> pTFCalculator;
-
 
 private:
     enum {
