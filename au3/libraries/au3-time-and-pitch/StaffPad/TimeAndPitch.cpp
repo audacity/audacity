@@ -556,4 +556,14 @@ int TimeAndPitch::getLatencySamplesForStretchRatio(float timeStretch) const
     const float coeff = (timeStretch < 1.f) ? (1.f / 3.f) : (2.f / 3.f);
     return int(getLatencySamples() * (timeStretch * coeff + (1 - coeff)));
 }
+double TimeAndPitch::getNumOutputSamplesHeld() const
+{
+    const double hop_s = d->exact_hop_s == 0.0 ? d->next_exact_hop_s : d->exact_hop_s;
+    const double outputPerInput = hop_s / d->exact_hop_a;
+    // Up to the middle of the last analysed window: half of it, what was fed since, and 3 for resampling
+    const double numInputSamples = fftSize / 2.0 + _analysis_hop_counter + 3.0 / _pitchFactor;
+    // Up to the middle of the last synthesized window, which begins a hop before the end of what is available
+    const double numOutputSamples = _availableOutputSamples - hop_s + fftSize / 2.0;
+    return numOutputSamples + numInputSamples * outputPerInput;
+}
 } // namespace staffpad
