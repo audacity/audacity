@@ -301,6 +301,10 @@ public:
     double mHardwareCaptureLatencyMs{ 0 };
     /// Occupancy of the queue we try to maintain, with bigger batches if needed
     size_t mPlaybackQueueMinimum;
+    /// Capacity of the playback RingBuffer, were the device clock ratio always 1
+    size_t mPlaybackQueueNominalSize { 0u };
+    /// See AudioIOStartTransportOptions::deviceClockRatio
+    std::function<double()> mDeviceClockRatio;
 
     double mMinCaptureSecsToCopy;
     /*! Read by a worker thread but unchanging during playback */

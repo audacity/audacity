@@ -59,6 +59,7 @@ time warp info and AudioIOListener and whether the playback is looped.
 
 *//*******************************************************************/
 #include "AudioIO.h"
+#include "PlaybackQueueDepth.h"
 
 #include "AudioIOExt.h"
 #include "AudioIOListener.h"
@@ -1352,6 +1353,9 @@ bool AudioIO::AllocateBuffers(
     mMinCaptureSecsToCopy
         =0.2;
 
+    // Whole, for the buffer sizes to stay multiples of mPlaybackSamplesToCopy
+    const auto maxDeviceClockRatio = static_cast<size_t>(std::ceil(std::max(1.0, options.maxDeviceClockRatio)));
+
     bool bDone;
     do{
         bDone = true; // assume success
@@ -1369,6 +1373,12 @@ bool AudioIO::AllocateBuffers(
 
                 // Adjust mPlaybackRingBufferSecs correspondingly
                 mPlaybackRingBufferSecs = PlaybackPolicy::Duration { playbackBufferSize / mRate };
+
+                // A device callback that asks for more frames than the device plays empties the buffers as many
+                // times faster. Room is made for that, but FillPlayBuffers only uses as much as the ratio then is.
+                mPlaybackQueueNominalSize = playbackBufferSize;
+                mDeviceClockRatio = options.deviceClockRatio;
+                playbackBufferSize *= maxDeviceClockRatio;
 
                 mPlaybackBuffers.resize(0);
                 mProcessingBuffers.resize(0);
@@ -1479,8 +1489,9 @@ bool AudioIO::AllocateBuffers(
                 mPlaybackSchedule.mTimeQueue.Init(timeQueueSize);
             }
 
-            const size_t playbackBufferSize = std::max((size_t)lrint(
-                                                           mRate * mPlaybackRingBufferSecs.count()), mHardwarePlaybackLatencyFrames * 2);
+            const size_t playbackBufferSize = maxDeviceClockRatio * std::max((size_t)lrint(
+                                                                                 mRate * mPlaybackRingBufferSecs.count()),
+                                                                             mHardwarePlaybackLatencyFrames * 2);
             for (auto& track : mPlaybackTracks) {
                 for (auto& buffer : track.mBuffers) {
                     buffer.reset();
@@ -2001,7 +2012,16 @@ void AudioIO::FillPlayBuffers()
 
     // To keep things simple, we write no more data than is vacant in
     // ALL buffers, and advance the global time by that much.
-    auto nAvailable = GetCommonlyFreePlayback();
+    // Nor more than what the device clock ratio takes, where there is one: see GetPlaybackQueueDepth
+    const PlaybackQueueDepth depth = mDeviceClockRatio
+                                     ? GetPlaybackQueueDepth(mPlaybackQueueNominalSize, mPlaybackQueueMinimum,
+                                                             mPlaybackSamplesToCopy, mDeviceClockRatio())
+                                     : PlaybackQueueDepth { std::numeric_limits<size_t>::max(), mPlaybackQueueMinimum };
+    const auto GetAvailable = [&]() -> size_t {
+        const auto nWritten = GetCommonlyWrittenForPlayback();
+        return std::min(GetCommonlyFreePlayback(), depth.target - std::min(depth.target, nWritten));
+    };
+    auto nAvailable = GetAvailable();
 
     // Don't fill the buffers at all unless we can do
     // at least mPlaybackSamplesToCopy. This improves performance
@@ -2020,7 +2040,7 @@ void AudioIO::FillPlayBuffers()
         // Note that reader might concurrently consume between loop passes below
         // So this might not be nondecreasing
         auto nReady = GetCommonlyWrittenForPlayback();
-        return mPlaybackQueueMinimum - std::min(mPlaybackQueueMinimum, nReady);
+        return depth.minimum - std::min(depth.minimum, nReady);
     };
     auto nNeeded = GetNeeded();
 
@@ -2048,8 +2068,10 @@ void AudioIO::FillPlayBuffers()
 
     while (true) {
         // Limit maximum buffer size (increases performance)
+        // No more at a time than the mixers have room for, which is for mPlaybackQueueMinimum: the minimum that a
+        // device clock ratio takes may be more, and is then reached in several passes of this loop
         auto available = std::min(nAvailable,
-                                  std::max(nNeeded, mPlaybackSamplesToCopy));
+                                  std::max(std::min(nNeeded, mPlaybackQueueMinimum), mPlaybackSamplesToCopy));
 
         // After each loop pass or after break
         Finally Do{ Flush };
@@ -2068,7 +2090,7 @@ void AudioIO::FillPlayBuffers()
         }
 
         // Might increase because the reader consumed some
-        nAvailable = GetCommonlyFreePlayback();
+        nAvailable = GetAvailable();
     }
 }
 
