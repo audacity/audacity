@@ -23,6 +23,32 @@ bool au::trackedit::utils::hasStereoTrack(const au::trackedit::TrackList& tracks
     });
 }
 
+std::vector<au::trackedit::TimeSpan> au::trackedit::utils::mergedTimeSpans(const std::vector<TimeSpan>& spans)
+{
+    std::vector<std::pair<secs_t, secs_t> > sorted;
+    sorted.reserve(spans.size());
+    for (const TimeSpan& span : spans) {
+        sorted.emplace_back(span.start(), span.end());
+    }
+    std::sort(sorted.begin(), sorted.end());
+
+    std::vector<std::pair<secs_t, secs_t> > merged;
+    for (const auto& [start, end] : sorted) {
+        if (!merged.empty() && start <= merged.back().second) {
+            merged.back().second = std::max(merged.back().second, end);
+        } else {
+            merged.emplace_back(start, end);
+        }
+    }
+
+    std::vector<TimeSpan> result;
+    result.reserve(merged.size());
+    for (const auto& [start, end] : merged) {
+        result.emplace_back(start, end);
+    }
+    return result;
+}
+
 au::trackedit::TrackIdList au::trackedit::utils::itemTrackIds(const ItemKeys& items)
 {
     TrackIdList result;

@@ -125,6 +125,43 @@ public:
         return res ? m_controller->select(command) : res.ret;
     }
 
+    muse::Ret deleteAllTracksRipple()
+    {
+        return m_controller->doGlobalDeleteAllTracksRipple();
+    }
+
+    muse::Ret cutAllTracksRipple()
+    {
+        return m_controller->doGlobalCutAllTracksRipple();
+    }
+
+    void selectItemsThatAreApart()
+    {
+        const ClipKey firstClip { 1, 10 };
+        const ClipKey secondClip { 1, 11 };
+        const LabelKey label { 2, 20 };
+        ON_CALL(*m_selectionController, selectedClips()).WillByDefault(Return(ClipKeyList { firstClip, secondClip }));
+        ON_CALL(*m_selectionController, selectedLabels()).WillByDefault(Return(LabelKeyList { label }));
+
+        const auto clipAt = [](const ClipKey& key, double start, double end) {
+            Clip clip;
+            clip.key = key;
+            clip.startTime = start;
+            clip.endTime = end;
+            return clip;
+        };
+        ON_CALL(*m_trackeditProject, clip(firstClip)).WillByDefault(Return(clipAt(firstClip, 1.0, 2.0)));
+        ON_CALL(*m_trackeditProject, clip(secondClip)).WillByDefault(Return(clipAt(secondClip, 5.0, 6.0)));
+
+        Label labelOverSecondClip;
+        labelOverSecondClip.key = label;
+        labelOverSecondClip.startTime = 5.5;
+        labelOverSecondClip.endTime = 7.0;
+        ON_CALL(*m_trackeditProject, label(label)).WillByDefault(Return(labelOverSecondClip));
+
+        ON_CALL(*m_trackeditProject, trackIdList()).WillByDefault(Return(std::vector<TrackId> { 1, 2, 3 }));
+    }
+
     muse::Ret selectNextClip()
     {
         return m_controller->selectAdjacentClip(TrackeditActionsController::ClipStep::Next);
@@ -269,6 +306,38 @@ TEST_F(TrackeditActionsControllerTests, MultiClipCutHandsClipsAndLabelsToOneCut)
 
     //! [WHEN] The multi-item cut runs
     cutMultiItems(false);
+}
+
+TEST_F(TrackeditActionsControllerTests, DeleteAllTracksRippleRemovesTheTimeOfEachSelectedItemOnly)
+{
+    //! [GIVEN] Selected items that are not next to each other
+    selectItemsThatAreApart();
+
+    //! [EXPECT] The time of each item is removed from all the tracks, and not the time between them
+    const std::vector<TimeSpan> itemsSpans { { 1.0, 2.0 }, { 5.0, 6.0 }, { 5.5, 7.0 } };
+    EXPECT_CALL(*m_trackeditInteraction, removeTracksDataInSpans(TrackIdList { 1, 2, 3 }, itemsSpans, true)).WillOnce(Return(true));
+    EXPECT_CALL(*m_trackeditInteraction, removeTracksData(::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);
+
+    //! [WHEN] Deleting and closing the gap on all tracks
+    EXPECT_TRUE(deleteAllTracksRipple());
+}
+
+TEST_F(TrackeditActionsControllerTests, CutAllTracksRippleCutsTheTimeOfEachSelectedItemOnly)
+{
+    //! [GIVEN] Selected items that are not next to each other
+    selectItemsThatAreApart();
+
+    //! [EXPECT] The selected items are cut, and the time of each is removed from all the tracks, not the time between them
+    const std::vector<TimeSpan> itemsSpans { { 1.0, 2.0 }, { 5.0, 6.0 }, { 5.5, 7.0 } };
+    EXPECT_CALL(*m_trackeditInteraction,
+                cutItemsRemovingTracksDataInSpans(ClipKeyList { { 1, 10 }, { 1, 11 } }, LabelKeyList { { 2, 20 } },
+                                                  TrackIdList { 1, 2, 3 }, itemsSpans))
+    .WillOnce(Return(true));
+    EXPECT_CALL(*m_trackeditInteraction,
+                cutItemDataIntoClipboard(::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);
+
+    //! [WHEN] Cutting and closing the gap on all tracks
+    EXPECT_TRUE(cutAllTracksRipple());
 }
 
 TEST_F(TrackeditActionsControllerTests, KeyboardMoveRequestsPreviewInsteadOfEditingItems)

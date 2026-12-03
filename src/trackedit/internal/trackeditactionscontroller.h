@@ -100,6 +100,8 @@ private:
     muse::Ret doGlobalDeletePerTrackRipple();
     muse::Ret doGlobalDeleteAllTracksRipple();
 
+    std::vector<TimeSpan> selectedItemsSpans() const;
+
     muse::Ret multiClipCut(bool moveClips);
     muse::Ret rangeSelectionCut(bool moveClips);
 

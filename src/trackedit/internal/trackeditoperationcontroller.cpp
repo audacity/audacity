@@ -7,6 +7,7 @@
 #include "projectscene/projectscenecommands.h"
 
 #include "trackediterrors.h"
+#include "trackeditutils.h"
 
 #include "framework/global/containers.h"
 #include "framework/global/defer.h"
@@ -379,6 +380,35 @@ bool TrackeditOperationController::removeTracksData(const TrackIdList& tracksIds
         return true;
     }
     return false;
+}
+
+bool TrackeditOperationController::removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans,
+                                                           bool moveClips)
+{
+    if (!doRemoveTracksDataInSpans(tracksIds, spans, moveClips)) {
+        return false;
+    }
+
+    //: Undo history entry name; shown after Undo and Redo in the Edit menu
+    projectHistory()->pushHistoryState(muse::trc("trackedit", "Delete"), muse::trc("trackedit", "Delete and close gap"));
+    return true;
+}
+
+bool TrackeditOperationController::doRemoveTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans,
+                                                             bool moveClips)
+{
+    const std::vector<TimeSpan> merged = utils::mergedTimeSpans(spans);
+    if (merged.empty()) {
+        return false;
+    }
+
+    for (auto span = merged.rbegin(); span != merged.rend(); ++span) {
+        if (!tracksInteraction()->removeTracksData(tracksIds, span->start(), span->end(), moveClips)) {
+            projectHistory()->rollbackState();
+            return false;
+        }
+    }
+    return true;
 }
 
 muse::RetVal<ClipKeyList> TrackeditOperationController::moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset,
@@ -1277,6 +1307,26 @@ bool TrackeditOperationController::cutItems(const ClipKeyList& clipKeys, const L
         action = muse::trc("trackedit", "Cut multiple labels");
     }
     projectHistory()->pushHistoryState(muse::trc("trackedit", "Cut to the clipboard"), action);
+    return true;
+}
+
+bool TrackeditOperationController::cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys,
+                                                                     const TrackIdList& tracksIds,
+                                                                     const std::vector<TimeSpan>& spans)
+{
+    if (clipKeys.empty() && labelKeys.empty()) {
+        return false;
+    }
+
+    if (!copyItems(clipKeys, labelKeys)) {
+        return false;
+    }
+
+    if (!doRemoveTracksDataInSpans(tracksIds, spans, true)) {
+        return false;
+    }
+
+    projectHistory()->pushHistoryState(muse::trc("trackedit", "Cut to the clipboard"), muse::trc("trackedit", "Cut"));
     return true;
 }
 
