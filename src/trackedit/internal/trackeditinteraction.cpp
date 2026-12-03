@@ -172,6 +172,11 @@ bool TrackeditInteraction::removeTracksData(const TrackIdList& tracksIds, secs_t
     return withPlaybackStop(&ITrackeditInteraction::removeTracksData, tracksIds, begin, end, moveClips);
 }
 
+bool TrackeditInteraction::removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips)
+{
+    return withPlaybackStop(&ITrackeditInteraction::removeTracksDataInSpans, tracksIds, spans, moveClips);
+}
+
 muse::RetVal<ClipKeyList> TrackeditInteraction::moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset,
                                                           int trackPositionOffset)
 {
@@ -528,6 +533,12 @@ bool TrackeditInteraction::copyItems(const ClipKeyList& clipKeys, const LabelKey
 bool TrackeditInteraction::cutItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, bool moveClips)
 {
     return withPlaybackStop(&ITrackeditInteraction::cutItems, clipKeys, labelKeys, moveClips);
+}
+
+bool TrackeditInteraction::cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys,
+                                                             const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans)
+{
+    return withPlaybackStop(&ITrackeditInteraction::cutItemsRemovingTracksDataInSpans, clipKeys, labelKeys, tracksIds, spans);
 }
 
 int64_t TrackeditInteraction::itemGroupId(const TrackItemKey& key) const
