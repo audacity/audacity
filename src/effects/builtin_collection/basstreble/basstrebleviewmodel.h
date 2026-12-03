@@ -30,9 +30,8 @@ signals:
 private:
 
     void doReload() override;
-    void doUpdateSettings() override
-    {
-    }
+    //! Undo and redo restore the settings of a realtime effect
+    void doUpdateSettings() override { doReload(); }
 
     double compensateGain(const double currentGain, double currentValue, double newValue);
 
