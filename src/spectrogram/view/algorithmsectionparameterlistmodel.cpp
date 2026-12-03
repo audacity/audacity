@@ -98,7 +98,7 @@ void AlgorithmSectionParameterListModel::onSettingsModelSet(AbstractSpectrogramS
     // In case our model has a signal for signalling a global change of settings, we will listen to that and request a complete model reset
     // A model reset is provoked by setting bandwidth selection (Constant/ConstantQ) since this will reset all GUI element
     QObject::connect(m_settingsModel, &AbstractSpectrogramSettingsModel::useGlobalSettingsChanged, this, [this]() {
-        setData(createIndex(static_cast<int>(BandwidthSelection), 0) , m_settingsModel->bandwidthMode(), ControlCurrentIndexRole);
+        setData(createIndex(static_cast<int>(BandwidthSelection), 0) ,m_settingsModel->bandwidthMode(), ControlCurrentIndexRole);
     });
 }
 
@@ -188,9 +188,9 @@ QVariantList AlgorithmSectionParameterListModel::controlPossibleValues(Control c
 {
     switch (control) {
     case Algorithm_or_AlgorithmQ: return isConstantQ() ? toQVariantList(propertyNames(algorithmTableQ))
-                                         : toQVariantList(propertyNames(algorithmTable));
+               : toQVariantList(propertyNames(algorithmTable));
     case WindowSize_or_BandwidthQ: return isConstantQ() ? toQVariantList(propertyNames(bandwidthQTable))
-                                          : toQVariantList(propertyNames(windowSizeTable));
+               : toQVariantList(propertyNames(windowSizeTable));
     case WindowType: return toQVariantList(propertyNames(windowTypeTable));
     case ZeroPaddingFactor: return toQVariantList(propertyNames(zeroPaddingFactorTable));
     case BandwidthSelection: return toQVariantList(propertyNames(bandwidthModeSelectionTable));
@@ -236,7 +236,7 @@ int AlgorithmSectionParameterListModel::controlCurrentIndex(Control control) con
     case WindowSize_or_BandwidthQ:
         return isConstantQ() ? propertyIndex(bandwidthQTable,
                                              static_cast<SpectrogramQfactor>(m_settingsModel->qfactor()))
-                :  propertyIndex(windowSizeTable, m_settingsModel->windowSize());
+               : propertyIndex(windowSizeTable, m_settingsModel->windowSize());
     case WindowType:
         return propertyIndex(windowTypeTable, static_cast<SpectrogramWindowType>(m_settingsModel->windowType()));
     case ZeroPaddingFactor:
