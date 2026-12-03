@@ -8,6 +8,24 @@
 
 using namespace au::projectscene;
 
+namespace {
+constexpr double MINOR_GRIDLINE_FALLBACK_OPACITY = 0.06;
+constexpr double MAJOR_GRIDLINE_FALLBACK_OPACITY = 0.1;
+
+//! Falls back to a translucent white if the theme does not define the color
+QColor gridlineColor(const muse::ui::ThemeInfo& theme, const QString& key, double fallbackOpacity)
+{
+    const QColor color = theme.extra.value(key).value<QColor>();
+    if (color.isValid()) {
+        return color;
+    }
+
+    QColor fallback = theme.values.value(muse::ui::WHITE_COLOR).toString();
+    fallback.setAlphaF(fallbackOpacity);
+    return fallback;
+}
+}
+
 GridLines::GridLines(QQuickItem* parent)
     : QQuickPaintedItem(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
@@ -24,9 +42,9 @@ void GridLines::paint(QPainter* painter)
     const qreal h = height();
     QPen pen = painter->pen();
     pen.setWidth(2);
-    QColor beatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    beatStrokeColor.setAlpha(static_cast<int>(0.1 * 256));
-    pen.setColor(beatStrokeColor);
+    const muse::ui::ThemeInfo& theme = uiconfiguration()->currentTheme();
+    const QColor borderColor = gridlineColor(theme, "timeline_gridline_major_color", MAJOR_GRIDLINE_FALLBACK_OPACITY);
+    pen.setColor(borderColor);
     painter->setPen(pen);
     painter->drawLine(QLineF(0, 0, 0, h));
 
@@ -69,10 +87,9 @@ void GridLines::setTimelineRuler(TimelineRuler* newTimelineRuler)
 void GridLines::drawGridLines(QPainter* painter)
 {
     const qreal h = height();
-    QColor beatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    beatStrokeColor.setAlpha(static_cast<int>(0.06 * 256));
-    QColor majorBeatStrokeColor = uiconfiguration()->currentTheme().values.value(muse::ui::WHITE_COLOR).toString();
-    majorBeatStrokeColor.setAlpha(static_cast<int>(0.1 * 256));
+    const muse::ui::ThemeInfo& theme = uiconfiguration()->currentTheme();
+    const QColor beatStrokeColor = gridlineColor(theme, "timeline_gridline_minor_color", MINOR_GRIDLINE_FALLBACK_OPACITY);
+    const QColor majorBeatStrokeColor = gridlineColor(theme, "timeline_gridline_major_color", MAJOR_GRIDLINE_FALLBACK_OPACITY);
 
     QPen pen = painter->pen();
     pen.setWidth(1);
