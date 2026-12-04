@@ -504,10 +504,6 @@ bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IAudacityPro
         if (!saveProject()) {
             return false;
         }
-
-        if (audioComService()->syncingInProgressChanged().val) {
-            return false;
-        }
     }
 
     return true;
