@@ -20,6 +20,7 @@ Item {
 
     property bool showNewProjectItem: false
     property bool cloudIndicatorAlwaysVisible: false
+    property bool isLoadingMore: false
     property string placeholder: ":/resources/ProjectPlaceholder.svg"
 
     property NavigationSection navigationSection
@@ -32,7 +33,7 @@ Item {
 
     signal createNewProjectRequested
     signal openProjectRequested(var projectPath, var displayName)
-    signal openCloudProjectRequested(var projectId)
+    signal openCloudProjectRequested(var projectId, var projectPath)
 
     Loader {
         id: loader
@@ -63,6 +64,7 @@ Item {
             backgroundColor: root.backgroundColor
             sideMargin: root.sideMargin
             placeholder: root.placeholder
+            isLoadingMore: root.isLoadingMore
 
             indicatorButton: cloudIndicatorComp
 
@@ -77,8 +79,8 @@ Item {
                 root.openProjectRequested(projectPath, displayName)
             }
 
-            onOpenCloudProjectRequested: function (projectId) {
-                root.openCloudProjectRequested(projectId)
+            onOpenCloudProjectRequested: function (projectId, projectPath) {
+                root.openCloudProjectRequested(projectId, projectPath)
             }
         }
     }
@@ -109,6 +111,7 @@ Item {
             sideMargin: root.sideMargin
 
             showNewProjectItem: root.showNewProjectItem
+            isLoadingMore: root.isLoadingMore
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrder
@@ -121,8 +124,8 @@ Item {
                 root.openProjectRequested(projectPath, displayName)
             }
 
-            onOpenCloudProjectRequested: function (projectId) {
-                root.openCloudProjectRequested(projectId)
+            onOpenCloudProjectRequested: function (projectId, projectPath) {
+                root.openCloudProjectRequested(projectId, projectPath)
             }
 
             columns: [
