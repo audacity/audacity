@@ -313,8 +313,8 @@ void PlaybackSchedule::TimeQueue::Producer(
     auto advanceTail = [&](double time)
     {
         auto newTail = (tail + 1) % static_cast<int>(node->records.size());
-        if ((newTail > head && static_cast<size_t>(newTail - head) == node->records.size() - 1)
-            || (newTail < head && static_cast<size_t>(head - newTail) == node->records.size() - 1)) {
+        // Full if the tail would catch up with the head at the next advance.
+        if ((newTail + 1) % static_cast<int>(node->records.size()) == head) {
             try
             {
                 Node* next = nullptr;
