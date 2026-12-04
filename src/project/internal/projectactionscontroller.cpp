@@ -845,6 +845,9 @@ bool ProjectActionsController::saveProject(SaveMode saveMode, SaveLocationType s
     };
 
     IAudacityProjectPtr project = currentProject();
+    if (!project) {
+        return false;
+    }
 
     if (saveMode == SaveMode::Save && !project->isNewlyCreated() && saveLocationType == SaveLocationType::Undefined) {
         if (project->isCloudProject()) {
