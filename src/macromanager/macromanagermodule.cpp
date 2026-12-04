@@ -8,6 +8,7 @@
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
 
+#include "internal/macroarguiregister.h"
 #include "internal/macrorunner.h"
 #include "internal/macroscommandscontroller.h"
 #include "internal/macroscommandsregister.h"
@@ -73,9 +74,11 @@ void MacroManagerContext::registerExports()
 {
     m_runner = std::make_shared<MacroRunner>(iocContext());
     m_stepHandlersRegister = std::make_shared<MacroStepHandlersRegister>();
+    m_argUiRegister = std::make_shared<MacroArgUiRegister>();
 
     ioc()->registerExport<IMacroRunner>(mname, m_runner);
     ioc()->registerExport<IMacroStepHandlersRegister>(mname, m_stepHandlersRegister);
+    ioc()->registerExport<IMacroArgUiRegister>(mname, m_argUiRegister);
 }
 
 void MacroManagerContext::resolveImports()
