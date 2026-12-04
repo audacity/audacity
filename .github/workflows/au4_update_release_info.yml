@@ -45,6 +45,11 @@ jobs:
   update_release_info:
     name: 'Update release info: ${{ inputs.mode }}'
     runs-on: ubuntu-24.04
+    concurrency:
+      # One run per mode at a time, the next one waits: every run rewrites the notes
+      # of the previous releases from what it downloaded, two at once would lose a release.
+      group: au4_update_release_info-${{ inputs.mode }}
+      cancel-in-progress: false
     permissions:
       contents: read # to read the release
     environment:
