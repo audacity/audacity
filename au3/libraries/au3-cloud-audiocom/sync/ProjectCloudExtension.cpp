@@ -154,7 +154,11 @@ bool ProjectCloudExtension::ResumeSync(const std::string& name)
 
 void ProjectCloudExtension::CancelSync()
 {
-    mQueue->Pause();
+    if (mQueue->IsEmpty()) {
+        return;
+    }
+
+    mQueue->DropAll({ CloudSyncError::Cancelled });
 }
 
 bool ProjectCloudExtension::IsSyncing() const

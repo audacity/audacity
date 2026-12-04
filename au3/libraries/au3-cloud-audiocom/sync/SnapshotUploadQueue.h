@@ -32,7 +32,7 @@ public:
     bool RestorePending();
 
     void Run();
-    void Pause();
+    void DropAll(CloudSyncError error);
 
     bool IsEmpty() const;
 
@@ -97,7 +97,6 @@ private:
 
     void Suspend(CloudSyncError error);
     void Fail(CloudSyncError error);
-    void DropAll(CloudSyncError error);
     void DropSuperseded();
 
     void PublishStatus();
