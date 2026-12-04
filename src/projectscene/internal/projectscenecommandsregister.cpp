@@ -220,7 +220,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_DECREASE_TRACK_HEIGHT_COMMAND,
@@ -232,7 +232,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_INCREASE_ALL_TRACK_HEIGHTS_COMMAND,
@@ -264,7 +264,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_EXPAND_TRACKS_COMMAND,
@@ -276,7 +276,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_COLLAPSE_ALL_TRACKS_COMMAND,
@@ -308,7 +308,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND,
@@ -330,7 +330,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_RESET_ALL_TRACK_HEIGHTS_COMMAND,
@@ -341,6 +341,66 @@ const std::vector<CommandInfo> s_commandInfos = {
         InputSchema(),
         Decoration(),
         Availability::All
+    },
+    CommandInfo{
+        PROJECTSCENE_INCREASE_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Increase selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Increase the height of the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_DECREASE_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Decrease selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Decrease the height of the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_COLLAPSE_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Collapse selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Collapse the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_EXPAND_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Expand selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Expand the selected tracks back to their height before collapsing"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_FIT_SELECTED_TRACKS_TO_HEIGHT_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Fit selected tracks to height"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Fit the selected tracks to the height of the view and collapse the others"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_RESET_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Reset selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Reset the selected tracks to their default height"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_TIMELINE_PAGE_LEFT_COMMAND,
