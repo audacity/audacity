@@ -83,6 +83,8 @@ struct TimeAndPitch::impl
     double exact_hop_s = 0.0;
     double next_exact_hop_s = 512.0;
     double hop_s_err = 0.0;
+    //! How far after the frame before the next frame is written to the output, or 0 if there was none
+    int last_hop_s = 0;
 
     std::vector<int> peak_index, trough_index;
 };
@@ -181,6 +183,7 @@ void TimeAndPitch::reset()
     d->hop_a_err = 0.0;
     d->hop_s_err = 0.0;
     d->exact_hop_s = 0.0;
+    d->last_hop_s = 0;
     _resampleReadPos = 0.0;
 }
 
@@ -358,67 +361,66 @@ void TimeAndPitch::_applyImagingReduction()
 /// process one hop/chunk in _fft_timeSeries and add the result to output circular buffer
 void TimeAndPitch::_process_hop(int hop_a, int hop_s)
 {
-    if (d->exact_hop_a != d->exact_hop_s) {
-        if (_numChannels == 2) {
-            _lr_to_ms(d->fft_timeseries.getPtr(0), d->fft_timeseries.getPtr(1), fftSize);
-        }
+    // Also at a stretch factor of 1, where the frames could be given as they are: frames with the phases they had
+    // would be out of phase with those before and after, whose phases were changed
+    if (_numChannels == 2) {
+        _lr_to_ms(d->fft_timeseries.getPtr(0), d->fft_timeseries.getPtr(1), fftSize);
+    }
 
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            vo::multiply(d->fft_timeseries.getPtr(ch), d->cosWindow.getPtr(0), d->fft_timeseries.getPtr(ch), fftSize);
-            _fft_shift(d->fft_timeseries.getPtr(ch), fftSize);
-        }
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        vo::multiply(d->fft_timeseries.getPtr(ch), d->cosWindow.getPtr(0), d->fft_timeseries.getPtr(ch), fftSize);
+        _fft_shift(d->fft_timeseries.getPtr(ch), fftSize);
+    }
 
-        // determine norm/phase
-        d->fft.forwardReal(d->fft_timeseries, d->spectrum);
-        // norms of the mid channel only (or sole channel) are needed in
-        // _time_stretch
-        vo::calcNorms(d->spectrum.getPtr(0), d->norm.getPtr(0), d->spectrum.getNumSamples());
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            vo::calcPhases(d->spectrum.getPtr(ch), d->phase.getPtr(ch), d->spectrum.getNumSamples());
-        }
+    // determine norm/phase
+    d->fft.forwardReal(d->fft_timeseries, d->spectrum);
+    // norms of the mid channel only (or sole channel) are needed in
+    // _time_stretch
+    vo::calcNorms(d->spectrum.getPtr(0), d->norm.getPtr(0), d->spectrum.getNumSamples());
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        vo::calcPhases(d->spectrum.getPtr(ch), d->phase.getPtr(ch), d->spectrum.getNumSamples());
+    }
 
-        if (_shiftTimbreCb) {
-            _shiftTimbreCb(
-                1 / _pitchFactor, d->spectrum.getPtr(0), d->norm.getPtr(0));
-        }
+    if (_shiftTimbreCb) {
+        _shiftTimbreCb(
+            1 / _pitchFactor, d->spectrum.getPtr(0), d->norm.getPtr(0));
+    }
 
-        if (_reduceImaging && _pitchFactor < 1.) {
-            _applyImagingReduction();
-        }
+    if (_reduceImaging && _pitchFactor < 1.) {
+        _applyImagingReduction();
+    }
 
-        if (_numChannels == 1) {
-            _time_stretch<1>((float)hop_a, (float)hop_s);
-        } else if (_numChannels == 2) {
-            _time_stretch<2>((float)hop_a, (float)hop_s);
-        }
+    // The phases advance by what is between the frame before and this one in the output, which is the synthesis
+    // hop of the frame before: where the hop changes, that of this frame would put them out of phase
+    const int phase_hop_s = d->last_hop_s > 0 ? d->last_hop_s : hop_s;
+    if (_numChannels == 1) {
+        _time_stretch<1>((float)hop_a, (float)phase_hop_s);
+    } else if (_numChannels == 2) {
+        _time_stretch<2>((float)hop_a, (float)phase_hop_s);
+    }
 
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            _unwrapPhaseVec(d->phase_accum.getPtr(ch), _numBins);
-        }
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        _unwrapPhaseVec(d->phase_accum.getPtr(ch), _numBins);
+    }
 
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            vo::rotate(d->phase.getPtr(ch), d->phase_accum.getPtr(ch), d->spectrum.getPtr(ch),
-                       d->spectrum.getNumSamples());
-        }
-        d->fft.inverseReal(d->spectrum, d->fft_timeseries);
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        vo::rotate(d->phase.getPtr(ch), d->phase_accum.getPtr(ch), d->spectrum.getPtr(ch),
+                   d->spectrum.getNumSamples());
+    }
+    d->fft.inverseReal(d->spectrum, d->fft_timeseries);
 
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            vo::constantMultiply(d->fft_timeseries.getPtr(ch), 1.f / fftSize, d->fft_timeseries.getPtr(ch),
-                                 d->fft_timeseries.getNumSamples());
-        }
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        vo::constantMultiply(d->fft_timeseries.getPtr(ch), 1.f / fftSize, d->fft_timeseries.getPtr(ch),
+                             d->fft_timeseries.getNumSamples());
+    }
 
-        if (_numChannels == 2) {
-            _ms_to_lr(d->fft_timeseries.getPtr(0), d->fft_timeseries.getPtr(1), fftSize);
-        }
+    if (_numChannels == 2) {
+        _ms_to_lr(d->fft_timeseries.getPtr(0), d->fft_timeseries.getPtr(1), fftSize);
+    }
 
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            _fft_shift(d->fft_timeseries.getPtr(ch), fftSize);
-            vo::multiply(d->fft_timeseries.getPtr(ch), d->cosWindow.getPtr(0), d->fft_timeseries.getPtr(ch), fftSize);
-        }
-    } else { // stretch factor == 1.0 => just apply window
-        for (int ch = 0; ch < _numChannels; ++ch) {
-            vo::multiply(d->fft_timeseries.getPtr(ch), d->sqWindow.getPtr(0), d->fft_timeseries.getPtr(ch), fftSize);
-        }
+    for (int ch = 0; ch < _numChannels; ++ch) {
+        _fft_shift(d->fft_timeseries.getPtr(ch), fftSize);
+        vo::multiply(d->fft_timeseries.getPtr(ch), d->cosWindow.getPtr(0), d->fft_timeseries.getPtr(ch), fftSize);
     }
 
     {
@@ -434,6 +436,7 @@ void TimeAndPitch::_process_hop(int hop_a, int hop_s)
     }
     _outBufferWriteOffset += hop_s;
     _availableOutputSamples += hop_s;
+    d->last_hop_s = hop_s;
 }
 
 void TimeAndPitch::setTimeStretchAndPitchFactor(double timeScale, double pitchFactor)
@@ -499,13 +502,16 @@ void TimeAndPitch::feedAudio(const float* const* input_smp, int numSamples)
         step++;
 
         if (_analysis_hop_counter >= hop_a) {
-            _analysis_hop_counter -= hop_a;
+            // How far this frame is after the one before in the input: the analysis hop, or more where the hop just
+            // got shorter than what was taken already. The phases are to advance by that much.
+            const int distance_a = _analysis_hop_counter;
+            _analysis_hop_counter = 0;
             d->hop_s_err += d->exact_hop_s - hop_s;
             d->hop_a_err += d->exact_hop_a - hop_a;
             for (int ch = 0; ch < _numChannels; ++ch) {
                 d->inCircularBuffer[ch].readBlock(-fftSize, fftSize, d->fft_timeseries.getPtr(ch));
             }
-            _process_hop(hop_a, hop_s);
+            _process_hop(distance_a, hop_s);
         }
         read_pos = _resampleReadPos + step * _pitchFactor;
     }
