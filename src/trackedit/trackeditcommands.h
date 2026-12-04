@@ -242,8 +242,8 @@ struct SelectTracksCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-tracks");
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select tracks"));
-    //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Set, extend or reduce the track selection by track index");
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select tracks by index");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 
     int trackIndex = 0;
@@ -317,8 +317,8 @@ struct SelectNextClipCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-next-clip");
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next clip"));
-    //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip after the selected clip, in track order");
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select next clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 
@@ -326,8 +326,8 @@ struct SelectPreviousClipCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-previous-clip");
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous clip"));
-    //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip before the selected clip, in track order");
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select previous clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 }

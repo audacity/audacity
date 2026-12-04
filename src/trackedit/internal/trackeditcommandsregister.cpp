@@ -336,8 +336,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_TRACK_RESAMPLE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Resample track…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Resample track…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Resample track"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -346,8 +346,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_MIX_AND_RENDER_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Mix and render"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Mix the selected tracks into one track"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Mix and render selected tracks"),
         InputSchema({
                 { TRACKEDIT_MIX_AND_RENDER_TO_NEW_TRACK_PARAM,
                   Arg(DataType::Bool, u"Keep the original tracks and add the mix as a new track") },
@@ -429,8 +429,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_SELECT_LEFT_OF_PLAYBACK_POSITION_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Left of playback position"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Select from a chosen time to the playback position"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Select left of playback position"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -439,8 +439,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_SELECT_RIGHT_OF_PLAYBACK_POSITION_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Right of playback position"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Select from the playback position to a chosen time"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Select right of playback position"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -509,8 +509,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_ZERO_CROSS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "At zero crossings"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Move the cursor to the nearest zero crossing"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Move cursor to nearest zero crossings"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -519,8 +519,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Same as track color"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Use the track color for the selected clips"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Set clip color same as track"),
         InputSchema(),
         Decoration(Checkable::Yes),
         Availability::Internal | Availability::API
@@ -603,8 +603,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Waveform"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Waveform"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Show track as waveform"),
         InputSchema({
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
@@ -615,8 +615,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_TRACK_VIEW_SPECTROGRAM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Spectrogram"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Spectrogram"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Show track as spectrogram"),
         InputSchema({
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
@@ -627,8 +627,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_TRACK_VIEW_MULTI_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Multi-view"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Multi-view"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Show track as multi-view"),
         InputSchema({
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
@@ -739,8 +739,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_MERGE_SELECTED_ON_TRACKS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Merge selected clips"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Merge the clips in the given time range on the given tracks"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Merge selected clips"),
         InputSchema({
                 { TRACKEDIT_TRACK_IDS_PARAM, Arg(DataType::List, u"Track ids") },
                 { TRACKEDIT_START_PARAM, Arg(DataType::Float, u"Range start in seconds") },
@@ -753,8 +753,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_DUPLICATE_SELECTED_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Duplicate selected"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Duplicate the given time range on the given tracks"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Duplicate selected range"),
         InputSchema({
                 { TRACKEDIT_TRACK_IDS_PARAM, Arg(DataType::List, u"Track ids") },
                 { TRACKEDIT_START_PARAM, Arg(DataType::Float, u"Range start in seconds") },
@@ -827,8 +827,8 @@ const std::vector<CommandInfo> commandInfos = {
         TRACKEDIT_SPLIT_INTO_NEW_TRACK_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Split into new track"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Move the selection into a new track"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Split selection into new track"),
         InputSchema(),
         Decoration(),
         Availability::All
