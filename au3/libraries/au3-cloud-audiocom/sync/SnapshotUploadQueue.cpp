@@ -309,19 +309,6 @@ void SnapshotUploadQueue::Run()
     PublishStatus();
 }
 
-void SnapshotUploadQueue::Pause()
-{
-    if (mEntries.empty()) {
-        return;
-    }
-
-    mPaused     = true;
-    mPauseError = CloudSyncError { CloudSyncError::Cancelled };
-
-    AbortUploadStep();
-    PublishStatus();
-}
-
 SnapshotUploadQueue::Entry* SnapshotUploadQueue::FindEntry(uint64_t entryId)
 {
     const auto it = std::find_if(
