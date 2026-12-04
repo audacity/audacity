@@ -52,6 +52,9 @@
 #include "phaser/phasersettingspecs.h"
 #include "wahwah/wahwaheffect.h"
 #include "wahwah/wahwahsettingspecs.h"
+#include "distortion/distortioneffect.h"
+#include "distortion/distortionsettingspecs.h"
+#include "distortion/distortionviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -112,6 +115,7 @@ void BuiltinCollectionLoader::preInit()
     static BuiltinEffectsModule::Registration< EchoEffect > regEcho;
     static BuiltinEffectsModule::Registration< PhaserEffect > regPhaser;
     static BuiltinEffectsModule::Registration< WahWahEffect > regWahWah;
+    static BuiltinEffectsModule::Registration< DistortionEffect > regDistortion;
     static BuiltinEffectsModule::Registration< PaulstretchEffect > regPaulstretch;
     static BuiltinEffectsModule::Registration< SilenceGenerator > regSilence;
     static BuiltinEffectsModule::Registration< SlidingStretchEffect > regSlidingStretch;
@@ -189,6 +193,10 @@ void BuiltinCollectionLoader::init()
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<WahWahSettingSpecs>, "WahWahSettingModelFactory");
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(DistortionViewModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<DistortionSettingSpecs>, "DistortionSettingModelFactory");
+    regView(DistortionEffect::Symbol, u"qrc:/distortion/DistortionView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
