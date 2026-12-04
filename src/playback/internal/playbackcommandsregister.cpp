@@ -130,7 +130,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAY_REGION_END_PARAM, Arg(DataType::Float, u"Region end in seconds") },
             }),
         Decoration(),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_AUDIO_API_COMMAND,
@@ -142,7 +142,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_AUDIO_API_INDEX_PARAM, Arg(DataType::Int, u"Index in the list of available audio hosts") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_PLAYBACK_DEVICE_COMMAND,
@@ -155,7 +155,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAYBACK_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_RECORDING_DEVICE_COMMAND,
@@ -168,7 +168,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_RECORDING_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_INPUT_CHANNELS_COMMAND,
