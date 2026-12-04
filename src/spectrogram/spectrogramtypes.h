@@ -34,6 +34,21 @@ enum class SpectrogramAlgorithm {
     _count
 };
 
+enum class SpectrogramBandwidthMode {
+    Constant = 0,
+    ConstantQ,
+};
+
+enum class SpectrogramQfactor {
+    Cpb_1 = 0,   // reserved for 1/1 octave
+    Cpb_3,       // reserved for 1/3 octave
+    Cpb_6,       // reserved for 1/6 octave
+    Cpb_12,      // 1/12 octave
+    Cpb_24,      // 1/24 octave
+    Cpb_48,      // 1/48 octave
+    _count,
+};
+
 enum class SpectrogramWindowType {
     Rectangular = 0,
     Bartlett,

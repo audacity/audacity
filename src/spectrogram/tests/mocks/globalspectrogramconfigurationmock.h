@@ -44,6 +44,12 @@ public:
     MOCK_METHOD(int, zeroPaddingFactor, (), (override));
     MOCK_METHOD(void, setZeroPaddingFactor, (int), (override));
 
+    MOCK_METHOD(SpectrogramBandwidthMode, bandwidthMode, (), (override));
+    MOCK_METHOD(void, setBandwidthMode, (SpectrogramBandwidthMode), (override));
+
+    MOCK_METHOD(SpectrogramQfactor, qfactor, (), (override));
+    MOCK_METHOD(void, setQfactor, (SpectrogramQfactor), (override));
+
     MOCK_METHOD(bool, spectralSelectionEnabled, (), (const, override));
     MOCK_METHOD(void, setSpectralSelectionEnabled, (bool), (override));
     MOCK_METHOD(muse::async::Channel<bool>, spectralSelectionEnabledChanged, (), (const, override));
@@ -60,5 +66,7 @@ public:
     MOCK_METHOD(muse::async::Channel<int>, winSizeLog2Changed, (), (const, override));
     MOCK_METHOD(muse::async::Channel<int>, zeroPaddingFactorChanged, (), (const, override));
     MOCK_METHOD(muse::async::Notification, someSettingChanged, (), (const, override));
+    MOCK_METHOD(muse::async::Channel<SpectrogramBandwidthMode>, bandwidthModeChanged, (), (const, override));
+    MOCK_METHOD(muse::async::Channel<SpectrogramQfactor>, qfactorChanged, (), (const, override));
 };
 }

@@ -58,6 +58,12 @@ public:
     int zeroPaddingFactor() override;
     void setZeroPaddingFactor(int value) override;
 
+    SpectrogramBandwidthMode bandwidthMode() override;
+    void setBandwidthMode(SpectrogramBandwidthMode value) override;
+
+    SpectrogramQfactor qfactor() override;
+    void setQfactor(SpectrogramQfactor value) override;
+
     bool useGlobalSettings() override;
     void setUseGlobalSettings(bool value) override;
 

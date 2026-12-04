@@ -46,5 +46,11 @@ public:
 
     virtual int zeroPaddingFactor() = 0;
     virtual void setZeroPaddingFactor(int value) = 0;
+
+    virtual SpectrogramBandwidthMode bandwidthMode() = 0;
+    virtual void setBandwidthMode(SpectrogramBandwidthMode value) = 0;
+
+    virtual SpectrogramQfactor qfactor() = 0;
+    virtual void setQfactor(SpectrogramQfactor value) = 0;
 };
 } // namespace au::spectrogram

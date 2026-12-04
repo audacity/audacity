@@ -58,6 +58,8 @@ public:
 
     size_t len { 0 };      // counts pixels, not samples
     std::optional<SpectrogramAlgorithm> algorithm;
+    std::optional<SpectrogramBandwidthMode> bandwidthMode;
+    std::optional<SpectrogramQfactor> qfactor;
     double spp;      // samples per pixel
     double leftTrim{ .0 };
     double rightTrim{ .0 };
