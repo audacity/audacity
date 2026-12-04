@@ -20,7 +20,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&New…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "New…"),
+        TranslatableString("command_description", "New project"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -30,7 +30,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Open…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open…"),
+        TranslatableString("command_description", "Open project or file"),
         InputSchema({
                 { PROJECT_URL_PARAM, Arg(DataType::String, u"URL of the project or media file to open; asks for a file when omitted") },
                 { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, u"Display name override for the opened project") },
@@ -66,7 +66,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Import…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Import…"),
+        TranslatableString("command_description", "Import files"),
         InputSchema({
                 { PROJECT_FILES_PARAM, Arg(DataType::List, u"Paths of the media files to import; asks for files when omitted") },
             }),
@@ -101,7 +101,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Save &as…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Save as…"),
+        TranslatableString("command_description", "Save project as"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -111,7 +111,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Save to clo&ud…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Save to cloud…"),
+        TranslatableString("command_description", "Save project to cloud"),
         InputSchema(),
         Decoration(IconCode::Code::CLOUD_FILE),
         Availability::UI
@@ -175,7 +175,7 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Export audio…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Export audio…"),
+        TranslatableString("command_description", "Export audio"),
         InputSchema(),
         Decoration(),
         Availability::UI

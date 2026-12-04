@@ -92,7 +92,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Preferences"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Preferences…"),
+        TranslatableString("command_description", "Open preferences"),
         InputSchema(),
         Decoration(),
         Availability::UI

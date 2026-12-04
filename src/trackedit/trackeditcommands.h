@@ -243,7 +243,7 @@ struct SelectTracksCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select tracks"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Set, extend or reduce the track selection by track index");
+    cprop_decl description = muse::TranslatableString("command_description", "Select tracks by index");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 
     int trackIndex = 0;
@@ -318,7 +318,7 @@ struct SelectNextClipCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next clip"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip after the selected clip, in track order");
+    cprop_decl description = muse::TranslatableString("command_description", "Select next clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 
@@ -327,7 +327,7 @@ struct SelectPreviousClipCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous clip"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip before the selected clip, in track order");
+    cprop_decl description = muse::TranslatableString("command_description", "Select previous clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 }
