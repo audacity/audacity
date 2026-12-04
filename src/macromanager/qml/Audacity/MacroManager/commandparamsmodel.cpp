@@ -135,11 +135,6 @@ QHash<int, QByteArray> CommandParamsModel::roleNames() const
     return roles;
 }
 
-QString CommandParamsModel::title() const
-{
-    return m_title;
-}
-
 void CommandParamsModel::load(const QString& command, const QVariantMap& params)
 {
     const CommandInfo& info = commandsRegister()->commandInfo(Command(command.toStdString()));
@@ -176,9 +171,6 @@ void CommandParamsModel::load(const QString& command, const QVariantMap& params)
     }
 
     endResetModel();
-
-    m_title = info.title.qTranslatedWithoutMnemonic();
-    emit titleChanged();
 }
 
 void CommandParamsModel::setValue(int row, const QVariant& value)

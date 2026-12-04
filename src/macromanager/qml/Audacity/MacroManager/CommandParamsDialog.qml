@@ -17,8 +17,6 @@ StyledDialogView {
     property string command: ""
     property var params: ({})
 
-    title: paramsModel.title
-
     contentWidth: prv.contentWidth
     margins: prv.margins
 
