@@ -47,6 +47,24 @@ inline static const std::string PROJECT_AUDIO_ID_PARAM("audioId");
 inline static const std::string PROJECT_TRACK_ID_PARAM("trackId");
 inline static const std::string PROJECT_FILE_PARAM("file");
 
+struct OpenFileCommand {
+    cprop_decl id = muse::rcommand::Command("command://project/open-file");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Open file"));
+    //: Command description: shown as a tooltip; can be a full sentence
+    cprop_decl description = muse::TranslatableString("command_description", "Open a project or media file");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::Extension;
+
+    std::string file;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ PROJECT_FILE_PARAM, &OpenFileCommand::file,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "File to open"),
+                               muse::TranslatableString::untranslatable("Path of the project or media file to open") },
+    };
+};
+
 struct ImportFileCommand {
     cprop_decl id = muse::rcommand::Command("command://project/import-file");
     //: Command title: shown as a menu item or a button label; keep it short

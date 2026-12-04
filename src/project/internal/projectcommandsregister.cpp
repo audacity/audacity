@@ -37,8 +37,9 @@ const std::vector<CommandInfo> commandInfos = {
                 { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, "Display name override for the opened project", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
+    makeCommandInfo<OpenFileCommand>(),
     CommandInfo{
         PROJECT_OPEN_CLOUD_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
