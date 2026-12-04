@@ -9,14 +9,16 @@
 
 #include "framework/global/modularity/ioc.h"
 #include "framework/rcommand/icommandsregister.h"
+#include "macromanager/imacroarguiregister.h"
 
 namespace au::macromanager {
-class CommandParamsModel : public QAbstractListModel
+class CommandParamsModel : public QAbstractListModel, public muse::Contextable
 {
     Q_OBJECT
     QML_ELEMENT;
 
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
+    muse::ContextInject<IMacroArgUiRegister> argUiRegister = { this };
 
 public:
     enum class ParamType {
@@ -25,7 +27,10 @@ public:
         Float,
         Boolean,
         Array,
-        Enum
+        Enum,
+        Time,
+        FilePath,
+        Choice
     };
     Q_ENUM(ParamType)
 
@@ -50,7 +55,8 @@ private:
         ValueRole,
         OptionsRole,
         OptionalRole,
-        IncludedRole
+        IncludedRole,
+        HalfWidthRole
     };
 
     struct Item {
@@ -63,6 +69,7 @@ private:
         QVariantList options;
         bool optional = false;
         bool included = true;
+        bool halfWidth = false;
     };
 
     QList<Item> m_items;

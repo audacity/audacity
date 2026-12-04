@@ -37,6 +37,7 @@ qt_add_qml_module(macromanager_qml
         internal/MacroCommandItem.qml
         internal/RunOnFilesTable.qml
         internal/RunOnFilesItem.qml
+        internal/CommandParamControl.qml
     IMPORTS
         TARGET muse_ui_qml
         TARGET muse_uicomponents_qml
