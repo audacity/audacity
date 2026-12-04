@@ -69,8 +69,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PLAYBACK_PAUSE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Pause"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Pause"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Pause playback"),
         InputSchema(),
         Decoration(IconCode::Code::PAUSE_FILL),
         Availability::All
@@ -110,8 +110,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PLAYBACK_SEEK_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Seek"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Move the playhead to the given time"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Seek to a given time"),
         InputSchema({
                 { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float, u"Time in seconds") },
                 { PLAYBACK_SEEK_TRIGGER_PLAY_PARAM, Arg(DataType::Bool, u"Start playback from the new position") },

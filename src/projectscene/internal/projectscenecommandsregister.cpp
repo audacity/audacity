@@ -19,8 +19,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_MINUTES_SECONDS_RULER_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Minutes && seconds"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Minutes && seconds"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Show time in minutes and seconds"),
         InputSchema(),
         Decoration(rcommand::Checkable::Yes),
         Availability::All
@@ -29,8 +29,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_BEATS_MEASURES_RULER_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Beats && measures"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Beats && measures"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Show time in beats and measures"),
         InputSchema(),
         Decoration(rcommand::Checkable::Yes),
         Availability::All
@@ -214,8 +214,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_INCREASE_TRACK_HEIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Increase track height"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make the focused or selected tracks taller"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Increase track height"),
         InputSchema({
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
@@ -226,8 +226,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_DECREASE_TRACK_HEIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Decrease track height"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make the focused or selected tracks shorter"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Decrease track height"),
         InputSchema({
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
@@ -238,8 +238,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_INCREASE_ALL_TRACK_HEIGHTS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Increase all track heights"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make all tracks taller"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Increase all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -248,8 +248,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_DECREASE_ALL_TRACK_HEIGHTS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Decrease all track heights"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make all tracks shorter"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Decrease all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -314,8 +314,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Fit all tracks to height"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Share the height of the view between all tracks"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Fit all tracks to view height"),
         InputSchema(),
         Decoration(IconCode::Code::TRACKS_FIT_HEIGHT),
         Availability::All
@@ -336,8 +336,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_RESET_ALL_TRACK_HEIGHTS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Reset all track heights"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Reset all tracks to their default height"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Reset all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -346,8 +346,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_TIMELINE_PAGE_LEFT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Scroll timeline left one page"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Scroll the timeline left by one screen width"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Scroll timeline left one page"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -356,8 +356,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         PROJECTSCENE_TIMELINE_PAGE_RIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Scroll timeline right one page"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Scroll the timeline right by one screen width"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Scroll timeline right one page"),
         InputSchema(),
         Decoration(),
         Availability::All
