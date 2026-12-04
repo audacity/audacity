@@ -113,7 +113,10 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
         TranslatableString("command_description", "Seek to a given time"),
         InputSchema({
-                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float, u"Time in seconds") },
+                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float,
+                                                //: Command param label: shown next to the field in the command params dialog
+                                                TranslatableString("command_param", "Time"),
+                                                TranslatableString::untranslatable("Time in seconds")) },
                 { PLAYBACK_SEEK_TRIGGER_PLAY_PARAM, Arg(DataType::Bool, u"Start playback from the new position") },
             }),
         Decoration(),

@@ -482,8 +482,14 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Set the time selection"),
         InputSchema({
-                { TRACKEDIT_START_PARAM, Arg(DataType::Float, u"Selection start in seconds") },
-                { TRACKEDIT_END_PARAM, Arg(DataType::Float, u"Selection end in seconds") },
+                { TRACKEDIT_START_PARAM, Arg(DataType::Float,
+                                             //: Command param label: shown next to the field in the command params dialog
+                                             TranslatableString("command_param", "Start"),
+                                             TranslatableString::untranslatable("Selection start in seconds")) },
+                { TRACKEDIT_END_PARAM, Arg(DataType::Float,
+                                           //: Command param label: shown next to the field in the command params dialog
+                                           TranslatableString("command_param", "End"),
+                                           TranslatableString::untranslatable("Selection end in seconds")) },
             }),
         Decoration(),
         Availability::Internal | Availability::API
