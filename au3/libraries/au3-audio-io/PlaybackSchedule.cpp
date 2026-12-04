@@ -339,6 +339,9 @@ void PlaybackSchedule::TimeQueue::Producer(
                 next->records.resize(node->records.size() * 2);
                 next->records[0].timeValue = time;
 
+                // What was written to this node since the last call is for the consumer too: it only reads up
+                // to the tail, and would skip to the next node that many grains early
+                node->tail.store(tail, std::memory_order_release);
                 node->next.store(next);//make it visible to the consumer
                 mProducerNode = node = next;
                 head = 0;
