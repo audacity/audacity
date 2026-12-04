@@ -27,6 +27,10 @@
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
 
+#include "macromanager/imacroarguiregister.h"
+
+#include "projectcommands.h"
+
 #include "internal/projectactionscontroller.h"
 #include "internal/projectconfiguration.h"
 #include "internal/projectcreator.h"
@@ -162,6 +166,20 @@ void ProjectContext::resolveImports()
     auto cs = ioc()->resolve<muse::rcommand::ICommandsState>(mname);
     if (cs) {
         cs->reg(std::make_shared<ProjectCommandsState>(iocContext()));
+    }
+
+    auto ar = ioc()->resolve<macromanager::IMacroArgUiRegister>(mname);
+    if (ar) {
+        ar->reg(OpenFileCommand::id, macromanager::CommandUi {
+            .args = {
+                { PROJECT_FILE_PARAM, { .widget = macromanager::FileWidget {} } },
+            }
+        });
+        ar->reg(ImportFileCommand::id, macromanager::CommandUi {
+            .args = {
+                { PROJECT_FILE_PARAM, { .widget = macromanager::FileWidget {} } },
+            }
+        });
     }
 }
 
