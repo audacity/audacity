@@ -707,6 +707,12 @@ bool ProjectActionsController::doSaveProjectLocally(const muse::io::path_t& file
         return false;
     }
 
+    // If filename changes, it means that the project was saved to a new file
+    // stop the sync in that case
+    if (project->path() != filePath) {
+        audioComService()->stopProjectSync();
+    }
+
     Ret ret = project->save(filePath, saveMode);
     if (!ret) {
         LOGE() << ret.toString();
