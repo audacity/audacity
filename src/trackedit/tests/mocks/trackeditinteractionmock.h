@@ -47,6 +47,7 @@ public:
     MOCK_METHOD(bool, removeClip, (const ClipKey&), (override));
     MOCK_METHOD(bool, removeClips, (const ClipKeyList&, bool), (override));
     MOCK_METHOD(bool, removeTracksData, (const TrackIdList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(bool, removeTracksDataInSpans, (const TrackIdList&, const std::vector<TimeSpan>&, bool), (override));
     MOCK_METHOD(muse::RetVal<ClipKeyList>, moveClips, (const ClipKeyList&, secs_t, int), (override));
     MOCK_METHOD(bool, moveRangeSelection, (secs_t, bool), (override));
     MOCK_METHOD(void, cancelItemDragEdit, (), (override));
@@ -132,6 +133,8 @@ public:
 
     MOCK_METHOD(bool, copyItems, (const ClipKeyList&, const LabelKeyList&), (override));
     MOCK_METHOD(bool, cutItems, (const ClipKeyList&, const LabelKeyList&, bool), (override));
+    MOCK_METHOD(bool, cutItemsRemovingTracksDataInSpans,
+                (const ClipKeyList&, const LabelKeyList&, const TrackIdList&, const std::vector<TimeSpan>&), (override));
     MOCK_METHOD(int64_t, itemGroupId, (const TrackItemKey&), (const, override));
     MOCK_METHOD(void, groupItems, (const TrackItemKeyList&), (override));
     MOCK_METHOD(void, ungroupItems, (const TrackItemKeyList&), (override));

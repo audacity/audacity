@@ -55,6 +55,7 @@ private:
     bool removeClip(const trackedit::ClipKey& clipKey) override;
     bool removeClips(const ClipKeyList& clipKeyList, bool moveClips) override;
     bool removeTracksData(const TrackIdList& tracksIds, secs_t begin, secs_t end, bool moveClips) override;
+    bool removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips) override;
     muse::RetVal<ClipKeyList> moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset, int trackPositionOffset) override;
     bool moveRangeSelection(secs_t timePositionOffset, bool completed) override;
     void cancelItemDragEdit() override;
@@ -141,6 +142,8 @@ private:
 
     bool copyItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys) override;
     bool cutItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, bool moveClips) override;
+    bool cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, const TrackIdList& tracksIds,
+                                           const std::vector<TimeSpan>& spans) override;
     int64_t itemGroupId(const TrackItemKey& key) const override;
     void groupItems(const TrackItemKeyList& keys) override;
     void ungroupItems(const TrackItemKeyList& keys) override;
