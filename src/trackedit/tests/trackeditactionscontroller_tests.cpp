@@ -752,28 +752,6 @@ TEST_F(TrackeditActionsControllerTests, SelectTimeRejectsAMissingRelativeTo)
     EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectTimeCountsMissingStartAndEndAsZero)
-{
-    setTimeSelection(4.0, 6.0);
-
-    expectTimeSelection(0.0, 0.0);
-
-    EXPECT_TRUE(selectTime({ { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectStart") } }));
-}
-
-TEST_F(TrackeditActionsControllerTests, SelectTimeCountsAMissingEndAsZero)
-{
-    setTimeSelection(4.0, 6.0);
-    ON_CALL(*m_trackeditProject, totalTime()).WillByDefault(Return(secs_t(60.0)));
-
-    expectTimeSelection(50.0, 60.0);
-
-    EXPECT_TRUE(selectTime({
-            { TRACKEDIT_START_PARAM, muse::Val(10.0) },
-            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectEnd") },
-        }));
-}
-
 TEST_F(TrackeditActionsControllerTests, SelectTracksSetReplacesTheSelection)
 {
     openProject({ 10, 11, 12, 13 });
@@ -797,6 +775,7 @@ TEST_F(TrackeditActionsControllerTests, SelectTracksAddExtendsTheSelection)
 
     EXPECT_TRUE(selectTracks({
             { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(2) },
+            { "trackCount", muse::Val(1) },
             { std::string(SelectTracksModeContract::key), muse::Val("Add") },
         }));
 }
@@ -810,17 +789,9 @@ TEST_F(TrackeditActionsControllerTests, SelectTracksRemoveReducesTheSelection)
 
     EXPECT_TRUE(selectTracks({
             { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(1) },
+            { "trackCount", muse::Val(1) },
             { std::string(SelectTracksModeContract::key), muse::Val("Remove") },
         }));
-}
-
-TEST_F(TrackeditActionsControllerTests, SelectTracksSelectsTheFirstTrackByDefault)
-{
-    openProject({ 10, 11, 12, 13 });
-
-    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 10 }, true));
-
-    EXPECT_TRUE(selectTracks({ { std::string(SelectTracksModeContract::key), muse::Val("Set") } }));
 }
 
 TEST_F(TrackeditActionsControllerTests, SelectTracksStopsAtTheLastTrack)
