@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <limits>
 #include <ranges>
+#include <variant>
 #include <vector>
 
 using namespace au::macromanager;
@@ -13,6 +14,11 @@ using namespace muse;
 using namespace muse::rcommand;
 
 namespace {
+template<class ... Ts>
+struct Overloaded : Ts ... {
+    using Ts::operator() ...;
+};
+
 CommandParamsModel::ParamType toParamType(DataType type)
 {
     switch (type) {
@@ -27,11 +33,30 @@ CommandParamsModel::ParamType toParamType(DataType type)
     }
 }
 
+CommandParamsModel::ParamType toParamType(const ArgWidget& widget)
+{
+    return std::visit(Overloaded {
+            [](const TimeWidget&) { return CommandParamsModel::ParamType::Time; },
+            [](const FileWidget&) { return CommandParamsModel::ParamType::FilePath; },
+            [](const ChoiceWidget&) { return CommandParamsModel::ParamType::Choice; },
+        }, widget);
+}
+
+QVariantList choiceOptions(const std::vector<Choice>& choices)
+{
+    QVariantList options;
+    for (const Choice& choice : choices) {
+        options << QVariantMap { { "text", choice.label.qTranslated() }, { "value", choice.value.toQVariant() } };
+    }
+    return options;
+}
+
 QVariant defaultValue(CommandParamsModel::ParamType type, const QVariant& min)
 {
     switch (type) {
     case CommandParamsModel::ParamType::Integer: return min.isValid() ? min.toInt() : 0;
-    case CommandParamsModel::ParamType::Float: return min.isValid() ? min.toDouble() : 0.0;
+    case CommandParamsModel::ParamType::Float:
+    case CommandParamsModel::ParamType::Time: return min.isValid() ? min.toDouble() : 0.0;
     case CommandParamsModel::ParamType::Boolean: return false;
     default: return QString();
     }
@@ -50,7 +75,8 @@ QVariant minBound(CommandParamsModel::ParamType type, const std::optional<Val>& 
 
     switch (type) {
     case CommandParamsModel::ParamType::Integer: return -std::numeric_limits<int>::max();
-    case CommandParamsModel::ParamType::Float: return std::numeric_limits<double>::lowest();
+    case CommandParamsModel::ParamType::Float:
+    case CommandParamsModel::ParamType::Time: return std::numeric_limits<double>::lowest();
     default: return QVariant();
     }
 }
@@ -63,7 +89,8 @@ QVariant maxBound(CommandParamsModel::ParamType type, const std::optional<Val>& 
 
     switch (type) {
     case CommandParamsModel::ParamType::Integer: return std::numeric_limits<int>::max();
-    case CommandParamsModel::ParamType::Float: return std::numeric_limits<double>::max();
+    case CommandParamsModel::ParamType::Float:
+    case CommandParamsModel::ParamType::Time: return std::numeric_limits<double>::max();
     default: return QVariant();
     }
 }
@@ -72,7 +99,8 @@ QVariant toParamValue(CommandParamsModel::ParamType type, const QVariant& value)
 {
     switch (type) {
     case CommandParamsModel::ParamType::Integer: return value.toInt();
-    case CommandParamsModel::ParamType::Float: return value.toDouble();
+    case CommandParamsModel::ParamType::Float:
+    case CommandParamsModel::ParamType::Time: return value.toDouble();
     case CommandParamsModel::ParamType::Boolean: return value.toBool();
     case CommandParamsModel::ParamType::Array: {
         QVariantList list;
@@ -81,13 +109,14 @@ QVariant toParamValue(CommandParamsModel::ParamType type, const QVariant& value)
         }
         return list;
     }
+    case CommandParamsModel::ParamType::Choice: return value;
     default: return value.toString();
     }
 }
 }
 
 CommandParamsModel::CommandParamsModel(QObject* parent)
-    : QAbstractListModel(parent)
+    : QAbstractListModel(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
 }
 
@@ -109,6 +138,7 @@ QVariant CommandParamsModel::data(const QModelIndex& index, int role) const
     case OptionsRole: return item.options;
     case OptionalRole: return item.optional;
     case IncludedRole: return item.included;
+    case HalfWidthRole: return item.halfWidth;
     default: return QVariant();
     }
 }
@@ -129,7 +159,8 @@ QHash<int, QByteArray> CommandParamsModel::roleNames() const
         { ValueRole, "value" },
         { OptionsRole, "options" },
         { OptionalRole, "optional" },
-        { IncludedRole, "included" }
+        { IncludedRole, "included" },
+        { HalfWidthRole, "halfWidth" }
     };
 
     return roles;
@@ -137,7 +168,8 @@ QHash<int, QByteArray> CommandParamsModel::roleNames() const
 
 void CommandParamsModel::load(const QString& command, const QVariantMap& params)
 {
-    const CommandInfo& info = commandsRegister()->commandInfo(Command(command.toStdString()));
+    const Command cmd(command.toStdString());
+    const CommandInfo& info = commandsRegister()->commandInfo(cmd);
 
     std::vector<std::pair<std::string, Arg> > args(info.inputSchema.args.begin(), info.inputSchema.args.end());
     std::ranges::stable_sort(args, {}, [](const std::pair<std::string, Arg>& entry) {
@@ -151,16 +183,23 @@ void CommandParamsModel::load(const QString& command, const QVariantMap& params)
         Item item;
         item.key = QString::fromStdString(key);
         item.description = arg.label.isEmpty() ? arg.description.qTranslated() : arg.label.qTranslated();
-        item.type = toParamType(arg.dataType);
+
+        const std::optional<ArgUi> ui = argUiRegister()->argUi(cmd, key);
+        item.type = ui && ui->widget ? toParamType(*ui->widget) : toParamType(arg.dataType);
+        item.halfWidth = ui && ui->width == ArgWidth::Half;
+
         item.min = minBound(item.type, arg.min);
         item.max = maxBound(item.type, arg.max);
-        item.options = Val(arg.allowedValues.value_or(ValList())).toQVariant().toList();
+        const ChoiceWidget* choice = ui && ui->widget ? std::get_if<ChoiceWidget>(&*ui->widget) : nullptr;
+        item.options = choice ? choiceOptions(choice->choices) : Val(arg.allowedValues.value_or(ValList())).toQVariant().toList();
         item.optional = arg.presence == Presence::Optional;
         item.included = !item.optional || params.contains(item.key);
 
         const QVariant stored = params.value(item.key);
         if (item.type == ParamType::Array) {
             item.value = stored.toStringList().join(", ");
+        } else if (item.type == ParamType::Choice) {
+            item.value = stored.isValid() ? stored : item.options.value(0).toMap().value("value");
         } else if (item.type == ParamType::Enum) {
             item.value = item.options.contains(stored) ? stored : item.options.value(0, QString());
         } else {

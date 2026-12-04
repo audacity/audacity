@@ -8,6 +8,7 @@
 
 #include "../commandparamsmodel.h"
 
+#include "macromanager/internal/macroarguiregister.h"
 #include "macromanager/tests/mocks/commandsregistermock.h"
 
 using namespace muse;
@@ -42,11 +43,16 @@ protected:
         auto ioc = modularity::globalIoc();
         ioc->unregister<ICommandsRegister>(MODULE);
         ioc->registerExport<ICommandsRegister>(MODULE, m_commandsRegister);
+
+        m_context = std::make_shared<modularity::Context>(1);
+        modularity::ioc(m_context)->registerExport<IMacroArgUiRegister>(MODULE, std::make_shared<MacroArgUiRegister>());
+        m_model.setContext(m_context);
     }
 
     void TearDown() override
     {
         modularity::globalIoc()->unregister<ICommandsRegister>(MODULE);
+        modularity::removeIoC(m_context);
     }
 
     QVariant roleValue(const QByteArray& roleName) const
@@ -68,6 +74,7 @@ protected:
 
     CommandInfo m_info;
     std::shared_ptr<CommandsRegisterMock> m_commandsRegister;
+    modularity::ContextPtr m_context;
     CommandParamsModel m_model;
 };
 
