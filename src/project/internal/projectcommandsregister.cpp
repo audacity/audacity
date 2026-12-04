@@ -32,8 +32,9 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
         TranslatableString("command_description", "Open project or file"),
         InputSchema({
-                { PROJECT_URL_PARAM, Arg(DataType::String, u"URL of the project or media file to open; asks for a file when omitted") },
-                { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, u"Display name override for the opened project") },
+                { PROJECT_URL_PARAM, Arg(DataType::String, "URL of the project or media file to open; asks for a file when omitted",
+                                         Presence::Optional) },
+                { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, "Display name override for the opened project", Presence::Optional) },
             }),
         Decoration(),
         Availability::All
@@ -68,7 +69,8 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
         TranslatableString("command_description", "Import files"),
         InputSchema({
-                { PROJECT_FILES_PARAM, Arg(DataType::List, u"Paths of the media files to import; asks for files when omitted") },
+                { PROJECT_FILES_PARAM,
+                  Arg(DataType::List, "Paths of the media files to import; asks for files when omitted", Presence::Optional) },
             }),
         Decoration(),
         Availability::All
