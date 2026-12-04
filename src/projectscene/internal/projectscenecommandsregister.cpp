@@ -105,7 +105,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM, Arg(DataType::Int, u"Track identifier") },
             }),
         Decoration(IconCode::Code::WAVEFORM_HALFWAVE, rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND,
