@@ -914,31 +914,64 @@ TEST_F(TrackeditActionsControllerTests, SelectChangesNothingWhenTheTracksPartIsI
     EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectNextClipSelectsTheFirstClipWhenNothingIsSelected)
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSelectsTheClipAtTheCursorWhenNothingIsSelected)
 {
     openClipsProject();
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 11 } }, true));
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 1, 11 } }, true));
 
     EXPECT_TRUE(selectNextClip());
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectNextClipMovesToTheNextClipOnTheTrack)
+TEST_F(TrackeditActionsControllerTests, SelectNextClipMovesToTheNextClipInTimeAcrossTracks)
 {
     openClipsProject();
     setSelectedClips({ ClipKey { 1, 11 } });
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 12 } }, true));
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 3, 31 } }, true));
 
     EXPECT_TRUE(selectNextClip());
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectNextClipSkipsTracksWithoutClips)
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSearchesOnlyTheSelectedTracks)
 {
     openClipsProject();
-    setSelectedClips({ ClipKey { 1, 12 } });
+    setSelectedClips({ ClipKey { 1, 11 } });
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 1 }));
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 3, 31 } }, true));
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 1, 12 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipStartsFromTheTimeSelectionWhenNoClipIsSelected)
+{
+    openClipsProject();
+    setTimeSelection(3.0, 3.0);
+
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 1, 12 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSelectsAllClipsWithTheSameStartAndEnd)
+{
+    openProject({ 1, 2 });
+    setClips(1, { { 11, 0.0, 5.0 } });
+    setClips(2, { { 21, 0.0, 5.0 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 1, 11 }, ClipKey { 2, 21 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipKeepsTheTrackSelection)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 11 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(::testing::_, ::testing::_)).Times(0);
 
     EXPECT_TRUE(selectNextClip());
 }
@@ -946,28 +979,29 @@ TEST_F(TrackeditActionsControllerTests, SelectNextClipSkipsTracksWithoutClips)
 TEST_F(TrackeditActionsControllerTests, SelectNextClipFailsAfterTheLastClip)
 {
     openClipsProject();
-    setSelectedClips({ ClipKey { 1, 11 }, ClipKey { 3, 31 } });
+    setSelectedClips({ ClipKey { 1, 12 } });
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(::testing::_, ::testing::_)).Times(0);
 
     EXPECT_FALSE(selectNextClip());
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectPreviousClipMovesToThePreviousTrack)
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipMovesToThePreviousClipInTimeAcrossTracks)
 {
     openClipsProject();
-    setSelectedClips({ ClipKey { 3, 31 } });
+    setSelectedClips({ ClipKey { 1, 12 } });
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 12 } }, true));
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 3, 31 } }, true));
 
     EXPECT_TRUE(selectPreviousClip());
 }
 
-TEST_F(TrackeditActionsControllerTests, SelectPreviousClipSelectsTheLastClipWhenNothingIsSelected)
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipSelectsTheLastClipBeforeTheCursor)
 {
     openClipsProject();
+    setTimeSelection(20.0, 20.0);
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 3, 31 } }, true));
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(ClipKeyList { ClipKey { 1, 12 } }, true));
 
     EXPECT_TRUE(selectPreviousClip());
 }
@@ -977,7 +1011,7 @@ TEST_F(TrackeditActionsControllerTests, SelectPreviousClipFailsBeforeTheFirstCli
     openClipsProject();
     setSelectedClips({ ClipKey { 1, 11 } });
 
-    EXPECT_CALL(*m_selectionController, setSelectedClips(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setSelectedClipsKeepingTracks(::testing::_, ::testing::_)).Times(0);
 
     EXPECT_FALSE(selectPreviousClip());
 }

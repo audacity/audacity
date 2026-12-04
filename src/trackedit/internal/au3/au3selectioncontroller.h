@@ -45,6 +45,7 @@ public:
     ClipKeyList selectedClips() const override;
     ClipKeyList selectedClipsInTrackOrder() const override;
     void setSelectedClips(const ClipKeyList& clipKeys, bool complete) override;
+    void setSelectedClipsKeepingTracks(const ClipKeyList& clipKeys, bool complete) override;
     void addSelectedClip(const ClipKey& clipKey) override;
     void removeClipSelection(const ClipKey& clipKey) override;
     muse::async::Channel<ClipKeyList> clipsSelected() const override;

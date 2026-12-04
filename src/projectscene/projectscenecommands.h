@@ -48,6 +48,16 @@ inline static const muse::rcommand::Command PROJECTSCENE_FIT_TRACKS_TO_HEIGHT_CO
 inline static const muse::rcommand::Command PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND("command://projectscene/fit-all-tracks-to-height");
 inline static const muse::rcommand::Command PROJECTSCENE_RESET_TRACK_HEIGHT_COMMAND("command://projectscene/reset-track-height");
 inline static const muse::rcommand::Command PROJECTSCENE_RESET_ALL_TRACK_HEIGHTS_COMMAND("command://projectscene/reset-all-track-heights");
+inline static const muse::rcommand::Command PROJECTSCENE_INCREASE_SELECTED_TRACK_HEIGHTS_COMMAND(
+    "command://projectscene/increase-selected-track-heights");
+inline static const muse::rcommand::Command PROJECTSCENE_DECREASE_SELECTED_TRACK_HEIGHTS_COMMAND(
+    "command://projectscene/decrease-selected-track-heights");
+inline static const muse::rcommand::Command PROJECTSCENE_COLLAPSE_SELECTED_TRACKS_COMMAND("command://projectscene/collapse-selected-tracks");
+inline static const muse::rcommand::Command PROJECTSCENE_EXPAND_SELECTED_TRACKS_COMMAND("command://projectscene/expand-selected-tracks");
+inline static const muse::rcommand::Command PROJECTSCENE_FIT_SELECTED_TRACKS_TO_HEIGHT_COMMAND(
+    "command://projectscene/fit-selected-tracks-to-height");
+inline static const muse::rcommand::Command PROJECTSCENE_RESET_SELECTED_TRACK_HEIGHTS_COMMAND(
+    "command://projectscene/reset-selected-track-heights");
 //! The track to act on, with the selected tracks if it is selected; the focused track by default
 inline static const std::string PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM("trackId");
 

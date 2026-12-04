@@ -226,11 +226,11 @@ struct SelectTimeCommand {
         muse::rcommand::Field{ TRACKEDIT_START_PARAM, &SelectTimeCommand::start,
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "Start (seconds)"),
-                               muse::TranslatableString::untranslatable("Start offset in seconds"), muse::rcommand::Presence::Optional },
+                               muse::TranslatableString::untranslatable("Start offset in seconds") },
         muse::rcommand::Field{ TRACKEDIT_END_PARAM, &SelectTimeCommand::end,
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "End (seconds)"),
-                               muse::TranslatableString::untranslatable("End offset in seconds"), muse::rcommand::Presence::Optional },
+                               muse::TranslatableString::untranslatable("End offset in seconds") },
         muse::rcommand::Field{ SelectTimeRelativeToContract::key, &SelectTimeCommand::relativeTo,
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "Relative to"),
@@ -243,7 +243,7 @@ struct SelectTracksCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select tracks"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Set, extend or reduce the track selection by track index");
+    cprop_decl description = muse::TranslatableString("command_description", "Select tracks by index");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 
     int trackIndex = 0;
@@ -255,12 +255,12 @@ struct SelectTracksCommand {
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "First track"),
                                muse::TranslatableString::untranslatable("Index of the first track, from 0"),
-                               0, std::numeric_limits<int>::max(), muse::rcommand::Presence::Optional },
+                               0, std::numeric_limits<int>::max() },
         muse::rcommand::Field{ "trackCount", &SelectTracksCommand::trackCount,
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "Track count"),
                                muse::TranslatableString::untranslatable("Number of tracks from the first track"),
-                               0, std::numeric_limits<int>::max(), muse::rcommand::Presence::Optional },
+                               0, std::numeric_limits<int>::max() },
         muse::rcommand::Field{ SelectTracksModeContract::key, &SelectTracksCommand::mode,
                                //: Command param label: shown next to the field in the command params dialog
                                muse::TranslatableString("command_param", "Mode"),
@@ -318,7 +318,7 @@ struct SelectNextClipCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next clip"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip after the selected clip, in track order");
+    cprop_decl description = muse::TranslatableString("command_description", "Select next clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 
@@ -327,7 +327,7 @@ struct SelectPreviousClipCommand {
     //: Command title: shown as a menu item or a button label; keep it short
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous clip"));
     //: Command description: shown as a tooltip; can be a full sentence
-    cprop_decl description = muse::TranslatableString("command_description", "Select the clip before the selected clip, in track order");
+    cprop_decl description = muse::TranslatableString("command_description", "Select previous clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
 }

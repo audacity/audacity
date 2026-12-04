@@ -9,6 +9,9 @@
 #include <functional>
 #include <iterator>
 #include <limits>
+#include <optional>
+#include <ranges>
+#include <tuple>
 #include <type_traits>
 
 #include "framework/global/translation.h"
@@ -1758,39 +1761,73 @@ muse::Ret TrackeditActionsController::selectAdjacentClip(ClipStep step)
         return make_ret(Ret::Code::NotSupported);
     }
 
-    ClipKeyList ordered;
+    const TrackIdList selectedTracks = selectionController()->selectedTracks();
+    const ClipKeyList selectedKeys = selectionController()->selectedClips();
+
+    Clips selectedClips;
+    std::vector<Clips> searchedTracks;
     for (const TrackId& trackId : prj->trackIdList()) {
         const muse::async::NotifyList<Clip> clips = prj->clipList(trackId);
         Clips sorted(clips.begin(), clips.end());
         std::ranges::stable_sort(sorted, {}, &Clip::startTime);
-        std::ranges::transform(sorted, std::back_inserter(ordered), &Clip::key);
-    }
-
-    const ClipKeyList selected = selectionController()->selectedClips();
-    const auto isSelected = [&selected](const ClipKey& key) { return muse::contains(selected, key); };
-
-    std::optional<ClipKey> target;
-    if (step == ClipStep::Next) {
-        const auto after = std::find_if(ordered.rbegin(), ordered.rend(), isSelected).base();
-        if (after != ordered.end()) {
-            target = *after;
-        }
-    } else {
-        const auto first = std::ranges::find_if(ordered, isSelected);
-        if (first != ordered.begin()) {
-            target = *std::prev(first);
+        std::ranges::copy_if(sorted, std::back_inserter(selectedClips), [&selectedKeys](const Clip& clip) {
+            return muse::contains(selectedKeys, clip.key);
+        });
+        if (selectedTracks.empty() || muse::contains(selectedTracks, trackId)) {
+            searchedTracks.push_back(std::move(sorted));
         }
     }
 
-    if (!target) {
+    const double t0 = selectedClips.empty()
+                      ? selectionController()->dataSelectedStartTime().raw()
+                      : std::ranges::min(selectedClips, {}, &Clip::startTime).startTime;
+    const double t1 = selectedClips.empty()
+                      ? selectionController()->dataSelectedEndTime().raw()
+                      : std::ranges::max(selectedClips, {}, &Clip::endTime).endTime;
+
+    const auto adjacentOnTrack = [step, t0, t1](const Clips& clips) -> std::optional<Clip> {
+        const auto startsAtT0 = std::ranges::find_if(clips, [t0](const Clip& clip) { return clip.startTime == t0; });
+        if (step == ClipStep::Next) {
+            if (startsAtT0 != clips.end() && startsAtT0->endTime > t1) {
+                return *startsAtT0;
+            }
+            const auto after = std::ranges::find_if(clips, [t0](const Clip& clip) { return clip.startTime > t0; });
+            return after != clips.end() ? std::optional<Clip>(*after) : std::nullopt;
+        }
+
+        if (startsAtT0 != clips.end() && startsAtT0->endTime < t1) {
+            return *startsAtT0;
+        }
+        const auto before = std::find_if(clips.rbegin(), clips.rend(), [t0](const Clip& clip) { return clip.startTime < t0; });
+        return before != clips.rend() ? std::optional<Clip>(*before) : std::nullopt;
+    };
+
+    Clips candidates;
+    for (const Clips& clips : searchedTracks) {
+        if (const std::optional<Clip> clip = adjacentOnTrack(clips)) {
+            candidates.push_back(*clip);
+        }
+    }
+
+    if (candidates.empty()) {
         LOGE() << "no " << (step == ClipStep::Next ? "next" : "previous") << " clip to select";
         return make_ret(Ret::Code::NotSupported);
     }
 
+    const auto startThenEnd = [](const Clip& a, const Clip& b) {
+        return std::tie(a.startTime, a.endTime) < std::tie(b.startTime, b.endTime);
+    };
+    const Clip target = step == ClipStep::Next ? std::ranges::min(candidates, startThenEnd) : std::ranges::max(candidates, startThenEnd);
+
+    ClipKeyList targets;
+    std::ranges::transform(candidates | std::views::filter([&target](const Clip& clip) {
+        return clip.startTime == target.startTime && clip.endTime == target.endTime;
+    }), std::back_inserter(targets), &Clip::key);
+
     selectionController()->resetDataSelection();
     selectionController()->resetSelectedLabels();
-    selectionController()->setSelectedClips({ *target }, true);
-    trackNavigationController()->setFocus(TrackFocus::item(*target), false /*highlight*/);
+    selectionController()->setSelectedClipsKeepingTracks(targets, true);
+    trackNavigationController()->setFocus(TrackFocus::item(targets.front()), false /*highlight*/);
     return make_ok();
 }
 

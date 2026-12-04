@@ -20,7 +20,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Minutes && seconds"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Minutes && seconds"),
+        TranslatableString("command_description", "Show time in minutes and seconds"),
         InputSchema(),
         Decoration(rcommand::Checkable::Yes),
         Availability::All
@@ -30,7 +30,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Beats && measures"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Beats && measures"),
+        TranslatableString("command_description", "Show time in beats and measures"),
         InputSchema(),
         Decoration(rcommand::Checkable::Yes),
         Availability::All
@@ -105,7 +105,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM, Arg(DataType::Int, u"Track identifier") },
             }),
         Decoration(IconCode::Code::WAVEFORM_HALFWAVE, rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND,
@@ -215,31 +215,31 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Increase track height"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make the focused or selected tracks taller"),
+        TranslatableString("command_description", "Increase track height"),
         InputSchema({
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_DECREASE_TRACK_HEIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Decrease track height"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make the focused or selected tracks shorter"),
+        TranslatableString("command_description", "Decrease track height"),
         InputSchema({
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_INCREASE_ALL_TRACK_HEIGHTS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Increase all track heights"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make all tracks taller"),
+        TranslatableString("command_description", "Increase all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -249,7 +249,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Decrease all track heights"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Make all tracks shorter"),
+        TranslatableString("command_description", "Decrease all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -264,7 +264,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_EXPAND_TRACKS_COMMAND,
@@ -276,7 +276,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_COLLAPSE_ALL_TRACKS_COMMAND,
@@ -308,14 +308,14 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Fit all tracks to height"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Share the height of the view between all tracks"),
+        TranslatableString("command_description", "Fit all tracks to view height"),
         InputSchema(),
         Decoration(IconCode::Code::TRACKS_FIT_HEIGHT),
         Availability::All
@@ -330,24 +330,84 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TRACK_HEIGHT_TRACK_ID_PARAM, Arg(DataType::Int64, "Track identifier", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_RESET_ALL_TRACK_HEIGHTS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Reset all track heights"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Reset all tracks to their default height"),
+        TranslatableString("command_description", "Reset all track heights"),
         InputSchema(),
         Decoration(),
         Availability::All
+    },
+    CommandInfo{
+        PROJECTSCENE_INCREASE_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Increase selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Increase the height of the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_DECREASE_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Decrease selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Decrease the height of the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_COLLAPSE_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Collapse selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Collapse the selected tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_EXPAND_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Expand selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Expand the selected tracks back to their height before collapsing"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_FIT_SELECTED_TRACKS_TO_HEIGHT_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Fit selected tracks to height"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Fit the selected tracks to the height of the view and collapse the others"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
+    },
+    CommandInfo{
+        PROJECTSCENE_RESET_SELECTED_TRACK_HEIGHTS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Reset selected track heights"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Reset the selected tracks to their default height"),
+        InputSchema(),
+        Decoration(),
+        Availability::Internal | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_TIMELINE_PAGE_LEFT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Scroll timeline left one page"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Scroll the timeline left by one screen width"),
+        TranslatableString("command_description", "Scroll timeline left one page"),
         InputSchema(),
         Decoration(),
         Availability::All
@@ -357,7 +417,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Scroll timeline right one page"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Scroll the timeline right by one screen width"),
+        TranslatableString("command_description", "Scroll timeline right one page"),
         InputSchema(),
         Decoration(),
         Availability::All

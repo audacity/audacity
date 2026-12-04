@@ -70,7 +70,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Pause"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Pause"),
+        TranslatableString("command_description", "Pause playback"),
         InputSchema(),
         Decoration(IconCode::Code::PAUSE_FILL),
         Availability::All
@@ -111,9 +111,12 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Seek"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Move the playhead to the given time"),
+        TranslatableString("command_description", "Seek to a given time"),
         InputSchema({
-                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float, u"Time in seconds") },
+                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float,
+                                                //: Command param label: shown next to the field in the command params dialog
+                                                TranslatableString("command_param", "Time"),
+                                                TranslatableString::untranslatable("Time in seconds")) },
                 { PLAYBACK_SEEK_TRIGGER_PLAY_PARAM, Arg(DataType::Bool, u"Start playback from the new position") },
             }),
         Decoration(),
@@ -130,7 +133,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAY_REGION_END_PARAM, Arg(DataType::Float, u"Region end in seconds") },
             }),
         Decoration(),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_AUDIO_API_COMMAND,
@@ -142,7 +145,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_AUDIO_API_INDEX_PARAM, Arg(DataType::Int, u"Index in the list of available audio hosts") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_PLAYBACK_DEVICE_COMMAND,
@@ -155,7 +158,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAYBACK_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_RECORDING_DEVICE_COMMAND,
@@ -168,7 +171,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_RECORDING_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_INPUT_CHANNELS_COMMAND,
