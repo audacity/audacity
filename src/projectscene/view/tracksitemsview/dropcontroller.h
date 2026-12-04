@@ -7,6 +7,8 @@
 #include "modularity/ioc.h"
 #include "context/iglobalcontext.h"
 #include "importexport/import/iimporter.h"
+#include "playback/iplaybackcontroller.h"
+#include "record/irecordcontroller.h"
 #include "trackedit/itracksinteraction.h"
 
 namespace au::projectscene {
@@ -17,9 +19,14 @@ class DropController : public QObject, public muse::Contextable
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
     muse::ContextInject<importexport::IImporter> importer{ this };
     muse::ContextInject<trackedit::ITracksInteraction> tracksInteraction{ this };
+    muse::ContextInject<playback::IPlaybackController> playbackController{ this };
+    muse::ContextInject<record::IRecordController> recordController{ this };
 
 public:
     explicit DropController(QObject* parent = nullptr);
+
+    //! Whether files can be dragged into the project now: not while it records
+    Q_INVOKABLE bool canImport() const;
 
     Q_INVOKABLE void probeAudioFiles(const QStringList& fileUrls);
     Q_INVOKABLE QVariantList lastProbedDurations() const;
