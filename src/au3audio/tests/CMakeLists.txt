@@ -11,6 +11,8 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/au3audioio_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/capturerouting_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/speedchangers_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/speedchangerswitch_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/fakespeedchanger.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/audioenginemock.h
     )
 
