@@ -12,6 +12,8 @@ set( SOURCES
    SpeedChangers/ResamplingSpeedChanger.cpp
    SpeedChangers/ResamplingSpeedChanger.h
    SpeedChangers/SpeedChangerFactory.cpp
+   SpeedChangers/SpeedChangerSwitch.cpp
+   SpeedChangers/SpeedChangerSwitch.h
    SpeedChangers/TimeStretchingSpeedChanger.cpp
    SpeedChangers/TimeStretchingSpeedChanger.h
    StaffPad/CircularSampleBuffer.h
