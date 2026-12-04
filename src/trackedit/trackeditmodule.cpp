@@ -21,6 +21,10 @@
  */
 #include "trackeditmodule.h"
 
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
 #include <QtQml>
 
 #include "framework/global/modularity/ioc.h"
@@ -29,9 +33,13 @@
 #include "framework/global/api/iapiregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
+#include "macromanager/imacroarguiregister.h"
 #include "macromanager/imacrostephandlersregister.h"
 
 #include "api/projectapi.h"
+
+#include "dom/track.h"
+#include "trackeditcommands.h"
 
 #include "internal/trackeditactionscontroller.h"
 #include "internal/trackeditcommandsregister.h"
@@ -178,6 +186,28 @@ void TrackeditContext::resolveImports()
     auto sr = ioc()->resolve<macromanager::IMacroStepHandlersRegister>(mname);
     if (sr) {
         sr->reg(std::make_shared<SelectStepHandler>(iocContext()));
+    }
+
+    auto ar = ioc()->resolve<macromanager::IMacroArgUiRegister>(mname);
+    if (ar) {
+        const macromanager::ArgUi halfTime { .widget = macromanager::TimeWidget {}, .width = macromanager::ArgWidth::Half };
+
+        std::vector<macromanager::Choice> formats;
+        std::ranges::transform(availableTrackFormats(), std::back_inserter(formats), [](const TrackFormatInfo& info) {
+            return macromanager::Choice { .value = Val(static_cast<int>(info.format)), .label = info.description };
+        });
+
+        ar->reg(TRACKEDIT_SET_SELECTION_COMMAND, macromanager::CommandUi {
+            .args = {
+                { TRACKEDIT_START_PARAM, halfTime },
+                { TRACKEDIT_END_PARAM, halfTime },
+            }
+        });
+        ar->reg(TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, macromanager::CommandUi {
+            .args = {
+                { TRACKEDIT_FORMAT_PARAM, { .widget = macromanager::ChoiceWidget { .choices = formats } } },
+            }
+        });
     }
 }
 
