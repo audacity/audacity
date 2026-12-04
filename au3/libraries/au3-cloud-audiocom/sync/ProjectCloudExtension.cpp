@@ -12,6 +12,7 @@
 #include "ProjectCloudExtension.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cstring>
 #include <vector>
 
@@ -87,6 +88,7 @@ struct ProjectCloudExtension::CloudStatusChangedNotifier final : private Observe
     std::mutex QueueMutex;
     QueueType Queue;
     std::recursive_mutex ObserverMutex;
+    std::atomic<bool> NotificationPending { false };
 };
 
 ProjectCloudExtension::ProjectCloudExtension(AudacityProject& project)
@@ -99,7 +101,7 @@ ProjectCloudExtension::ProjectCloudExtension(AudacityProject& project)
     })},
     mQueue { std::make_shared<SnapshotUploadQueue>(*this) },
 mAsyncStateNotifier { std::make_unique<CloudStatusChangedNotifier>() },
-mUIStateNotifier { std::make_unique<CloudStatusChangedNotifier>() }
+mUIStateNotifier { std::make_shared<CloudStatusChangedNotifier>() }
 {
     if (!ProjectFileIO::Get(project).IsTemporary()) {
         UpdateIdFromDatabase();
@@ -317,18 +319,20 @@ void ProjectCloudExtension::Publish(
     mAsyncStateNotifier->PublishSafe();
 
     if (BasicUI::IsUiThread()) {
-        mUINotificationPending.store(false);
+        mUIStateNotifier->NotificationPending.store(false);
         mUIStateNotifier->PublishSafe();
-    } else if (!mUINotificationPending.exchange(true)) {
+    } else if (!mUIStateNotifier->NotificationPending.exchange(true)) {
         BasicUI::CallAfter(
-            [this]
+            [weakNotifier = std::weak_ptr<CloudStatusChangedNotifier>(mUIStateNotifier)]
         {
-            if (!mUIStateNotifier) {
+            auto notifier = weakNotifier.lock();
+
+            if (!notifier) {
                 return;
             }
 
-            if (mUINotificationPending.exchange(false)) {
-                mUIStateNotifier->PublishSafe();
+            if (notifier->NotificationPending.exchange(false)) {
+                notifier->PublishSafe();
             }
         });
     }

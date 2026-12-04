@@ -10,7 +10,6 @@
 **********************************************************************/
 #pragma once
 
-#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -128,7 +127,6 @@ private:
     CloudStatusChangedMessage mLastStatus;
 
     std::unique_ptr<CloudStatusChangedNotifier> mAsyncStateNotifier;
-    std::unique_ptr<CloudStatusChangedNotifier> mUIStateNotifier;
-    std::atomic<bool> mUINotificationPending { false };
+    std::shared_ptr<CloudStatusChangedNotifier> mUIStateNotifier;
 }; // class ProjectCloudExtension
 } // namespace audacity::cloud::audiocom::sync
