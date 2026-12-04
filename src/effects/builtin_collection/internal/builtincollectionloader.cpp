@@ -52,6 +52,9 @@
 #include "phaser/phasersettingspecs.h"
 #include "wahwah/wahwaheffect.h"
 #include "wahwah/wahwahsettingspecs.h"
+#include "legacycompressor/legacycompressoreffect.h"
+#include "legacycompressor/legacycompressorsettingspecs.h"
+#include "legacycompressor/legacycompressorviewmodel.h"
 #include "paulstretch/paulstretcheffect.h"
 #include "paulstretch/paulstretchviewmodel.h"
 #include "tonegen/toneviewmodel.h"
@@ -112,6 +115,7 @@ void BuiltinCollectionLoader::preInit()
     static BuiltinEffectsModule::Registration< EchoEffect > regEcho;
     static BuiltinEffectsModule::Registration< PhaserEffect > regPhaser;
     static BuiltinEffectsModule::Registration< WahWahEffect > regWahWah;
+    static BuiltinEffectsModule::Registration< LegacyCompressorEffect > regLegacyCompressor;
     static BuiltinEffectsModule::Registration< PaulstretchEffect > regPaulstretch;
     static BuiltinEffectsModule::Registration< SilenceGenerator > regSilence;
     static BuiltinEffectsModule::Registration< SlidingStretchEffect > regSlidingStretch;
@@ -189,6 +193,11 @@ void BuiltinCollectionLoader::init()
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<WahWahSettingSpecs>, "WahWahSettingModelFactory");
     regView(WahWahEffect::Symbol, u"qrc:/wahwah/WahWahView.qml");
+
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(LegacyCompressorViewModelFactory);
+    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE_AS(SettingSpecModelFactory<LegacyCompressorSettingSpecs>,
+                                                "LegacyCompressorSettingModelFactory");
+    regView(LegacyCompressorEffect::Symbol, u"qrc:/legacycompressor/LegacyCompressorView.qml");
 
     REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(PaulstretchViewModelFactory);
     regView(PaulstretchEffect::Symbol, u"qrc:/paulstretch/PaulstretchView.qml");
