@@ -42,6 +42,7 @@ public:
     virtual ClipKeyList selectedClips() const = 0;
     virtual ClipKeyList selectedClipsInTrackOrder() const = 0;
     virtual void setSelectedClips(const ClipKeyList& clipKeys, bool complete = true) = 0;
+    virtual void setSelectedClipsKeepingTracks(const ClipKeyList& clipKeys, bool complete = true) = 0;
     virtual void addSelectedClip(const ClipKey& clipKey) = 0;
     virtual void removeClipSelection(const ClipKey& clipKey) = 0;
     virtual muse::async::Channel<ClipKeyList> clipsSelected() const = 0;

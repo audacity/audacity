@@ -341,7 +341,7 @@ int trackIndexOf(const std::vector<au::trackedit::Track>& tracks, const au::trac
 }
 }
 
-void Au3SelectionController::setSelectedClips(const ClipKeyList& clipKeys, bool complete)
+void Au3SelectionController::setSelectedClipsKeepingTracks(const ClipKeyList& clipKeys, bool complete)
 {
     //! NOTE: sync clip selection with au3 persistence
     au3::DomAccessor::clearAllClipSelection(projectRef());
@@ -351,6 +351,11 @@ void Au3SelectionController::setSelectedClips(const ClipKeyList& clipKeys, bool 
 
     m_selectedClips.set(clipKeys, complete);
     resetItemSelectionAnchorIfNoSelection();
+}
+
+void Au3SelectionController::setSelectedClips(const ClipKeyList& clipKeys, bool complete)
+{
+    setSelectedClipsKeepingTracks(clipKeys, complete);
 
     //! NOTE: when selecting a clip, we also need to select
     //! the track on which the clip is located
