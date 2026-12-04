@@ -84,6 +84,7 @@ private:
 
     muse::Ret newProject();
     muse::Ret open(const muse::rcommand::Params& params);
+    muse::Ret openFile(const OpenFileCommand& command);
     muse::Ret openCloudProject(const muse::rcommand::Params& params);
     muse::Ret openCloudProject(const QString& cloudProjectId, const QString& snapshotId);
     muse::Ret importFiles(const muse::rcommand::Params& params);

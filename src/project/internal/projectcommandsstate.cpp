@@ -16,6 +16,7 @@ namespace {
 const std::vector<Command> commandsAllowedWithoutProject {
     PROJECT_NEW_COMMAND,
     PROJECT_OPEN_COMMAND,
+    OpenFileCommand::id,
     PROJECT_OPEN_CLOUD_COMMAND,
     PROJECT_CLEAR_RECENT_COMMAND,
     PROJECT_IMPORT_STARTUP_MEDIA_COMMAND,
