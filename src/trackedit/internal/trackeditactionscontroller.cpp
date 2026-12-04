@@ -203,6 +203,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_TRACK_SWAP_CHANNELS_COMMAND, [this]() { return swapStereoChannels(); });
     cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_STEREO_TO_LR_COMMAND, [this]() { return splitStereoToLR(); });
     cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_STEREO_TO_CENTER_COMMAND, [this]() { return splitStereoToCenter(); });
+    cd->onRequest(this, TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND, [this]() { return mixStereoDownToMono(); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND, [this]() { return setCustomTrackRate(); });
     cd->onRequest(this, TRACKEDIT_TRACK_MAKE_STEREO_COMMAND, [this]() { return makeStereoTrack(); });
     cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_COMMAND, [this]() { return resampleTracks(); });
@@ -1325,6 +1326,16 @@ muse::Ret TrackeditActionsController::swapStereoChannels()
     }
 
     return Ret(trackeditInteraction()->swapStereoChannels(trackIds));
+}
+
+muse::Ret TrackeditActionsController::mixStereoDownToMono()
+{
+    const TrackIdList trackIds = selectionController()->selectedTracks();
+    if (trackIds.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    return Ret(trackeditInteraction()->mixStereoTracksDownToMono(trackIds));
 }
 
 muse::Ret TrackeditActionsController::splitStereoToLR()

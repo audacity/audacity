@@ -895,8 +895,10 @@ public:
 
     /*!
      * @brief Returns true if the clip is already mono or if it was successfully made mono.
+     * @details Each sample of the result is the left one times `leftWeight` plus the right one times `rightWeight`.
      */
-    bool MakeMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel);
+    bool MakeMono(const std::function<void(double)>& progress,
+                  const std::function<bool()>& cancel, float leftWeight = 0.5f, float rightWeight = 0.5f);
 
     // These return a nonnegative number of samples meant to size a memory buffer
     size_t GetBestBlockSize(sampleCount t) const;

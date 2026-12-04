@@ -960,6 +960,16 @@ bool TrackeditOperationController::splitStereoTracksToCenterMono(const TrackIdLi
     return false;
 }
 
+bool TrackeditOperationController::mixStereoTracksDownToMono(const TrackIdList& tracksIds)
+{
+    if (tracksInteraction()->mixStereoTracksDownToMono(tracksIds)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Mixed stereo tracks down to mono"),
+                                           muse::trc("trackedit", "Mix stereo down to mono"));
+        return true;
+    }
+    return false;
+}
+
 bool TrackeditOperationController::makeStereoTrack(const TrackId left, const TrackId right)
 {
     if (tracksInteraction()->makeStereoTrack(left, right)) {
