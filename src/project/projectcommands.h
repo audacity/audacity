@@ -4,8 +4,11 @@
 #pragma once
 
 #include <string>
+#include <tuple>
 
+#include "framework/global/translation.h"
 #include "framework/rcommand/commandtypes.h"
+#include "framework/rcommand/typedcommand.h"
 
 namespace au::project {
 inline static const muse::rcommand::Command PROJECT_NEW_COMMAND("command://project/new");
@@ -42,4 +45,23 @@ inline static const std::string PROJECT_FILES_PARAM("files");
 inline static const std::string PROJECT_REMOVE_AFTER_IMPORT_PARAM("removeAfterImport");
 inline static const std::string PROJECT_AUDIO_ID_PARAM("audioId");
 inline static const std::string PROJECT_TRACK_ID_PARAM("trackId");
+inline static const std::string PROJECT_FILE_PARAM("file");
+
+struct ImportFileCommand {
+    cprop_decl id = muse::rcommand::Command("command://project/import-file");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Import file"));
+    //: Command description: shown as a tooltip; can be a full sentence
+    cprop_decl description = muse::TranslatableString("command_description", "Import a media file");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::Extension;
+
+    std::string file;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ PROJECT_FILE_PARAM, &ImportFileCommand::file,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Media file to import"),
+                               muse::TranslatableString::untranslatable("Path of the media file to import") },
+    };
+};
 }
