@@ -160,11 +160,17 @@ private:
     muse::Ret selectTracks(const SelectTracksCommand& command);
     muse::Ret select(const SelectCommand& command);
 
-    enum class ClipStep {
+    enum class ItemStep {
         Next,
         Previous
     };
-    muse::Ret selectAdjacentClip(ClipStep step);
+    using TimeBounds = std::pair<double, double>;
+    template<typename Item>
+    static std::vector<Item> adjacentItems(const std::vector<Item>& searchedItems, const std::vector<Item>& selectedItems,
+                                           const TimeBounds& timeSelection, ItemStep step);
+    TimeBounds selectedRegion() const;
+    muse::Ret selectAdjacentClip(ItemStep step);
+    muse::Ret selectAdjacentLabel(ItemStep step);
 
     using TimeRange = std::pair<secs_t, secs_t>;
     muse::RetVal<TimeRange> resolveTimeSelection(double start, double end, SelectTimeRelativeTo relativeTo) const;

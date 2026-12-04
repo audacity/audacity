@@ -511,6 +511,8 @@ const std::vector<CommandInfo> commandInfos = {
     makeCommandInfo<SelectCommand>(),
     makeCommandInfo<SelectNextClipCommand>(),
     makeCommandInfo<SelectPreviousClipCommand>(),
+    makeCommandInfo<SelectNextLabelCommand>(),
+    makeCommandInfo<SelectPreviousLabelCommand>(),
     CommandInfo{
         TRACKEDIT_ZERO_CROSS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
