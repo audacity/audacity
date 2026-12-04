@@ -80,6 +80,7 @@ BuiltinEffectBase {
 
             minValue: 1
             maxValue: 1000000
+            decimals: 6
 
             measureUnitsSymbol: qsTrc("global", "Hz")
 
