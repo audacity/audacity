@@ -13,8 +13,7 @@
 #   audacity-nightly-<os>-<version>.<build number>-<arch>.<ext>
 #
 # <arch> is the PACKARCH of the build, except that Windows on ARM is published
-# as arm64 (Linux keeps aarch64). The source archive has neither os nor arch;
-# sources/package.cmake calls muse_package_name() directly for it.
+# as arm64 (Linux keeps aarch64).
 #
 # This file holds what is Audacity's; the composing is muse_package_name() in
 # package_name.cmake, which has nothing app-specific in it.

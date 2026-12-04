@@ -22,7 +22,6 @@ if (MUSE_APP_VERSION_LABEL)
     string(APPEND VERSION "-${MUSE_APP_VERSION_LABEL}")
 endif()
 
-# No os and no arch in the name, unlike the binary packages of audacity_package_name()
 muse_package_name(ARCHIVE_NAME
     APP audacity
     VERSION "${VERSION}"
