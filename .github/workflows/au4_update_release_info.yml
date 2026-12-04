@@ -1,0 +1,76 @@
+name: '[AU4] Update: Release Info'
+run-name: "[AU4] Update: Release Info (${{ inputs.mode }}${{ inputs.tag && format(', {0}', inputs.tag) || '' }})"
+
+# Publish a GitHub release to the in-app updater feed (using the framework's release scripts).
+#
+# Modes:
+# - "stable" serves every user
+# - "testing" only serves the test channel
+#
+# IMPORTANT: the GitHub release must be published, not a draft, and have release notes.
+#
+# This workflow is called by au4_deploy.yml after creating the draft release:
+# publish the release, then approve the gate.
+#
+# You can always run this workflow by hand to redo a feed.
+#
+# Either way the job waits for the "production" environment gate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode: stable, or testing (alpha, beta, rc)'
+        type: choice
+        options:
+          - testing
+          - stable
+        required: true
+        default: 'testing'
+      tag:
+        description: 'Release tag, like Audacity-4.0.2 (the latest stable release by default)'
+        required: false
+  workflow_call:
+    inputs:
+      mode:
+        description: 'Mode: stable, or testing (alpha, beta, rc)'
+        type: string
+        required: true
+      tag:
+        description: 'Release tag (the latest stable release by default)'
+        type: string
+        required: false
+
+jobs:
+  update_release_info:
+    name: 'Update release info: ${{ inputs.mode }}'
+    runs-on: ubuntu-24.04
+    concurrency:
+      # One run per mode at a time, the next one waits: every run rewrites the notes
+      # of the previous releases from what it downloaded, two at once would lose a release.
+      group: au4_update_release_info-${{ inputs.mode }}
+      cancel-in-progress: false
+    permissions:
+      contents: read # to read the release
+    environment:
+      name: production # requires approval, also when run by hand
+      url: ${{ github.server_url }}/${{ github.repository }}/releases/${{ inputs.tag && format('tag/{0}', inputs.tag) || 'latest' }}
+    env:
+      MODE: ${{ inputs.mode }}
+      TAG: ${{ inputs.tag }}
+    steps:
+    - name: Clone repository
+      uses: actions/checkout@v7
+      with:
+        submodules: recursive
+
+    - name: Update the release info
+      env:
+        GH_TOKEN: ${{ github.token }}
+        S3_KEY: ${{ secrets.AU_S3_KEY }}
+        S3_SECRET: ${{ secrets.AU_S3_SECRET }}
+        UPDATE_FEED_LATEST_RELEASE: ${{ vars.UPDATE_FEED_LATEST_RELEASE }}
+        UPDATE_FEED_ALL_RELEASE: ${{ vars.UPDATE_FEED_ALL_RELEASE }}
+        UPDATE_FEED_LATEST_TESTING: ${{ vars.UPDATE_FEED_LATEST_TESTING }}
+        UPDATE_FEED_ALL_TESTING: ${{ vars.UPDATE_FEED_ALL_TESTING }}
+      run: bash buildscripts/ci/release/update_release_info.sh
