@@ -11,6 +11,8 @@ import Muse.UiComponents
 
 import Audacity.MacroManager
 
+import "internal"
+
 StyledDialogView {
     id: root
 
@@ -23,12 +25,13 @@ StyledDialogView {
     QtObject {
         id: prv
 
-        readonly property int contentWidth: 360
+        readonly property int contentWidth: 358
         readonly property int margins: 16
         readonly property int rowsSpacing: 12
+        readonly property int columnsSpacing: 16
+        readonly property int halfWidth: (contentWidth - columnsSpacing) / 2
         readonly property int itemSpacing: 8
-        readonly property int fieldWidth: 160
-        readonly property int buttonsTopMargin: 16
+        readonly property int buttonsTopMargin: 32
         readonly property int buttonWidth: 64
         readonly property int buttonHeight: 28
         readonly property int buttonsNavigationOrder: 1000
@@ -57,10 +60,12 @@ StyledDialogView {
 
         spacing: 0
 
-        ColumnLayout {
+        GridLayout {
             Layout.fillWidth: true
 
-            spacing: prv.rowsSpacing
+            columns: 2
+            columnSpacing: prv.columnsSpacing
+            rowSpacing: prv.rowsSpacing
 
             Repeater {
                 model: paramsModel
@@ -78,6 +83,7 @@ StyledDialogView {
                     required property var options
                     required property bool optional
                     required property bool included
+                    required property bool halfWidth
 
                     property NavigationPanel navigationPanel: NavigationPanel {
                         name: "CommandParam" + row.index
@@ -87,122 +93,46 @@ StyledDialogView {
                         accessible.name: row.description.length > 0 ? row.description : row.key
                     }
 
-                    Layout.fillWidth: true
+                    Layout.columnSpan: row.halfWidth ? 1 : 2
+                    Layout.preferredWidth: row.halfWidth ? prv.halfWidth : prv.contentWidth
 
                     spacing: prv.itemSpacing
 
-                    Item {
-                        implicitWidth: includedCheckBox.implicitWidth
-                        implicitHeight: includedCheckBox.implicitHeight
+                    CheckBox {
+                        id: includedCheckBox
 
-                        CheckBox {
-                            id: includedCheckBox
+                        Layout.alignment: Qt.AlignTop
 
-                            visible: row.optional
-                            checked: row.included
+                        visible: row.optional
+                        checked: row.included
 
-                            navigation.panel: row.navigationPanel
-                            navigation.order: 0
-                            navigation.enabled: visible
-                            navigation.accessible.name: row.description.length > 0 ? row.description : row.key
+                        navigation.panel: row.navigationPanel
+                        navigation.order: 0
+                        navigation.enabled: visible
+                        navigation.accessible.name: row.description.length > 0 ? row.description : row.key
 
-                            onClicked: {
-                                paramsModel.setIncluded(row.index, !checked)
-                            }
+                        onClicked: {
+                            paramsModel.setIncluded(row.index, !checked)
                         }
                     }
 
-                    StyledTextLabel {
+                    CommandParamControl {
                         Layout.fillWidth: true
-
-                        text: row.description.length > 0 ? row.description : row.key
-                        horizontalAlignment: Qt.AlignLeft
-                    }
-
-                    Loader {
-                        Layout.preferredWidth: prv.fieldWidth
 
                         enabled: row.included
 
-                        sourceComponent: {
-                            switch (row.type) {
-                            case CommandParamsModel.Integer:
-                            case CommandParamsModel.Float:
-                                return numberField
-                            case CommandParamsModel.Boolean:
-                                return booleanField
-                            case CommandParamsModel.Enum:
-                                return enumField
-                            default:
-                                return textField
-                            }
-                        }
-                    }
+                        type: row.type
+                        label: row.description.length > 0 ? row.description : row.key
+                        value: row.value
+                        minValue: row.min
+                        maxValue: row.max
+                        options: row.options
 
-                    Component {
-                        id: textField
+                        navigationPanel: row.navigationPanel
+                        navigationOrderStart: includedCheckBox.navigation.order + 1
 
-                        TextInputField {
-                            currentText: row.value
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: includedCheckBox.navigation.order + 1
-
-                            onTextChanged: function (newTextValue) {
-                                paramsModel.setValue(row.index, newTextValue)
-                            }
-                        }
-                    }
-
-                    Component {
-                        id: numberField
-
-                        IncrementalPropertyControl {
-                            currentValue: row.value
-                            minValue: row.min
-                            maxValue: row.max
-                            decimals: row.type === CommandParamsModel.Float ? 2 : 0
-                            step: 1
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: includedCheckBox.navigation.order + 1
-
-                            onValueEdited: function (newValue) {
-                                paramsModel.setValue(row.index, newValue)
-                            }
-                        }
-                    }
-
-                    Component {
-                        id: booleanField
-
-                        CheckBox {
-                            checked: row.value
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: includedCheckBox.navigation.order + 1
-
-                            onClicked: {
-                                paramsModel.setValue(row.index, !checked)
-                            }
-                        }
-                    }
-
-                    Component {
-                        id: enumField
-
-                        StyledDropdown {
-                            id: dropdown
-
-                            model: row.options
-                            currentIndex: dropdown.indexOfValue(row.value)
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: includedCheckBox.navigation.order + 1
-
-                            onActivated: function (index, value) {
-                                paramsModel.setValue(row.index, value)
-                            }
+                        onValueEdited: function (newValue) {
+                            paramsModel.setValue(row.index, newValue)
                         }
                     }
                 }
