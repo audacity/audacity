@@ -38,6 +38,7 @@ Item {
     property real sideMargin: 46
     property string placeholder: ""
     property Component indicatorButton: null
+    property bool isLoadingMore: false
 
     property alias view: view
 
@@ -138,6 +139,8 @@ Item {
 
         model: itemTypeFilterModel
 
+        footer: root.isLoadingMore ? busyIndicatorComp : null
+
         delegate: Item {
             width: view.cellWidth
             height: view.cellHeight
@@ -180,6 +183,24 @@ Item {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    Component {
+        id: busyIndicatorComp
+
+        Item {
+            width: view.width
+            height: indicator.height + view.spacingBetweenRows
+
+            StyledBusyIndicator {
+                id: indicator
+
+                anchors.centerIn: parent
+                width: 40
+                height: 40
+                running: true
             }
         }
     }

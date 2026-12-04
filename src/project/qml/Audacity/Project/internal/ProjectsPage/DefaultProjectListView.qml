@@ -20,6 +20,7 @@ Item {
 
     property bool showNewProjectItem: false
     property bool cloudIndicatorAlwaysVisible: false
+    property bool isLoadingMore: false
     property string placeholder: ":/resources/ProjectPlaceholder.svg"
 
     property NavigationSection navigationSection
@@ -63,6 +64,7 @@ Item {
             backgroundColor: root.backgroundColor
             sideMargin: root.sideMargin
             placeholder: root.placeholder
+            isLoadingMore: root.isLoadingMore
 
             indicatorButton: cloudIndicatorComp
 
@@ -109,6 +111,7 @@ Item {
             sideMargin: root.sideMargin
 
             showNewProjectItem: root.showNewProjectItem
+            isLoadingMore: root.isLoadingMore
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrder
