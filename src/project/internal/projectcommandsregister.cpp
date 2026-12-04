@@ -73,8 +73,9 @@ const std::vector<CommandInfo> commandInfos = {
                   Arg(DataType::List, "Paths of the media files to import; asks for files when omitted", Presence::Optional) },
             }),
         Decoration(),
-        Availability::All
+        Availability::UI | Availability::MCP
     },
+    makeCommandInfo<ImportFileCommand>(),
     CommandInfo{
         PROJECT_IMPORT_STARTUP_MEDIA_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short

@@ -26,6 +26,7 @@ const std::vector<Command> commandsAllowedWithoutProject {
 const std::vector<Command> commandsDisabledDuringRecording {
     PROJECT_CLOSE_COMMAND,
     PROJECT_IMPORT_COMMAND,
+    ImportFileCommand::id,
     PROJECT_SAVE_COMMAND,
     PROJECT_SAVE_TO_CLOUD_COMMAND,
     PROJECT_SAVE_AS_COMMAND,
