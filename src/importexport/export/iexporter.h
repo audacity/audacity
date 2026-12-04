@@ -18,6 +18,7 @@
 
 #include "types/exportformatsettings.h"
 #include "types/exporttypes.h"
+#include "types/noreencodetypes.h"
 #include "types/ret.h"
 
 namespace au::importexport {
@@ -73,5 +74,29 @@ public:
     virtual std::optional<ExportOption> option(int i) const = 0;
     virtual std::optional<OptionValue> value(int id) const = 0;
     virtual void setValue(int id, const OptionValue&) = 0;
+
+    virtual muse::RetVal<NoReencodePreparation> prepareExportWithoutReencoding(
+        const muse::io::path_t& sourcePathOverride = {},
+        const std::vector<muse::io::path_t>& recentFiles = {},
+        au::project::IAudacityProjectPtr project = nullptr) const
+    {
+        (void)sourcePathOverride;
+        (void)recentFiles;
+        (void)project;
+        return muse::make_ret(muse::Ret::Code::NotImplemented);
+    }
+
+    virtual muse::Ret exportWithoutReencoding(
+        const muse::io::path_t& sourcePath,
+        const std::vector<NoReencodeSegment>& segments,
+        const muse::io::path_t& outputPath,
+        au::project::IAudacityProjectPtr project = nullptr)
+    {
+        (void)sourcePath;
+        (void)segments;
+        (void)outputPath;
+        (void)project;
+        return muse::make_ret(muse::Ret::Code::NotImplemented);
+    }
 };
 }

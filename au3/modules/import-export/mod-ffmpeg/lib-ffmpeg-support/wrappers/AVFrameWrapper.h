@@ -58,6 +58,7 @@ public:
 
     virtual AudacityAVRational GetSampleAspectRatio() const noexcept = 0;
     virtual int64_t GetPresentationTimestamp() const noexcept = 0;
+    virtual void SetPresentationTimestamp(int64_t pts) noexcept = 0;
     virtual int64_t GetPacketPresentationTimestamp() const noexcept = 0;
     virtual int64_t GetPacketDecompressionTimestamp() const noexcept = 0;
 
@@ -71,6 +72,7 @@ public:
     virtual int GetTopFieldFirst() const noexcept = 0;
     virtual int GetPaletteHasChanged() const noexcept = 0;
     virtual int GetSampleRate() const noexcept = 0;
+    virtual void SetSampleRate(int sampleRate) noexcept = 0;
 
     virtual const AVChannelLayoutWrapper* GetChannelLayout() const noexcept = 0;
     virtual void  SetChannelLayout(const AVChannelLayoutWrapper* layout) noexcept = 0;
