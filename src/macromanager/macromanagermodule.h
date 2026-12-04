@@ -14,6 +14,7 @@ class RunOnFilesRequests;
 class MacroRunner;
 class MacrosCommandsController;
 class MacroStepHandlersRegister;
+class MacroArgUiRegister;
 class RunOnFilesStarter;
 
 class MacroManagerModule : public muse::modularity::IModuleSetup
@@ -46,6 +47,7 @@ public:
 private:
     std::shared_ptr<MacroRunner> m_runner;
     std::shared_ptr<MacroStepHandlersRegister> m_stepHandlersRegister;
+    std::shared_ptr<MacroArgUiRegister> m_argUiRegister;
     std::shared_ptr<RunOnFilesStarter> m_runOnFilesStarter;
     std::shared_ptr<MacrosCommandsController> m_commandsController;
 };
