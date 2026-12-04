@@ -18,6 +18,7 @@ Item {
     property list<ColumnItem> columns
     property alias showNewProjectItem: newProjectItem.visible
     property string searchText
+    property bool isLoadingMore: false
 
     property color backgroundColor: ui.theme.backgroundSecondaryColor
     property real sideMargin: 46
@@ -57,6 +58,24 @@ Item {
         property string header
         property real width: 0
         property Component delegate
+    }
+
+    Component {
+        id: busyIndicatorComp
+
+        Item {
+            width: view.width
+            height: indicator.height + view.itemInset * 2
+
+            StyledBusyIndicator {
+                id: indicator
+
+                anchors.centerIn: parent
+                width: 40
+                height: 40
+                running: true
+            }
+        }
     }
 
     SortFilterProxyModel {
@@ -288,6 +307,8 @@ Item {
                     }
 
                     model: searchFilterModel
+
+                    footer: root.isLoadingMore ? busyIndicatorComp : null
 
                     delegate: ProjectListItem {
                         required property int index
