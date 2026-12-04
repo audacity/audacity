@@ -85,6 +85,7 @@ void ProjectActionsController::init()
     cd->onRequest(this, PROJECT_OPEN_CLOUD_COMMAND, [this](const Params& params) { return openCloudProject(params); });
     cd->onRequest(this, PROJECT_CLEAR_RECENT_COMMAND, [this]() { return clearRecentProjects(); });
     cd->onRequest(this, PROJECT_IMPORT_COMMAND, [this](const Params& params) { return importFiles(params); });
+    cd->onRequest<ImportFileCommand>(this, [this](const ImportFileCommand& command) { return importFile(command); });
     cd->onRequest(this, PROJECT_IMPORT_STARTUP_MEDIA_COMMAND, [this](const Params& params) { return importStartupMedia(params); });
 
     cd->onRequest(this, PROJECT_SAVE_COMMAND, [this]() { return Ret(saveProject(SaveMode::Save)); });
@@ -346,6 +347,11 @@ muse::Ret ProjectActionsController::importFiles(const Params& params)
     }
 
     return project->import(filePaths);
+}
+
+muse::Ret ProjectActionsController::importFile(const ImportFileCommand& command)
+{
+    return importFiles({ { PROJECT_FILES_PARAM, Val(ValList { Val(command.file) }) } });
 }
 
 muse::Ret ProjectActionsController::importStartupMedia(const Params& params)
