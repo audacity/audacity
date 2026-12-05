@@ -24,6 +24,7 @@ import QtQuick.Layouts
 
 import Muse.UiComponents
 
+import Audacity.Playback
 import Audacity.ProjectScene
 
 Item {
@@ -46,6 +47,14 @@ Item {
         section: navSec
     }
 
+    PlaybackStatusModel {
+        id: playbackStatusModel
+    }
+
+    Component.onCompleted: {
+        playbackStatusModel.init()
+    }
+
     RowLayout {
         id: statusBarRow
 
@@ -59,11 +68,33 @@ Item {
 
         height: parent.height
 
+        Row {
+            id: playbackStatus
+
+            Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+
+            spacing: 8
+
+            StyledTextLabel {
+                text: playbackStatusModel.status
+            }
+
+            StyledTextLabel {
+                text: playbackStatusModel.speed
+                visible: text.length > 0
+                opacity: 0.7
+            }
+        }
+
+        Item {
+            Layout.fillWidth: true
+        }
+
         SelectionStatus {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.preferredWidth: width
 
-            maximumWidth: root.width - statusBarRow.leftMargin - statusBarRow.rightMargin
+            maximumWidth: root.width - statusBarRow.leftMargin - statusBarRow.rightMargin - playbackStatus.width - statusBarRow.spacing * 2
 
             navigationPanel: navPanel
         }

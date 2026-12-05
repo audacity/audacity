@@ -156,6 +156,9 @@ private:
     muse::Ret setLoopRegionInOut();
     muse::Ret setSelectionFollowsLoopRegion();
 
+    muse::Ret stepPlaybackSpeed(bool faster);
+    muse::Ret toggleNormalPlaybackSpeed();
+
     void openPlaybackSetupDialog();
 
     muse::Ret setAudioApi(const muse::rcommand::Params& params);

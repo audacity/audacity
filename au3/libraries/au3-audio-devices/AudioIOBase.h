@@ -39,6 +39,7 @@ class Meter;
 using PRCrossfadeData = std::vector< std::vector < float > >;
 
 class PlaybackPolicy;
+struct PaStreamCallbackTimeInfo;
 
 // To avoid growing the argument list of StartStream, add fields here
 struct AudioIOStartTransportOptions
@@ -81,7 +82,35 @@ struct AudioIOStartTransportOptions
     PolicyFactory policyFactory;
 
     bool loopEnabled{ false };
-    bool variableSpeed{ false };
+
+    /**
+     * @brief Called once, just before the stream opens, with what it opens with.
+     */
+    std::function<void(double sampleRate, unsigned numPlaybackChannels, unsigned numCaptureChannels)> onStreamOpening;
+
+    /**
+     * @brief A PaStreamCallback.
+     */
+    using DeviceCallback = int (*)(const void* input, void* output, unsigned long numFrames,
+                                   const PaStreamCallbackTimeInfo* timeInfo, unsigned long statusFlags, void* userData);
+
+    /**
+     * @brief What the device calls back in place of audacityAudioCallback, if not null. It is to call it in turn,
+     * or AudioIO::AudioCallback.
+     */
+    DeviceCallback deviceCallback{};
+
+    /**
+     * @brief The most frames `deviceCallback` may ask for per frame that the device plays, as when it makes the
+     * engine play at another speed. The playback queue is given room for as much.
+     */
+    double maxDeviceClockRatio{ 1.0 };
+
+    /**
+     * @brief If not null, how many frames `deviceCallback` asks for per frame that the device plays, at the time of
+     * the call. Called from the audio thread, which keeps the playback queue as many times deeper.
+     */
+    std::function<double()> deviceClockRatio;
 };
 
 struct AudioIODiagnostics {

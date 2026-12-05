@@ -9,6 +9,7 @@
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "au3audio/tests/mocks/audioenginemock.h"
 #include "context/tests/mocks/globalcontextmock.h"
+#include "mocks/playbackconfigurationmock.h"
 #include "mocks/playbackmock.h"
 #include "mocks/playermock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
@@ -65,6 +66,11 @@ public:
 
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_controller->audioEngine.set(m_audioEngine);
+
+        m_playbackConfiguration = std::make_shared<NiceMock<PlaybackConfigurationMock> >();
+        m_controller->playbackConfiguration.set(m_playbackConfiguration);
+        ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(NORMAL_PLAYBACK_SPEED));
+        ON_CALL(*m_playbackConfiguration, lastAlteredPlaybackSpeed()).WillByDefault(Return(NORMAL_PLAYBACK_SPEED));
 
         m_selectionController = std::make_shared<trackedit::SelectionControllerMock>();
         m_controller->selectionController.set(m_selectionController);
@@ -146,6 +152,16 @@ public:
     void stop()
     {
         m_controller->stopAction();
+    }
+
+    void stepPlaybackSpeed(bool faster)
+    {
+        m_controller->stepPlaybackSpeed(faster);
+    }
+
+    void toggleNormalPlaybackSpeed()
+    {
+        m_controller->toggleNormalPlaybackSpeed();
     }
 
     void setRecording(bool isRecording, bool isLeadIn = false)
@@ -246,6 +262,7 @@ public:
     std::shared_ptr<record::RecordMock> m_record;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
     std::shared_ptr<audio::AudioEngineMock> m_audioEngine;
+    std::shared_ptr<PlaybackConfigurationMock> m_playbackConfiguration;
     std::shared_ptr<trackedit::SelectionControllerMock> m_selectionController;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<project::AudacityProjectMock> m_currentProject;
@@ -1745,5 +1762,51 @@ TEST_F(PlaybackControllerTests, IsPlaying_WhileRecording_ReportsFalse)
     //! [THEN] The controller reports not-playing, matching the normal record path where
     //! the player stays stopped (so the record button etc. are not treated as playback)
     EXPECT_FALSE(m_controller->isPlaying());
+}
+
+TEST_F(PlaybackControllerTests, StepPlaybackSpeed_FromBetweenPresets_GoesToTheNextPreset)
+{
+    //! [GIVEN] A speed that is not one of the presets
+    ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(0.8));
+
+    //! [THEN] The speed goes to the presets around it
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(1.0)).Times(1);
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(0.5)).Times(1);
+
+    //! [WHEN] Stepping the speed up and down
+    stepPlaybackSpeed(true);
+    stepPlaybackSpeed(false);
+}
+
+TEST_F(PlaybackControllerTests, StepPlaybackSpeed_AtTheLastPreset_KeepsTheSpeed)
+{
+    //! [THEN] The speed is not set
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(_)).Times(0);
+
+    //! [WHEN] Stepping past the fastest and the slowest preset
+    ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(PLAYBACK_SPEED_PRESETS.back()));
+    stepPlaybackSpeed(true);
+
+    ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(PLAYBACK_SPEED_PRESETS.front()));
+    stepPlaybackSpeed(false);
+}
+
+TEST_F(PlaybackControllerTests, ToggleNormalPlaybackSpeed_SwitchesBetweenNormalAndTheLastAlteredSpeed)
+{
+    ON_CALL(*m_playbackConfiguration, lastAlteredPlaybackSpeed()).WillByDefault(Return(2.0));
+
+    //! [GIVEN] Playback at an altered speed
+    ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(2.0));
+
+    //! [THEN] Toggling goes to the normal speed
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(NORMAL_PLAYBACK_SPEED)).Times(1);
+    toggleNormalPlaybackSpeed();
+
+    //! [GIVEN] Playback at the normal speed
+    ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(NORMAL_PLAYBACK_SPEED));
+
+    //! [THEN] Toggling goes back to the altered speed
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(2.0)).Times(1);
+    toggleNormalPlaybackSpeed();
 }
 }

@@ -83,6 +83,7 @@ qt_add_qml_module(preferences_qml
         internal/MonoStereoConversionSection.qml
         internal/NumberFormatSection.qml
         internal/PasteBehaviorSection.qml
+        internal/PlayAtSpeedSection.qml
         internal/PlaybackPerformanceSection.qml
         internal/PluginLocationsSection.qml
         internal/PreferencesButtonsPanel.qml

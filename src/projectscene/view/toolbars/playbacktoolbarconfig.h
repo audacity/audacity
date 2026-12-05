@@ -45,6 +45,7 @@ inline const muse::ui::ToolConfig& defaultPlaybackToolBarConfig()
             { "", true },
             { playback::PLAYBACK_TIME_COMMAND, true },
             { playback::PLAYBACK_BPM_COMMAND, false },
+            { playback::PLAYBACK_SPEED_COMMAND, true },
             { playback::PLAYBACK_TIME_SIGNATURE_COMMAND, false },
             { "", true },
             { PROJECTSCENE_SNAP_COMMAND, true },
