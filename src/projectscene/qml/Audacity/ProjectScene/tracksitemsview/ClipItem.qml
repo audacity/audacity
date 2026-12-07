@@ -180,10 +180,17 @@ Rectangle {
         onTriggered: prv.releaseInteractivePartsIfIdle()
     }
 
-    radius: 4
-    color: clipSelected ? clipSelectedColor : clipColor
+    //! NOTE Where the view of the track draws a clip without a border, its ClipItem has none either
+    property bool narrow: false
+
+    //! NOTE A translucent clip fades part by part, as the view of the track draws it: a fill below the parts would show through
+    readonly property bool translucent: opacity < 1
+
+    radius: narrow ? 0 : 4
+    color: translucent ? "transparent" : clipSelected ? clipSelectedColor : clipColor
     border.color: ui.theme.extra["black_color"]
-    opacity: root.moveActive && (clipSelected || clipMovesWithSelection) ? 0.5 : isAudible ? 1.0 : 0.3
+    border.width: narrow || translucent ? 0 : 1
+    opacity: root.moveActive && (clipSelected || clipMovesWithSelection) ? 0.5 : isAudible ? 1.0 : 0.45
 
     //! Whether the clip, with its handles, focus border and cursor, shows on top of the clips nearby.
     //! Told from what the clip is in, not set when that changes: the clip can be created already selected,
@@ -250,6 +257,7 @@ Rectangle {
         border.color: ui.theme.extra["black_color"]
         radius: root.enableContrastBorder ? 0 : 4
         z: root.raised ? 2 : 1
+        visible: !root.narrow
     }
 
     NavigationFocusBorder {
@@ -743,9 +751,8 @@ Rectangle {
 
         //! NOTE: The header and the waveform round their own corners: the layer
         //! re-renders a clip offscreen whenever it changes, for every clip on
-        //! every zoom step. It is still needed to round the spectrogram, and to
-        //! fade a translucent clip as a whole rather than each part separately.
-        layer.enabled: root.isSpectrogramViewVisible || root.opacity < 1
+        //! every zoom step. It is still needed to round the spectrogram.
+        layer.enabled: root.isSpectrogramViewVisible
         layer.effect: RoundedCornersEffect {
             radius: root.radius
         }

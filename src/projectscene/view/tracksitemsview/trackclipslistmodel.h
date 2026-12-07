@@ -107,6 +107,8 @@ signals:
     void asymmetricStereoHeightsPossibleChanged();
     void isContrastFocusBorderEnabledChanged();
     void keyboardNavigationChanged();
+    //! The clips, or where they are, have changed
+    void clipsChanged();
 
     void requestClipTitleEdit(int index);
 

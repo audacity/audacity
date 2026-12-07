@@ -629,6 +629,11 @@ void TrackItemsListModel::onItemsMoveChanged()
     }
 
     updateDragGhostsMetrics();
+
+    //! NOTE What is drawn of the items changes with their ghosts
+    if (!sameItems || !m_dragGhostItems.isEmpty()) {
+        onItemsMetricsUpdated();
+    }
 }
 
 double TrackItemsListModel::moveTimeOffset() const

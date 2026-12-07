@@ -364,6 +364,28 @@ TrackItemsContainer {
                     }
                 }
 
+                // Draws inactive clips that don't use special features, such as stretching, fades or automation
+                TrackClipsView {
+                    id: clipsView
+
+                    anchors.fill: parent
+                    visible: root.lightViewPossible
+                    opacity: root.isTrackAudible ? 1.0 : 0.45
+
+                    model: clipsModel
+                    context: root.context
+                    headerHeight: root.trackViewState.isTrackCollapsed ? 0 : root.headerHeight
+                    showChannelSplitter: clipsModel.isStereo
+                    channelHeightRatio: clipsModel.isStereo ? root.trackViewState.channelHeightRatio : 1
+                    isLinear: root.trackViewState.isLinear
+                    dbRange: root.dbRange
+                    displayBounds: root.trackViewState.displayBounds
+                    isDataSelected: root.isDataSelected
+                    classicHeaderColor: ui.theme.extra["classic_clip_header_color"]
+                    titleColor: ui.theme.extra["black_color"]
+                    titleFont: ui.theme.bodyFont
+                }
+
                 Repeater {
                     id: repeator
 
@@ -384,6 +406,14 @@ TrackItemsContainer {
                         //! the visible ones. A focused clip stays visible to keep its focus.
                         visible: !itemData.dragged && (inView || itemData.focused)
                         enabled: !itemData.dragged && !itemData.isDragGhost
+
+                        //! NOTE A clip too narrow for a border is drawn by the view of the track also when it has
+                        //! a ClipItem, so that it looks the same in both cases: the ClipItem only takes the input.
+                        //! Its ClipItem shows while it has the keyboard focus, as the focus border is a part of it.
+                        opacity: root.lightViewPossible && itemData.width < 5 && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
+
+                        readonly property bool clipSelected: itemData.selected
+                        onClipSelectedChanged: clipsView.scheduleUpdate()
 
                         readonly property bool inView: itemData.inView
 
@@ -407,14 +437,15 @@ TrackItemsContainer {
                             itemData.fullViewShown = fullViewShown
                         }
 
-                        //! NOTE: Light views that stay outside the view and its buffer are unloaded; full ClipItems are kept
-                        active: itemData.loaded || fullView
+                        active: fullView
                         asynchronous: !inView
-                        sourceComponent: fullView ? clipComp : clipLightComp
+                        sourceComponent: clipComp
 
+                        //! NOTE Until its ClipItem is ready, the clip is drawn by the view of the track
                         readonly property bool fullViewShown: fullView && status === Loader.Ready
                         onFullViewShownChanged: {
                             itemData.fullViewShown = fullViewShown
+                            clipsView.scheduleUpdate()
                         }
 
                         z: clipsContainer.isFullClipItem(item) && item.raised ? 1 : 0
@@ -433,59 +464,6 @@ TrackItemsContainer {
                             if (wasFull && !hadFullClipItem) {
                                 clipsContainer.refreshClipStates(itemHeaderHovered)
                                 itemHeaderHovered = false
-                            }
-                        }
-
-                        Component {
-                            id: clipLightComp
-
-                            ClipItemLight {
-                                id: lightItem
-
-                                context: root.context
-                                clipKey: loader.itemData.key
-                                clipTime: loader.itemData.time
-                                title: loader.itemData.title
-                                clipColor: loader.itemData.color
-                                clipSelectedColor: loader.itemData.selectedColor
-                                clipTimeSelectionColor: clipsModel.timeSelectionColor(loader.itemData.color)
-                                currentClipStyle: clipsModel.clipStyle
-                                headerHeight: root.headerHeight
-                                collapsed: root.trackViewState.isTrackCollapsed
-                                isAudible: root.isTrackAudible
-                                isDataSelected: root.isDataSelected
-                                showChannelSplitter: clipsModel.isStereo
-                                channelHeightRatio: root.trackViewState.channelHeightRatio
-                                isLinear: root.trackViewState.isLinear
-                                dbRange: root.dbRange
-                                displayBounds: root.trackViewState.displayBounds
-                                selectionStart: loader.itemData.selectionStart
-                                selectionWidth: loader.itemData.selectionWidth
-                                leftVisibleMargin: loader.itemData.leftVisibleMargin
-                                pitch: loader.itemData.pitch
-                                isPitchModified: loader.itemData.isPitchModified
-                                speedPercentage: loader.itemData.speedPercentage
-                                isSpeedModified: loader.itemData.isSpeedModified
-
-                                Connections {
-                                    target: loader.itemData
-                                    function onContentChanged() {
-                                        lightItem.updateView()
-                                    }
-                                }
-                            }
-                        }
-
-                        Component {
-                            id: clipSmallComp
-
-                            ClipItemSmall {
-                                property var itemData: loader.itemData
-                                property int index: loader.index
-
-                                clipColor: itemData.color
-                                clipSelectedColor: itemData.selectedColor
-                                collapsed: root.trackViewState.isTrackCollapsed
                             }
                         }
 
@@ -523,6 +501,7 @@ TrackItemsContainer {
 
                                 context: root.context
                                 canvas: root.canvas
+                                narrow: root.lightViewPossible && width < 5
 
                                 title: itemData.title
                                 clipColor: itemData.color

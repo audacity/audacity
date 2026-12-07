@@ -547,6 +547,7 @@ void TrackClipsListModel::onItemsMetricsUpdated()
     updateNeighborDistances();
     updateNavigationEntries();
     m_unloadTimer.start();
+    emit clipsChanged();
 }
 
 void TrackClipsListModel::updateNeighborDistances()

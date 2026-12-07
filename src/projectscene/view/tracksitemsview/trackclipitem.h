@@ -43,6 +43,7 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(bool delegateRequested READ delegateRequested NOTIFY delegateRequestedChanged FINAL)
     //! The light clip view can't show the clip as it looks, so it needs a full ClipItem
     Q_PROPERTY(bool needsFullView READ needsFullView NOTIFY needsFullViewChanged FINAL)
+    //! A full ClipItem shows the clip, so the view of the track leaves it out
     Q_PROPERTY(bool fullViewShown READ fullViewShown WRITE setFullViewShown NOTIFY fullViewShownChanged FINAL)
     // Q_PROPERTY(QObject * envelopeModel READ envelopeModel NOTIFY envelopeModelChanged)
 

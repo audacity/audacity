@@ -64,6 +64,7 @@ public:
     static int cacheBufferPx();
 
     const QList<ViewTrackItem*>& items() const { return m_items; }
+    const QList<ViewTrackItem*>& dragGhostItems() const { return m_dragGhostItems; }
 
     Q_INVOKABLE void init();
     Q_INVOKABLE void reload();
