@@ -18,6 +18,7 @@
 #include <QTextLayout>
 
 #include "global/types/color.h"
+#include "ui/view/iconcodes.h"
 
 #include "au3/wavepainterutils.h"
 #include "trackclipitem.h"
@@ -30,6 +31,11 @@ namespace {
 using Point = WaveSceneGraph::ColoredPoint;
 
 constexpr double TITLE_MARGIN = 4.0;
+//! As the header of ClipItem
+constexpr double TITLE_RIGHT_MARGIN = 8.0;
+constexpr double BUTTONS_RIGHT_MARGIN = 4.0;
+constexpr double MENU_BUTTON_SIZE = 16.0;
+constexpr double MENU_BUTTON_MIN_FREE_WIDTH = 60.0;
 constexpr double BORDER_WIDTH = 1.0;
 constexpr double MIN_BORDERED_CLIP_WIDTH = 5.0;
 //! As ClipItem
@@ -38,7 +44,8 @@ constexpr int ARC_STEPS = 4;
 constexpr double MERGED_DASH_LENGTH = 6.0;
 constexpr int MERGED_DASH_DARKER = 135;
 constexpr int NARROW_LINE_DARKER = 200;
-constexpr int CHANNEL_SPLITTER_ALPHA = 13; // 5 %
+//! As ClipItem: 10 %
+constexpr int CHANNEL_SPLITTER_ALPHA = 25;
 //! As ClipItem
 constexpr float SELECTED_HEADER_COLOR_PART = 0.3f;
 
@@ -47,6 +54,12 @@ struct Rgba {
 };
 
 //! Vertex colors are premultiplied
+//! As Qt Quick centres an item with anchors.alignWhenCentered: an odd size is taken a pixel larger
+double alignedCenter(double size)
+{
+    return static_cast<int>(size) % 2 ? (size + 1.0) / 2.0 : size / 2.0;
+}
+
 Rgba toRgba(const QColor& color)
 {
     const QRgb rgb = qPremultiply(color.rgba());
@@ -585,8 +598,16 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         m_nextNarrowBorderX = left + 2.0 * BORDER_WIDTH;
     }
 
+    // As the header of ClipItem, which is whole pixels wide
+    const double headerWidth = std::floor(clipWidth);
+    const bool menuButton = waveTop > 0.0 && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + m_defaultButtonSize;
+    const double buttonsLeft = left + headerWidth - BUTTONS_RIGHT_MARGIN - (menuButton ? MENU_BUTTON_SIZE : 0.0);
+    if (menuButton) {
+        m_layers.menuButtons.push_back(buttonsLeft);
+    }
+
     const double titleX = left + item.leftVisibleMargin() + TITLE_MARGIN;
-    const double titleWidth = right - 2 * TITLE_MARGIN - titleX;
+    const double titleWidth = buttonsLeft - TITLE_RIGHT_MARGIN - titleX;
     if (waveTop > 0.0 && titleWidth > 0.0) {
         m_layers.titles.push_back({ item.title(), titleX, titleWidth });
     }
@@ -601,6 +622,7 @@ void TrackClipsView::updatePolish()
     m_layers.lines.clear();
     m_layers.sampleHeads.clear();
     m_layers.titles.clear();
+    m_layers.menuButtons.clear();
 
     ++m_pass;
     m_nextNarrowBorderX = -std::numeric_limits<double>::infinity();
@@ -635,7 +657,7 @@ void TrackClipsView::updatePolish()
 QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 {
     enum Layer {
-        Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, LayerCount
+        Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, MenuIcons, LayerCount
     };
 
     QSGNode* root = oldNode;
@@ -645,6 +667,7 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
             const bool strip = i == Waveforms || i == Rms;
             root->appendChildNode(makeNode(strip ? QSGGeometry::DrawTriangleStrip : QSGGeometry::DrawTriangles));
         }
+        root->appendChildNode(new QSGNode());
         root->appendChildNode(new QSGNode());
         m_shownTitles.clear();
     }
@@ -675,7 +698,8 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     };
 
     const QFontMetricsF metrics(m_titleFont);
-    const double titleY = std::round((m_headerHeight - metrics.height()) / 2.0);
+    //! NOTE As the title label of ClipItem: a line is whole pixels high, and where the free height is odd the text is a pixel lower
+    const double titleY = std::ceil((m_headerHeight - std::ceil(metrics.height())) / 2.0);
     for (size_t i = 0; i < m_layers.titles.size(); ++i) {
         const Title& title = m_layers.titles[i];
         const bool reuse = i < m_shownTitles.size() && m_shownTitles[i].text == title.text && m_shownTitles[i].width == title.width;
@@ -716,6 +740,50 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
         delete last;
     }
     m_shownTitles = m_layers.titles;
+
+    QSGNode* menuIcons = root->childAtIndex(MenuIcons);
+    if (m_shownMenuIconFont != m_menuIconFont || m_shownMenuIconColor != m_menuIconColor) {
+        while (QSGNode* last = menuIcons->lastChild()) {
+            menuIcons->removeChildNode(last);
+            delete last;
+        }
+        m_shownMenuIconFont = m_menuIconFont;
+        m_shownMenuIconColor = m_menuIconColor;
+    }
+
+    QTextLayout menuLayout(QString(muse::ui::iconCodeToChar(muse::ui::IconCode::Code::MENU_THREE_DOTS)), m_menuIconFont);
+    menuLayout.beginLayout();
+    const QTextLine menuLine = menuLayout.createLine();
+    menuLayout.endLayout();
+    // As MenuButton of ClipItem: the glyph centred in the button, the button centred in the header
+    const double menuIconX = alignedCenter(MENU_BUTTON_SIZE)
+                             - alignedCenter(std::min(std::ceil(menuLine.naturalTextWidth()), MENU_BUTTON_SIZE));
+    const double menuIconY = alignedCenter(m_headerHeight) - alignedCenter(menuLine.height());
+    for (size_t i = 0; i < m_layers.menuButtons.size(); ++i) {
+        QSGTransformNode* place = nullptr;
+        if (static_cast<int>(i) < menuIcons->childCount()) {
+            place = static_cast<QSGTransformNode*>(menuIcons->childAtIndex(static_cast<int>(i)));
+        } else {
+            place = new QSGTransformNode();
+            QSGTextNode* text = window()->createTextNode();
+            text->setColor(m_menuIconColor);
+            text->addTextLayout(QPointF(0.0, 0.0), &menuLayout);
+            place->appendChildNode(text);
+            place->setFlag(QSGNode::OwnedByParent);
+            text->setFlag(QSGNode::OwnedByParent);
+            menuIcons->appendChildNode(place);
+        }
+
+        QMatrix4x4 matrix;
+        matrix.translate(toDevicePixels(m_layers.menuButtons[i] + menuIconX), static_cast<float>(menuIconY));
+        place->setMatrix(matrix);
+    }
+
+    while (menuIcons->childCount() > static_cast<int>(m_layers.menuButtons.size())) {
+        QSGNode* last = menuIcons->lastChild();
+        menuIcons->removeChildNode(last);
+        delete last;
+    }
 
     return root;
 }

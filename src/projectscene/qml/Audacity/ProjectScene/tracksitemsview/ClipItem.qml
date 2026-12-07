@@ -883,6 +883,10 @@ Rectangle {
                 anchors.rightMargin: 8
                 horizontalAlignment: Qt.AlignLeft
 
+                //! NOTE: Text centred in an odd free height starts on half a pixel and is drawn soft: a pixel
+                //! of padding puts it on a whole one. TrackClipsView draws the title at the same place.
+                topPadding: Math.abs(Math.round(height - contentHeight)) % 2
+
                 Loader {
                     anchors.fill: parent
 

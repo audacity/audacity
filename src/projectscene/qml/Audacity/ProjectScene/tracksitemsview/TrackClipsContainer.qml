@@ -384,6 +384,9 @@ TrackItemsContainer {
                     classicHeaderColor: ui.theme.extra["classic_clip_header_color"]
                     titleColor: ui.theme.extra["black_color"]
                     titleFont: ui.theme.bodyFont
+                    menuIconFont: ui.theme.iconsFont
+                    menuIconColor: ui.theme.extra["black_color"]
+                    defaultButtonSize: ui.theme.defaultButtonSize
                 }
 
                 Repeater {

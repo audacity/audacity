@@ -41,6 +41,9 @@ class TrackClipsView : public QQuickItem, public muse::Contextable
     Q_PROPERTY(QColor classicHeaderColor MEMBER m_classicHeaderColor NOTIFY paramsChanged FINAL)
     Q_PROPERTY(QColor titleColor MEMBER m_titleColor NOTIFY paramsChanged FINAL)
     Q_PROPERTY(QFont titleFont MEMBER m_titleFont NOTIFY paramsChanged FINAL)
+    Q_PROPERTY(QFont menuIconFont MEMBER m_menuIconFont NOTIFY paramsChanged FINAL)
+    Q_PROPERTY(QColor menuIconColor MEMBER m_menuIconColor NOTIFY paramsChanged FINAL)
+    Q_PROPERTY(double defaultButtonSize MEMBER m_defaultButtonSize NOTIFY paramsChanged FINAL)
 
     muse::GlobalInject<IProjectSceneConfiguration> configuration;
 
@@ -82,6 +85,8 @@ private:
         std::vector<Point> lines;
         std::vector<Point> sampleHeads;
         std::vector<Title> titles;
+        //! The x of each menu button
+        std::vector<double> menuButtons;
     };
 
     struct ClipState {
@@ -115,6 +120,9 @@ private:
     QColor m_classicHeaderColor;
     QColor m_titleColor;
     QFont m_titleFont;
+    QFont m_menuIconFont;
+    QColor m_menuIconColor;
+    double m_defaultButtonSize = 30.0;
 
     std::unordered_map<trackedit::ClipId, ClipState> m_clips;
     uint64_t m_pass = 0;
@@ -125,5 +133,7 @@ private:
     QFont m_shownTitleFont;
     QColor m_shownTitleColor;
     std::vector<Title> m_shownTitles;
+    QFont m_shownMenuIconFont;
+    QColor m_shownMenuIconColor;
 };
 }
