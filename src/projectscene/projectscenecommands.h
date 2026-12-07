@@ -76,6 +76,8 @@ inline static const muse::rcommand::Command PROJECTSCENE_SELECTION_CONTRACT_RIGH
 inline static const muse::rcommand::Command PROJECTSCENE_CURSOR_TO_SELECTION_START_COMMAND(
     "command://projectscene/cursor-to-selection-start");
 inline static const muse::rcommand::Command PROJECTSCENE_CURSOR_TO_SELECTION_END_COMMAND("command://projectscene/cursor-to-selection-end");
+inline static const muse::rcommand::Command PROJECTSCENE_CURSOR_TO_TRACK_START_COMMAND("command://projectscene/cursor-to-track-start");
+inline static const muse::rcommand::Command PROJECTSCENE_CURSOR_TO_TRACK_END_COMMAND("command://projectscene/cursor-to-track-end");
 
 inline static const muse::rcommand::Command PROJECTSCENE_TOGGLE_EFFECTS_PANEL_COMMAND("command://projectscene/toggle-effects-panel");
 inline static const muse::rcommand::Command PROJECTSCENE_AUDIO_SETUP_COMMAND("command://projectscene/audio-setup");
