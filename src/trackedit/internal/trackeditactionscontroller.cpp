@@ -1462,7 +1462,7 @@ muse::Ret TrackeditActionsController::silenceAudioSelection()
 
     std::vector<TrackId> tracksIdsToSilence;
     for (const auto& track : tracks) {
-        if (std::find(selectedTracks.begin(), selectedTracks.end(), track.id) == selectedTracks.end()) {
+        if (track.type == TrackType::Label || std::find(selectedTracks.begin(), selectedTracks.end(), track.id) == selectedTracks.end()) {
             continue;
         }
 

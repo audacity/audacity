@@ -221,6 +221,11 @@ void Au3SelectionController::setSelectedTracks(const TrackIdList& tracksIds, boo
     }
 
     m_selectedTracks.set(tracksIds, complete);
+
+    if (complete) {
+        setClipsIntersectingRangeSelection(findClipsIntersectingRangeSelection());
+        setLabelsIntersectingRangeSelection(findLabelsIntersectingRangeSelection());
+    }
 }
 
 void Au3SelectionController::addSelectedTrack(const TrackId& trackId)
@@ -240,6 +245,9 @@ void Au3SelectionController::addSelectedTrack(const TrackId& trackId)
         }
 
         m_selectedTracks.set(selectedTracks, true);
+
+        setClipsIntersectingRangeSelection(findClipsIntersectingRangeSelection());
+        setLabelsIntersectingRangeSelection(findLabelsIntersectingRangeSelection());
     }
 }
 
@@ -759,6 +767,11 @@ void Au3SelectionController::setSelectedItems(const ItemKeys& items, bool comple
     }
     if (tracksChanged) {
         m_selectedTracks.publish(complete);
+    }
+
+    if (tracksChanged && complete) {
+        setClipsIntersectingRangeSelection(findClipsIntersectingRangeSelection());
+        setLabelsIntersectingRangeSelection(findLabelsIntersectingRangeSelection());
     }
 }
 
