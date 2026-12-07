@@ -163,6 +163,8 @@ Item {
             Timecode {
                 property var itemData: null
 
+                height: 28
+
                 accessibleName: qsTrc("projectscene", "Playback position:")
 
                 appearance: Timecode.Appearance.Clock
