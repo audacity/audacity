@@ -39,5 +39,6 @@ public:
     MOCK_METHOD(void, startUserInteraction, (), (override));
     MOCK_METHOD(void, endUserInteraction, (bool modifyState), (override));
     MOCK_METHOD(bool, interactionOngoing, (), (const, override));
+    MOCK_METHOD(bool, tracksAreOutsideHistory, (const TrackIdList& trackIds), (const, override));
 };
 }

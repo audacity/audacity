@@ -40,6 +40,7 @@ public:
     void startUserInteraction() override;
     void endUserInteraction(bool modifyState) override;
     bool interactionOngoing() const override { return m_interactionOngoing; }
+    bool tracksAreOutsideHistory(const TrackIdList& trackIds) const override;
 
     void undoRedoToIndex(size_t index) override;
 

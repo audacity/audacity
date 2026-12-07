@@ -35,7 +35,7 @@ void Au3TrackPlaybackControl::setVolume(long trackId, volume_dbfs_t vol, bool co
 
     track->SetVolume(vol > -60 ? DB_TO_LINEAR(vol) : 0);
 
-    if (completed) {
+    if (completed && !projectHistory()->tracksAreOutsideHistory({ trackId })) {
         projectHistory()->pushHistoryState(muse::trc("playback", "Moved volume slider"),
                                            muse::trc("playback", "Volume"),
                                            trackedit::UndoPushType::CONSOLIDATE);
@@ -62,7 +62,7 @@ void Au3TrackPlaybackControl::setPan(long trackId, au::audio::pan_t pan, bool co
 
     track->SetPan(pan);
 
-    if (completed) {
+    if (completed && !projectHistory()->tracksAreOutsideHistory({ trackId })) {
         projectHistory()->pushHistoryState(muse::trc("playback", "Moved pan dial"),
                                            //: Undo history entry name; shown after Undo and Redo in the Edit menu
                                            muse::trc("playback", "Pan"),

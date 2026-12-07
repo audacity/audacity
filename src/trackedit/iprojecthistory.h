@@ -72,6 +72,13 @@ public:
     virtual void endUserInteraction(bool modifyState = false) = 0;
 
     virtual bool interactionOngoing() const = 0;
+
+    /**
+     * @brief Whether the current history state has none of these tracks, as the tracks that a recording creates until it is over.
+     *
+     * @details A change to such tracks needs no state of its own: the state that the recording pushes has it.
+     */
+    virtual bool tracksAreOutsideHistory(const TrackIdList& trackIds) const = 0;
 };
 
 using IProjectHistoryPtr = std::shared_ptr<IProjectHistory>;

@@ -1639,6 +1639,32 @@ TEST_F(Au3ClipsInteractionTests, AHistoryStateTakenWhileATrackHasPendingChangesK
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, ATrackThatTheCurrentHistoryStateLacksIsOutsideHistory)
+{
+    //! [GIVEN] A track that the current history state has
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    history->pushHistoryState("with the track", "with the track");
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId }));
+
+    //! [WHEN] Another track is added, as the one to record on a new track, and no state is pushed
+    const TrackId addedTrackId = factory.addTrackFromTemplate("added", {});
+
+    //! [THEN] Only that one is outside history
+    EXPECT_TRUE(history->tracksAreOutsideHistory({ addedTrackId }));
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId }));
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId, addedTrackId }));
+
+    //! [THEN] No longer once a state is pushed
+    history->pushHistoryState("with both tracks", "with both tracks");
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ addedTrackId }));
+
+    removeTrack(addedTrackId);
+    removeTrack(trackId);
+}
+
 TEST_F(Au3ClipsInteractionTests, MoveClipOntoNeighbourAtExactSampleBoundaryLeavesNoGap)
 {
     //! [GIVEN] Two same-rate clips whose overlap, 12 samples, computes to a hair above 12 in floating point

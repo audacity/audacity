@@ -4,9 +4,13 @@
 
 #include "au3projecthistory.h"
 
+#include <algorithm>
+
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-project/Project.h"
+#include "au3-track/Track.h"
+#include "au3-track/UndoTracks.h"
 
 using namespace au::trackedit;
 using namespace au::au3;
@@ -79,6 +83,22 @@ void au::trackedit::Au3ProjectHistory::rollbackState()
     ::ProjectHistory::Get(project).RollbackState();
     m_interactionOngoing = false;
     m_historyChanged.send(HistoryEvent::RestoredState);
+}
+
+bool Au3ProjectHistory::tracksAreOutsideHistory(const TrackIdList& trackIds) const
+{
+    if (trackIds.empty() || !globalContext()->currentProject()) {
+        return false;
+    }
+
+    auto& undoManager = ::UndoManager::Get(projectRef());
+    const size_t currentState = undoManager.GetCurrentState();
+    const Au3TrackList* tracksInState = nullptr;
+    undoManager.VisitStates([&tracksInState](const UndoStackElem& state) { tracksInState = UndoTracks::Find(state); },
+                            currentState, currentState + 1);
+    return tracksInState && std::none_of(trackIds.begin(), trackIds.end(), [tracksInState](const TrackId trackId) {
+        return tracksInState->FindById(Au3TrackId(trackId)) != nullptr;
+    });
 }
 
 void Au3ProjectHistory::startUserInteraction()

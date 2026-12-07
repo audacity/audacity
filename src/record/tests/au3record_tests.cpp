@@ -14,6 +14,7 @@
 #include "context/tests/mocks/playbackstatemock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "project/tests/testtools.h"
+#include "trackedit/tests/mocks/projecthistorymock.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
@@ -76,7 +77,10 @@ public:
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
 
+        m_projectHistory = std::make_shared<NiceMock<trackedit::ProjectHistoryMock> >();
+
         m_record->globalContext.set(m_globalContext);
+        m_record->projectHistory.set(m_projectHistory);
         m_record->commandDispatcher.set(m_commandDispatcher);
         m_record->selectionController.set(m_selectionController);
         m_record->trackNavigationController.set(m_trackNavigationController);
@@ -244,6 +248,7 @@ public:
     std::shared_ptr<RecordConfigurationMock> m_recordConfiguration;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
     std::shared_ptr<playback::PlaybackConfigurationMock> m_playbackConfiguration;
+    std::shared_ptr<trackedit::ProjectHistoryMock> m_projectHistory;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<project::AudacityProjectMock> m_currentProject;
 
@@ -471,6 +476,20 @@ TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingIntoANewTrackLacksTheTrac
     //! [WHEN] Recording starts, which adds a track
     ASSERT_TRUE(m_record->start());
     ASSERT_EQ(Au3TrackList::Get(projectRef()).Any<Au3WaveTrack>().size(), 1u);
+
+    //! [THEN] A history state doesn't keep the track: it only comes to be with the recording
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    EXPECT_EQ(kept->Any<Au3WaveTrack>().size(), 0u);
+}
+
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingIntoATrackThatIsInNoHistoryStateLacksTheTrack)
+{
+    //! [GIVEN] A selected track that the current history state lacks, as the one that is added to record on a new track
+    addSelectedMonoTrack();
+    ON_CALL(*m_projectHistory, tracksAreOutsideHistory(_)).WillByDefault(Return(true));
+
+    //! [WHEN] Recording starts
+    ASSERT_TRUE(m_record->start());
 
     //! [THEN] A history state doesn't keep the track: it only comes to be with the recording
     const auto kept = Au3TrackList::Get(projectRef()).Duplicate();

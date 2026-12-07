@@ -89,7 +89,9 @@ bool TrackeditOperationController::tracksDataIsSilent(const std::vector<trackedi
 bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title)
 {
     if (tracksInteraction()->changeTrackTitle(trackId, title)) {
-        projectHistory()->pushHistoryState(muse::trc("trackedit", "Track Title"), muse::trc("trackedit", "Changed Track Title"));
+        if (!projectHistory()->tracksAreOutsideHistory({ trackId })) {
+            projectHistory()->pushHistoryState(muse::trc("trackedit", "Track Title"), muse::trc("trackedit", "Changed Track Title"));
+        }
         return true;
     }
     return false;
@@ -196,7 +198,10 @@ bool TrackeditOperationController::changeClipFadeOutType(const ClipKey& clipKey,
 bool TrackeditOperationController::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
 {
     if (tracksInteraction()->changeTracksColor(tracksIds, colorIndex)) {
-        projectHistory()->pushHistoryState(muse::trc("trackedit", "Changed track color"), muse::trc("trackedit", "Changed track color"));
+        if (!projectHistory()->tracksAreOutsideHistory(tracksIds)) {
+            projectHistory()->pushHistoryState(muse::trc("trackedit", "Changed track color"),
+                                               muse::trc("trackedit", "Changed track color"));
+        }
         return true;
     }
     return false;
@@ -846,14 +851,14 @@ bool TrackeditOperationController::duplicateTracks(const TrackIdList& trackIds)
 
 void TrackeditOperationController::moveTracks(const TrackIdList& trackIds, TrackMoveDirection direction)
 {
-    if (tracksInteraction()->moveTracks(trackIds, direction)) {
+    if (tracksInteraction()->moveTracks(trackIds, direction) && !projectHistory()->tracksAreOutsideHistory(trackIds)) {
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Move track"), muse::trc("trackedit", "Move track"));
     }
 }
 
 void TrackeditOperationController::moveTracksTo(const TrackIdList& trackIds, int pos)
 {
-    if (tracksInteraction()->moveTracksTo(trackIds, pos)) {
+    if (tracksInteraction()->moveTracksTo(trackIds, pos) && !projectHistory()->tracksAreOutsideHistory(trackIds)) {
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Move track"), muse::trc("trackedit", "Move track"));
     }
 }

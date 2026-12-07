@@ -638,6 +638,9 @@ Ret Au3Record::doRecord(Au3Project& project,
     m_recordingStartSplits.clear();
     const bool deferClipCreation = (leadInTime > 0.0);
     const PendingTracks::Snapshotter withoutRecording = [this](const Au3Track& track) { return trackWithoutRecording(track); };
+    const auto snapshotterOf = [this, &withoutRecording](const Au3WaveTrack& track) {
+        return projectHistory()->tracksAreOutsideHistory({ track.GetId() }) ? PendingTracks::Snapshotter {} : withoutRecording;
+    };
 
     if (appendRecord) {
         // Append recording:
@@ -679,7 +682,7 @@ Ret Au3Record::doRecord(Au3Project& project,
                 };
 
                 const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt, withoutRecording)
+                    pendingTracks.RegisterPendingChangedTrack(updater, wt, snapshotterOf(*wt))
                     );
 
                 // Insert clip on pending track only
@@ -709,7 +712,7 @@ Ret Au3Record::doRecord(Au3Project& project,
                 };
 
                 const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt, withoutRecording)
+                    pendingTracks.RegisterPendingChangedTrack(updater, wt, snapshotterOf(*wt))
                     );
 
                 if (newClip) {
