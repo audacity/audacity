@@ -124,6 +124,9 @@ public:
 
     void paintFallback(QPainter* painter);
 
+    static void applyColorfulStyle(IWavePainter::Params& params, const QColor& clipColor, const QColor& clipSelectedColor, bool selected);
+    static void applyClassicStyle(IWavePainter::Params& params, bool selected);
+
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) override;
 
 signals:
@@ -159,8 +162,6 @@ private:
     void updateDrawnSelection();
 
     IWavePainter::Params getWavePainterParams() const;
-    void applyColorfulStyle(IWavePainter::Params& params, const QColor& clipColor, const QColor& clipSelectedColor, bool selected) const;
-    void applyClassicStyle(IWavePainter::Params& params, bool selected) const;
     void pushProjectHistorySampleEdit();
 
     context::IPlaybackStatePtr playbackState() const;

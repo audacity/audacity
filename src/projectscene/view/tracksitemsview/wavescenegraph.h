@@ -165,6 +165,8 @@ public:
     void storeForReuse(const trackedit::ClipKey& clipKey);
 
     bool active() const;
+    const Frame& frame() const { return m_frame; }
+    double contentOffset() const { return m_contentOffset; }
     bool hasNode() const;
     bool nodeUpToDate(float itemWidth) const;
     //! The selected span as drawn, in item space

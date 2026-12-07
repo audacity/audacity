@@ -271,7 +271,7 @@ IWavePainter::Params WaveView::getWavePainterParams() const
 void WaveView::applyColorfulStyle(IWavePainter::Params& params,
                                   const QColor& clipColor,
                                   const QColor& clipSelectedColor,
-                                  bool selected) const
+                                  bool selected)
 {
     float normalBgAlpha = 0.8;
     if (selected) {
@@ -311,7 +311,7 @@ void WaveView::applyColorfulStyle(IWavePainter::Params& params,
     }
 }
 
-void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected) const
+void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected)
 {
     params.style.blankBrush = selected ? CLASSIC_BACKGROUND_SELECTED_COLOR : CLASSIC_BACKGROUND_COLOR;
     params.style.normalBackground = params.style.blankBrush;
