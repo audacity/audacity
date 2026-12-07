@@ -55,6 +55,7 @@ void ClipFadesEditModel::load()
     // So that a cancel can roll the preview back
     projectHistory()->startUserInteraction();
     m_editing = true;
+    m_clipsAtLoad = clips();
 
     emit fadesChanged();
 }
@@ -80,9 +81,34 @@ void ClipFadesEditModel::cancel()
         projectHistory()->rollbackState();
         if (trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject()) {
             prj->reload();
+            giveBackFadesNotRolledBack(*prj);
         }
     }
     endEdit();
+}
+
+void ClipFadesEditModel::giveBackFadesNotRolledBack(const trackedit::ITrackeditProject& project)
+{
+    // The history isn't rolled back during a recording
+    constexpr auto completed = false;
+    for (const trackedit::Clip& atLoad : m_clipsAtLoad) {
+        const trackedit::Clip now = project.clip(atLoad.key);
+        if (!now.isValid()) {
+            continue;
+        }
+        if (!muse::RealIsEqual(now.fadeInDuration, atLoad.fadeInDuration)) {
+            trackeditInteraction()->changeClipFadeIn(atLoad.key, atLoad.fadeInDuration, completed);
+        }
+        if (now.fadeInType != atLoad.fadeInType) {
+            trackeditInteraction()->changeClipFadeInType(atLoad.key, atLoad.fadeInType, completed);
+        }
+        if (!muse::RealIsEqual(now.fadeOutDuration, atLoad.fadeOutDuration)) {
+            trackeditInteraction()->changeClipFadeOut(atLoad.key, atLoad.fadeOutDuration, completed);
+        }
+        if (now.fadeOutType != atLoad.fadeOutType) {
+            trackeditInteraction()->changeClipFadeOutType(atLoad.key, atLoad.fadeOutType, completed);
+        }
+    }
 }
 
 void ClipFadesEditModel::endEdit()
@@ -91,6 +117,7 @@ void ClipFadesEditModel::endEdit()
     projectHistory()->endUserInteraction();
     m_editing = false;
     m_changed = false;
+    m_clipsAtLoad.clear();
 }
 
 au::trackedit::Clips ClipFadesEditModel::clips() const

@@ -42,6 +42,7 @@ public:
     virtual bool stretchLabelsRight(const LabelKeyList& labelKeys, secs_t deltaSec, bool completed) = 0;
 
     virtual void resetLabelStretchState() = 0;
+    virtual void cancelLabelStretch() = 0;
 
     virtual int64_t labelGroupId(const LabelKey& labelKey) const = 0;
     virtual void setLabelGroupId(const LabelKey& labelKey, int64_t id) = 0;

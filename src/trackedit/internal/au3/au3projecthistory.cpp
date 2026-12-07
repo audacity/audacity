@@ -9,6 +9,7 @@
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-project/Project.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-track/Track.h"
 #include "au3-track/UndoTracks.h"
 
@@ -80,6 +81,11 @@ void Au3ProjectHistory::pushHistoryState(const std::string& longDescription, con
 void au::trackedit::Au3ProjectHistory::rollbackState()
 {
     auto& project = projectRef();
+    if (PendingTracks::Get(project).HasPendingTracks()) {
+        LOGW() << "Not rolled back: restoring a state would replace the tracks that are recorded to";
+        m_interactionOngoing = false;
+        return;
+    }
     ::ProjectHistory::Get(project).RollbackState();
     m_interactionOngoing = false;
     m_historyChanged.send(HistoryEvent::RestoredState);

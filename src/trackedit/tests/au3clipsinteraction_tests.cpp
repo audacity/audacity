@@ -1665,6 +1665,30 @@ TEST_F(Au3ClipsInteractionTests, ATrackThatTheCurrentHistoryStateLacksIsOutsideH
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, TheHistoryIsNotRolledBackWhileATrackHasPendingChanges)
+{
+    //! [GIVEN] A track with pending changes, as while it is recorded to, and a user interaction
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    auto& pendingTracks = PendingTracks::Get(projectRef());
+    pendingTracks.RegisterPendingChangedTrack({}, projectTrack);
+    history->startUserInteraction();
+
+    //! [WHEN] The interaction is canceled
+    history->rollbackState();
+
+    //! [THEN] The track is the one that is recorded to still, and not one that a restored state would have put in its place
+    EXPECT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), projectTrack);
+    EXPECT_FALSE(history->interactionOngoing());
+
+    pendingTracks.ClearPendingTracks();
+    removeTrack(trackId);
+}
+
 TEST_F(Au3ClipsInteractionTests, MoveClipOntoNeighbourAtExactSampleBoundaryLeavesNoGap)
 {
     //! [GIVEN] Two same-rate clips whose overlap, 12 samples, computes to a hair above 12 in floating point

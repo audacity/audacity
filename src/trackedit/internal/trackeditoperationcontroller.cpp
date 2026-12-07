@@ -550,7 +550,7 @@ void TrackeditOperationController::cancelItemDragEdit()
     if (m_movingItems || !projectHistory()->interactionOngoing()) {
         return;
     }
-    labelsInteraction()->resetLabelStretchState();
+    labelsInteraction()->cancelLabelStretch();
     projectHistory()->rollbackState();
     globalContext()->currentTrackeditProject()->reload();
 }
