@@ -43,6 +43,7 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(bool delegateRequested READ delegateRequested NOTIFY delegateRequestedChanged FINAL)
     //! The light clip view can't show the clip as it looks, so it needs a full ClipItem
     Q_PROPERTY(bool needsFullView READ needsFullView NOTIFY needsFullViewChanged FINAL)
+    Q_PROPERTY(bool fullViewShown READ fullViewShown WRITE setFullViewShown NOTIFY fullViewShownChanged FINAL)
     // Q_PROPERTY(QObject * envelopeModel READ envelopeModel NOTIFY envelopeModelChanged)
 
 public:
@@ -83,6 +84,8 @@ public:
     void setDelegateRequested(bool requested);
     bool needsFullView() const { return m_needsFullView; }
     void setNeedsFullView(bool needsFullView);
+    bool fullViewShown() const { return m_fullViewShown; }
+    void setFullViewShown(bool shown);
 
 signals:
     void groupIdChanged();
@@ -97,6 +100,7 @@ signals:
     void neighborDistancesChanged();
     void delegateRequestedChanged();
     void needsFullViewChanged();
+    void fullViewShownChanged();
 
 private:
     int m_groupId = -1;
@@ -117,5 +121,6 @@ private:
     double m_distanceToRightNeighbor = -1.0;
     bool m_delegateRequested = false;
     bool m_needsFullView = false;
+    bool m_fullViewShown = false;
 };
 }

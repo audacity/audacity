@@ -17,6 +17,7 @@
 #include "playback/tests/mocks/playbackmock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
+#include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 #include "trackedit/tests/mocks/trackeditinteractionmock.h"
 #include "trackedit/internal/tracksviewrequestsservice.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
@@ -91,6 +92,7 @@ protected:
         m_model->selectionController.set(m_selectionController);
         m_model->application.set(m_application);
         m_model->tracksViewRequestsService.set(m_requests);
+        m_model->trackNavigationController.set(m_navigation);
         m_model->m_context = m_context;
 
         auto* item = new TrackClipItem(m_model);
@@ -163,6 +165,8 @@ protected:
     std::shared_ptr<NiceMock<trackedit::TrackeditInteractionMock> > m_interaction;
     std::shared_ptr<NiceMock<trackedit::SelectionControllerMock> > m_selectionController;
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
+    std::shared_ptr<NiceMock<trackedit::TrackNavigationControllerMock> > m_navigation
+        = std::make_shared<NiceMock<trackedit::TrackNavigationControllerMock> >();
     std::shared_ptr<trackedit::TracksViewRequestsService> m_requests
         = std::make_shared<trackedit::TracksViewRequestsService>(muse::modularity::globalCtx());
 
@@ -254,5 +258,62 @@ TEST_F(TrackClipsBoundaryEditTests, ClipRemovedWhileInUseIsReleasedWhenItComesBa
 
     //! [THEN] It gives its ClipItem back
     EXPECT_FALSE(firstClip()->delegateRequested());
+}
+
+TEST_F(TrackClipsBoundaryEditTests, HeaderPressOnAClipWithoutClipItemSelectsIt)
+{
+    //! [GIVEN] A narrow clip that has no ClipItem yet, and is in no group
+    TrackClipItem* clip = firstClip();
+    clip->setX(100.0);
+    clip->setWidth(10.0);
+    ON_CALL(*m_interaction, itemGroupId(_)).WillByDefault(Return(int64_t(-1)));
+
+    //! [THEN] A press on its header selects it
+    EXPECT_CALL(*m_selectionController, setSelectedClips(trackedit::ClipKeyList { CLIP.key }, true));
+
+    //! [WHEN] Its header is pressed
+    const QVariantMap press = m_model->pressHeaderWithoutClipItem(105.0, false);
+
+    //! [THEN] It gets its ClipItem, and the press tells its key
+    EXPECT_TRUE(clip->delegateRequested());
+    EXPECT_TRUE(press.value("selected").toBool());
+    EXPECT_EQ(press.value("key").value<ClipKey>(), CLIP);
+}
+
+TEST_F(TrackClipsBoundaryEditTests, HeaderPressInSelectedDataKeepsTheTimeSelection)
+{
+    //! [GIVEN] A clip without a ClipItem, its data selected from 2 to 8 px
+    TrackClipItem* clip = firstClip();
+    clip->setX(100.0);
+    clip->setWidth(10.0);
+    clip->setSelectionPixels(2.0, 6.0);
+
+    //! [THEN] The clip selection does not change
+    EXPECT_CALL(*m_selectionController, setSelectedClips(_, _)).Times(0);
+
+    //! [WHEN] Its header is pressed in the selected data
+    const QVariantMap press = m_model->pressHeaderWithoutClipItem(105.0, true);
+
+    //! [THEN] It gets its ClipItem, and is not selected
+    EXPECT_TRUE(clip->delegateRequested());
+    EXPECT_FALSE(press.value("selected").toBool());
+}
+
+TEST_F(TrackClipsBoundaryEditTests, HeaderPressOnAClipWithAClipItemIsLeftToIt)
+{
+    //! [GIVEN] A clip whose ClipItem is shown
+    TrackClipItem* clip = firstClip();
+    clip->setX(100.0);
+    clip->setWidth(10.0);
+    clip->setFullViewShown(true);
+
+    //! [THEN] Nothing is selected here: the header of the ClipItem takes the press
+    EXPECT_CALL(*m_selectionController, setSelectedClips(_, _)).Times(0);
+
+    //! [WHEN] Its header is pressed
+    const QVariantMap press = m_model->pressHeaderWithoutClipItem(105.0, false);
+
+    //! [THEN] The press tells no key
+    EXPECT_TRUE(press.isEmpty());
 }
 }

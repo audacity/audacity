@@ -92,6 +92,9 @@ public:
 
     //! The clip under the mouse gets a full ClipItem; the others the mouse left lose theirs after a moment
     Q_INVOKABLE void requestDelegateAt(double x);
+    // Process a clip header click when no ClipItem exists yet
+    // This solves a problem when a user clicks on a clip header before m_hoverRestTimer elapsed
+    Q_INVOKABLE QVariantMap pressHeaderWithoutClipItem(double x, bool isDataSelected);
     Q_INVOKABLE void releaseHoverDelegates();
     //! A full ClipItem in use, e.g. hovered or editing its title, is kept until released
     Q_INVOKABLE void holdDelegate(const ClipKey& key);
@@ -148,9 +151,11 @@ private:
 
     void startDelegateRelease(bool restart);
     void releaseUnusedDelegates();
+    void requestDelegateForHoveredClip();
     std::set<trackedit::ClipId> m_heldDelegates;
     trackedit::ClipId m_hoveredClip = -1;
     QTimer m_delegateReleaseTimer;
+    QTimer m_hoverRestTimer;
     QTimer m_unloadTimer;
 };
 }

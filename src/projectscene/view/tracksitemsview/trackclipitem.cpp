@@ -157,3 +157,12 @@ void TrackClipItem::setNeighborDistances(double left, double right)
     m_distanceToRightNeighbor = right;
     emit neighborDistancesChanged();
 }
+
+void TrackClipItem::setFullViewShown(bool shown)
+{
+    if (m_fullViewShown == shown) {
+        return;
+    }
+    m_fullViewShown = shown;
+    emit fullViewShownChanged();
+}

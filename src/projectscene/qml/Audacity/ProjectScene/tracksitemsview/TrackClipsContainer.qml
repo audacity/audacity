@@ -255,6 +255,17 @@ TrackItemsContainer {
                     // presses fall through to the main area (selection, seek, etc.)
                     // while still receiving hover moves to drive the snap guideline.
                     onPressed: function (e) {
+                        // Try sending the click to select the clip if its ClipItem is not yet created
+                        if (root.lightViewPossible && e.button === Qt.LeftButton && !root.splitToolActive && !root.trackViewState.isTrackCollapsed && e.y < root.headerHeight) {
+                            const press = clipsModel.pressHeaderWithoutClipItem(e.x, root.isDataSelected)
+                            if (press.key !== undefined) {
+                                if (press.selected) {
+                                    root.itemSelectedRequested()
+                                }
+                                root.setHoveredItemKey(press.key)
+                                root.itemHeaderHoveredChanged(true)
+                            }
+                        }
                         e.accepted = root.isNearSample || root.isBrush || root.altPressed
                     }
 
@@ -391,12 +402,20 @@ TrackItemsContainer {
 
                         onFullViewWantedChanged: updateFullView()
                         onStatusChanged: Qt.callLater(updateFullView)
-                        Component.onCompleted: fullView = fullViewWanted
+                        Component.onCompleted: {
+                            fullView = fullViewWanted
+                            itemData.fullViewShown = fullViewShown
+                        }
 
                         //! NOTE: Light views that stay outside the view and its buffer are unloaded; full ClipItems are kept
                         active: itemData.loaded || fullView
                         asynchronous: !inView
                         sourceComponent: fullView ? clipComp : clipLightComp
+
+                        readonly property bool fullViewShown: fullView && status === Loader.Ready
+                        onFullViewShownChanged: {
+                            itemData.fullViewShown = fullViewShown
+                        }
 
                         z: clipsContainer.isFullClipItem(item) && item.raised ? 1 : 0
 

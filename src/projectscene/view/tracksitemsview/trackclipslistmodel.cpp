@@ -40,6 +40,10 @@ TrackClipsListModel::TrackClipsListModel(QObject* parent)
     m_delegateReleaseTimer.setInterval(500);
     connect(&m_delegateReleaseTimer, &QTimer::timeout, this, &TrackClipsListModel::releaseUnusedDelegates);
 
+    m_hoverRestTimer.setSingleShot(true);
+    m_hoverRestTimer.setInterval(80);
+    connect(&m_hoverRestTimer, &QTimer::timeout, this, &TrackClipsListModel::requestDelegateForHoveredClip);
+
     m_unloadTimer.setSingleShot(true);
     m_unloadTimer.setInterval(1000);
     connect(&m_unloadTimer, &QTimer::timeout, this, &TrackClipsListModel::unloadClipsOutOfView);
@@ -209,9 +213,14 @@ void TrackClipsListModel::requestDelegateAt(double x)
 {
     //! NOTE The trim and fade handles reach a little beyond the clip
     constexpr double edgeMargin = 5.0;
+    // We do not want to create ClipItems instantly for narrow clips, usually it means that there are hundreds of them in the view
+    // and a simple mouse sweep could trigger a lot of unnecessary work.
+    // Clips smaller than narrowClipWidth need mouse to rest on them for m_hoverRestTimer interval before the ClipItem is created
+    constexpr double narrowClipWidth = 24.0;
 
     const trackedit::ClipId previousHoveredClip = m_hoveredClip;
     m_hoveredClip = -1;
+    m_hoverRestTimer.stop();
     // Closest clip to the pointer
     TrackClipItem* clipItem = nullptr;
     double nearest = edgeMargin;
@@ -224,9 +233,51 @@ void TrackClipsListModel::requestDelegateAt(double x)
     }
     if (clipItem) {
         m_hoveredClip = clipItem->key().key.itemId;
-        clipItem->setDelegateRequested(true);
+        if (clipItem->width() >= narrowClipWidth || clipItem->delegateRequested()) {
+            clipItem->setDelegateRequested(true);
+        } else {
+            m_hoverRestTimer.start();
+        }
     }
     startDelegateRelease(m_hoveredClip != previousHoveredClip);
+}
+
+QVariantMap TrackClipsListModel::pressHeaderWithoutClipItem(double x, bool isDataSelected)
+{
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        auto* clipItem = static_cast<TrackClipItem*>(item);
+        if (item->width() <= 0.0 || x < item->x() || x > item->x() + item->width()) {
+            continue;
+        }
+        if (clipItem->fullViewShown()) {
+            return {};
+        }
+
+        m_hoverRestTimer.stop();
+        m_hoveredClip = clipItem->key().key.itemId;
+        clipItem->setDelegateRequested(true);
+
+        // preserve selected data
+        const double xInClip = x - item->x();
+        const double selectionEnd = clipItem->selectionStart() + std::min(clipItem->selectionWidth(), item->width());
+        const bool inSelectedData = isDataSelected && xInClip >= clipItem->selectionStart() && xInClip <= selectionEnd;
+        if (!inSelectedData) {
+            selectClip(clipItem->key());
+        }
+        return { { "key", QVariant::fromValue(clipItem->key()) }, { "selected", !inSelectedData } };
+    }
+    return {};
+}
+
+void TrackClipsListModel::requestDelegateForHoveredClip()
+{
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        auto* clipItem = static_cast<TrackClipItem*>(item);
+        if (clipItem->key().key.itemId == m_hoveredClip) {
+            clipItem->setDelegateRequested(true);
+            break;
+        }
+    }
 }
 
 void TrackClipsListModel::startDelegateRelease(bool restart)
@@ -241,6 +292,7 @@ void TrackClipsListModel::startDelegateRelease(bool restart)
 void TrackClipsListModel::releaseHoverDelegates()
 {
     m_hoveredClip = -1;
+    m_hoverRestTimer.stop();
     startDelegateRelease(true);
 }
 
