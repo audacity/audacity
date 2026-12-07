@@ -22,7 +22,6 @@ public:
         double playStartTime = 0.0;
         double playEndTime = 0.0;
         double trimLeft = 0.0;
-        double sequenceEndTime = 0.0;
         double samplesPerSecond = 0.0;
         //! Changes whenever the columns of an unchanged window may change; unique across clips
         uint64_t dataVersion = 0;

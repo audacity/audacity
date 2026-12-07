@@ -111,7 +111,6 @@ std::optional<IMinMaxRMSPainter::ClipData> MinMaxRMSPainter::clipData(const trac
     data.playStartTime = waveClip->GetPlayStartTime();
     data.playEndTime = waveClip->GetPlayEndTime();
     data.trimLeft = waveClip->GetTrimLeft();
-    data.sequenceEndTime = waveClip->GetSequenceEndTime();
     data.samplesPerSecond = waveClip->GetRate() / waveClip->GetStretchRatio();
     data.tileWidth = GraphicsDataCacheBase::CacheElementWidth;
 

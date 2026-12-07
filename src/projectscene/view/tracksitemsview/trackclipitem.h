@@ -33,15 +33,12 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(bool inView READ inView NOTIFY inViewChanged FINAL)
     //! The first or the last clip in the view: keyboard navigation enters the track through it
     Q_PROPERTY(bool navigationEntry READ navigationEntry NOTIFY navigationEntryChanged FINAL)
-    //! Whether the clip's view is kept: it is while in view, and for a moment after leaving it, so that resizing
-    //! the view or zooming doesn't destroy and recreate clip views on every step
-    Q_PROPERTY(bool loaded READ loaded NOTIFY loadedChanged FINAL)
     //! To the neighbor clips' edges, in pixels; -1 without a neighbor
     Q_PROPERTY(double distanceToLeftNeighbor READ distanceToLeftNeighbor NOTIFY neighborDistancesChanged FINAL)
     Q_PROPERTY(double distanceToRightNeighbor READ distanceToRightNeighbor NOTIFY neighborDistancesChanged FINAL)
     //! The mouse is over the clip, or the clip is in use, so it needs a full ClipItem
     Q_PROPERTY(bool delegateRequested READ delegateRequested NOTIFY delegateRequestedChanged FINAL)
-    //! The light clip view can't show the clip as it looks, so it needs a full ClipItem
+    //! The view of the track can't show the clip as it looks, so it needs a full ClipItem
     Q_PROPERTY(bool needsFullView READ needsFullView NOTIFY needsFullViewChanged FINAL)
     //! A full ClipItem shows the clip, so the view of the track leaves it out
     Q_PROPERTY(bool fullViewShown READ fullViewShown WRITE setFullViewShown NOTIFY fullViewShownChanged FINAL)
@@ -58,7 +55,6 @@ public:
     int speedPercentage() const;
     bool isPitchModified() const;
     bool isSpeedModified() const;
-    double speed() const;
 
     double fadeInDuration() const;
     double fadeOutDuration() const;
@@ -75,8 +71,6 @@ public:
     void setInView(bool inView);
     bool navigationEntry() const { return m_navigationEntry; }
     void setNavigationEntry(bool entry);
-    bool loaded() const { return m_loaded; }
-    void unload();
     double distanceToLeftNeighbor() const { return m_distanceToLeftNeighbor; }
     double distanceToRightNeighbor() const { return m_distanceToRightNeighbor; }
     void setNeighborDistances(double left, double right);
@@ -97,7 +91,6 @@ signals:
     void selectionPixelsChanged();
     void inViewChanged();
     void navigationEntryChanged();
-    void loadedChanged();
     void neighborDistancesChanged();
     void delegateRequestedChanged();
     void needsFullViewChanged();
@@ -117,7 +110,6 @@ private:
     double m_selectionWidth = 0.0;
     bool m_inView = false;
     bool m_navigationEntry = false;
-    bool m_loaded = false;
     double m_distanceToLeftNeighbor = -1.0;
     double m_distanceToRightNeighbor = -1.0;
     bool m_delegateRequested = false;

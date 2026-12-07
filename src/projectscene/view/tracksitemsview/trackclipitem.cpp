@@ -64,11 +64,6 @@ bool TrackClipItem::isSpeedModified() const
     return !muse::RealIsEqual(m_speed, 1.0);
 }
 
-double TrackClipItem::speed() const
-{
-    return m_speed;
-}
-
 double TrackClipItem::fadeInDuration() const
 {
     return m_fadeInDuration;
@@ -119,24 +114,11 @@ void TrackClipItem::setNeedsFullView(bool needsFullView)
 
 void TrackClipItem::setInView(bool inView)
 {
-    if (inView && !m_loaded) {
-        m_loaded = true;
-        emit loadedChanged();
-    }
     if (m_inView == inView) {
         return;
     }
     m_inView = inView;
     emit inViewChanged();
-}
-
-void TrackClipItem::unload()
-{
-    if (m_inView || !m_loaded) {
-        return;
-    }
-    m_loaded = false;
-    emit loadedChanged();
 }
 
 void TrackClipItem::setNavigationEntry(bool entry)

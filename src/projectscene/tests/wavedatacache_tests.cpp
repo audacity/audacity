@@ -45,13 +45,17 @@ TEST_F(ProjectScene_WaveDataCacheTests, RangeLookupEndsAtTheLastSample)
 
     //! [GIVEN] The audio ends just before the edge of a cache tile, or in the second half of a column
     for (const double endColumn : { tileWidth - 0.25, 100.75 }) {
-        //! [WHEN] The lookup range ends at the end of the audio
-        const auto range = cache.PerformLookup(ZoomInfo(0.0, endColumn / endTime), 0.0, endTime);
+        const double zoom = endColumn / endTime;
 
-        //! [THEN] It gives the tile with the audio, and each column it asks for has samples
-        EXPECT_FALSE(range.empty()) << endColumn;
-        for (auto it = range.begin(); it != range.end(); ++it) {
-            EXPECT_GE((*it).AvailableColumns, tileWidth - it.GetRightOffset()) << endColumn;
+        //! [WHEN] The lookup range ends at the end of the audio, or a tile after it
+        for (const double lookupEnd : { endTime, endTime + tileWidth / zoom }) {
+            const auto range = cache.PerformLookup(ZoomInfo(0.0, zoom), 0.0, lookupEnd);
+
+            //! [THEN] It gives the tile with the audio, and each column it asks for has samples
+            EXPECT_FALSE(range.empty()) << endColumn;
+            for (auto it = range.begin(); it != range.end(); ++it) {
+                EXPECT_GE((*it).AvailableColumns, tileWidth - it.GetRightOffset()) << endColumn;
+            }
         }
     }
 }

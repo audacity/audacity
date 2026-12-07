@@ -16,15 +16,13 @@ namespace {
 constexpr double ZOOM = 100.0;
 constexpr double TILE_WIDTH = 256.0;
 
-IMinMaxRMSPainter::ClipData makeClipData(double playStartTime, double playEndTime, double trimLeft = 0.0,
-                                         double sequenceEndTime = -1.0)
+IMinMaxRMSPainter::ClipData makeClipData(double playStartTime, double playEndTime, double trimLeft = 0.0)
 {
     IMinMaxRMSPainter::ClipData data;
     data.channelCount = 1;
     data.playStartTime = playStartTime;
     data.playEndTime = playEndTime;
     data.trimLeft = trimLeft;
-    data.sequenceEndTime = sequenceEndTime < 0.0 ? playEndTime : sequenceEndTime;
     data.samplesPerSecond = 44100.0;
     data.tileWidth = TILE_WIDTH;
     return data;
@@ -123,19 +121,6 @@ TEST(ProjectScene_WaveSceneGraphTests, ViewportClampedEdgesSnapOutwardToTiles)
     EXPECT_DOUBLE_EQ(window.toPixelExact, 500.0);
     EXPECT_DOUBLE_EQ(window.toPixelSnapped, 512.0);
     EXPECT_DOUBLE_EQ(window.contentOffset, -44.0);
-}
-
-TEST(ProjectScene_WaveSceneGraphTests, RightSnapStopsAtTheSequenceEnd)
-{
-    //! [GIVEN] A clip whose audio ends at 5.0625 s, in view up to 5 s
-    const auto data = makeClipData(0.0, 5.0625);
-    const auto time = makeClipTime(0.0, 5.0625, 0.0, 5.0);
-
-    //! [WHEN] The window is computed
-    const auto window = WaveSceneGraph::computeWindow(time, data, ZOOM, 0.0, false, false);
-
-    //! [THEN] The right edge snaps out, but not past the last whole pixel of the audio
-    EXPECT_DOUBLE_EQ(window.toPixelSnapped, 506.0);
 }
 
 TEST(ProjectScene_WaveSceneGraphTests, TrimmedClipWindowStartsAtTheTrim)

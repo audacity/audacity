@@ -132,12 +132,7 @@ TrackItemsContainer {
                 property bool multiSampleEdit: false
                 property int currentChannel: 0
 
-                //! NOTE A light view has none of what the clips are asked for or told below
-                function isFullClipItem(item) {
-                    return Boolean(item) && !item.isLightView
-                }
-
-                //! NOTE A full ClipItem that goes away, e.g. back to a light view, doesn't tell that it is
+                //! NOTE A ClipItem that goes away doesn't tell that it is
                 //! no longer hovered or near a sample
                 function refreshClipStates(headerWasHovered) {
                     root.isNearSample = checkIfAnyClip(clipItem => clipItem.isNearSample)
@@ -160,7 +155,7 @@ TrackItemsContainer {
                     }
                     for (let i = 0; i < repeator.count; i++) {
                         let clipLoader = repeator.itemAt(i)
-                        if (clipLoader && isFullClipItem(clipLoader.item)) {
+                        if (clipLoader && clipLoader.item) {
                             let clipPos = clipLoader.mapFromItem(this, e.x, e.y)
                             f(clipLoader.item, {
                                 button: e.button,
@@ -178,7 +173,7 @@ TrackItemsContainer {
                 function checkIfAnyClip(f) {
                     for (let i = 0; i < repeator.count; i++) {
                         let clipLoader = repeator.itemAt(i)
-                        if (clipLoader && isFullClipItem(clipLoader.item)) {
+                        if (clipLoader && clipLoader.item) {
                             if (f(clipLoader.item)) {
                                 return true
                             }
@@ -420,7 +415,7 @@ TrackItemsContainer {
 
                         readonly property bool inView: itemData.inView
 
-                        //! NOTE: Only the clips interacted with get a full ClipItem, the others a light view
+                        //! NOTE: Only the clips interacted with get a ClipItem, the view of the track draws the others
                         readonly property bool fullViewWanted: !root.lightViewPossible || itemData.delegateRequested || itemData.needsFullView || itemData.selected || itemData.focused || itemData.dragged || itemData.isDragGhost || itemData.titleEditRequested || itemData.movesWithSelection || (clipsModel.keyboardNavigation && inView && (itemData.navigationEntry || (Boolean(root.navigationPanel) && root.navigationPanel.active)))
 
                         //! NOTE: Not switched while the view is being loaded. A ClipItem destroyed half created
@@ -451,13 +446,13 @@ TrackItemsContainer {
                             clipsView.scheduleUpdate()
                         }
 
-                        z: clipsContainer.isFullClipItem(item) && item.raised ? 1 : 0
+                        z: item && item.raised ? 1 : 0
 
                         property bool hadFullClipItem: false
                         property bool itemHeaderHovered: false
                         onItemChanged: {
                             const wasFull = hadFullClipItem
-                            hadFullClipItem = clipsContainer.isFullClipItem(item)
+                            hadFullClipItem = Boolean(item)
                             if (!wasFull && hadFullClipItem) {
                                 //! NOTE Created for the mouse being over the clip
                                 if (itemData.delegateRequested) {

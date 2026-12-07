@@ -281,8 +281,8 @@ bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
     //! NOTE: The columns are a pixel wide, and drawn between pixels they blend with their neighbors. The blend
     //! changes with every sub-pixel step of a slow scroll, e.g. with the pinned playhead, and the waveform wobbles.
     //! So the columns sit on the device pixel grid of the timeline, the one the clip edges are snapped to: they
-    //! blend the same wherever the view is scrolled to, and move together with the clip. The samples of the sample
-    //! plots stay where they are in time.
+    //! blend the same wherever the view is scrolled to, and move together with the clip. The samples of the
+    //! connected dots stay where they are in time.
     if (input.plotType == IWavePainter::PlotType::MinMaxRMS) {
         const double ratio = std::max(input.devicePixelRatio, 1.0);
         if (input.dragGhost) {
@@ -377,11 +377,7 @@ WaveSceneGraph::Window WaveSceneGraph::computeWindow(const ClipTime& clipTime, c
     window.toPixelExact = windowToTime * zoom;
     window.toPixelSnapped = window.toPixelExact;
     if (clipTime.itemEndTime < clipTime.endTime) {
-        // Snapping must not request columns past the sequence end: the
-        // trailing cache element would never complete and keep retries alive.
-        const double sequenceEndPixel = (clipData.sequenceEndTime - sequenceStartTime) * zoom;
-        window.toPixelSnapped = std::min(std::ceil(window.toPixelExact / tileWidthPx) * tileWidthPx,
-                                         std::max(window.toPixelExact, std::floor(sequenceEndPixel)));
+        window.toPixelSnapped = std::ceil(window.toPixelExact / tileWidthPx) * tileWidthPx;
     }
 
     //! NOTE While recording, the clip reaches ahead of the recorded audio: the audio

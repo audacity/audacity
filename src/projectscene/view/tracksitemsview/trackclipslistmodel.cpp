@@ -43,10 +43,6 @@ TrackClipsListModel::TrackClipsListModel(QObject* parent)
     m_hoverRestTimer.setSingleShot(true);
     m_hoverRestTimer.setInterval(80);
     connect(&m_hoverRestTimer, &QTimer::timeout, this, &TrackClipsListModel::requestDelegateForHoveredClip);
-
-    m_unloadTimer.setSingleShot(true);
-    m_unloadTimer.setInterval(1000);
-    connect(&m_unloadTimer, &QTimer::timeout, this, &TrackClipsListModel::unloadClipsOutOfView);
 }
 
 void TrackClipsListModel::onSelectionTimeChanged()
@@ -481,7 +477,7 @@ void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)
         }
     }
 
-    //! NOTE The light clip view shows neither the recording clip nor the fades
+    //! NOTE The view of the track shows neither the recording clip nor the fades
     item->setNeedsFullView(recording || item->fadeInDuration() > 0.0 || item->fadeOutDuration() > 0.0);
 
     //! NOTE The first step is to calculate the position and width
@@ -545,7 +541,6 @@ void TrackClipsListModel::onItemsMetricsUpdated()
 {
     updateNeighborDistances();
     updateNavigationEntries();
-    m_unloadTimer.start();
     emit clipsChanged();
 }
 
@@ -557,13 +552,6 @@ void TrackClipsListModel::updateNeighborDistances()
         const ViewTrackItem* right = i + 1 < m_items.size() ? m_items[i + 1] : nullptr;
         item->setNeighborDistances(left ? item->x() - (left->x() + left->width()) : -1.0,
                                    right ? right->x() - (item->x() + item->width()) : -1.0);
-    }
-}
-
-void TrackClipsListModel::unloadClipsOutOfView()
-{
-    for (ViewTrackItem* item : std::as_const(m_items)) {
-        static_cast<TrackClipItem*>(item)->unload();
     }
 }
 

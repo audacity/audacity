@@ -417,7 +417,6 @@ bool WaveDataCache::InitializeElement(
 
     element.AvailableColumns = columnIndex;
     element.IsComplete       = processedSamples == elementSamplesCount;
-    element.Stale            = false;
     element.SourceSamplesCount = sourceSamplesCount;
     element.ProcessedSamples   = processedSamples;
 
@@ -440,7 +439,7 @@ bool WaveDataCache::UpdateElement(
     //! NOTE: The last element of a clip reaches beyond the clip's end, so it is never complete. It only
     //! has more to take once the clip has got more samples, i.e. while recording: until then it is left as it is,
     //! instead of being summarized again on every lookup.
-    if (!waveElement.Stale && waveElement.SourceSamplesCount == SourceSamplesCount()) {
+    if (waveElement.SourceSamplesCount == SourceSamplesCount()) {
         return waveElement.ProcessedSamples != 0;
     }
 

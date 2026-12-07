@@ -127,7 +127,6 @@ private:
     void onItemsMetricsUpdated() override;
     void updateNeighborDistances();
     void updateNavigationEntries();
-    void unloadClipsOutOfView();
     ViewTrackItem* createDragGhost(const trackedit::TrackItemKey& key) override;
     trackedit::TrackItemKeyList getSelectedItemKeys() const override;
     trackedit::ClipKeyList clipsForInteraction(const ClipKey& key) const;
@@ -158,6 +157,5 @@ private:
     trackedit::ClipId m_hoveredClip = -1;
     QTimer m_delegateReleaseTimer;
     QTimer m_hoverRestTimer;
-    QTimer m_unloadTimer;
 };
 }

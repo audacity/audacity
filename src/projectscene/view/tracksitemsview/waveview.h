@@ -4,7 +4,6 @@
 #pragma once
 
 #include <QQuickItem>
-#include <QQuickPaintedItem>
 
 #include "modularity/ioc.h"
 #include "context/iglobalcontext.h"
@@ -27,7 +26,6 @@ class WaveView : public QQuickItem, public muse::async::Asyncable, public muse::
     Q_PROPERTY(QColor clipColor READ clipColor WRITE setClipColor NOTIFY clipColorChanged FINAL)
     Q_PROPERTY(QColor clipSelectedColor READ clipSelectedColor WRITE setClipSelectedColor NOTIFY clipSelectedColorChanged FINAL)
     Q_PROPERTY(bool clipSelected READ clipSelected WRITE setClipSelected NOTIFY clipSelectedChanged FINAL)
-    Q_PROPERTY(QColor backgroundColor READ backgroundColor NOTIFY backgroundColorChanged FINAL)
     Q_PROPERTY(double channelHeightRatio READ channelHeightRatio WRITE setChannelHeightRatio NOTIFY channelHeightRatioChanged FINAL)
 
     Q_PROPERTY(double startTime READ startTime NOTIFY clipTimeChanged)
@@ -136,7 +134,6 @@ signals:
     void clipSelectedColorChanged();
     void clipTimeChanged();
     void clipSelectedChanged();
-    void backgroundColorChanged();
     void channelHeightRatioChanged();
     void isNearSampleChanged();
     void isStemPlotChanged();
@@ -192,7 +189,7 @@ private:
     std::optional<int> m_currentChannel;
     std::optional<QPoint> m_lastClickedPoint;
 
-    //! Fallback QPainter-based rendering child (used for ConnectingDots/Samples modes)
+    //! Draws with QPainter while the scene graph has nothing to draw
     class PaintedFallback;
     PaintedFallback* m_fallback = nullptr;
 

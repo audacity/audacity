@@ -6,7 +6,6 @@ import Muse.UiComponents
 import Muse.GraphicalEffects
 
 import Audacity.ProjectScene
-import Audacity.Playback
 import Audacity.Spectrogram
 import Audacity.UiComponents
 import Audacity.Automation
@@ -140,7 +139,6 @@ Rectangle {
     //! switching workspaces, or scrolling moves many clips through the view only briefly, and
     //! releases them once it stayed not interactive for a while.
     property bool interactive: true
-    readonly property bool interactivePartsCreated: prv.interactivePartsCreated
     //! One playback state is shared by the clips of a track
     property bool isPlaying: false
     //! Hovered, or being edited or navigated to

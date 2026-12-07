@@ -7,6 +7,7 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <optional>
 
 #include <QFontMetricsF>
 #include <QQuickWindow>
@@ -699,7 +700,7 @@ void TrackClipsView::updatePolish()
 QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 {
     enum Layer {
-        Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, MenuIcons, LayerCount
+        Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, MenuIcons
     };
 
     QSGNode* root = oldNode;

@@ -7,6 +7,7 @@
 
 #include <QPainter>
 #include <QPainterPath>
+#include <QQuickPaintedItem>
 #include <QTimer>
 
 #include <algorithm>
@@ -117,10 +118,7 @@ void WaveView::componentComplete()
     const WaveViewNotifier* notifier = WaveViewNotifier::forContext(iocContext());
     connect(notifier, &WaveViewNotifier::waveformSettingsChanged, this, &WaveView::scheduleRepaint);
     connect(notifier, &WaveViewNotifier::isRecordingChanged, this, &WaveView::scheduleRepaint);
-    connect(notifier, &WaveViewNotifier::clipStyleChanged, this, [this]() {
-        emit backgroundColorChanged();
-        update();
-    });
+    connect(notifier, &WaveViewNotifier::clipStyleChanged, this, &WaveView::scheduleRepaint);
 }
 
 void WaveView::storePreparedData()
@@ -496,7 +494,6 @@ void WaveView::setClipColor(const QColor& newClipColor)
     }
     m_clipColor = newClipColor;
     emit clipColorChanged();
-    emit backgroundColorChanged();
 
     scheduleRepaint();
 }
@@ -513,7 +510,6 @@ void WaveView::setClipSelectedColor(const QColor& newClipSelectedColor)
     }
     m_clipSelectedColor = newClipSelectedColor;
     emit clipSelectedColorChanged();
-    emit backgroundColorChanged();
 
     scheduleRepaint();
 }
@@ -530,7 +526,6 @@ void WaveView::setClipSelected(bool newClipSelected)
     }
     m_clipSelected = newClipSelected;
     emit clipSelectedChanged();
-    emit backgroundColorChanged();
 
     scheduleRepaint();
 }
@@ -562,7 +557,6 @@ void WaveView::setClipTime(const ClipTime& newClipTime)
     }
     m_clipTime = newClipTime;
     emit clipTimeChanged();
-    emit backgroundColorChanged();
 
     scheduleRepaint();
 }
