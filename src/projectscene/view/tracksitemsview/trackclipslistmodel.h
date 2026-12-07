@@ -48,6 +48,7 @@ class TrackClipsListModel : public TrackItemsListModel
     muse::ContextInject<muse::ui::INavigationController> navigationController { this };
 
     friend class TrackClipsFadeEditTests;
+    friend class TrackClipsBoundaryEditTests;
 
 public:
     explicit TrackClipsListModel(QObject* parent = nullptr);

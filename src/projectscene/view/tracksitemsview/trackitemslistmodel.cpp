@@ -303,7 +303,7 @@ QVariant TrackItemsListModel::data(const QModelIndex& index, int role) const
     return QVariant();
 }
 
-void TrackItemsListModel::handleAutoScroll(bool ok, bool completed, const std::function<void()>& onAutoScrollFrame)
+void TrackItemsListModel::handleAutoScroll(double edgeTime, bool completed, const std::function<void()>& onAutoScrollFrame)
 {
     auto vs = globalContext()->currentProject()->viewState();
     if (!vs) {
@@ -315,16 +315,14 @@ void TrackItemsListModel::handleAutoScroll(bool ok, bool completed, const std::f
         return;
     }
 
-    // handle auto-scroll over the edge
-    if (!ok || completed) {
+    if (completed) {
         m_context->stopAutoScroll();
-    } else {
-        m_context->startAutoScroll(m_context->mousePositionTime());
+        disconnectAutoScroll();
+        return;
     }
 
-    if ((completed && m_autoScrollConnection) || !ok) {
-        disconnectAutoScroll();
-    } else if (!m_autoScrollConnection && !completed) {
+    m_context->startAutoScroll(edgeTime);
+    if (!m_autoScrollConnection) {
         m_autoScrollConnection = connect(m_context, &TimelineContext::frameTimeChanged, onAutoScrollFrame);
     }
 }

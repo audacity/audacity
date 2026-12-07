@@ -476,7 +476,7 @@ bool TrackLabelsListModel::stretchLabelLeft(const LabelKey& key, const LabelKey&
         doSelectTracksData(key);
     }
 
-    handleAutoScroll(ok, completed, [this, key, leftLinkedLabel, unlink]() {
+    handleAutoScroll(newStartTime, completed || !ok, [this, key, leftLinkedLabel, unlink]() {
         stretchLabelLeft(key, leftLinkedLabel, unlink, false);
     });
 
@@ -516,7 +516,7 @@ bool TrackLabelsListModel::stretchLabelRight(const LabelKey& key, const LabelKey
         doSelectTracksData(key);
     }
 
-    handleAutoScroll(ok, completed, [this, key, rightLinkedLabel, unlink]() {
+    handleAutoScroll(newEndTime, completed || !ok, [this, key, rightLinkedLabel, unlink]() {
         stretchLabelRight(key, rightLinkedLabel, unlink, false);
     });
 

@@ -826,7 +826,8 @@ bool TrackClipsListModel::trimLeftClip(const ClipKey& key, bool completed, ClipB
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->startTime : newStartTime, completed, [this, key]() {
         trimLeftClip(key, false);
     });
 
@@ -904,7 +905,8 @@ bool TrackClipsListModel::trimRightClip(const ClipKey& key, bool completed, Clip
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->endTime : newEndTime, completed, [this, key]() {
         trimRightClip(key, false);
     });
 
@@ -991,7 +993,8 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->startTime : newStartTime, completed, [this, key]() {
         stretchLeftClip(key, false);
     });
 
@@ -1076,7 +1079,8 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->endTime : newEndTime, completed, [this, key]() {
         stretchRightClip(key, false);
     });
 

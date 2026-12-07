@@ -124,7 +124,7 @@ protected:
     void onSelectedItem(const trackedit::TrackItemKey& k);
     void onSelectedItems(const trackedit::TrackItemKeyList& keyList);
 
-    void handleAutoScroll(bool ok, bool completed, const std::function<void()>& onAutoScrollFrame);
+    void handleAutoScroll(double edgeTime, bool completed, const std::function<void()>& onAutoScrollFrame);
     void disconnectAutoScroll();
 
     QVariant neighbor(const TrackItemKey& key, int offset) const;
@@ -144,6 +144,7 @@ protected:
     friend class TrackLabelsSelectionTests;
     friend class TrackItemsFindGuidelineTests;
     friend class TrackClipsFadeEditTests;
+    friend class TrackClipsBoundaryEditTests;
 
     TimelineContext* m_context = nullptr;
     trackedit::TrackId m_trackId = -1;
