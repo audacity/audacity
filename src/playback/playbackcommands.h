@@ -110,4 +110,34 @@ struct SetSelectedTracksPanCommand {
                                -100.0, 100.0 },
     };
 };
+
+struct PanSelectedTracksLeftCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-left");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan left"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks fully left");
+
+    cprop_decl redirect = SetSelectedTracksPanCommand { .pan = -100.0 };
+};
+
+struct PanSelectedTracksCenterCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-center");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan center"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks to the center");
+
+    cprop_decl redirect = SetSelectedTracksPanCommand { .pan = 0.0 };
+};
+
+struct PanSelectedTracksRightCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-right");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan right"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks fully right");
+
+    cprop_decl redirect = SetSelectedTracksPanCommand { .pan = 100.0 };
+};
 }

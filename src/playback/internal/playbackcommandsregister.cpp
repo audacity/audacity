@@ -357,6 +357,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     makeCommandInfo<SetSelectedTracksVolumeCommand>(),
     makeCommandInfo<SetSelectedTracksPanCommand>(),
+    makeCommandInfo<PanSelectedTracksLeftCommand>(),
+    makeCommandInfo<PanSelectedTracksCenterCommand>(),
+    makeCommandInfo<PanSelectedTracksRightCommand>(),
     CommandInfo{
         PLAYBACK_LEVEL_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
