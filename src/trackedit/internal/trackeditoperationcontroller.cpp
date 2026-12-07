@@ -717,18 +717,17 @@ bool TrackeditOperationController::trimClipsLeft(const ClipKeyList& clipKeyList,
                                                  UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const bool changed = clipsInteraction()->trimClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->trimClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    bool labelsChanged = false;
     if (hasLabels && (changed || completed)) {
-        labelsInteraction()->stretchLabelsLeft(labelKeys, deltaSec, completed);
-        labelsChanged = deltaSec.to_double() != 0.0;
+        labelsInteraction()->stretchLabelsLeft(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    const bool gestureChanged = accumulateBoundaryEdit(changed || labelsChanged, completed);
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
     if (completed && gestureChanged) {
         std::string msg = hasLabels ? muse::trc("trackedit", "Trim items left") : muse::trc("trackedit", "Trim clip left");
         //: Undo history entry name; shown after Undo and Redo in the Edit menu
@@ -741,18 +740,17 @@ bool TrackeditOperationController::trimClipsRight(const ClipKeyList& clipKeyList
                                                   UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const bool changed = clipsInteraction()->trimClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->trimClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    bool labelsChanged = false;
     if (hasLabels && (changed || completed)) {
-        labelsInteraction()->stretchLabelsRight(labelKeys, -deltaSec, completed);
-        labelsChanged = deltaSec.to_double() != 0.0;
+        labelsInteraction()->stretchLabelsRight(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    const bool gestureChanged = accumulateBoundaryEdit(changed || labelsChanged, completed);
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
     if (completed && gestureChanged) {
         std::string msg = hasLabels ? muse::trc("trackedit", "Trim items right") : muse::trc("trackedit", "Trim clip right");
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Trim"), msg, type);
@@ -764,18 +762,17 @@ bool TrackeditOperationController::stretchClipsLeft(const ClipKeyList& clipKeyLi
                                                     UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const bool changed = clipsInteraction()->stretchClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->stretchClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    bool labelsChanged = false;
     if (hasLabels && (changed || completed)) {
-        labelsInteraction()->stretchLabelsLeft(labelKeys, deltaSec, completed);
-        labelsChanged = deltaSec.to_double() != 0.0;
+        labelsInteraction()->stretchLabelsLeft(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    const bool gestureChanged = accumulateBoundaryEdit(changed || labelsChanged, completed);
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
     if (completed && gestureChanged) {
         auto [longDesc, msg] = stretchHistoryDescriptions(clipKeyList, hasLabels, true);
         projectHistory()->pushHistoryState(longDesc, msg, type);
@@ -789,18 +786,18 @@ bool TrackeditOperationController::stretchClipsRight(const ClipKeyList& clipKeyL
                                                      UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const bool changed = clipsInteraction()->stretchClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const std::optional<secs_t> edgeMovementDelta
+        = clipsInteraction()->stretchClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    bool labelsChanged = false;
     if (hasLabels && (changed || completed)) {
-        labelsInteraction()->stretchLabelsRight(labelKeys, -deltaSec, completed);
-        labelsChanged = deltaSec.to_double() != 0.0;
+        labelsInteraction()->stretchLabelsRight(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    const bool gestureChanged = accumulateBoundaryEdit(changed || labelsChanged, completed);
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
     if (completed && gestureChanged) {
         auto [longDesc, msg] = stretchHistoryDescriptions(clipKeyList, hasLabels, false);
         projectHistory()->pushHistoryState(longDesc, msg, type);
@@ -1488,33 +1485,18 @@ std::optional<secs_t> TrackeditOperationController::shortestLabelDuration(const 
     return shortestDuration;
 }
 
-secs_t TrackeditOperationController::clampBoundaryDeltaToSelectedItems(secs_t deltaSec,
-                                                                       secs_t minClipDuration,
-                                                                       const LabelKeyList& labelKeys) const
+secs_t TrackeditOperationController::clampShrinkDeltaToLabels(secs_t deltaSec, const LabelKeyList& labelKeys) const
 {
-    if (!muse::RealIsEqualOrMore(deltaSec, 0.0) || labelKeys.empty()) {
+    if (!muse::RealIsEqualOrMore(deltaSec, 0.0)) {
         return deltaSec;
     }
 
-    std::optional<secs_t> maxShrinkDelta;
-    for (const auto& clipKey : selectedClips()) {
-        const secs_t duration = clipDuration(clipKey);
-        const secs_t clipShrinkDelta = std::max(0.0, (duration - minClipDuration).to_double());
-        if (!maxShrinkDelta.has_value() || clipShrinkDelta < maxShrinkDelta.value()) {
-            maxShrinkDelta = clipShrinkDelta;
-        }
-    }
-
-    if (const auto labelDuration = shortestLabelDuration(labelKeys); labelDuration.has_value()) {
-        const secs_t labelShrinkDelta = std::max(0.0, labelDuration.value().to_double());
-        maxShrinkDelta = std::min(labelShrinkDelta, maxShrinkDelta.value_or(labelShrinkDelta));
-    }
-
-    if (!maxShrinkDelta.has_value() || muse::RealIsEqualOrLess(deltaSec, maxShrinkDelta.value())) {
+    const std::optional<secs_t> labelDuration = shortestLabelDuration(labelKeys);
+    if (!labelDuration.has_value()) {
         return deltaSec;
     }
 
-    return maxShrinkDelta.value();
+    return std::min(deltaSec.to_double(), std::max(0.0, labelDuration.value().to_double()));
 }
 
 bool TrackeditOperationController::isClipsSelected() const

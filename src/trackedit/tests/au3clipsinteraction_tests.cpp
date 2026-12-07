@@ -1136,6 +1136,36 @@ TEST_F(Au3ClipsInteractionTests, ExpandingATrimBackToItsAudioStartsNoEarlier)
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, TrimReturnsHowFarTheEdgeMoved)
+{
+    //! [GIVEN] A clip
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    const double startBefore = clip->GetPlayStartTime();
+    const double endBefore = clip->GetPlayEndTime();
+
+    //! [WHEN] Its edges are trimmed by a delta that is not a whole number of samples
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    const std::optional<secs_t> leftDelta = m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 3.4 * SAMPLE_INTERVAL,
+                                                                              minClipDuration, false);
+    const std::optional<secs_t> rightDelta = m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, 3.4 * SAMPLE_INTERVAL,
+                                                                                minClipDuration, false);
+
+    //! [THEN] Each returns how far its edge has moved, which is whole samples
+    ASSERT_TRUE(leftDelta.has_value());
+    ASSERT_TRUE(rightDelta.has_value());
+    EXPECT_DOUBLE_EQ(leftDelta->to_double(), clip->GetPlayStartTime() - startBefore);
+    EXPECT_DOUBLE_EQ(rightDelta->to_double(), clip->GetPlayEndTime() - endBefore);
+    EXPECT_NEAR(leftDelta->to_double(), 3 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(rightDelta->to_double(), -3 * SAMPLE_INTERVAL, 1e-9);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
 TEST_F(Au3ClipsInteractionTests, TrimEditsThatDoNotMoveTheEdgeKeepTheTrim)
 {
     //! [GIVEN] A clip with trims that are fractions of a sample
@@ -1151,8 +1181,8 @@ TEST_F(Au3ClipsInteractionTests, TrimEditsThatDoNotMoveTheEdgeKeepTheTrim)
 
     //! [WHEN] Both edges get an edit that doesn't move them
     const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
-    const bool leftChanged = m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false);
-    const bool rightChanged = m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false);
+    const bool leftChanged = m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false).has_value();
+    const bool rightChanged = m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false).has_value();
 
     //! [THEN] The trims are kept, and no change is reported
     EXPECT_DOUBLE_EQ(clip->GetTrimLeft(), trimLeftBefore);

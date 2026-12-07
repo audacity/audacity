@@ -74,11 +74,13 @@ public:
     ITrackDataPtr clipSplitCut(const ClipKey& clipKey) override;
     bool clipSplitDelete(const ClipKey& clipKey) override;
 
-    bool trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
-    bool trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
 
-    bool stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
-    bool stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                           bool completed) override;
+    std::optional<secs_t> stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                            bool completed) override;
 
     muse::Ret makeRoomForClip(const trackedit::ClipKey& clipKey) override;
     muse::Ret makeRoomForClips(const ClipKeyList& clipKeys) override;
@@ -117,8 +119,9 @@ private:
     secs_t clampLeftStretchDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
     secs_t clampRightStretchDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
 
-    //! Returns the @p edit result for the last clip.
-    bool applyClipEdit(const ClipKeyList& clipKeys, bool completed, const std::function<bool(au3::Au3WaveClip&)>& edit);
+    // edit returns how far the clip edge moved in seconds, nullopt if the clip did not change. Returns the first such value
+    std::optional<secs_t> applyClipEdit(const ClipKeyList& clipKeys, bool completed,
+                                        const std::function<std::optional<secs_t>(au3::Au3WaveClip&)>& edit);
     bool changeClipFades(const ClipKey& clipKey, const std::function<void(ClipFades&)>& change);
 
     bool doChangeClipSpeed(const ClipKey& clipKey, double speed);

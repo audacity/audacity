@@ -46,11 +46,11 @@ public:
     MOCK_METHOD(ITrackDataPtr, clipSplitCut, (const ClipKey&), (override));
     MOCK_METHOD(bool, clipSplitDelete, (const ClipKey&), (override));
 
-    MOCK_METHOD(bool, trimClipsLeft, (const ClipKeyList&, secs_t, secs_t, bool), (override));
-    MOCK_METHOD(bool, trimClipsRight, (const ClipKeyList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(std::optional<secs_t>, trimClipsLeft, (const ClipKeyList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(std::optional<secs_t>, trimClipsRight, (const ClipKeyList&, secs_t, secs_t, bool), (override));
 
-    MOCK_METHOD(bool, stretchClipsLeft, (const ClipKeyList&, secs_t, secs_t, bool), (override));
-    MOCK_METHOD(bool, stretchClipsRight, (const ClipKeyList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(std::optional<secs_t>, stretchClipsLeft, (const ClipKeyList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(std::optional<secs_t>, stretchClipsRight, (const ClipKeyList&, secs_t, secs_t, bool), (override));
 
     MOCK_METHOD(muse::Ret, makeRoomForClip, (const trackedit::ClipKey&), (override));
     MOCK_METHOD(muse::Ret, makeRoomForClips, (const ClipKeyList&), (override));
