@@ -526,6 +526,26 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::All
     },
     CommandInfo{
+        PROJECTSCENE_CURSOR_TO_TRACK_START_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Move playhead to track start"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Move playhead to track start"),
+        InputSchema(),
+        Decoration(),
+        Availability::All
+    },
+    CommandInfo{
+        PROJECTSCENE_CURSOR_TO_TRACK_END_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Move playhead to track end"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Move playhead to track end"),
+        InputSchema(),
+        Decoration(),
+        Availability::All
+    },
+    CommandInfo{
         PROJECTSCENE_TOGGLE_EFFECTS_PANEL_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Show effects panel"),

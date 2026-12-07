@@ -137,6 +137,8 @@
             { "command": "command://projectscene/selection-contract-right", "sequences": ["Ctrl+Shift+Left"] },
             { "command": "command://projectscene/cursor-to-selection-start", "sequences": [] },
             { "command": "command://projectscene/cursor-to-selection-end", "sequences": [] },
+            { "command": "command://projectscene/cursor-to-track-start", "sequences": ["J"] },
+            { "command": "command://projectscene/cursor-to-track-end", "sequences": ["K"] },
             { "command": "command://projectscene/zoom-in", "sequences": ["Ctrl+=", "Ctrl++", "Ctrl+1"] },
             { "command": "command://projectscene/zoom-default", "sequences": ["Ctrl+2"] },
             { "command": "command://projectscene/zoom-out", "sequences": ["Ctrl+-", "Ctrl+3"] },
