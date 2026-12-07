@@ -54,6 +54,10 @@ inline static const muse::rcommand::Command PLAYBACK_MUTE_ALL_TRACKS_COMMAND("co
 inline static const muse::rcommand::Command PLAYBACK_UNMUTE_ALL_TRACKS_COMMAND("command://playback/unmute-all-tracks");
 inline static const muse::rcommand::Command PLAYBACK_MUTE_SELECTED_TRACKS_COMMAND("command://playback/mute-selected-tracks");
 inline static const muse::rcommand::Command PLAYBACK_UNMUTE_SELECTED_TRACKS_COMMAND("command://playback/unmute-selected-tracks");
+inline static const muse::rcommand::Command PLAYBACK_SOLO_SELECTED_TRACKS_COMMAND("command://playback/solo-selected-tracks");
+inline static const muse::rcommand::Command PLAYBACK_UNSOLO_SELECTED_TRACKS_COMMAND("command://playback/unsolo-selected-tracks");
+inline static const std::string PLAYBACK_VOLUME_PARAM("volume");
+inline static const std::string PLAYBACK_PAN_PARAM("pan");
 
 inline static const muse::rcommand::Command PLAYBACK_LEVEL_COMMAND("command://playback/level");
 inline static const muse::rcommand::Command PLAYBACK_METRONOME_COMMAND("command://playback/metronome");
@@ -67,5 +71,43 @@ struct PlayFromStartCommand {
     cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Play from start"));
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Play the project from the start");
+};
+
+struct SetSelectedTracksVolumeCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/set-selected-tracks-volume");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Set volume"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Set volume of selected tracks");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    double volume = 0.0;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ PLAYBACK_VOLUME_PARAM, &SetSelectedTracksVolumeCommand::volume,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Volume (dB)"),
+                               muse::TranslatableString::untranslatable("Track volume in dB, from -60 (silent) to 12"),
+                               -60.0, 12.0 },
+    };
+};
+
+struct SetSelectedTracksPanCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/set-selected-tracks-pan");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Set pan"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Set pan of selected tracks");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    double pan = 0.0;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ PLAYBACK_PAN_PARAM, &SetSelectedTracksPanCommand::pan,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Pan"),
+                               muse::TranslatableString::untranslatable("Track pan, from -100 (left) to 100 (right)"),
+                               -100.0, 100.0 },
+    };
 };
 }

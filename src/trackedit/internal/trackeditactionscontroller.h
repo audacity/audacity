@@ -69,6 +69,7 @@ private:
     bool isFocusedItemLabel() const;
     LabelKeyList labelsForInteraction() const;
     TrackItemKeyList itemsForInteraction() const;
+    TrackIdList tracksForInteraction() const;
 
     TrackId currentFocusedOrSelectedTrack() const;
     void focusTrack(const TrackId& trackId);
@@ -171,6 +172,8 @@ private:
     TimeBounds selectedRegion() const;
     muse::Ret selectAdjacentClip(ItemStep step);
     muse::Ret selectAdjacentLabel(ItemStep step);
+    muse::Ret renameSelectedTracks(const RenameSelectedTracksCommand& command);
+    muse::Ret renameSelectedLabels(const RenameSelectedLabelsCommand& command);
 
     using TimeRange = std::pair<secs_t, secs_t>;
     muse::RetVal<TimeRange> resolveTimeSelection(double start, double end, SelectTimeRelativeTo relativeTo) const;
