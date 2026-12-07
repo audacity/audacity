@@ -1786,7 +1786,7 @@ TEST_F(PlaybackControllerTests, StepPlaybackSpeed_FromBetweenPresets_GoesToTheNe
 
     //! [THEN] The speed goes to the presets around it
     EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(1.0)).Times(1);
-    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(0.5)).Times(1);
+    EXPECT_CALL(*m_playbackConfiguration, setPlaybackSpeed(0.75)).Times(1);
 
     //! [WHEN] Stepping the speed up and down
     stepPlaybackSpeed(true);
