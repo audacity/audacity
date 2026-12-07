@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <cmath>
 
 #include "projectscene/view/tracksitemsview/wavedisplaybounds.h"
 #include "projectscene/view/tracksitemsview/wavescenegraph.h"
@@ -234,14 +235,14 @@ TEST(ProjectScene_WaveSceneGraphTests, ConnectedDotsKeepSubpixelPositions)
     //! [WHEN] They are drawn as connected dots
     WaveSceneGraph::appendConnectedDots(frame, samples, 2.0f, 100.0f, IWavePainter::Style {}, false);
 
-    //! [THEN] The line is centred on them, one pixel thick
+    //! [THEN] The line is one pixel thick, centred on their x and in the pixel rows that their y names
     ASSERT_FALSE(frame.sampleTriangles.empty());
     const auto [left, right] = xRange(frame.sampleTriangles);
     const auto [top, bottom] = yRange(frame.sampleTriangles);
     EXPECT_FLOAT_EQ(left, 9.75f);
     EXPECT_FLOAT_EQ(right, 12.25f);
-    EXPECT_FLOAT_EQ(top, 7.0f);
-    EXPECT_FLOAT_EQ(bottom, 8.5f);
+    EXPECT_FLOAT_EQ(top, 7.5f);
+    EXPECT_FLOAT_EQ(bottom, 9.0f);
     EXPECT_TRUE(frame.sampleHeadTriangles.empty());
 }
 
@@ -260,23 +261,23 @@ TEST(ProjectScene_WaveSceneGraphTests, ClippedConnectedDotsGetAFullHeightBar)
     const auto [top, bottom] = yRange(withClipping.sampleTriangles);
     EXPECT_FLOAT_EQ(top, 10.0f);
     EXPECT_FLOAT_EQ(bottom, 60.0f);
-    EXPECT_FLOAT_EQ(yRange(withoutClipping.sampleTriangles).first, 29.5f);
-    EXPECT_FLOAT_EQ(yRange(withoutClipping.sampleTriangles).second, 30.5f);
+    EXPECT_FLOAT_EQ(yRange(withoutClipping.sampleTriangles).first, 30.0f);
+    EXPECT_FLOAT_EQ(yRange(withoutClipping.sampleTriangles).second, 31.0f);
 }
 
 TEST(ProjectScene_WaveSceneGraphTests, StemsReachTheZeroLine)
 {
-    //! [GIVEN] A sample 10 pixels into a channel starting at 3, above a zero line at 50
+    //! [GIVEN] A sample in row 10 of a channel starting at 3, above a zero line in row 50 of the view
     const std::vector<WaveSamplePoint> samples { makeSample(20.25f, 10.0f) };
     WaveSceneGraph::Frame frame;
 
     //! [WHEN] It is drawn as a stem
-    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.0f, IWavePainter::Style {}, false);
+    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.5f, IWavePainter::Style {}, false);
 
-    //! [THEN] The stalk runs from the sample through the zero line, and the head is centred on the sample
+    //! [THEN] The stalk runs from the row of the sample through the row of the zero line, and the head is centred on the sample
     const auto [stalkTop, stalkBottom] = yRange(frame.sampleTriangles);
-    EXPECT_FLOAT_EQ(stalkTop, 12.5f);
-    EXPECT_FLOAT_EQ(stalkBottom, 50.5f);
+    EXPECT_FLOAT_EQ(stalkTop, 13.0f);
+    EXPECT_FLOAT_EQ(stalkBottom, 51.0f);
     ASSERT_FALSE(frame.sampleHeadTriangles.empty());
     const auto [headLeft, headRight] = xRange(frame.sampleHeadTriangles);
     EXPECT_FLOAT_EQ((headLeft + headRight) / 2.0f, 20.25f);
@@ -383,5 +384,58 @@ TEST(ProjectScene_WaveSceneGraphTests, RmsStripHasTheRmsBandOfEachColumn)
     EXPECT_TRUE(stripCovers(strip, 10.5f, 50.0f));
     EXPECT_FALSE(stripCovers(strip, 10.5f, 30.0f));
     EXPECT_FALSE(stripCovers(strip, 11.5f, 50.0f));
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, ZeroLineIsInTheRowTheBitmapRendererFills)
+{
+    for (const float channelHeight : { 112.0f, 113.0f, 680.0f }) {
+        //! [GIVEN] The y of the value zero in a channel, with the default bounds: a half for an even height, else whole
+        const float y = displayValueToY(0.0f, -1.0f, 1.0f, channelHeight);
+
+        //! [WHEN] Its pixel row is taken
+        const float row = displayPixelRow(y);
+
+        //! [THEN] It is the row the bitmap renderer rounds that y to
+        EXPECT_FLOAT_EQ(row, static_cast<float>(static_cast<int>(0.5f * (channelHeight - 1.0f) + 0.5f)));
+    }
+
+    //! [THEN] For a channel 112 high that is row 56, not row 55 above it
+    EXPECT_FLOAT_EQ(displayPixelRow(displayValueToY(0.0f, -1.0f, 1.0f, 112.0f)), 56.0f);
+    EXPECT_FLOAT_EQ(displayPixelRow(displayValueToY(0.0f, -1.0f, 1.0f, 113.0f)), 56.0f);
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, ZeroLineIsInTheMiddleOfASymmetricColumn)
+{
+    //! [GIVEN] Channels of an even and an odd height, and columns from +a to -a
+    for (const float height : { 110.0f, 111.0f }) {
+        const float zeroRow = displayPixelRow(displayValueToY(0.0f, -1.0f, 1.0f, height));
+        for (const float amplitude : { 0.013f, 0.2f, 0.4f, 0.77f, 1.0f }) {
+            //! [WHEN] The rows of a column are computed
+            const auto [top, bottom] = displayPixelRows(displayValueToY(amplitude, -1.0f, 1.0f, height),
+                                                        displayValueToY(-amplitude, -1.0f, 1.0f, height));
+
+            //! [THEN] The column has the row of the zero line, and as many rows above it as below, or one more
+            EXPECT_LE(top, zeroRow);
+            EXPECT_GT(bottom, zeroRow);
+            EXPECT_LE(std::abs((zeroRow - top) - (bottom - zeroRow - 1.0f)), 1.0f);
+        }
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, SampleOfValueZeroIsDrawnOnTheZeroLine)
+{
+    //! [GIVEN] A sample of value zero in a channel 113 high, and the row of the zero line of that channel
+    const float y = displayValueToY(0.0f, -1.0f, 1.0f, 113.0f);
+    const float zeroRow = displayPixelRow(y);
+    const std::vector<WaveSamplePoint> samples { makeSample(4.0f, y) };
+    WaveSceneGraph::Frame frame;
+
+    //! [WHEN] It is drawn as a dot
+    WaveSceneGraph::appendConnectedDots(frame, samples, 0.0f, 113.0f, IWavePainter::Style {}, false);
+
+    //! [THEN] The dot is the pixel in the row of the zero line
+    const auto [top, bottom] = yRange(frame.sampleTriangles);
+    EXPECT_FLOAT_EQ(top, zeroRow);
+    EXPECT_FLOAT_EQ(bottom, zeroRow + 1.0f);
 }
 }

@@ -1,6 +1,7 @@
 #include <QImage>
 #include <cmath>
 #include <limits>
+#include <tuple>
 
 #include "WaveformPainter.h"
 #include "au3-screen-geometry/ZoomInfo.h"
@@ -265,15 +266,11 @@ bool WaveformPainter::GetColumnData(
 
         WaveColumnVertex v;
         v.x = static_cast<float>(xOrigin + static_cast<double>(pixel));
-        v.maxY = valueToY(columnData.max);
-        v.minY = valueToY(columnData.min);
-        if (v.minY - v.maxY < 1.0f) {
-            const float center = 0.5f * (v.maxY + v.minY);
-            v.maxY = center - 0.5f;
-            v.minY = center + 0.5f;
-        }
-        v.rmsMaxY = valueToY(std::min(columnData.rms, columnData.max));
-        v.rmsMinY = valueToY(std::max(-columnData.rms, columnData.min));
+        std::tie(v.maxY, v.minY) = displayPixelRows(valueToY(columnData.max), valueToY(columnData.min));
+        // no RMS band where it is within one row: that row is the column itself
+        v.rmsMaxY = displayPixelRow(valueToY(std::min(columnData.rms, columnData.max)));
+        const float rmsBottomRow = displayPixelRow(valueToY(std::max(-columnData.rms, columnData.min)));
+        v.rmsMinY = rmsBottomRow > v.rmsMaxY ? rmsBottomRow + 1.0f : v.rmsMaxY;
         v.selected = pixel >= selFirst && pixel < selLast;
         v.clipping = clipping;
 

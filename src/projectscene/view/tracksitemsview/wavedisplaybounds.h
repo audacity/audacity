@@ -31,6 +31,18 @@ inline float displayValueToY(float value, float displayMin, float displayMax, fl
     return (displayMax - value) / (displayMax - displayMin) * (height - 1.0f);
 }
 
+// The pixel row of a Y from displayValueToY, here Y is a row index
+inline float displayPixelRow(float y)
+{
+    return std::floor(y + 0.5f);
+}
+
+// Top and bottom of a column: from the row of its max to the row of its min, both rows included
+inline std::pair<float, float> displayPixelRows(float maxY, float minY)
+{
+    return { displayPixelRow(maxY), displayPixelRow(minY) + 1.0f };
+}
+
 //! The display bounds in the coordinates samples are mapped to, which are dB-scaled in a dB view
 inline std::pair<float, float> waveDisplayBounds(const IWavePainter::Params& params)
 {

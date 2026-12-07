@@ -141,6 +141,9 @@ void fillRoundedSpan(QSGGeometry* geometry, float x0, float x1, float itemWidth,
 
 constexpr float WAVEFORM_COLUMN_WIDTH = 1.0f;
 
+// `Y` of a sample or the zero line is a row index, this is an offset wrt integer pixel position
+constexpr float ROW_CENTER = 0.5f;
+
 //! Leaves room for the sample heads at the top and bottom of a stem plot channel, as the hit testing expects
 constexpr float SAMPLE_HEAD_PADDING = 3.0f;
 constexpr float SAMPLE_HEAD_RADIUS = 2.5f;
@@ -593,7 +596,8 @@ bool WaveSceneGraph::buildFrame(const Input& input, WaveMetrics waveMetrics, con
         const auto [displayMin, displayMax] = waveDisplayBounds(params);
         const float lastRow = static_cast<float>(channelHeight[ch]) - 1;
         const bool zeroLineVisible = displayMin <= 0.0f && displayMax >= 0.0f && displayMax > displayMin;
-        const float zeroLineY = std::clamp(displayValueToY(0.0f, displayMin, displayMax, lastRow + 1.0f), 0.0f, lastRow);
+        const float zeroRow = std::clamp(displayPixelRow(displayValueToY(0.0f, displayMin, displayMax, lastRow + 1.0f)), 0.0f, lastRow);
+        const float zeroLineY = zeroRow + ROW_CENTER;
 
         if (window.hasPlaceholder) {
             for (double pixel = window.placeholderFromPixel; pixel < window.toPixelExact; pixel += WAVEFORM_COLUMN_WIDTH) {
@@ -835,8 +839,8 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
                 const float inset = std::max(cornerInset(static_cast<float>(center - clipLeftEdge), cornerRadius),
                                              cornerInset(static_cast<float>(clipRightEdge - center), cornerRadius));
                 if (inset > 0.0f) {
-                    const float top = (m_roundTopCorners ? inset : 0.0f) + 0.5f - channelTop;
-                    const float bottom = viewHeight - inset - 0.5f - channelTop;
+                    const float top = (m_roundTopCorners ? inset : 0.0f) + 0.5f - ROW_CENTER - channelTop;
+                    const float bottom = viewHeight - inset - 0.5f - ROW_CENTER - channelTop;
                     sample.y = std::clamp(sample.y, top, std::max(top, bottom));
                 }
             }
@@ -844,7 +848,8 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
 
         const auto [displayMin, displayMax] = waveDisplayBounds(params);
         const bool zeroLineVisible = displayMin <= 0.0f && displayMax >= 0.0f && displayMax > displayMin;
-        const float zeroLineY = channelTop + std::clamp(displayValueToY(0.0f, displayMin, displayMax, height), -1.0f, height);
+        const float zeroRow = displayPixelRow(std::clamp(displayValueToY(0.0f, displayMin, displayMax, height), -1.0f, height));
+        const float zeroLineY = channelTop + zeroRow + ROW_CENTER;
 
         if (stems) {
             appendStems(m_frame, samples, channelTop, height, zeroLineY, params.style, params.showClipping);
@@ -917,8 +922,8 @@ void WaveSceneGraph::appendConnectedDots(Frame& frame, const std::vector<WaveSam
         const WaveSamplePoint& a = samples[i];
         const WaveSamplePoint& b = samples[i + 1];
         const Rgba color = a.selected && b.selected ? selectedLine : line;
-        const float ya = channelTop + a.y;
-        const float yb = channelTop + b.y;
+        const float ya = channelTop + a.y + ROW_CENTER;
+        const float yb = channelTop + b.y + ROW_CENTER;
         if (std::abs(b.x - a.x) >= std::abs(yb - ya)) {
             appendQuad(out, a.x, ya - 0.5f, b.x, yb - 0.5f, b.x, yb + 0.5f, a.x, ya + 0.5f, color);
         } else {
@@ -927,7 +932,7 @@ void WaveSceneGraph::appendConnectedDots(Frame& frame, const std::vector<WaveSam
     }
 
     for (const WaveSamplePoint& sample : samples) {
-        const float y = channelTop + sample.y;
+        const float y = channelTop + sample.y + ROW_CENTER;
         appendRect(out, sample.x - 0.5f, y - 0.5f, sample.x + 0.5f, y + 0.5f, sample.selected ? selectedLine : line);
     }
 }
@@ -943,7 +948,7 @@ void WaveSceneGraph::appendStems(Frame& frame, const std::vector<WaveSamplePoint
 
     for (const WaveSamplePoint& sample : samples) {
         const bool clipping = showClipping && sample.clipping;
-        const float y = channelTop + sample.y;
+        const float y = channelTop + sample.y + ROW_CENTER;
         appendRect(frame.sampleTriangles, sample.x - 0.5f, std::min(y, zeroLineY) - 0.5f, sample.x + 0.5f, std::max(y, zeroLineY) + 0.5f,
                    clipping ? clipped : stalk);
 
