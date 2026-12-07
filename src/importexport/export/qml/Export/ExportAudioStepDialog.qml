@@ -29,7 +29,7 @@ StyledDialogView {
         id: prv
 
         readonly property int contentWidth: 540
-        readonly property int margins: 12
+        readonly property int margins: 16
         readonly property int labelColumnWidth: 140
         readonly property int dropdownWidth: 260
         readonly property int sectionsSpacing: 16
@@ -181,13 +181,11 @@ StyledDialogView {
             }
         }
 
-        SeparatorLine {
-            Layout.leftMargin: -prv.margins
-            Layout.rightMargin: -prv.margins
-        }
+        SeparatorLine {}
 
         ButtonBox {
             Layout.fillWidth: true
+            Layout.topMargin: prv.sectionsSpacing
 
             navigationPanel.section: root.navigationSection
             navigationPanel.order: prv.buttonsNavigationOrder
