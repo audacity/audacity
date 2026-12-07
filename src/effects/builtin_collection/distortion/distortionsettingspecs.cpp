@@ -14,27 +14,27 @@ using Spec = SettingSpec<EffectDistortionSettings>;
 
 Spec threshold(QString title)
 {
-    return { DistortionEffect::Threshold_dB, std::move(title), units::decibels().m_symbol };
+    return { DistortionEffect::Threshold_dB, std::move(title), units::decibels() };
 }
 
 Spec noiseFloor(QString title)
 {
-    return { DistortionEffect::NoiseFloor, std::move(title), units::decibels().m_symbol };
+    return { DistortionEffect::NoiseFloor, std::move(title), units::decibels() };
 }
 
 Spec param1(QString title)
 {
-    return { DistortionEffect::Param1, std::move(title), units::none().m_symbol };
+    return { DistortionEffect::Param1, std::move(title), units::none() };
 }
 
 Spec param2(QString title)
 {
-    return { DistortionEffect::Param2, std::move(title), units::none().m_symbol };
+    return { DistortionEffect::Param2, std::move(title), units::none() };
 }
 
 Spec repeats(QString title)
 {
-    return { DistortionEffect::Repeats, std::move(title), units::none().m_symbol };
+    return { DistortionEffect::Repeats, std::move(title), units::none() };
 }
 }
 
