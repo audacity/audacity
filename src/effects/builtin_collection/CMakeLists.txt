@@ -135,6 +135,13 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorviewmodel.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortioneffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortioneffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionsettingspecs.h
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionviewmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionviewmodel.h
+
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.h
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretchviewmodel.cpp

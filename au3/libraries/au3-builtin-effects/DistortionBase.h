@@ -219,7 +219,8 @@ protected:
         EffectDistortionSettings::mDefaultThreshold_dB,
         -100.0,
         0.0,
-        1000.0f
+        0.1,
+        1
     };
 
     static constexpr EffectParameter NoiseFloor {
