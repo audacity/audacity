@@ -403,6 +403,7 @@ TrackItemsContainer {
                                 clipSelectedColor: itemData.selectedColor
                                 clipTimeSelectionColor: clipsModel.timeSelectionColor(itemData.color)
                                 isGrouped: itemData.isGrouped
+                                isBeingRecorded: itemData.isBeingRecorded
                                 clipKey: itemData.key
                                 clipTime: itemData.time
                                 pitch: itemData.pitch

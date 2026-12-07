@@ -17,6 +17,7 @@
 #include "mocks/tracknavigationcontrollermock.h"
 #include "mocks/trackeditconfigurationmock.h"
 #include "interactive/tests/mocks/interactivemock.h"
+#include "record/tests/mocks/recordcontrollermock.h"
 #include "trackediterrors.h"
 #include "spectrogram/internal/frequencyselectioncontroller.h"
 #include "spectrogram/internal/au3/au3frequencyselectionrestorer.h"
@@ -178,6 +179,31 @@ TEST_P(TrackeditOperationMoveTests, GroupItemsJoinsClipAndLabelUnderOneId)
     EXPECT_EQ(m_operation->itemGroupId(m_sourceLabel), -1);
     EXPECT_EQ(m_operation->itemGroupId(m_sourceClip), 7);
     EXPECT_TRUE(m_operation->itemsInGroup(7).labels.empty());
+}
+
+TEST_P(TrackeditOperationMoveTests, RenamingTheClipThatIsBeingRecordedPushesNoHistoryState)
+{
+    //! [GIVEN] A recording, and the clip that it records
+    const auto recordController = std::make_shared<NiceMock<record::RecordControllerMock> >();
+    const std::vector<ClipKey> recordedClips { m_sourceClip };
+    ON_CALL(*recordController, isRecording()).WillByDefault(Return(true));
+    ON_CALL(*recordController, recordingClipKeys()).WillByDefault(ReturnRef(recordedClips));
+    muse::modularity::ioc(m_testCtx)->registerExport<record::IRecordController>("utests", recordController);
+
+    //! [WHEN] The clip is renamed
+    //! [THEN] It has the new title, and no history state was pushed: the clip is in none until the recording is over
+    EXPECT_CALL(*m_history, pushHistoryState(_, _)).Times(0);
+    EXPECT_TRUE(m_operation->changeClipTitle(m_sourceClip, u"take"));
+    auto* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(m_sourceClip.trackId));
+    ASSERT_NE(track, nullptr);
+    EXPECT_EQ(DomAccessor::findWaveClip(track, m_sourceClip.itemId)->GetName(), wxString("take"));
+    Mock::VerifyAndClearExpectations(m_history.get());
+
+    //! [WHEN] The recording is over and the clip is renamed again
+    //! [THEN] A history state is pushed
+    ON_CALL(*recordController, isRecording()).WillByDefault(Return(false));
+    EXPECT_CALL(*m_history, pushHistoryState(_, _));
+    EXPECT_TRUE(m_operation->changeClipTitle(m_sourceClip, u"take 2"));
 }
 
 TEST_P(TrackeditOperationMoveTests, MixedMoveUpdatesBothSelectionsBeforeHistory)

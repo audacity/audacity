@@ -100,10 +100,17 @@ bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId tra
 bool TrackeditOperationController::changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle)
 {
     if (clipsInteraction()->changeClipTitle(clipKey, newTitle)) {
-        projectHistory()->pushHistoryState(muse::trc("trackedit", "Clip Title"), muse::trc("trackedit", "Changed clip title"));
+        if (!isBeingRecorded(clipKey)) {
+            projectHistory()->pushHistoryState(muse::trc("trackedit", "Clip Title"), muse::trc("trackedit", "Changed clip title"));
+        }
         return true;
     }
     return false;
+}
+
+bool TrackeditOperationController::isBeingRecorded(const ClipKey& clipKey) const
+{
+    return recordController()->isRecording() && muse::contains(recordController()->recordingClipKeys(), clipKey);
 }
 
 bool TrackeditOperationController::changeClipPitch(const ClipKey& clipKey, int pitch)

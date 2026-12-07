@@ -22,6 +22,7 @@ Item {
     property alias handleY: handle.y
     property real handleSize: 32
     property alias handleVisible: handle.handleVisible
+    property alias hasHandle: handle.visible
 
     readonly property alias pressed: handle.pressed
 

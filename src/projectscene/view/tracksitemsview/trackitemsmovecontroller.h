@@ -65,6 +65,7 @@ private:
 
     void start(const TrackItemKey& key, bool keyboard);
     void moveByKeyboard(double timeOffset, int trackOffset);
+    bool wouldMoveClips(bool sourceIsLabel, bool rangeSelection) const;
     double pointerTimeOffset(double start, double end) const;
     int pointerTrackOffset() const;
     void updatePreview(double timeOffset, int trackOffset);

@@ -98,6 +98,7 @@ private:
 
     void update();
     void updatePendingTitleEdit();
+    void updateItemsBeingRecorded();
     void onMoveActiveChanged() override;
     void updateItemMetrics(ViewTrackItem* item) override;
     ViewTrackItem* createDragGhost(const trackedit::TrackItemKey& key) override;

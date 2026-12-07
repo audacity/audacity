@@ -127,6 +127,10 @@ void TrackItemsMoveController::start(const TrackItemKey& key, bool keyboard)
     if (!track) {
         return;
     }
+    const bool rangeSelection = !keyboard && !selectionController()->timeSelectionIsEmpty();
+    if (globalContext()->isRecording() && wouldMoveClips(isLabelTrack(track->type), rangeSelection)) {
+        return;
+    }
     m_sourceType = track->type;
     if (isLabelTrack(m_sourceType)) {
         const Label label = trackeditProject->label(key.key);
@@ -164,7 +168,7 @@ void TrackItemsMoveController::start(const TrackItemKey& key, bool keyboard)
             }
         }, muse::async::Asyncable::Mode::SetReplace);
     }
-    m_rangeSelection = !keyboard && !selectionController()->timeSelectionIsEmpty();
+    m_rangeSelection = rangeSelection;
     m_originalTrackCount = m_project->trackList().size();
 
     projectHistory()->startUserInteraction();
@@ -173,6 +177,14 @@ void TrackItemsMoveController::start(const TrackItemKey& key, bool keyboard)
     m_viewState->setEditedItem(m_sourceKey);
     m_viewState->updateItemsBoundaries(true, m_sourceKey);
     emit activeChanged();
+}
+
+bool TrackItemsMoveController::wouldMoveClips(bool sourceIsLabel, bool rangeSelection) const
+{
+    if (rangeSelection) {
+        return !trackeditInteraction()->rangeSelectionMoveItems().clips.empty();
+    }
+    return !sourceIsLabel || !selectionController()->selectedClips().empty();
 }
 
 bool TrackItemsMoveController::active() const
