@@ -8,6 +8,7 @@
 
 #include "projectscene/view/tracksitemsview/wavedisplaybounds.h"
 #include "projectscene/view/tracksitemsview/wavescenegraph.h"
+#include "projectscene/view/tracksitemsview/au3/samplespainterutils.h"
 
 namespace au::projectscene {
 namespace {
@@ -545,5 +546,40 @@ TEST(ProjectScene_WaveSceneGraphTests, SampleOfValueZeroIsDrawnOnTheZeroLine)
     const auto [top, bottom] = yRange(frame.sampleTriangles);
     EXPECT_FLOAT_EQ(top, zeroRow);
     EXPECT_FLOAT_EQ(bottom, zeroRow + 1.0f);
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, SampleIsHitAndEditedWhereItIsDrawnInAZoomedDBView)
+{
+    //! [GIVEN] A dB view of 60 dB, zoomed vertically to half of the sample range
+    constexpr float DB_RANGE = 60.0f;
+    constexpr int HEIGHT = 100;
+    IWavePainter::Params params;
+    params.isLinear = false;
+    params.dbRange = -DB_RANGE;
+    params.displayBounds = { -0.5f, 0.5f };
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
+
+    bool rawBoundsDiffer = false;
+    for (const float value : { 0.01f, 0.1f, 0.3f, -0.2f, -0.45f }) {
+        //! [WHEN] The row a sample is drawn in, and the row the hit test looks for it in, are taken
+        const int drawnRow = static_cast<int>(displayPixelRow(displayValueToY(toDbDisplayValue(value, DB_RANGE), displayMin, displayMax,
+                                                                              HEIGHT)));
+        const int hitRow = samplespainterutils::getWaveYPos(value, displayMin, displayMax, HEIGHT, true, true, DB_RANGE, false);
+
+        //! [THEN] They are the same row
+        EXPECT_EQ(hitRow, drawnRow);
+
+        //! [THEN] A sample edited to that row gets a value that is drawn in that row again
+        const float edited = samplespainterutils::ValueOfPixel(drawnRow, HEIGHT, false, true, DB_RANGE, displayMin, displayMax);
+        EXPECT_EQ(static_cast<int>(displayPixelRow(displayValueToY(toDbDisplayValue(edited, DB_RANGE), displayMin, displayMax, HEIGHT))),
+                  drawnRow);
+
+        const int rawRow = samplespainterutils::getWaveYPos(value, params.displayBounds.first, params.displayBounds.second, HEIGHT, true,
+                                                            true, DB_RANGE, false);
+        rawBoundsDiffer = rawBoundsDiffer || rawRow != drawnRow;
+    }
+
+    //! [THEN] With the bounds as they are stored, not on the dB display scale, the hit test looks in other rows
+    EXPECT_TRUE(rawBoundsDiffer);
 }
 }

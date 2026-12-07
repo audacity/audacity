@@ -11,6 +11,7 @@
 #include "sampledata.h"
 #include "samplespainterutils.h"
 #include "wavepainterutils.h"
+#include "../wavedisplaybounds.h"
 
 constexpr auto SAMPLE_TICK_SIZE = 4;
 constexpr auto SAMPLE_HEAD_PADDING = (SAMPLE_TICK_SIZE / 2) + 1;
@@ -115,6 +116,7 @@ void SamplesPainter::paint(QPainter& painter, const trackedit::ClipKey& clipKey,
 
     const float dBRange = std::abs(params.dbRange);
     const bool dB = !params.isLinear;
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
     const double trimLeft = waveClip->GetTrimLeft();
 
     auto waveMetrics = wavepainterutils::getWaveMetrics(globalContext()->currentProject(), clipKey, params, true);
@@ -129,11 +131,9 @@ void SamplesPainter::paint(QPainter& painter, const trackedit::ClipKey& clipKey,
         auto paddedMetrics = waveMetrics;
         paddedMetrics.top += SAMPLE_HEAD_PADDING;
         paddedMetrics.height -= 2 * SAMPLE_HEAD_PADDING;
-        int yZero = samplespainterutils::getWaveYPos(0.0, params.displayBounds.first, params.displayBounds.second, paddedMetrics.height, dB,
-                                                     true, dBRange, false);
+        int yZero = samplespainterutils::getWaveYPos(0.0, displayMin, displayMax, paddedMetrics.height, dB, true, dBRange, false);
         yZero = paddedMetrics.top + std::max(-1, std::min(static_cast<int>(paddedMetrics.height + paddedMetrics.top), yZero));
-        const auto samples = samplespainterutils::getSampleData(*waveClip, index, paddedMetrics, dB, dBRange, params.displayBounds.second,
-                                                                params.displayBounds.first);
+        const auto samples = samplespainterutils::getSampleData(*waveClip, index, paddedMetrics, dB, dBRange, displayMax, displayMin);
         if (samples.size() == 0) {
             samplespainterutils::drawCenterLine(painter, waveMetrics, params.style, yZero);
             continue;

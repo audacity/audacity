@@ -6,6 +6,7 @@
 #include "au3wrap/internal/domaccessor.h"
 #include "wavepainterutils.h"
 #include "samplespainterutils.h"
+#include "../wavedisplaybounds.h"
 
 using namespace au::au3;
 namespace {
@@ -45,6 +46,7 @@ void ConnectingDotsPainter::paint(QPainter& painter, const trackedit::ClipKey& c
 
     const float dBRange = std::abs(params.dbRange);
     const bool dB = !params.isLinear;
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
     const double trimLeft = waveClip->GetTrimLeft();
 
     auto waveMetrics = wavepainterutils::getWaveMetrics(globalContext()->currentProject(), clipKey, params);
@@ -55,8 +57,7 @@ void ConnectingDotsPainter::paint(QPainter& painter, const trackedit::ClipKey& c
         // Draw center line at the middle of the current channel
         const int centerY = waveMetrics.top + waveMetrics.height / 2;
         samplespainterutils::drawCenterLine(painter, waveMetrics, params.style, centerY);
-        const auto samples = samplespainterutils::getSampleData(*waveClip, index, waveMetrics, dB, dBRange, params.displayBounds.second,
-                                                                params.displayBounds.first);
+        const auto samples = samplespainterutils::getSampleData(*waveClip, index, waveMetrics, dB, dBRange, displayMax, displayMin);
         if (samples.size() == 0) {
             continue;
         }
