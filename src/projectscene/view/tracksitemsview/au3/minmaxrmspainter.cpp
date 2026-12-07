@@ -75,7 +75,28 @@ std::shared_ptr<au::au3::Au3WaveClip> MinMaxRMSPainter::findClip(const trackedit
 
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
     WaveTrack* track = au::au3::DomAccessor::findWaveTrack(*au3Project, TrackId(clipKey.trackId));
-    return track ? au::au3::DomAccessor::findWaveClip(track, clipKey.itemId) : nullptr;
+    if (!track) {
+        return nullptr;
+    }
+
+    // Cache clip indicies for next paint requests
+    const auto hint = m_clipIndexHints.find(clipKey.itemId);
+    if (hint != m_clipIndexHints.end() && hint->second < track->NIntervals()) {
+        std::shared_ptr<au::au3::Au3WaveClip> clip = track->GetClip(hint->second);
+        if (clip->GetId() == clipKey.itemId) {
+            return clip;
+        }
+    }
+
+    // on cache miss do the search and update the cache
+    const size_t index = au::au3::DomAccessor::findClipIndexById(track, clipKey.itemId);
+    if (index >= track->NIntervals()) {
+        m_clipIndexHints.erase(clipKey.itemId);
+        return nullptr;
+    }
+
+    m_clipIndexHints[clipKey.itemId] = index;
+    return track->GetClip(index);
 }
 
 std::optional<IMinMaxRMSPainter::ClipData> MinMaxRMSPainter::clipData(const trackedit::ClipKey& clipKey)

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <unordered_map>
+
 #include "modularity/ioc.h"
 #include "context/iglobalcontext.h"
 
@@ -26,5 +28,8 @@ public:
 
 private:
     std::shared_ptr<au::au3::Au3WaveClip> findClip(const trackedit::ClipKey& clipKey) const;
+
+    // clip idx search cache
+    mutable std::unordered_map<trackedit::ClipId, size_t> m_clipIndexHints;
 };
 }
