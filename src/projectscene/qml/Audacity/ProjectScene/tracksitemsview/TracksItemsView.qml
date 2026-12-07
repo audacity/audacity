@@ -148,10 +148,8 @@ Rectangle {
         onCaptureThumbnail: function captureThumbnail() {
             // hide playCursor for the time grabbing image
             playCursor.visible = false
-            content.grabToImage(function (result) {
-                playCursor.visible = true
-                project.onThumbnailCreated(result.image)
-            })
+            project.grabThumbnail(content)
+            playCursor.visible = true
         }
     }
 

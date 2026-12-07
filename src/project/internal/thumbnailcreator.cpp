@@ -1,12 +1,12 @@
 #include "thumbnailcreator.h"
 
-#include <QEventLoop>
+#include <utility>
 
 using namespace au::project;
 
 void ThumbnailCreator::onThumbnailCreated(std::vector<uint8_t> pngData)
 {
-    m_thumbnailCreated.send(pngData);
+    m_thumbnail = std::move(pngData);
 }
 
 muse::async::Notification ThumbnailCreator::captureThumbnailRequested() const
@@ -16,16 +16,7 @@ muse::async::Notification ThumbnailCreator::captureThumbnailRequested() const
 
 std::optional<std::vector<uint8_t> > ThumbnailCreator::createThumbnail()
 {
-    std::optional<std::vector<uint8_t> > result;
-    QEventLoop loop;
-    m_thumbnailCreated.onReceive(this, [&loop, &result](std::vector<uint8_t> data) {
-        result = std::move(data);
-        loop.quit();
-    });
-
+    m_thumbnail.reset();
     m_createThumbnailRequested.notify();
-    loop.exec();
-    m_thumbnailCreated.disconnect(this);
-
-    return result;
+    return std::exchange(m_thumbnail, std::nullopt);
 }
