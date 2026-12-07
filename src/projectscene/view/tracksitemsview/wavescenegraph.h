@@ -184,7 +184,8 @@ public:
     static void appendConnectedDots(Frame& frame, const std::vector<WaveSamplePoint>& samples, float channelTop, float channelHeight,
                                     const IWavePainter::Style& style, bool showClipping);
     static void appendStems(Frame& frame, const std::vector<WaveSamplePoint>& samples, float channelTop, float channelHeight,
-                            float zeroLineY, const IWavePainter::Style& style, bool showClipping);
+                            float zeroLineY, double devicePixelRatio, const IWavePainter::Style& style, bool showClipping);
+    static void centerInPixels(std::vector<WaveSamplePoint>& samples, double originPixel, double devicePixelRatio);
 
     // Creates 1px wide columns for all waveform data of a frame: the min/max body, or the RMS band
     static std::vector<ColoredPoint> columnStrip(const Frame& frame, bool rms);

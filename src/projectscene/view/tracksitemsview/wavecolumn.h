@@ -23,5 +23,6 @@ struct WaveSamplePoint
     float y;           //!< Pixel y-coordinate within the channel
     bool selected;     //!< Whether the sample is in the selection range
     bool clipping;     //!< Whether the sample clips
+    double sequenceX = 0.0; //!< Pixel x-coordinate from the start of the untrimmed sequence
 };
 }

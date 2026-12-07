@@ -193,6 +193,7 @@ void MinMaxRMSPainter::samples(const trackedit::ClipKey& clipKey, size_t channel
 
         WaveSamplePoint point;
         point.x = static_cast<float>(metrics.left + (time - metrics.fromTime) * metrics.zoom);
+        point.sequenceX = time * metrics.zoom;
         point.clipping = value <= -MAX_AUDIO || value >= MAX_AUDIO;
         point.selected = hasSelection && time >= metrics.selectionStartTime && time <= metrics.selectionEndTime;
 

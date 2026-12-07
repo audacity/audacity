@@ -272,7 +272,7 @@ TEST(ProjectScene_WaveSceneGraphTests, StemsReachTheZeroLine)
     WaveSceneGraph::Frame frame;
 
     //! [WHEN] It is drawn as a stem
-    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.5f, IWavePainter::Style {}, false);
+    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.5f, 1.0, IWavePainter::Style {}, false);
 
     //! [THEN] The stalk runs from the row of the sample through the row of the zero line, and the head is centred on the sample
     const auto [stalkTop, stalkBottom] = yRange(frame.sampleTriangles);
@@ -283,6 +283,92 @@ TEST(ProjectScene_WaveSceneGraphTests, StemsReachTheZeroLine)
     EXPECT_FLOAT_EQ((headLeft + headRight) / 2.0f, 20.25f);
 }
 
+TEST(ProjectScene_WaveSceneGraphTests, StemHeadIsCentredOnItsStalkAndInTheRowOfTheSample)
+{
+    //! [GIVEN] Two samples in the centre of the pixel column from 20 to 21, at different places of row 10
+    //! of a channel starting at 3
+    WaveSceneGraph::Frame first;
+    WaveSceneGraph::Frame second;
+
+    //! [WHEN] Each is drawn as a stem
+    WaveSceneGraph::appendStems(first, { makeSample(20.5f, 9.6f) }, 3.0f, 94.0f, 50.5f, 1.0, IWavePainter::Style {}, false);
+    WaveSceneGraph::appendStems(second, { makeSample(20.5f, 10.4f) }, 3.0f, 94.0f, 50.5f, 1.0, IWavePainter::Style {}, false);
+
+    //! [THEN] The stalk is that pixel column, and the head is centred on it and in the row of the sample
+    const auto [stalkLeft, stalkRight] = xRange(first.sampleTriangles);
+    EXPECT_FLOAT_EQ(stalkLeft, 20.0f);
+    EXPECT_FLOAT_EQ(stalkRight, 21.0f);
+    const auto [headLeft, headRight] = xRange(first.sampleHeadTriangles);
+    const auto [headTop, headBottom] = yRange(first.sampleHeadTriangles);
+    EXPECT_FLOAT_EQ((headLeft + headRight) / 2.0f, 20.5f);
+    EXPECT_FLOAT_EQ((headTop + headBottom) / 2.0f, 13.5f);
+
+    //! [THEN] Both stems are the same, so the head has one shape wherever the sample is in its row
+    ASSERT_EQ(first.sampleHeadTriangles.size(), second.sampleHeadTriangles.size());
+    for (size_t i = 0; i < first.sampleHeadTriangles.size(); ++i) {
+        EXPECT_FLOAT_EQ(first.sampleHeadTriangles[i].x, second.sampleHeadTriangles[i].x);
+        EXPECT_FLOAT_EQ(first.sampleHeadTriangles[i].y, second.sampleHeadTriangles[i].y);
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, StemsKeepTheirPixelWhileTheLeftEdgeIsTrimmed)
+{
+    //! [GIVEN] A sample 1000.3 pixels from the start of its sequence
+    constexpr double SEQUENCE_X = 1000.3;
+
+    //! [WHEN] It is placed for samples that start at steps of a trim of the left edge, fractions of a pixel apart
+    for (const double origin : { 900.0, 900.2, 900.5, 900.9, 901.4 }) {
+        WaveSamplePoint sample = makeSample(static_cast<float>(SEQUENCE_X - origin), 10.0f);
+        sample.sequenceX = SEQUENCE_X;
+        std::vector<WaveSamplePoint> samples { sample };
+        WaveSceneGraph::centerInPixels(samples, origin, 1.0);
+
+        //! [THEN] It is in the centre of pixel 1000 of the sequence at each step
+        EXPECT_NEAR(origin + samples.front().x, 1000.5, 1e-3);
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, StemsAreOnTheDevicePixelGrid)
+{
+    //! [GIVEN] A display with two device pixels in a pixel, where a stem covers two device pixels
+    constexpr double DEVICE_PIXEL_RATIO = 2.0;
+    constexpr double ORIGIN = 900.0;
+
+    //! [WHEN] Samples at different places of pixel 1000 of the sequence are placed
+    const auto stemCenter = [](double sequenceX) {
+        WaveSamplePoint sample = makeSample(static_cast<float>(sequenceX - ORIGIN), 10.0f);
+        sample.sequenceX = sequenceX;
+        std::vector<WaveSamplePoint> samples { sample };
+        WaveSceneGraph::centerInPixels(samples, ORIGIN, DEVICE_PIXEL_RATIO);
+        return ORIGIN + samples.front().x;
+    };
+
+    //! [THEN] Each stem is centred on the device pixel edge nearest to its sample
+    EXPECT_NEAR(stemCenter(1000.1), 1000.0, 1e-3);
+    EXPECT_NEAR(stemCenter(1000.3), 1000.5, 1e-3);
+    EXPECT_NEAR(stemCenter(1000.8), 1001.0, 1e-3);
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, StemHeadsAreOnTheDevicePixelGrid)
+{
+    //! [GIVEN] A display with two device pixels in a pixel
+    constexpr double DEVICE_PIXEL_RATIO = 2.0;
+
+    //! [WHEN] Samples at different places of row 10 of a channel starting at 3 are drawn as stems
+    const auto headCenter = [](float row) {
+        WaveSceneGraph::Frame frame;
+        WaveSceneGraph::appendStems(frame, { makeSample(21.0f, row) }, 3.0f, 94.0f, 50.5f, DEVICE_PIXEL_RATIO,
+                                    IWavePainter::Style {}, false);
+        const auto [headTop, headBottom] = yRange(frame.sampleHeadTriangles);
+        return (headTop + headBottom) / 2.0f;
+    };
+
+    //! [THEN] Each head is centred on the device pixel edge nearest to the centre of the row of its sample
+    EXPECT_FLOAT_EQ(headCenter(9.7f), 13.0f);
+    EXPECT_FLOAT_EQ(headCenter(10.0f), 13.5f);
+    EXPECT_FLOAT_EQ(headCenter(10.3f), 14.0f);
+}
+
 TEST(ProjectScene_WaveSceneGraphTests, StemHeadsOutsideTheChannelAreSkipped)
 {
     //! [GIVEN] A sample above its channel
@@ -290,7 +376,7 @@ TEST(ProjectScene_WaveSceneGraphTests, StemHeadsOutsideTheChannelAreSkipped)
     WaveSceneGraph::Frame frame;
 
     //! [WHEN] It is drawn as a stem
-    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.0f, IWavePainter::Style {}, false);
+    WaveSceneGraph::appendStems(frame, samples, 3.0f, 94.0f, 50.0f, 1.0, IWavePainter::Style {}, false);
 
     //! [THEN] Its stalk is drawn, its head isn't
     EXPECT_FALSE(frame.sampleTriangles.empty());

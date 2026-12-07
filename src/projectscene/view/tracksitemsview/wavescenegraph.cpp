@@ -193,6 +193,13 @@ void appendDisk(std::vector<ColoredPoint>& out, float cx, float cy, float radius
     }
 }
 
+//! A stem covers round(ratio) device pixels: its center is on a device pixel edge for an even count, in a device pixel center for an odd one
+double snapToDeviceGrid(double v, double ratio)
+{
+    const double width = std::max(1.0, std::round(ratio));
+    return (std::floor(v * ratio + 0.5 - 0.5 * width) + 0.5 * width) / ratio;
+}
+
 void fillTriangles(QSGGeometryNode* node, const std::vector<ColoredPoint>& points)
 {
     QSGGeometry* geometry = node->geometry();
@@ -285,6 +292,16 @@ bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
         } else {
             const double scale = params.zoom * ratio;
             window.contentOffset = (std::round(window.originTime * scale) - std::round(input.clipTime.itemStartTime * scale)) / ratio;
+        }
+    } else if (input.plotType == IWavePainter::PlotType::Stem) {
+        // A stem must stay in the center of the device pixel grid, the position is counted from the beginning of the sequence untrimmed, so the trim does not affect the stem position
+        const double ratio = std::max(input.devicePixelRatio, 1.0);
+        if (input.containerX && !input.dragGhost) {
+            const double sequenceStartX = input.containerExactX - window.fromPixelExact;
+            const double snappedSequenceStartX = std::floor(0.5 + sequenceStartX * ratio) / ratio;
+            window.contentOffset = snappedSequenceStartX - *input.containerX + window.fromPixelSnapped;
+        } else {
+            window.contentOffset = std::floor(0.5 + window.contentOffset * ratio) / ratio;
         }
     }
 
@@ -813,6 +830,7 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
 
     const bool stems = input.plotType == IWavePainter::PlotType::Stem;
     const float padding = stems ? SAMPLE_HEAD_PADDING : 0.0f;
+    const double ratio = std::max(input.devicePixelRatio, 1.0);
 
     const float viewHeight = static_cast<float>(params.geometry.height);
     const float cornerRadius = std::min(m_cornerRadius, viewHeight * 0.5f);
@@ -831,6 +849,9 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
         waveMetrics.height = height;
 
         painter.samples(input.clipKey, ch, params, waveMetrics, samples);
+        if (stems) {
+            centerInPixels(samples, window.fromPixelSnapped, ratio);
+        }
 
         // Samples stay inside the rounded corners of the clip's real edges, like the columns
         if (cornerRadius > 0.0f) {
@@ -852,7 +873,7 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
         const float zeroLineY = channelTop + zeroRow + ROW_CENTER;
 
         if (stems) {
-            appendStems(m_frame, samples, channelTop, height, zeroLineY, params.style, params.showClipping);
+            appendStems(m_frame, samples, channelTop, height, zeroLineY, ratio, params.style, params.showClipping);
         } else {
             appendConnectedDots(m_frame, samples, channelTop, height, params.style, params.showClipping);
         }
@@ -938,7 +959,7 @@ void WaveSceneGraph::appendConnectedDots(Frame& frame, const std::vector<WaveSam
 }
 
 void WaveSceneGraph::appendStems(Frame& frame, const std::vector<WaveSamplePoint>& samples, float channelTop, float channelHeight,
-                                 float zeroLineY, const IWavePainter::Style& style, bool showClipping)
+                                 float zeroLineY, double devicePixelRatio, const IWavePainter::Style& style, bool showClipping)
 {
     const Rgba stalk = toRgba(style.sampleStalk);
     const Rgba head = toRgba(style.sampleHead);
@@ -948,17 +969,26 @@ void WaveSceneGraph::appendStems(Frame& frame, const std::vector<WaveSamplePoint
 
     for (const WaveSamplePoint& sample : samples) {
         const bool clipping = showClipping && sample.clipping;
-        const float y = channelTop + sample.y + ROW_CENTER;
-        appendRect(frame.sampleTriangles, sample.x - 0.5f, std::min(y, zeroLineY) - 0.5f, sample.x + 0.5f, std::max(y, zeroLineY) + 0.5f,
+
+        // The head of a stem is not antialiased, so to render a perfect circle (\m/) it must stay in the center of device pixel grid
+        const float x = sample.x;
+        const float y = channelTop + static_cast<float>(snapToDeviceGrid(sample.y + ROW_CENTER, devicePixelRatio));
+        appendRect(frame.sampleTriangles, x - 0.5f, std::min(y, zeroLineY) - 0.5f, x + 0.5f, std::max(y, zeroLineY) + 0.5f,
                    clipping ? clipped : stalk);
 
         if (sample.y < 0.0f || sample.y >= channelHeight) {
             continue;
         }
 
-        appendDisk(frame.sampleHeadTriangles, sample.x, y, SAMPLE_HEAD_RADIUS,
-                   sample.selected ? selectedHead : (clipping ? clipped : head));
-        appendDisk(frame.sampleHeadTriangles, sample.x, y, SAMPLE_HEAD_FILL_RADIUS, clipping ? clipped : fill);
+        appendDisk(frame.sampleHeadTriangles, x, y, SAMPLE_HEAD_RADIUS, sample.selected ? selectedHead : (clipping ? clipped : head));
+        appendDisk(frame.sampleHeadTriangles, x, y, SAMPLE_HEAD_FILL_RADIUS, clipping ? clipped : fill);
+    }
+}
+
+void WaveSceneGraph::centerInPixels(std::vector<WaveSamplePoint>& samples, double originPixel, double devicePixelRatio)
+{
+    for (WaveSamplePoint& sample : samples) {
+        sample.x = static_cast<float>(snapToDeviceGrid(sample.sequenceX, devicePixelRatio) - originPixel);
     }
 }
 
