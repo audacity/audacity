@@ -139,6 +139,8 @@ void fillRoundedSpan(QSGGeometry* geometry, float x0, float x1, float itemWidth,
     }
 }
 
+constexpr float WAVEFORM_COLUMN_WIDTH = 1.0f;
+
 //! Leaves room for the sample heads at the top and bottom of a stem plot channel, as the hit testing expects
 constexpr float SAMPLE_HEAD_PADDING = 3.0f;
 constexpr float SAMPLE_HEAD_RADIUS = 2.5f;
@@ -594,7 +596,7 @@ bool WaveSceneGraph::buildFrame(const Input& input, WaveMetrics waveMetrics, con
         const float zeroLineY = std::clamp(displayValueToY(0.0f, displayMin, displayMax, lastRow + 1.0f), 0.0f, lastRow);
 
         if (window.hasPlaceholder) {
-            for (const double pixel : { window.placeholderFromPixel, window.toPixelExact }) {
+            for (double pixel = window.placeholderFromPixel; pixel < window.toPixelExact; pixel += WAVEFORM_COLUMN_WIDTH) {
                 WaveColumnVertex column {};
                 column.x = static_cast<float>(pixel - window.fromPixelSnapped);
                 column.maxY = zeroLineY - 0.5f;
@@ -861,6 +863,35 @@ void WaveSceneGraph::buildSampleFrame(const Input& input, WaveMetrics waveMetric
         }
         topOffset += channelHeight[ch];
     }
+}
+
+std::vector<WaveSceneGraph::ColoredPoint> WaveSceneGraph::columnStrip(const Frame& frame, bool rms)
+{
+    const size_t count = frame.vertices.size();
+    const size_t split = frame.channelSplitIndex > 0 && frame.channelSplitIndex < count ? frame.channelSplitIndex : count;
+
+    std::vector<ColoredPoint> strip;
+    strip.reserve(count * 4 + 2);
+    for (size_t i = 0; i < count; ++i) {
+        const Vertex& v = frame.vertices[i];
+        ColoredPoint top { v.x, v.maxY, v.r, v.g, v.b, v.a };
+        float bottomY = v.minY;
+        if (rms) {
+            top = { v.x, v.rmsMaxY, v.rmsR, v.rmsG, v.rmsB, v.rmsA };
+            bottomY = v.rmsMinY;
+        }
+
+        if (i == split) {
+            strip.push_back(strip.back());
+            strip.push_back(top);
+        }
+
+        for (const float x : { v.x, v.x + WAVEFORM_COLUMN_WIDTH }) {
+            strip.push_back({ x, top.y, top.r, top.g, top.b, top.a });
+            strip.push_back({ x, bottomY, top.r, top.g, top.b, top.a });
+        }
+    }
+    return strip;
 }
 
 void WaveSceneGraph::appendConnectedDots(Frame& frame, const std::vector<WaveSamplePoint>& samples, float channelTop,
@@ -1163,7 +1194,6 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
     applyContentOffset(contentNode);
     applyContentOffset(root->childAtIndex(IDX_FOREGROUND));
 
-    const int N = static_cast<int>(m_frame.vertices.size());
     const float w = itemWidth;
 
     // Background (full clip area, minus the rounded corners)
@@ -1180,53 +1210,8 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
         selBgNode->markDirty(QSGNode::DirtyGeometry | QSGNode::DirtyMaterial);
     }
 
-    // Two extra degenerate vertices break the strip between stereo channels so
-    // no triangles bridge the end of one channel to the start of the next.
-    const bool hasSplit = m_frame.channelSplitIndex > 0 && m_frame.channelSplitIndex < m_frame.vertices.size();
-    const int splitIndex = static_cast<int>(m_frame.channelSplitIndex);
-
-    // Waveform body — triangle strip: (x, maxY), (x, minY) pairs per column
-    {
-        auto* geo = waveformNode->geometry();
-        geo->allocate(N * 2 + (hasSplit ? 2 : 0));
-        auto* v = geo->vertexDataAsColoredPoint2D();
-        int vi = 0;
-        for (int i = 0; i < N; ++i) {
-            const auto& col = m_frame.vertices[i];
-            if (hasSplit && i == splitIndex) {
-                const auto& prev = m_frame.vertices[i - 1];
-                v[vi++].set(prev.x, prev.minY, prev.r, prev.g, prev.b, prev.a);
-                v[vi++].set(col.x, col.maxY, col.r, col.g, col.b, col.a);
-            }
-            v[vi++].set(col.x, col.maxY, col.r, col.g, col.b, col.a);
-            v[vi++].set(col.x, col.minY, col.r, col.g, col.b, col.a);
-        }
-        waveformNode->markDirty(QSGNode::DirtyGeometry);
-    }
-
-    // RMS band — only allocate vertices when enabled
-    {
-        auto* geo = rmsNode->geometry();
-        if (m_frame.showRMS) {
-            geo->allocate(N * 2 + (hasSplit ? 2 : 0));
-            auto* v = geo->vertexDataAsColoredPoint2D();
-            int vi = 0;
-            for (int i = 0; i < N; ++i) {
-                const auto& col = m_frame.vertices[i];
-                if (hasSplit && i == splitIndex) {
-                    const auto& prev = m_frame.vertices[i - 1];
-                    v[vi++].set(prev.x, prev.rmsMinY, prev.rmsR, prev.rmsG, prev.rmsB, prev.rmsA);
-                    v[vi++].set(col.x, col.rmsMaxY, col.rmsR, col.rmsG, col.rmsB, col.rmsA);
-                }
-                v[vi++].set(col.x, col.rmsMaxY, col.rmsR, col.rmsG, col.rmsB, col.rmsA);
-                v[vi++].set(col.x, col.rmsMinY, col.rmsR, col.rmsG, col.rmsB, col.rmsA);
-            }
-        } else {
-            geo->allocate(0);
-        }
-        rmsNode->markDirty(QSGNode::DirtyGeometry);
-    }
-
+    fillTriangles(waveformNode, columnStrip(m_frame, false));
+    fillTriangles(rmsNode, m_frame.showRMS ? columnStrip(m_frame, true) : std::vector<ColoredPoint>());
     fillTriangles(samplesNode, m_frame.sampleTriangles);
     fillTriangles(sampleHeadsNode, m_frame.sampleHeadTriangles);
 

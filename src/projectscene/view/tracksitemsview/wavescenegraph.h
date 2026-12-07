@@ -186,6 +186,9 @@ public:
     static void appendStems(Frame& frame, const std::vector<WaveSamplePoint>& samples, float channelTop, float channelHeight,
                             float zeroLineY, const IWavePainter::Style& style, bool showClipping);
 
+    // Creates 1px wide columns for all waveform data of a frame: the min/max body, or the RMS band
+    static std::vector<ColoredPoint> columnStrip(const Frame& frame, bool rms);
+
     struct Rgb {
         uint8_t r, g, b;
     };

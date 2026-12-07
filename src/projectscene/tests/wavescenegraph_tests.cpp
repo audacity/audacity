@@ -45,6 +45,37 @@ std::pair<float, float> yRange(const std::vector<WaveSceneGraph::ColoredPoint>& 
     return { minIt->y, maxIt->y };
 }
 
+WaveSceneGraph::Vertex makeColumn(float x, float maxY, float minY)
+{
+    WaveSceneGraph::Vertex v {};
+    v.x = x;
+    v.maxY = maxY;
+    v.minY = minY;
+    v.rmsMaxY = 0.5f * (maxY + minY) - 1.0f;
+    v.rmsMinY = 0.5f * (maxY + minY) + 1.0f;
+    return v;
+}
+
+//! Whether a triangle of the strip takes in the point, as the centre of a pixel that is then drawn
+bool stripCovers(const std::vector<WaveSceneGraph::ColoredPoint>& strip, float x, float y)
+{
+    const auto side = [x, y](const WaveSceneGraph::ColoredPoint& a, const WaveSceneGraph::ColoredPoint& b) {
+        return (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
+    };
+    for (size_t i = 0; i + 2 < strip.size(); ++i) {
+        const float d1 = side(strip[i], strip[i + 1]);
+        const float d2 = side(strip[i + 1], strip[i + 2]);
+        const float d3 = side(strip[i + 2], strip[i]);
+        const bool degenerate = d1 == 0.0f && d2 == 0.0f && d3 == 0.0f;
+        const bool negative = d1 < 0.0f || d2 < 0.0f || d3 < 0.0f;
+        const bool positive = d1 > 0.0f || d2 > 0.0f || d3 > 0.0f;
+        if (!degenerate && !(negative && positive)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 ClipTime makeClipTime(double startTime, double endTime, double itemStartTime, double itemEndTime)
 {
     ClipTime time;
@@ -298,5 +329,59 @@ TEST(ProjectScene_WaveSceneGraphTests, ColumnsStayInsideTheirChannel)
     EXPECT_FLOAT_EQ(v.minY, 200.0f);
     EXPECT_FLOAT_EQ(v.rmsMaxY, 100.0f);
     EXPECT_FLOAT_EQ(v.rmsMinY, 200.0f);
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, EachPixelShowsTheHeightOfItsOwnColumn)
+{
+    //! [GIVEN] A peak one column wide, from 10 to 90, between two columns from 48 to 52
+    WaveSceneGraph::Frame frame;
+    frame.vertices = { makeColumn(10.0f, 48.0f, 52.0f), makeColumn(11.0f, 10.0f, 90.0f), makeColumn(12.0f, 48.0f, 52.0f) };
+
+    //! [WHEN] The strip of the waveform is built
+    const auto strip = WaveSceneGraph::columnStrip(frame, false);
+
+    //! [THEN] The pixel of the peak shows all of its height, also where a pixel of the screen is half a pixel wide
+    for (const float pixelCentre : { 11.5f, 11.25f, 11.75f }) {
+        EXPECT_TRUE(stripCovers(strip, pixelCentre, 10.5f));
+        EXPECT_TRUE(stripCovers(strip, pixelCentre, 89.5f));
+    }
+
+    //! [THEN] The pixels next to it show their own columns, and nothing of the peak
+    for (const float pixelCentre : { 10.5f, 12.5f }) {
+        EXPECT_TRUE(stripCovers(strip, pixelCentre, 50.0f));
+        EXPECT_FALSE(stripCovers(strip, pixelCentre, 46.0f));
+        EXPECT_FALSE(stripCovers(strip, pixelCentre, 54.0f));
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, ColumnStripDoesNotJoinTheChannels)
+{
+    //! [GIVEN] A column of the first channel from 0 to 40, and one of the second channel from 60 to 100
+    WaveSceneGraph::Frame frame;
+    frame.vertices = { makeColumn(10.0f, 0.0f, 40.0f), makeColumn(10.0f, 60.0f, 100.0f) };
+    frame.channelSplitIndex = 1;
+
+    //! [WHEN] The strip of the waveform is built
+    const auto strip = WaveSceneGraph::columnStrip(frame, false);
+
+    //! [THEN] Both columns are drawn, and nothing between the channels
+    EXPECT_TRUE(stripCovers(strip, 10.5f, 20.0f));
+    EXPECT_TRUE(stripCovers(strip, 10.5f, 80.0f));
+    EXPECT_FALSE(stripCovers(strip, 10.5f, 50.0f));
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, RmsStripHasTheRmsBandOfEachColumn)
+{
+    //! [GIVEN] A column from 10 to 90, whose RMS band is from 49 to 51
+    WaveSceneGraph::Frame frame;
+    frame.vertices = { makeColumn(10.0f, 10.0f, 90.0f) };
+
+    //! [WHEN] The strip of the RMS band is built
+    const auto strip = WaveSceneGraph::columnStrip(frame, true);
+
+    //! [THEN] It takes the pixel of the column, at the height of the RMS band only
+    EXPECT_TRUE(stripCovers(strip, 10.5f, 50.0f));
+    EXPECT_FALSE(stripCovers(strip, 10.5f, 30.0f));
+    EXPECT_FALSE(stripCovers(strip, 11.5f, 50.0f));
 }
 }
