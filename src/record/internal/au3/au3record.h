@@ -111,10 +111,15 @@ private:
     std::optional<RecordingStartSplit> splitClipAtRecordingStart(au3::Au3WaveTrack& track, double recordingStart);
     void undoSplitAtRecordingStart(const RecordingStartSplit& split);
 
+    //! What a history state keeps of a track that is recorded to and was there before: the track as it is, but for
+    //! what the recording did to it
+    std::shared_ptr<au3::Au3Track> trackWithoutRecording(const au3::Au3Track& track) const;
+
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 
     IAudioInputPtr m_audioInput;
     std::vector<RecordData> m_recordData;
+    std::vector<RecordingStartSplit> m_recordingStartSplits;
     std::vector<trackedit::ClipKey> m_recordingClipKeys;
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 

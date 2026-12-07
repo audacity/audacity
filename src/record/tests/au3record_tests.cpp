@@ -429,6 +429,54 @@ TEST_F(Au3RecordTests, FailingToStartRecordingWithinAClipLeavesTheClipAsItWas)
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeOut(), fadeOut);
 }
 
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingWithinAClipKeepsTheClipAsItWas)
+{
+    //! [GIVEN] A selected track with a clip that has fades, and the playhead within the clip
+    constexpr double clipDuration = 2.0;
+    constexpr double fadeIn = 1.0;
+    constexpr double fadeOut = 0.5;
+    constexpr double recordingStart = fadeIn / 2;
+    Au3WaveTrack* track = addSelectedMonoTrack();
+    const auto clip = track->CreateClip(0.0, "clip");
+    const std::vector<float> samples(static_cast<size_t>(clipDuration * TEST_SAMPLE_RATE), 0.0f);
+    constSamplePtr buffer = reinterpret_cast<constSamplePtr>(samples.data());
+    clip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    clip->Flush();
+    track->InsertInterval(clip, true);
+    ClipFades::Get(*clip).setFadeIn(fadeIn);
+    ClipFades::Get(*clip).setFadeOut(fadeOut);
+    ON_CALL(*m_playbackState, playbackPosition()).WillByDefault(Return(muse::secs_t(recordingStart)));
+
+    //! [WHEN] Recording starts, which splits the clip and adds the clip that is recorded
+    ASSERT_TRUE(m_record->start());
+    ASSERT_GT(track->NIntervals(), 1u);
+
+    //! [THEN] What a history state keeps of the track is the clip, neither split nor stripped of its fades
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    const auto keptTracks = kept->Any<Au3WaveTrack>();
+    ASSERT_EQ(keptTracks.size(), 1u);
+    Au3WaveTrack* keptTrack = *keptTracks.begin();
+    ASSERT_EQ(keptTrack->NIntervals(), 1u);
+    const auto keptClip = keptTrack->GetClip(0);
+    EXPECT_EQ(keptClip->GetId(), clip->GetId());
+    EXPECT_DOUBLE_EQ(keptClip->GetPlayEndTime(), clipDuration);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*keptClip).fadeIn(), fadeIn);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*keptClip).fadeOut(), fadeOut);
+}
+
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingIntoANewTrackLacksTheTrack)
+{
+    //! [GIVEN] No track to record into
+
+    //! [WHEN] Recording starts, which adds a track
+    ASSERT_TRUE(m_record->start());
+    ASSERT_EQ(Au3TrackList::Get(projectRef()).Any<Au3WaveTrack>().size(), 1u);
+
+    //! [THEN] A history state doesn't keep the track: it only comes to be with the recording
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    EXPECT_EQ(kept->Any<Au3WaveTrack>().size(), 0u);
+}
+
 TEST_F(Au3RecordTests, RecordingWithOverdubPlaysOnlyTheTracksNotRecordedInto)
 {
     //! [GIVEN] Overdub is on, a selected track to record into and another track

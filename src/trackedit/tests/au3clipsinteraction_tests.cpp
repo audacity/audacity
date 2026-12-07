@@ -18,6 +18,7 @@
 #include "au3-realtime-effects/RealtimeEffectList.h"
 #include "au3-clip-processing/TempoChange.h"
 #include "au3-clip-processing/ClipFades.h"
+#include "au3-track/PendingTracks.h"
 #include "trackedit/internal/clipfadedrag.h"
 #include "au3-realtime-effects/RealtimeEffectState.h"
 #include "au3-xml/XMLFileReader.h"
@@ -1608,6 +1609,32 @@ TEST_F(Au3ClipsInteractionTests, NoUndoOrRedoWhileAFadeIsDragged)
     drag.reset();
     EXPECT_TRUE(history->undoAvailable());
     EXPECT_TRUE(history->redoAvailable());
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, AHistoryStateTakenWhileATrackHasPendingChangesKeepsWhatWasToldToBeKeptOfIt)
+{
+    //! [GIVEN] A track with pending changes, as while it is recorded to, for which it was told what a history state keeps
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    auto& pendingTracks = PendingTracks::Get(projectRef());
+    pendingTracks.RegisterPendingChangedTrack({}, projectTrack, [](const Au3Track& actual) {
+        return actual.Duplicate(Au3Track::DuplicateOptions {}.Backup());
+    });
+
+    //! [WHEN] A state is pushed meanwhile, and gone back to once the pending changes are over
+    history->pushHistoryState("meanwhile", "meanwhile");
+    pendingTracks.ClearPendingTracks();
+    history->pushHistoryState("after", "after");
+    history->undo();
+
+    //! [THEN] The track is there
+    EXPECT_NE(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), nullptr);
 
     removeTrack(trackId);
 }
