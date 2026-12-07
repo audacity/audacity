@@ -38,36 +38,36 @@
 <context>
     <name>action</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="187"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="188"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="58"/>
         <source>Undo</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="193"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="194"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="66"/>
         <source>Redo</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="188"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="189"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="59"/>
         <source>Undo ‘%1’</source>
         <translation>Undo ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="194"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="195"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="67"/>
         <source>Redo ‘%1’</source>
         <translation>Redo ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="220"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="221"/>
         <source>Repeat %1</source>
         <translation type="unfinished">Repeat %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="291"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="292"/>
         <source>Silence audio</source>
         <translation>Silence audio</translation>
     </message>
@@ -77,12 +77,12 @@
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="569"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="570"/>
         <source>Manage labels</source>
         <translation>Manage labels</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="293"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="294"/>
         <source>Metadata editor</source>
         <translation>Metadata editor</translation>
     </message>
@@ -241,11 +241,6 @@
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="81"/>
-        <source>Produce MIDI 2.0 output if supported by the receiver</source>
-        <translation>Produce MIDI 2.0 output if supported by the receiver</translation>
-    </message>
-    <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="449"/>
         <source>Are you sure you want to revert to factory settings?</source>
         <translation>Are you sure you want to revert to factory settings?</translation>
@@ -380,7 +375,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-analyze</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="400"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="401"/>
         <source>&amp;Analyze</source>
         <translation>&amp;Analyze</translation>
     </message>
@@ -388,12 +383,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-clip</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="289"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="290"/>
         <source>Clip</source>
         <translation>Clip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="539"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="540"/>
         <source>Rename clip</source>
         <translation>Rename clip</translation>
     </message>
@@ -401,32 +396,32 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-diagnostics</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="470"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="471"/>
         <source>&amp;System</source>
         <translation>&amp;System</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="492"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="493"/>
         <source>A&amp;ctions</source>
         <translation>A&amp;ctions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="493"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="494"/>
         <source>&amp;Accessibility</source>
         <translation>&amp;Accessibility</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="494"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="495"/>
         <source>E&amp;xtensions</source>
         <translation>E&amp;xtensions</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="495"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="496"/>
         <source>Test&amp;flow</source>
         <translation>Test&amp;flow</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="500"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="501"/>
         <source>&amp;Diagnostics</source>
         <translation>&amp;Diagnostics</translation>
     </message>
@@ -434,7 +429,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-edit</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
         <source>&amp;Edit</source>
         <translation>&amp;Edit</translation>
     </message>
@@ -442,12 +437,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-effect</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="395"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="396"/>
         <source>&amp;Effect</source>
         <translation>&amp;Effect</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="654"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="655"/>
         <source>Add track effects</source>
         <translation type="unfinished">Add track effects</translation>
     </message>
@@ -455,12 +450,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-file</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="242"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="243"/>
         <source>Open &amp;recent</source>
         <translation>Open &amp;recent</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="267"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="268"/>
         <source>&amp;File</source>
         <translation>&amp;File</translation>
     </message>
@@ -468,7 +463,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-generate</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="390"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="391"/>
         <source>&amp;Generate</source>
         <translation>&amp;Generate</translation>
     </message>
@@ -476,7 +471,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-help</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="457"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="458"/>
         <source>&amp;Help</source>
         <translation>&amp;Help</translation>
     </message>
@@ -484,12 +479,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-label</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="290"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="291"/>
         <source>Label</source>
         <translation>Label</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="561"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="562"/>
         <source>Rename label</source>
         <translation>Rename label</translation>
     </message>
@@ -497,12 +492,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-mix</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="382"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="383"/>
         <source>Mix</source>
         <translation type="unfinished">Mix</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="635"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="636"/>
         <source>Mix and render to new track</source>
         <translation type="unfinished">Mix and render to new track</translation>
     </message>
@@ -510,7 +505,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-record</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="369"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="370"/>
         <source>&amp;Record</source>
         <translation>&amp;Record</translation>
     </message>
@@ -518,17 +513,17 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-select</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="312"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="313"/>
         <source>Region</source>
         <translation>Region</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="314"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="315"/>
         <source>Looping</source>
         <translation>Looping</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="318"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="319"/>
         <source>&amp;Select</source>
         <translation>&amp;Select</translation>
     </message>
@@ -536,7 +531,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-tools</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="405"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="406"/>
         <source>&amp;Tools</source>
         <translation>&amp;Tools</translation>
     </message>
@@ -544,7 +539,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-tracks</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="385"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="386"/>
         <source>&amp;Tracks</source>
         <translation>&amp;Tracks</translation>
     </message>
@@ -552,12 +547,12 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-view</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="340"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="341"/>
         <source>W&amp;orkspaces</source>
         <translation>W&amp;orkspaces</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="354"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="355"/>
         <source>&amp;View</source>
         <translation>&amp;View</translation>
     </message>
@@ -565,7 +560,7 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell-menu-zoom</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="326"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="327"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
@@ -791,8 +786,8 @@ After recovery, save the projects to ensure changes are written to disk.</transl
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
-        <source>Preferences → General</source>
-        <translation>Preferences → General</translation>
+        <source>Preferences &gt; General</source>
+        <translation type="unfinished">Preferences &gt; General</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="38"/>
@@ -1394,21 +1389,6 @@ After recovery, save the projects to ensure changes are written to disk.</transl
         <translation>Choose %1 folder</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ImportStyleSection.qml" line="32"/>
-        <source>Style used for import</source>
-        <translation>Style used for import</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ImportStyleSection.qml" line="53"/>
-        <source>Built-in style</source>
-        <translation>Built-in style</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ImportStyleSection.qml" line="77"/>
-        <source>Use style file:</source>
-        <translation>Use style file:</translation>
-    </message>
-    <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/KeyboardLayoutsSection.qml" line="33"/>
         <source>Keyboard layout</source>
         <translation>Keyboard layout</translation>
@@ -1430,27 +1410,6 @@ After recovery, save the projects to ensure changes are written to disk.</transl
         <translation>Import MEI layout</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="44"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiSection.qml" line="31"/>
-        <source>MIDI</source>
-        <translation>MIDI</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="49"/>
-        <source>MIDI input</source>
-        <translation>MIDI input</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiDevicesSection.qml" line="65"/>
-        <source>MIDI output</source>
-        <translation>MIDI output</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MidiSection.qml" line="41"/>
-        <source>Shortest note:</source>
-        <translation>Shortest note:</translation>
-    </message>
-    <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MiscellaneousSection.qml" line="32"/>
         <source>Miscellaneous</source>
         <translation>Miscellaneous</translation>
@@ -1469,71 +1428,6 @@ After recovery, save the projects to ensure changes are written to disk.</transl
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MixerSection.qml" line="45"/>
         <source>Toggle track mute by showing/hiding instruments in the Instruments panel</source>
         <translation>Toggle track mute by showing/hiding instruments in the Instruments panel</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MusicXmlSection.qml" line="31"/>
-        <source>MusicXML</source>
-        <translation>MusicXML</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MusicXmlSection.qml" line="45"/>
-        <source>Import layout</source>
-        <translation>Import layout</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MusicXmlSection.qml" line="60"/>
-        <source>Import system and page breaks</source>
-        <translation>Import system and page breaks</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MusicXmlSection.qml" line="75"/>
-        <source>Apply default typeface (Edwin) to imported projects</source>
-        <translation>Apply default typeface (Edwin) to imported projects</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputPlaySection.qml" line="46"/>
-        <source>Play notes when editing</source>
-        <translation>Play notes when editing</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputPlaySection.qml" line="61"/>
-        <source>Default duration:</source>
-        <translation>Default duration:</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputPlaySection.qml" line="84"/>
-        <source>Play chord when editing</source>
-        <translation>Play chord when editing</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputPlaySection.qml" line="101"/>
-        <source>Play chord symbol when editing</source>
-        <translation>Play chord symbol when editing</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="33"/>
-        <source>Note input</source>
-        <translation>Note input</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="49"/>
-        <source>Advance to next note on key release (MIDI)</source>
-        <translation>Advance to next note on key release (MIDI)</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="64"/>
-        <source>Color notes outside of usable pitch range</source>
-        <translation>Color notes outside of usable pitch range</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="79"/>
-        <source>Color guitar bends outside of playable range</source>
-        <translation>Color guitar bends outside of playable range</translation>
-    </message>
-    <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="93"/>
-        <source>Delay between notes in automatic real time mode:</source>
-        <translation>Delay between notes in automatic real time mode:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PreferencesButtonsPanel.qml" line="50"/>
@@ -2754,7 +2648,7 @@ Error message says:
         <translation>Legacy Compressor</translation>
     </message>
     <message>
-        <location filename="../../au3/libraries/au3-builtin-effects/LegacyCompressorBase.cpp" line="69"/>
+        <location filename="../../au3/libraries/au3-builtin-effects/LegacyCompressorBase.cpp" line="67"/>
         <source>Compresses the dynamic range of audio</source>
         <translation>Compresses the dynamic range of audio</translation>
     </message>
@@ -3170,85 +3064,85 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation>Sign in failed. Please return to Audacity and try again.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="619"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1081"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1323"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="620"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1082"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1344"/>
         <source>View on audio.com</source>
         <translation>View on audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1291"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1312"/>
         <source>Track title</source>
         <translation>Track title</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1292"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1313"/>
         <source>Share audio</source>
         <translation>Share audio</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1293"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1314"/>
         <source>Share</source>
         <translation>Share</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1318"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1339"/>
         <source>Audio shared to audio.com</source>
         <translation>Audio shared to audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1338"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1359"/>
         <source>Sharing audio to audio.com…</source>
         <translation>Sharing audio to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1399"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1420"/>
         <source>Downloading audio from cloud…</source>
         <translation>Downloading audio from cloud…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1439"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1460"/>
         <source>The project must be saved before updating the audio preview</source>
         <translation>The project must be saved before updating the audio preview</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1440"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1461"/>
         <source>Save your changes to continue, or cancel the update.</source>
         <translation>Save your changes to continue, or cancel the update.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1444"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1465"/>
         <source>Unsaved changes</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1465"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1501"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1514"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1527"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1534"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1541"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1486"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1522"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1535"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1548"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1555"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1562"/>
         <source>Generate audio preview</source>
         <extracomment>Title of an error dialog shown when generating the audio preview fails</extracomment>
         <translation>Generate audio preview</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1495"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1516"/>
         <source>Audio preview is up to date</source>
         <translation>Audio preview is up to date</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1496"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1517"/>
         <source>The audio preview already matches the latest saved version of this project.</source>
         <translation>The audio preview already matches the latest saved version of this project.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1506"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1527"/>
         <source>Updating cloud audio preview…</source>
         <translation>Updating cloud audio preview…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1535"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1556"/>
         <source>Could not determine the local path of the downloaded project</source>
         <translation>Could not determine the local path of the downloaded project</translation>
     </message>
@@ -3440,7 +3334,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="143"/>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="601"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="617"/>
         <source>Spectrogram</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Spectrogram</translation>
@@ -3476,19 +3370,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">&amp;Status bar</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="763"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="779"/>
         <source>Copy</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Copy</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="773"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="789"/>
         <source>Cut</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Cut</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="793"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="809"/>
         <source>&amp;Paste</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">&amp;Paste</translation>
@@ -3506,14 +3400,14 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">&amp;Redo</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="783"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="799"/>
         <source>De&amp;lete</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">De&amp;lete</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="153"/>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1056"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1072"/>
         <source>Open item context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Open item context menu</translation>
@@ -4345,7 +4239,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="238"/>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="843"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="859"/>
         <source>Duplicate</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Duplicate</translation>
@@ -4538,246 +4432,252 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="579"/>
+        <source>Resample track</source>
+        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <translation type="unfinished">Resample track</translation>
+    </message>
+    <message>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="595"/>
         <source>Toggle spectral view</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Toggle spectral view</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="589"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="605"/>
         <source>Waveform</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Waveform</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="613"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="629"/>
         <source>Multi-view</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Multi-view</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="625"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="641"/>
         <source>Add label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Add label</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="635"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="651"/>
         <source>Rename item (clip/label)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Rename item (clip/label)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="645"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="661"/>
         <source>Move item left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Move item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="655"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="671"/>
         <source>Move item right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Move item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="665"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="681"/>
         <source>Move item up</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Move item up</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="675"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="691"/>
         <source>Move item down</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Move item down</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="685"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="701"/>
         <source>Extend item left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Extend item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="695"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="711"/>
         <source>Extend item right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Extend item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="705"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="721"/>
         <source>Reduce item left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Reduce item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="715"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="731"/>
         <source>Reduce item right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Reduce item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="725"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="741"/>
         <source>Merge selected clips</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Merge selected clips</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="739"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="755"/>
         <source>Duplicate selected</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Duplicate selected</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="753"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="769"/>
         <source>Delete</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="803"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="819"/>
         <source>Split</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Split</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="813"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="829"/>
         <source>Split into new track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Split into new track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="823"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="839"/>
         <source>Join selected clips</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Join selected clips</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="833"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="849"/>
         <source>Split clips at silences</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Split clips at silences</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="853"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="869"/>
         <source>Split track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Split track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="865"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="881"/>
         <source>Cut and leave gap</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Cut and leave gap</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="875"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="891"/>
         <source>Cut and close gap (per clip)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Cut and close gap (per clip)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="885"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="901"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Cut and close gap (per track)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="895"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="911"/>
         <source>Cut and close gap (all tracks)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Cut and close gap (all tracks)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="905"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="921"/>
         <source>Delete and leave gap</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Delete and leave gap</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="915"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="931"/>
         <source>Delete and close gap (per clip)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Delete and close gap (per clip)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="925"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="941"/>
         <source>Delete and close gap (per track)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Delete and close gap (per track)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="935"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="951"/>
         <source>Delete and close gap (all tracks)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Delete and close gap (all tracks)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="946"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="962"/>
         <source>Next panel</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Next panel</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="956"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="972"/>
         <source>Previous panel</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Previous panel</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="966"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="982"/>
         <source>First track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">First track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="976"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="992"/>
         <source>Last track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Last track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="986"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1002"/>
         <source>Above item</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Above item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="996"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1012"/>
         <source>Below item</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Below item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1006"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1022"/>
         <source>Select track/track item</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select track/track item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1016"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1032"/>
         <source>Add track or track item to selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Add track or track item to selection</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1026"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1042"/>
         <source>Track range selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Track range selection</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1036"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1052"/>
         <source>Multi track selection previous</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Multi track selection previous</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1046"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1062"/>
         <source>Multi track selection next</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Multi track selection next</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1066"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1082"/>
         <source>Open ruler context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Open ruler context menu</translation>
@@ -4873,34 +4773,40 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">Play from start</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="214"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="215"/>
         <source>Select time</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select time</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="243"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="244"/>
         <source>Select tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select tracks</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="273"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="274"/>
         <source>Select</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="318"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="319"/>
         <source>Select next clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select next clip</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="327"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="328"/>
         <source>Select previous clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation type="unfinished">Select previous clip</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="27"/>
+        <source>&amp;Project recovery…</source>
+        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <translation type="unfinished">&amp;Project recovery…</translation>
     </message>
 </context>
 <context>
@@ -5014,19 +4920,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">Show/hide status bar</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="765"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="781"/>
         <source>Copy</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Copy</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="775"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="791"/>
         <source>Cut</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Cut</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="795"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="811"/>
         <source>Paste</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Paste</translation>
@@ -5044,7 +4950,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">Redo</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="785"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="801"/>
         <source>Delete</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete</translation>
@@ -6084,264 +5990,270 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="581"/>
+        <source>Resample the selected tracks to a new sample rate</source>
+        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <translation type="unfinished">Resample the selected tracks to a new sample rate</translation>
+    </message>
+    <message>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="597"/>
         <source>Toggle spectral view</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Toggle spectral view</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="591"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="607"/>
         <source>Waveform</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Waveform</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="603"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="619"/>
         <source>Spectrogram</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Spectrogram</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="615"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="631"/>
         <source>Multi-view</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Multi-view</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="627"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="643"/>
         <source>Add label</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Add label</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="637"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="653"/>
         <source>Rename item (clip/label)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Rename item (clip/label)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="647"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="663"/>
         <source>Move item left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Move item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="657"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="673"/>
         <source>Move item right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Move item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="667"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="683"/>
         <source>Move item up</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Move item up</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="677"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="693"/>
         <source>Move item down</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Move item down</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="687"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="703"/>
         <source>Extend item left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Extend item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="697"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="713"/>
         <source>Extend item right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Extend item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="707"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="723"/>
         <source>Reduce item left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Reduce item left</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="717"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="733"/>
         <source>Reduce item right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Reduce item right</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="727"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="743"/>
         <source>Merge the clips in the given time range on the given tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Merge the clips in the given time range on the given tracks</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="741"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="757"/>
         <source>Duplicate the given time range on the given tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Duplicate the given time range on the given tracks</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="755"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="771"/>
         <source>Delete track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="805"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="821"/>
         <source>Split</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Split</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="815"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="831"/>
         <source>Move the selection into a new track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Move the selection into a new track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="825"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="841"/>
         <source>Join selected clips</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Join selected clips</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="835"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="851"/>
         <source>Split clips at silences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Split clips at silences</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="845"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="861"/>
         <source>Duplicate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Duplicate</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="855"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="871"/>
         <source>Split the given track at the playback position</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Split the given track at the playback position</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="867"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="883"/>
         <source>Cut and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Cut and leave gap</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="877"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="893"/>
         <source>Cut and close gap (per clip)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Cut and close gap (per clip)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="887"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="903"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Cut and close gap (per track)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="897"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="913"/>
         <source>Cut and close gap (all tracks)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Cut and close gap (all tracks)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="907"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="923"/>
         <source>Delete and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete and leave gap</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="917"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="933"/>
         <source>Delete and close gap (per clip)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete and close gap (per clip)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="927"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="943"/>
         <source>Delete and close gap (per track)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete and close gap (per track)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="937"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="953"/>
         <source>Delete and close gap (all tracks)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Delete and close gap (all tracks)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="948"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="964"/>
         <source>Next panel</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Next panel</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="958"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="974"/>
         <source>Previous panel</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Previous panel</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="968"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="984"/>
         <source>First track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">First track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="978"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="994"/>
         <source>Last track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Last track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="988"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1004"/>
         <source>Above item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Above item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="998"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1014"/>
         <source>Below item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Below item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1008"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1024"/>
         <source>Select track/track item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Select track/track item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1018"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1034"/>
         <source>Add track or track item to selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Add track or track item to selection</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1028"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1044"/>
         <source>Track range selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Track range selection</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1038"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1054"/>
         <source>Multi track selection previous</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Multi track selection previous</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1048"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1064"/>
         <source>Multi track selection next</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Multi track selection next</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1058"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1074"/>
         <source>Open the context menu of the focused track item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Open the context menu of the focused track item</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1068"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1084"/>
         <source>Open the context menu of the focused ruler</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Open the context menu of the focused ruler</translation>
@@ -6437,34 +6349,40 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">Play the project from the start</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="216"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="217"/>
         <source>Select a time range relative to the project or to the current selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Select a time range relative to the project or to the current selection</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="245"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="246"/>
         <source>Set, extend or reduce the track selection by track index</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Set, extend or reduce the track selection by track index</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="275"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="276"/>
         <source>Select a time range and tracks in one step</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Select a time range and tracks in one step</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="320"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="321"/>
         <source>Select the clip after the selected clip, in track order</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Select the clip after the selected clip, in track order</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="329"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="330"/>
         <source>Select the clip before the selected clip, in track order</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
         <translation type="unfinished">Select the clip before the selected clip, in track order</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="29"/>
+        <source>Recover a corrupted project</source>
+        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <translation type="unfinished">Recover a corrupted project</translation>
     </message>
 </context>
 <context>
@@ -6531,46 +6449,53 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">Level</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="227"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="288"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="228"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="289"/>
         <source>Start (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">Start (seconds)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="231"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="292"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="232"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="293"/>
         <source>End (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">End (seconds)</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="235"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="296"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="236"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="297"/>
         <source>Relative to</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">Relative to</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="255"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="300"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="256"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="301"/>
         <source>First track</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">First track</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="260"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="305"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="261"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="306"/>
         <source>Track count</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">Track count</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="265"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="310"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="266"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="311"/>
         <source>Mode</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
         <translation type="unfinished">Mode</translation>
+    </message>
+    <message>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="585"/>
+        <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="586"/>
+        <source>Sample rate in Hz</source>
+        <extracomment>Command parameter label: shown in the command parameters dialog and in the macro step summary</extracomment>
+        <translation type="unfinished">Sample rate in Hz</translation>
     </message>
 </context>
 <context>
@@ -6976,68 +6901,55 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="13"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="14"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="16"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="16"/>
         <source>Threshold</source>
+        <extracomment>Label of the Compressor and Limiter effect knob that sets the level above which the effect turns the volume down, in decibels</extracomment>
         <translation>Threshold</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="15"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="16"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="17"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="14"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="15"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="16"/>
-        <source>dB</source>
-        <extracomment>Abbreviation of decibels, used as a unit suffix</extracomment>
-        <translation>dB</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="16"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="20"/>
         <source>Make-up gain</source>
+        <extracomment>Label of the Compressor effect knob that sets the gain added after the compression, to make up for the lost volume, in decibels</extracomment>
         <translation>Make-up gain</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="17"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="16"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="24"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="24"/>
         <source>Knee width</source>
+        <extracomment>Label of the Compressor and Limiter effect knob that sets how gradually the effect sets in around the threshold, in decibels</extracomment>
         <translation>Knee width</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="18"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="28"/>
         <source>Ratio</source>
+        <extracomment>Label of the Compressor effect knob that sets how strongly the level above the threshold is reduced. 4 means 4:1.</extracomment>
         <translation>Ratio</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="19"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="17"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="32"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="28"/>
         <source>Lookahead</source>
+        <extracomment>Label of the Compressor and Limiter effect knob that sets how far ahead the effect reads the sound, so that it can react before a peak, in milliseconds</extracomment>
         <translation>Lookahead</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="21"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="22"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="23"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="17"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="18"/>
-        <source>ms</source>
-        <extracomment>Abbreviation of milliseconds, used as a unit suffix</extracomment>
-        <translation>ms</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="22"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="36"/>
         <source>Attack</source>
+        <extracomment>Label of the Compressor effect knob that sets how quickly the compression starts once the level passes the threshold, in milliseconds</extracomment>
         <translation>Attack</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingmodel.cpp" line="23"/>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="18"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="40"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="32"/>
         <source>Release</source>
+        <extracomment>Label of the Compressor and Limiter effect knob that sets how quickly the effect stops acting once the level falls back below the threshold, in milliseconds</extracomment>
         <translation>Release</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingmodel.cpp" line="15"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="20"/>
         <source>Output</source>
+        <extracomment>Label of the Limiter effect knob that sets the level that the limited sound is brought to, in decibels</extracomment>
         <translation>Output</translation>
     </message>
     <message>
@@ -7377,34 +7289,6 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="76"/>
         <source>Status:</source>
         <translation>Status:</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="12"/>
-        <source>Initial tempo change</source>
-        <translation>Initial tempo change</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="13"/>
-        <source>Final tempo change</source>
-        <translation>Final tempo change</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="14"/>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="16"/>
-        <source>Initial pitch shift</source>
-        <translation>Initial pitch shift</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="14"/>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="15"/>
-        <source>semitones</source>
-        <translation>semitones</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="15"/>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingmodel.cpp" line="17"/>
-        <source>Final pitch shift</source>
-        <translation>Final pitch shift</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/view/pluginmanagertableviewmodel.cpp" line="57"/>
@@ -10524,18 +10408,24 @@ Please select an area to repair with some audio on at least one side (the more t
         <translation>Show:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/timeline/DynamicsPanel.qml" line="126"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="44"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="36"/>
         <source>Input</source>
+        <extracomment>Label of the Compressor and Limiter effect checkbox that shows the input level in the graph</extracomment>
         <translation>Input</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/timeline/DynamicsPanel.qml" line="131"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="48"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="40"/>
         <source>Output</source>
+        <extracomment>Label of the Compressor and Limiter effect checkbox that shows the output level in the graph</extracomment>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/dynamics/timeline/DynamicsPanel.qml" line="136"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="52"/>
+        <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="44"/>
         <source>Compression</source>
+        <extracomment>Label of the Compressor and Limiter effect checkbox that shows the amount of compression in the graph</extracomment>
         <translation>Compression</translation>
     </message>
 </context>
@@ -10599,6 +10489,27 @@ Please select an area to repair with some audio on at least one side (the more t
     </message>
 </context>
 <context>
+    <name>effects/echo</name>
+    <message>
+        <location filename="../../src/effects/builtin_collection/echo/EchoView.qml" line="12"/>
+        <source>Echo</source>
+        <extracomment>Title of the Echo effect dialog</extracomment>
+        <translation type="unfinished">Echo</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="17"/>
+        <source>Delay time</source>
+        <extracomment>Label of the Echo effect control that sets the time between the original sound and each echo, in seconds</extracomment>
+        <translation type="unfinished">Delay time</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="21"/>
+        <source>Decay factor</source>
+        <extracomment>Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.</extracomment>
+        <translation type="unfinished">Decay factor</translation>
+    </message>
+</context>
+<context>
     <name>effects/filtercurveeq</name>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="13"/>
@@ -10659,6 +10570,57 @@ Please select an area to repair with some audio on at least one side (the more t
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="205"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>effects/legacycompressor</name>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/LegacyCompressorView.qml" line="18"/>
+        <source>Legacy Compressor</source>
+        <extracomment>Title of the Legacy Compressor effect dialog</extracomment>
+        <translation type="unfinished">Legacy Compressor</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="17"/>
+        <source>Threshold</source>
+        <extracomment>Label of the Legacy Compressor effect knob that sets the level above which the sound is compressed, in decibels</extracomment>
+        <translation type="unfinished">Threshold</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="21"/>
+        <source>Noise floor</source>
+        <extracomment>Label of the Legacy Compressor effect knob that sets the level below which the sound is not made louder, in decibels</extracomment>
+        <translation type="unfinished">Noise floor</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="25"/>
+        <source>Ratio</source>
+        <extracomment>Label of the Legacy Compressor effect knob that sets how much the sound above the threshold is compressed. A value of 2 means 2:1.</extracomment>
+        <translation type="unfinished">Ratio</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="29"/>
+        <source>Attack time</source>
+        <extracomment>Label of the Legacy Compressor effect knob that sets how fast the compression starts when the sound gets louder, in seconds</extracomment>
+        <translation type="unfinished">Attack time</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="33"/>
+        <source>Release time</source>
+        <extracomment>Label of the Legacy Compressor effect knob that sets how fast the compression stops when the sound gets quieter, in seconds</extracomment>
+        <translation type="unfinished">Release time</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
+        <source>Make-up gain for 0 dB after compressing</source>
+        <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the result is made louder so that its peak is at 0 dB. &quot;Make-up&quot; means to correct for the reduction.</extracomment>
+        <translation type="unfinished">Make-up gain for 0 dB after compressing</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="41"/>
+        <source>Compress based on peaks</source>
+        <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the compression uses the peak levels of the sound, not the average (RMS) levels.</extracomment>
+        <translation type="unfinished">Compress based on peaks</translation>
     </message>
 </context>
 <context>
@@ -10894,6 +10856,57 @@ Please select an area to repair with some audio on at least one side (the more t
     </message>
 </context>
 <context>
+    <name>effects/phaser</name>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/PhaserView.qml" line="14"/>
+        <source>Phaser</source>
+        <extracomment>Title of the Phaser effect dialog</extracomment>
+        <translation type="unfinished">Phaser</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="19"/>
+        <source>LFO frequency</source>
+        <extracomment>Label of the Phaser effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
+        <translation type="unfinished">LFO frequency</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="23"/>
+        <source>LFO start phase</source>
+        <extracomment>Label of the Phaser effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
+        <translation type="unfinished">LFO start phase</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="27"/>
+        <source>Stages</source>
+        <extracomment>Label of the Phaser effect knob that sets the number of filter stages. More stages give a stronger effect.</extracomment>
+        <translation type="unfinished">Stages</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="32"/>
+        <source>Depth</source>
+        <extracomment>Label of the Phaser effect knob that sets how far the filter frequency moves</extracomment>
+        <translation type="unfinished">Depth</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="36"/>
+        <source>Feedback</source>
+        <extracomment>Label of the Phaser effect knob that sets how much of the output goes back into the input, in percent</extracomment>
+        <translation type="unfinished">Feedback</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="40"/>
+        <source>Dry/wet</source>
+        <extracomment>Label of the Phaser effect knob that sets the mix between the original sound (dry) and the processed sound (wet)</extracomment>
+        <translation type="unfinished">Dry/wet</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="44"/>
+        <source>Output gain</source>
+        <extracomment>Label of the Phaser effect knob that sets the volume of the result, in decibels</extracomment>
+        <translation type="unfinished">Output gain</translation>
+    </message>
+</context>
+<context>
     <name>effects/reverb</name>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/ReverbView.qml" line="13"/>
@@ -10901,71 +10914,78 @@ Please select an area to repair with some audio on at least one side (the more t
         <translation>Reverb</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/ReverbView.qml" line="269"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="52"/>
         <source>Wet only</source>
+        <extracomment>Label of the Reverb effect checkbox that outputs only the reverberation, without the original sound</extracomment>
         <translation>Wet only</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="38"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="16"/>
         <source>Room size</source>
+        <extracomment>Label of the Reverb effect knob that sets the size of the simulated room, in percent</extracomment>
         <translation>Room size</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="48"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="20"/>
         <source>Pre-delay</source>
+        <extracomment>Label of the Reverb effect knob that sets the time before the reverberation starts, in milliseconds</extracomment>
         <translation>Pre-delay</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="49"/>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="57"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="24"/>
         <source>Reverberance</source>
+        <extracomment>Label of the Reverb effect knob that sets how long the reverberation lasts, in percent</extracomment>
         <translation>Reverberance</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="66"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="28"/>
         <source>Damping</source>
+        <extracomment>Label of the Reverb effect knob that sets how quickly the high frequencies of the reverberation fade out, in percent</extracomment>
         <translation>Damping</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="75"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="32"/>
         <source>Low tone</source>
+        <extracomment>Label of the Reverb effect knob that sets how much of the low frequencies the reverberation keeps, in percent</extracomment>
         <translation>Low tone</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="84"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="36"/>
         <source>High tone</source>
+        <extracomment>Label of the Reverb effect knob that sets how much of the high frequencies the reverberation keeps, in percent</extracomment>
         <translation>High tone</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="93"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="40"/>
         <source>Wet gain</source>
+        <extracomment>Label of the Reverb effect knob that sets the volume of the reverberation (the &quot;wet&quot; sound), in decibels</extracomment>
         <translation>Wet gain</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="102"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="44"/>
         <source>Dry gain</source>
+        <extracomment>Label of the Reverb effect knob that sets the volume of the original sound (the &quot;dry&quot; sound), in decibels</extracomment>
         <translation>Dry gain</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="111"/>
+        <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="48"/>
         <source>Stereo width</source>
+        <extracomment>Label of the Reverb effect knob that sets how wide the reverberation sounds in stereo, in percent</extracomment>
         <translation>Stereo width</translation>
     </message>
 </context>
 <context>
     <name>effects/slidingstretch</name>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchPitchControls.qml" line="29"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchPitchControls.qml" line="30"/>
         <source>Semitones (%1 → %2)</source>
+        <extracomment>Label of the Sliding stretch effect field that sets the pitch shift in semitones. %1 and %2 are the lowest and highest values allowed.</extracomment>
         <translation>Semitones (%1 → %2)</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchPitchControls.qml" line="61"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchPitchControls.qml" line="63"/>
         <source>Percentage change</source>
+        <extracomment>Label of the Sliding stretch effect slider that sets the pitch shift as a percentage</extracomment>
         <translation>Percentage change</translation>
     </message>
     <message>
@@ -10974,23 +10994,29 @@ Please select an area to repair with some audio on at least one side (the more t
         <translation>Sliding stretch</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="45"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="16"/>
         <source>Initial tempo change</source>
+        <extracomment>Title of the Sliding stretch effect card that sets the tempo change at the start of the selection, in percent</extracomment>
         <translation>Initial tempo change</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="58"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="20"/>
         <source>Final tempo change</source>
+        <extracomment>Title of the Sliding stretch effect card that sets the tempo change at the end of the selection, in percent</extracomment>
         <translation>Final tempo change</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="72"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="24"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="32"/>
         <source>Initial pitch shift</source>
+        <extracomment>Title of the Sliding stretch effect card that sets the pitch shift at the start of the selection</extracomment>
         <translation>Initial pitch shift</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="86"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="28"/>
+        <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="36"/>
         <source>Final pitch shift</source>
+        <extracomment>Title of the Sliding stretch effect card that sets the pitch shift at the end of the selection</extracomment>
         <translation>Final pitch shift</translation>
     </message>
 </context>
@@ -11206,6 +11232,51 @@ Please select an area to repair with some audio on at least one side (the more t
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="122"/>
         <source>degrees</source>
         <translation>degrees</translation>
+    </message>
+</context>
+<context>
+    <name>effects/wahwah</name>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/WahWahView.qml" line="14"/>
+        <source>Wahwah</source>
+        <extracomment>Title of the Wahwah effect dialog</extracomment>
+        <translation type="unfinished">Wahwah</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="17"/>
+        <source>LFO frequency</source>
+        <extracomment>Label of the Wahwah effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
+        <translation type="unfinished">LFO frequency</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="21"/>
+        <source>LFO start phase</source>
+        <extracomment>Label of the Wahwah effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
+        <translation type="unfinished">LFO start phase</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="25"/>
+        <source>Depth</source>
+        <extracomment>Label of the Wahwah effect knob that sets how far the filter frequency moves, in percent</extracomment>
+        <translation type="unfinished">Depth</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="29"/>
+        <source>Resonance</source>
+        <extracomment>Label of the Wahwah effect knob that sets how sharp the filter peak is. Higher values give a stronger &quot;wah&quot; sound.</extracomment>
+        <translation type="unfinished">Resonance</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="33"/>
+        <source>Wah frequency offset</source>
+        <extracomment>Label of the Wahwah effect knob that moves the whole filter sweep up or down in frequency, in percent</extracomment>
+        <translation type="unfinished">Wah frequency offset</translation>
+    </message>
+    <message>
+        <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="37"/>
+        <source>Output gain</source>
+        <extracomment>Label of the Wahwah effect knob that sets the volume of the result, in decibels</extracomment>
+        <translation type="unfinished">Output gain</translation>
     </message>
 </context>
 <context>
@@ -12306,8 +12377,6 @@ For tips on suitable drives, click the help button.</translation>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="71"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="91"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="110"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="94"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="103"/>
         <source>dB</source>
         <extracomment>Abbreviation of &quot;decibels&quot;, used as a unit suffix
 ----------
@@ -12336,6 +12405,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="140"/>
         <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="176"/>
         <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="115"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="321"/>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="120"/>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="101"/>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="62"/>
@@ -12348,7 +12418,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="503"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="525"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="641"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="989"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="990"/>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="245"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="135"/>
         <source>Cancel</source>
@@ -12379,7 +12449,9 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="115"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="117"/>
         <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="258"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="331"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="160"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1290"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="134"/>
         <source>Close</source>
         <extracomment>Label of a dialog button</extracomment>
@@ -12408,8 +12480,6 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="53"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="90"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="60"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputPlaySection.qml" line="69"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NoteInputSection.qml" line="98"/>
         <source>ms</source>
         <extracomment>Abbreviation of &quot;milliseconds&quot;</extracomment>
         <translation>ms</translation>
@@ -12472,12 +12542,14 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="125"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="311"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="131"/>
         <source>Back</source>
         <translation>Back</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="136"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="341"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="144"/>
         <source>Next</source>
         <translation>Next</translation>
@@ -12500,30 +12572,19 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Skip</translation>
     </message>
     <message>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="40"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="58"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="67"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="76"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="85"/>
-        <location filename="../../src/effects/builtin_collection/reverb/reverbviewmodel.cpp" line="112"/>
-        <source>%</source>
-        <extracomment>Percent sign, used as a unit suffix</extracomment>
-        <translation>%</translation>
-    </message>
-    <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="109"/>
         <source>All files</source>
         <translation>All files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="611"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1074"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1317"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="612"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1075"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1338"/>
         <source>Success</source>
         <translation>Success</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1322"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1343"/>
         <source>Dismiss</source>
         <translation>Dismiss</translation>
     </message>
@@ -12553,8 +12614,8 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="75"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="642"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1100"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="643"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1101"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
@@ -18732,14 +18793,14 @@ It will not be loaded.</translation>
         <translation>Could not save project locally</translation>
     </message>
     <message>
-        <location filename="../../src/au3wrap/internal/au3project.cpp" line="161"/>
+        <location filename="../../src/project/projecterrors.cpp" line="74"/>
         <source>Project loading failed</source>
         <translation>Project loading failed</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="741"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="722"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="771"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="723"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="772"/>
         <source>All supported files</source>
         <translation>All supported files</translation>
     </message>
@@ -18765,42 +18826,42 @@ It will not be loaded.</translation>
         <translation>Imported multiple files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="245"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="246"/>
         <source>Error opening file</source>
         <translation>Error opening file</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="246"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="247"/>
         <source>Could not open file: %1</source>
         <translation>Could not open file: %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="618"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="641"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1080"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1099"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="619"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="642"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1081"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1100"/>
         <source>Dismiss</source>
         <extracomment>Label of the button that dismisses a notification</extracomment>
         <translation>Dismiss</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="635"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="636"/>
         <source>Upload project to audio.com…</source>
         <translation>Upload project to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="723"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="724"/>
         <source>Audacity project files</source>
         <translation>Audacity project files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="724"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="725"/>
         <source>Audacity 3 files</source>
         <translation>Audacity 3 files</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="186"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="725"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="726"/>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="181"/>
         <source>Audacity 4 files</source>
         <translation>Audacity 4 files</translation>
@@ -18852,88 +18913,88 @@ It will not be loaded.</translation>
         <translation>Network error</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="612"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1075"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="613"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1076"/>
         <source>All saved changes will now update to the cloud.
 You can manage this file from your updated projects page on audio.com</source>
         <translation>All saved changes will now update to the cloud.
 You can manage this file from your updated projects page on audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="726"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="727"/>
         <source>Importable audio and media files</source>
         <translation>Importable audio and media files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="740"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="790"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="741"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="791"/>
         <source>Open</source>
         <extracomment>Title of a file picker dialog</extracomment>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="772"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="773"/>
         <source>Audio files</source>
         <translation>Audio files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="773"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="774"/>
         <source>Video files</source>
         <translation>Video files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="774"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="775"/>
         <source>Game media files</source>
         <translation>Game media files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="775"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="776"/>
         <source>Streaming files</source>
         <translation>Streaming files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="776"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="777"/>
         <source>Animation and image files</source>
         <translation>Animation and image files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="777"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="778"/>
         <source>Raw files</source>
         <translation>Raw files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="806"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="807"/>
         <source>Do you want to save changes to the project before closing?</source>
         <translation>Do you want to save changes to the project before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="808"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="809"/>
         <source>Do you want to save changes to the project “%1” before closing?</source>
         <translation>Do you want to save changes to the project “%1” before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="812"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="813"/>
         <source>Your changes will be lost if you don’t save them.</source>
         <translation>Your changes will be lost if you don’t save them.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="819"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="820"/>
         <source>Unsaved changes</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="990"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="991"/>
         <source>Use default location</source>
         <translation type="unfinished">Use default location</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="993"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1008"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="994"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1009"/>
         <source>Could not create a new project</source>
         <translation type="unfinished">Could not create a new project</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="994"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="995"/>
         <source>The temporary files location is not accessible: %1
 
 Use the default location instead? It can be changed later in Preferences.</source>
@@ -18942,32 +19003,42 @@ Use the default location instead? It can be changed later in Preferences.</sourc
 Use the default location instead? It can be changed later in Preferences.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1009"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1010"/>
         <source>Make sure the temporary files location is accessible: %1</source>
         <translation type="unfinished">Make sure the temporary files location is accessible: %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1093"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1094"/>
         <source>Resuming sync to audio.com…</source>
         <translation>Resuming sync to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1111"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1551"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1112"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1572"/>
         <source>Syncing project from cloud…</source>
         <translation>Syncing project from cloud…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1273"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1274"/>
         <location filename="../../src/project/projecterrors.cpp" line="32"/>
         <location filename="../../src/project/projecterrors.cpp" line="51"/>
         <source>Cannot read file %1</source>
         <translation>Cannot read file %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1278"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1279"/>
         <source>An error occurred while reading this file.</source>
         <translation>An error occurred while reading this file.</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1291"/>
+        <source>Recover…</source>
+        <translation type="unfinished">Recover…</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1294"/>
+        <source>Open the project recovery tool</source>
+        <translation type="unfinished">Open the project recovery tool</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="580"/>
@@ -19045,9 +19116,29 @@ Please remove the write protection by checking the file’s properties, ensuring
 Please remove the write protection by checking the file’s properties, ensuring it is not stored on a write-protected drive or folder, or by running Audacity as an administrator.</translation>
     </message>
     <message>
+        <location filename="../../src/project/projecterrors.cpp" line="70"/>
+        <source>“%1” contains audio but no project document.</source>
+        <translation type="unfinished">“%1” contains audio but no project document.</translation>
+    </message>
+    <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="223"/>
         <source>Cloud project indicator</source>
         <translation>Cloud project indicator</translation>
+    </message>
+    <message>
+        <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
+        <source>A channel of a stereo track is missing.</source>
+        <translation type="unfinished">A channel of a stereo track is missing.</translation>
+    </message>
+    <message>
+        <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
+        <source>A clip has negative length after trimming</source>
+        <translation type="unfinished">A clip has negative length after trimming</translation>
+    </message>
+    <message>
+        <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
+        <source>“%1” is damaged: %2</source>
+        <translation type="unfinished">“%1” is damaged: %2</translation>
     </message>
 </context>
 <context>
@@ -19063,7 +19154,7 @@ Please remove the write protection by checking the file’s properties, ensuring
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="460"/>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="488"/>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2350"/>
-        <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2821"/>
+        <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2834"/>
         <source>Warning</source>
         <translation>Warning</translation>
     </message>
@@ -19492,7 +19583,7 @@ on the storage device.
         <translation>Backing up project</translation>
     </message>
     <message>
-        <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2820"/>
+        <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2833"/>
         <source>Automatic database backup failed.</source>
         <translation>Automatic database backup failed.</translation>
     </message>
@@ -19661,17 +19752,17 @@ You need to run that version of Audacity to recover the project.</translation>
         <translation>Project saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1137"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1138"/>
         <source>Time Track not supported</source>
         <translation>Time Track not supported</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1138"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1139"/>
         <source>The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project.</source>
         <translation>The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1142"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1143"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -19908,6 +19999,413 @@ Please try again and select an original name.</translation>
         <location filename="../../src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp" line="294"/>
         <source>Master</source>
         <translation>Master</translation>
+    </message>
+</context>
+<context>
+    <name>projectrecovery</name>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
+        <source>Project recovery</source>
+        <translation type="unfinished">Project recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
+        <source>Another program changed the project at the same time</source>
+        <translation type="unfinished">Another program changed the project at the same time</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
+        <source>There is not enough free disk space or no write permission</source>
+        <translation type="unfinished">There is not enough free disk space or no write permission</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
+        <source>A newer version of Audacity saved this project</source>
+        <translation type="unfinished">A newer version of Audacity saved this project</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
+        <source>This file is not a readable Audacity project</source>
+        <translation type="unfinished">This file is not a readable Audacity project</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
+        <source>This tool cannot repair this damage yet</source>
+        <translation type="unfinished">This tool cannot repair this damage yet</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
+        <source>The recovered project failed its final check and was deleted</source>
+        <translation type="unfinished">The recovered project failed its final check and was deleted</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
+        <source>An internal error stopped the recovery tool</source>
+        <translation type="unfinished">An internal error stopped the recovery tool</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
+        <source>1. Lossless recovery</source>
+        <translation type="unfinished">1. Lossless recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
+        <source>Best case, restores the full project with no quality loss</source>
+        <translation type="unfinished">Best case, restores the full project with no quality loss</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
+        <source>2. Lossy recovery</source>
+        <translation type="unfinished">2. Lossy recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
+        <source>Replaces missing audio with silence of the same length</source>
+        <translation type="unfinished">Replaces missing audio with silence of the same length</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
+        <source>3. Database recovery</source>
+        <translation type="unfinished">3. Database recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
+        <source>Last resort for severely corrupted files</source>
+        <translation type="unfinished">Last resort for severely corrupted files</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
+        <source>Lossless recovery</source>
+        <translation type="unfinished">Lossless recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
+        <source>Lossy recovery</source>
+        <translation type="unfinished">Lossy recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
+        <source>Database recovery</source>
+        <translation type="unfinished">Database recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
+        <source>PASSED</source>
+        <translation type="unfinished">PASSED</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
+        <source>FAILED</source>
+        <translation type="unfinished">FAILED</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
+        <source>NOT CHECKED</source>
+        <translation type="unfinished">NOT CHECKED</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
+        <source>Your original file was not changed</source>
+        <translation type="unfinished">Your original file was not changed</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
+        <source>Hide details</source>
+        <translation type="unfinished">Hide details</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
+        <source>Show details</source>
+        <translation type="unfinished">Show details</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="212"/>
+        <source>Copy</source>
+        <translation type="unfinished">Copy</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
+        <source>“%1”, clip “%2”: %3 s to %4 s</source>
+        <extracomment>A missing piece of audio: the track name, the clip name, then its start and end in seconds</extracomment>
+        <translation type="unfinished">“%1”, clip “%2”: %3 s to %4 s</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
+        <source>Send diagnostics report</source>
+        <translation type="unfinished">Send diagnostics report</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
+        <source>Run lossy recovery</source>
+        <translation type="unfinished">Run lossy recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
+        <source>Open project</source>
+        <translation type="unfinished">Open project</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
+        <source>Select a project to recover</source>
+        <translation type="unfinished">Select a project to recover</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
+        <source>Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</source>
+        <translation type="unfinished">Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
+        <source>Project file path</source>
+        <translation type="unfinished">Project file path</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
+        <source>Browse</source>
+        <translation type="unfinished">Browse</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
+        <source>Audacity projects</source>
+        <translation type="unfinished">Audacity projects</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
+        <source>This project is open in Audacity. Close it, then try again.</source>
+        <translation type="unfinished">This project is open in Audacity. Close it, then try again.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
+        <source>Running project recovery</source>
+        <translation type="unfinished">Running project recovery</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
+        <source>Analyzing your project</source>
+        <translation type="unfinished">Analyzing your project</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
+        <source>Replacing %n missing block(s) with silence…</source>
+        <translation type="unfinished">
+            <numerusform>Replacing %n missing block(s) with silence…</numerusform>
+            <numerusform>Replacing %n missing block(s) with silence…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
+        <source>Checking database integrity and scanning blocks…</source>
+        <translation type="unfinished">Checking database integrity and scanning blocks…</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
+        <source>Analysis complete</source>
+        <translation type="unfinished">Analysis complete</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
+        <source>Analysis failed</source>
+        <translation type="unfinished">Analysis failed</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
+        <source>Your project has been analyzed. Review the issues below and proceed to recovery.</source>
+        <translation type="unfinished">Your project has been analyzed. Review the issues below and proceed to recovery.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
+        <source>%n Track(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n Track(s)</numerusform>
+            <numerusform>%n Track(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
+        <source>%n Clip(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n Clip(s)</numerusform>
+            <numerusform>%n Clip(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
+        <source>%1 MB</source>
+        <translation type="unfinished">%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="545"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="629"/>
+        <source>%1 Hz</source>
+        <translation type="unfinished">%1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
+        <source>Hide advanced details</source>
+        <translation type="unfinished">Hide advanced details</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
+        <source>Show advanced details</source>
+        <translation type="unfinished">Show advanced details</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
+        <source>Summary</source>
+        <translation type="unfinished">Summary</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
+        <source>Missing blocks</source>
+        <translation type="unfinished">Missing blocks</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
+        <source>Database status</source>
+        <translation type="unfinished">Database status</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
+        <source>Integrity check:</source>
+        <translation type="unfinished">Integrity check:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
+        <source>Project state</source>
+        <translation type="unfinished">Project state</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
+        <source>Autosave data:</source>
+        <translation type="unfinished">Autosave data:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
+        <source>Present</source>
+        <translation type="unfinished">Present</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
+        <source>None</source>
+        <translation type="unfinished">None</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
+        <source>Missing blocks:</source>
+        <translation type="unfinished">Missing blocks:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
+        <source>Orphan blocks:</source>
+        <translation type="unfinished">Orphan blocks:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
+        <source>Statistics</source>
+        <translation type="unfinished">Statistics</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
+        <source>Project version:</source>
+        <translation type="unfinished">Project version:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
+        <source>Sample rate:</source>
+        <translation type="unfinished">Sample rate:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
+        <source>Tracks:</source>
+        <translation type="unfinished">Tracks:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
+        <source>Clips:</source>
+        <translation type="unfinished">Clips:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
+        <source>Sample blocks:</source>
+        <translation type="unfinished">Sample blocks:</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
+        <source>Advanced tools</source>
+        <translation type="unfinished">Advanced tools</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
+        <source>Choose a recovery method</source>
+        <translation type="unfinished">Choose a recovery method</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
+        <source>These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</source>
+        <translation type="unfinished">These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
+        <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
+        <translation type="unfinished">Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
+        <source>Missing audio is replaced with silence of the same length. All other audio stays as it is.</source>
+        <translation type="unfinished">Missing audio is replaced with silence of the same length. All other audio stays as it is.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
+        <source>What we found in your project</source>
+        <translation type="unfinished">What we found in your project</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
+        <source>Sample blocks</source>
+        <translation type="unfinished">Sample blocks</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
+        <source>Orphan blocks</source>
+        <translation type="unfinished">Orphan blocks</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
+        <source>Recovery failed</source>
+        <translation type="unfinished">Recovery failed</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
+        <source>Recovery attempt finished</source>
+        <translation type="unfinished">Recovery attempt finished</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
+        <source>The recovery process has run. Open your project to check if it worked.</source>
+        <translation type="unfinished">The recovery process has run. Open your project to check if it worked.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
+        <source>Method used</source>
+        <translation type="unfinished">Method used</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
+        <source>Recovered file</source>
+        <translation type="unfinished">Recovered file</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
+        <source>Open the project to check what’s missing. If important content didn’t come back, you can try another method.</source>
+        <translation type="unfinished">Open the project to check what’s missing. If important content didn’t come back, you can try another method.</translation>
+    </message>
+    <message>
+        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
+        <source>Recovered</source>
+        <translation type="unfinished">Recovered</translation>
     </message>
 </context>
 <context>
@@ -22423,39 +22921,39 @@ Do you wish to continue?</translation>
         <translation>Playback position</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="587"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="718"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="739"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="760"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="796"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="588"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="719"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="740"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="761"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="797"/>
         <source>No audio selected</source>
         <extracomment>Title of an error dialog shown when an action requires selected audio</extracomment>
         <translation>No audio selected</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="589"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="719"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="740"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="761"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="797"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="590"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="720"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="741"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="762"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="798"/>
         <source>Select the audio to delete and try again.</source>
         <extracomment>Message of an error dialog shown when an action requires selected audio</extracomment>
         <translation>Select the audio to delete and try again.</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1091"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1108"/>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1125"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1092"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1109"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1126"/>
         <source>Paste error</source>
         <translation>Paste error</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1876"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1877"/>
         <source>Set rate</source>
         <translation>Set rate</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="2029"/>
+        <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="2039"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="975"/>
         <source>Resample track</source>
         <translation>Resample track</translation>
@@ -22600,7 +23098,7 @@ Do you wish to continue?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1084"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1099"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1101"/>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="200"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="201"/>
         <source>Remove</source>
         <translation>Remove</translation>
     </message>
@@ -23232,12 +23730,12 @@ Do you wish to continue?</translation>
         <translation type="unfinished">Track range</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="198"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="199"/>
         <source>Set</source>
         <translation type="unfinished">Set</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/trackeditcommands.h" line="199"/>
+        <location filename="../../src/trackedit/trackeditcommands.h" line="200"/>
         <source>Add</source>
         <translation type="unfinished">Add</translation>
     </message>
@@ -23901,6 +24399,11 @@ Do you wish to continue?</translation>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="161"/>
         <source>Done</source>
         <translation>Done</translation>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
+        <source>Step %1 of %2</source>
+        <translation type="unfinished">Step %1 of %2</translation>
     </message>
 </context>
 <context>
