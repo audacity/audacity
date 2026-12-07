@@ -98,6 +98,11 @@ public:
 
     WaveDataCache(const WaveClip& waveClip, int channelIndex);
 
+    using GraphicsDataCache::PerformLookup;
+    // Clamps the range to the last available sample
+    // Hides the base function, since GraphicsDataCache has no sample data access
+    IteratorRange<GraphicsDataCacheIterator<WaveCacheElement> > PerformLookup(const ZoomInfo& zoomInfo, double t0, double t1);
+
 private:
     bool InitializeElement(
         const GraphicsDataCacheKey& key, WaveCacheElement& element) override;

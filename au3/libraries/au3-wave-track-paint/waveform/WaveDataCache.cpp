@@ -21,6 +21,7 @@
 
 #include "au3-math/RoundUpUnsafe.h"
 #include "au3-math/SampleFormat.h"
+#include "au3-screen-geometry/ZoomInfo.h"
 #include "au3-wave-track/SampleBlock.h"
 #include "au3-wave-track/Sequence.h"
 #include "au3-wave-track/WaveClip.h"
@@ -421,6 +422,14 @@ bool WaveDataCache::InitializeElement(
     element.ProcessedSamples   = processedSamples;
 
     return processedSamples != 0;
+}
+
+IteratorRange<GraphicsDataCacheIterator<WaveCacheElement> > WaveDataCache::PerformLookup(
+    const ZoomInfo& zoomInfo, double t0, double t1)
+{
+    const double pixelsPerSecond = zoomInfo.GetZoom();
+    const double lastSampleColumn = std::floor((SourceSamplesCount() - 1) * pixelsPerSecond / GetScaledSampleRate());
+    return GraphicsDataCache::PerformLookup(zoomInfo, t0, std::min(t1, lastSampleColumn / pixelsPerSecond));
 }
 
 bool WaveDataCache::UpdateElement(
