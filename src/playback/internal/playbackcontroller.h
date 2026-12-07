@@ -26,6 +26,8 @@
 #include "trackedit/internal/itracknavigationcontroller.h"
 #include "trackedit/iselectioncontroller.h"
 
+#include "../playbackcommands.h"
+
 namespace au::playback {
 class PlaybackController : public IPlaybackController, public audio::IAudioStreamSuspender, public muse::rcommand::Commandable,
     public muse::async::Asyncable, public muse::Contextable
@@ -150,6 +152,12 @@ private:
     muse::Ret unmuteAllTracks();
     muse::Ret muteSelectedTracks();
     muse::Ret unmuteSelectedTracks();
+    muse::Ret soloSelectedTracks();
+    muse::Ret unsoloSelectedTracks();
+    muse::Ret setSelectedTracksVolume(const SetSelectedTracksVolumeCommand& command);
+    muse::Ret setSelectedTracksPan(const SetSelectedTracksPanCommand& command);
+    trackedit::TrackIdList tracksForInteraction() const;
+    trackedit::TrackIdList audioTracksForInteraction() const;
 
     muse::Ret setLoopRegionToSelection();
     muse::Ret setSelectionToLoop();

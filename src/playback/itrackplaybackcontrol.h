@@ -24,6 +24,7 @@ public:
     virtual au::audio::pan_t pan(long trackId) const = 0;
 
     virtual void setSolo(long trackId, bool solo, bool exclusive = false) = 0;
+    virtual void setSolo(const trackedit::TrackIdList& trackIds, bool solo) = 0;
     virtual bool solo(long trackId) const = 0;
 
     virtual void setMuted(long trackId, bool mute, bool exclusive = false) = 0;

@@ -336,6 +336,28 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::All
     },
     CommandInfo{
+        PLAYBACK_SOLO_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Solo selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Solo selected tracks"),
+        InputSchema(),
+        Decoration(IconCode::Code::SOLO),
+        Availability::All
+    },
+    CommandInfo{
+        PLAYBACK_UNSOLO_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Unsolo selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Unsolo selected tracks"),
+        InputSchema(),
+        Decoration(IconCode::Code::SOLO),
+        Availability::All
+    },
+    makeCommandInfo<SetSelectedTracksVolumeCommand>(),
+    makeCommandInfo<SetSelectedTracksPanCommand>(),
+    CommandInfo{
         PLAYBACK_LEVEL_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Playback level"),

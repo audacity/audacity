@@ -237,6 +237,12 @@ void TrackeditActionsController::init()
     cd->onRequest<SelectPreviousClipCommand>(this, [this]() { return selectAdjacentClip(ItemStep::Previous); });
     cd->onRequest<SelectNextLabelCommand>(this, [this]() { return selectAdjacentLabel(ItemStep::Next); });
     cd->onRequest<SelectPreviousLabelCommand>(this, [this]() { return selectAdjacentLabel(ItemStep::Previous); });
+    cd->onRequest<RenameSelectedTracksCommand>(this, [this](const RenameSelectedTracksCommand& command) {
+        return renameSelectedTracks(command);
+    });
+    cd->onRequest<RenameSelectedLabelsCommand>(this, [this](const RenameSelectedLabelsCommand& command) {
+        return renameSelectedLabels(command);
+    });
     cd->onRequest(this, TRACKEDIT_ZERO_CROSS_COMMAND, [this]() { return moveCursorToClosestZeroCrossing(); });
 
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND, [this](const Params& params) {
@@ -315,6 +321,21 @@ TrackItemKeyList TrackeditActionsController::itemsForInteraction() const
     TrackItemKeyList result = clipsForInteraction();
     muse::join(result, labelsForInteraction());
     return result;
+}
+
+TrackIdList TrackeditActionsController::tracksForInteraction() const
+{
+    const TrackIdList selected = selectionController()->selectedTracks();
+    if (!selected.empty()) {
+        return selected;
+    }
+
+    const TrackId focused = trackNavigationController()->focusedTrack();
+    if (focused == INVALID_TRACK) {
+        return {};
+    }
+
+    return { focused };
 }
 
 LabelKeyList TrackeditActionsController::labelsForInteraction() const
@@ -1896,6 +1917,36 @@ muse::Ret TrackeditActionsController::selectAdjacentLabel(ItemStep step)
     selectionController()->setSelectedLabels(targetKeys, true);
     trackNavigationController()->setFocus(TrackFocus::item(targetKeys.front()), false);
     return make_ok();
+}
+
+muse::Ret TrackeditActionsController::renameSelectedTracks(const RenameSelectedTracksCommand& command)
+{
+    const TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const muse::String title = muse::String::fromStdString(command.name);
+    bool renamed = true;
+    for (const TrackId trackId : tracks) {
+        renamed = trackeditInteraction()->changeTrackTitle(trackId, title) && renamed;
+    }
+    return renamed ? make_ok() : Ret(false);
+}
+
+muse::Ret TrackeditActionsController::renameSelectedLabels(const RenameSelectedLabelsCommand& command)
+{
+    const LabelKeyList labels = labelsForInteraction();
+    if (labels.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const muse::String title = muse::String::fromStdString(command.name);
+    bool renamed = true;
+    for (const LabelKey& labelKey : labels) {
+        renamed = trackeditInteraction()->changeLabelTitle(labelKey, title) && renamed;
+    }
+    return renamed ? make_ok() : Ret(false);
 }
 
 muse::Ret TrackeditActionsController::moveCursorToClosestZeroCrossing()
