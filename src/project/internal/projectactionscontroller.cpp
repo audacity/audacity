@@ -668,13 +668,14 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
         dismissible,
     {
         { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
-        { trc("global", "Stop"), muse::toast::ToastActionCode::Custom }
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
         ).onResolve(this, [this, progress = progress](const muse::toast::ToastResult& toastResult) {
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             audioComService()->stopProjectSync();
             progress->cancel();
+            showUploadCancelled(muse::ui::IconCode::Code::CLOUD);
         }
     });
 
@@ -1147,13 +1148,14 @@ void ProjectActionsController::resumeCloudSyncOfCurrentProject()
         dismissible,
     {
         { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
-        { trc("global", "Stop"), muse::toast::ToastActionCode::Custom }
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
         ).onResolve(this, [this, progress = syncProgress](const muse::toast::ToastResult& toastResult) {
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             audioComService()->stopProjectSync();
             progress->cancel();
+            showUploadCancelled(muse::ui::IconCode::Code::CLOUD);
         }
     });
 }
@@ -1376,7 +1378,13 @@ muse::Ret ProjectActionsController::shareAudio()
         return make_ok();
     }
 
-    progress->finished().onReceive(this, [this](const ProgressResult& result) {
+    const std::weak_ptr<muse::Progress> weakProgress = progress;
+    progress->finished().onReceive(this, [this, weakProgress](const ProgressResult& result) {
+        const muse::ProgressPtr sharing = weakProgress.lock();
+        if (sharing && sharing->isCanceled()) {
+            return;
+        }
+
         if (result.ret.success()) {
             const bool dismissable = false;
             toastService()->show(trc("global", "Success"),
@@ -1405,9 +1413,17 @@ muse::Ret ProjectActionsController::shareAudio()
         progress,
         muse::ui::IconCode::Code::SHARE_AUDIO,
         dismissable,
-        {},
+    {
+        { trc("global", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
+    },
         showProgressInfo
-        );
+        ).onResolve(this, [this, progress = progress](const muse::toast::ToastResult& toastResult) {
+        if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
+            progress->cancel();
+            showUploadCancelled(muse::ui::IconCode::Code::SHARE_AUDIO);
+        }
+    });
 
     return make_ok();
 }
@@ -1833,6 +1849,12 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
     }
 
     openPageIfNeed(HOME_PAGE_URI);
+}
+
+void ProjectActionsController::showUploadCancelled(const muse::ui::IconCode::Code iconCode)
+{
+    constexpr std::chrono::seconds timeout(5);
+    toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, timeout, iconCode);
 }
 
 void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)
