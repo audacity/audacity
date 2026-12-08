@@ -1870,21 +1870,21 @@ TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PanAtCenter_Averages
 
 TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PannedAllTheWay_KeepsThatChannelOnly)
 {
-    //! [GIVEN] Two stereo tracks, one panned to the left and one to the right
-    const TrackId leftPannedId = createStereoTrack(0.5f, -0.25f);
-    const TrackId rightPannedId = createStereoTrack(0.5f, -0.25f);
-    DomAccessor::findWaveTrack(projectRef(), Au3TrackId(leftPannedId))->SetPan(-1.0f);
-    DomAccessor::findWaveTrack(projectRef(), Au3TrackId(rightPannedId))->SetPan(1.0f);
+    constexpr float leftValue = 0.5f;
+    constexpr float rightValue = -0.25f;
+    for (const float pan : { -1.0f, 1.0f }) {
+        //! [GIVEN] A stereo track panned all the way to one side
+        const TrackId trackId = createStereoTrack(leftValue, rightValue);
+        DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->SetPan(pan);
 
-    //! [WHEN] Mixing them down to mono
-    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ leftPannedId, rightPannedId }));
+        //! [WHEN] Mixing it down to mono
+        ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId })) << "pan " << pan;
 
-    //! [THEN] Each holds the channel it was panned to
-    expectAllNear(monoSamples(leftPannedId), 0.5f);
-    expectAllNear(monoSamples(rightPannedId), -0.25f);
+        //! [THEN] It holds the channel it was panned to
+        expectAllNear(monoSamples(trackId), pan < 0.f ? leftValue : rightValue);
 
-    removeTrack(leftPannedId);
-    removeTrack(rightPannedId);
+        removeTrack(trackId);
+    }
 }
 
 TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PannedPartly_WeighsTheChannels)
@@ -1898,6 +1898,50 @@ TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_PannedPartly_WeighsT
 
     //! [THEN] (0.6 * 1 - 0.3 * 0.5) / 1.5
     expectAllNear(monoSamples(trackId), 0.3f);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3TracksInteractionTests, MixStereoTracksDownToMono_KeepsTheClipBoundaries)
+{
+    //! [GIVEN] A stereo track with two clips apart from each other, each trimmed on one side
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto stereoTrack = factory.createTrackFromTemplate("stereo", {
+            { 1.0, { { 0.5, TrackTemplateFactory::createNoise } } },
+            { 2.0, { { 0.25, TrackTemplateFactory::createNoise } } } })->MonoToStereo();
+    ASSERT_TRUE(stereoTrack->GetClip(0)->SetTrimLeft(0.1));
+    ASSERT_TRUE(stereoTrack->GetClip(1)->SetTrimRight(0.05));
+    const TrackId trackId = factory.addTrackToProject(stereoTrack);
+
+    struct ClipBoundaries {
+        int64_t id = -1;
+        double start = 0.0;
+        double end = 0.0;
+    };
+    const auto clipBoundaries = [this, trackId] {
+        std::vector<ClipBoundaries> result;
+        const Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+        for (size_t i = 0; track && i < track->NIntervals(); ++i) {
+            const auto clip = track->GetSortedClipByIndex(i);
+            result.push_back({ clip->GetId(), clip->GetPlayStartTime(), clip->GetPlayEndTime() });
+        }
+        return result;
+    };
+    const std::vector<ClipBoundaries> before = clipBoundaries();
+    ASSERT_EQ(before.size(), 2u);
+
+    //! [WHEN] Mixing it down to mono
+    ASSERT_TRUE(m_tracksInteraction->mixStereoTracksDownToMono({ trackId }));
+
+    //! [THEN] The track is mono, and its clips start and end where they did
+    ASSERT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->NChannels(), 1u);
+    const std::vector<ClipBoundaries> after = clipBoundaries();
+    ASSERT_EQ(after.size(), before.size());
+    for (size_t i = 0; i < before.size(); ++i) {
+        EXPECT_EQ(after[i].id, before[i].id) << "clip " << i;
+        EXPECT_DOUBLE_EQ(after[i].start, before[i].start) << "clip " << i;
+        EXPECT_DOUBLE_EQ(after[i].end, before[i].end) << "clip " << i;
+    }
 
     removeTrack(trackId);
 }
