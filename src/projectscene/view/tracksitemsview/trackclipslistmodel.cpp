@@ -208,17 +208,23 @@ bool TrackClipsListModel::keyboardNavigation() const
 void TrackClipsListModel::requestDelegateAt(double x)
 {
     //! NOTE The trim and fade handles reach a little beyond the clip
-    constexpr double edgeMargin = 8.0;
+    constexpr double edgeMargin = 5.0;
 
     const trackedit::ClipId previousHoveredClip = m_hoveredClip;
     m_hoveredClip = -1;
+    // Closest clip to the pointer
+    TrackClipItem* clipItem = nullptr;
+    double nearest = edgeMargin;
     for (ViewTrackItem* item : std::as_const(m_items)) {
-        if (item->width() > 0.0 && x >= item->x() - edgeMargin && x <= item->x() + item->width() + edgeMargin) {
-            auto* clipItem = static_cast<TrackClipItem*>(item);
-            m_hoveredClip = clipItem->key().key.itemId;
-            clipItem->setDelegateRequested(true);
-            break;
+        const double distance = std::max({ item->x() - x, x - item->x() - item->width(), 0.0 });
+        if (item->width() > 0.0 && distance <= nearest) {
+            clipItem = static_cast<TrackClipItem*>(item);
+            nearest = distance;
         }
+    }
+    if (clipItem) {
+        m_hoveredClip = clipItem->key().key.itemId;
+        clipItem->setDelegateRequested(true);
     }
     startDelegateRelease(m_hoveredClip != previousHoveredClip);
 }

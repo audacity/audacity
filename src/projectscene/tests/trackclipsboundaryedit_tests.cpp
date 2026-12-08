@@ -1,6 +1,8 @@
 /*
  * Audacity: A Digital Audio Editor
  */
+#include <utility>
+
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
@@ -103,6 +105,18 @@ protected:
         delete m_context;
     }
 
+    TrackClipItem* addClip()
+    {
+        auto* item = new TrackClipItem(m_model);
+        m_model->m_items.append(item);
+        return item;
+    }
+
+    TrackClipItem* firstClip() const
+    {
+        return static_cast<TrackClipItem*>(m_model->m_items.first());
+    }
+
     void dragLeftEdgeTo(double time)
     {
         m_context->updateMousePositionTime(m_context->timeToPosition(time));
@@ -175,5 +189,35 @@ TEST_F(TrackClipsBoundaryEditTests, ViewStaysWhenThePointerIsAtTheBorderAndTheEd
     //! [THEN] The edge stops at the limit, and the view does not scroll
     EXPECT_DOUBLE_EQ(m_clipStart, m_trimLimit);
     EXPECT_FALSE(isAutoScrolling());
+}
+
+TEST_F(TrackClipsBoundaryEditTests, HoverNearAnEdgeTakesTheNearestClip)
+{
+    TrackClipItem* left = firstClip();
+    left->setX(100.0);
+    left->setWidth(100.0);
+    TrackClipItem* right = addClip();
+    right->setWidth(100.0);
+
+    //! [GIVEN] Two clips that touch, or with a gap of 6 px, and the pointer on the second one or just before it
+    for (const auto& [rightX, pointerX] : { std::pair { 200.0, 203.0 }, std::pair { 206.0, 204.0 } }) {
+        right->setX(rightX);
+        left->setDelegateRequested(false);
+        right->setDelegateRequested(false);
+
+        //! [WHEN] The pointer moves there
+        m_model->requestDelegateAt(pointerX);
+
+        //! [THEN] The second clip gets its ClipItem
+        EXPECT_FALSE(left->delegateRequested()) << rightX;
+        EXPECT_TRUE(right->delegateRequested()) << rightX;
+    }
+
+    //! [WHEN] The pointer is beyond the trim area of a clip
+    right->setDelegateRequested(false);
+    m_model->requestDelegateAt(312.0);
+
+    //! [THEN] No clip gets a ClipItem
+    EXPECT_FALSE(right->delegateRequested());
 }
 }
