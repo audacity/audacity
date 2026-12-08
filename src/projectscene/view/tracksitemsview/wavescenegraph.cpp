@@ -616,7 +616,7 @@ bool WaveSceneGraph::buildFrame(const Input& input, WaveMetrics waveMetrics, con
         allDataComplete = allDataComplete && channelDataComplete;
 
         const auto [displayMin, displayMax] = waveDisplayBounds(params);
-        const float lastRow = static_cast<float>(channelHeight[ch]) - 1;
+        const float lastRow = std::max(static_cast<float>(channelHeight[ch]) - 1, 0.0f);
         const bool zeroLineVisible = displayMin <= 0.0f && displayMax >= 0.0f && displayMax > displayMin;
         const float zeroRow = std::clamp(displayPixelRow(displayValueToY(0.0f, displayMin, displayMax, lastRow + 1.0f)), 0.0f, lastRow);
         const float zeroLineY = zeroRow + ROW_CENTER;
