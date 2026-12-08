@@ -287,11 +287,8 @@ bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
         const double ratio = std::max(input.devicePixelRatio, 1.0);
         if (input.dragGhost) {
             window.contentOffset = std::floor(0.5 + window.contentOffset * ratio) / ratio;
-        } else if (window.fromPixelSnapped == window.fromPixelExact) {
-            window.contentOffset = 0.0;
         } else {
-            const double scale = params.zoom * ratio;
-            window.contentOffset = (std::round(window.originTime * scale) - std::round(input.clipTime.itemStartTime * scale)) / ratio;
+            window.contentOffset = columnsContentOffset(window, input.clipTime.itemStartTime, params.zoom, ratio);
         }
     } else if (input.plotType == IWavePainter::PlotType::Stem) {
         // A stem must stay in the center of the device pixel grid, the position is counted from the beginning of the sequence untrimmed, so the trim does not affect the stem position
@@ -338,6 +335,14 @@ bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
         buildSampleFrame(input, metrics, window, painter);
     }
     return acceptFrame(std::move(previous), prevActive, input, sig, window, complete);
+}
+
+// Snapped columns to the device pixel grid from the untrimmed sequence start, prevents the jitter during left trimming
+double WaveSceneGraph::columnsContentOffset(const Window& window, double itemStartTime, double zoom, double devicePixelRatio)
+{
+    const double scale = zoom * devicePixelRatio;
+    const double sequenceStartTime = window.originTime - window.fromPixelSnapped / zoom;
+    return (std::round(sequenceStartTime * scale) - std::round(itemStartTime * scale)) / devicePixelRatio + window.fromPixelSnapped;
 }
 
 WaveSceneGraph::Window WaveSceneGraph::computeWindow(const ClipTime& clipTime, const IMinMaxRMSPainter::ClipData& clipData, double zoom,

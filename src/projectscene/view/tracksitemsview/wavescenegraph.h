@@ -173,6 +173,7 @@ public:
 
     QSGNode* updatePaintNode(QSGNode* oldNode, float itemWidth);
 
+    static double columnsContentOffset(const Window& window, double itemStartTime, double zoom, double devicePixelRatio);
     static Window computeWindow(const ClipTime& clipTime, const IMinMaxRMSPainter::ClipData& clipData, double zoom, double containerExactX,
                                 bool dragGhost, bool recording);
     static InputSignature makeSignature(const trackedit::ClipKey& clipKey, const IMinMaxRMSPainter::ClipData& clipData,

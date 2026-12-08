@@ -369,6 +369,28 @@ TEST(ProjectScene_WaveSceneGraphTests, StemHeadsAreOnTheDevicePixelGrid)
     EXPECT_FLOAT_EQ(headCenter(10.3f), 14.0f);
 }
 
+TEST(ProjectScene_WaveSceneGraphTests, ColumnsKeepTheirPixelWhileTheLeftEdgeIsTrimmed)
+{
+    //! [GIVEN] A clip whose sequence starts 0.3 of a pixel past a whole pixel of the timeline
+    constexpr double SEQUENCE_START = 1.003;
+    constexpr double CLIP_END = 5.0;
+    constexpr int COLUMN = 300;
+
+    //! [WHEN] Its left edge is trimmed in steps that are fractions of a pixel
+    for (const double trimLeft : { 1.0, 1.002, 1.005, 1.009, 1.014 }) {
+        const double clipStart = SEQUENCE_START + trimLeft;
+        const auto data = makeClipData(clipStart, CLIP_END, trimLeft);
+        const auto time = makeClipTime(clipStart, CLIP_END, clipStart, CLIP_END);
+        const auto window = WaveSceneGraph::computeWindow(time, data, ZOOM, clipStart * ZOOM, false, false);
+        const double offset = WaveSceneGraph::columnsContentOffset(window, clipStart, ZOOM, 1.0);
+
+        //! [THEN] A column of the sequence is in the same pixel of the timeline at each step.
+        //! The clip item starts at the pixel of the clip edge, and a column is in the frame from where the window starts
+        const double clipEdge = std::round(clipStart * ZOOM);
+        EXPECT_NEAR(clipEdge + offset + (COLUMN - window.fromPixelSnapped), std::round(SEQUENCE_START * ZOOM) + COLUMN, 1e-6);
+    }
+}
+
 TEST(ProjectScene_WaveSceneGraphTests, StemHeadsOutsideTheChannelAreSkipped)
 {
     //! [GIVEN] A sample above its channel
