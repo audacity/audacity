@@ -36,6 +36,7 @@ public:
     void modifyState(bool autoSave) override;
     void modifyState(const std::type_index& undoStateExtensionTypeIndex) override;
     void markUnsaved() override;
+    void stopConsolidating() override;
 
     void startUserInteraction() override;
     void endUserInteraction(bool modifyState) override;
