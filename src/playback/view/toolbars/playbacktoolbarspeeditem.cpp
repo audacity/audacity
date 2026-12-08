@@ -26,6 +26,10 @@ PlaybackToolBarSpeedItem::PlaybackToolBarSpeedItem(const muse::rcommand::Command
         emit percentChanged();
     });
 
+    configuration()->preservePitchAtSpeedChanged().onNotify(this, [this]() {
+        emit preservePitchChanged();
+    });
+
     recordController()->isRecordingChanged().onNotify(this, [this]() {
         updateState();
     });
@@ -55,6 +59,20 @@ int PlaybackToolBarSpeedItem::minPercent() const
 int PlaybackToolBarSpeedItem::maxPercent() const
 {
     return toPercent(MAX_PLAYBACK_SPEED);
+}
+
+bool PlaybackToolBarSpeedItem::preservePitch() const
+{
+    return configuration()->preservePitchAtSpeed();
+}
+
+void PlaybackToolBarSpeedItem::setPreservePitch(bool preserve)
+{
+    if (preserve == preservePitch()) {
+        return;
+    }
+
+    configuration()->setPreservePitchAtSpeed(preserve);
 }
 
 void PlaybackToolBarSpeedItem::stepUp()
