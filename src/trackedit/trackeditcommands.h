@@ -384,4 +384,22 @@ struct RenameSelectedLabelsCommand {
                                muse::TranslatableString::untranslatable("New text of the labels") },
     };
 };
+
+struct AddLabelWithTextCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/label-add-with-text");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Add label with text"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Add label with text");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    std::string text;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_TITLE_PARAM, &AddLabelWithTextCommand::text,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Text"),
+                               muse::TranslatableString::untranslatable("Text of the new label") },
+    };
+};
 }

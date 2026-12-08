@@ -192,6 +192,7 @@ private:
     muse::Ret changeTrackView(const TrackId& trackId, TrackViewType trackView);
 
     muse::Ret addLabel();
+    muse::Ret addLabelWithText(const AddLabelWithTextCommand& command);
     muse::Ret renameSelectedItem();
 
     muse::Ret labelDeleteMulti(bool moveLabels);

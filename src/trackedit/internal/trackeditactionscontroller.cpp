@@ -246,6 +246,9 @@ void TrackeditActionsController::init()
     cd->onRequest<RenameSelectedLabelsCommand>(this, [this](const RenameSelectedLabelsCommand& command) {
         return renameSelectedLabels(command);
     });
+    cd->onRequest<AddLabelWithTextCommand>(this, [this](const AddLabelWithTextCommand& command) {
+        return addLabelWithText(command);
+    });
     cd->onRequest(this, TRACKEDIT_ZERO_CROSS_COMMAND, [this]() { return moveCursorToClosestZeroCrossing(); });
 
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND, [this](const Params& params) {
@@ -2081,6 +2084,17 @@ muse::Ret TrackeditActionsController::addLabel()
 
     tracksViewRequestsService()->requestLabelTitleEdit(newLabel.val);
     return make_ok();
+}
+
+muse::Ret TrackeditActionsController::addLabelWithText(const AddLabelWithTextCommand& command)
+{
+    const muse::RetVal<LabelKey> newLabel = trackeditInteraction()->addLabelToSelection();
+    if (!newLabel.ret) {
+        return newLabel.ret;
+    }
+
+    const muse::String title = muse::String::fromStdString(command.text);
+    return trackeditInteraction()->changeLabelTitle(newLabel.val, title) ? make_ok() : Ret(false);
 }
 
 muse::Ret TrackeditActionsController::renameSelectedItem()
