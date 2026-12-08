@@ -2,6 +2,7 @@
  * Audacity: A Digital Audio Editor
  */
 #include <utility>
+#include <vector>
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -17,6 +18,7 @@
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/trackeditinteractionmock.h"
+#include "trackedit/internal/tracksviewrequestsservice.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
 
 #include "snaptestaccess.h"
@@ -88,6 +90,7 @@ protected:
         m_model->trackeditInteraction.set(m_interaction);
         m_model->selectionController.set(m_selectionController);
         m_model->application.set(m_application);
+        m_model->tracksViewRequestsService.set(m_requests);
         m_model->m_context = m_context;
 
         auto* item = new TrackClipItem(m_model);
@@ -115,6 +118,20 @@ protected:
     TrackClipItem* firstClip() const
     {
         return static_cast<TrackClipItem*>(m_model->m_items.first());
+    }
+
+    void setClips(const std::vector<trackedit::Clip>& clips)
+    {
+        m_model->m_allClipList.clear();
+        for (const trackedit::Clip& clip : clips) {
+            m_model->m_allClipList.push_back(clip);
+        }
+        m_model->update();
+    }
+
+    void releaseUnusedDelegates()
+    {
+        m_model->releaseUnusedDelegates();
     }
 
     void dragLeftEdgeTo(double time)
@@ -146,6 +163,8 @@ protected:
     std::shared_ptr<NiceMock<trackedit::TrackeditInteractionMock> > m_interaction;
     std::shared_ptr<NiceMock<trackedit::SelectionControllerMock> > m_selectionController;
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
+    std::shared_ptr<trackedit::TracksViewRequestsService> m_requests
+        = std::make_shared<trackedit::TracksViewRequestsService>(muse::modularity::globalCtx());
 
     double m_clipStart = CLIP_START;
     double m_trimLimit = TRIM_LIMIT;
@@ -219,5 +238,21 @@ TEST_F(TrackClipsBoundaryEditTests, HoverNearAnEdgeTakesTheNearestClip)
 
     //! [THEN] No clip gets a ClipItem
     EXPECT_FALSE(right->delegateRequested());
+}
+
+TEST_F(TrackClipsBoundaryEditTests, ClipRemovedWhileInUseIsReleasedWhenItComesBack)
+{
+    //! [GIVEN] A clip that left the track while its ClipItem was in use
+    setClips({ m_trackeditProject->clip(CLIP.key) });
+    m_model->holdDelegate(CLIP);
+    setClips({});
+
+    //! [WHEN] The clip is in the track again, as after an undo, and the pointer has left it
+    setClips({ m_trackeditProject->clip(CLIP.key) });
+    firstClip()->setDelegateRequested(true);
+    releaseUnusedDelegates();
+
+    //! [THEN] It gives its ClipItem back
+    EXPECT_FALSE(firstClip()->delegateRequested());
 }
 }

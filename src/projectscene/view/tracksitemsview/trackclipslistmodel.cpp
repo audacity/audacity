@@ -322,6 +322,8 @@ void TrackClipsListModel::update()
             endRemoveRows();
         }
         cleanupList.append(item);
+        // Also removing clips that were destroyed while in use
+        m_heldDelegates.erase(id);
     }
 
     // Sorting clips with a notification for each moved clip
