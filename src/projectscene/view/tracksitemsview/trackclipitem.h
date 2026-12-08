@@ -31,6 +31,8 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(double selectionWidth READ selectionWidth NOTIFY selectionPixelsChanged FINAL)
     //! Whether the clip is within the view and its buffer
     Q_PROPERTY(bool inView READ inView NOTIFY inViewChanged FINAL)
+    //! The first or the last clip in the view: keyboard navigation enters the track through it
+    Q_PROPERTY(bool navigationEntry READ navigationEntry NOTIFY navigationEntryChanged FINAL)
     //! Whether the clip's view is kept: it is while in view, and for a moment after leaving it, so that resizing
     //! the view or zooming doesn't destroy and recreate clip views on every step
     Q_PROPERTY(bool loaded READ loaded NOTIFY loadedChanged FINAL)
@@ -69,6 +71,8 @@ public:
 
     bool inView() const { return m_inView; }
     void setInView(bool inView);
+    bool navigationEntry() const { return m_navigationEntry; }
+    void setNavigationEntry(bool entry);
     bool loaded() const { return m_loaded; }
     void unload();
     double distanceToLeftNeighbor() const { return m_distanceToLeftNeighbor; }
@@ -88,6 +92,7 @@ signals:
     void fadesChanged();
     void selectionPixelsChanged();
     void inViewChanged();
+    void navigationEntryChanged();
     void loadedChanged();
     void neighborDistancesChanged();
     void delegateRequestedChanged();
@@ -106,6 +111,7 @@ private:
     double m_selectionStart = 0.0;
     double m_selectionWidth = 0.0;
     bool m_inView = false;
+    bool m_navigationEntry = false;
     bool m_loaded = false;
     double m_distanceToLeftNeighbor = -1.0;
     double m_distanceToRightNeighbor = -1.0;

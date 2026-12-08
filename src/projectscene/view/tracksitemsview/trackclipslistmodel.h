@@ -49,6 +49,7 @@ class TrackClipsListModel : public TrackItemsListModel
 
     friend class TrackClipsFadeEditTests;
     friend class TrackClipsBoundaryEditTests;
+    friend class TrackClipsNavigationEntryTests;
 
 public:
     explicit TrackClipsListModel(QObject* parent = nullptr);
@@ -120,6 +121,7 @@ private:
     void updateItemMetrics(ViewTrackItem* item) override;
     void onItemsMetricsUpdated() override;
     void updateNeighborDistances();
+    void updateNavigationEntries();
     void unloadClipsOutOfView();
     ViewTrackItem* createDragGhost(const trackedit::TrackItemKey& key) override;
     trackedit::TrackItemKeyList getSelectedItemKeys() const override;

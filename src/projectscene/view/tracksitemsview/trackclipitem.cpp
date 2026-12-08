@@ -139,6 +139,15 @@ void TrackClipItem::unload()
     emit loadedChanged();
 }
 
+void TrackClipItem::setNavigationEntry(bool entry)
+{
+    if (m_navigationEntry == entry) {
+        return;
+    }
+    m_navigationEntry = entry;
+    emit navigationEntryChanged();
+}
+
 void TrackClipItem::setNeighborDistances(double left, double right)
 {
     if (muse::RealIsEqual(m_distanceToLeftNeighbor, left) && muse::RealIsEqual(m_distanceToRightNeighbor, right)) {

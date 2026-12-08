@@ -377,7 +377,7 @@ TrackItemsContainer {
                         readonly property bool inView: itemData.inView
 
                         //! NOTE: Only the clips interacted with get a full ClipItem, the others a light view
-                        readonly property bool fullViewWanted: !root.lightViewPossible || itemData.delegateRequested || itemData.needsFullView || itemData.selected || itemData.focused || itemData.dragged || itemData.isDragGhost || itemData.titleEditRequested || itemData.movesWithSelection || (clipsModel.keyboardNavigation && Boolean(root.navigationPanel) && root.navigationPanel.active)
+                        readonly property bool fullViewWanted: !root.lightViewPossible || itemData.delegateRequested || itemData.needsFullView || itemData.selected || itemData.focused || itemData.dragged || itemData.isDragGhost || itemData.titleEditRequested || itemData.movesWithSelection || (clipsModel.keyboardNavigation && inView && (itemData.navigationEntry || (Boolean(root.navigationPanel) && root.navigationPanel.active)))
 
                         //! NOTE: Not switched while the view is being loaded. A ClipItem destroyed half created
                         //! crashes: what is in it then looks for its context, which is gone by that time.

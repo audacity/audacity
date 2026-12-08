@@ -484,6 +484,7 @@ void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)
 void TrackClipsListModel::onItemsMetricsUpdated()
 {
     updateNeighborDistances();
+    updateNavigationEntries();
     m_unloadTimer.start();
 }
 
@@ -502,6 +503,28 @@ void TrackClipsListModel::unloadClipsOutOfView()
 {
     for (ViewTrackItem* item : std::as_const(m_items)) {
         static_cast<TrackClipItem*>(item)->unload();
+    }
+}
+
+void TrackClipsListModel::updateNavigationEntries()
+{
+    const TrackClipItem* first = nullptr;
+    const TrackClipItem* last = nullptr;
+    for (const ViewTrackItem* viewItem : m_items) {
+        const auto* item = static_cast<const TrackClipItem*>(viewItem);
+        if (!item->inView()) {
+            continue;
+        }
+        if (!first || item->x() < first->x()) {
+            first = item;
+        }
+        if (!last || item->x() > last->x()) {
+            last = item;
+        }
+    }
+    for (ViewTrackItem* viewItem : m_items) {
+        auto* item = static_cast<TrackClipItem*>(viewItem);
+        item->setNavigationEntry(item == first || item == last);
     }
 }
 
