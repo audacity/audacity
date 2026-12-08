@@ -719,6 +719,11 @@ std::optional<secs_t> Au3SelectionController::rightMostSelectedLabelEndTime() co
 
 // item selection
 
+ItemKeys Au3SelectionController::selectedItems() const
+{
+    return { selectedClips(), selectedLabels() };
+}
+
 void Au3SelectionController::setSelectedItems(const ItemKeys& items, bool complete)
 {
     au3::DomAccessor::clearAllClipSelection(projectRef());

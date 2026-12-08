@@ -216,6 +216,7 @@ TEST_F(Au3SelectionControllerTests, SetSelectedItemsSelectsTheItemsAndTheirTrack
     //! [THEN] Both items and both their tracks, in project order, are selected
     EXPECT_EQ(m_selectionController->selectedClips(), items.clips);
     EXPECT_EQ(m_selectionController->selectedLabels(), items.labels);
+    EXPECT_EQ(m_selectionController->selectedItems(), items);
     EXPECT_EQ(m_selectionController->selectedTracks(), (TrackIdList { labelTrackId, waveTrackId }));
     EXPECT_EQ(DomAccessor::findSelectedClips(projectRef()), items.clips);
     EXPECT_EQ(DomAccessor::findSelectedLabels(projectRef()), items.labels);

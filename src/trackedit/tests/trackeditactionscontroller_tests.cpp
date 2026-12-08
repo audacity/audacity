@@ -135,31 +135,37 @@ public:
         return m_controller->doGlobalCutAllTracksRipple();
     }
 
+    //! Two clips apart from each other on one track, and on another a label that starts within the second clip and ends after it
+    const ClipKey m_firstClip { 1, 10 };
+    const ClipKey m_secondClip { 1, 11 };
+    const LabelKey m_labelOverSecondClip { 2, 20 };
+    const TimeSpan m_firstClipSpan { 1.0, 2.0 };
+    const TimeSpan m_secondClipSpan { 5.0, 6.0 };
+    const TimeSpan m_labelOverSecondClipSpan { 5.5, 7.0 };
+    const TrackIdList m_allTracks { 1, 2, 3 };
+
     void selectItemsThatAreApart()
     {
-        const ClipKey firstClip { 1, 10 };
-        const ClipKey secondClip { 1, 11 };
-        const LabelKey label { 2, 20 };
-        ON_CALL(*m_selectionController, selectedClips()).WillByDefault(Return(ClipKeyList { firstClip, secondClip }));
-        ON_CALL(*m_selectionController, selectedLabels()).WillByDefault(Return(LabelKeyList { label }));
+        ON_CALL(*m_selectionController, selectedItems())
+        .WillByDefault(Return(ItemKeys { { m_firstClip, m_secondClip }, { m_labelOverSecondClip } }));
 
-        const auto clipAt = [](const ClipKey& key, double start, double end) {
+        const auto clipAt = [](const ClipKey& key, const TimeSpan& span) {
             Clip clip;
             clip.key = key;
-            clip.startTime = start;
-            clip.endTime = end;
+            clip.startTime = span.start();
+            clip.endTime = span.end();
             return clip;
         };
-        ON_CALL(*m_trackeditProject, clip(firstClip)).WillByDefault(Return(clipAt(firstClip, 1.0, 2.0)));
-        ON_CALL(*m_trackeditProject, clip(secondClip)).WillByDefault(Return(clipAt(secondClip, 5.0, 6.0)));
+        ON_CALL(*m_trackeditProject, clip(m_firstClip)).WillByDefault(Return(clipAt(m_firstClip, m_firstClipSpan)));
+        ON_CALL(*m_trackeditProject, clip(m_secondClip)).WillByDefault(Return(clipAt(m_secondClip, m_secondClipSpan)));
 
-        Label labelOverSecondClip;
-        labelOverSecondClip.key = label;
-        labelOverSecondClip.startTime = 5.5;
-        labelOverSecondClip.endTime = 7.0;
-        ON_CALL(*m_trackeditProject, label(label)).WillByDefault(Return(labelOverSecondClip));
+        Label label;
+        label.key = m_labelOverSecondClip;
+        label.startTime = m_labelOverSecondClipSpan.start();
+        label.endTime = m_labelOverSecondClipSpan.end();
+        ON_CALL(*m_trackeditProject, label(m_labelOverSecondClip)).WillByDefault(Return(label));
 
-        ON_CALL(*m_trackeditProject, trackIdList()).WillByDefault(Return(std::vector<TrackId> { 1, 2, 3 }));
+        ON_CALL(*m_trackeditProject, trackIdList()).WillByDefault(Return(m_allTracks));
     }
 
     muse::Ret selectNextClip()
@@ -314,8 +320,8 @@ TEST_F(TrackeditActionsControllerTests, DeleteAllTracksRippleRemovesTheTimeOfEac
     selectItemsThatAreApart();
 
     //! [EXPECT] The time of each item is removed from all the tracks, and not the time between them
-    const std::vector<TimeSpan> itemsSpans { { 1.0, 2.0 }, { 5.0, 6.0 }, { 5.5, 7.0 } };
-    EXPECT_CALL(*m_trackeditInteraction, removeTracksDataInSpans(TrackIdList { 1, 2, 3 }, itemsSpans, true)).WillOnce(Return(true));
+    const std::vector<TimeSpan> itemsSpans { m_firstClipSpan, m_secondClipSpan, m_labelOverSecondClipSpan };
+    EXPECT_CALL(*m_trackeditInteraction, removeTracksDataInSpans(m_allTracks, itemsSpans, true)).WillOnce(Return(true));
     EXPECT_CALL(*m_trackeditInteraction, removeTracksData(::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);
 
     //! [WHEN] Deleting and closing the gap on all tracks
@@ -328,10 +334,10 @@ TEST_F(TrackeditActionsControllerTests, CutAllTracksRippleCutsTheTimeOfEachSelec
     selectItemsThatAreApart();
 
     //! [EXPECT] The selected items are cut, and the time of each is removed from all the tracks, not the time between them
-    const std::vector<TimeSpan> itemsSpans { { 1.0, 2.0 }, { 5.0, 6.0 }, { 5.5, 7.0 } };
+    const std::vector<TimeSpan> itemsSpans { m_firstClipSpan, m_secondClipSpan, m_labelOverSecondClipSpan };
     EXPECT_CALL(*m_trackeditInteraction,
-                cutItemsRemovingTracksDataInSpans(ClipKeyList { { 1, 10 }, { 1, 11 } }, LabelKeyList { { 2, 20 } },
-                                                  TrackIdList { 1, 2, 3 }, itemsSpans))
+                cutItemsRemovingTracksDataInSpans(ClipKeyList { m_firstClip, m_secondClip }, LabelKeyList { m_labelOverSecondClip },
+                                                  m_allTracks, itemsSpans))
     .WillOnce(Return(true));
     EXPECT_CALL(*m_trackeditInteraction,
                 cutItemDataIntoClipboard(::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);

@@ -497,8 +497,8 @@ muse::Ret TrackeditActionsController::doGlobalCutAllTracksRipple()
     }
 
     trackeditInteraction()->clearClipboard();
-    const bool cut = trackeditInteraction()->cutItemsRemovingTracksDataInSpans(selectionController()->selectedClips(),
-                                                                               selectionController()->selectedLabels(), tracks, spans);
+    const ItemKeys items = selectionController()->selectedItems();
+    const bool cut = trackeditInteraction()->cutItemsRemovingTracksDataInSpans(items.clips, items.labels, tracks, spans);
     if (!cut) {
         return Ret(false);
     }
@@ -699,13 +699,14 @@ std::vector<TimeSpan> TrackeditActionsController::selectedItemsSpans() const
         return spans;
     }
 
-    for (const ClipKey& key : selectionController()->selectedClips()) {
+    const ItemKeys items = selectionController()->selectedItems();
+    for (const ClipKey& key : items.clips) {
         const Clip clip = prj->clip(key);
         if (clip.isValid()) {
             spans.emplace_back(clip.startTime, clip.endTime);
         }
     }
-    for (const LabelKey& key : selectionController()->selectedLabels()) {
+    for (const LabelKey& key : items.labels) {
         const Label label = prj->label(key);
         if (label.isValid()) {
             spans.emplace_back(label.startTime, label.endTime);
