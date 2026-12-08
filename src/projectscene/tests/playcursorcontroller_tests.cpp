@@ -159,6 +159,20 @@ TEST_F(PlayCursorControllerTests, SeekToTime_GridSnapOff_FarFromBoundary_UsesRaw
     EXPECT_DOUBLE_EQ(captured.params.at(playback::PLAYBACK_SEEK_TIME_PARAM).toDouble(), 20.0);
 }
 
+TEST_F(PlayCursorControllerTests, SeekToTime_WhileRecording_DoesNotSeek)
+{
+    //! CASE The playhead follows the recording: it is not sought, be it to start playback from there.
+    useGridSnapOff({});
+    ON_CALL(*m_globalContext, isRecording())
+    .WillByDefault(Return(true));
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .Times(0);
+
+    m_controller->seekToTime(20.0);
+    m_controller->seekToTime(20.0, true);
+}
+
 TEST_F(PlayCursorControllerTests, SeekToTime_GridSnapOn_SnapsToGrid)
 {
     //! CASE With grid snap on, the seek lands on the nearest grid line.

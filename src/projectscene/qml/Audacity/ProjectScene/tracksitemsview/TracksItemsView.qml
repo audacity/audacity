@@ -434,8 +434,9 @@ Rectangle {
 
                 MouseArea {
                     anchors.fill: parent
+                    enabled: !playbackState.isRecording
                     hoverEnabled: true
-                    cursorShape: pressed || timelineMouseArea.pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                    cursorShape: !enabled ? Qt.ArrowCursor : pressed || timelineMouseArea.pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
 
                     onPressed: function (e) {
                         head.dragActive = true
