@@ -1261,6 +1261,38 @@ TEST_F(Au3ClipsInteractionTests, TrimTwoClipsLeftShouldConsiderMinClipDuration)
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, UntrimOfTwoClipsStopsWhereTheFirstOneIsFullyUntrimmed)
+{
+    //! [GIVEN] Two clips of 10 samples, the first with 3 hidden samples at each edge and the second with 1
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> firstClip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    const std::shared_ptr<Au3WaveClip> secondClip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(1)->GetId());
+    for (const auto& clip : { firstClip, secondClip }) {
+        const double trim = (clip == firstClip ? 3 : 1) * SAMPLE_INTERVAL;
+        clip->SetTrimLeft(trim);
+        clip->SetTrimRight(trim);
+    }
+    const ClipKeyList clips { ClipKey { trackId, firstClip->GetId() }, ClipKey { trackId, secondClip->GetId() } };
+    ON_CALL(*m_selectionController, selectedClips()).WillByDefault(Return(clips));
+
+    //! [WHEN] Each edge is un-trimmed by 2 samples in one step
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    m_clipsInteraction->trimClipsLeft(clips, -2 * SAMPLE_INTERVAL, minClipDuration, false);
+    m_clipsInteraction->trimClipsRight(clips, -2 * SAMPLE_INTERVAL, minClipDuration, false);
+
+    //! [THEN] Both clips are un-trimmed by the 1 sample that the second clip has
+    EXPECT_NEAR(firstClip->GetTrimLeft(), 2 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(firstClip->GetTrimRight(), 2 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(secondClip->GetTrimLeft(), 0.0, 1e-9);
+    EXPECT_NEAR(secondClip->GetTrimRight(), 0.0, 1e-9);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
 TEST_F(Au3ClipsInteractionTests, TrimTwoClipsRightShouldConsiderMinClipDuration)
 {
     //! [GIVEN] There is a project with a track and two clips

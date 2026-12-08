@@ -1182,8 +1182,9 @@ std::optional<secs_t> Au3ClipsInteraction::shortestClipDuration(const ClipKeyLis
     return shortestClipDuration;
 }
 
-bool Au3ClipsInteraction::anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) const
+double Au3ClipsInteraction::smallestTrim(const ClipKeyList& clipKeys, bool left) const
 {
+    double smallest = std::numeric_limits<double>::max();
     for (const auto& selectedClip : clipKeys) {
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
         IF_ASSERT_FAILED(waveTrack) {
@@ -1194,32 +1195,10 @@ bool Au3ClipsInteraction::anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) con
         IF_ASSERT_FAILED(clip) {
             continue;
         }
-        if (muse::RealIsEqualOrLess(clip->GetTrimLeft(), 0.0)) {
-            return true;
-        }
+        smallest = std::min(smallest, left ? clip->GetTrimLeft() : clip->GetTrimRight());
     }
 
-    return false;
-}
-
-bool Au3ClipsInteraction::anyRightFullyUntrimmed(const ClipKeyList& clipKeys) const
-{
-    for (const auto& selectedClip : clipKeys) {
-        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
-        IF_ASSERT_FAILED(waveTrack) {
-            continue;
-        }
-
-        std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
-        IF_ASSERT_FAILED(clip) {
-            continue;
-        }
-        if (muse::RealIsEqualOrLess(clip->GetTrimRight(), 0.0)) {
-            return true;
-        }
-    }
-
-    return false;
+    return smallest;
 }
 
 ClipKeyList Au3ClipsInteraction::determineClipsForInteraction(const ClipKey& clipKey) const
@@ -1266,9 +1245,13 @@ secs_t Au3ClipsInteraction::clampLeftTrimDelta(const ClipKeyList& clipKeys,
             return duration.value() - minClipDuration;
         }
 
-        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())
-            || (muse::RealIsEqualOrLess(deltaSec, 0.0) && anyLeftFullyUntrimmed(clipKeys))) {
+        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())) {
             return 0.0;
+        }
+
+        // un-trim all clips only as far as the clip with the least hidden audio allows
+        if (deltaSec < 0.0) {
+            deltaSec = std::max(deltaSec.to_double(), -smallestTrim(clipKeys, true));
         }
 
         //! NOTE: check that no clip in selection extends beyond its track start
@@ -1318,9 +1301,13 @@ secs_t Au3ClipsInteraction::clampRightTrimDelta(const ClipKeyList& clipKeys,
             return duration.value() - minClipDuration;
         }
 
-        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())
-            || (muse::RealIsEqualOrLess(deltaSec, 0.0) && anyRightFullyUntrimmed(clipKeys))) {
+        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())) {
             return 0.0;
+        }
+
+        // un-trim all clips only as far as the clip with the least hidden audio allows
+        if (deltaSec < 0.0) {
+            deltaSec = std::max(deltaSec.to_double(), -smallestTrim(clipKeys, false));
         }
     }
 

@@ -111,8 +111,7 @@ private:
 
     std::optional<secs_t> shortestClipDuration(const ClipKeyList& clipKeys) const;
     std::optional<secs_t> leftmostClipStartTime(const ClipKeyList& clipKeys) const;
-    bool anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) const;
-    bool anyRightFullyUntrimmed(const ClipKeyList& clipKeys) const;
+    double smallestTrim(const ClipKeyList& clipKeys, bool left) const;
     ClipKeyList determineClipsForInteraction(const ClipKey& clipKey) const;
     secs_t clampLeftTrimDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
     secs_t clampRightTrimDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
