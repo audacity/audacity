@@ -229,6 +229,7 @@ Item {
                 minValue: Boolean(itemData) ? itemData.minPercent : 0
                 maxValue: Boolean(itemData) ? itemData.maxPercent : 100
                 value: Boolean(itemData) ? itemData.percent : 100
+                preservePitch: Boolean(itemData) ? itemData.preservePitch : false
 
                 enabled: Boolean(itemData) ? itemData.enabled : false
 
@@ -238,6 +239,12 @@ Item {
                     }
 
                     itemData.percent = newValue
+                }
+
+                onPreservePitchChangeRequested: function (preserve) {
+                    if (Boolean(itemData)) {
+                        itemData.preservePitch = preserve
+                    }
                 }
 
                 onStepUpRequested: {

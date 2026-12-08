@@ -48,6 +48,7 @@ qt_add_qml_module(uicomponents_qml
         components/internal/EdgeHandle.qml
         components/internal/NumericField.qml
         components/internal/NumericView.qml
+        components/internal/PlaybackSpeedPopup.qml
         components/internal/TimeSignaturePopup.qml
     IMPORTS
         TARGET muse_ui_qml

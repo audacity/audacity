@@ -17,13 +17,15 @@ Item {
     property alias value: speedModel.value
     property alias minValue: speedModel.minValue
     property alias maxValue: speedModel.maxValue
-    property alias navigation: numericView.navigation
+    property alias navigation: optionsButton.navigation
+    property bool preservePitch: false
 
     signal valueChangeRequested(var newValue)
+    signal preservePitchChangeRequested(bool preserve)
     signal stepUpRequested
     signal stepDownRequested
 
-    implicitWidth: numericView.implicitWidth
+    implicitWidth: row.implicitWidth
     implicitHeight: numericView.implicitHeight
 
     width: implicitWidth
@@ -42,65 +44,168 @@ Item {
         }
     }
 
-    NumericView {
-        id: numericView
+    onEnabledChanged: {
+        if (!enabled) {
+            optionsPopup.close()
+        }
+    }
+
+    RowLayout {
+        id: row
 
         anchors.fill: parent
 
-        showMenu: false
-        title: qsTrc("au/uicomponents", "Speed")
-        accessibleName: qsTrc("au/uicomponents", "Playback speed") + " "
+        spacing: 1
 
-        model: speedModel
+        FlatButton {
+            id: optionsButton
 
-        onFieldDoubleClicked: {
-            root.editWholeValue()
-        }
+            Layout.fillHeight: true
 
-        ColumnLayout {
-            id: arrows
+            z: navigation.highlight ? 1 : 0
 
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: numericView.height
+            margins: 6
 
-            spacing: 1
+            navigation.name: "PlaybackSpeedOptionsButton"
+            navigation.accessible.name: qsTrc("au/uicomponents", "Playback speed options")
 
-            ArrowButton {
-                id: upButton
+            contentItem: Row {
+                spacing: 4
 
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+                StyledTextLabel {
+                    anchors.verticalCenter: parent.verticalCenter
 
-                isDown: false
-                bottomRightRadius: 0
+                    text: qsTrc("au/uicomponents", "Speed")
+                    font: ui.theme.tabBoldFont
+                    color: ui.theme.fontSecondaryColor
+                    opacity: 0.75
+                }
 
-                navigation.name: "PlaybackSpeedArrowUpButton"
-                navigation.panel: numericView.navigation.panel
-                navigation.row: numericView.navigation.row
-                navigation.column: numericView.navigationColumnEnd + 1
-                navigation.accessible.name: qsTrc("au/uicomponents", "Increase playback speed")
+                StyledIconLabel {
+                    anchors.verticalCenter: parent.verticalCenter
 
-                onClicked: function (mouse) {
-                    root.stepUpRequested()
+                    iconCode: IconCode.SMALL_ARROW_DOWN
+                    color: ui.theme.fontSecondaryColor
                 }
             }
 
-            ArrowButton {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.alignment: Qt.AlignBottom
+            backgroundItem: RoundedRectangle {
+                id: optionsButtonBackground
 
-                isDown: true
-                topRightRadius: 0
+                topLeftRadius: 3
+                bottomLeftRadius: 3
 
-                navigation.name: "PlaybackSpeedArrowDownButton"
-                navigation.panel: numericView.navigation.panel
-                navigation.row: numericView.navigation.row
-                navigation.column: upButton.navigation.column + 1
-                navigation.accessible.name: qsTrc("au/uicomponents", "Decrease playback speed")
+                color: ui.theme.backgroundQuarternaryColor
 
-                onClicked: function (mouse) {
-                    root.stepDownRequested()
+                DualFocusBorder {
+                    navigationCtrl: optionsButton.navigation
+                }
+
+                states: [
+                    State {
+                        name: "PRESSED"
+                        when: optionsButton.mouseArea.pressed
+
+                        PropertyChanges {
+                            target: optionsButtonBackground
+                            opacity: ui.theme.buttonOpacityHit
+                        }
+                    },
+                    State {
+                        name: "HOVERED"
+                        when: optionsButton.mouseArea.containsMouse && !optionsButton.mouseArea.pressed
+
+                        PropertyChanges {
+                            target: optionsButtonBackground
+                            opacity: ui.theme.buttonOpacityHover
+                        }
+                    }
+                ]
+            }
+
+            onClicked: function (mouse) {
+                if (optionsPopup.isOpened) {
+                    optionsPopup.close()
+                } else {
+                    optionsPopup.open()
+                }
+            }
+
+            PlaybackSpeedPopup {
+                id: optionsPopup
+
+                preservePitch: root.preservePitch
+
+                onPreservePitchChangeRequested: function (preserve) {
+                    root.preservePitchChangeRequested(preserve)
+                }
+            }
+        }
+
+        NumericView {
+            id: numericView
+
+            Layout.fillHeight: true
+
+            showMenu: false
+            backgroundLeftRadius: 0
+            accessibleName: qsTrc("au/uicomponents", "Playback speed") + " "
+
+            model: speedModel
+
+            navigation.panel: optionsButton.navigation.panel
+            navigation.row: optionsButton.navigation.row
+            navigation.column: optionsButton.navigation.column + 1
+
+            onFieldDoubleClicked: {
+                root.editWholeValue()
+            }
+
+            ColumnLayout {
+                id: arrows
+
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: numericView.height
+
+                spacing: 1
+
+                ArrowButton {
+                    id: upButton
+
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+
+                    isDown: false
+                    bottomRightRadius: 0
+
+                    navigation.name: "PlaybackSpeedArrowUpButton"
+                    navigation.panel: numericView.navigation.panel
+                    navigation.row: numericView.navigation.row
+                    navigation.column: numericView.navigationColumnEnd + 1
+                    navigation.accessible.name: qsTrc("au/uicomponents", "Increase playback speed")
+
+                    onClicked: function (mouse) {
+                        root.stepUpRequested()
+                    }
+                }
+
+                ArrowButton {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.alignment: Qt.AlignBottom
+
+                    isDown: true
+                    topRightRadius: 0
+
+                    navigation.name: "PlaybackSpeedArrowDownButton"
+                    navigation.panel: numericView.navigation.panel
+                    navigation.row: numericView.navigation.row
+                    navigation.column: upButton.navigation.column + 1
+                    navigation.accessible.name: qsTrc("au/uicomponents", "Decrease playback speed")
+
+                    onClicked: function (mouse) {
+                        root.stepDownRequested()
+                    }
                 }
             }
         }
@@ -110,7 +215,7 @@ Item {
         id: editorLoader
 
         anchors.left: parent.left
-        anchors.leftMargin: numericView.fieldsX
+        anchors.leftMargin: numericView.x + numericView.fieldsX
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: numericView.editableFieldsWidth
