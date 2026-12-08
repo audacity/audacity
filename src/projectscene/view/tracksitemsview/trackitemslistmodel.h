@@ -149,6 +149,7 @@ protected:
     TimelineContext* m_context = nullptr;
     trackedit::TrackId m_trackId = -1;
     QList<ViewTrackItem*> m_items;
+    QPointer<ViewTrackItem> m_focusedItem;
     QList<ViewTrackItem*> m_selectedItems;
     QMetaObject::Connection m_autoScrollConnection;
 

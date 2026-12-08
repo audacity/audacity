@@ -442,14 +442,14 @@ void TrackItemsListModel::init()
     });
 
     trackNavigationController()->focusChanged().onReceive(this, [this](const TrackFocus& focus, bool /*highlight*/) {
-        if (focus.trackId != m_trackId || !focus.isItem()) {
-            return;
+        ViewTrackItem* item = focus.trackId == m_trackId && focus.isItem() ? itemByKey(*focus.itemKey()) : nullptr;
+        if (m_focusedItem && m_focusedItem != item) {
+            m_focusedItem->setFocused(false);
         }
-
-        ViewTrackItem* item = itemByKey(*focus.itemKey());
         if (item) {
             item->setFocused(true);
         }
+        m_focusedItem = item;
     });
 
     trackNavigationController()->openContextMenuRequested().onReceive(this, [this](const TrackItemKey& key){
