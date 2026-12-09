@@ -49,6 +49,30 @@ A local Model Context Protocol server that controls the active Audacity project 
 
 4. Ensure the MCP client launches the server as the same operating-system user that runs Audacity. On Windows the client connects to `\\.\pipe\ToSrvPipe` and `\\.\pipe\FromSrvPipe`; on Linux/macOS the pipe files are `/tmp/audacity_script_pipe.{to,from}.<uid>`.
 
+### Windows setup for an AI agent
+
+For GitHub Copilot in VS Code, an agent can install and configure this server by running the PowerShell script from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\audacity_mcp\setup_agent.ps1
+```
+
+The script requires Python 3.10 or later. It installs the server into `%LOCALAPPDATA%\AudacityMCP` and adds an `audacity` stdio server entry to `%APPDATA%\Code\User\mcp.json`, preserving other configured servers. If that entry already points elsewhere, the script stops unless `-ReplaceExistingServer` is explicitly supplied; an existing config file is backed up before it is changed. To target a different MCP config file, pass `-ConfigPath 'C:\path\to\mcp.json'`.
+
+The script does not change Audacity preferences: enable `mod-script-pipe` under **Edit → Preferences → Modules** and restart Audacity. Restart VS Code after the script completes. By default, file operations remain limited to the current user's home directory; see the security notes before granting access to additional folders.
+
+### Linux and macOS setup for an AI agent
+
+For GitHub Copilot in VS Code, run the Bash script from the repository root:
+
+```sh
+bash ./scripts/audacity_mcp/setup_agent.sh
+```
+
+The script requires Python 3.10 or later. It installs the server into `~/.local/share/audacity-mcp` on Linux (or `$XDG_DATA_HOME/audacity-mcp` when set), and into `~/Library/Application Support/AudacityMCP` on macOS. It adds an `audacity` stdio server entry to VS Code's user `mcp.json`, preserving other configured servers. The default configuration path is `~/.config/Code/User/mcp.json` on Linux (or `$XDG_CONFIG_HOME/Code/User/mcp.json` when set), and `~/Library/Application Support/Code/User/mcp.json` on macOS.
+
+If an `audacity` entry already exists with a different configuration, the script stops unless `--replace-existing-server` is explicitly supplied; an existing config file is backed up before changes. Use `--install-dir PATH` or `--config PATH` to select custom locations. The script does not change Audacity preferences: enable `mod-script-pipe` under **Edit → Preferences → Modules** (on macOS, **Audacity → Preferences → Modules**) and restart Audacity. Restart VS Code after setup. By default, file operations remain limited to the current user's home directory; see the security notes before granting access to additional folders.
+
 ## Tools
 
 - `audacity_get_info`: query tracks, selection, clips, labels, menus, envelopes, or commands.
@@ -90,4 +114,4 @@ $env:AUDACITY_MCP_RUN_INTEGRATION_TESTS = "1"
 py -m unittest discover -s scripts/audacity_mcp/tests -p "test_windows_integration.py" -v
 ```
 
-The test sends the read-only `GetInfo: Type=Tracks` command through Audacity's real Windows named pipes and checks the JSON response. It is skipped unless run on Windows with `AUDACITY_MCP_RUN_INTEGRATION_TESTS=1`.
+The integration tests communicate with Audacity through its real Windows named pipes. They check the track JSON response and verify that `NewMonoTrack:` adds one track; the added track is undone after the test. They are skipped unless run on Windows with `AUDACITY_MCP_RUN_INTEGRATION_TESTS=1`.
