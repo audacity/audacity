@@ -70,10 +70,16 @@ signals:
 private:
     using Point = WaveSceneGraph::ColoredPoint;
 
+    enum class TextKind {
+        Title, BadgeText, BadgeIcon
+    };
+
     struct Title {
         QString text;
+        //! The centre of a badge icon
         double x = 0.0;
         double width = 0.0;
+        TextKind kind = TextKind::Title;
     };
 
     //! What the node is built from, in the order it is drawn

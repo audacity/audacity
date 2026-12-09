@@ -36,6 +36,12 @@ constexpr double TITLE_RIGHT_MARGIN = 8.0;
 constexpr double BUTTONS_RIGHT_MARGIN = 4.0;
 constexpr double MENU_BUTTON_SIZE = 16.0;
 constexpr double MENU_BUTTON_MIN_FREE_WIDTH = 60.0;
+constexpr double BUTTONS_SPACING = 2.0;
+//! As ClipItemPropertyButton: the icon centre, the text between its margins, the icon size
+constexpr double BADGE_ICON_CENTER = 8.0;
+constexpr double BADGE_TEXT_LEFT = 14.0;
+constexpr double BADGE_TEXT_RIGHT = 4.0;
+constexpr int BADGE_ICON_PIXEL_SIZE = 12;
 constexpr double BORDER_WIDTH = 1.0;
 constexpr double MIN_BORDERED_CLIP_WIDTH = 5.0;
 //! As ClipItem
@@ -58,6 +64,14 @@ struct Rgba {
 double alignedCenter(double size)
 {
     return static_cast<int>(size) % 2 ? (size + 1.0) / 2.0 : size / 2.0;
+}
+
+//! As the pitch button of ClipItem: semitones, and cents where there are any
+QString pitchText(int pitch)
+{
+    const int cents = std::abs(pitch % 100);
+    const QString semitones = QString::number(pitch / 100);
+    return cents > 0 ? semitones + "." + QString::number(cents).rightJustified(2, '0') : semitones;
 }
 
 Rgba toRgba(const QColor& color)
@@ -598,12 +612,40 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         m_nextNarrowBorderX = left + 2.0 * BORDER_WIDTH;
     }
 
-    // As the header of ClipItem, which is whole pixels wide
+    // As the header of ClipItem, which is whole pixels wide: from the right, the menu, the speed and the pitch buttons
     const double headerWidth = std::floor(clipWidth);
-    const bool menuButton = waveTop > 0.0 && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + m_defaultButtonSize;
-    const double buttonsLeft = left + headerWidth - BUTTONS_RIGHT_MARGIN - (menuButton ? MENU_BUTTON_SIZE : 0.0);
-    if (menuButton) {
-        m_layers.menuButtons.push_back(buttonsLeft);
+    const double buttonsRight = left + headerWidth - BUTTONS_RIGHT_MARGIN;
+    double buttonsLeft = buttonsRight;
+    const auto placeButton = [&buttonsLeft, buttonsRight](double buttonWidth) {
+        if (buttonsLeft < buttonsRight) {
+            buttonsLeft -= BUTTONS_SPACING;
+        }
+        buttonsLeft -= buttonWidth;
+        return buttonsLeft;
+    };
+    if (waveTop > 0.0 && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + m_defaultButtonSize) {
+        m_layers.menuButtons.push_back(placeButton(MENU_BUTTON_SIZE));
+    }
+    if (waveTop > 0.0 && (item.isSpeedModified() || item.isPitchModified())) {
+        const QFontMetricsF metrics(m_titleFont);
+        const QString speed = item.isSpeedModified() ? QString::number(item.speedPercentage()) + "%" : QString();
+        const QString pitch = item.isPitchModified() ? pitchText(item.pitch()) : QString();
+        const auto badgeWidth = [&metrics](const QString& text) {
+            return text.isEmpty() ? 0.0 : BADGE_TEXT_LEFT + std::ceil(metrics.horizontalAdvance(text)) + BADGE_TEXT_RIGHT;
+        };
+        const double speedWidth = badgeWidth(speed);
+        const double pitchWidth = badgeWidth(pitch);
+        const auto addBadge = [&](muse::ui::IconCode::Code icon, const QString& text, double width) {
+            const double x = placeButton(width);
+            m_layers.titles.push_back({ QString(muse::ui::iconCodeToChar(icon)), x + BADGE_ICON_CENTER, 0.0, TextKind::BadgeIcon });
+            m_layers.titles.push_back({ text, x + BADGE_TEXT_LEFT, std::ceil(metrics.horizontalAdvance(text)), TextKind::BadgeText });
+        };
+        if (!speed.isEmpty() && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + speedWidth + m_defaultButtonSize) {
+            addBadge(muse::ui::IconCode::Code::CLOCK, speed, speedWidth);
+        }
+        if (!pitch.isEmpty() && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + pitchWidth + speedWidth + m_defaultButtonSize) {
+            addBadge(item.pitch() > 0 ? muse::ui::IconCode::Code::ARROW_UP : muse::ui::IconCode::Code::ARROW_DOWN, pitch, pitchWidth);
+        }
     }
 
     const double titleX = left + item.leftVisibleMargin() + TITLE_MARGIN;
@@ -681,7 +723,7 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 
     //! NOTE A title that only moved keeps its node: nodes added or removed make the renderer build its lists again
     QSGNode* titles = root->childAtIndex(Titles);
-    if (m_shownTitleFont != m_titleFont || m_shownTitleColor != m_titleColor) {
+    if (m_shownTitleFont != m_titleFont || m_shownTitleColor != m_titleColor || m_shownMenuIconFont != m_menuIconFont) {
         while (QSGNode* last = titles->lastChild()) {
             titles->removeChildNode(last);
             delete last;
@@ -700,9 +742,17 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     const QFontMetricsF metrics(m_titleFont);
     //! NOTE As the title label of ClipItem: a line is whole pixels high, and where the free height is odd the text is a pixel lower
     const double titleY = std::ceil((m_headerHeight - std::ceil(metrics.height())) / 2.0);
+    //! NOTE The text of a button has no padding as the title has: where the free height is odd it is a pixel higher
+    const double badgeTextY = std::floor((m_headerHeight - std::ceil(metrics.height())) / 2.0);
+    QFont badgeIconFont = m_menuIconFont;
+    badgeIconFont.setPixelSize(BADGE_ICON_PIXEL_SIZE);
+    const QFontMetricsF badgeIconMetrics(badgeIconFont);
+    const double badgeIconY = std::round((m_headerHeight - badgeIconMetrics.height()) / 2.0);
     for (size_t i = 0; i < m_layers.titles.size(); ++i) {
         const Title& title = m_layers.titles[i];
-        const bool reuse = i < m_shownTitles.size() && m_shownTitles[i].text == title.text && m_shownTitles[i].width == title.width;
+        const bool icon = title.kind == TextKind::BadgeIcon;
+        const bool reuse = i < m_shownTitles.size() && m_shownTitles[i].text == title.text && m_shownTitles[i].width == title.width
+                           && m_shownTitles[i].kind == title.kind;
         QSGTransformNode* place = nullptr;
         if (reuse) {
             place = static_cast<QSGTransformNode*>(titles->childAtIndex(static_cast<int>(i)));
@@ -710,7 +760,8 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
             place = new QSGTransformNode();
             QSGTextNode* text = window()->createTextNode();
             text->setColor(m_titleColor);
-            QTextLayout layout(metrics.elidedText(title.text, Qt::ElideRight, title.width), m_titleFont);
+            QTextLayout layout(title.kind == TextKind::Title ? metrics.elidedText(title.text, Qt::ElideRight, title.width) : title.text,
+                               icon ? badgeIconFont : m_titleFont);
             layout.beginLayout();
             layout.createLine();
             layout.endLayout();
@@ -729,8 +780,10 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
             }
         }
 
+        const double x = icon ? std::round(title.x - badgeIconMetrics.horizontalAdvance(title.text) / 2.0) : title.x;
+        const double y = icon ? badgeIconY : title.kind == TextKind::BadgeText ? badgeTextY : titleY;
         QMatrix4x4 matrix;
-        matrix.translate(toDevicePixels(title.x), static_cast<float>(titleY));
+        matrix.translate(toDevicePixels(x), static_cast<float>(y));
         place->setMatrix(matrix);
     }
 

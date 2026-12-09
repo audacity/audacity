@@ -481,9 +481,8 @@ void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)
         }
     }
 
-    //! NOTE The light clip view shows neither the recording clip, nor the fades, nor a changed pitch or speed
-    item->setNeedsFullView(recording || item->fadeInDuration() > 0.0 || item->fadeOutDuration() > 0.0
-                           || item->isPitchModified() || item->isSpeedModified());
+    //! NOTE The light clip view shows neither the recording clip nor the fades
+    item->setNeedsFullView(recording || item->fadeInDuration() > 0.0 || item->fadeOutDuration() > 0.0);
 
     //! NOTE The first step is to calculate the position and width
     const double cacheTime = cacheBufferPx() / m_context->zoom();
