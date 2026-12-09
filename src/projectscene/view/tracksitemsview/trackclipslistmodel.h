@@ -36,6 +36,9 @@ class TrackClipsListModel : public TrackItemsListModel
     Q_PROPERTY(bool isContrastFocusBorderEnabled READ isContrastFocusBorderEnabled NOTIFY isContrastFocusBorderEnabledChanged FINAL)
     //! While navigating with the keyboard, the clips in view need their full ClipItems to be reachable
     Q_PROPERTY(bool keyboardNavigation READ keyboardNavigation NOTIFY keyboardNavigationChanged FINAL)
+    //! The keyboard navigation is in the clips of this track
+    Q_PROPERTY(
+        bool navigationPanelActive READ navigationPanelActive WRITE setNavigationPanelActive NOTIFY navigationPanelActiveChanged FINAL)
 
     muse::GlobalInject<projectscene::IProjectSceneConfiguration> projectSceneConfiguration;
     muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
@@ -50,6 +53,7 @@ class TrackClipsListModel : public TrackItemsListModel
     friend class TrackClipsFadeEditTests;
     friend class TrackClipsBoundaryEditTests;
     friend class TrackClipsNavigationEntryTests;
+    friend class TrackClipsClipItemWantedTests;
 
 public:
     explicit TrackClipsListModel(QObject* parent = nullptr);
@@ -89,6 +93,8 @@ public:
     bool asymmetricStereoHeightsPossible() const;
     bool isContrastFocusBorderEnabled() const;
     bool keyboardNavigation() const;
+    bool navigationPanelActive() const;
+    void setNavigationPanelActive(bool active);
 
     //! The clip under the mouse gets a full ClipItem; the others the mouse left lose theirs after a moment
     Q_INVOKABLE void requestDelegateAt(double x);
@@ -107,6 +113,7 @@ signals:
     void asymmetricStereoHeightsPossibleChanged();
     void isContrastFocusBorderEnabledChanged();
     void keyboardNavigationChanged();
+    void navigationPanelActiveChanged();
     //! The clips, or where they are, have changed
     void clipsChanged();
 
@@ -127,6 +134,7 @@ private:
     void onItemsMetricsUpdated() override;
     void updateNeighborDistances();
     void updateNavigationEntries();
+    void updateReachableByKeyboard();
     ViewTrackItem* createDragGhost(const trackedit::TrackItemKey& key) override;
     trackedit::TrackItemKeyList getSelectedItemKeys() const override;
     trackedit::ClipKeyList clipsForInteraction(const ClipKey& key) const;
@@ -146,6 +154,8 @@ private:
     muse::async::NotifyList<au::trackedit::Clip> m_allClipList;
     ClipStyles::Style m_clipStyle = ClipStyles::Style::COLORFUL;
     bool m_isStereo = false;
+    bool m_keyboardNavigation = false;
+    bool m_navigationPanelActive = false;
     trackedit::ClipKeyList m_clipsMovingWithSelection;
     double m_selectionStartTime = 0.0;
     double m_selectionEndTime = 0.0;

@@ -40,6 +40,8 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(bool delegateRequested READ delegateRequested NOTIFY delegateRequestedChanged FINAL)
     //! The view of the track can't show the clip as it looks, so it needs a full ClipItem
     Q_PROPERTY(bool needsFullView READ needsFullView NOTIFY needsFullViewChanged FINAL)
+    //! The clip needs a full ClipItem: the view of the track can't draw it, or somebody works with it
+    Q_PROPERTY(bool clipItemWanted READ clipItemWanted NOTIFY clipItemWantedChanged FINAL)
     //! A full ClipItem shows the clip, so the view of the track leaves it out
     Q_PROPERTY(bool fullViewShown READ fullViewShown WRITE setFullViewShown NOTIFY fullViewShownChanged FINAL)
     // Q_PROPERTY(QObject * envelopeModel READ envelopeModel NOTIFY envelopeModelChanged)
@@ -71,6 +73,8 @@ public:
     void setInView(bool inView);
     bool navigationEntry() const { return m_navigationEntry; }
     void setNavigationEntry(bool entry);
+    void setReachableByKeyboard(bool reachable);
+    bool clipItemWanted() const { return m_clipItemWanted; }
     double distanceToLeftNeighbor() const { return m_distanceToLeftNeighbor; }
     double distanceToRightNeighbor() const { return m_distanceToRightNeighbor; }
     void setNeighborDistances(double left, double right);
@@ -94,9 +98,12 @@ signals:
     void neighborDistancesChanged();
     void delegateRequestedChanged();
     void needsFullViewChanged();
+    void clipItemWantedChanged();
     void fullViewShownChanged();
 
 private:
+    void updateClipItemWanted();
+
     int m_groupId = -1;
     int m_pitch = 0;
     double m_speed = 1.0;
@@ -110,6 +117,8 @@ private:
     double m_selectionWidth = 0.0;
     bool m_inView = false;
     bool m_navigationEntry = false;
+    bool m_reachableByKeyboard = false;
+    bool m_clipItemWanted = false;
     double m_distanceToLeftNeighbor = -1.0;
     double m_distanceToRightNeighbor = -1.0;
     bool m_delegateRequested = false;

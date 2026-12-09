@@ -67,9 +67,17 @@ void TrackClipsListModel::onInit()
         });
     }
 
-    navigationController()->highlightChanged().onNotify(this, [this] {
+    const auto updateKeyboardNavigation = [this] {
+        const bool highlight = navigationController()->isHighlight();
+        if (m_keyboardNavigation == highlight) {
+            return;
+        }
+        m_keyboardNavigation = highlight;
+        updateReachableByKeyboard();
         emit keyboardNavigationChanged();
-    });
+    };
+    updateKeyboardNavigation();
+    navigationController()->highlightChanged().onNotify(this, updateKeyboardNavigation);
 
     selectionController()->clipsSelected().onReceive(this, [this](const ClipKeyList& keyList) {
         if (keyList.empty()) {
@@ -202,7 +210,22 @@ void TrackClipsListModel::onReload()
 
 bool TrackClipsListModel::keyboardNavigation() const
 {
-    return navigationController()->isHighlight();
+    return m_keyboardNavigation;
+}
+
+bool TrackClipsListModel::navigationPanelActive() const
+{
+    return m_navigationPanelActive;
+}
+
+void TrackClipsListModel::setNavigationPanelActive(bool active)
+{
+    if (m_navigationPanelActive == active) {
+        return;
+    }
+    m_navigationPanelActive = active;
+    updateReachableByKeyboard();
+    emit navigationPanelActiveChanged();
 }
 
 void TrackClipsListModel::requestDelegateAt(double x)
@@ -541,6 +564,7 @@ void TrackClipsListModel::onItemsMetricsUpdated()
 {
     updateNeighborDistances();
     updateNavigationEntries();
+    updateReachableByKeyboard();
     emit clipsChanged();
 }
 
@@ -574,6 +598,15 @@ void TrackClipsListModel::updateNavigationEntries()
     for (ViewTrackItem* viewItem : m_items) {
         auto* item = static_cast<TrackClipItem*>(viewItem);
         item->setNavigationEntry(item == first || item == last);
+    }
+}
+
+//! NOTE Keyboard navigation enters a track through its first or last clip in view, and then moves between the clips in view
+void TrackClipsListModel::updateReachableByKeyboard()
+{
+    for (ViewTrackItem* viewItem : m_items) {
+        auto* item = static_cast<TrackClipItem*>(viewItem);
+        item->setReachableByKeyboard(m_keyboardNavigation && item->inView() && (item->navigationEntry() || m_navigationPanelActive));
     }
 }
 

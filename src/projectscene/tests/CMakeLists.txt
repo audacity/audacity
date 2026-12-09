@@ -15,6 +15,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/trackclipsfadeedit_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/trackclipsboundaryedit_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/trackclipsnavigationentry_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/trackclipsclipitemwanted_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/trackitemsmovecontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/findguideline_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/playcursorcontroller_tests.cpp

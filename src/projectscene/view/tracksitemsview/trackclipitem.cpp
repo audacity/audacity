@@ -11,6 +11,11 @@ using namespace au::projectscene;
 TrackClipItem::TrackClipItem(QObject* parent)
     : ViewTrackItem(parent)
 {
+    for (const auto signal : { &ViewTrackItem::selectedChanged, &ViewTrackItem::focusedChanged, &ViewTrackItem::draggedChanged,
+                               &ViewTrackItem::isDragGhostChanged, &ViewTrackItem::titleEditRequestedChanged,
+                               &ViewTrackItem::movesWithSelectionChanged }) {
+        connect(this, signal, this, &TrackClipItem::updateClipItemWanted);
+    }
 }
 
 void TrackClipItem::setClip(const trackedit::Clip& clip)
@@ -101,6 +106,7 @@ void TrackClipItem::setDelegateRequested(bool requested)
     }
     m_delegateRequested = requested;
     emit delegateRequestedChanged();
+    updateClipItemWanted();
 }
 
 void TrackClipItem::setNeedsFullView(bool needsFullView)
@@ -110,6 +116,7 @@ void TrackClipItem::setNeedsFullView(bool needsFullView)
     }
     m_needsFullView = needsFullView;
     emit needsFullViewChanged();
+    updateClipItemWanted();
 }
 
 void TrackClipItem::setInView(bool inView)
@@ -128,6 +135,26 @@ void TrackClipItem::setNavigationEntry(bool entry)
     }
     m_navigationEntry = entry;
     emit navigationEntryChanged();
+}
+
+void TrackClipItem::setReachableByKeyboard(bool reachable)
+{
+    if (m_reachableByKeyboard == reachable) {
+        return;
+    }
+    m_reachableByKeyboard = reachable;
+    updateClipItemWanted();
+}
+
+void TrackClipItem::updateClipItemWanted()
+{
+    const bool wanted = m_needsFullView || m_delegateRequested || selected() || focused() || dragged() || isDragGhost()
+                        || titleEditRequested() || movesWithSelection() || m_reachableByKeyboard;
+    if (m_clipItemWanted == wanted) {
+        return;
+    }
+    m_clipItemWanted = wanted;
+    emit clipItemWantedChanged();
 }
 
 void TrackClipItem::setNeighborDistances(double left, double right)
