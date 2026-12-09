@@ -4,6 +4,8 @@
 
 #include "wavetrackitem.h"
 
+#include <cmath>
+
 #include <QMetaType>
 #include <QString>
 
@@ -127,7 +129,7 @@ float WaveTrackItem::volumeLevel() const
 
 int WaveTrackItem::pan() const
 {
-    return m_outParams.pan * PAN_SCALING_FACTOR;
+    return static_cast<int>(std::lround(m_outParams.pan * PAN_SCALING_FACTOR));
 }
 
 bool WaveTrackItem::solo() const
