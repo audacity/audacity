@@ -108,25 +108,25 @@ TEST_F(AppShortcutsScopesTests, NavigationWinsWhenProjectNotFocused)
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://navigation/left"));
 }
 
-TEST_F(AppShortcutsScopesTests, TimelineWinsOverModuleScopeWhenProjectFocused)
+TEST_F(AppShortcutsScopesTests, TimelineWinsOverProjectPageWhenProjectFocused)
 {
     setProjectFocused(true);
 
     const ShortcutList list = {
         make("TIMELINE", "command://trackedit/track-view-item-extend-left"),
-        make("PROJECTSCENE", "command://projectscene/selection-extend-left"),
+        make("PROJECT_PAGE", "command://projectscene/selection-extend-left"),
     };
 
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://trackedit/track-view-item-extend-left"));
 }
 
-TEST_F(AppShortcutsScopesTests, ModuleScopeWinsWhenProjectNotFocused)
+TEST_F(AppShortcutsScopesTests, ProjectPageWinsWhenProjectNotFocused)
 {
     setProjectFocused(false);
 
     const ShortcutList list = {
         make("TIMELINE", "command://trackedit/track-view-item-extend-left"),
-        make("PROJECTSCENE", "command://projectscene/selection-extend-left"),
+        make("PROJECT_PAGE", "command://projectscene/selection-extend-left"),
     };
 
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://projectscene/selection-extend-left"));
@@ -149,22 +149,10 @@ TEST_F(AppShortcutsScopesTests, PlaybackWinsOverNavigationTrigger)
 
     const ShortcutList list = {
         make("NAVIGATION", "command://navigation/trigger-control"),
-        make("PLAYBACK", "command://playback/toggle-play-stop"),
+        make("PROJECT_PAGE", "command://playback/toggle-play-stop"),
     };
 
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://playback/toggle-play-stop"));
-}
-
-TEST_F(AppShortcutsScopesTests, RecordWinsOverNavigationTrigger)
-{
-    setProjectFocused(true);
-
-    const ShortcutList list = {
-        make("NAVIGATION", "command://navigation/trigger-control"),
-        make("RECORD", "command://record/stop"),
-    };
-
-    EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://record/stop"));
 }
 
 TEST_F(AppShortcutsScopesTests, CommandWinsOverNoneCommandInSameScope)
@@ -222,8 +210,7 @@ TEST_F(AppShortcutsScopesTests, SpaceTriggersControlOnHomePage)
 
     const ShortcutList list = {
         make("NAVIGATION", "command://navigation/trigger-control"),
-        make("PLAYBACK", "command://playback/toggle-play-stop"),
-        make("RECORD", "command://record/stop"),
+        make("PROJECT_PAGE", "command://playback/toggle-play-stop"),
     };
 
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://navigation/trigger-control"));
@@ -234,7 +221,7 @@ TEST_F(AppShortcutsScopesTests, ProjectPageShortcutsDoNothingOnHomePage)
     setProjectPageShown(false);
     setProjectFocused(false);
 
-    for (const std::string scope : { "TRACKEDIT", "PLAYBACK", "RECORD", "PROJECTSCENE", "EFFECTS", "SPECTROGRAM", "TRACK-NAVIGATION" }) {
+    for (const std::string scope : { "PROJECT_PAGE", "EFFECTS", "MACROS" }) {
         EXPECT_FALSE(m_resolver->selectActive({ make(scope, "command://test/command") }).isValid()) << scope;
     }
 }

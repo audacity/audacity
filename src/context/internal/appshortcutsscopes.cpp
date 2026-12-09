@@ -30,28 +30,18 @@ void AppShortcutsScopes::init()
 
     //: Group heading in Preferences > Shortcuts for shortcuts that move the keyboard focus between panels and controls
     resolver->setScope({ "NAVIGATION", TranslatableString("shortcuts", "Navigation"), 1 });
-    //: Group heading in Preferences > Shortcuts for shortcuts that control playback
-    resolver->setScope({ "PLAYBACK", TranslatableString("shortcuts", "Playback"), 2, whenProjectPageShown });
-    //: Group heading in Preferences > Shortcuts for shortcuts that control recording
-    resolver->setScope({ "RECORD", TranslatableString("shortcuts", "Recording"), 2, whenProjectPageShown });
+    //: Group heading in Preferences > Shortcuts for shortcuts that work while a project is open: playback, recording, editing, view and effects
+    resolver->setScope({ "PROJECT_PAGE", TranslatableString("shortcuts", "Project page"), 2, whenProjectPageShown });
     //: Group heading in Preferences > Shortcuts for shortcuts that work only while the timeline has the keyboard focus
     resolver->setScope({ "TIMELINE", TranslatableString("shortcuts", "Timeline"), 3, when(&AppShortcutsScopes::isProjectFocused) });
     //: Group heading in Preferences > Shortcuts for shortcuts that work only while a track or a track item has the keyboard focus
     resolver->setScope({ "TRACK_NAVIGATION_SECTION", TranslatableString("shortcuts", "Track view"), 4,
                          when(&AppShortcutsScopes::isTrackViewFocused) });
 
-    //: Group heading in Preferences > Shortcuts for shortcuts that change how the project is shown
-    resolver->setScope({ "PROJECTSCENE", TranslatableString("shortcuts", "Project view"), 0, whenProjectPageShown });
-    //: Group heading in Preferences > Shortcuts for shortcuts that edit audio, clips, labels and tracks
-    resolver->setScope({ "TRACKEDIT", TranslatableString("shortcuts", "Editing"), 0, whenProjectPageShown });
-    //: Group heading in Preferences > Shortcuts for shortcuts that move the keyboard focus between tracks and track items
-    resolver->setScope({ "TRACK-NAVIGATION", TranslatableString("shortcuts", "Track navigation"), 0, whenProjectPageShown });
     //: Group heading in Preferences > Shortcuts for shortcuts that open or apply effects
     resolver->setScope({ "EFFECTS", TranslatableString("shortcuts", "Effects"), 0, whenProjectPageShown });
     //: Group heading in Preferences > Shortcuts for shortcuts that run macros (saved sequences of commands)
     resolver->setScope({ "MACROS", TranslatableString("shortcuts", "Macros"), 0, whenProjectPageShown });
-    //: Group heading in Preferences > Shortcuts for shortcuts of the spectrogram view
-    resolver->setScope({ "SPECTROGRAM", TranslatableString("shortcuts", "Spectrogram"), 0, whenProjectPageShown });
 
     //: Group heading in Preferences > Shortcuts for shortcuts that act on the whole application
     resolver->setScope({ "APP", TranslatableString("shortcuts", "App") });
