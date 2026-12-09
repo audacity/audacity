@@ -491,16 +491,14 @@ muse::Ret TrackeditActionsController::doGlobalCutAllTracksRipple()
         return make_ok();
     }
 
-    auto selectedStartTime = selectionController()->leftMostSelectedItemStartTime();
-    auto selectedEndTime = selectionController()->rightMostSelectedItemEndTime();
-
-    if (!selectedStartTime.has_value() || !selectedEndTime.has_value()) {
+    const std::vector<TimeSpan> spans = selectedItemsSpans();
+    if (spans.empty()) {
         return make_ret(Ret::Code::NotSupported);
     }
 
     trackeditInteraction()->clearClipboard();
-    const bool cut = trackeditInteraction()->cutItemDataIntoClipboard(tracks, selectedStartTime.value(), selectedEndTime.value(), true,
-                                                                      false /*isRangeSelection*/);
+    const ItemKeys items = selectionController()->selectedItems();
+    const bool cut = trackeditInteraction()->cutItemsRemovingTracksDataInSpans(items.clips, items.labels, tracks, spans);
     if (!cut) {
         return Ret(false);
     }
@@ -692,6 +690,32 @@ TrackId TrackeditActionsController::currentFocusedOrSelectedTrack() const
     return INVALID_TRACK;
 }
 
+std::vector<TimeSpan> TrackeditActionsController::selectedItemsSpans() const
+{
+    std::vector<TimeSpan> spans;
+
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return spans;
+    }
+
+    const ItemKeys items = selectionController()->selectedItems();
+    for (const ClipKey& key : items.clips) {
+        const Clip clip = prj->clip(key);
+        if (clip.isValid()) {
+            spans.emplace_back(clip.startTime, clip.endTime);
+        }
+    }
+    for (const LabelKey& key : items.labels) {
+        const Label label = prj->label(key);
+        if (label.isValid()) {
+            spans.emplace_back(label.startTime, label.endTime);
+        }
+    }
+
+    return spans;
+}
+
 muse::Ret TrackeditActionsController::doGlobalDeleteLeaveGap()
 {
     if (!selectionController()->timeSelectionIsEmpty()) {
@@ -781,11 +805,9 @@ muse::Ret TrackeditActionsController::doGlobalDeleteAllTracksRipple()
         return make_ok();
     }
 
-    auto selectedStartTime = selectionController()->leftMostSelectedItemStartTime();
-    auto selectedEndTime = selectionController()->rightMostSelectedItemEndTime();
-
-    if (selectedStartTime.has_value() && selectedEndTime.has_value()) {
-        const bool removed = trackeditInteraction()->removeTracksData(tracks, selectedStartTime.value(), selectedEndTime.value(), true);
+    const std::vector<TimeSpan> spans = selectedItemsSpans();
+    if (!spans.empty()) {
+        const bool removed = trackeditInteraction()->removeTracksDataInSpans(tracks, spans, true);
         if (!removed) {
             return Ret(false);
         }

@@ -39,3 +39,26 @@ TEST(TrackeditUtilsTests, FirstItemOnTrackReturnsTheFirstItemListedForThatTrack)
     EXPECT_EQ(utils::firstItemOnTrack(items, 2), firstLabel);
     EXPECT_FALSE(utils::firstItemOnTrack(items, 3).has_value());
 }
+
+TEST(TrackeditUtilsTests, MergedTimeSpansKeepsSpansThatAreApartInTheOrderOfTheirStarts)
+{
+    //! [GIVEN] Two spans with time between them, the later one first
+    const std::vector<TimeSpan> spans { { 5.0, 6.0 }, { 1.0, 2.0 } };
+
+    //! [THEN] Both are kept, the earlier one first
+    EXPECT_EQ(utils::mergedTimeSpans(spans), (std::vector<TimeSpan> { { 1.0, 2.0 }, { 5.0, 6.0 } }));
+}
+
+TEST(TrackeditUtilsTests, MergedTimeSpansMakesOneOfSpansThatOverlapOrTouch)
+{
+    //! [GIVEN] Spans that overlap, one that lies within another, and two that touch
+    const std::vector<TimeSpan> spans { { 1.0, 3.0 }, { 2.0, 4.0 }, { 2.5, 3.5 }, { 6.0, 7.0 }, { 7.0, 8.0 } };
+
+    //! [THEN] One span is left of each run
+    EXPECT_EQ(utils::mergedTimeSpans(spans), (std::vector<TimeSpan> { { 1.0, 4.0 }, { 6.0, 8.0 } }));
+}
+
+TEST(TrackeditUtilsTests, MergedTimeSpansIsEmptyWithoutSpans)
+{
+    EXPECT_TRUE(utils::mergedTimeSpans({}).empty());
+}

@@ -20,6 +20,8 @@ std::vector<const Clip*> clipSetDifference(const Clips& set1, const Clips& set2)
 
 TrackIdList audibleAudioTracks(const ITrackeditProject& project, const TrackIdList& trackIds);
 
+std::vector<TimeSpan> mergedTimeSpans(const std::vector<TimeSpan>& spans);
+
 template<typename Fn>
 void executeAndNotifyAboutChangedClips(ITrackeditProjectPtr prj, TrackId trackId, Fn&& fn)
 {
