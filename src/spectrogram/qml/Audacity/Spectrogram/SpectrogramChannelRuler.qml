@@ -82,7 +82,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     text: modelData.label
                     elide: Text.ElideNone
-                    color: ui.theme.extra["waveform_ruler_label_color"]
+                    color: ui.theme.extra["waveform_ruler_label_color"] ?? ui.theme.fontPrimaryColor
                 }
             }
         }
