@@ -180,6 +180,13 @@ class ClearAndPastePreservingOrNotMergingOrNotTests : public ClearAndPasteTests,
 INSTANTIATE_TEST_SUITE_P(PreserveAndMerge, ClearAndPastePreservingOrNotMergingOrNotTests,
                          ::testing::Combine(::testing::Bool(), ::testing::Bool()));
 
+//! Whether the edges are merged
+class ClearAndPasteMergingOrNotTests : public ClearAndPasteTests, public ::testing::WithParamInterface<bool>
+{
+};
+
+INSTANTIATE_TEST_SUITE_P(Merge, ClearAndPasteMergingOrNotTests, ::testing::Bool());
+
 // -- The region is inside a clip: the only splits are those that the operation makes --
 
 TEST_P(ClearAndPastePreservingOrNotTests, InsideAClip_Merging_LeavesOneClip)
@@ -439,6 +446,27 @@ TEST_F(ClearAndPasteTests, OverTheStartOfATrimmedClip_Preserving_KeepsItsTrimmed
     expectClips({ { 0.0, 0.5 }, { 0.6, 1.0 } });
     expectProcessedAudioWithin(0.6, 0.7);
     EXPECT_NEAR(track().SortedIntervalArray().back()->GetTrimLeft(), trim, TIME_TOLERANCE);
+}
+
+TEST_P(ClearAndPasteMergingOrNotTests, OverAClipBetweenTwoOthers_Preserving_KeepsTheTrimmedAudioOnBothSidesOfItsEdges)
+{
+    //! [GIVEN] three contiguous clips, made by splitting one: each has the audio of the others trimmed
+    ASSERT_NO_FATAL_FAILURE(splitAt({ 0.3, 0.6 }));
+
+    //! [WHEN] the one in the middle is replaced, preserving the splits, merging or not
+    clearAndPaste(0.3, 0.6, true /* preserve */, GetParam());
+
+    //! [THEN] every clip still has its trimmed audio, so that it can be untrimmed:
+    //! at each edge, both the clip that ends there and the one that starts there
+    expectClips({ { 0.0, 0.3 }, { 0.3, 0.6 }, { 0.6, 1.0 } });
+    expectProcessedAudioWithin(0.3, 0.6);
+    const auto clips = track().SortedIntervalArray();
+    EXPECT_NEAR(clips[0]->GetTrimLeft(), 0.0, TIME_TOLERANCE);
+    EXPECT_NEAR(clips[0]->GetTrimRight(), 0.7, TIME_TOLERANCE);
+    EXPECT_NEAR(clips[1]->GetTrimLeft(), 0.3, TIME_TOLERANCE);
+    EXPECT_NEAR(clips[1]->GetTrimRight(), 0.4, TIME_TOLERANCE);
+    EXPECT_NEAR(clips[2]->GetTrimLeft(), 0.6, TIME_TOLERANCE);
+    EXPECT_NEAR(clips[2]->GetTrimRight(), 0.0, TIME_TOLERANCE);
 }
 
 // -- The processed audio has another duration than the region --

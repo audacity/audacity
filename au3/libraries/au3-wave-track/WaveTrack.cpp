@@ -1641,14 +1641,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
                     // the clip leftwards. We don't want this in this case.
                     clip->ShiftBy(trim);
                     attachLeft(*clip, *split.right);
-                    break;
                 } else if (clip->GetPlayEndSample()
                            == track.TimeToLongSamples(at) && split.left) {
                     // Satisfy the precondition of attachRight first!
                     clip->Clear(
                         clip->GetPlayEndTime(), clip->GetSequenceEndTime());
                     attachRight(*clip, *split.left);
-                    break;
                 }
             }
         }
