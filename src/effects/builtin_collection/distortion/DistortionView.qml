@@ -102,7 +102,7 @@ BuiltinEffectBase {
             Layout.fillWidth: true
             Layout.preferredHeight: knobsRow.implicitHeight + 2 * prv.columnSpacing
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1
