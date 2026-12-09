@@ -221,9 +221,7 @@ TEST_F(AppShortcutsScopesTests, ProjectPageShortcutsDoNothingOnHomePage)
     setProjectPageShown(false);
     setProjectFocused(false);
 
-    for (const std::string scope : { "PROJECT_PAGE", "EFFECTS", "MACROS" }) {
-        EXPECT_FALSE(m_resolver->selectActive({ make(scope, "command://test/command") }).isValid()) << scope;
-    }
+    EXPECT_FALSE(m_resolver->selectActive({ make("PROJECT_PAGE", "command://test/command") }).isValid());
 }
 
 TEST_F(AppShortcutsScopesTests, ProjectAndAppShortcutsWorkOnHomePage)

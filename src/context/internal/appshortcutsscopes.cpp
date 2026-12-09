@@ -3,6 +3,8 @@
 */
 #include "appshortcutsscopes.h"
 
+#include "../shortcutscopes.h"
+
 using namespace au::context;
 using namespace muse;
 using namespace muse::shortcuts;
@@ -24,27 +26,22 @@ void AppShortcutsScopes::init()
         };
     };
 
-    const auto whenProjectPageShown = when(&AppShortcutsScopes::isProjectPageShown);
-
     IShortcutsResolver* resolver = shortcutsResolver().get();
 
     //: Group heading in Preferences > Shortcuts for shortcuts that move the keyboard focus between panels and controls
-    resolver->setScope({ "NAVIGATION", TranslatableString("shortcuts", "Navigation"), 1 });
+    resolver->setScope({ NAVIGATION_SHORTCUT_SCOPE, TranslatableString("shortcuts", "Navigation"), 1 });
     //: Group heading in Preferences > Shortcuts for shortcuts that work while a project is open: playback, recording, editing, view and effects
-    resolver->setScope({ "PROJECT_PAGE", TranslatableString("shortcuts", "Project page"), 2, whenProjectPageShown });
+    resolver->setScope({ PROJECT_PAGE_SHORTCUT_SCOPE, TranslatableString("shortcuts", "Project page"), 2,
+                         when(&AppShortcutsScopes::isProjectPageShown) });
     //: Group heading in Preferences > Shortcuts for shortcuts that work only while the timeline has the keyboard focus
-    resolver->setScope({ "TIMELINE", TranslatableString("shortcuts", "Timeline"), 3, when(&AppShortcutsScopes::isProjectFocused) });
+    resolver->setScope({ TIMELINE_SHORTCUT_SCOPE, TranslatableString("shortcuts", "Timeline"), 3,
+                         when(&AppShortcutsScopes::isProjectFocused) });
     //: Group heading in Preferences > Shortcuts for shortcuts that work only while a track or a track item has the keyboard focus
-    resolver->setScope({ "TRACK_NAVIGATION_SECTION", TranslatableString("shortcuts", "Track view"), 4,
+    resolver->setScope({ TRACK_NAVIGATION_SECTION_SHORTCUT_SCOPE, TranslatableString("shortcuts", "Track view"), 4,
                          when(&AppShortcutsScopes::isTrackViewFocused) });
 
-    //: Group heading in Preferences > Shortcuts for shortcuts that open or apply effects
-    resolver->setScope({ "EFFECTS", TranslatableString("shortcuts", "Effects"), 0, whenProjectPageShown });
-    //: Group heading in Preferences > Shortcuts for shortcuts that run macros (saved sequences of commands)
-    resolver->setScope({ "MACROS", TranslatableString("shortcuts", "Macros"), 0, whenProjectPageShown });
-
     //: Group heading in Preferences > Shortcuts for shortcuts that act on the whole application
-    resolver->setScope({ "APP", TranslatableString("shortcuts", "App") });
+    resolver->setScope({ APP_SHORTCUT_SCOPE, TranslatableString("shortcuts", "App") });
     //: Group heading in Preferences > Shortcuts for shortcuts that manage the project file
     resolver->setScope({ "PROJECT", TranslatableString("shortcuts", "Project") });
     //: Group heading in Preferences > Shortcuts for shortcuts of the cloud service
@@ -57,8 +54,6 @@ void AppShortcutsScopes::init()
     resolver->setScope({ "DOCK", TranslatableString("shortcuts", "Dock") });
     //: Group heading in Preferences > Shortcuts for shortcuts that change the workspace (the layout of panels and toolbars)
     resolver->setScope({ "WORKSPACE", TranslatableString("shortcuts", "Workspace") });
-    //: Group heading in Preferences > Shortcuts for shortcuts of extensions (add-ons that users install)
-    resolver->setScope({ "EXTENSIONS", TranslatableString("shortcuts", "Extensions") });
     //: Group heading in Preferences > Shortcuts for shortcuts that manage the shortcuts themselves
     resolver->setScope({ "SHORTCUTS", TranslatableString("shortcuts", "Shortcuts") });
     //: Group heading in Preferences > Shortcuts for shortcuts that manage application windows

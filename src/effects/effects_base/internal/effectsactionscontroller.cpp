@@ -3,6 +3,7 @@
 */
 #include "effectsactionscontroller.h"
 
+#include "context/shortcutscopes.h"
 #include "effects/effects_base/effectscommands.h"
 #include "effects/effects_base/effectstypes.h"
 #include "wx/string.h"
@@ -47,6 +48,8 @@ void EffectsActionsController::registerActions()
                 onResponse(configureEffect(request, effectId));
             }, Qt::QueuedConnection);
         }));
+        commandShortcutsRegister()->setCommandScope(makeEffectOpenCommand(effectId), au::context::PROJECT_PAGE_SHORTCUT_SCOPE);
+        commandShortcutsRegister()->setCommandScope(makeEffectApplyCommand(effectId), au::context::PROJECT_PAGE_SHORTCUT_SCOPE);
     }
 
     cd->onRequest(this, EFFECTS_REPEAT_LAST_EFFECT_COMMAND, [this]() { return repeatLastEffect(); });

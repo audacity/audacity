@@ -3,6 +3,8 @@
 */
 #include "macroscommandscontroller.h"
 
+#include "context/shortcutscopes.h"
+
 #include "../macromanagercommands.h"
 
 using namespace au::macromanager;
@@ -23,10 +25,12 @@ void MacrosCommandsController::registerHandlers()
     commandDispatcher()->unreg(this);
 
     for (const Macro& macro : repository()->macros()) {
-        commandDispatcher()->onRequest(this, makeMacroRunCommand(macro.name),
+        const Command command = makeMacroRunCommand(macro.name);
+        commandDispatcher()->onRequest(this, command,
                                        ICommandDispatcher::CallBackParamsPromiseRet([this, name = macro.name](const Params&) {
             return runMacro(name);
         }));
+        commandShortcutsRegister()->setCommandScope(command, au::context::PROJECT_PAGE_SHORTCUT_SCOPE);
     }
 
     commandShortcutsRegister()->reload();
