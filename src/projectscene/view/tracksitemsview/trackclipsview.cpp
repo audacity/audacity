@@ -524,12 +524,13 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
     if (state.graph.active()) {
         const WaveSceneGraph::Frame& frame = state.graph.frame();
         const double offset = state.graph.contentOffset();
+        const double scale = frame.scale;
         //! NOTE The columns of a window snapped out to whole cache tiles can lie outside the clip
-        const auto toX = [left, clipWidth, offset](float x) {
-            return static_cast<float>(left + std::clamp(x + offset, 0.0, clipWidth));
+        const auto toX = [left, clipWidth, offset, scale](float x) {
+            return static_cast<float>(left + std::clamp(x * scale + offset, 0.0, clipWidth));
         };
-        const auto toY = [waveTop](float y) {
-            return static_cast<float>(waveTop + y);
+        const auto toY = [waveTop, scale](float y) {
+            return static_cast<float>(waveTop + y * scale);
         };
 
         if (bordered && frame.hasSelection) {
@@ -581,7 +582,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
                                   static_cast<float>(bottom) };
         const auto appendSamples = [&](std::vector<Point>& out, const std::vector<Point>& triangles) {
             const auto place = [&](const Point& p) {
-                return Point { static_cast<float>(left + p.x + offset), toY(p.y), p.r, p.g, p.b, p.a };
+                return Point { static_cast<float>(left + p.x * scale + offset), toY(p.y), p.r, p.g, p.b, p.a };
             };
             for (size_t i = 0; i + 2 < triangles.size(); i += 3) {
                 appendClipped(out, { place(triangles[i]), place(triangles[i + 1]), place(triangles[i + 2]) }, waveBounds);
@@ -590,8 +591,9 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         appendSamples(m_layers.samples, frame.sampleTriangles);
         appendSamples(m_layers.sampleHeads, frame.sampleHeadTriangles);
 
+        const float halfLineWidth = 0.5f * frame.lineWidth;
         for (const float y : frame.zeroLineYs) {
-            appendSpan(m_layers.lines, shape, left, right, waveTop + y - 0.5, waveTop + y + 0.5, toRgba(frame.zeroLineColor));
+            appendSpan(m_layers.lines, shape, left, right, toY(y - halfLineWidth), toY(y + halfLineWidth), toRgba(frame.zeroLineColor));
         }
     }
 

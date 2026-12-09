@@ -85,6 +85,60 @@ ClipTime makeClipTime(double startTime, double endTime, double itemStartTime, do
     time.itemEndTime = itemEndTime;
     return time;
 }
+
+//! Gives a column as tall as the channel for each pixel of the window, at the zoom that it is asked for
+class FullHeightColumnsPainter : public IMinMaxRMSPainter
+{
+public:
+    std::optional<ClipData> clipData(const trackedit::ClipKey&) override { return std::nullopt; }
+    void paint(QPainter&, const trackedit::ClipKey&, const IWavePainter::Params&) override {}
+
+    bool columns(const trackedit::ClipKey&, size_t, const IWavePainter::Params&, const WaveMetrics& metrics,
+                 std::vector<WaveColumnVertex>& columns) override
+    {
+        askedZoom = metrics.zoom;
+        askedHeight = metrics.height;
+
+        columns.clear();
+        const auto pixelAt = [&metrics](double time) { return static_cast<int64_t>(std::floor(0.5 + time * metrics.zoom)); };
+        const bool hasSelection = metrics.selectionEndTime > metrics.selectionStartTime;
+        for (int64_t pixel = pixelAt(metrics.fromTime); pixel < pixelAt(metrics.toTime); ++pixel) {
+            const auto x = static_cast<float>(pixel - metrics.fromTime * metrics.zoom);
+            const auto height = static_cast<float>(metrics.height);
+            const bool selected = hasSelection && pixel >= pixelAt(metrics.selectionStartTime) && pixel < pixelAt(metrics.selectionEndTime);
+            columns.push_back(WaveColumnVertex { x, 0.0f, height, 0.0f, height, selected, false });
+        }
+        return true;
+    }
+
+    void samples(const trackedit::ClipKey&, size_t, const IWavePainter::Params&, const WaveMetrics&,
+                 std::vector<WaveSamplePoint>& samples) override
+    {
+        samples.clear();
+    }
+
+    double askedZoom = 0.0;
+    double askedHeight = 0.0;
+};
+
+//! A clip from 1 s to 3 s that is fully visible: 200 pixels wide and 100 high, in one channel
+WaveSceneGraph::Input makeInput(double devicePixelRatio)
+{
+    WaveSceneGraph::Input input;
+    input.clipKey = trackedit::ClipKey { 1, 1 };
+    input.clipData = makeClipData(1.0, 3.0);
+    input.clipTime = makeClipTime(1.0, 3.0, 1.0, 3.0);
+    input.params.zoom = ZOOM;
+    input.params.geometry.width = 200.0;
+    input.params.geometry.height = 100.0;
+    input.params.channelHeightRatio = 1.0;
+    input.metrics.zoom = ZOOM;
+    input.metrics.width = 200.0;
+    input.containerExactX = 100.0;
+    input.containerX = 100.0;
+    input.devicePixelRatio = devicePixelRatio;
+    return input;
+}
 }
 
 TEST(ProjectScene_WaveSceneGraphTests, FullyVisibleClipWindowIsExact)
@@ -447,6 +501,76 @@ TEST(ProjectScene_WaveSceneGraphTests, EachPixelShowsTheHeightOfItsOwnColumn)
         EXPECT_FALSE(stripCovers(strip, pixelCentre, 46.0f));
         EXPECT_FALSE(stripCovers(strip, pixelCentre, 54.0f));
     }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, AColumnIsADevicePixelWide)
+{
+    for (const double devicePixelRatio : { 1.0, 2.0 }) {
+        //! [GIVEN] A clip 200 pixels wide and 100 high, on a display with one or two device pixels for a pixel
+        const WaveSceneGraph::Input input = makeInput(devicePixelRatio);
+        FullHeightColumnsPainter painter;
+        WaveSceneGraph graph;
+
+        //! [WHEN] Its waveform is prepared
+        graph.prepare(input, painter);
+
+        //! [THEN] The columns are asked for at the zoom and the height in device pixels
+        EXPECT_DOUBLE_EQ(painter.askedZoom, ZOOM * devicePixelRatio);
+        EXPECT_DOUBLE_EQ(painter.askedHeight, 100.0 * devicePixelRatio);
+
+        //! [THEN] There is a column for each device pixel
+        ASSERT_TRUE(graph.active());
+        const WaveSceneGraph::Frame& frame = graph.frame();
+        EXPECT_EQ(frame.vertices.size(), static_cast<size_t>(200.0 * devicePixelRatio));
+
+        //! [THEN] In pixels, the waveform is as wide and as high as the clip, and a line a pixel thick
+        const auto strip = WaveSceneGraph::columnStrip(frame, false);
+        const auto [left, right] = xRange(strip);
+        const auto [top, bottom] = yRange(strip);
+        EXPECT_NEAR(left * frame.scale + graph.contentOffset(), 0.0, 1e-6);
+        EXPECT_NEAR(right * frame.scale + graph.contentOffset(), 200.0, 1e-6);
+        EXPECT_NEAR(top * frame.scale, 0.0, 1e-6);
+        EXPECT_NEAR(bottom * frame.scale, 100.0, 1e-6);
+        EXPECT_FLOAT_EQ(frame.lineWidth * frame.scale, 1.0f);
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, SelectionSpanIsInPixelsWhateverTheDevicePixels)
+{
+    for (const double devicePixelRatio : { 1.0, 2.0 }) {
+        //! [GIVEN] A clip 200 pixels wide whose second quarter is selected
+        WaveSceneGraph::Input input = makeInput(devicePixelRatio);
+        input.metrics.selectionStartTime = 0.5;
+        input.metrics.selectionEndTime = 1.0;
+        FullHeightColumnsPainter painter;
+        WaveSceneGraph graph;
+
+        //! [WHEN] Its waveform is prepared
+        graph.prepare(input, painter);
+
+        //! [THEN] The selected span goes from pixel 50 to pixel 100
+        const auto span = graph.selectionSpan(200.0f);
+        ASSERT_TRUE(span.has_value());
+        EXPECT_NEAR(span->first, 50.0f, 1e-4);
+        EXPECT_NEAR(span->second, 100.0f, 1e-4);
+    }
+}
+
+TEST(ProjectScene_WaveSceneGraphTests, AColumnHasAtLeastASampleAndSamplePlotsStayInPixels)
+{
+    //! [GIVEN] A clip of 44100 samples per second on a display with three device pixels for a pixel
+    WaveSceneGraph::Input input = makeInput(3.0);
+
+    //! [THEN] Zoomed out, there is a column for each device pixel
+    EXPECT_DOUBLE_EQ(WaveSceneGraph::columnsPerPixel(input), 3.0);
+
+    //! [THEN] With 2.5 samples for a pixel, there are 2.5 columns for a pixel
+    input.params.zoom = 44100.0 / 2.5;
+    EXPECT_DOUBLE_EQ(WaveSceneGraph::columnsPerPixel(input), 2.5);
+
+    //! [THEN] The plots of single samples are in pixels
+    input.plotType = IWavePainter::PlotType::Stem;
+    EXPECT_DOUBLE_EQ(WaveSceneGraph::columnsPerPixel(input), 1.0);
 }
 
 TEST(ProjectScene_WaveSceneGraphTests, ColumnStripDoesNotJoinTheChannels)

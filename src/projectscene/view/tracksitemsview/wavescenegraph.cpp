@@ -267,8 +267,43 @@ void WaveSceneGraph::invalidateNode()
     m_nodeValid = false;
 }
 
-bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
+double WaveSceneGraph::columnsPerPixel(const Input& input)
 {
+    if (input.plotType != IWavePainter::PlotType::MinMaxRMS || input.params.zoom <= 0.0) {
+        return 1.0;
+    }
+    const double samplesPerPixel = input.clipData.samplesPerSecond / input.params.zoom;
+    return std::clamp(input.devicePixelRatio, 1.0, std::max(samplesPerPixel, 1.0));
+}
+
+WaveSceneGraph::Input WaveSceneGraph::inColumnUnits(const Input& input, double columnsPerPixel)
+{
+    Input result = input;
+    result.params.zoom *= columnsPerPixel;
+    result.params.geometry.width *= columnsPerPixel;
+    result.params.geometry.height *= columnsPerPixel;
+    result.params.geometry.left *= columnsPerPixel;
+    result.metrics.zoom *= columnsPerPixel;
+    result.metrics.width *= columnsPerPixel;
+    result.metrics.height *= columnsPerPixel;
+    result.metrics.left *= columnsPerPixel;
+    result.metrics.top *= columnsPerPixel;
+    result.containerExactX *= columnsPerPixel;
+    if (result.containerX) {
+        *result.containerX *= columnsPerPixel;
+    }
+    result.devicePixelRatio /= columnsPerPixel;
+    result.cornerRadius *= static_cast<float>(columnsPerPixel);
+    return result;
+}
+
+bool WaveSceneGraph::prepare(const Input& pixelInput, IMinMaxRMSPainter& painter)
+{
+    //! NOTE: From here on a pixel is a column: on a display with more device pixels than pixels, a device pixel
+    const double columnsPerPixel = WaveSceneGraph::columnsPerPixel(pixelInput);
+    const Input input = inColumnUnits(pixelInput, columnsPerPixel);
+    m_lineWidth = static_cast<float>(std::max(1.0, std::round(columnsPerPixel)));
+
     const IWavePainter::Params& params = input.params;
     Window window = computeWindow(input.clipTime, input.clipData, params.zoom, input.containerExactX, input.dragGhost,
                                   input.recording);
@@ -334,6 +369,8 @@ bool WaveSceneGraph::prepare(const Input& input, IMinMaxRMSPainter& painter)
     } else {
         buildSampleFrame(input, metrics, window, painter);
     }
+    m_frame.scale = static_cast<float>(1.0 / columnsPerPixel);
+    m_frame.lineWidth = m_lineWidth;
     return acceptFrame(std::move(previous), prevActive, input, sig, window, complete);
 }
 
@@ -615,14 +652,14 @@ bool WaveSceneGraph::buildFrame(const Input& input, WaveMetrics waveMetrics, con
         const float lastRow = std::max(static_cast<float>(channelHeight[ch]) - 1, 0.0f);
         const bool zeroLineVisible = displayMin <= 0.0f && displayMax >= 0.0f && displayMax > displayMin;
         const float zeroRow = std::clamp(displayPixelRow(displayValueToY(0.0f, displayMin, displayMax, lastRow + 1.0f)), 0.0f, lastRow);
-        const float zeroLineY = zeroRow + ROW_CENTER;
+        const float zeroLineY = zeroRow + 0.5f * m_lineWidth;
 
         if (window.hasPlaceholder) {
             for (double pixel = window.placeholderFromPixel; pixel < window.toPixelExact; pixel += WAVEFORM_COLUMN_WIDTH) {
                 WaveColumnVertex column {};
                 column.x = static_cast<float>(pixel - window.fromPixelSnapped);
-                column.maxY = zeroLineY - 0.5f;
-                column.minY = zeroLineY + 0.5f;
+                column.maxY = zeroRow;
+                column.minY = zeroRow + m_lineWidth;
                 column.rmsMaxY = zeroLineY;
                 column.rmsMinY = zeroLineY;
                 columnData.push_back(column);
@@ -1017,6 +1054,11 @@ bool WaveSceneGraph::acceptFrame(Frame previous, bool prevActive, const Input& i
         m_frame.hasSelection = previous.hasSelection;
         m_frame.selectionLeft = previous.selectionLeft;
         m_frame.selectionRight = previous.selectionRight;
+        if (m_frame.scale != previous.scale) {
+            m_frame.height = previous.height;
+        }
+        m_frame.scale = previous.scale;
+        m_frame.lineWidth = previous.lineWidth;
         ++m_staleRetainCount;
     } else if (!m_frame.empty()) {
         m_staleRetainCount = 0;
@@ -1050,6 +1092,15 @@ bool WaveSceneGraph::acceptFrame(Frame previous, bool prevActive, const Input& i
 
 std::optional<std::pair<float, float> > WaveSceneGraph::selectionSpan(float itemWidth) const
 {
+    const auto span = frameSelectionSpan(itemWidth / m_frame.scale);
+    if (!span) {
+        return std::nullopt;
+    }
+    return std::make_pair(span->first * m_frame.scale, std::min(span->second * m_frame.scale, itemWidth));
+}
+
+std::optional<std::pair<float, float> > WaveSceneGraph::frameSelectionSpan(float frameWidth) const
+{
     if (!m_frame.hasSelection) {
         return std::nullopt;
     }
@@ -1057,20 +1108,20 @@ std::optional<std::pair<float, float> > WaveSceneGraph::selectionSpan(float item
     // The selection is in content space
     const float offset = static_cast<float>(m_contentOffset);
     const float left = std::max(m_frame.selectionLeft + offset, 0.0f);
-    const float right = std::min(m_frame.selectionRight + offset, itemWidth);
+    const float right = std::min(m_frame.selectionRight + offset, frameWidth);
     return std::make_pair(left, right);
 }
 
-void WaveSceneGraph::fillSelectionGeometry(QSGGeometry* geometry, float itemWidth) const
+void WaveSceneGraph::fillSelectionGeometry(QSGGeometry* geometry, float frameWidth) const
 {
-    const auto span = selectionSpan(itemWidth);
+    const auto span = frameSelectionSpan(frameWidth);
     if (!span) {
         geometry->allocate(0);
         return;
     }
 
     // The corners are in item space
-    fillRoundedSpan(geometry, span->first, span->second, itemWidth, m_frame.height, m_cornerRadius, m_roundTopCorners,
+    fillRoundedSpan(geometry, span->first, span->second, frameWidth, m_frame.height, m_cornerRadius, m_roundTopCorners,
                     static_cast<float>(m_contentOffset));
 }
 
@@ -1083,7 +1134,8 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
     }
 
     // Node structure (fixed order, child index matters for pointer recovery):
-    //   root (QSGNode)
+    //   scale (QSGTransformNode: units of the frame to pixels)
+    //   └── root (QSGClipNode)
     //   ├── [0] background       (flat color rect, item space)
     //   ├── [1] content          (QSGTransformNode: snap correction + sub-pixel offset)
     //   │       ├── [0] selection bg  (flat color rect, empty when no selection)
@@ -1104,7 +1156,9 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
     constexpr int IDX_SAMPLES = 3;
     constexpr int IDX_SAMPLE_HEADS = 0;
 
-    QSGNode* root = oldNode;
+    auto* scaleNode = static_cast<QSGTransformNode*>(oldNode);
+    QSGNode* root = scaleNode ? scaleNode->firstChild() : nullptr;
+    const float halfLineWidth = 0.5f * m_frame.lineWidth;
 
     // A repaint whose inputs matched the previous preparation only moves the
     // existing content: refresh the transform, track the live item width with
@@ -1128,8 +1182,8 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
             m_appliedContentOffset = m_contentOffset;
         }
 
-        const float w = itemWidth;
-        const bool widthChanged = m_appliedWidth != w;
+        const float w = itemWidth / m_frame.scale;
+        const bool widthChanged = m_appliedWidth != itemWidth;
 
         // The selection is clipped by the item's corners, which move against the content
         if ((offsetChanged || widthChanged) && m_frame.hasSelection) {
@@ -1148,22 +1202,22 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
             auto* zv = zeroLineNode->geometry()->vertexDataAsPoint2D();
             int zi = 0;
             for (float y : m_frame.zeroLineYs) {
-                zv[zi++].set(0, y - 0.5f);
-                zv[zi++].set(w, y - 0.5f);
-                zv[zi++].set(0, y + 0.5f);
-                zv[zi++].set(w, y - 0.5f);
-                zv[zi++].set(w, y + 0.5f);
-                zv[zi++].set(0, y + 0.5f);
+                zv[zi++].set(0, y - halfLineWidth);
+                zv[zi++].set(w, y - halfLineWidth);
+                zv[zi++].set(0, y + halfLineWidth);
+                zv[zi++].set(w, y - halfLineWidth);
+                zv[zi++].set(w, y + halfLineWidth);
+                zv[zi++].set(0, y + halfLineWidth);
             }
             zeroLineNode->markDirty(QSGNode::DirtyGeometry);
 
             updateClipRect(static_cast<QSGClipNode*>(root), w, m_frame.height);
-            m_appliedWidth = w;
+            m_appliedWidth = itemWidth;
         }
 
         m_nodeValid = true;
 
-        return root;
+        return scaleNode;
     }
 
     auto makeFlatNode = [](int vertexCount) {
@@ -1216,6 +1270,17 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
         auto* foreground = new QSGTransformNode();
         foreground->appendChildNode(makeColoredTrianglesNode()); // sample heads
         root->appendChildNode(foreground);               // foreground
+
+        delete scaleNode;
+        scaleNode = new QSGTransformNode();
+        scaleNode->appendChildNode(root);
+    }
+
+    {
+        QMatrix4x4 matrix;
+        matrix.scale(m_frame.scale, m_frame.scale);
+        scaleNode->setMatrix(matrix);
+        scaleNode->markDirty(QSGNode::DirtyMatrix);
     }
 
     auto* bgNode = static_cast<QSGGeometryNode*>(root->childAtIndex(IDX_BG));
@@ -1230,7 +1295,7 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
     applyContentOffset(contentNode);
     applyContentOffset(root->childAtIndex(IDX_FOREGROUND));
 
-    const float w = itemWidth;
+    const float w = itemWidth / m_frame.scale;
 
     // Background (full clip area, minus the rounded corners)
     {
@@ -1259,12 +1324,12 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
         auto* v = geo->vertexDataAsPoint2D();
         int vi = 0;
         for (float y : m_frame.zeroLineYs) {
-            v[vi++].set(0, y - 0.5f);
-            v[vi++].set(w, y - 0.5f);
-            v[vi++].set(0, y + 0.5f);
-            v[vi++].set(w, y - 0.5f);
-            v[vi++].set(w, y + 0.5f);
-            v[vi++].set(0, y + 0.5f);
+            v[vi++].set(0, y - halfLineWidth);
+            v[vi++].set(w, y - halfLineWidth);
+            v[vi++].set(0, y + halfLineWidth);
+            v[vi++].set(w, y - halfLineWidth);
+            v[vi++].set(w, y + halfLineWidth);
+            v[vi++].set(0, y + halfLineWidth);
         }
         static_cast<QSGFlatColorMaterial*>(zeroLineNode->material())->setColor(m_frame.zeroLineColor);
         zeroLineNode->markDirty(QSGNode::DirtyGeometry | QSGNode::DirtyMaterial);
@@ -1275,7 +1340,7 @@ QSGNode* WaveSceneGraph::updatePaintNode(QSGNode* oldNode, float itemWidth)
     m_dirty = false;
     m_nodeValid = true;
     m_appliedContentOffset = m_contentOffset;
-    m_appliedWidth = w;
+    m_appliedWidth = itemWidth;
 
-    return root;
+    return scaleNode;
 }

@@ -69,6 +69,11 @@ public:
         size_t channelSplitIndex = 0;
         std::vector<float> zeroLineYs;
         float height = 0.0f;
+        //! The frame is in units of its own: this many pixels each. Columns are a unit wide, so that
+        //! on a display with more device pixels than pixels there can be a column for each device pixel
+        float scale = 1.0f;
+        //! How thick a line of one pixel is, in units of the frame
+        float lineWidth = 1.0f;
         bool showRMS = false;
         bool hasSelection = false;
         float selectionLeft = 0.0f;
@@ -166,7 +171,8 @@ public:
 
     bool active() const;
     const Frame& frame() const { return m_frame; }
-    double contentOffset() const { return m_contentOffset; }
+    //! In pixels
+    double contentOffset() const { return m_contentOffset * m_frame.scale; }
     bool hasNode() const;
     bool nodeUpToDate(float itemWidth) const;
     //! The selected span as drawn, in item space
@@ -175,6 +181,10 @@ public:
 
     QSGNode* updatePaintNode(QSGNode* oldNode, float itemWidth);
 
+    //! How many columns a pixel is drawn with: one for each device pixel, as long as each has a sample of its own
+    static double columnsPerPixel(const Input& input);
+    //! The input in units of one column
+    static Input inColumnUnits(const Input& input, double columnsPerPixel);
     static double columnsContentOffset(const Window& window, double itemStartTime, double zoom, double devicePixelRatio);
     static Window computeWindow(const ClipTime& clipTime, const IMinMaxRMSPainter::ClipData& clipData, double zoom, double containerExactX,
                                 bool dragGhost, bool recording);
@@ -224,7 +234,9 @@ private:
     void buildSampleFrame(const Input& input, WaveMetrics waveMetrics, const Window& window, IMinMaxRMSPainter& painter);
     //! Keeps the previous frame if the new one came out empty mid-gesture; returns whether to retry
     bool acceptFrame(Frame previous, bool prevActive, const Input& input, const InputSignature& sig, const Window& window, bool complete);
-    void fillSelectionGeometry(QSGGeometry* geometry, float itemWidth) const;
+    //! The selected span as drawn, in units of the frame
+    std::optional<std::pair<float, float> > frameSelectionSpan(float frameWidth) const;
+    void fillSelectionGeometry(QSGGeometry* geometry, float frameWidth) const;
 
     Frame m_frame;
     bool m_active = false;
@@ -236,6 +248,7 @@ private:
     double m_contentOffset = 0.0;
     float m_cornerRadius = 0.0f;
     bool m_roundTopCorners = false;
+    float m_lineWidth = 1.0f;
 
     //! What the current node shows. A preparation that would not change it skips the node update.
     bool m_nodeValid = false;
