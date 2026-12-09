@@ -5,9 +5,6 @@
 
 #include "global/translation.h"
 
-#include <QPainter>
-#include <QPainterPath>
-#include <QQuickPaintedItem>
 #include <QTimer>
 
 #include <algorithm>
@@ -48,41 +45,11 @@ static const float SAMPLE_HEAD_CLIP_SELECTED_ALPHA = 0.8;
 static const float SAMPLE_HEAD_DATA_SELECTED_ALPHA = 0.9;
 static const float SAMPLE_STALK_DEFAULT_ALPHA = 0.4;
 static const float SAMPLE_STALK_CLIP_SELECTED_ALPHA = 0.6;
-static const float SAMPLE_STALK_DATA_SELECTED_ALPHA = 0.7;
-
-// ============================================================
-// PaintedFallback — internal QQuickPaintedItem child for
-// QPainter-based rendering, while the scene graph has nothing
-// to draw or the old renderer is switched on
-// ============================================================
-class WaveView::PaintedFallback : public QQuickPaintedItem
-{
-public:
-    explicit PaintedFallback(WaveView* owner)
-        : QQuickPaintedItem(owner)
-        , m_owner(owner)
-    {
-    }
-
-    void paint(QPainter* painter) override
-    {
-        m_owner->paintFallback(painter);
-    }
-
-private:
-    WaveView* m_owner = nullptr;
-};
 
 WaveView::WaveView(QQuickItem* parent)
     : QQuickItem(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
     setFlag(QQuickItem::ItemHasContents, true);
-
-    //! NOTE: The fallback starts hidden and is sized/recolored only while in
-    //! use (see updatePolish): resizing or recoloring it while hidden queues
-    //! texture repaints that Qt then runs alongside the scene graph content.
-    m_fallback = new PaintedFallback(this);
-    m_fallback->setVisible(false);
 
     //! NOTE: Push history state after edit is completed to avoid multiple unecessary calls.
     connect(this, &WaveView::isIsolationModeChanged, [this]() {
@@ -139,9 +106,6 @@ bool WaveView::releaseIfOffscreen()
     if (m_sceneGraph.hasNode()) {
         update();
     }
-    if (m_fallback && m_fallback->isVisible()) {
-        m_fallback->setVisible(false);
-    }
     return true;
 }
 
@@ -167,28 +131,9 @@ void WaveView::updatePolish()
     prepareSceneGraphData();
     updateDrawnSelection();
 
-    if (m_sceneGraph.active()) {
-        // Scene graph path — hide fallback, trigger updatePaintNode
-        if (m_fallback->isVisible()) {
-            m_fallback->setVisible(false);
-        }
-
-        if (!m_sceneGraph.nodeUpToDate(static_cast<float>(width()))) {
-            update();
-        }
-    } else {
-        // Fallback QPainter path — show fallback, trigger its paint()
-        m_fallback->setSize(QSizeF(width(), height()));
-        m_fallback->setFillColor(backgroundColor());
-        if (!m_fallback->isVisible()) {
-            m_fallback->setVisible(true);
-        }
-        m_fallback->update();
-
-        // The scene graph node would otherwise stay on screen alongside the fallback
-        if (m_sceneGraph.hasNode()) {
-            update();
-        }
+    // A graph with nothing to draw takes its node away
+    if (m_sceneGraph.active() ? !m_sceneGraph.nodeUpToDate(static_cast<float>(width())) : m_sceneGraph.hasNode()) {
+        update();
     }
 }
 
@@ -198,7 +143,7 @@ void WaveView::geometryChange(const QRectF& newGeometry, const QRectF& oldGeomet
 
     // A view laid out after its properties were set (or resized later) must
     // re-prepare: a preparation that ran at zero height yields no vertices and
-    // would leave the view stuck on the fallback renderer.
+    // would leave the view empty.
     if (newGeometry.size() != oldGeometry.size()) {
         scheduleRepaint();
     }
@@ -272,22 +217,19 @@ void WaveView::applyColorfulStyle(IWavePainter::Params& params,
                                   bool selected)
 {
     float normalBgAlpha = 0.8;
+    QColor blankBrush;
     if (selected) {
-        params.style.blankBrush = clipSelectedColor;
+        blankBrush = clipSelectedColor;
         params.style.normalBackground = clipSelectedColor;
         params.style.selectedBackground = clipSelectedColor;
-        params.style.envelopeBackground = clipSelectedColor;
-        params.style.selectedEnvelopeBackground = clipSelectedColor;
     } else {
-        params.style.blankBrush = muse::blendQColors(BACKGROUND_COLOR, clipColor, 0.9);
+        blankBrush = muse::blendQColors(BACKGROUND_COLOR, clipColor, 0.9);
         params.style.normalBackground = muse::blendQColors(BACKGROUND_COLOR, clipColor, normalBgAlpha);
         params.style.selectedBackground = clipSelectedColor;
-        params.style.envelopeBackground = muse::blendQColors(BACKGROUND_COLOR, clipColor, normalBgAlpha);
-        params.style.selectedEnvelopeBackground = clipSelectedColor;
     }
 
-    params.style.samplePen = muse::blendQColors(params.style.blankBrush, SAMPLES_BASE_COLOR, 0.8);
-    params.style.selectedSamplePen = muse::blendQColors(params.style.blankBrush,
+    params.style.samplePen = muse::blendQColors(blankBrush, SAMPLES_BASE_COLOR, 0.8);
+    params.style.selectedSamplePen = muse::blendQColors(blankBrush,
                                                         selected ? SAMPLES_HIGHLIGHT_COLOR : SAMPLES_BASE_COLOR,
                                                         0.75);
     params.style.rmsPen = muse::blendQColors(params.style.samplePen, RMS_BASE_COLOR, 0.25);
@@ -304,20 +246,13 @@ void WaveView::applyColorfulStyle(IWavePainter::Params& params,
     if (!selected) {
         params.style.sampleHeadSelection = muse::blendQColors(params.style.samplePen, SAMPLE_HEAD_COLOR,
                                                               SAMPLE_HEAD_DATA_SELECTED_ALPHA);
-        params.style.sampleStalkSelection
-            = muse::blendQColors(params.style.samplePen, SAMPLE_STALK_COLOR, SAMPLE_STALK_DATA_SELECTED_ALPHA);
     }
 }
 
 void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected)
 {
-    params.style.blankBrush = selected ? CLASSIC_BACKGROUND_SELECTED_COLOR : CLASSIC_BACKGROUND_COLOR;
-    params.style.normalBackground = params.style.blankBrush;
+    params.style.normalBackground = selected ? CLASSIC_BACKGROUND_SELECTED_COLOR : CLASSIC_BACKGROUND_COLOR;
     params.style.selectedBackground = selected ? timeSelectionColor(CLASSIC_BACKGROUND_SELECTED_COLOR) : CLASSIC_BACKGROUND_SELECTED_COLOR;
-
-    params.style.envelopeBackground = params.style.blankBrush;
-    params.style.selectedEnvelopeBackground
-        = selected ? timeSelectionColor(CLASSIC_BACKGROUND_SELECTED_COLOR) : CLASSIC_BACKGROUND_SELECTED_COLOR;
 
     QColor baseSampleColor = selected ? CLASSIC_SAMPLES_BASE_SELECTED_COLOR : CLASSIC_SAMPLES_BASE_COLOR;
     params.style.samplePen = baseSampleColor;
@@ -331,69 +266,6 @@ void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected)
 
     if (!selected) {
         params.style.sampleHeadSelection = baseSampleColor;
-        params.style.sampleStalkSelection = baseSampleColor;
-    }
-}
-
-void WaveView::paintFallback(QPainter* painter)
-{
-    if (m_cornerRadius > 0.0) {
-        // The same rounded corners as the scene graph path; extending the rect
-        // above the item keeps the top corners square when a header covers them
-        const qreal radius = std::min({ m_cornerRadius, width() / 2, height() / 2 });
-        const qreal top = m_roundTopCorners ? 0.0 : -radius;
-        QPainterPath path;
-        path.addRoundedRect(QRectF(0.0, top, width(), height() - top), radius, radius);
-        painter->setClipPath(path);
-    }
-
-    IWavePainter::Params params = getWavePainterParams();
-    IWavePainter::PlotType pType = wavepainterutils::getPlotType(globalContext()->currentProject(), m_clipKey.key, params.zoom);
-
-    bool isStemPlot = pType == IWavePainter::PlotType::Stem;
-
-    setIsStemPlot(isStemPlot);
-    m_fallback->setAntialiasing(isStemPlot);
-
-    wavePainter()->paint(*painter, m_clipKey.key, params, pType);
-
-    if (globalContext()->isRecording()) {
-        paintRecordingPlaceholder(*painter, params);
-    }
-}
-
-void WaveView::paintRecordingPlaceholder(QPainter& painter, const IWavePainter::Params& params)
-{
-    trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-    if (!prj) {
-        return;
-    }
-
-    trackedit::Clip clip = prj->clip(m_clipKey.key);
-    if (!clip.isValid() || m_clipTime.itemEndTime <= clip.endTime) {
-        return;
-    }
-
-    const double x0 = std::max(0.0, (clip.endTime - m_clipTime.itemStartTime) * params.zoom);
-    const double x1 = std::min(width(), (m_clipTime.itemEndTime - m_clipTime.itemStartTime) * params.zoom);
-    if (x1 - x0 < 1.0) {
-        return;
-    }
-
-    const double bandsHeight = params.geometry.height;
-    std::vector<std::pair<double, double> > channelBands;
-    if (muse::is_equal(m_channelHeightRatio, 1.0)) {
-        channelBands.emplace_back(0.0, bandsHeight);
-    } else {
-        channelBands.emplace_back(0.0, bandsHeight * m_channelHeightRatio);
-        channelBands.emplace_back(bandsHeight * m_channelHeightRatio, bandsHeight * (1.0 - m_channelHeightRatio));
-    }
-
-    for (const auto& [top, bandHeight] : channelBands) {
-        const double centerY = top + bandHeight / 2.0;
-
-        painter.setPen(params.style.samplePen);
-        painter.drawLine(QPointF(x0, centerY), QPointF(x1, centerY));
     }
 }
 
@@ -528,21 +400,6 @@ void WaveView::setClipSelected(bool newClipSelected)
     emit clipSelectedChanged();
 
     scheduleRepaint();
-}
-
-QColor WaveView::backgroundColor() const
-{
-    if (!m_context) {
-        return QColor();
-    }
-
-    const IWavePainter::Params params = getWavePainterParams();
-
-    const bool endWithinSelection = m_clipTime.selectionStartTime < m_clipTime.selectionEndTime
-                                    && m_clipTime.selectionStartTime <= m_clipTime.endTime
-                                    && m_clipTime.selectionEndTime >= m_clipTime.endTime;
-
-    return endWithinSelection ? params.style.selectedBackground : params.style.normalBackground;
 }
 
 ClipTime WaveView::clipTime() const

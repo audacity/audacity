@@ -91,7 +91,6 @@ class FullHeightColumnsPainter : public IMinMaxRMSPainter
 {
 public:
     std::optional<ClipData> clipData(const trackedit::ClipKey&) override { return std::nullopt; }
-    void paint(QPainter&, const trackedit::ClipKey&, const IWavePainter::Params&) override {}
 
     bool columns(const trackedit::ClipKey&, size_t, const IWavePainter::Params&, const WaveMetrics& metrics,
                  std::vector<WaveColumnVertex>& columns) override

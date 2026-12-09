@@ -1,13 +1,12 @@
 #pragma once
 
-#include <QPainter>
+#include <atomic>
 #include <memory>
 #include <vector>
 
 #include "au3-wave-track/WaveClip.h"
 #include "au3-wave-track-paint/waveform/WavePaintParameters.h"
 #include "au3-wave-track-paint/waveform/WaveDataCache.h"
-#include "au3-wave-track-paint/waveform/WaveBitmapCache.h"
 
 #include "au3wrap/au3types.h"
 #include "WaveMetrics.h"
@@ -23,9 +22,8 @@ public:
     static WaveformPainter& Get(const au::au3::Au3WaveClip& cache);
 
     WaveformPainter& EnsureClip(const au::au3::Au3WaveClip& clip);
-    void Draw(size_t channelIndex, QPainter& painter, const WavePaintParameters& params, const au::projectscene::WaveMetrics& metrics);
 
-    //! Build vertex-ready column data from the WaveDataCache directly (bypassing bitmap cache).
+    //! Build vertex-ready column data from the WaveDataCache.
     //! columns is cleared first; reusing it between calls keeps its capacity.
     //! Returns false when any cache element is still being computed: the caller
     //! should request the data again later and repaint.
@@ -47,7 +45,6 @@ private:
     struct ChannelCaches final
     {
         std::shared_ptr<WaveDataCache> DataCache;
-        std::unique_ptr<WaveBitmapCache> BitmapCache;
     };
 
     std::vector<ChannelCaches> mChannelCaches;

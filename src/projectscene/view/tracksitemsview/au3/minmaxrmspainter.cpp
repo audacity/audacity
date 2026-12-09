@@ -9,18 +9,12 @@
 #include "au3-utility/MemoryX.h"
 #include "au3-wave-track-paint/GraphicsDataCache.h"
 #include "au3wrap/internal/domaccessor.h"
-#include "wavepainterutils.h"
 #include "WaveformPainter.h"
 #include "../wavedisplaybounds.h"
 
 using namespace au::au3;
 
 namespace {
-graphics::Color ColorFromQColor(const QColor& color)
-{
-    return graphics::Color(color.red(), color.green(), color.blue(), color.alpha());
-}
-
 constexpr uint64_t fingerprintSeed = 14695981039346656037ull;
 
 void mixIntoFingerprint(uint64_t& hash, double value)
@@ -202,63 +196,6 @@ void MinMaxRMSPainter::samples(const trackedit::ClipKey& clipKey, size_t channel
         point.y = std::clamp(displayValueToY(value, displayMin, displayMax, height), -1.0f, height);
 
         samples.push_back(point);
-    }
-}
-
-void MinMaxRMSPainter::paint(QPainter& painter, const trackedit::ClipKey& clipKey, const IWavePainter::Params& params)
-{
-    const std::shared_ptr<WaveClip> waveClip = findClip(clipKey);
-    if (!waveClip) {
-        return;
-    }
-
-    const float dbRange = std::abs(params.dbRange);
-    const bool dB = !params.isLinear;
-
-    const std::vector<double> channelHeight {
-        params.geometry.height * params.channelHeightRatio,
-        params.geometry.height * (1 - params.channelHeightRatio),
-    };
-
-    const auto [zoomMin, zoomMax] = waveDisplayBounds(params);
-
-    auto& waveformPainter = WaveformPainter::Get(*waveClip);
-    WavePaintParameters paintParameters;
-
-    auto metrics = wavepainterutils::getWaveMetrics(globalContext()->currentProject(), clipKey, params);
-
-    for (size_t index = 0; index < waveClip->NChannels(); index++) {
-        metrics.height = channelHeight[index];
-        paintParameters
-        .SetDisplayParameters(
-            metrics.height, zoomMin, zoomMax, params.showClipping)
-        .SetDBParameters(dbRange, dB)
-        .SetBlankColor(ColorFromQColor(params.style.blankBrush))
-        .SetSampleColors(
-            ColorFromQColor(params.style.samplePen),
-            ColorFromQColor(params.style.selectedSamplePen))
-        .SetShowRMS(params.showRMS)
-        .SetRMSColors(
-            ColorFromQColor(params.style.rmsPen),
-            ColorFromQColor(params.style.rmsSelectedPen))
-        .SetBackgroundColors(
-            ColorFromQColor(params.style.normalBackground),
-            ColorFromQColor(params.style.selectedBackground))
-        .SetClippingColors(
-            ColorFromQColor(params.style.clippedPen),
-            ColorFromQColor(params.style.clippedPen))
-        .SetEnvelopeColors(
-            ColorFromQColor(params.style.envelopeBackground),
-            ColorFromQColor(params.style.selectedEnvelopeBackground))
-        .SetEnvelope(waveClip->GetEnvelope());
-
-        au::projectscene::WaveMetrics _metrics = metrics;
-        _metrics.fromTime += waveClip->GetTrimLeft();
-        _metrics.toTime += waveClip->GetTrimLeft();
-
-        metrics.top += static_cast<int>(metrics.height);
-
-        waveformPainter.Draw(index, painter, paintParameters, _metrics);
     }
 }
 }

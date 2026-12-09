@@ -59,10 +59,7 @@
 #include "view/tracksitemsview/splittoolcontroller.h"
 #include "view/tracksitemsview/pitchandspeedchangemodel.h"
 #include "view/tracksitemsview/clipfadeseditmodel.h"
-#include "view/tracksitemsview/wavepainterproxy.h"
-#include "view/tracksitemsview/au3/connectingdotspainter.h"
 #include "view/tracksitemsview/au3/minmaxrmspainter.h"
-#include "view/tracksitemsview/au3/samplespainter.h"
 #include "view/tracksitemsview/mousehelper.h"
 #include "view/tracksitemsview/dropcontroller.h"
 #include "view/tracksitemsview/labeleditor/labelstableviewmodel.h"
@@ -257,10 +254,7 @@ void ProjectSceneContext::registerExports()
     ioc()->registerExport<IProjectSceneActionsController>(mname, m_projectSceneActionsController);
     ioc()->registerExport<IProjectSceneUiState>(mname, m_uiState);
     ioc()->registerExport<IRealtimeEffectPanelTrackSelection>(mname, m_realtimeEffectPanelTrackSelection);
-    ioc()->registerExport<IWavePainter>(mname, std::make_shared<WavePainterProxy>(iocContext()));
-    ioc()->registerExport<IConnectingDotsPainter>(mname, std::make_shared<ConnectingDotsPainter>(iocContext()));
     ioc()->registerExport<IMinMaxRMSPainter>(mname, std::make_shared<MinMaxRMSPainter>(iocContext()));
-    ioc()->registerExport<ISamplesPainter>(mname, std::make_shared<SamplesPainter>(iocContext()));
 }
 
 void ProjectSceneContext::resolveImports()

@@ -57,7 +57,6 @@ class WaveView : public QQuickItem, public muse::async::Asyncable, public muse::
     muse::GlobalInject<IProjectSceneConfiguration> configuration;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
-    muse::ContextInject<au::projectscene::IWavePainter> wavePainter{ this };
     muse::ContextInject<IMinMaxRMSPainter> minMaxRMSPainter{ this };
     muse::ContextInject<au::trackedit::IProjectHistory> projectHistory{ this };
 
@@ -75,7 +74,6 @@ public:
     void setClipSelectedColor(const QColor& newClipSelectedColor);
     bool clipSelected() const;
     void setClipSelected(bool newClipSelected);
-    QColor backgroundColor() const;
     double startTime() const { return m_clipTime.startTime; }
     double endTime()   const { return m_clipTime.endTime; }
     double itemStartTime() const { return m_clipTime.itemStartTime; }
@@ -120,8 +118,6 @@ public:
     //! Called from QML instead of update() to repaint the waveform
     Q_INVOKABLE void scheduleRepaint();
 
-    void paintFallback(QPainter* painter);
-
     static void applyColorfulStyle(IWavePainter::Params& params, const QColor& clipColor, const QColor& clipSelectedColor, bool selected);
     static void applyClassicStyle(IWavePainter::Params& params, bool selected);
 
@@ -151,7 +147,6 @@ private:
     void prepareSceneGraphData();
     void storePreparedData();
     void setPlotType(IWavePainter::PlotType plotType);
-    void paintRecordingPlaceholder(QPainter& painter, const IWavePainter::Params& params);
     void geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;
     void itemChange(ItemChange change, const ItemChangeData& value) override;
     void updatePolish() override;
@@ -188,10 +183,6 @@ private:
 
     std::optional<int> m_currentChannel;
     std::optional<QPoint> m_lastClickedPoint;
-
-    //! Draws with QPainter while the scene graph has nothing to draw
-    class PaintedFallback;
-    PaintedFallback* m_fallback = nullptr;
 
     WaveSceneGraph m_sceneGraph;
     bool m_retryPending = false;
