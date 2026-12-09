@@ -82,6 +82,11 @@ public:
         make("NAVIGATION", "command://navigation/trigger-control"),
         make("TRACK_NAVIGATION_SECTION", "command://track-navigation/range-selection"),
     };
+
+    const ShortcutList m_shiftLeft = {
+        make("TRACK_NAVIGATION_SECTION", "command://trackedit/track-view-item-extend-left"),
+        make("PROJECT_PAGE", "command://projectscene/selection-extend-left"),
+    };
 };
 
 TEST_F(AppShortcutsScopesTests, TimelineWinsOverNavigationWhenProjectFocused)
@@ -108,28 +113,28 @@ TEST_F(AppShortcutsScopesTests, NavigationWinsWhenProjectNotFocused)
     EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://navigation/left"));
 }
 
-TEST_F(AppShortcutsScopesTests, TimelineWinsOverProjectPageWhenProjectFocused)
+TEST_F(AppShortcutsScopesTests, TrackViewWinsOverProjectPageWhenTrackViewFocused)
 {
     setProjectFocused(true);
+    setActiveSection("TrackViewSection");
 
-    const ShortcutList list = {
-        make("TIMELINE", "command://trackedit/track-view-item-extend-left"),
-        make("PROJECT_PAGE", "command://projectscene/selection-extend-left"),
-    };
-
-    EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://trackedit/track-view-item-extend-left"));
+    EXPECT_EQ(m_resolver->selectActive(m_shiftLeft).command, rcommand::Command("command://trackedit/track-view-item-extend-left"));
 }
 
-TEST_F(AppShortcutsScopesTests, ProjectPageWinsWhenProjectNotFocused)
+TEST_F(AppShortcutsScopesTests, ProjectPageWinsOverTrackViewWhenTimelineRulerFocused)
+{
+    setProjectFocused(true);
+    setActiveSection("TimelineSection");
+
+    EXPECT_EQ(m_resolver->selectActive(m_shiftLeft).command, rcommand::Command("command://projectscene/selection-extend-left"));
+}
+
+TEST_F(AppShortcutsScopesTests, ProjectPageWinsOverTrackViewWhenProjectNotFocused)
 {
     setProjectFocused(false);
+    setActiveSection("TrackViewSection");
 
-    const ShortcutList list = {
-        make("TIMELINE", "command://trackedit/track-view-item-extend-left"),
-        make("PROJECT_PAGE", "command://projectscene/selection-extend-left"),
-    };
-
-    EXPECT_EQ(m_resolver->selectActive(list).command, rcommand::Command("command://projectscene/selection-extend-left"));
+    EXPECT_EQ(m_resolver->selectActive(m_shiftLeft).command, rcommand::Command("command://projectscene/selection-extend-left"));
 }
 
 TEST_F(AppShortcutsScopesTests, NoActiveShortcutWhenOnlyTimelineAndProjectNotFocused)
@@ -137,7 +142,7 @@ TEST_F(AppShortcutsScopesTests, NoActiveShortcutWhenOnlyTimelineAndProjectNotFoc
     setProjectFocused(false);
 
     const ShortcutList list = {
-        make("TIMELINE", "command://projectscene/toggle-split-tool"),
+        make("TIMELINE", "command://playback/rewind-start"),
     };
 
     EXPECT_FALSE(m_resolver->selectActive(list).isValid());
@@ -224,12 +229,12 @@ TEST_F(AppShortcutsScopesTests, ProjectPageShortcutsDoNothingOnHomePage)
     EXPECT_FALSE(m_resolver->selectActive({ make("PROJECT_PAGE", "command://test/command") }).isValid());
 }
 
-TEST_F(AppShortcutsScopesTests, ProjectAndAppShortcutsWorkOnHomePage)
+TEST_F(AppShortcutsScopesTests, AppShortcutsWorkOnHomePage)
 {
     setProjectPageShown(false);
     setProjectFocused(false);
 
-    EXPECT_EQ(m_resolver->selectActive({ make("PROJECT", "command://project/new") }).command, rcommand::Command("command://project/new"));
+    EXPECT_EQ(m_resolver->selectActive({ make("APP", "command://project/new") }).command, rcommand::Command("command://project/new"));
     EXPECT_EQ(m_resolver->selectActive({ make("APP", "command://app/preferences") }).command,
               rcommand::Command("command://app/preferences"));
 }

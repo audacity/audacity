@@ -22,7 +22,16 @@
         "scope": "APP",
         "shortcuts": [
             { "command": "command://app/quit", "sequences": ["Ctrl+Q"] },
-            { "command": "command://app/preferences", "sequences": ["Ctrl+P"] }
+            { "command": "command://app/preferences", "sequences": ["Ctrl+P"] },
+            { "command": "command://project/new", "sequences": ["Ctrl+N"] },
+            { "command": "command://project/open", "sequences": ["Ctrl+O"] },
+            { "command": "command://project/clear-recent", "sequences": [] },
+            { "command": "command://project/recovery", "sequences": [] },
+            { "command": "command://update/check", "sequences": [] },
+            { "command": "command://cloud/open-profile-page", "sequences": [] },
+            { "command": "command://cloud/show-tour-page", "sequences": [] },
+            { "command": "command://diagnostics/save-files", "sequences": [] },
+            { "command": "command://app/context-menu", "sequences": ["Shift+F10", "Ctrl+Shift+F10"] }
         ]
     },
     {
@@ -32,22 +41,26 @@
             { "command": "command://trackedit/cut", "sequences": ["Ctrl+X"] },
             { "command": "command://trackedit/delete", "sequences": ["Del", "Backspace"] },
             { "command": "command://trackedit/cancel", "sequences": ["Esc"] },
-            { "command": "command://track-navigation/next-panel", "sequences": ["Tab"] },
-            { "command": "command://track-navigation/prev-panel", "sequences": ["Shift+Tab"] },
-            { "command": "command://app/context-menu", "sequences": ["Shift+F10", "Ctrl+Shift+F10"] },
-            { "command": "command://track-navigation/above-item", "sequences": ["Up"] },
-            { "command": "command://track-navigation/below-item", "sequences": ["Down"] },
-            { "command": "command://track-navigation/first-track", "sequences": ["Ctrl+Home"] },
-            { "command": "command://track-navigation/last-track", "sequences": ["Ctrl+End"] },
-            { "command": "command://track-navigation/toggle-selection", "sequences": ["Ctrl+Enter", "Ctrl+Return"] },
-            { "command": "command://track-navigation/extend-track-selection-prev", "sequences": ["Shift+Up"] },
-            { "command": "command://track-navigation/extend-track-selection-next", "sequences": ["Shift+Down"] },
             { "command": "command://playback/rewind-start", "sequences": ["Home"] },
             { "command": "command://playback/rewind-end", "sequences": ["End"] },
             { "command": "command://projectscene/play-position-decrease", "sequences": ["Left"] },
             { "command": "command://projectscene/play-position-increase", "sequences": ["Right"] },
             { "command": "command://projectscene/timeline-page-left", "sequences": ["PgUp"] },
-            { "command": "command://projectscene/timeline-page-right", "sequences": ["PgDown"] },
+            { "command": "command://projectscene/timeline-page-right", "sequences": ["PgDown"] }
+        ]
+    },
+    {
+        "scope": "TRACK_NAVIGATION_SECTION",
+        "shortcuts": [
+            { "command": "command://track-navigation/replace-selection", "sequences": ["Return", "Enter"] },
+            { "command": "command://track-navigation/range-selection", "sequences": ["Shift+Return", "Shift+Enter"] },
+            { "command": "command://track-navigation/next-panel", "sequences": ["Tab"] },
+            { "command": "command://track-navigation/prev-panel", "sequences": ["Shift+Tab"] },
+            { "command": "command://track-navigation/above-item", "sequences": ["Up"] },
+            { "command": "command://track-navigation/below-item", "sequences": ["Down"] },
+            { "command": "command://track-navigation/toggle-selection", "sequences": ["Ctrl+Enter", "Ctrl+Return"] },
+            { "command": "command://track-navigation/extend-track-selection-prev", "sequences": ["Shift+Up"] },
+            { "command": "command://track-navigation/extend-track-selection-next", "sequences": ["Shift+Down"] },
             { "command": "command://trackedit/track-view-item-move-left", "sequences": ["Ctrl+Left"] },
             { "command": "command://trackedit/track-view-item-move-right", "sequences": ["Ctrl+Right"] },
             { "command": "command://trackedit/track-view-item-extend-left", "sequences": ["Shift+Left"] },
@@ -55,14 +68,9 @@
             { "command": "command://trackedit/track-view-item-reduce-left", "sequences": ["Ctrl+Shift+Left"] },
             { "command": "command://trackedit/track-view-item-reduce-right", "sequences": ["Ctrl+Shift+Right"] },
             { "command": "command://trackedit/track-view-item-move-up", "sequences": ["Ctrl+Up"] },
-            { "command": "command://trackedit/track-view-item-move-down", "sequences": ["Ctrl+Down"] }
-        ]
-    },
-    {
-        "scope": "TRACK_NAVIGATION_SECTION",
-        "shortcuts": [
-            { "command": "command://track-navigation/replace-selection", "sequences": ["Return", "Enter"] },
-            { "command": "command://track-navigation/range-selection", "sequences": ["Shift+Return", "Shift+Enter"] }
+            { "command": "command://trackedit/track-view-item-move-down", "sequences": ["Ctrl+Down"] },
+            { "command": "command://track-navigation/first-track", "sequences": ["Ctrl+Home"] },
+            { "command": "command://track-navigation/last-track", "sequences": ["Ctrl+End"] }
         ]
     },
     {
@@ -195,20 +203,27 @@
             { "command": "command://record/toggle-mic-metering", "sequences": [] },
             { "command": "command://record/toggle-input-monitoring", "sequences": [] },
             { "command": "command://record/toggle-sound-activated-recording", "sequences": [] },
-            { "command": "command://record/set-sound-activation-level", "sequences": [] }
-        ]
-    },
-    {
-        "scope": "PROJECT",
-        "shortcuts": [
-            { "command": "command://project/new", "sequences": ["Ctrl+N"] },
-            { "command": "command://project/open", "sequences": ["Ctrl+O"] },
+            { "command": "command://record/set-sound-activation-level", "sequences": [] },
+            { "command": "command://projectscene/clip-edit-fades", "sequences": [] },
+            { "command": "command://projectscene/reset-all-track-heights", "sequences": [] },
+            { "command": "command://workspace/configure", "sequences": [] },
+            { "command": "command://workspace/create", "sequences": [] },
             { "command": "command://project/save", "sequences": ["Ctrl+S"] },
             { "command": "command://project/save-as", "sequences": [] },
+            { "command": "command://project/save-to-cloud", "sequences": [] },
             { "command": "command://project/close", "sequences": ["Ctrl+W"] },
-            { "command": "command://project/export-labels", "sequences": [] },
+            { "command": "command://project/import", "sequences": ["Ctrl+Shift+I"] },
             { "command": "command://project/export-audio", "sequences": ["Ctrl+Shift+E"] },
-            { "command": "command://project/import", "sequences": ["Ctrl+Shift+I"] }
+            { "command": "command://project/export-labels", "sequences": [] },
+            { "command": "command://project/export-midi", "sequences": [] },
+            { "command": "command://project/share-audio", "sequences": [] },
+            { "command": "command://project/update-cloud-audio-preview", "sequences": [] },
+            { "command": "command://project/open-metadata-dialog", "sequences": [] },
+            { "command": "command://dock/restore-default-layout", "sequences": [] },
+            { "command": "command://app/toggle-transport-toolbar", "sequences": [] },
+            { "command": "command://app/toggle-tracks-panel", "sequences": [] },
+            { "command": "command://app/toggle-history-panel", "sequences": [] },
+            { "command": "command://app/toggle-statusbar", "sequences": [] }
         ]
     }
 ]
