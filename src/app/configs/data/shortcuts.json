@@ -168,7 +168,6 @@
             { "command": "command://projectscene/toggle-vertical-rulers", "sequences": [] },
             { "command": "command://effects/repeat-last-effect", "sequences": ["Ctrl+R"] },
             { "command": "command://effects/plugin-manager", "sequences": [] },
-            { "command": "command://effects/get-effects", "sequences": [] },
             { "command": "command://projectscene/toggle-split-tool", "sequences": ["S"] },
             { "command": "command://record/lead-in-recording", "sequences": ["Shift+D"] },
             { "command": "command://playback/rescan-devices", "sequences": [] },
