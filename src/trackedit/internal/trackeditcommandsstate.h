@@ -51,6 +51,7 @@ private:
     bool canJoin() const;
     bool canSilenceAudio() const;
     bool hasAudibleAudioTracks() const;
+    bool hasSelectedStereoTracks() const;
     void listenToTrackList();
 
     muse::rcommand::IModuleCommandsRegisterPtr m_moduleRegister;

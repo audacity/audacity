@@ -140,6 +140,7 @@ private:
     muse::Ret swapStereoChannels();
     muse::Ret splitStereoToLR();
     muse::Ret splitStereoToCenter();
+    muse::Ret mixStereoDownToMono();
     muse::Ret setCustomTrackRate();
     muse::Ret makeStereoTrack();
     muse::Ret resampleTracks();

@@ -39,6 +39,7 @@ const std::vector<Command> commandsDisabledDuringRecording {
     TRACKEDIT_TRACK_SWAP_CHANNELS_COMMAND,
     TRACKEDIT_TRACK_SPLIT_STEREO_TO_LR_COMMAND,
     TRACKEDIT_TRACK_SPLIT_STEREO_TO_CENTER_COMMAND,
+    TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND,
     TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND,
     TRACKEDIT_TRACK_MAKE_STEREO_COMMAND,
     TRACKEDIT_TRACK_RESAMPLE_COMMAND,
@@ -107,6 +108,10 @@ const std::vector<Command> mixAndRenderCommands {
     TRACKEDIT_MIX_AND_RENDER_COMMAND,
 };
 
+const std::vector<Command> stereoTracksCommands {
+    TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND,
+};
+
 const std::vector<Command> focusCommands {
     TRACKEDIT_GROUP_ITEMS_COMMAND,
     TRACKEDIT_UNGROUP_ITEMS_COMMAND,
@@ -139,6 +144,7 @@ void TrackeditCommandsState::init()
     projectHistory()->historyChanged().onReceive(this, [this](auto) {
         updateCommandStates(historyCommands);
         updateCommandStates(mixAndRenderCommands);
+        updateCommandStates(stereoTracksCommands);
 
         //! NOTE Undo/redo can recreate labels under new ids; the selection controller resyncs its keys
         //! in its own history receiver, which may run after this one. Evaluate the group commands once it has.
@@ -166,6 +172,7 @@ void TrackeditCommandsState::init()
     selectionController()->selectedTracksChanged().onReceive(this, [this](const TrackIdList&) {
         updateCommandStates(dataSelectionCommands);
         updateCommandStates(mixAndRenderCommands);
+        updateCommandStates(stereoTracksCommands);
     });
 
     selectionController()->dataSelectedStartTimeChanged().onReceive(this, [this](secs_t) {
@@ -256,6 +263,10 @@ CommandState TrackeditCommandsState::commandState(const Command& command) const
 
     if (muse::contains(mixAndRenderCommands, command)) {
         return CommandState(hasAudibleAudioTracks());
+    }
+
+    if (muse::contains(stereoTracksCommands, command)) {
+        return CommandState(hasSelectedStereoTracks());
     }
 
     return CommandState(true);
@@ -415,6 +426,22 @@ bool TrackeditCommandsState::hasAudibleAudioTracks() const
     return !utils::audibleAudioTracks(*prj, selectedTracks.empty() ? prj->trackIdList() : selectedTracks).empty();
 }
 
+bool TrackeditCommandsState::hasSelectedStereoTracks() const
+{
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return false;
+    }
+
+    for (const TrackId& trackId : selectionController()->selectedTracks()) {
+        const std::optional<Track> track = prj->track(trackId);
+        if (track && track->type == TrackType::Stereo) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void TrackeditCommandsState::listenToTrackList()
 {
     const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
@@ -424,6 +451,7 @@ void TrackeditCommandsState::listenToTrackList()
 
     const auto updateMixAndRender = [this](const Track&) {
         updateCommandStates(mixAndRenderCommands);
+        updateCommandStates(stereoTracksCommands);
     };
     prj->trackAdded().onReceive(this, updateMixAndRender, muse::async::Asyncable::Mode::SetReplace);
     prj->trackRemoved().onReceive(this, updateMixAndRender, muse::async::Asyncable::Mode::SetReplace);
