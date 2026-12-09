@@ -77,7 +77,7 @@ BuiltinEffectBase {
                 width: parent.width
                 height: detectSilenceRow.height + prv.spaceXL * 2
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
                 border.color: ui.theme.strokeColor
@@ -176,7 +176,7 @@ BuiltinEffectBase {
                 width: parent.width
                 height: actionColumn.height + prv.spaceXL * 2
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
                 border.color: ui.theme.strokeColor

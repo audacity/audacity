@@ -76,7 +76,7 @@ BuiltinEffectBase {
 
             radius: prv.cardRadius
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
 
             Row {

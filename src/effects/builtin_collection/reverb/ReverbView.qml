@@ -52,7 +52,7 @@ BuiltinEffectBase {
             Layout.preferredWidth: leftColumn.implicitWidth + 2 * prv.rowSpacing
             Layout.preferredHeight: rightColumn.height
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1

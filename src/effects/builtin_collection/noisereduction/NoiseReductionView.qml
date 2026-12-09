@@ -50,7 +50,7 @@ BuiltinEffectBase {
             spacing: 16
 
             RoundedRectangle {
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
                 radius: 4
@@ -102,7 +102,7 @@ BuiltinEffectBase {
             }
 
             RoundedRectangle {
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
                 radius: 4

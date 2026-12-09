@@ -163,7 +163,7 @@ BuiltinEffectBase {
             Layout.preferredWidth: 1
             Layout.preferredHeight: leftColumn.height
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1

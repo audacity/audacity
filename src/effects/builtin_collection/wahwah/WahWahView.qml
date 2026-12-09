@@ -56,7 +56,7 @@ BuiltinEffectBase {
             Layout.preferredWidth: mainGrid.implicitWidth + 2 * prv.rowSpacing
             Layout.preferredHeight: mainGrid.implicitHeight + 2 * prv.columnSpacing
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1

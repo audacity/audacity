@@ -88,7 +88,7 @@ DynamicsEffectBase {
         Rectangle {
             id: bottomPanel
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
             width: knobRow.width
             height: knobRow.height

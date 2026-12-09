@@ -91,7 +91,7 @@ Rectangle {
             width: parent.width
             height: parent.height
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
             border.width: prv.borderWidth
             radius: prv.borderRadius
