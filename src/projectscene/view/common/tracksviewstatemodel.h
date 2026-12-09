@@ -57,6 +57,8 @@ public:
 
     Q_INVOKABLE int trackHeight(trackedit::TrackId trackId) const;
     Q_INVOKABLE int trackVerticalPosition(trackedit::TrackId trackId) const;
+    Q_INVOKABLE int tracksHeightAbove(int trackIndex) const;
+    Q_INVOKABLE int trackIndexAtHeight(int height) const;
 
 signals:
     void tracksVerticalOffsetChanged();
