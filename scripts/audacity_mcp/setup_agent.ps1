@@ -33,6 +33,7 @@ if ($pythonVersion -lt [version]'3.10') {
 }
 
 $packagePath = (Resolve-Path -LiteralPath $PSScriptRoot).Path
+$jsoncParser = Join-Path $packagePath 'jsonc.py'
 $InstallDirectory = [System.IO.Path]::GetFullPath($InstallDirectory)
 $ConfigPath = [System.IO.Path]::GetFullPath($ConfigPath)
 $serverCommand = Join-Path $InstallDirectory 'Scripts\audacity-mcp.exe'
@@ -44,11 +45,16 @@ $existingServer = $null
 $configExists = Test-Path -LiteralPath $ConfigPath -PathType Leaf
 
 if ($configExists) {
+    $configJson = & $pythonLauncher.Source -3 $jsoncParser $ConfigPath
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not read valid JSON or JSONC from '$ConfigPath'. The file was not changed."
+    }
+
     try {
-        $config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
+        $config = $configJson | ConvertFrom-Json
     }
     catch {
-        throw "Could not read valid JSON from '$ConfigPath'. The file was not changed. $($_.Exception.Message)"
+        throw "Could not parse the JSONC configuration from '$ConfigPath'. The file was not changed. $($_.Exception.Message)"
     }
 
     if ($null -eq $config -or $config -isnot [System.Management.Automation.PSCustomObject]) {
