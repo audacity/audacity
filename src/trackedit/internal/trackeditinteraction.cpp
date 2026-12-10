@@ -48,22 +48,22 @@ bool TrackeditInteraction::tracksDataIsSilent(const std::vector<trackedit::Track
 
 bool TrackeditInteraction::changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title)
 {
-    return m_interaction->changeTrackTitle(trackId, title);
+    return ifNotRecording(&ITrackeditInteraction::changeTrackTitle, trackId, title);
 }
 
 bool TrackeditInteraction::changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle)
 {
-    return m_interaction->changeClipTitle(clipKey, newTitle);
+    return ifNotRecording(&ITrackeditInteraction::changeClipTitle, clipKey, newTitle);
 }
 
 bool TrackeditInteraction::changeClipPitch(const ClipKey& clipKey, int pitch)
 {
-    return m_interaction->changeClipPitch(clipKey, pitch);
+    return ifNotRecording(&ITrackeditInteraction::changeClipPitch, clipKey, pitch);
 }
 
 bool TrackeditInteraction::resetClipPitch(const ClipKey& clipKey)
 {
-    return m_interaction->resetClipPitch(clipKey);
+    return ifNotRecording(&ITrackeditInteraction::resetClipPitch, clipKey);
 }
 
 bool TrackeditInteraction::changeClipSpeed(const ClipKey& clipKey, double speed)
@@ -78,32 +78,32 @@ bool TrackeditInteraction::resetClipSpeed(const ClipKey& clipKey)
 
 bool TrackeditInteraction::changeClipColor(const ClipKey& clipKey, ClipColorIndex colorIndex)
 {
-    return m_interaction->changeClipColor(clipKey, colorIndex);
+    return ifNotRecording(&ITrackeditInteraction::changeClipColor, clipKey, colorIndex);
 }
 
 bool TrackeditInteraction::changeClipFadeIn(const ClipKey& clipKey, secs_t duration, bool completed)
 {
-    return m_interaction->changeClipFadeIn(clipKey, duration, completed);
+    return ifNotRecording(&ITrackeditInteraction::changeClipFadeIn, clipKey, duration, completed);
 }
 
 bool TrackeditInteraction::changeClipFadeOut(const ClipKey& clipKey, secs_t duration, bool completed)
 {
-    return m_interaction->changeClipFadeOut(clipKey, duration, completed);
+    return ifNotRecording(&ITrackeditInteraction::changeClipFadeOut, clipKey, duration, completed);
 }
 
 bool TrackeditInteraction::changeClipFadeInType(const ClipKey& clipKey, FadeType type, bool completed)
 {
-    return m_interaction->changeClipFadeInType(clipKey, type, completed);
+    return ifNotRecording(&ITrackeditInteraction::changeClipFadeInType, clipKey, type, completed);
 }
 
 bool TrackeditInteraction::changeClipFadeOutType(const ClipKey& clipKey, FadeType type, bool completed)
 {
-    return m_interaction->changeClipFadeOutType(clipKey, type, completed);
+    return ifNotRecording(&ITrackeditInteraction::changeClipFadeOutType, clipKey, type, completed);
 }
 
 bool TrackeditInteraction::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
 {
-    return m_interaction->changeTracksColor(tracksIds, colorIndex);
+    return ifNotRecording(&ITrackeditInteraction::changeTracksColor, tracksIds, colorIndex);
 }
 
 bool TrackeditInteraction::changeClipOptimizeForVoice(const ClipKey& clipKey, bool optimize)
@@ -338,12 +338,12 @@ bool TrackeditInteraction::duplicateTracks(const TrackIdList& trackIds)
 
 void TrackeditInteraction::moveTracks(const TrackIdList& trackIds, const TrackMoveDirection direction)
 {
-    return m_interaction->moveTracks(trackIds, direction);
+    return ifNotRecording(&ITrackeditInteraction::moveTracks, trackIds, direction);
 }
 
 void TrackeditInteraction::moveTracksTo(const TrackIdList& trackIds, int to)
 {
-    return m_interaction->moveTracksTo(trackIds, to);
+    return ifNotRecording(&ITrackeditInteraction::moveTracksTo, trackIds, to);
 }
 
 ClipKeyList TrackeditInteraction::clipsOnTrack(const TrackId trackId)
@@ -466,27 +466,27 @@ bool TrackeditInteraction::changeLabelTitle(const LabelKey& labelKey, const muse
 
 bool TrackeditInteraction::changeLabelLowFrequency(const LabelKey& labelKey, double frequency)
 {
-    return m_interaction->changeLabelLowFrequency(labelKey, frequency);
+    return ifNotRecording(&ITrackeditInteraction::changeLabelLowFrequency, labelKey, frequency);
 }
 
 bool TrackeditInteraction::changeLabelHighFrequency(const LabelKey& labelKey, double frequency)
 {
-    return m_interaction->changeLabelHighFrequency(labelKey, frequency);
+    return ifNotRecording(&ITrackeditInteraction::changeLabelHighFrequency, labelKey, frequency);
 }
 
 bool TrackeditInteraction::removeLabel(const LabelKey& labelKey)
 {
-    return m_interaction->removeLabel(labelKey);
+    return ifNotRecording(&ITrackeditInteraction::removeLabel, labelKey);
 }
 
 bool TrackeditInteraction::removeLabels(const LabelKeyList& labelKeys, bool moveLabels)
 {
-    return m_interaction->removeLabels(labelKeys, moveLabels);
+    return ifNotRecording(&ITrackeditInteraction::removeLabels, labelKeys, moveLabels);
 }
 
 bool TrackeditInteraction::cutLabel(const LabelKey& labelKey)
 {
-    return m_interaction->cutLabel(labelKey);
+    return ifNotRecording(&ITrackeditInteraction::cutLabel, labelKey);
 }
 
 bool TrackeditInteraction::copyLabel(const LabelKey& labelKey)
@@ -497,32 +497,32 @@ bool TrackeditInteraction::copyLabel(const LabelKey& labelKey)
 muse::RetVal<LabelKeyList> TrackeditInteraction::moveLabels(const LabelKeyList& labelKeys, secs_t timePositionOffset,
                                                             int trackPositionOffset)
 {
-    return m_interaction->moveLabels(labelKeys, timePositionOffset, trackPositionOffset);
+    return ifNotRecording(&ITrackeditInteraction::moveLabels, labelKeys, timePositionOffset, trackPositionOffset);
 }
 
 muse::RetVal<LabelKeyList> TrackeditInteraction::moveLabelsToTrack(const LabelKeyList& labelKeys, const TrackId& toTrackId, bool completed)
 {
-    return m_interaction->moveLabelsToTrack(labelKeys, toTrackId, completed);
+    return ifNotRecording(&ITrackeditInteraction::moveLabelsToTrack, labelKeys, toTrackId, completed);
 }
 
 bool TrackeditInteraction::stretchLabelLeft(const LabelKey& labelKey, secs_t newStartTime, bool completed)
 {
-    return m_interaction->stretchLabelLeft(labelKey, newStartTime, completed);
+    return ifNotRecording(&ITrackeditInteraction::stretchLabelLeft, labelKey, newStartTime, completed);
 }
 
 bool TrackeditInteraction::stretchLabelsLeft(const LabelKeyList& labelKeyList, secs_t deltaSec, bool completed)
 {
-    return m_interaction->stretchLabelsLeft(labelKeyList, deltaSec, completed);
+    return ifNotRecording(&ITrackeditInteraction::stretchLabelsLeft, labelKeyList, deltaSec, completed);
 }
 
 bool TrackeditInteraction::stretchLabelRight(const LabelKey& labelKey, secs_t newEndTime, bool completed)
 {
-    return m_interaction->stretchLabelRight(labelKey, newEndTime, completed);
+    return ifNotRecording(&ITrackeditInteraction::stretchLabelRight, labelKey, newEndTime, completed);
 }
 
 bool TrackeditInteraction::stretchLabelsRight(const LabelKeyList& labelKeyList, secs_t deltaSec, bool completed)
 {
-    return m_interaction->stretchLabelsRight(labelKeyList, deltaSec, completed);
+    return ifNotRecording(&ITrackeditInteraction::stretchLabelsRight, labelKeyList, deltaSec, completed);
 }
 
 void TrackeditInteraction::resetLabelStretchState()
@@ -553,12 +553,12 @@ int64_t TrackeditInteraction::itemGroupId(const TrackItemKey& key) const
 
 void TrackeditInteraction::groupItems(const TrackItemKeyList& keys)
 {
-    m_interaction->groupItems(keys);
+    ifNotRecording(&ITrackeditInteraction::groupItems, keys);
 }
 
 void TrackeditInteraction::ungroupItems(const TrackItemKeyList& keys)
 {
-    m_interaction->ungroupItems(keys);
+    ifNotRecording(&ITrackeditInteraction::ungroupItems, keys);
 }
 
 ItemKeys TrackeditInteraction::itemsInGroup(int64_t id) const

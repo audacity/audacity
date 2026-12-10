@@ -1,5 +1,7 @@
 #pragma once
 
+#include <type_traits>
+
 #include "itrackeditinteraction.h"
 #include "trackedit/trackediterrors.h"
 
@@ -17,6 +19,8 @@ class TrackeditInteraction : public ITrackeditInteraction, public muse::Contexta
     muse::ContextInject<au::record::IRecordController> recordController { this };
     muse::ContextInject<au::playback::IPlaybackController> playbackController { this };
     muse::ContextInject<au::trackedit::IProjectHistory> projectHistory { this };
+
+    friend class TrackeditInteractionTests;
 
 public:
     TrackeditInteraction(const muse::modularity::ContextPtr& ctx, std::unique_ptr<ITrackeditInteraction> interaction);
@@ -180,6 +184,27 @@ private:
             return retVal;
         }
         playbackController()->stop();
+
+        return (m_interaction.get()->*method)(std::forward<Args>(args)...);
+    }
+
+    template<typename Func, typename ... Args>
+    auto ifNotRecording(Func method, Args&&... args)
+    -> decltype((m_interaction.get()->*method)(std::forward<Args>(args)...))
+    {
+        using RetType = decltype((m_interaction.get()->*method)(std::forward<Args>(args)...));
+
+        if (recordController()->isRecording()) {
+            if constexpr (std::is_void_v<RetType>) {
+                return;
+            } else if constexpr (std::is_same_v<RetType, bool>) {
+                return false;
+            } else {
+                RetType retVal;
+                retVal.ret = make_ret(trackedit::Err::DisallowedDuringRecording);
+                return retVal;
+            }
+        }
 
         return (m_interaction.get()->*method)(std::forward<Args>(args)...);
     }
