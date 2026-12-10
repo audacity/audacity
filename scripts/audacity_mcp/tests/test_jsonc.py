@@ -38,6 +38,16 @@ class JsoncTests(unittest.TestCase):
 
         self.assertEqual(loads(source), {"servers": {}})
 
+    def test_preserves_error_position_after_comments(self):
+        sources = ('{"key": /* comment */ }', '{"key": // comment\n}')
+
+        for source in sources:
+            with self.subTest(source=source):
+                with self.assertRaises(json.JSONDecodeError) as error:
+                    loads(source)
+
+                self.assertEqual(error.exception.pos, source.index("}"))
+
     def test_cli_accepts_utf8_bom(self):
         script = Path(__file__).resolve().parents[1] / "jsonc.py"
         with tempfile.TemporaryDirectory() as directory:

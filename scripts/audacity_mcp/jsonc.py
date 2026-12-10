@@ -32,23 +32,27 @@ def _strip_comments(text: str) -> str:
             result.append(character)
             index += 1
         elif character == "/" and text[index : index + 2] == "//":
-            result.append(" ")
+            comment_start = index
             index += 2
             while index < len(text) and text[index] not in "\r\n":
                 index += 1
+            result.append(" " * (index - comment_start))
         elif character == "/" and text[index : index + 2] == "/*":
             comment_start = index
-            result.append(" ")
             index += 2
+            result.append("  ")
             while index < len(text) and text[index : index + 2] != "*/":
                 if text[index] in "\r\n":
                     result.append(text[index])
+                else:
+                    result.append(" ")
                 index += 1
             if index >= len(text):
                 raise json.JSONDecodeError(
                     "Unterminated block comment", text, comment_start
                 )
             index += 2
+            result.append("  ")
         else:
             result.append(character)
             index += 1
