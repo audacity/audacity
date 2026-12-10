@@ -102,4 +102,4 @@ if __name__ == "__main__":
     except (IndexError, OSError, json.JSONDecodeError) as error:
         print(f"Could not read valid JSONC: {error}", file=sys.stderr)
         raise SystemExit(1)
-    print(json.dumps(config, ensure_ascii=False))
+    print(json.dumps(config, ensure_ascii=True))

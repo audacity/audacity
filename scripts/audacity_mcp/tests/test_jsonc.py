@@ -47,6 +47,21 @@ class JsoncTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
         self.assertEqual(json.loads(result.stdout), {"servers": {}})
 
+    def test_cli_escapes_non_ascii_output(self):
+        script = Path(__file__).resolve().parents[1] / "jsonc.py"
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory) / "mcp.json"
+            config.write_text('{"label":"café"}', encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(script), str(config)],
+                capture_output=True,
+                check=False,
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
+        self.assertTrue(result.stdout.isascii())
+        self.assertEqual(json.loads(result.stdout), {"label": "café"})
+
     def test_rejects_unterminated_block_comment(self):
         with self.assertRaises(json.JSONDecodeError):
             loads('{"servers":{} /* unterminated')
