@@ -402,21 +402,6 @@ ProjectCloudExtension::GetCloudProjectPage(AudiocomTrace trace) const
     return url;
 }
 
-bool ProjectCloudExtension::IsBlockLocked(int64_t blockID) const
-{
-    // Try load the project info first based on the
-    // file path
-    const_cast<ProjectCloudExtension*>(this)->OnLoad();
-
-    const auto projectId = GetCloudProjectId();
-
-    if (projectId.empty()) {
-        return false;
-    }
-
-    return CloudProjectsDatabase::Get().IsProjectBlockLocked(projectId, blockID);
-}
-
 ProjectSyncStatus ProjectCloudExtension::GetCurrentSyncStatus() const
 {
     auto lock = std::lock_guard {
