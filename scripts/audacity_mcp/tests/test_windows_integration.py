@@ -43,10 +43,8 @@ class WindowsAudacityIntegrationTests(unittest.TestCase):
         try:
             tracks_before = self._read_tracks(client)
             response = client.send_command("NewMonoTrack:")
+            track_created = "finished: OK" in response
             tracks_after = self._read_tracks(client)
-            track_created = self._track_count(tracks_after) > self._track_count(
-                tracks_before
-            )
 
             self.assertIn("finished: OK", response)
             self.assertEqual(
