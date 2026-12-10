@@ -222,13 +222,16 @@ def audacity_select(
     if (first_track is None) != (track_count is None):
         raise ValueError("Both first_track and track_count must be provided")
 
-    fields = []
+    results = []
     if has_time:
-        fields.extend((f"Start={start_seconds}", f"End={end_seconds}"))
+        command = f"SelectTime: Start={start_seconds} End={end_seconds}"
+        results.append(_run("select_time", command))
     if has_tracks:
-        fields.extend((f"Track={first_track}", f"TrackCount={track_count}"))
-    command = "Select: " + " ".join(fields)
-    return _run("select", command)
+        command = f"Select: Track={first_track} TrackCount={track_count}"
+        results.append(_run("select_tracks", command))
+    if len(results) == 1:
+        return results[0]
+    return {"operation": "select", "results": results}
 
 
 @mcp.tool(
@@ -255,8 +258,16 @@ def audacity_export_audio(
     if start_seconds is not None and end_seconds is not None:
         if not math.isfinite(start_seconds) or not math.isfinite(end_seconds) or end_seconds <= start_seconds:
             raise ValueError("The export range must be finite and end_seconds greater than start_seconds")
-        selection = f"Select: Start={start_seconds} End={end_seconds}"
-        _run("select_export_range", selection)
+        selection = f"SelectTime: Start={start_seconds} End={end_seconds}"
+        selection_result = _run("select_export_range", selection)
+        selection_response = selection_result["audacity_response"]
+        if (
+            not isinstance(selection_response, str)
+            or "finished: OK" not in selection_response
+        ):
+            raise RuntimeError(
+                f"Audacity failed to select the export range: {selection_response!r}"
+            )
 
     command = (
         f"Export2: Filename={quote_value(str(path))} NumChannels={channels}"
