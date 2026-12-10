@@ -11,7 +11,10 @@ class PathPolicyTests(unittest.TestCase):
             root = Path(directory)
             source = root / "audio.wav"
             source.touch()
-            self.assertEqual(PathPolicy([root]).resolve(str(source), must_exist=True), source)
+            self.assertEqual(
+                PathPolicy([root]).resolve(str(source), must_exist=True),
+                source.resolve(),
+            )
 
     def test_rejects_path_outside_allowed_root(self):
         with tempfile.TemporaryDirectory() as allowed, tempfile.TemporaryDirectory() as blocked:
