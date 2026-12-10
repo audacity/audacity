@@ -166,6 +166,33 @@ class PipeTransportTests(unittest.TestCase):
             server.join(timeout=2)
             self.assertFalse(server.is_alive())
 
+    def test_treats_fifo_eof_as_connection_loss(self):
+        with tempfile.TemporaryDirectory() as directory:
+            read_path = Path(directory) / "from"
+            write_path = Path(directory) / "to"
+            os.mkfifo(read_path, 0o600)
+            os.mkfifo(write_path, 0o600)
+
+            def fake_audacity():
+                with write_path.open("r", encoding="utf-8") as requests:
+                    with read_path.open("w", encoding="utf-8"):
+                        self.assertEqual(
+                            requests.readline(), "GetInfo: Type=Tracks\n"
+                        )
+
+            server = threading.Thread(target=fake_audacity, daemon=True)
+            server.start()
+            client = AudacityPipeClient(
+                timeout=2, read_name=read_path, write_name=write_path
+            )
+            try:
+                with self.assertRaisesRegex(RuntimeError, "connection.*lost"):
+                    client.send_command("GetInfo: Type=Tracks")
+            finally:
+                client.close()
+            server.join(timeout=2)
+            self.assertFalse(server.is_alive())
+
 
 if __name__ == "__main__":
     unittest.main()

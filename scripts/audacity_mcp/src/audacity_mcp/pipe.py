@@ -425,7 +425,9 @@ class AudacityPipeClient:
                 if chunk:
                     self._buffer.extend(chunk)
                 else:
-                    time.sleep(min(0.01, remaining))
+                    raise BrokenPipeError(
+                        "Audacity closed the script-pipe response channel"
+                    )
 
     def close(self) -> None:
         if self._windows_transport is not None:
