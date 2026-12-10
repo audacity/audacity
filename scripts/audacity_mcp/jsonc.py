@@ -92,10 +92,10 @@ def _strip_trailing_commas(text: str) -> str:
             has_previous_value = (
                 previous_index >= 0 and text[previous_index] not in "[{,:"
             )
-            if (
-                not has_previous_value
-                or (next_index < len(text) and text[next_index] not in "]}")
-            ):
+            is_trailing_comma = (
+                next_index < len(text) and text[next_index] in "]}"
+            )
+            if not has_previous_value or not is_trailing_comma:
                 result.append(character)
         else:
             result.append(character)

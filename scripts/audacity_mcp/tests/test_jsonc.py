@@ -49,7 +49,12 @@ class JsoncTests(unittest.TestCase):
                 self.assertEqual(error.exception.pos, source.index("}"))
 
     def test_rejects_trailing_comma_without_value(self):
-        sources = ('{"args":[,]}', '{"args":[ /* comment */, ]}', '{"arg":,}')
+        sources = (
+            '{"args":[,]}',
+            '{"args":[ /* comment */, ]}',
+            '{"arg":,}',
+            '{"servers":{}},',
+        )
 
         for source in sources:
             with self.subTest(source=source):
