@@ -3,10 +3,6 @@
 */
 #include "projectscenemodule.h"
 
-#include <algorithm>
-#include <iterator>
-#include <vector>
-
 #include <QtQml>
 
 #include "types/projectscenetypes.h"
@@ -14,9 +10,6 @@
 #include "framework/interactive/iinteractiveuriregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
-
-#include "macromanager/imacroarguiregister.h"
-#include "trackedit/trackeditcommands.h"
 
 #include "internal/projectsceneactionscontroller.h"
 #include "internal/projectscenecommandsregister.h"
@@ -273,28 +266,6 @@ void ProjectSceneContext::resolveImports()
     auto cs = ioc()->resolve<muse::rcommand::ICommandsState>(mname);
     if (cs) {
         cs->reg(std::make_shared<ProjectSceneCommandsState>(iocContext()));
-    }
-
-    auto ar = ioc()->resolve<macromanager::IMacroArgUiRegister>(mname);
-    if (ar) {
-        const std::vector<ClipColorInfo>& colorInfos = globalIoc()->resolve<IProjectSceneConfiguration>(mname)->clipColorInfos();
-
-        std::vector<macromanager::Choice> colors;
-        std::ranges::transform(colorInfos, std::back_inserter(colors), [](const ClipColorInfo& info) {
-            return macromanager::Choice { .value = muse::Val(info.index), .label = info.title };
-        });
-        const macromanager::ArgUi color { .widget = macromanager::ChoiceWidget { .choices = colors } };
-
-        ar->reg(trackedit::TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND, macromanager::CommandUi {
-            .args = {
-                { trackedit::TRACKEDIT_COLOR_INDEX_PARAM, color },
-            }
-        });
-        ar->reg(trackedit::TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, macromanager::CommandUi {
-            .args = {
-                { trackedit::TRACKEDIT_COLOR_INDEX_PARAM, color },
-            }
-        });
     }
 }
 

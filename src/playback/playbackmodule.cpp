@@ -9,10 +9,6 @@
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
 
-#include "macromanager/imacroarguiregister.h"
-
-#include "playbackcommands.h"
-
 #include "internal/playbackcommandsregister.h"
 #include "internal/playbackcommandsstate.h"
 #include "internal/playbackconfiguration.h"
@@ -129,15 +125,6 @@ void PlaybackContext::resolveImports()
     auto cs = ioc()->resolve<muse::rcommand::ICommandsState>(mname);
     if (cs) {
         cs->reg(std::make_shared<PlaybackCommandsState>(iocContext()));
-    }
-
-    auto ar = ioc()->resolve<macromanager::IMacroArgUiRegister>(mname);
-    if (ar) {
-        ar->reg(PLAYBACK_SEEK_COMMAND, macromanager::CommandUi {
-            .args = {
-                { PLAYBACK_SEEK_TIME_PARAM, { .widget = macromanager::TimeWidget {} } },
-            }
-        });
     }
 }
 
