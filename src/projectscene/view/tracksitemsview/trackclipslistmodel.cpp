@@ -471,6 +471,7 @@ void TrackClipsListModel::onMoveActiveChanged()
     for (ViewTrackItem* item : std::as_const(m_items)) {
         item->setMovesWithSelection(muse::contains(m_clipsMovingWithSelection, item->key().key));
     }
+    emit clipsChanged();
 }
 
 void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)

@@ -65,7 +65,6 @@ TEST_F(TrackClipsClipItemWantedTests, EachUseOfTheClipWantsAClipItem)
         { "dragged", [](TrackClipItem* c, bool on) { c->setDragged(on); } },
         { "dragGhost", [](TrackClipItem* c, bool on) { c->setDragGhost(on); } },
         { "titleEditRequested", [](TrackClipItem* c, bool on) { c->setTitleEditRequested(on); } },
-        { "movesWithSelection", [](TrackClipItem* c, bool on) { c->setMovesWithSelection(on); } },
     };
 
     for (const auto& [name, set] : uses) {
@@ -75,6 +74,14 @@ TEST_F(TrackClipsClipItemWantedTests, EachUseOfTheClipWantsAClipItem)
         set(clip, false);
         EXPECT_FALSE(clip->clipItemWanted()) << name;
     }
+}
+
+TEST_F(TrackClipsClipItemWantedTests, ClipMovingWithTheTimeSelectionIsDrawnByTheViewOfTheTrack)
+{
+    TrackClipItem* clip = addClip(0.0, true);
+    clip->setMovesWithSelection(true);
+
+    EXPECT_FALSE(clip->clipItemWanted());
 }
 
 TEST_F(TrackClipsClipItemWantedTests, KeyboardEntersTheTrackThroughTheFirstAndLastClipInView)

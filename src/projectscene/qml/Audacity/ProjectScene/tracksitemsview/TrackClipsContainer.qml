@@ -366,7 +366,7 @@ TrackItemsContainer {
 
                     anchors.fill: parent
                     visible: root.lightViewPossible
-                    opacity: root.isTrackAudible ? 1.0 : 0.45
+                    audible: root.isTrackAudible
 
                     model: clipsModel
                     context: root.context
@@ -383,6 +383,7 @@ TrackItemsContainer {
                     menuIconFont: ui.theme.iconsFont
                     menuIconColor: ui.theme.extra["black_color"]
                     defaultButtonSize: ui.theme.defaultButtonSize
+                    moveActive: root.moveActive
                 }
 
                 Repeater {

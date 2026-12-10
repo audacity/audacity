@@ -3,6 +3,7 @@
 */
 #pragma once
 
+#include <array>
 #include <unordered_map>
 #include <vector>
 
@@ -43,6 +44,8 @@ class TrackClipsView : public QQuickItem, public muse::Contextable
     Q_PROPERTY(QFont menuIconFont MEMBER m_menuIconFont NOTIFY paramsChanged FINAL)
     Q_PROPERTY(QColor menuIconColor MEMBER m_menuIconColor NOTIFY paramsChanged FINAL)
     Q_PROPERTY(double defaultButtonSize MEMBER m_defaultButtonSize NOTIFY paramsChanged FINAL)
+    Q_PROPERTY(bool audible MEMBER m_audible NOTIFY paramsChanged FINAL)
+    Q_PROPERTY(bool moveActive MEMBER m_moveActive NOTIFY paramsChanged FINAL)
 
     muse::GlobalInject<IProjectSceneConfiguration> configuration;
 
@@ -92,6 +95,18 @@ private:
         std::vector<Title> titles;
         //! The x of each menu button
         std::vector<double> menuButtons;
+
+        void clear()
+        {
+            backgrounds.clear();
+            waveforms.clear();
+            rms.clear();
+            samples.clear();
+            lines.clear();
+            sampleHeads.clear();
+            titles.clear();
+            menuButtons.clear();
+        }
     };
 
     struct ClipState {
@@ -110,7 +125,10 @@ private:
     void updatePolish() override;
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) override;
 
-    void addClip(const TrackClipItem& item, ClipState& state);
+    void addClip(const TrackClipItem& item, ClipState& state, Layers& layers);
+    bool isMoving(const ViewTrackItem& item) const;
+    void updateLayersNode(QSGNode* node, const Layers& layers, std::vector<Title>& shownTitles, bool titleStyleChanged,
+                          bool menuIconStyleChanged);
     const IWavePainter::Style& style(const TrackClipItem& item, ClipState& state) const;
 
     TrackClipsListModel* m_model = nullptr;
@@ -128,16 +146,19 @@ private:
     QFont m_menuIconFont;
     QColor m_menuIconColor;
     double m_defaultButtonSize = 30.0;
+    bool m_audible = true;
+    bool m_moveActive = false;
 
     std::unordered_map<trackedit::ClipId, ClipState> m_clips;
     uint64_t m_pass = 0;
     //! Where the next line of a clip without a border may be, in this pass
     double m_nextNarrowBorderX = 0.0;
-    Layers m_layers;
+    //! The clips that stay, then the clips that move with the time selection, drawn above them
+    std::array<Layers, 2> m_layers;
     //! What the node shows; only touched while the node is updated
     QFont m_shownTitleFont;
     QColor m_shownTitleColor;
-    std::vector<Title> m_shownTitles;
+    std::array<std::vector<Title>, 2> m_shownTitles;
     QFont m_shownMenuIconFont;
     QColor m_shownMenuIconColor;
 };

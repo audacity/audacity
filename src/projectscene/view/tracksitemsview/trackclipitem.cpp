@@ -12,8 +12,7 @@ TrackClipItem::TrackClipItem(QObject* parent)
     : ViewTrackItem(parent)
 {
     for (const auto signal : { &ViewTrackItem::selectedChanged, &ViewTrackItem::focusedChanged, &ViewTrackItem::draggedChanged,
-                               &ViewTrackItem::isDragGhostChanged, &ViewTrackItem::titleEditRequestedChanged,
-                               &ViewTrackItem::movesWithSelectionChanged }) {
+                               &ViewTrackItem::isDragGhostChanged, &ViewTrackItem::titleEditRequestedChanged }) {
         connect(this, signal, this, &TrackClipItem::updateClipItemWanted);
     }
 }
@@ -149,7 +148,7 @@ void TrackClipItem::setReachableByKeyboard(bool reachable)
 void TrackClipItem::updateClipItemWanted()
 {
     const bool wanted = m_needsFullView || m_delegateRequested || selected() || focused() || dragged() || isDragGhost()
-                        || titleEditRequested() || movesWithSelection() || m_reachableByKeyboard;
+                        || titleEditRequested() || m_reachableByKeyboard;
     if (m_clipItemWanted == wanted) {
         return;
     }

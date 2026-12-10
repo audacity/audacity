@@ -13,6 +13,7 @@
 #include <QQuickWindow>
 #include <QSGGeometry>
 #include <QSGGeometryNode>
+#include <QSGOpacityNode>
 #include <QSGTextNode>
 #include <QSGTransformNode>
 #include <QSGVertexColorMaterial>
@@ -55,6 +56,10 @@ constexpr int NARROW_LINE_DARKER = 200;
 constexpr int CHANNEL_SPLITTER_ALPHA = 25;
 //! As ClipItem
 constexpr float SELECTED_HEADER_COLOR_PART = 0.3f;
+//! As ClipItem
+constexpr double MUTED_OPACITY = 0.45;
+//! As ClipItem while it moves with the time selection
+constexpr double MOVING_OPACITY = 0.5;
 
 struct Rgba {
     uint8_t r, g, b, a;
@@ -310,6 +315,23 @@ void fillNode(QSGNode* node, const std::vector<Point>& points)
     }
     geometryNode->markDirty(QSGNode::DirtyGeometry);
 }
+
+enum Layer {
+    Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, MenuIcons
+};
+
+//! Each layer of the clips under one opacity: as in ClipItem, each part of a clip fades on its own
+QSGNode* makeLayersNode()
+{
+    auto* node = new QSGOpacityNode();
+    for (int i = 0; i < Titles; ++i) {
+        const bool strip = i == Waveforms || i == Rms;
+        node->appendChildNode(makeNode(strip ? QSGGeometry::DrawTriangleStrip : QSGGeometry::DrawTriangles));
+    }
+    node->appendChildNode(new QSGNode());
+    node->appendChildNode(new QSGNode());
+    return node;
+}
 }
 
 TrackClipsView::TrackClipsView(QQuickItem* parent)
@@ -428,7 +450,7 @@ const IWavePainter::Style& TrackClipsView::style(const TrackClipItem& item, Clip
     return state.style;
 }
 
-void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
+void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state, Layers& layers)
 {
     const double left = item.x();
 
@@ -452,7 +474,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         headerColor = muse::blendQColors(QColor(Qt::white), headerColor, SELECTED_HEADER_COLOR_PART);
     }
     if (bordered) {
-        appendSpan(m_layers.backgrounds, shape, left, right, 0.0, waveTop, toRgba(headerColor));
+        appendSpan(layers.backgrounds, shape, left, right, 0.0, waveTop, toRgba(headerColor));
     } else {
         //! NOTE Clips without a border run into each other and look like one long clip.
         //! Dashes in their header, fixed to the timeline, tell that they are many.
@@ -462,11 +484,11 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         while (x < right) {
             const double phase = std::floor((x - origin) / MERGED_DASH_LENGTH);
             const double next = std::min(right, origin + (phase + 1.0) * MERGED_DASH_LENGTH);
-            appendRect(m_layers.backgrounds, x, 0.0, next, waveTop, colors[static_cast<long long>(phase) & 1]);
+            appendRect(layers.backgrounds, x, 0.0, next, waveTop, colors[static_cast<long long>(phase) & 1]);
             x = next > x ? next : right;
         }
     }
-    appendSpan(m_layers.backgrounds, shape, left, right, waveTop, bottom, toRgba(waveStyle.normalBackground));
+    appendSpan(layers.backgrounds, shape, left, right, waveTop, bottom, toRgba(waveStyle.normalBackground));
 
     const trackedit::ClipKey clipKey = item.key().key;
     const ClipTime time = item.time();
@@ -481,7 +503,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         const double to = time.selectionEndTime >= time.endTime ? right : m_context->timeToSnappedPosition(time.selectionEndTime);
         selectionLeft = inSelection ? std::clamp(from, left, right) - left : 0.0;
         selectionRight = inSelection ? std::clamp(to, left, right) - left : 0.0;
-        appendSpan(m_layers.backgrounds, shape, left + selectionLeft, left + selectionRight, waveTop, bottom,
+        appendSpan(layers.backgrounds, shape, left + selectionLeft, left + selectionRight, waveTop, bottom,
                    toRgba(waveStyle.selectedBackground));
     }
 
@@ -534,7 +556,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         };
 
         if (bordered && frame.hasSelection) {
-            appendSpan(m_layers.backgrounds, shape, toX(frame.selectionLeft), toX(frame.selectionRight), waveTop, bottom,
+            appendSpan(layers.backgrounds, shape, toX(frame.selectionLeft), toX(frame.selectionRight), waveTop, bottom,
                        toRgba(frame.selectedBackgroundColor));
             if (const auto span = state.graph.selectionSpan(static_cast<float>(clipWidth))) {
                 selectionLeft = span->first;
@@ -543,10 +565,10 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         }
 
         const auto appendColumn = [&](const WaveSceneGraph::Vertex& v, float x, bool firstOfStrip) {
-            appendStripColumn(m_layers.waveforms, firstOfStrip, { x, toY(v.maxY), v.r, v.g, v.b, v.a },
+            appendStripColumn(layers.waveforms, firstOfStrip, { x, toY(v.maxY), v.r, v.g, v.b, v.a },
                               { x, toY(v.minY), v.r, v.g, v.b, v.a });
             if (frame.showRMS) {
-                appendStripColumn(m_layers.rms, firstOfStrip, { x, toY(v.rmsMaxY), v.rmsR, v.rmsG, v.rmsB, v.rmsA },
+                appendStripColumn(layers.rms, firstOfStrip, { x, toY(v.rmsMaxY), v.rmsR, v.rmsG, v.rmsB, v.rmsA },
                                   { x, toY(v.rmsMinY), v.rmsR, v.rmsG, v.rmsB, v.rmsA });
             }
         };
@@ -588,30 +610,30 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
                 appendClipped(out, { place(triangles[i]), place(triangles[i + 1]), place(triangles[i + 2]) }, waveBounds);
             }
         };
-        appendSamples(m_layers.samples, frame.sampleTriangles);
-        appendSamples(m_layers.sampleHeads, frame.sampleHeadTriangles);
+        appendSamples(layers.samples, frame.sampleTriangles);
+        appendSamples(layers.sampleHeads, frame.sampleHeadTriangles);
 
         const float halfLineWidth = 0.5f * frame.lineWidth;
         for (const float y : frame.zeroLineYs) {
-            appendSpan(m_layers.lines, shape, left, right, toY(y - halfLineWidth), toY(y + halfLineWidth), toRgba(frame.zeroLineColor));
+            appendSpan(layers.lines, shape, left, right, toY(y - halfLineWidth), toY(y + halfLineWidth), toRgba(frame.zeroLineColor));
         }
     }
 
     if (m_isDataSelected && colorful && selectionRight > selectionLeft) {
-        appendSpan(m_layers.backgrounds, shape, left + selectionLeft, left + selectionRight, 0.0, waveTop,
+        appendSpan(layers.backgrounds, shape, left + selectionLeft, left + selectionRight, 0.0, waveTop,
                    toRgba(m_model->timeSelectionColor(item.color())));
     }
 
     if (m_showChannelSplitter) {
         const double y = waveTop + std::round(m_channelHeightRatio * (bottom - waveTop)) - 1.0;
-        appendRect(m_layers.lines, left, y, right, y + 1.0, Rgba { 0, 0, 0, CHANNEL_SPLITTER_ALPHA });
+        appendRect(layers.lines, left, y, right, y + 1.0, Rgba { 0, 0, 0, CHANNEL_SPLITTER_ALPHA });
     }
 
     //! NOTE A clip this narrow would be all border: its waveform tells more
     if (bordered) {
-        appendBorder(m_layers.lines, shape, toRgba(m_titleColor), m_context->devicePixelRatio());
+        appendBorder(layers.lines, shape, toRgba(m_titleColor), m_context->devicePixelRatio());
     } else if (narrowLine) {
-        appendRect(m_layers.lines, left, 0.0, left + BORDER_WIDTH, bottom, toRgba(headerColor.darker(NARROW_LINE_DARKER)));
+        appendRect(layers.lines, left, 0.0, left + BORDER_WIDTH, bottom, toRgba(headerColor.darker(NARROW_LINE_DARKER)));
         m_nextNarrowBorderX = left + 2.0 * BORDER_WIDTH;
     }
 
@@ -627,7 +649,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         return buttonsLeft;
     };
     if (waveTop > 0.0 && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + m_defaultButtonSize) {
-        m_layers.menuButtons.push_back(placeButton(MENU_BUTTON_SIZE));
+        layers.menuButtons.push_back(placeButton(MENU_BUTTON_SIZE));
     }
     if (waveTop > 0.0 && (item.isSpeedModified() || item.isPitchModified())) {
         const QFontMetricsF metrics(m_titleFont);
@@ -640,8 +662,8 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
         const double pitchWidth = badgeWidth(pitch);
         const auto addBadge = [&](muse::ui::IconCode::Code icon, const QString& text, double width) {
             const double x = placeButton(width);
-            m_layers.titles.push_back({ QString(muse::ui::iconCodeToChar(icon)), x + BADGE_ICON_CENTER, 0.0, TextKind::BadgeIcon });
-            m_layers.titles.push_back({ text, x + BADGE_TEXT_LEFT, std::ceil(metrics.horizontalAdvance(text)), TextKind::BadgeText });
+            layers.titles.push_back({ QString(muse::ui::iconCodeToChar(icon)), x + BADGE_ICON_CENTER, 0.0, TextKind::BadgeIcon });
+            layers.titles.push_back({ text, x + BADGE_TEXT_LEFT, std::ceil(metrics.horizontalAdvance(text)), TextKind::BadgeText });
         };
         if (!speed.isEmpty() && headerWidth > MENU_BUTTON_MIN_FREE_WIDTH + speedWidth + m_defaultButtonSize) {
             addBadge(muse::ui::IconCode::Code::CLOCK, speed, speedWidth);
@@ -654,25 +676,25 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state)
     const double titleX = left + item.leftVisibleMargin() + TITLE_MARGIN;
     const double titleWidth = buttonsLeft - TITLE_RIGHT_MARGIN - titleX;
     if (waveTop > 0.0 && titleWidth > 0.0) {
-        m_layers.titles.push_back({ item.title(), titleX, titleWidth });
+        layers.titles.push_back({ item.title(), titleX, titleWidth });
     }
+}
+
+//! As ClipItem: the move begins when the pointer has gone past the drag threshold, not on the press
+bool TrackClipsView::isMoving(const ViewTrackItem& item) const
+{
+    return m_moveActive && item.movesWithSelection();
 }
 
 void TrackClipsView::updatePolish()
 {
-    m_layers.backgrounds.clear();
-    m_layers.waveforms.clear();
-    m_layers.rms.clear();
-    m_layers.samples.clear();
-    m_layers.lines.clear();
-    m_layers.sampleHeads.clear();
-    m_layers.titles.clear();
-    m_layers.menuButtons.clear();
+    for (Layers& layers : m_layers) {
+        layers.clear();
+    }
 
     ++m_pass;
-    m_nextNarrowBorderX = -std::numeric_limits<double>::infinity();
     if (m_model && m_context && width() > 0.0 && height() > 0.0) {
-        const auto add = [this](const ViewTrackItem* viewItem) {
+        const auto add = [this](const ViewTrackItem* viewItem, Layers& layers) {
             const auto* item = static_cast<const TrackClipItem*>(viewItem);
             //! NOTE A clip too narrow for a border is always drawn here, so that it looks the same
             //! with a ClipItem as without: its ClipItem only takes the input
@@ -683,14 +705,19 @@ void TrackClipsView::updatePolish()
 
             ClipState& state = m_clips[item->key().key.itemId];
             state.pass = m_pass;
-            addClip(*item, state);
+            addClip(*item, state, layers);
         };
-        for (const ViewTrackItem* item : m_model->items()) {
-            add(item);
+        for (const bool moving : { false, true }) {
+            m_nextNarrowBorderX = -std::numeric_limits<double>::infinity();
+            for (const ViewTrackItem* item : m_model->items()) {
+                if (isMoving(*item) == moving) {
+                    add(item, m_layers[moving]);
+                }
+            }
         }
         //! NOTE A dragged clip is drawn where its ghost is
         for (const ViewTrackItem* ghost : m_model->dragGhostItems()) {
-            add(ghost);
+            add(ghost, m_layers[false]);
         }
     }
 
@@ -701,39 +728,51 @@ void TrackClipsView::updatePolish()
 
 QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 {
-    enum Layer {
-        Backgrounds, Waveforms, Rms, Samples, Lines, SampleHeads, Titles, MenuIcons
-    };
-
     QSGNode* root = oldNode;
     if (!root) {
         root = new QSGNode();
-        for (int i = 0; i < Titles; ++i) {
-            const bool strip = i == Waveforms || i == Rms;
-            root->appendChildNode(makeNode(strip ? QSGGeometry::DrawTriangleStrip : QSGGeometry::DrawTriangles));
+        for (std::vector<Title>& shown : m_shownTitles) {
+            root->appendChildNode(makeLayersNode());
+            shown.clear();
         }
-        root->appendChildNode(new QSGNode());
-        root->appendChildNode(new QSGNode());
-        m_shownTitles.clear();
     }
 
-    fillNode(root->childAtIndex(Backgrounds), m_layers.backgrounds);
-    fillNode(root->childAtIndex(Waveforms), m_layers.waveforms);
-    fillNode(root->childAtIndex(Rms), m_layers.rms);
-    fillNode(root->childAtIndex(Samples), m_layers.samples);
-    fillNode(root->childAtIndex(Lines), m_layers.lines);
-    fillNode(root->childAtIndex(SampleHeads), m_layers.sampleHeads);
+    //! NOTE As ClipItem: a clip that moves is half transparent, in a muted track too
+    static_cast<QSGOpacityNode*>(root->childAtIndex(0))->setOpacity(m_audible ? 1.0 : MUTED_OPACITY);
+    static_cast<QSGOpacityNode*>(root->childAtIndex(1))->setOpacity(MOVING_OPACITY);
+
+    const bool titleStyleChanged = m_shownTitleFont != m_titleFont || m_shownTitleColor != m_titleColor
+                                   || m_shownMenuIconFont != m_menuIconFont;
+    const bool menuIconStyleChanged = m_shownMenuIconFont != m_menuIconFont || m_shownMenuIconColor != m_menuIconColor;
+    m_shownTitleFont = m_titleFont;
+    m_shownTitleColor = m_titleColor;
+    m_shownMenuIconFont = m_menuIconFont;
+    m_shownMenuIconColor = m_menuIconColor;
+
+    for (size_t i = 0; i < m_layers.size(); ++i) {
+        updateLayersNode(root->childAtIndex(static_cast<int>(i)), m_layers[i], m_shownTitles[i], titleStyleChanged, menuIconStyleChanged);
+    }
+    return root;
+}
+
+void TrackClipsView::updateLayersNode(QSGNode* node, const Layers& layers, std::vector<Title>& shownTitles, bool titleStyleChanged,
+                                      bool menuIconStyleChanged)
+{
+    fillNode(node->childAtIndex(Backgrounds), layers.backgrounds);
+    fillNode(node->childAtIndex(Waveforms), layers.waveforms);
+    fillNode(node->childAtIndex(Rms), layers.rms);
+    fillNode(node->childAtIndex(Samples), layers.samples);
+    fillNode(node->childAtIndex(Lines), layers.lines);
+    fillNode(node->childAtIndex(SampleHeads), layers.sampleHeads);
 
     //! NOTE A title that only moved keeps its node: nodes added or removed make the renderer build its lists again
-    QSGNode* titles = root->childAtIndex(Titles);
-    if (m_shownTitleFont != m_titleFont || m_shownTitleColor != m_titleColor || m_shownMenuIconFont != m_menuIconFont) {
+    QSGNode* titles = node->childAtIndex(Titles);
+    if (titleStyleChanged) {
         while (QSGNode* last = titles->lastChild()) {
             titles->removeChildNode(last);
             delete last;
         }
-        m_shownTitles.clear();
-        m_shownTitleFont = m_titleFont;
-        m_shownTitleColor = m_titleColor;
+        shownTitles.clear();
     }
 
     // Clip edges lie on device pixels, and so does the text of ClipItem
@@ -751,11 +790,11 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     badgeIconFont.setPixelSize(BADGE_ICON_PIXEL_SIZE);
     const QFontMetricsF badgeIconMetrics(badgeIconFont);
     const double badgeIconY = std::round((m_headerHeight - badgeIconMetrics.height()) / 2.0);
-    for (size_t i = 0; i < m_layers.titles.size(); ++i) {
-        const Title& title = m_layers.titles[i];
+    for (size_t i = 0; i < layers.titles.size(); ++i) {
+        const Title& title = layers.titles[i];
         const bool icon = title.kind == TextKind::BadgeIcon;
-        const bool reuse = i < m_shownTitles.size() && m_shownTitles[i].text == title.text && m_shownTitles[i].width == title.width
-                           && m_shownTitles[i].kind == title.kind;
+        const bool reuse = i < shownTitles.size() && shownTitles[i].text == title.text && shownTitles[i].width == title.width
+                           && shownTitles[i].kind == title.kind;
         QSGTransformNode* place = nullptr;
         if (reuse) {
             place = static_cast<QSGTransformNode*>(titles->childAtIndex(static_cast<int>(i)));
@@ -773,7 +812,7 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
             place->setFlag(QSGNode::OwnedByParent);
             text->setFlag(QSGNode::OwnedByParent);
 
-            if (i < m_shownTitles.size()) {
+            if (i < shownTitles.size()) {
                 QSGNode* old = titles->childAtIndex(static_cast<int>(i));
                 titles->insertChildNodeBefore(place, old);
                 titles->removeChildNode(old);
@@ -790,21 +829,19 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
         place->setMatrix(matrix);
     }
 
-    while (titles->childCount() > static_cast<int>(m_layers.titles.size())) {
+    while (titles->childCount() > static_cast<int>(layers.titles.size())) {
         QSGNode* last = titles->lastChild();
         titles->removeChildNode(last);
         delete last;
     }
-    m_shownTitles = m_layers.titles;
+    shownTitles = layers.titles;
 
-    QSGNode* menuIcons = root->childAtIndex(MenuIcons);
-    if (m_shownMenuIconFont != m_menuIconFont || m_shownMenuIconColor != m_menuIconColor) {
+    QSGNode* menuIcons = node->childAtIndex(MenuIcons);
+    if (menuIconStyleChanged) {
         while (QSGNode* last = menuIcons->lastChild()) {
             menuIcons->removeChildNode(last);
             delete last;
         }
-        m_shownMenuIconFont = m_menuIconFont;
-        m_shownMenuIconColor = m_menuIconColor;
     }
 
     QTextLayout menuLayout(QString(muse::ui::iconCodeToChar(muse::ui::IconCode::Code::MENU_THREE_DOTS)), m_menuIconFont);
@@ -815,7 +852,7 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     const double menuIconX = alignedCenter(MENU_BUTTON_SIZE)
                              - alignedCenter(std::min(std::ceil(menuLine.naturalTextWidth()), MENU_BUTTON_SIZE));
     const double menuIconY = alignedCenter(m_headerHeight) - alignedCenter(menuLine.height());
-    for (size_t i = 0; i < m_layers.menuButtons.size(); ++i) {
+    for (size_t i = 0; i < layers.menuButtons.size(); ++i) {
         QSGTransformNode* place = nullptr;
         if (static_cast<int>(i) < menuIcons->childCount()) {
             place = static_cast<QSGTransformNode*>(menuIcons->childAtIndex(static_cast<int>(i)));
@@ -831,15 +868,13 @@ QSGNode* TrackClipsView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
         }
 
         QMatrix4x4 matrix;
-        matrix.translate(toDevicePixels(m_layers.menuButtons[i] + menuIconX), static_cast<float>(menuIconY));
+        matrix.translate(toDevicePixels(layers.menuButtons[i] + menuIconX), static_cast<float>(menuIconY));
         place->setMatrix(matrix);
     }
 
-    while (menuIcons->childCount() > static_cast<int>(m_layers.menuButtons.size())) {
+    while (menuIcons->childCount() > static_cast<int>(layers.menuButtons.size())) {
         QSGNode* last = menuIcons->lastChild();
         menuIcons->removeChildNode(last);
         delete last;
     }
-
-    return root;
 }
