@@ -31,14 +31,22 @@ _SAFE_COMMAND_NAME = re.compile(r"^[A-Za-z0-9_.:-]{1,160}$")
 
 
 def _result(operation: str, command: str, response: str) -> dict[str, Any]:
+    status_match = re.search(
+        r"(?:^|\r?\n)(BatchCommand finished: [^\r\n]*)\s*$", response
+    )
+    status = status_match.group(1).strip() if status_match else None
+    payload = (
+        response[: status_match.start()].strip() if status_match else response.strip()
+    )
     try:
-        parsed_response: Any = json.loads(response) if response.strip() else None
+        parsed_response: Any = json.loads(payload) if payload else None
     except json.JSONDecodeError:
-        parsed_response = response
+        parsed_response = payload
     return {
         "operation": operation,
         "command": command,
         "audacity_response": parsed_response,
+        "status": status,
     }
 
 
@@ -261,12 +269,11 @@ def audacity_export_audio(
         selection = f"SelectTime: Start={start_seconds} End={end_seconds}"
         selection_result = _run("select_export_range", selection)
         selection_response = selection_result["audacity_response"]
-        if (
-            not isinstance(selection_response, str)
-            or "finished: OK" not in selection_response
-        ):
+        if selection_result["status"] != "BatchCommand finished: OK":
             raise RuntimeError(
-                f"Audacity failed to select the export range: {selection_response!r}"
+                "Audacity failed to select the export range "
+                f"(status={selection_result['status']!r}; "
+                f"response={selection_response!r})"
             )
 
     command = (

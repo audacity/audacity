@@ -59,7 +59,8 @@ class ExportRangeTests(unittest.TestCase):
     @patch("audacity_mcp.server._run")
     def test_does_not_export_when_range_selection_fails(self, run, _output_path):
         run.return_value = {
-            "audacity_response": "BatchCommand finished: Failed"
+            "audacity_response": None,
+            "status": "BatchCommand finished: Failed",
         }
 
         with self.assertRaisesRegex(RuntimeError, "failed to select"):
@@ -75,7 +76,7 @@ class ExportRangeTests(unittest.TestCase):
     @patch("audacity_mcp.server._run")
     def test_selects_range_before_export(self, run, _output_path):
         run.side_effect = [
-            {"audacity_response": "BatchCommand finished: OK"},
+            {"audacity_response": None, "status": "BatchCommand finished: OK"},
             {"operation": "export_audio"},
         ]
 
@@ -96,6 +97,32 @@ class ExportRangeTests(unittest.TestCase):
             ],
         )
         self.assertEqual(result, {"operation": "export_audio"})
+
+
+class ResponseParsingTests(unittest.TestCase):
+    def test_parses_json_before_success_status(self):
+        result = server._result(
+            "get_info",
+            "GetInfo: Type=Commands Format=JSON",
+            '[{"name":"NoiseReduction"}]\nBatchCommand finished: OK\n',
+        )
+
+        self.assertEqual(
+            result["audacity_response"], [{"name": "NoiseReduction"}]
+        )
+        self.assertEqual(result["status"], "BatchCommand finished: OK")
+
+    def test_preserves_failure_status_and_diagnostic_payload(self):
+        result = server._result(
+            "get_info",
+            "GetInfo: Type=Commands Format=JSON",
+            "Error: command failed\nBatchCommand finished: Failed: plugin error\n",
+        )
+
+        self.assertEqual(result["audacity_response"], "Error: command failed")
+        self.assertEqual(
+            result["status"], "BatchCommand finished: Failed: plugin error"
+        )
 
 
 if __name__ == "__main__":
