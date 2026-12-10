@@ -98,7 +98,7 @@ def loads(text: str) -> Any:
 
 if __name__ == "__main__":
     try:
-        config = loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        config = loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig"))
     except (IndexError, OSError, json.JSONDecodeError) as error:
         print(f"Could not read valid JSONC: {error}", file=sys.stderr)
         raise SystemExit(1)

@@ -1,5 +1,9 @@
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.audacity_mcp.jsonc import loads
 
@@ -28,6 +32,20 @@ class JsoncTests(unittest.TestCase):
         source = '{"servers":{"audacity":{"type":"stdio"}}}'
 
         self.assertEqual(loads(source), json.loads(source))
+
+    def test_cli_accepts_utf8_bom(self):
+        script = Path(__file__).resolve().parents[1] / "jsonc.py"
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory) / "mcp.json"
+            config.write_text('{"servers":{}}', encoding="utf-8-sig")
+            result = subprocess.run(
+                [sys.executable, str(script), str(config)],
+                capture_output=True,
+                check=False,
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
+        self.assertEqual(json.loads(result.stdout), {"servers": {}})
 
     def test_rejects_unterminated_block_comment(self):
         with self.assertRaises(json.JSONDecodeError):
