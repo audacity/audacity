@@ -193,6 +193,54 @@ class PipeTransportTests(unittest.TestCase):
             server.join(timeout=2)
             self.assertFalse(server.is_alive())
 
+    def test_timeout_prevents_reusing_connection_for_late_response(self):
+        with tempfile.TemporaryDirectory() as directory:
+            read_path = Path(directory) / "from"
+            write_path = Path(directory) / "to"
+            os.mkfifo(read_path, 0o600)
+            os.mkfifo(write_path, 0o600)
+            server_ready = threading.Event()
+            response_release = threading.Event()
+            late_response_attempted = threading.Event()
+
+            def fake_audacity():
+                try:
+                    with write_path.open("r", encoding="utf-8") as requests:
+                        with read_path.open("w", encoding="utf-8") as responses:
+                            server_ready.set()
+                            self.assertEqual(
+                                requests.readline(), "GetInfo: Type=Tracks\n"
+                            )
+                            response_release.wait(timeout=2)
+                            try:
+                                responses.write('{"late": true}\n\n')
+                                responses.flush()
+                            except BrokenPipeError:
+                                pass
+                except BrokenPipeError:
+                    pass
+                finally:
+                    late_response_attempted.set()
+
+            server = threading.Thread(target=fake_audacity, daemon=True)
+            server.start()
+            client = AudacityPipeClient(
+                timeout=0.25, read_name=read_path, write_name=write_path
+            )
+            try:
+                client._connect()
+                self.assertTrue(server_ready.wait(timeout=2))
+                with self.assertRaises(TimeoutError):
+                    client.send_command("GetInfo: Type=Tracks")
+                with self.assertRaisesRegex(RuntimeError, "previous.*timed out"):
+                    client.send_command("GetInfo: Type=Tracks")
+            finally:
+                response_release.set()
+                client.close()
+            server.join(timeout=2)
+            self.assertFalse(server.is_alive())
+            self.assertTrue(late_response_attempted.is_set())
+
 
 if __name__ == "__main__":
     unittest.main()

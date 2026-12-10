@@ -292,6 +292,7 @@ class AudacityPipeClient:
         self._read_fd: int | None = None
         self._write_fd: int | None = None
         self._buffer = bytearray()
+        self._timed_out = False
         self._lock = threading.Lock()
 
     def _check_fifo(self, path: Path) -> None:
@@ -361,6 +362,11 @@ class AudacityPipeClient:
             )
 
         with self._lock:
+            if self._timed_out:
+                raise RuntimeError(
+                    "The previous Audacity script-pipe request timed out; "
+                    "create a new client instead of reusing this connection."
+                )
             try:
                 self._connect()
                 if self._windows_transport is not None:
@@ -373,6 +379,7 @@ class AudacityPipeClient:
                         view = view[written:]
                 return self._read_response()
             except TimeoutError:
+                self._timed_out = True
                 raise
             except (BrokenPipeError, OSError) as error:
                 self.close()
