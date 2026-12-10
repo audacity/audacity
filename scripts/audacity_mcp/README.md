@@ -83,7 +83,7 @@ If an `audacity` entry already exists with a different configuration, the script
 - `audacity_apply_effect`: run an installed effect by its scripting ID and optional scalar parameters.
 - `audacity_downmix_to_mono`: apply Audacity's `StereoToMono` effect to selected audio.
 
-Opening a project and applying effects/downmix require `confirm=true`. Saving or exporting over an existing file requires `confirm_overwrite=true`. Export without an explicit time range uses Audacity's current time selection.
+Opening a project and applying effects/downmix require `confirm=true`. Exporting over an existing file requires `confirm_overwrite=true`. `audacity_save_project` only accepts a new project path; replacement of an existing project file is rejected because the tool cannot safely distinguish the active project's own file from another project's file. Save an existing active project through Audacity. Export without an explicit time range uses Audacity's current time selection.
 
 ## Security notes
 
