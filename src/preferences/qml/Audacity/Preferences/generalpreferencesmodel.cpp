@@ -121,7 +121,10 @@ bool GeneralPreferencesModel::canUpdateCurrentLanguage() const
     // The app is written in this language, so there is no translation of it to download
     static const QString SOURCE_LANGUAGE_CODE("en_US");
 
-    return languagesService()->language(currentLanguageCode()).code != SOURCE_LANGUAGE_CODE;
+    // Empty when "System default" finds no supported language
+    const QString code = languagesService()->language(currentLanguageCode()).code;
+
+    return !code.isEmpty() && code != SOURCE_LANGUAGE_CODE;
 }
 
 QStringList GeneralPreferencesModel::keyboardLayouts() const
