@@ -45,6 +45,8 @@ static const QString AUDACITY_URL_SCHEME("audacity");
 static const QString OPEN_PROJECT_URL_HOSTNAME("open-project");
 
 namespace {
+constexpr std::chrono::seconds UPLOAD_CANCELLED_TOAST_TIMEOUT(5);
+
 QString cloudProjectOpenUrl(const muse::String& projectId, const muse::String& snapshotId)
 {
     muse::UriQuery cloudUri(AUDACITY_URL_SCHEME.toStdString() + "://open");
@@ -668,6 +670,7 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
         dismissible,
     {
         { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        //: Label of the button that cancels an upload to audio.com
         { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
@@ -675,7 +678,9 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             audioComService()->stopProjectSync();
             progress->cancel();
-            showUploadCancelled(muse::ui::IconCode::Code::CLOUD);
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::CLOUD);
         }
     });
 
@@ -1148,6 +1153,7 @@ void ProjectActionsController::resumeCloudSyncOfCurrentProject()
         dismissible,
     {
         { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        //: Label of the button that cancels an upload to audio.com
         { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
@@ -1155,7 +1161,9 @@ void ProjectActionsController::resumeCloudSyncOfCurrentProject()
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             audioComService()->stopProjectSync();
             progress->cancel();
-            showUploadCancelled(muse::ui::IconCode::Code::CLOUD);
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::CLOUD);
         }
     });
 }
@@ -1415,13 +1423,16 @@ muse::Ret ProjectActionsController::shareAudio()
         dismissable,
     {
         { trc("global", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        //: Label of the button that cancels an upload to audio.com
         { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
         ).onResolve(this, [this, progress = progress](const muse::toast::ToastResult& toastResult) {
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             progress->cancel();
-            showUploadCancelled(muse::ui::IconCode::Code::SHARE_AUDIO);
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::SHARE_AUDIO);
         }
     });
 
@@ -1849,12 +1860,6 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
     }
 
     openPageIfNeed(HOME_PAGE_URI);
-}
-
-void ProjectActionsController::showUploadCancelled(const muse::ui::IconCode::Code iconCode)
-{
-    constexpr std::chrono::seconds timeout(5);
-    toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, timeout, iconCode);
 }
 
 void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)

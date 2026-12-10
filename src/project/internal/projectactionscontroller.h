@@ -134,7 +134,6 @@ private:
     void handleCloudOpenError(const muse::Ret& error, const muse::io::path_t& localPath, const std::string& cloudProjectId = {});
     void handleCloudAudioOpenError(const muse::Ret& error);
     void handleCloudSaveError(const muse::Ret& error);
-    void showUploadCancelled(muse::ui::IconCode::Code iconCode);
 
     muse::Ret shareAudio();
     muse::Ret openCloudAudioFile(const muse::rcommand::Params& params);
