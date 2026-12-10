@@ -122,8 +122,6 @@ public:
     std::optional<std::string> GetPendingCloudProjectName(std::string_view localPath) const;
     void RemovePendingCloudProject(std::string_view localPath);
 
-    bool IsProjectBlockLocked(std::string_view projectId, int64_t blockId) const;
-
     void AddPendingSnapshot(const PendingSnapshotData& snapshotData);
     void RemovePendingSnapshot(
         std::string_view projectId, std::string_view snapshotId);

@@ -78,15 +78,3 @@ void ProjectFileIOExtensionRegistry::OnUpdateSaved(
         extension->OnUpdateSaved(project, serializer);
     }
 }
-
-bool ProjectFileIOExtensionRegistry::IsBlockLocked(
-    const AudacityProject& project, int64_t blockId)
-{
-    for (auto& extension : GetExtensions()) {
-        if (extension->IsBlockLocked(project, blockId)) {
-            return true;
-        }
-    }
-
-    return false;
-}
