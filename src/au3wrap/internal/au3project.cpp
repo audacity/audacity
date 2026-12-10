@@ -352,18 +352,15 @@ void Au3ProjectAccessor::close()
         projectFileIO.Compact({ m_lastSavedTracks.get() });
 
         if (!projectFileIO.WasCompacted()) {
-            // If compaction failed, we must do some work in case of close
-            // without save.  Don't leave the document blob from the last
-            // push of undo history, when that undo state may get purged
-            // with deletion of some new sample blocks.
+            // The next open must load the last save
             projectFileIO.AutoSaveDelete();
         }
     }
 
     //! ============================================================================
     //! NOTE Step 3
-    //! Set (or not) the bypass flag to indicate that deletes that would happen
-    //! during undoManager.ClearStates() below are not necessary. Must be called
+    //! Set the bypass flag, so that undoManager.ClearStates() below deletes no blocks.
+    //! Unused blocks stay in the file until a compaction drops them. Must be called
     //! between `CompactProjectOnClose()` and `undoManager.ClearStates()`.
     //! ============================================================================
     projectFileIO.SetBypass();

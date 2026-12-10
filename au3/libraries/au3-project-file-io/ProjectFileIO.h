@@ -25,9 +25,7 @@ Paul Licameli split from AudacityProject.h
 #include "au3-xml/XMLTagHandler.h" // to inherit
 
 struct sqlite3;
-struct sqlite3_context;
 struct sqlite3_stmt;
-struct sqlite3_value;
 
 class AudacityProject;
 class DBConnection;
@@ -153,8 +151,7 @@ public:
     int GetLastErrorCode() const;
     const wxString& GetLastLog() const;
 
-    // Provides a means to bypass "DELETE"s at shutdown if the database
-    // is just going to be deleted anyway.  This prevents a noticeable
+    // Provides a means to bypass "DELETE"s at shutdown.  This prevents a noticeable
     // delay caused by SampleBlocks being deleted when the Sequences that
     // own them are deleted.
     //
@@ -212,13 +209,6 @@ public:
 
     // The last compact check did actually compact the project file if true
     bool WasCompacted();
-
-    // The last compact check found unused blocks in the project file
-    bool HadUnused();
-
-    // In one SQL command, delete sample blocks with ids in the given set, or
-    // (when complement is true), with ids not in the given set.
-    bool DeleteBlocks(const BlockIDs& blockids, bool complement);
 
     // Type of function that is given the fields of one row and returns
     // 0 for success or non-zero to stop the query
@@ -282,9 +272,6 @@ private:
     // Write project or autosave XML (binary) documents
     bool WriteDoc(const char* table, const ProjectSerializer& autosave, const char* schema = "main");
 
-    // Application defined function to verify blockid exists is in set of blockids
-    static void InSet(sqlite3_context* context, int argc, sqlite3_value** argv);
-
     // Return a database connection if successful, which caller must close
     bool CopyTo(const FilePath& destpath, const TranslatableString& msg, bool isTemporary, bool prune = false, const std::vector<const TrackList*>& tracks = {} /*!<
          First track list (or if none, then the project's track list) are tracks to write into document blob;
@@ -328,9 +315,6 @@ private:
 
     // Project was compacted last time Compact() ran
     bool mWasCompacted { false };
-
-    // Project had unused blocks during last Compact()
-    bool mHadUnused { false };
 
     Connection mPrevConn;
     FilePath mPrevFileName;
