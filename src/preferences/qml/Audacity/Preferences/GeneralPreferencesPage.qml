@@ -59,6 +59,7 @@ PreferencesPage {
             languages: preferencesModel.languages
             currentLanguageCode: preferencesModel.currentLanguageCode
             isNeedRestart: preferencesModel.restartRequired
+            canCheckForUpdate: preferencesModel.canUpdateCurrentLanguage
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrderStart + 1

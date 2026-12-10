@@ -35,6 +35,7 @@ BaseSection {
     property alias languages: dropdown.model
     property string currentLanguageCode: ""
     property bool isNeedRestart: false
+    property bool canCheckForUpdate: true
 
     signal languageSelected(string languageCode)
     signal checkForUpdateRequested
@@ -83,6 +84,8 @@ BaseSection {
                 id: progressBtn
 
                 anchors.verticalCenter: parent.verticalCenter
+
+                enabled: root.canCheckForUpdate
 
                 text: qsTrc("preferences", "Check for language updates")
 
