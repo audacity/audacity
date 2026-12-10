@@ -234,16 +234,15 @@ def audacity_select(
     if (first_track is None) != (track_count is None):
         raise ValueError("Both first_track and track_count must be provided")
 
-    results = []
+    fields = []
     if has_time:
-        command = f"SelectTime: Start={start_seconds} End={end_seconds}"
-        results.append(_run("select_time", command))
+        fields.extend((f"Start={start_seconds}", f"End={end_seconds}"))
     if has_tracks:
-        command = f"Select: Track={first_track} TrackCount={track_count}"
-        results.append(_run("select_tracks", command))
-    if len(results) == 1:
-        return results[0]
-    return {"operation": "select", "results": results}
+        fields.extend((f"Track={first_track}", f"TrackCount={track_count}"))
+    if has_time and not has_tracks:
+        command = "SelectTime: " + " ".join(fields)
+        return _run("select_time", command)
+    return _run("select", "Select: " + " ".join(fields))
 
 
 @mcp.tool(

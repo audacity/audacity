@@ -19,11 +19,8 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result, run.return_value)
 
     @patch("audacity_mcp.server._run")
-    def test_selects_time_and_tracks_with_separate_commands(self, run):
-        run.side_effect = [
-            {"operation": "select_time"},
-            {"operation": "select_tracks"},
-        ]
+    def test_selects_time_and_tracks_with_composite_select(self, run):
+        run.return_value = {"operation": "select"}
 
         result = server.audacity_select(
             start_seconds=1.5,
@@ -32,27 +29,11 @@ class SelectionTests(unittest.TestCase):
             track_count=3,
         )
 
-        self.assertEqual(
-            run.call_args_list,
-            [
-                call(
-                    "select_time", "SelectTime: Start=1.5 End=2.5"
-                ),
-                call(
-                    "select_tracks", "Select: Track=2 TrackCount=3"
-                ),
-            ],
+        run.assert_called_once_with(
+            "select",
+            "Select: Start=1.5 End=2.5 Track=2 TrackCount=3",
         )
-        self.assertEqual(
-            result,
-            {
-                "operation": "select",
-                "results": [
-                    {"operation": "select_time"},
-                    {"operation": "select_tracks"},
-                ],
-            },
-        )
+        self.assertEqual(result, run.return_value)
 
 
 class ExportRangeTests(unittest.TestCase):
