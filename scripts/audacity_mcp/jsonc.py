@@ -93,6 +93,8 @@ def _strip_trailing_commas(text: str) -> str:
 
 def loads(text: str) -> Any:
     """Parse JSONC while leaving comment-like text inside strings untouched."""
+    if text.startswith("\ufeff"):
+        text = text[1:]
     return json.loads(_strip_trailing_commas(_strip_comments(text)))
 
 

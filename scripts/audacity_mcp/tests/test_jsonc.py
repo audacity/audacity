@@ -33,6 +33,11 @@ class JsoncTests(unittest.TestCase):
 
         self.assertEqual(loads(source), json.loads(source))
 
+    def test_accepts_utf8_bom(self):
+        source = '\ufeff{"servers":{}}'
+
+        self.assertEqual(loads(source), {"servers": {}})
+
     def test_cli_accepts_utf8_bom(self):
         script = Path(__file__).resolve().parents[1] / "jsonc.py"
         with tempfile.TemporaryDirectory() as directory:
