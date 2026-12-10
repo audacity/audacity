@@ -106,12 +106,13 @@ $env:PYTHONPATH = "scripts/audacity_mcp/src"
 py -m unittest discover -s scripts/audacity_mcp/tests -v
 ```
 
-To run the optional Windows integration test, start Audacity as the same user with `mod-script-pipe` enabled, then run:
+To run the optional Windows integration test, start Audacity as the same user with `mod-script-pipe` enabled and a disposable project open. Do not use a project with unsaved work or redo history that must be preserved: `NewMonoTrack:` can discard redo states even though the test later undoes the track.
 
 ```powershell
 $env:PYTHONPATH = "scripts/audacity_mcp/src"
 $env:AUDACITY_MCP_RUN_INTEGRATION_TESTS = "1"
+$env:AUDACITY_MCP_TEST_DISPOSABLE_PROJECT = "1"
 py -m unittest discover -s scripts/audacity_mcp/tests -p "test_windows_integration.py" -v
 ```
 
-The integration tests communicate with Audacity through its real Windows named pipes. They check the track JSON response and verify that `NewMonoTrack:` adds one track; the added track is undone after the test. They are skipped unless run on Windows with `AUDACITY_MCP_RUN_INTEGRATION_TESTS=1`.
+The integration tests communicate with Audacity through its real Windows named pipes. They check the track JSON response and verify that `NewMonoTrack:` adds one track; the added track is undone after the test. They are skipped unless run on Windows with both integration-test variables set and a disposable project open.
