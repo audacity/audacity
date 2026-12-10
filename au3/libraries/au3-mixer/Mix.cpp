@@ -246,8 +246,7 @@ Mixer::NeedsDither(bool needsDither, double rate) const
             needsDither = true;
         } else if (mApplyVolume != ApplyVolume::Discard) {
             /// TODO: more-than-two-channels
-            for (auto c : { 0, 1 }) {
-                const auto volume = sequence.GetChannelVolume(c);
+            for (const auto volume : { sequence.GetChannelVolume(0), sequence.GetChannelVolume(1), sequence.GetVolume() }) {
                 if (!(volume == 0.0 || volume == 1.0)) {
                     // Fractional volume may be applied even in MixSameRate
                     needsDither = true;
