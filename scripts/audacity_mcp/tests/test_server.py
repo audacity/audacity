@@ -1,3 +1,4 @@
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import call, patch
@@ -123,6 +124,32 @@ class ResponseParsingTests(unittest.TestCase):
         self.assertEqual(
             result["status"], "BatchCommand finished: Failed: plugin error"
         )
+
+
+class SaveProjectTests(unittest.TestCase):
+    @patch("audacity_mcp.server._run")
+    def test_rejects_existing_project_before_dispatch(self, run):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "existing.aup3"
+            target.touch()
+            with patch.object(server._paths, "resolve", return_value=target):
+                with self.assertRaisesRegex(ValueError, "cannot replace"):
+                    server.audacity_save_project(str(target))
+
+        run.assert_not_called()
+
+    @patch("audacity_mcp.server._run")
+    def test_saves_to_a_new_project_path(self, run):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "new.aup3"
+            run.return_value = {"operation": "save_project"}
+            with patch.object(server._paths, "resolve", return_value=target):
+                result = server.audacity_save_project(str(target))
+
+        run.assert_called_once_with(
+            "save_project", f'SaveProject2: Filename="{target}"'
+        )
+        self.assertEqual(result, run.return_value)
 
 
 if __name__ == "__main__":

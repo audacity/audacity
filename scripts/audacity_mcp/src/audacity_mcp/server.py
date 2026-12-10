@@ -192,11 +192,15 @@ def audacity_open_project(
     },
 )
 def audacity_save_project(
-    filename: Annotated[str, Field(min_length=1, description="Destination project file within an allowed directory")],
-    confirm_overwrite: Annotated[bool, Field(description="Set true only when replacing an existing file")] = False,
+    filename: Annotated[str, Field(min_length=1, description="New project file within an allowed directory")],
 ) -> dict[str, Any]:
-    """Save the active project to a path; replacing an existing file requires confirmation."""
-    path = _output_path(filename, confirm_overwrite)
+    """Save the active project to a new path; existing project files cannot be replaced."""
+    path = _paths.resolve(filename, must_exist=False)
+    if path.exists():
+        raise ValueError(
+            "Audacity cannot replace an existing project file with SaveProject2; "
+            "choose a new filename."
+        )
     command = f"SaveProject2: Filename={quote_value(str(path))}"
     return _run("save_project", command)
 
