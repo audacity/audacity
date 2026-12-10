@@ -22,6 +22,7 @@ public:
     // WideSampleSequence
     size_t NChannels() const override;
     float GetChannelVolume(int channel) const override;
+    float GetVolume() const override;
     double GetStartTime() const override;
     double GetEndTime() const override;
     double GetRate() const override;
