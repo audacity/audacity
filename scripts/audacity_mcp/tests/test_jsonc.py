@@ -48,6 +48,14 @@ class JsoncTests(unittest.TestCase):
 
                 self.assertEqual(error.exception.pos, source.index("}"))
 
+    def test_rejects_trailing_comma_without_value(self):
+        sources = ('{"args":[,]}', '{"args":[ /* comment */, ]}', '{"arg":,}')
+
+        for source in sources:
+            with self.subTest(source=source):
+                with self.assertRaises(json.JSONDecodeError):
+                    loads(source)
+
     def test_cli_accepts_utf8_bom(self):
         script = Path(__file__).resolve().parents[1] / "jsonc.py"
         with tempfile.TemporaryDirectory() as directory:

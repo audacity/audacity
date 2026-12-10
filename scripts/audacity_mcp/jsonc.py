@@ -86,7 +86,16 @@ def _strip_trailing_commas(text: str) -> str:
             next_index = index + 1
             while next_index < len(text) and text[next_index].isspace():
                 next_index += 1
-            if next_index == len(text) or text[next_index] not in "]}":
+            previous_index = index - 1
+            while previous_index >= 0 and text[previous_index].isspace():
+                previous_index -= 1
+            has_previous_value = (
+                previous_index >= 0 and text[previous_index] not in "[{,:"
+            )
+            if (
+                not has_previous_value
+                or (next_index < len(text) and text[next_index] not in "]}")
+            ):
                 result.append(character)
         else:
             result.append(character)
