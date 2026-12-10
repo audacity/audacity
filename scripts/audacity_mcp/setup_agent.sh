@@ -89,7 +89,7 @@ VENV_PYTHON="$INSTALL_DIR/bin/python"
 SERVER_COMMAND="$INSTALL_DIR/bin/audacity-mcp"
 
 configure_vscode() {
-    "$PYTHON" - "$CONFIG_PATH" "$SERVER_COMMAND" "$REPLACE_EXISTING_SERVER" "$1" <<'PY'
+    "$PYTHON" - "$CONFIG_PATH" "$SERVER_COMMAND" "$REPLACE_EXISTING_SERVER" "$1" "$SCRIPT_DIR" <<'PY'
 import json
 import os
 import shutil
@@ -98,8 +98,10 @@ import sys
 import tempfile
 from datetime import datetime
 
-config_path, server_command, replace_existing, mode = sys.argv[1:]
+config_path, server_command, replace_existing, mode, script_dir = sys.argv[1:]
 replace_existing = replace_existing == "1"
+sys.path.insert(0, script_dir)
+from jsonc import loads as load_jsonc
 
 
 def load_config():
@@ -109,10 +111,10 @@ def load_config():
     else:
         try:
             with open(config_path, encoding="utf-8") as config_file:
-                config = json.load(config_file)
+                config = load_jsonc(config_file.read())
         except (OSError, json.JSONDecodeError) as error:
             raise SystemExit(
-                f"Could not read valid JSON from '{config_path}'; the file was not changed: {error}"
+                f"Could not read valid JSON or JSONC from '{config_path}'; the file was not changed: {error}"
             )
         exists = True
 
