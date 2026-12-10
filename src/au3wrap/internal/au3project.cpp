@@ -351,8 +351,7 @@ void Au3ProjectAccessor::close()
         // Attempt to compact the project
         projectFileIO.Compact({ m_lastSavedTracks.get() });
 
-        if (
-            !projectFileIO.WasCompacted() && undoManager.UnsavedChanges()) {
+        if (!projectFileIO.WasCompacted()) {
             // If compaction failed, we must do some work in case of close
             // without save.  Don't leave the document blob from the last
             // push of undo history, when that undo state may get purged
