@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import call, patch
 
 from audacity_mcp import server
@@ -51,6 +52,50 @@ class SelectionTests(unittest.TestCase):
                 ],
             },
         )
+
+
+class ExportRangeTests(unittest.TestCase):
+    @patch("audacity_mcp.server._output_path", return_value=Path("output.wav"))
+    @patch("audacity_mcp.server._run")
+    def test_does_not_export_when_range_selection_fails(self, run, _output_path):
+        run.return_value = {
+            "audacity_response": "BatchCommand finished: Failed"
+        }
+
+        with self.assertRaisesRegex(RuntimeError, "failed to select"):
+            server.audacity_export_audio(
+                "output.wav", start_seconds=1, end_seconds=2
+            )
+
+        run.assert_called_once_with(
+            "select_export_range", "SelectTime: Start=1 End=2"
+        )
+
+    @patch("audacity_mcp.server._output_path", return_value=Path("output.wav"))
+    @patch("audacity_mcp.server._run")
+    def test_selects_range_before_export(self, run, _output_path):
+        run.side_effect = [
+            {"audacity_response": "BatchCommand finished: OK"},
+            {"operation": "export_audio"},
+        ]
+
+        result = server.audacity_export_audio(
+            "output.wav", start_seconds=1, end_seconds=2
+        )
+
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call(
+                    "select_export_range", "SelectTime: Start=1 End=2"
+                ),
+                call(
+                    "export_audio",
+                    'Export2: Filename="output.wav" NumChannels=2',
+                ),
+            ],
+        )
+        self.assertEqual(result, {"operation": "export_audio"})
 
 
 if __name__ == "__main__":
