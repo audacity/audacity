@@ -230,9 +230,15 @@ class PipeTransportTests(unittest.TestCase):
             try:
                 client._connect()
                 self.assertTrue(server_ready.wait(timeout=2))
-                with self.assertRaises(TimeoutError):
+                with self.assertRaisesRegex(
+                    TimeoutError, "check the project.*restart the MCP server process"
+                ):
                     client.send_command("GetInfo: Type=Tracks")
-                with self.assertRaisesRegex(RuntimeError, "previous.*timed out"):
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "previous.*timed out.*check the project.*"
+                    "restart the MCP server process",
+                ):
                     client.send_command("GetInfo: Type=Tracks")
             finally:
                 response_release.set()

@@ -365,7 +365,8 @@ class AudacityPipeClient:
             if self._timed_out:
                 raise RuntimeError(
                     "The previous Audacity script-pipe request timed out; "
-                    "create a new client instead of reusing this connection."
+                    "its result may still arrive; check the project status, then "
+                    "restart the MCP server process before sending further requests."
                 )
             try:
                 self._connect()
@@ -411,7 +412,8 @@ class AudacityPipeClient:
                 self.close()
                 raise TimeoutError(
                     "Timed out waiting for Audacity. It may still be processing the "
-                    "command; check the project before retrying destructive operations."
+                    "command; check the project status, then restart the MCP server "
+                    "process before retrying."
                 )
             if self._windows_transport is not None:
                 chunk = self._windows_transport.read_available()
