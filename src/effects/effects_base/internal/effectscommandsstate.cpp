@@ -31,6 +31,10 @@ void EffectsCommandsState::init()
         updateCommandStates();
     });
 
+    globalContext()->isRecordingChanged().onNotify(this, [this]() {
+        updateCommandStates();
+    });
+
     effectExecutionScenario()->lastProcessorIsNowAvailable().onNotify(this, [this]() {
         updateCommandStates({ EFFECTS_REPEAT_LAST_EFFECT_COMMAND });
     });
@@ -50,6 +54,7 @@ void EffectsCommandsState::deinit()
         m_moduleRegister->commandListChanged().disconnect(this);
     }
     globalContext()->currentProjectChanged().disconnect(this);
+    globalContext()->isRecordingChanged().disconnect(this);
     effectExecutionScenario()->lastProcessorIsNowAvailable().disconnect(this);
     frequencySelectionController()->frequencySelectionChanged().disconnect(this);
 }
@@ -82,7 +87,8 @@ bool EffectsCommandsState::isSpectralEffect(const EffectId& effectId) const
 CommandState EffectsCommandsState::commandState(const Command& command) const
 {
     if (command == EFFECTS_REPEAT_LAST_EFFECT_COMMAND) {
-        return CommandState(globalContext()->currentProject() != nullptr && effectExecutionScenario()->lastProcessorIsAvailable(), false);
+        return CommandState(globalContext()->currentProject() != nullptr && !globalContext()->isRecording()
+                            && effectExecutionScenario()->lastProcessorIsAvailable(), false);
     }
 
     const EffectId effectId = effectIdFromCommand(command);
@@ -95,7 +101,7 @@ CommandState EffectsCommandsState::commandState(const Command& command) const
 
 CommandState EffectsCommandsState::effectCommandState(const EffectId& effectId) const
 {
-    if (globalContext()->currentProject() == nullptr) {
+    if (globalContext()->currentProject() == nullptr || globalContext()->isRecording()) {
         return CommandState(false, false);
     }
 
