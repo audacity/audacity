@@ -9,6 +9,7 @@ import Muse.Ui
 import Muse.UiComponents
 
 import Audacity.ProjectScene
+import Audacity.Playback
 
 Rectangle {
     id: root
@@ -26,9 +27,11 @@ Rectangle {
     property bool pendingGripFocusHandle: false
     property int pendingDialogRestoreIndex: -1
     readonly property bool hasPendingDialogRestore: root.pendingDialogRestoreIndex >= 0
+    readonly property bool isRecording: playbackState.isRecording
 
     Component.onCompleted: {
         trackEffectListModel.load()
+        playbackState.init()
     }
 
     function focusGripAtIndex(targetIndex, focusGripHandle) {
@@ -49,6 +52,10 @@ Rectangle {
 
     RealtimeEffectListModel {
         id: trackEffectListModel
+    }
+
+    PlaybackStateModel {
+        id: playbackState
     }
 
     Component {
@@ -83,6 +90,7 @@ Rectangle {
             width: trackEffectList.width - scrollbarContainer.width
             navigationPanel: root.navigationPanel
             navigationOrder: root.navigationOrderStart + model.index
+            editable: !root.isRecording
 
             onGripReorderCommitted: function (targetIndex, focusGripHandle) {
                 root.pendingGripFocusIndex = targetIndex

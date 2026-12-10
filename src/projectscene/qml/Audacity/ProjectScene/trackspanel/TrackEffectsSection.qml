@@ -121,7 +121,7 @@ Rectangle {
 
         FlatButton {
             id: addEffectButton
-            enabled: prv.enabled && effectList.trackSupportsEffects
+            enabled: prv.enabled && effectList.trackSupportsEffects && !effectList.isRecording
             Layout.fillWidth: true
             Layout.minimumHeight: prv.addEffectButtonHeight
             Layout.maximumHeight: prv.addEffectButtonHeight

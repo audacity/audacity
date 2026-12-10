@@ -23,6 +23,8 @@ ListItemBlank {
     property bool innerNavigationActive: false
     property bool innerGripReorderActive: false
     property int gripReorderTargetIndex: -1
+    //! Whether the effect can be removed, replaced or reordered
+    property bool editable: true
 
     signal gripReorderCommitted(int targetIndex, bool focusGripHandle)
     signal effectDialogOpened
@@ -82,7 +84,7 @@ ListItemBlank {
     }
 
     function handleOuterReorder(step) {
-        if (!root.navigation.active || root.innerNavigationActive) {
+        if (!root.editable || !root.navigation.active || root.innerNavigationActive) {
             return
         }
 
@@ -244,6 +246,7 @@ ListItemBlank {
             backgroundRadius: 2
 
             visible: true
+            enabled: root.editable
             transparent: !root.innerGripReorderActive
             hoverHitColor: normalColor
             accentButton: root.innerGripReorderActive
@@ -358,6 +361,8 @@ ListItemBlank {
         FlatButton {
             id: chooseEffectDropdown
 
+            enabled: root.editable
+
             navigation.panel: root.innerNavigationPanel
             navigation.order: effectNameButton.navigation.order + 1
             navigation.name: "replace btn - " + prv.title
@@ -441,6 +446,9 @@ ListItemBlank {
         function onNavigationEvent(event) {
             switch (event.type) {
             case NavigationEvent.Trigger:
+                if (!root.editable) {
+                    return
+                }
                 if (root.innerGripReorderActive) {
                     root.innerGripReorderActive = false
                     root.commitGripReorder(true)
