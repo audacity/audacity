@@ -7,8 +7,9 @@ from audacity_mcp.pipe import AudacityPipeClient
 
 @unittest.skipUnless(
     os.name == "nt"
-    and os.environ.get("AUDACITY_MCP_RUN_INTEGRATION_TESTS") == "1",
-    "Set AUDACITY_MCP_RUN_INTEGRATION_TESTS=1 on Windows with Audacity running",
+    and os.environ.get("AUDACITY_MCP_RUN_INTEGRATION_TESTS") == "1"
+    and os.environ.get("AUDACITY_MCP_TEST_DISPOSABLE_PROJECT") == "1",
+    "Set both integration-test variables on Windows only with a disposable project open",
 )
 class WindowsAudacityIntegrationTests(unittest.TestCase):
     def _read_tracks(self, client):
