@@ -702,7 +702,7 @@ void ExportPreferencesModel::updateExportChannels()
     const auto project = globalContext()->currentTrackeditProject();
     if (project) {
         const bool recordsStereo = m_settingsOnly && audioDriverController()->configuration().inputChannels >= 2;
-        const bool hasStereo = recordsStereo || au::trackedit::utils::hasStereoTrack(project->trackList());
+        const bool hasStereo = recordsStereo || au::trackedit::utils::hasStereoOrPannedTrack(project->trackList());
         ExportChannelsPref::ExportChannels recommended = hasStereo
                                                          ? ExportChannelsPref::ExportChannels::STEREO
                                                          : ExportChannelsPref::ExportChannels::MONO;

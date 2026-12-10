@@ -87,6 +87,16 @@ bool trackMute(const Au3Track* track)
 
     return playableTrack->GetMute();
 }
+
+float trackPan(const Au3Track* track)
+{
+    const auto* waveTrack = dynamic_cast<const WaveTrack*>(track);
+    if (waveTrack == nullptr) {
+        return 0.0f;
+    }
+
+    return waveTrack->GetPan();
+}
 }
 
 namespace {
@@ -161,6 +171,7 @@ au::trackedit::Track DomConverter::track(const Au3Track* track)
     au4t.rate = trackRate(track);
     au4t.solo = trackSolo(track);
     au4t.mute = trackMute(track);
+    au4t.pan = trackPan(track);
     return au4t;
 }
 
