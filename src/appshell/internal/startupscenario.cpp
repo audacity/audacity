@@ -277,7 +277,8 @@ void StartupScenario::showStartupDialogsIfNeed(StartupModeType)
         };
 
         if (!configuration()->hasCompletedFirstLaunchSetup()) {
-            interactive()->open(FIRST_LAUNCH_SETUP_URI).then(this, [](const muse::Val&, auto resolve) {
+            interactive()->open(FIRST_LAUNCH_SETUP_URI).then(this, [this](const muse::Val&, auto resolve) {
+                tryCheckForUpdate();
                 return resolve();
             });
         } else {
@@ -325,6 +326,12 @@ void StartupScenario::restoreLastSession()
 void StartupScenario::tryCheckForUpdate()
 {
     if (!appUpdateScenario() || !appUpdateScenario()->needCheckForUpdate()) {
+        return;
+    }
+
+    // Before the first launch setup is finished the user not yet allowed update checks
+    // so postpone the check
+    if (!configuration()->hasCompletedFirstLaunchSetup()) {
         return;
     }
 
