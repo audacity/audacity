@@ -63,6 +63,9 @@ void GeneralPreferencesModel::checkUpdateForCurrentLanguage()
     });
 
     m_languageUpdateProgress.finished().onReceive(this, [this, languageCode](const muse::ProgressResult& res) {
+        // A failed download stops halfway, which would leave the progress bar in place of the button
+        emit receivingUpdateForCurrentLanguage(0, 0, QString());
+
         QString languageName = languagesService()->language(languageCode).name;
         if (res.ret.code() == static_cast<int>(Err::AlreadyUpToDate)) {
             //: %1 is the name of the language whose translation files are up to date
