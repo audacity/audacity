@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from jsonc import loads
+from scripts.audacity_mcp.jsonc import loads
 
 
 class JsoncTests(unittest.TestCase):
