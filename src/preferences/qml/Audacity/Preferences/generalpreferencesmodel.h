@@ -109,6 +109,8 @@ signals:
     void availableSpaceChanged();
 
 private:
+    QString systemLanguageEntryName() const;
+
     muse::Progress m_languageUpdateProgress;
 
     bool m_restartRequired = false;
