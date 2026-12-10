@@ -23,6 +23,7 @@
 
 #include "languages/languageserrors.h"
 
+#include <QLocale>
 #include <QStorageInfo>
 
 #include "log.h"
@@ -105,7 +106,7 @@ QVariantList GeneralPreferencesModel::languages() const
 
     QVariantMap systemLanguageObj;
     systemLanguageObj["code"] = SYSTEM_LANGUAGE_CODE;
-    systemLanguageObj["name"] = muse::qtrc("preferences", "System default");
+    systemLanguageObj["name"] = systemLanguageEntryName();
     result.prepend(systemLanguageObj);
 
     return result;
@@ -114,6 +115,21 @@ QVariantList GeneralPreferencesModel::languages() const
 QString GeneralPreferencesModel::currentLanguageCode() const
 {
     return languagesConfiguration()->currentLanguageCode().val;
+}
+
+QString GeneralPreferencesModel::systemLanguageEntryName() const
+{
+    // The name from the languages list, when the app supports the system language
+    QString languageName = languagesService()->language(SYSTEM_LANGUAGE_CODE).name;
+    if (languageName.isEmpty()) {
+        languageName = QLocale::system().nativeLanguageName();
+    }
+    if (languageName.isEmpty()) {
+        return muse::qtrc("preferences", "System default");
+    }
+
+    //: %1 is the name of the language of the system, in that language. Example: "System: Français"
+    return muse::qtrc("preferences", "System: %1").arg(languageName);
 }
 
 bool GeneralPreferencesModel::canUpdateCurrentLanguage() const
