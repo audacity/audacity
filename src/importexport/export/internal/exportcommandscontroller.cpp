@@ -19,14 +19,14 @@ using namespace au::importexport;
 using namespace muse;
 
 namespace {
-ExportChannelsPref::ExportChannels toExportChannels(ExportChannelLayout layout, bool hasStereoTrack)
+ExportChannelsPref::ExportChannels toExportChannels(ExportChannelLayout layout, bool hasStereoOrPannedTrack)
 {
     switch (layout) {
     case ExportChannelLayout::Mono: return ExportChannelsPref::ExportChannels::MONO;
     case ExportChannelLayout::Stereo: return ExportChannelsPref::ExportChannels::STEREO;
     case ExportChannelLayout::Auto: break;
     }
-    return hasStereoTrack ? ExportChannelsPref::ExportChannels::STEREO : ExportChannelsPref::ExportChannels::MONO;
+    return hasStereoOrPannedTrack ? ExportChannelsPref::ExportChannels::STEREO : ExportChannelsPref::ExportChannels::MONO;
 }
 
 Val toParametersVal(const ExportParameters& parameters)
@@ -108,7 +108,7 @@ Ret ExportCommandsController::runExport(const std::string& extension, int sample
     }
 
     const ExportChannelsPref::ExportChannels channelsType
-        = toExportChannels(channels, trackedit::utils::hasStereoTrack(globalContext()->currentTrackeditProject()->trackList()));
+        = toExportChannels(channels, trackedit::utils::hasStereoOrPannedTrack(globalContext()->currentTrackeditProject()->trackList()));
 
     IExporter::Options options {
         { IExporter::OptionKey::Format, Val(*formatName) },
