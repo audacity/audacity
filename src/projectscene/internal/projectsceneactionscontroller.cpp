@@ -83,6 +83,7 @@ void ProjectSceneActionsController::init()
     cd->onRequest(this, PROJECTSCENE_TOGGLE_PLAYBACK_ON_RULER_CLICK_COMMAND, [this]() { return togglePlaybackOnRulerClickEnabled(); });
     cd->onRequest(this, PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_COMMAND, [this](const Params& params) { return toggleTrackHalfWave(params); });
     cd->onRequest(this, PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND, [this]() { return toggleAutomation(); });
+    cd->onRequest(this, PROJECTSCENE_SNAP_COMMAND, [this]() { return toggleSnap(); });
     cd->onRequest(this, PROJECTSCENE_CLIP_PITCH_AND_SPEED_COMMAND, [this](const Params& params) {
         return openClipPitchAndSpeedEdit(params);
     });
@@ -306,6 +307,22 @@ muse::Ret ProjectSceneActionsController::toggleAutomation()
     }
 
     viewState->setClipGainAutomationEnabled(enablingAutomation);
+    return make_ok();
+}
+
+muse::Ret ProjectSceneActionsController::toggleSnap()
+{
+    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    if (!prj) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const auto viewState = prj->viewState();
+    if (viewState == nullptr) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    viewState->setIsSnapEnabled(!viewState->isSnapEnabled());
     return make_ok();
 }
 

@@ -523,7 +523,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Snapping"),
         InputSchema(),
         Decoration(IconCode::Code::MAGNET),
-        Availability::Internal
+        Availability::UI
     },
 };
 }

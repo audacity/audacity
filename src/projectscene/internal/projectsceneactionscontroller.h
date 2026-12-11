@@ -65,6 +65,7 @@ private:
     muse::Ret togglePinnedPlayHead();
     muse::Ret togglePlaybackOnRulerClickEnabled();
     muse::Ret toggleAutomation();
+    muse::Ret toggleSnap();
     muse::Ret toggleTrackHalfWave(const muse::rcommand::Params& params);
 
     void changeFontForLabels();
