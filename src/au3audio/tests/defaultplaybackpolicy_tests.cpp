@@ -163,6 +163,31 @@ TEST_F(DefaultPlaybackPolicyTests, SeekWithAnInactiveLoopRegion_ContinuesToThePl
 }
 
 /**
+ * @brief SPEC (PR #12755): a seek before the loop region while looping lands where asked
+ * @details A ruler click before the loop must not be clamped onto the loop start: playback
+ *          continues from the clicked position, runs into the loop region and loops from there,
+ *          exactly like a stream started from a cursor before the loop
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBeforeTheLoopWhileLooping_LandsThere)
+{
+    //! [GIVEN] An active loop region and a stream started before it
+    setLoopRegion(LOOP_START, LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(0.1);
+
+    //! [GIVEN] Playback has entered the loop region
+    m_schedule->SetSequenceTime(0.5);
+
+    //! [WHEN] The user seeks back before the loop region (AudioIO::CallbackDoSeek)
+    const double landed = policy.OffsetSequenceTime(*m_schedule, -0.4);
+
+    //! [THEN] The seek lands where asked, not on the loop start
+    EXPECT_NEAR(landed, 0.1, TIME_TOLERANCE);
+
+    //! [THEN] The current pass runs from there to the loop end before wrapping
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), LOOP_END - 0.1, TIME_TOLERANCE);
+}
+
+/**
  * @brief A seek past the loop region end while looping is clamped to the loop end
  * @details Pins the upper bound that stays: the schedule has nothing past its end
  */

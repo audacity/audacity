@@ -10,12 +10,11 @@
 
 namespace au::au3audio {
 DefaultPlaybackPolicy::DefaultPlaybackPolicy(AudacityProject& project,
-                                             double playableEndTime, double loopEndTime, std::optional<double> pStartTime,
+                                             double playableEndTime, double loopEndTime,
                                              bool loopEnabled)
     : mProject{project}
     , mPlayableEndTime{playableEndTime}
     , mLoopEndTime{loopEndTime}
-    , mpStartTime{pStartTime}
     , mLoopEnabled{loopEnabled}
 {}
 
@@ -63,20 +62,8 @@ bool DefaultPlaybackPolicy::Done(
 double DefaultPlaybackPolicy::OffsetSequenceTime(
     PlaybackSchedule& schedule, double offset)
 {
-    auto time = schedule.GetSequenceTime();
-
-    // Assuming that mpStartTime always has a value when this policy is used
-    if (mpStartTime) {
-        if (mLoopEnabled) {
-            if (time < schedule.mT0) {
-                time = std::clamp(time + offset, *mpStartTime, schedule.mT1);
-            } else {
-                time = std::clamp(time + offset, schedule.mT0, schedule.mT1);
-            }
-        } else {
-            time += offset;
-        }
-    }
+    // No lower bound: a seek before the loop region runs into it, like a stream started there
+    const double time = std::min(schedule.GetSequenceTime() + offset, schedule.mT1);
 
     schedule.RealTimeInit(time);
     return time;

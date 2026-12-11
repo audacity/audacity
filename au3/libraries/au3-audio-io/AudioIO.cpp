@@ -3541,6 +3541,8 @@ int AudioIoCallback::CallbackDoSeek()
     mSeek = 0.0;
 
     // Reset mixer bounds and positions, and flush buffers, for all sequences.
+    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
+    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
     for (auto& mixer : mPlaybackMixers) {
         mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
     }
