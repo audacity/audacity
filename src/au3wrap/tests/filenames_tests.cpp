@@ -89,3 +89,13 @@ TEST_F(FileNamesTests, NonexistentDirectoryIsNotMergedWithExistingOne)
     FileNames::RemoveDuplicatesFromPathList(paths);
     EXPECT_EQ(paths.size(), 2);
 }
+
+TEST_F(FileNamesTests, OverriddenUserDirsAreUsedForAllTargets)
+{
+    FileNames::OverrideUserDirs(path("real"));
+    EXPECT_EQ(FileNames::CacheDir(), path("real"));
+    EXPECT_EQ(FileNames::ConfigDir(), path("real"));
+    EXPECT_EQ(FileNames::DataDir(), path("real"));
+    EXPECT_EQ(FileNames::StateDir(), path("real"));
+    EXPECT_TRUE(FileNames::PluginSettings().StartsWith(path("real")));
+}

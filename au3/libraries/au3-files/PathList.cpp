@@ -135,7 +135,6 @@ void FileNames::InitializePathList()
     addUniquePath(searchPaths, binDir + "\\Languages");
 
     // Set up temp directory in user local data
-    PC::MakePath(userAppData);
     TempDirectory::SetDefaultTempDir(
         wxString::FromUTF8((userAppData + "\\SessionData").c_str()));
 
