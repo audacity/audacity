@@ -139,11 +139,6 @@ bool PlatformCompatibility::DirectoryExists(const std::string& path)
     return QDir(QString::fromStdString(path)).exists();
 }
 
-bool PlatformCompatibility::MakePath(const std::string& path)
-{
-    return QDir().mkpath(QString::fromStdString(path));
-}
-
 std::string PlatformCompatibility::NormalizePath(const std::string& path)
 {
     if (path.empty()) {

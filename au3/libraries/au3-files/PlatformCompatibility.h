@@ -49,7 +49,6 @@ std::string FILES_API GetUserId();
 std::string FILES_API GetParentDir(const std::string& path);
 std::string FILES_API GetEnvironmentVar(const char* name);
 bool FILES_API DirectoryExists(const std::string& path);
-bool FILES_API MakePath(const std::string& path);
 std::string FILES_API NormalizePath(const std::string& path);
 std::vector<std::string> FILES_API SplitSearchPath(const std::string& pathString);
 }

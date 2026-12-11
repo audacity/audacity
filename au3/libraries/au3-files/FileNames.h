@@ -125,6 +125,8 @@ FILES_API FilePath DataDir();
     * Where audacity keeps its user state squirreled away, by default ~/.local/state/audacity/
     * on Unix, Application Data/Audacity on windows system */
 FILES_API FilePath StateDir();
+/** \brief Use one directory as the cache, config, data and state directory */
+FILES_API void OverrideUserDirs(const FilePath& dir);
 
 FILES_API FilePath ResourcesDir();
 FILES_API FilePath HtmlHelpDir();
