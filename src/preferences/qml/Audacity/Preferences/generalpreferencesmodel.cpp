@@ -23,6 +23,7 @@
 
 #include "languages/languageserrors.h"
 
+#include <QLocale>
 #include <QStorageInfo>
 
 #include "log.h"
@@ -63,11 +64,18 @@ void GeneralPreferencesModel::checkUpdateForCurrentLanguage()
     });
 
     m_languageUpdateProgress.finished().onReceive(this, [this, languageCode](const muse::ProgressResult& res) {
+        // A failed download stops halfway, which would leave the progress bar in place of the button
+        emit receivingUpdateForCurrentLanguage(0, 0, QString());
+
+        QString languageName = languagesService()->language(languageCode).name;
         if (res.ret.code() == static_cast<int>(Err::AlreadyUpToDate)) {
             //: %1 is the name of the language whose translation files are up to date
-            QString msg = muse::qtrc("preferences", "Your version of “%1” is up to date.")
-                          .arg(languagesService()->language(languageCode).name);
+            QString msg = muse::qtrc("preferences", "Your version of “%1” is up to date.").arg(languageName);
             interactive()->info(msg.toStdString(), std::string());
+        } else if (!res.ret) {
+            //: %1 is the name of the language whose translation files could not be updated
+            QString msg = muse::qtrc("preferences", "Could not update “%1”.").arg(languageName);
+            interactive()->error(msg.toStdString(), res.ret.text());
         }
     });
 }
@@ -98,7 +106,7 @@ QVariantList GeneralPreferencesModel::languages() const
 
     QVariantMap systemLanguageObj;
     systemLanguageObj["code"] = SYSTEM_LANGUAGE_CODE;
-    systemLanguageObj["name"] = muse::qtrc("preferences", "System default");
+    systemLanguageObj["name"] = systemLanguageEntryName();
     result.prepend(systemLanguageObj);
 
     return result;
@@ -107,6 +115,32 @@ QVariantList GeneralPreferencesModel::languages() const
 QString GeneralPreferencesModel::currentLanguageCode() const
 {
     return languagesConfiguration()->currentLanguageCode().val;
+}
+
+QString GeneralPreferencesModel::systemLanguageEntryName() const
+{
+    // The name from the languages list, when the app supports the system language
+    QString languageName = languagesService()->language(SYSTEM_LANGUAGE_CODE).name;
+    if (languageName.isEmpty()) {
+        languageName = QLocale::system().nativeLanguageName();
+    }
+    if (languageName.isEmpty()) {
+        return muse::qtrc("preferences", "System default");
+    }
+
+    //: %1 is the name of the language of the system, in that language. Example: "System: Français"
+    return muse::qtrc("preferences", "System: %1").arg(languageName);
+}
+
+bool GeneralPreferencesModel::canUpdateCurrentLanguage() const
+{
+    // The app is written in this language, so there is no translation of it to download
+    static const QString SOURCE_LANGUAGE_CODE("en_US");
+
+    // Empty when "System default" finds no supported language
+    const QString code = languagesService()->language(currentLanguageCode()).code;
+
+    return !code.isEmpty() && code != SOURCE_LANGUAGE_CODE;
 }
 
 QStringList GeneralPreferencesModel::keyboardLayouts() const
