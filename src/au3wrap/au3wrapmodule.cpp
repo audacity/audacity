@@ -6,6 +6,7 @@
 #include <wx/log.h>
 
 #include "mod-ffmpeg/FFmpeg.h"
+#include "au3-files/FileNames.h"
 #include "au3-import-export/Import.h"
 #include "au3-import-export/ExportPluginRegistry.h"
 #include "au3-preferences/Prefs.h"
@@ -47,6 +48,11 @@ void Au3WrapModule::registerExports()
 
 void Au3WrapModule::onPreInit(const muse::IApplication::RunMode&)
 {
+    // Only with a custom dir: on Windows and Linux the default au3 dirs are not userAppDataPath and keep the files of existing users
+    if (!globalConfiguration()->userDataDir().empty()) {
+        FileNames::OverrideUserDirs(wxFromPath(globalConfiguration()->userAppDataPath()));
+    }
+
     // Make sure the logger is initialized before other modules.
     // Note: ownership is transferred to wxLog via SetActiveTarget.
     // AudacityLogger::Get() may later replace and delete this target,

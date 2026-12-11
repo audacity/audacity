@@ -60,6 +60,8 @@ void CommandLineParser::init()
     m_parser.addOption(QCommandLineOption({ "D", "monitor-resolution" }, "Specify monitor resolution", "DPI"));
 
     m_parser.addOption(QCommandLineOption({ "F", "factory-settings" }, "Use factory settings"));
+    m_parser.addOption(QCommandLineOption("user-data-dir",
+                                          "Use the given directory for all user data (settings, logs, session, projects, ...)", "dir"));
 
     m_parser.addOption(QCommandLineOption("memory-leak-report",
                                           "Track allocations and write a leak report on shutdown"
@@ -127,6 +129,10 @@ void CommandLineParser::parse(int argc, char** argv)
 
     if (m_parser.isSet("d")) {
         m_options->global.loggerLevel = muse::logger::Level::Debug;
+    }
+
+    if (m_parser.isSet("user-data-dir")) {
+        m_options->global.userDataDir = QDir(m_parser.value("user-data-dir")).absolutePath();
     }
 
     if (m_parser.isSet("D")) {
