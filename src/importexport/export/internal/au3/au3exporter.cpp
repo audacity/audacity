@@ -11,7 +11,6 @@
 
 #include "framework/global/async/asyncable.h"
 
-#include "au3-basic-ui/BasicUI.h"
 #include "au3-import-export/ExportPluginRegistry.h"
 #include "au3-import-export/ExportUtils.h"
 #include "au3-mixer/MixerOptions.h"
@@ -24,6 +23,7 @@
 #include "RegisterExportPlugins.h"
 
 #include "au3wrap/au3types.h"
+#include "au3wrap/internal/progressdialog.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 #include "importexport/export/exportutils.h"
 #include "trackedit/itrackeditproject.h"
@@ -115,14 +115,17 @@ public:
 
 class DialogExportProgressDelegate : public ExportProcessorDelegate
 {
+    const muse::modularity::ContextPtr mContext;
     std::atomic<bool> mCancelled { false };
     std::atomic<bool> mStopped { false };
     std::atomic<double> mProgress {};
 
     TranslatableString mStatus;
 
-    std::unique_ptr<BasicUI::ProgressDialog> mProgressDialog;
+    std::unique_ptr<au::au3::ProgressDialog> mProgressDialog;
 public:
+    explicit DialogExportProgressDelegate(const muse::modularity::ContextPtr& context)
+        : mContext(context) {}
 
     bool IsCancelled() const override
     {
@@ -150,10 +153,9 @@ public:
 
         if (!mProgressDialog) {
             //: Title of the export progress dialog
-            mProgressDialog = BasicUI::MakeProgress(::TranslatableString("import-export", "Export"), mStatus);
-        } else {
-            mProgressDialog->SetMessage(mStatus);
+            mProgressDialog = std::make_unique<au::au3::ProgressDialog>(mContext, ::TranslatableString("import-export", "Export"));
         }
+        mProgressDialog->SetMessage(mStatus);
 
         const auto result = mProgressDialog->Poll(mProgress * ProgressSteps, ProgressSteps);
 
@@ -296,7 +298,7 @@ muse::Ret Au3Exporter::runExport(Au3Project& project, const wxFileName& wxfilena
             while (f.wait_for(std::chrono::milliseconds(50)) != std::future_status::ready) {}
             result = f.get();
         } else {
-            DialogExportProgressDelegate delegate;
+            DialogExportProgressDelegate delegate(iocContext());
             std::thread(std::move(exportTask), std::ref(delegate)).detach();
             while (f.wait_for(std::chrono::milliseconds(50)) != std::future_status::ready) {
                 delegate.UpdateUI();
