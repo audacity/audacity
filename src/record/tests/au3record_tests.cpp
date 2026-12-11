@@ -14,6 +14,7 @@
 #include "context/tests/mocks/playbackstatemock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "project/tests/testtools.h"
+#include "trackedit/tests/mocks/projecthistorymock.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
@@ -30,6 +31,7 @@
 #include "playback/playbackcommands.h"
 
 #include "au3-mixer/AudioIOSequences.h"
+#include "au3-project-history/UndoManager.h"
 #include "au3-track/PendingTracks.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
@@ -76,7 +78,9 @@ public:
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
 
+        m_projectHistory = std::make_shared<NiceMock<trackedit::ProjectHistoryMock> >();
         m_record->globalContext.set(m_globalContext);
+        m_record->projectHistory.set(m_projectHistory);
         m_record->commandDispatcher.set(m_commandDispatcher);
         m_record->selectionController.set(m_selectionController);
         m_record->trackNavigationController.set(m_trackNavigationController);
@@ -242,6 +246,7 @@ public:
     std::shared_ptr<RecordConfigurationMock> m_recordConfiguration;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
     std::shared_ptr<playback::PlaybackConfigurationMock> m_playbackConfiguration;
+    std::shared_ptr<trackedit::ProjectHistoryMock> m_projectHistory;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<project::AudacityProjectMock> m_currentProject;
 
@@ -966,5 +971,19 @@ TEST_F(Au3RecordTests, FailingToStartRecordingIntoANewTrackRemovesIt)
     //! [THEN] There is no track
     EXPECT_TRUE(Au3TrackList::Get(projectRef()).empty());
     EXPECT_FALSE(PendingTracks::Get(projectRef()).HasPendingTracks());
+}
+
+TEST_F(Au3RecordTests, ATrackThatNoUndoStateHasIsNotInTheUndoStateTakenDuringTheRecordingIntoIt)
+{
+    //! [GIVEN] A selected track that no undo state has, as the one added to record on a new track
+    ::UndoManager::Get(projectRef()).PushState(TranslatableString {}, TranslatableString {}, UndoPush::NONE);
+    Au3WaveTrack* track = addSelectedMonoTrack();
+
+    //! [WHEN] Recording into it starts
+    ASSERT_TRUE(m_record->start());
+
+    //! [THEN] It is recorded into as a track that the recording adds, and the undo state taken now doesn't have it
+    EXPECT_TRUE(PendingTracks::Get(projectRef()).IsAddedForRecording(*track));
+    EXPECT_TRUE(Au3TrackList::Get(projectRef()).Duplicate()->empty());
 }
 }

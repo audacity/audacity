@@ -39,6 +39,9 @@ public:
      */
     void RegisterPendingNewTracks(TrackList& list);
 
+    //! For a track of the project that no undo state has, as one added to record into
+    void RegisterAddedForRecording(const Track& track);
+
     //! For a track of the project that a recording adds to, which the undo states have without what it adds
     //! (see Track::DuplicateForHistory)
     void RegisterRecordedInto(const Track& track);

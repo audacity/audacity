@@ -49,6 +49,7 @@ target_link_libraries(record PRIVATE
         au3-audio-io
         au3-label-track
         au3-project-file-io
+        au3-project-history
         au3-project-rate
         au3-clip-processing
         au3-strings

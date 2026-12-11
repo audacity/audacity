@@ -55,7 +55,14 @@ void PendingTracks::RegisterPendingNewTracks(TrackList& list)
     std::vector<Track*> added { list.begin(), list.end() };
     mTracks.Append(std::move(list));
     for (const auto pTrack : added) {
-        mAddedForRecording.push_back(pTrack->GetId());
+        RegisterAddedForRecording(*pTrack);
+    }
+}
+
+void PendingTracks::RegisterAddedForRecording(const Track& track)
+{
+    if (!IsAddedForRecording(track)) {
+        mAddedForRecording.push_back(track.GetId());
     }
 }
 
