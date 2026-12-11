@@ -253,6 +253,7 @@ TEST_F(TrackLabelsSelectionTests, SelectLabelWithSharedStalk_AddsToTheSelection_
     holdCtrl();
     ON_CALL(*m_selectionController, selectedLabels())
     .WillByDefault(Return(trackedit::LabelKeyList { trackedit::LabelKey(1, 12) }));
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(true));
 
     //! [EXPECT] Both are added, and what was selected stays
     EXPECT_CALL(*m_selectionController, addSelectedLabel(left.key)).Times(1);
@@ -291,5 +292,54 @@ TEST_F(TrackLabelsSelectionTests, SelectLabelWithSharedStalk_DeselectsOnRelease_
     //! [WHEN] The press is released without a drag
     m_model->toggleTracksDataSelectionByLabel(left);
     m_model->setTimelineContext(nullptr);
+}
+TEST_F(TrackLabelsSelectionTests, SelectLabel_KeepsTheTimeSelection_WhenPressedWithinIt)
+{
+    //! [GIVEN] A time selection that a label lies in
+    auto key = makeKey(1, 10);
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    ON_CALL(*m_selectionController, labelsIntersectingRangeSelection())
+    .WillByDefault(Return(trackedit::LabelKeyList { key.key }));
+
+    //! [EXPECT] The label is not selected and the time selection stays, so that a drag moves it
+    EXPECT_CALL(*m_selectionController, setSelectedLabels(_, _)).Times(0);
+    EXPECT_CALL(*m_selectionController, addSelectedLabel(_)).Times(0);
+    EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(0);
+
+    //! [WHEN] The label is pressed
+    m_model->selectLabel(key);
+}
+
+TEST_F(TrackLabelsSelectionTests, SelectLabel_ResetsTheTimeSelection_WhenSelectedOutsideIt)
+{
+    //! [GIVEN] A time selection that a label lies outside of
+    auto key = makeKey(1, 10);
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    ON_CALL(*m_selectionController, labelsIntersectingRangeSelection())
+    .WillByDefault(Return(trackedit::LabelKeyList {}));
+
+    //! [EXPECT] The label is selected in place of the time selection
+    EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(1);
+    EXPECT_CALL(*m_selectionController, setSelectedLabels(trackedit::LabelKeyList { key.key }, true)).Times(1);
+
+    //! [WHEN] The label is pressed
+    m_model->selectLabel(key);
+}
+
+TEST_F(TrackLabelsSelectionTests, SelectLabel_ResetsTheTimeSelection_WhenAddedWithCtrl)
+{
+    //! [GIVEN] A time selection that a label lies outside of
+    auto key = makeKey(1, 10);
+    holdCtrl();
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    ON_CALL(*m_selectionController, labelsIntersectingRangeSelection())
+    .WillByDefault(Return(trackedit::LabelKeyList {}));
+
+    //! [EXPECT] The label is selected in place of the time selection
+    EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(1);
+    EXPECT_CALL(*m_selectionController, addSelectedLabel(key.key)).Times(1);
+
+    //! [WHEN] The label is pressed with Ctrl
+    m_model->selectLabel(key);
 }
 }
