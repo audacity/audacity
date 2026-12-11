@@ -7,6 +7,7 @@
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-project/Project.h"
+#include "au3-track/PendingTracks.h"
 
 using namespace au::trackedit;
 using namespace au::au3;
@@ -63,6 +64,11 @@ void au::trackedit::Au3ProjectHistory::pushHistoryState(const std::string& longD
 void Au3ProjectHistory::pushHistoryState(const std::string& longDescription, const std::string& shortDescription, UndoPushType flags)
 {
     LOGI() << "pushHistoryState(\"" << shortDescription << "\", " << flags << ")";
+    if (recordingInProgress()) {
+        LOGI() << "No history state while recording: the state the recording pushes keeps this change";
+        m_interactionOngoing = false;
+        return;
+    }
     auto& project = projectRef();
     UndoPush undoFlags = static_cast<UndoPush>(flags);
     ::ProjectHistory::Get(project).PushState(::TranslatableString::untranslatable(QString::fromStdString(longDescription)),
@@ -75,6 +81,12 @@ void Au3ProjectHistory::pushHistoryState(const std::string& longDescription, con
 
 void au::trackedit::Au3ProjectHistory::rollbackState()
 {
+    if (recordingInProgress()) {
+        // The current state is the one from before the recording: restoring it would remove what is being recorded
+        LOGW() << "No rollback while recording";
+        m_interactionOngoing = false;
+        return;
+    }
     auto& project = projectRef();
     ::ProjectHistory::Get(project).RollbackState();
     m_interactionOngoing = false;
@@ -112,13 +124,16 @@ void Au3ProjectHistory::modifyState(bool autoSave)
         LOGW() << "Attempt to modify state during undoable action";
         return;
     }
+    if (recordingInProgress()) {
+        return;
+    }
     auto& project = projectRef();
     ::ProjectHistory::Get(project).ModifyState(autoSave);
 }
 
 void Au3ProjectHistory::modifyState(const std::type_index& restorerType)
 {
-    if (m_interactionOngoing) {
+    if (m_interactionOngoing || recordingInProgress()) {
         return;
     }
     auto& project = projectRef();
@@ -210,6 +225,12 @@ const muse::TranslatableString Au3ProjectHistory::lastActionNameAtIdx(size_t idx
 muse::async::Channel<HistoryEvent> Au3ProjectHistory::historyChanged() const
 {
     return m_historyChanged;
+}
+
+bool Au3ProjectHistory::recordingInProgress() const
+{
+    // The recording clears its pending tracks before it pushes its own state
+    return globalContext()->currentProject() && ::PendingTracks::Get(projectRef()).HasPendingTracks();
 }
 
 Au3Project& au::trackedit::Au3ProjectHistory::projectRef() const

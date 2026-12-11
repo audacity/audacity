@@ -54,6 +54,8 @@ public:
 private:
     au3::Au3Project& projectRef() const;
 
+    bool recordingInProgress() const;
+
     void doUndo();
     void doRedo();
 

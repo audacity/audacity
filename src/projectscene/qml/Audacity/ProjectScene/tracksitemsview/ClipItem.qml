@@ -1002,6 +1002,7 @@ Rectangle {
                     anchors.bottomMargin: 1
 
                     visible: root.isAutomationEnabled
+                    enabled: !playbackState.isRecording
 
                     lineColor: ui.theme.extra["audio_envelope_line"]
                     lineWidth: 2
