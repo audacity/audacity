@@ -181,6 +181,16 @@ const std::vector<CommandInfo> commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        PROJECT_EXPORT_NO_REENCODE_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Export &without re-encoding…"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Export audio without re-encoding (stream copy)…"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         PROJECT_EXPORT_LABELS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Export labels"),
