@@ -27,10 +27,12 @@ class PlaybackToolBarRecordLevelItem : public muse::uicomponents::ToolBarItem
     Q_PROPERTY(float level READ level WRITE setLevel NOTIFY levelChanged FINAL)
 
     Q_PROPERTY(float leftChannelPressure READ leftChannelPressure NOTIFY leftChannelPressureChanged)
+    Q_PROPERTY(float leftChannelRMS READ leftChannelRMS NOTIFY leftChannelRMSChanged FINAL)
     Q_PROPERTY(float leftRecentPeak READ leftRecentPeak NOTIFY leftRecentPeakChanged FINAL)
     Q_PROPERTY(float leftMaxPeak READ leftMaxPeak NOTIFY leftMaxPeakChanged FINAL)
 
     Q_PROPERTY(float rightChannelPressure READ rightChannelPressure NOTIFY rightChannelPressureChanged)
+    Q_PROPERTY(float rightChannelRMS READ rightChannelRMS NOTIFY rightChannelRMSChanged FINAL)
     Q_PROPERTY(float rightRecentPeak READ rightRecentPeak NOTIFY rightRecentPeakChanged FINAL)
     Q_PROPERTY(float rightMaxPeak READ rightMaxPeak NOTIFY rightMaxPeakChanged FINAL)
 
@@ -58,10 +60,12 @@ public:
     void setLevel(float newLevel);
 
     float leftChannelPressure() const;
+    float leftChannelRMS() const;
     float leftRecentPeak() const;
     float leftMaxPeak() const;
 
     float rightChannelPressure() const;
+    float rightChannelRMS() const;
     float rightRecentPeak() const;
     float rightMaxPeak() const;
 
@@ -90,10 +94,12 @@ signals:
     void levelChanged();
 
     void leftChannelPressureChanged(float leftChannelPressure);
+    void leftChannelRMSChanged();
     void leftRecentPeakChanged();
     void leftMaxPeakChanged();
 
     void rightChannelPressureChanged(float rightChannelPressure);
+    void rightChannelRMSChanged();
     void rightRecentPeakChanged();
     void rightMaxPeakChanged();
 
@@ -106,15 +112,18 @@ signals:
 
 private:
     void setAudioChannelVolumePressure(const audio::audioch_t chNum, const float newValue);
+    void setAudioChannelRMS(const audio::audioch_t chNum, const float newValue);
     void resetAudioChannelsVolumePressure();
 
     int m_level = 0;
 
     float m_leftChannelPressure = 0.0;
+    float m_leftChannelRMS = 0.0;
     float m_leftRecentPeak = 0.0;
     float m_leftMaxPeak = 0.0;
 
     float m_rightChannelPressure = 0.0;
+    float m_rightChannelRMS = 0.0;
     float m_rightRecentPeak = 0.0;
     float m_rightMaxPeak = 0.0;
 };
