@@ -4,9 +4,8 @@
 #include "customschemeregistrar.h"
 
 namespace au::au3cloud {
-// Dummy impl for macOS and Linux
+// Dummy impl for macOS
 // macOS register scheme via .plist
-// Linux reguster scheme via .desktop
 bool registerCustomScheme(const QString& /*scheme*/)
 {
     return true;
