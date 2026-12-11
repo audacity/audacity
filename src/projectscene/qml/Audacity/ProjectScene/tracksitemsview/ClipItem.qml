@@ -61,6 +61,8 @@ Rectangle {
     required property bool verticalSelectionEditInProgress
     property bool enableCursorInteraction: !selectionInProgress && !selectionEditInProgress && !verticalSelectionEditInProgress && !isBrush
     property bool isContrastFocusBorderEnabled: false
+    property bool isBeingRecorded: false
+    onIsBeingRecordedChanged: prv.raise(root.clipSelected)
 
     required property real selectionStartFrequency
     required property real selectionEndFrequency
@@ -134,7 +136,7 @@ Rectangle {
     opacity: root.moveActive && (clipSelected || clipMovesWithSelection) ? 0.5 : isAudible ? 1.0 : 0.3
 
     onMoveActiveChanged: {
-        root.parent.z = moveActive && (clipSelected || clipMovesWithSelection) ? 1 : 0
+        prv.raise(moveActive && (clipSelected || clipMovesWithSelection))
     }
 
     property int borderWidth: 1
@@ -177,7 +179,7 @@ Rectangle {
 
         onActiveChanged: function (active) {
             // Make sure the focus navigation border is visible on top of other clips
-            root.parent.z = active ? 1 : 0
+            prv.raise(active)
             if (active) {
                 root.forceActiveFocus()
             }
@@ -225,6 +227,11 @@ Rectangle {
 
     QtObject {
         id: prv
+
+        //! The clip being recorded stays above the clips it overlaps until the recording stops and makes room for it
+        function raise(raised) {
+            root.parent.z = root.isBeingRecorded ? 2 : (raised ? 1 : 0)
+        }
 
         readonly property int doubleClickInterval: 400
         readonly property int doubleClickMaxDistance: 5
@@ -509,9 +516,9 @@ Rectangle {
         onContainsMouseChanged: {
             root.leftTrimContainsMouse = containsMouse
             if (containsMouse || pressedButtons) {
-                root.parent.z = 1
+                prv.raise(true)
             } else {
-                root.parent.z = 0
+                prv.raise(false)
             }
         }
 
@@ -569,9 +576,9 @@ Rectangle {
         onContainsMouseChanged: {
             root.rightTrimContainsMouse = containsMouse
             if (containsMouse || pressedButtons) {
-                root.parent.z = 1
+                prv.raise(true)
             } else {
-                root.parent.z = 0
+                prv.raise(false)
             }
         }
 
@@ -1205,9 +1212,9 @@ Rectangle {
     // make sure clip and its handles are visible on top of nearby clips
     onClipSelectedChanged: {
         if (clipSelected) {
-            root.parent.z = 1
+            prv.raise(true)
         } else {
-            root.parent.z = 0
+            prv.raise(false)
         }
     }
 

@@ -374,8 +374,3 @@ muse::async::Notification Au3AudioEngine::streamStopped() const
 {
     return m_streamStopped;
 }
-
-muse::async::Channel<au::au3::Au3TrackId, au::au3::Au3ClipId> Au3AudioEngine::recordingClipChanged() const
-{
-    return s_audioIOListener->recordingClipChanged();
-}

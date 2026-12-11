@@ -46,9 +46,11 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <typeindex>
 #include <vector>
 #include "au3-registries/ClientData.h"
+#include "au3-utility/GlobalVariable.h"
 #include "au3-utility/Observer.h"
 
 //! Type of message published by UndoManager
@@ -143,6 +145,7 @@ struct UndoStackElem {
     UndoState state;
     TranslatableString description;
     TranslatableString shortDescription;
+    std::optional<uint64_t> fingerprint;
 };
 
 using UndoStack = std::vector <std::unique_ptr<UndoStackElem> >;
@@ -177,6 +180,12 @@ public:
     UndoManager(const UndoManager&) = delete;
     UndoManager& operator =(const UndoManager&) = delete;
 
+    //! Digest of the project as the undo history has it
+    struct PROJECT_HISTORY_API Fingerprint : GlobalHook<Fingerprint,
+                                                        std::optional<uint64_t>(AudacityProject&)
+                                                        > {};
+
+    //! If nothing that can be undone changed since the current state, modifies it instead
     void PushState(const TranslatableString& longDescription, const TranslatableString& shortDescription, UndoPush flags = UndoPush::NONE);
     void ModifyState();
     void ModifyState(const std::type_index& undoStateExtensionTypeIndex);
@@ -225,6 +234,7 @@ private:
 
     void EnqueueMessage(UndoRedoMessage message);
     void RemoveStateAt(int n);
+    void DoModifyState(std::optional<uint64_t> fingerprint);
 
     AudacityProject& mProject;
 

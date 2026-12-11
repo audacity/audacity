@@ -50,15 +50,11 @@ public:
     muse::async::Notification recordingCommitRequested() const { return m_recordingCommitRequested; }
     muse::async::Notification recordingFinished() const { return m_recordingFinished; }
 
-    muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId> recordingClipChanged() const { return m_recordingClipChanged; }
-
 private:
     muse::async::Notification m_recordingUpdateRequested;
     muse::async::Notification m_recordingNewBlocks;
     muse::async::Notification m_recordingCommitRequested;
     muse::async::Notification m_recordingFinished;
-
-    muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId> m_recordingClipChanged;
 
     muse::Timer m_recordingUpdateTimer;
     std::atomic<bool> m_newBlocks = false;

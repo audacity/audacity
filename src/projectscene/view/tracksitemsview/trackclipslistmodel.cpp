@@ -312,15 +312,18 @@ void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)
     // Pin the recording clip's visual boundary to the smooth playhead: data is
     // committed in chunks, so following the committed end would make the edge
     // jump. Data ahead of the playhead is revealed as the playhead reaches it.
+    bool isBeingRecorded = false;
     if (globalContext()->isRecording()) {
         for (const auto& rk : recordController()->recordingClipKeys()) {
             if (rk == item->key().key) {
                 double projectedEnd = globalContext()->playbackState()->playbackPosition().to_double();
                 clip.endTime = std::max(clip.startTime, projectedEnd);
+                isBeingRecorded = true;
                 break;
             }
         }
     }
+    item->setIsBeingRecorded(isBeingRecorded);
 
     //! NOTE The first step is to calculate the position and width
     const double cacheTime = cacheBufferPx() / m_context->zoom();

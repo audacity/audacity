@@ -21,6 +21,7 @@
 #include "spectrogram/internal/frequencyselectioncontroller.h"
 #include "spectrogram/internal/au3/au3frequencyselectionrestorer.h"
 #include "au3-label-track/LabelTrack.h"
+#include "au3-track/PendingTracks.h"
 
 using namespace ::testing;
 
@@ -498,6 +499,35 @@ TEST_P(TrackeditOperationMoveTests, RangeSelectionMoveItemsIncludeTheWholeGroup)
     //! [THEN] They are the clip under the selection and the rest of its group, without the ungrouped label
     EXPECT_EQ(items.clips, (ClipKeyList { m_sourceClip, otherClip }));
     EXPECT_TRUE(items.labels.empty());
+}
+
+TEST_P(TrackeditOperationMoveTests, ChangingTheTitleOfATrackAddedForARecordingPushesNoHistoryState)
+{
+    //! [GIVEN] A track added for a recording, which the current state doesn't have
+    auto& pendingTracks = PendingTracks::Get(projectRef());
+    pendingTracks.RegisterAddedForRecording(*DomAccessor::findTrack(projectRef(), Au3TrackId(m_destinationClipTrack)));
+    m_realHistory->pushHistoryState("recording", "recording");
+
+    const size_t stateCount = m_realHistory->undoRedoActionCount();
+
+    //! [WHEN] Its title changes
+    EXPECT_TRUE(m_operation->changeTrackTitle(m_destinationClipTrack, muse::String(u"Take")));
+
+    //! [THEN] No history state is pushed
+    EXPECT_EQ(m_realHistory->undoRedoActionCount(), stateCount);
+
+    pendingTracks.ApplyPendingTracks();
+}
+
+TEST_P(TrackeditOperationMoveTests, ChangingTheTitleOfATrackOfTheHistoryPushesAHistoryState)
+{
+    const size_t stateCount = m_realHistory->undoRedoActionCount();
+
+    //! [WHEN] The title of a track of the history changes
+    EXPECT_TRUE(m_operation->changeTrackTitle(m_destinationClipTrack, muse::String(u"Take")));
+
+    //! [THEN] A history state is pushed
+    EXPECT_EQ(m_realHistory->undoRedoActionCount(), stateCount + 1);
 }
 
 INSTANTIATE_TEST_SUITE_P(SelectionOrder, TrackeditOperationMoveTests, Bool());

@@ -26,6 +26,7 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(double fadeOutDuration READ fadeOutDuration NOTIFY fadesChanged FINAL)
     Q_PROPERTY(FadeTypes::Type fadeInType READ fadeInType NOTIFY fadesChanged FINAL)
     Q_PROPERTY(FadeTypes::Type fadeOutType READ fadeOutType NOTIFY fadesChanged FINAL)
+    Q_PROPERTY(bool isBeingRecorded READ isBeingRecorded NOTIFY isBeingRecordedChanged FINAL)
     // Q_PROPERTY(QObject * envelopeModel READ envelopeModel NOTIFY envelopeModelChanged)
 
 public:
@@ -46,12 +47,16 @@ public:
     FadeTypes::Type fadeInType() const;
     FadeTypes::Type fadeOutType() const;
 
+    bool isBeingRecorded() const;
+    void setIsBeingRecorded(bool isBeingRecorded);
+
 signals:
     void groupIdChanged();
     void pitchChanged();
     void speedPercentageChanged();
     void contentChanged();
     void fadesChanged();
+    void isBeingRecordedChanged();
 
 private:
     int m_groupId = -1;
@@ -61,5 +66,6 @@ private:
     double m_fadeOutDuration = 0.0;
     FadeTypes::Type m_fadeInType = toFadeTypesType(trackedit::defaultFadeType);
     FadeTypes::Type m_fadeOutType = toFadeTypesType(trackedit::defaultFadeType);
+    bool m_isBeingRecorded = false;
 };
 }

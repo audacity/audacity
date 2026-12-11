@@ -64,6 +64,7 @@ from the project that will own the track.
 #include "au3-exceptions/InconsistencyException.h"
 
 #include <cmath>
+#include "au3-project-history/History.h"
 
 using std::max;
 
@@ -788,6 +789,36 @@ WaveClipHolders& WaveTrack::NarrowClips()
 const WaveClipHolders& WaveTrack::NarrowClips() const
 {
     return mClips;
+}
+
+Track::Holder WaveTrack::DuplicateForHistory() const
+{
+    const auto recordingClip = mRecordingClip.lock();
+    if (!recordingClip) {
+        return Track::DuplicateForHistory();
+    }
+    // Not even copied: the recording appends to it meanwhile
+    WaveClipHolders clips;
+    std::copy_if(mClips.begin(), mClips.end(), std::back_inserter(clips), [&](const auto& clip) { return clip != recordingClip; });
+    auto newTrack = EmptyCopy(NChannels());
+    newTrack->mLegacyFormat = mLegacyFormat;
+    newTrack->mLegacyRate = mLegacyRate;
+    newTrack->CopyClips(newTrack->mClips, newTrack->mpFactory, clips, true);
+    Track::CopyAttachments(*newTrack, *this, true);
+    return newTrack;
+}
+
+void WaveTrack::RestoreFromHistory(const Track& historyCopy)
+{
+    Track::RestoreFromHistory(historyCopy);
+    const auto& copy = static_cast<const WaveTrack&>(historyCopy);
+    assert(copy.NChannels() == NChannels());
+    WaveClipHolders clips;
+    CopyClips(clips, mpFactory, copy.mClips, true);
+    if (const auto recordingClip = mRecordingClip.lock()) {
+        clips.push_back(recordingClip);
+    }
+    mClips.swap(clips);
 }
 
 Track::Holder WaveTrack::Clone(bool backup) const
@@ -2122,7 +2153,11 @@ void WaveTrack::InsertSilence(double t, double len)
         THROW_INCONSISTENCY_EXCEPTION;
     }
 
-    auto&& clips = Intervals();
+    WaveClipHolders recordingClips;
+    if (const auto pClip = mRecordingClip.lock()) {
+        recordingClips.push_back(pClip);
+    }
+    const WaveClipHolders& clips = recordingClips.empty() ? mClips : recordingClips;
     if (clips.empty()) {
         // Special case if there is no clip yet
         auto clip = CreateClip(0);
@@ -2142,7 +2177,7 @@ void WaveTrack::InsertSilence(double t, double len)
         }
 
         // use No-fail-guarantee
-        for (const auto&& clip : clips) {
+        for (const auto& clip : clips) {
             if (clip->BeforePlayRegion(t)) {
                 clip->ShiftBy(len);
             }
@@ -2569,7 +2604,11 @@ bool WaveTrack::Append(size_t iChannel,
     assert(iChannel < NChannels());
     auto pTrack = this;
     constSamplePtr buffers[]{ buffer };
-    auto pClip = RightmostOrNewClip();
+    // The recording clip isn't necessarily the rightmost anymore
+    auto pClip = mRecordingClip.lock();
+    if (!pClip) {
+        pClip = RightmostOrNewClip();
+    }
     return pClip->Append(iChannel, 1,
                          buffers, format, len, stride, effectiveFormat);
 }
@@ -2629,6 +2668,10 @@ size_t WaveTrack::GetIdealBlockSize()
 clip gets appended; no previously saved contents are lost. */
 void WaveTrack::Flush()
 {
+    if (const auto pClip = mRecordingClip.lock()) {
+        pClip->Flush();
+        return;
+    }
     if (NIntervals() == 0) {
         return;
     }
@@ -2853,7 +2896,11 @@ void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
         WaveTrackIORegistry::Get().CallWriters(track, xmlFile);
     }
 
+    const auto recordingClip = track.mRecordingClip.lock();
     for (const auto& clip : channel.Intervals()) {
+        if (&clip->GetClip() == recordingClip.get() && xmlFile.WritesFor<History>()) {
+            continue;
+        }
         clip->WriteXML(xmlFile);
     }
 
@@ -3344,6 +3391,16 @@ auto WaveTrack::NewestOrNewClip() -> IntervalHolder
     } else {
         return mClips.back();
     }
+}
+
+void WaveTrack::SetRecordingClip(const IntervalHolder& clip)
+{
+    mRecordingClip = clip;
+}
+
+auto WaveTrack::GetRecordingClip() const -> IntervalHolder
+{
+    return mRecordingClip.lock();
 }
 
 /*! @excsafety{No-fail} */

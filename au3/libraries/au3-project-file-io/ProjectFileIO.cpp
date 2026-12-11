@@ -39,7 +39,9 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-project/Project.h"
 #include "ProjectFileIOExtension.h"
 #include "au3-project-history/ProjectHistory.h"
+#include "au3-project-history/UndoManager.h"
 #include "ProjectSerializer.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-files/FileNames.h"
 #include "au3-wave-track/SampleBlock.h"
 #include "au3-files/TempDirectory.h"
@@ -50,6 +52,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-basic-ui/BasicUI.h"
 #include "au3-files/wxFileNameWrapper.h"
 #include "au3-xml/XMLFileReader.h"
+#include "au3-xml/XMLWriter.h"
 #include "au3-sentry-reporting/SentryHelper.h"
 #include "au3-utility/MemoryX.h"
 #include "au3-realtime-effects/SavedMasterEffectList.h"
@@ -61,6 +64,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-string-utils/FromChars.h"
 
 #include "au3-sqlite-helpers/sqlite/SQLiteUtils.h"
+#include "au3-project-history/History.h"
 
 // Identifies the XML format version embedded in the project blob.
 // Update this only when making irrevocable changes to the XML schema.
@@ -1936,11 +1940,12 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
 
     ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
+    const auto& pendingTracks = PendingTracks::Get(proj);
     tracklist.Any().Visit([&](const Track& t) {
-        if (t.GetId() == TrackId {}) {
-            // This is a track added during a non-appending recording that is
-            // not yet in the undo history.  The UndoManager skips backing it up
-            // when pushing.  Don't auto-save it.
+        if (pendingTracks.IsAddedForRecording(t) && xmlFile.WritesFor<History>()) {
+            // Modifications on pending items that recording start created (whether new track, like here, or just new clip)
+            // are nothing undoable because a single undo after they are committed will make them disappear from the project,
+            // and we don't want the history to have items that refer to something that's not there anymore.
             return;
         }
         t.WriteXML(xmlFile);
@@ -1965,6 +1970,14 @@ bool ProjectFileIO::AutoSave()
     }
 
     return false;
+}
+
+uint64_t ProjectFileIO::HistoryHash()
+{
+    XMLHashWriter hash;
+    hash.WriteFor<History>();
+    WriteXML(hash);
+    return hash.GetHash();
 }
 
 bool ProjectFileIO::AutoSaveDelete(sqlite3* db /* = nullptr */)
@@ -2896,6 +2909,11 @@ InvisibleTemporaryProject::~InvisibleTemporaryProject()
         BasicUI::Yield();
     } catch (...) {}
 }
+
+static UndoManager::Fingerprint::Scope fingerprintScope {
+    [](AudacityProject& project) -> std::optional<uint64_t> {
+        return ProjectFileIO::Get(project).HistoryHash();
+    } };
 
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {
