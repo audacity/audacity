@@ -3,7 +3,10 @@
  */
 #include "audacityextensionsmodule.h"
 
+#include "framework/extensions/extensionscommands.h"
 #include "framework/global/api/iapiregister.h"
+
+#include "context/shortcutscopes.h"
 
 #include "api/audiotransformapi.h"
 #include "api/nativeapi.h"
@@ -45,10 +48,12 @@ void AudacityExtensionsContext::onInit(const muse::IApplication::RunMode&)
     m_extensions = ioc()->resolve<muse::extensions::IExtensionsProvider>(mname);
     enableExtensionsByDefault();
     registerPreferenceDefaults();
+    setShortcutScopes();
     if (m_extensions) {
         m_extensions->manifestListChanged().onNotify(this, [this] {
             enableExtensionsByDefault();
             registerPreferenceDefaults();
+            setShortcutScopes();
         });
     }
 }
@@ -71,5 +76,21 @@ void AudacityExtensionsContext::registerPreferenceDefaults() const
     for (const auto& manifest : m_extensions->manifestList()) {
         registerExtensionPreferenceDefaults(manifest);
     }
+}
+
+void AudacityExtensionsContext::setShortcutScopes() const
+{
+    if (!m_extensions) {
+        return;
+    }
+    for (const auto& manifest : m_extensions->manifestList()) {
+        for (const auto& action : manifest.actions) {
+            const std::string& scope = action.context == muse::extensions::ANY_CONTEXT
+                                       ? au::context::APP_SHORTCUT_SCOPE
+                                       : au::context::PROJECT_PAGE_SHORTCUT_SCOPE;
+            commandShortcutsRegister()->setCommandScope(muse::extensions::makeCommand(manifest.uri, action.code), scope);
+        }
+    }
+    commandShortcutsRegister()->reload();
 }
 } // namespace au::extensions

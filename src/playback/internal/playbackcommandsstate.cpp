@@ -102,8 +102,11 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
 
     const bool isRecording = recordController()->isRecording();
 
-    if (command == PLAYBACK_TOGGLE_PLAY_STOP_COMMAND
-        || command == PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND) {
+    if (command == PLAYBACK_TOGGLE_PLAY_STOP_COMMAND) {
+        return CommandState(true, false);
+    }
+
+    if (command == PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND) {
         return CommandState(!isRecording, false);
     }
 
