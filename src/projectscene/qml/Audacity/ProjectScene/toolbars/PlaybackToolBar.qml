@@ -70,6 +70,8 @@ Item {
                 return playbackTimeComp
             case PlaybackToolBarModel.PLAYBACK_BPM:
                 return playbackBPMComp
+            case PlaybackToolBarModel.PLAYBACK_SPEED:
+                return playbackSpeedComp
             case PlaybackToolBarModel.PLAYBACK_TIME_SIGNATURE:
                 return playbackTimeSignatureComp
             case PlaybackToolBarModel.RECORD_LEVEL:
@@ -161,6 +163,8 @@ Item {
             Timecode {
                 property var itemData: null
 
+                height: 28
+
                 accessibleName: qsTrc("projectscene", "Playback position:")
 
                 appearance: Timecode.Appearance.Clock
@@ -212,6 +216,47 @@ Item {
                     }
 
                     itemData.currentValue = newValue
+                }
+            }
+        }
+
+        Component {
+            id: playbackSpeedComp
+
+            PlaybackSpeed {
+                property var itemData: null
+
+                minValue: Boolean(itemData) ? itemData.minPercent : 0
+                maxValue: Boolean(itemData) ? itemData.maxPercent : 100
+                value: Boolean(itemData) ? itemData.percent : 100
+                preservePitch: Boolean(itemData) ? itemData.preservePitch : false
+
+                enabled: Boolean(itemData) ? itemData.enabled : false
+
+                onValueChangeRequested: function (newValue) {
+                    if (!Boolean(itemData)) {
+                        return
+                    }
+
+                    itemData.percent = newValue
+                }
+
+                onPreservePitchChangeRequested: function (preserve) {
+                    if (Boolean(itemData)) {
+                        itemData.preservePitch = preserve
+                    }
+                }
+
+                onStepUpRequested: {
+                    if (Boolean(itemData)) {
+                        itemData.stepUp()
+                    }
+                }
+
+                onStepDownRequested: {
+                    if (Boolean(itemData)) {
+                        itemData.stepDown()
+                    }
                 }
             }
         }

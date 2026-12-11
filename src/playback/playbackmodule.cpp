@@ -19,6 +19,7 @@
 #include "internal/au3/au3trackplaybackcontrol.h"
 
 #include "view/common/playbackstatemodel.h"
+#include "view/common/playbackstatusmodel.h"
 #include "view/common/playbackmetermodel.h"
 #include "view/common/metermodel.h"
 #include "view/common/horizontalvolumepressuremeteritem.h"
@@ -59,6 +60,7 @@ void PlaybackModule::registerResources()
 void PlaybackModule::registerUiTypes()
 {
     qmlRegisterType<PlaybackStateModel>("Audacity.Playback", 1, 0, "PlaybackStateModel");
+    qmlRegisterType<PlaybackStatusModel>("Audacity.Playback", 1, 0, "PlaybackStatusModel");
     qmlRegisterType<PlaybackMeterPanelModel>("Audacity.Playback", 1, 0, "PlaybackMeterPanelModel");
     qmlRegisterType<PlaybackMeterModel>("Audacity.Playback", 1, 0, "PlaybackMeterModel");
     qmlRegisterType<MeterModel>("Audacity.Playback", 1, 0, "MeterModel");

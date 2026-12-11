@@ -20,6 +20,7 @@ void PlaybackPreferencesModel::init()
     playbackConfiguration()->ditheringChanged().onNotify(this, [this](){ emit currentDitheringChanged(); });
     playbackConfiguration()->shortSkipChanged().onNotify(this, [this](){ emit shortSkipChanged(); });
     playbackConfiguration()->longSkipChanged().onNotify(this, [this](){ emit longSkipChanged(); });
+    playbackConfiguration()->preservePitchAtSpeedChanged().onNotify(this, [this](){ emit preservePitchAtSpeedChanged(); });
 }
 
 au::playback::PlaybackQualityPrefs::PlaybackQuality PlaybackPreferencesModel::currentPlaybackQuality() const
@@ -96,4 +97,18 @@ void PlaybackPreferencesModel::setLongSkip(double seconds)
     }
 
     playbackConfiguration()->setLongSkip(seconds);
+}
+
+bool PlaybackPreferencesModel::preservePitchAtSpeed() const
+{
+    return playbackConfiguration()->preservePitchAtSpeed();
+}
+
+void PlaybackPreferencesModel::setPreservePitchAtSpeed(bool preserve)
+{
+    if (preservePitchAtSpeed() == preserve) {
+        return;
+    }
+
+    playbackConfiguration()->setPreservePitchAtSpeed(preserve);
 }

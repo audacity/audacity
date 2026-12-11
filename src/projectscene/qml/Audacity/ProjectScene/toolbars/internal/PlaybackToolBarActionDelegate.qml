@@ -36,9 +36,7 @@ Item {
 
         StyledIconLabel {
             Layout.alignment: Qt.AlignLeft
-
-            width: 36
-            height: width
+            Layout.preferredWidth: ui.theme.iconsFont.pixelSize
 
             iconCode: Boolean(root.item) ? root.item.icon : IconCode.NONE
             color: Boolean(root.item) ? root.item.iconColor : ui.theme.fontPrimaryColor

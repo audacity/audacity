@@ -41,6 +41,8 @@ public:
     MOCK_METHOD(float, getInputVolume, (), (const, override));
     MOCK_METHOD(void, setPlaybackVolume, (float newPlaybackVolume), (override));
     MOCK_METHOD(float, getPlaybackVolume, (), (const, override));
+    MOCK_METHOD(void, setPlaybackSpeed, (double speed), (override));
+    MOCK_METHOD(void, setPlaybackPreservePitch, (bool preserve), (override));
 
     MOCK_METHOD(bool, canStopTransport, (AudacityProject & project), (const, override));
 

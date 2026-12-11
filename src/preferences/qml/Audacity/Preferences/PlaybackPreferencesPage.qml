@@ -73,12 +73,8 @@ PreferencesPage {
 
         SeparatorLine {}
 
-        RecordingBehaviorSection {
-            id: recordingBehaviorSection
-
-            recordingPreferencesModel: recordingPreferencesModel
-
-            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+        PlayAtSpeedSection {
+            playbackPreferencesModel: playbackPreferencesModel
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrderStart + 3
@@ -92,7 +88,9 @@ PreferencesPage {
 
         SeparatorLine {}
 
-        LeadInRecordingSection {
+        RecordingBehaviorSection {
+            id: recordingBehaviorSection
+
             recordingPreferencesModel: recordingPreferencesModel
 
             enabled: !(playbackState.isPaused || playbackState.isPlaying)
@@ -109,13 +107,30 @@ PreferencesPage {
 
         SeparatorLine {}
 
+        LeadInRecordingSection {
+            recordingPreferencesModel: recordingPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 5
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        SeparatorLine {}
+
         SoundActivatedRecordingSection {
             recordingPreferencesModel: recordingPreferencesModel
 
             enabled: !(playbackState.isPaused || playbackState.isPlaying || playbackState.isRecording)
 
             navigation.section: root.navigationSection
-            navigation.order: root.navigationOrderStart + 5
+            navigation.order: root.navigationOrderStart + 6
 
             onFocusChanged: {
                 if (activeFocus) {

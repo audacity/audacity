@@ -33,7 +33,7 @@ public:
     using WarpOptions = MixerOptions::Warp;
     using MixerSpec = MixerOptions::Downmix;
     using ResampleParameters = MixerOptions::ResampleParameters;
-    using TimesAndSpeed = MixerOptions::TimesAndSpeed;
+    using Times = MixerOptions::Times;
     using Stages = std::vector<MixerOptions::StageSpecification>;
 
     struct Input {
@@ -98,13 +98,8 @@ public:
     //! Reposition processing to absolute time next time Process() is called.
     void Reposition(double t, bool bSkipping = false);
 
-    //! Reassign the bounds, keeping the speed, and reposition to t0.
+    //! Reassign the bounds, and reposition to t0.
     void SetTimes(double t0, double t1, bool bSkipping = false);
-
-    //! Used in scrubbing and other nonuniform playback policies.
-    void SetTimesAndSpeed(
-        double t0, double t1, double speed, bool bSkipping = false);
-    void SetSpeedForKeyboardScrubbing(double speed, double startTime);
 
     //! Current time in seconds (unwarped, i.e. always between startTime and stopTime)
     /*! This value is not accurate, it's useful for progress bars and indicators, but nothing else. */
@@ -151,7 +146,7 @@ private:
     bool mNeedsDither;
     bool mHasMixerSpec{ false };
 
-    const std::shared_ptr<TimesAndSpeed> mTimesAndSpeed;
+    const std::shared_ptr<Times> mTimes;
 
     // BUFFERS
 
