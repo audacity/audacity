@@ -90,7 +90,9 @@ Rectangle {
         onPressed: function (e) {
             var currentTime = Date.now()
 
-            if (currentTime - lastClickTime < prv.doubleClickInterval) {
+            const selectsWithModifier = e.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)
+
+            if (!selectsWithModifier && currentTime - lastClickTime < prv.doubleClickInterval) {
                 // Double click - edit title
                 titleLoader.edit()
             } else {

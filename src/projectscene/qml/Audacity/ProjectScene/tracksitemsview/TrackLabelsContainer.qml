@@ -70,6 +70,19 @@ TrackItemsContainer {
                         return false
                     }
 
+                    property bool pressAlreadySelected: false
+
+                    //! NOTE Where a stalk lies over a header, both take the press
+                    function selectOncePerPress(key, select) {
+                        if (pressAlreadySelected) {
+                            return
+                        }
+                        pressAlreadySelected = true
+                        Qt.callLater(() => labelsContainer.pressAlreadySelected = false)
+                        select()
+                        root.itemHeaderPressed(key)
+                    }
+
                     MouseArea {
                         id: labelsContainerMouseArea
                         anchors.fill: parent
@@ -299,15 +312,15 @@ TrackItemsContainer {
                                     }
 
                                     onRequestSelected: {
-                                        labelsModel.selectLabel(itemData.key)
+                                        labelsContainer.selectOncePerPress(itemData.key, () => labelsModel.selectLabel(itemData.key))
                                     }
 
                                     onRequestSingleSelected: {
-                                        labelsModel.selectLabel(itemData.key)
+                                        labelsContainer.selectOncePerPress(itemData.key, () => labelsModel.selectLabel(itemData.key))
                                     }
 
                                     onRequestSelectLinkedGroup: function (rightSide) {
-                                        labelsModel.selectLabelWithSharedStalk(itemData.key, rightSide)
+                                        labelsContainer.selectOncePerPress(itemData.key, () => labelsModel.selectLabelWithSharedStalk(itemData.key, rightSide))
                                     }
 
                                     onRequestSelectionReset: {
