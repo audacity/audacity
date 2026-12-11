@@ -136,5 +136,20 @@ void ClipFadeDrag::rollback()
     // whereas the clips only tell what takes effect
     m_history.rollbackState();
     m_project->reload();
+
+    // The history isn't rolled back during a recording: the clips are then given the fades that they had when the drag started
+    for (const Clip& atStart : m_clips) {
+        const Clip now = m_project->clip(atStart.key);
+        if (!now.isValid()) {
+            continue;
+        }
+        constexpr auto completed = false;
+        if (!muse::RealIsEqual(now.fadeInDuration, atStart.fadeInDuration)) {
+            m_interaction.changeClipFadeIn(atStart.key, atStart.fadeInDuration, completed);
+        }
+        if (!muse::RealIsEqual(now.fadeOutDuration, atStart.fadeOutDuration)) {
+            m_interaction.changeClipFadeOut(atStart.key, atStart.fadeOutDuration, completed);
+        }
+    }
 }
 }

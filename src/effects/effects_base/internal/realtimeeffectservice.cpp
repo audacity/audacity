@@ -273,6 +273,9 @@ RealtimeEffectStatePtr RealtimeEffectService::addRealtimeEffect(TrackId trackId,
         return nullptr;
     }
     if (const auto state = audioEngine()->addRealtimeEffectState(*data->au3Project, data->au3Track, effectId.toStdString())) {
+        if (projectHistory()->tracksAreOutsideHistory({ trackId })) {
+            return state;
+        }
         const auto effectName = getEffectName(*state);
         const auto trackName = effectTrackName(trackId);
         projectHistory()->pushHistoryState(
@@ -314,6 +317,9 @@ void RealtimeEffectService::removeRealtimeEffect(TrackId trackId, const Realtime
     }
 
     audioEngine()->removeRealtimeEffectState(*data->au3Project, data->au3Track, state);
+    if (projectHistory()->tracksAreOutsideHistory({ trackId })) {
+        return;
+    }
     const auto effectName = getEffectName(*state);
     const auto trackName = effectTrackName(trackId);
     projectHistory()->pushHistoryState(
@@ -339,6 +345,9 @@ RealtimeEffectStatePtr RealtimeEffectService::replaceRealtimeEffect(TrackId trac
     const auto oldState = data->effectList->GetStateAt(effectListIndex);
     if (const auto newState = audioEngine()->replaceRealtimeEffectState(*data->au3Project, data->au3Track, effectListIndex,
                                                                         newEffectId.toStdString())) {
+        if (projectHistory()->tracksAreOutsideHistory({ trackId })) {
+            return newState;
+        }
         const auto oldEffectName = getEffectName(*oldState);
         const auto newEffectName = getEffectName(*newState);
         projectHistory()->pushHistoryState(
@@ -376,6 +385,9 @@ void RealtimeEffectService::moveRealtimeEffect(const RealtimeEffectStatePtr& sta
     }
     RealtimeEffectList* const list = realtimeEffectList(*tId);
     list->MoveEffect(*oldIndex, newIndex);
+    if (projectHistory()->tracksAreOutsideHistory({ *tId })) {
+        return;
+    }
 
     const auto effectName = getEffectName(*state);
     const auto trackName = effectTrackName(*tId);

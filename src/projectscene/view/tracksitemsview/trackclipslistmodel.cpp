@@ -112,6 +112,7 @@ void TrackClipsListModel::onReload()
     // edge lands on the real data end together with the playhead's final seek.
     globalContext()->isRecordingChanged().onNotify(this, [this]() {
         updateItemsMetrics();
+        updateItemsBeingRecorded();
     }, muse::async::Asyncable::Mode::SetReplace);
 
     m_allClipList.onItemChanged(this, [this](const Clip& clip) {
@@ -237,6 +238,7 @@ void TrackClipsListModel::update()
     }
 
     updateItemsMetrics();
+    updateItemsBeingRecorded();
 
     //! NOTE We need to update the selected items
     //! to take pointers to the items from the new list
@@ -264,6 +266,15 @@ void TrackClipsListModel::updatePendingTitleEdit()
 
     if (TrackClipItem* item = clipItemByKey(*pending)) {
         item->setTitleEditRequested(true);
+    }
+}
+
+void TrackClipsListModel::updateItemsBeingRecorded()
+{
+    const bool recording = globalContext()->isRecording();
+    for (ViewTrackItem* viewItem : m_items) {
+        auto* const item = static_cast<TrackClipItem*>(viewItem);
+        item->setIsBeingRecorded(recording && muse::contains(recordController()->recordingClipKeys(), item->key().key));
     }
 }
 

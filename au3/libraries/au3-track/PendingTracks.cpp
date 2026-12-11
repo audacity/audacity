@@ -177,13 +177,35 @@ const Track& PendingTracks::SubstituteOriginalTrack(const Track& track) const
     return pTrack ? *pTrack : track;
 }
 
-Track* PendingTracks::RegisterPendingChangedTrack(Updater updater, Track* src)
+Track* PendingTracks::RegisterPendingChangedTrack(Updater updater, Track* src, Snapshotter snapshotter)
 {
     auto track = src->GetEmptyCopy();
 
     mUpdaters.push_back(move(updater));
+    mSnapshotters.push_back(move(snapshotter));
     mPendingUpdates->Add(track);
     return track.get();
+}
+
+const PendingTracks::Snapshotter* PendingTracks::FindSnapshotter(const Track& track) const
+{
+    auto pSnapshotter = mSnapshotters.begin();
+    for (const auto& pendingTrack : *mPendingUpdates) {
+        if (pSnapshotter == mSnapshotters.end()) {
+            break;
+        }
+        if (pendingTrack->GetId() == track.GetId()) {
+            return &*pSnapshotter;
+        }
+        ++pSnapshotter;
+    }
+    return nullptr;
+}
+
+std::shared_ptr<Track> PendingTracks::SnapshotForUndoState(const Track& track) const
+{
+    const auto pSnapshotter = FindSnapshotter(track);
+    return pSnapshotter && *pSnapshotter ? (*pSnapshotter)(track) : nullptr;
 }
 
 void PendingTracks::UpdatePendingTracks()
@@ -211,6 +233,7 @@ void PendingTracks::ClearPendingTracks(
     std::vector<std::shared_ptr<Track> >* pAdded)
 {
     mUpdaters.clear();
+    mSnapshotters.clear();
     mPendingUpdates->Clear();
 
     if (pAdded) {

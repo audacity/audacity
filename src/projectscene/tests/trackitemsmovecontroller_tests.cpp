@@ -282,6 +282,61 @@ TEST_F(TrackItemsMoveControllerTests, HeaderClickEndsWithoutModifyingHistory)
     }
 }
 
+TEST_F(TrackItemsMoveControllerTests, NoClipIsMovedWhileRecording)
+{
+    //! [GIVEN] A recording
+    selectClip();
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(Return(true));
+
+    //! [WHEN] A clip is dragged
+    //! [THEN] No move starts
+    EXPECT_CALL(*m_history, startUserInteraction()).Times(0);
+    m_controller->start(TrackItemKey(m_clip.key));
+    EXPECT_FALSE(m_controller->active());
+
+    //! [WHEN] A time selection over a clip is dragged
+    //! [THEN] No move starts
+    ON_CALL(*m_selection, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    EXPECT_CALL(*m_interaction, rangeSelectionMoveItems()).WillOnce(Return(trackedit::ItemKeys { { m_clip.key }, {} }));
+    m_controller->start(TrackItemKey(m_clip.key));
+    EXPECT_FALSE(m_controller->active());
+    Mock::VerifyAndClearExpectations(m_history.get());
+
+    //! [WHEN] The recording is over
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(Return(false));
+    ON_CALL(*m_selection, timeSelectionIsEmpty()).WillByDefault(Return(true));
+
+    //! [THEN] The clip can be dragged
+    EXPECT_CALL(*m_history, startUserInteraction());
+    m_controller->start(TrackItemKey(m_clip.key));
+    EXPECT_TRUE(m_controller->active());
+    m_controller->cancel();
+}
+
+TEST_F(TrackItemsMoveControllerTests, ALabelIsMovedWhileRecordingUnlessClipsMoveAlong)
+{
+    //! [GIVEN] A recording, and a selected label
+    selectLabel();
+    m_clip.key = { 3, 20 };
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(Return(true));
+
+    //! [WHEN] The label is dragged while a clip is selected too
+    //! [THEN] No move starts
+    m_selectedClips = { m_clip.key };
+    EXPECT_CALL(*m_history, startUserInteraction()).Times(0);
+    m_controller->start(TrackItemKey(m_label.key));
+    EXPECT_FALSE(m_controller->active());
+    Mock::VerifyAndClearExpectations(m_history.get());
+
+    //! [WHEN] The label is dragged on its own
+    //! [THEN] It moves
+    m_selectedClips.clear();
+    EXPECT_CALL(*m_history, startUserInteraction());
+    m_controller->start(TrackItemKey(m_label.key));
+    EXPECT_TRUE(m_controller->active());
+    m_controller->cancel();
+}
+
 TEST_F(TrackItemsMoveControllerTests, ClipsMoveOnlyOnceOnDrop)
 {
     selectClip();

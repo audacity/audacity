@@ -14,6 +14,7 @@
 #include "context/tests/mocks/playbackstatemock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 #include "project/tests/testtools.h"
+#include "trackedit/tests/mocks/projecthistorymock.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
@@ -76,7 +77,10 @@ public:
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
 
+        m_projectHistory = std::make_shared<NiceMock<trackedit::ProjectHistoryMock> >();
+
         m_record->globalContext.set(m_globalContext);
+        m_record->projectHistory.set(m_projectHistory);
         m_record->commandDispatcher.set(m_commandDispatcher);
         m_record->selectionController.set(m_selectionController);
         m_record->trackNavigationController.set(m_trackNavigationController);
@@ -244,6 +248,7 @@ public:
     std::shared_ptr<RecordConfigurationMock> m_recordConfiguration;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
     std::shared_ptr<playback::PlaybackConfigurationMock> m_playbackConfiguration;
+    std::shared_ptr<trackedit::ProjectHistoryMock> m_projectHistory;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<project::AudacityProjectMock> m_currentProject;
 
@@ -427,6 +432,68 @@ TEST_F(Au3RecordTests, FailingToStartRecordingWithinAClipLeavesTheClipAsItWas)
     EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), clipDuration);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeIn(), fadeIn);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeOut(), fadeOut);
+}
+
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingWithinAClipKeepsTheClipAsItWas)
+{
+    //! [GIVEN] A selected track with a clip that has fades, and the playhead within the clip
+    constexpr double clipDuration = 2.0;
+    constexpr double fadeIn = 1.0;
+    constexpr double fadeOut = 0.5;
+    constexpr double recordingStart = fadeIn / 2;
+    Au3WaveTrack* track = addSelectedMonoTrack();
+    const auto clip = track->CreateClip(0.0, "clip");
+    const std::vector<float> samples(static_cast<size_t>(clipDuration * TEST_SAMPLE_RATE), 0.0f);
+    constSamplePtr buffer = reinterpret_cast<constSamplePtr>(samples.data());
+    clip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    clip->Flush();
+    track->InsertInterval(clip, true);
+    ClipFades::Get(*clip).setFadeIn(fadeIn);
+    ClipFades::Get(*clip).setFadeOut(fadeOut);
+    ON_CALL(*m_playbackState, playbackPosition()).WillByDefault(Return(muse::secs_t(recordingStart)));
+
+    //! [WHEN] Recording starts, which splits the clip and adds the clip that is recorded
+    ASSERT_TRUE(m_record->start());
+    ASSERT_GT(track->NIntervals(), 1u);
+
+    //! [THEN] What a history state keeps of the track is the clip, neither split nor stripped of its fades
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    const auto keptTracks = kept->Any<Au3WaveTrack>();
+    ASSERT_EQ(keptTracks.size(), 1u);
+    Au3WaveTrack* keptTrack = *keptTracks.begin();
+    ASSERT_EQ(keptTrack->NIntervals(), 1u);
+    const auto keptClip = keptTrack->GetClip(0);
+    EXPECT_EQ(keptClip->GetId(), clip->GetId());
+    EXPECT_DOUBLE_EQ(keptClip->GetPlayEndTime(), clipDuration);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*keptClip).fadeIn(), fadeIn);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*keptClip).fadeOut(), fadeOut);
+}
+
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingIntoANewTrackLacksTheTrack)
+{
+    //! [GIVEN] No track to record into
+
+    //! [WHEN] Recording starts, which adds a track
+    ASSERT_TRUE(m_record->start());
+    ASSERT_EQ(Au3TrackList::Get(projectRef()).Any<Au3WaveTrack>().size(), 1u);
+
+    //! [THEN] A history state doesn't keep the track: it only comes to be with the recording
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    EXPECT_EQ(kept->Any<Au3WaveTrack>().size(), 0u);
+}
+
+TEST_F(Au3RecordTests, AHistoryStateTakenWhileRecordingIntoATrackThatIsInNoHistoryStateLacksTheTrack)
+{
+    //! [GIVEN] A selected track that the current history state lacks, as the one that is added to record on a new track
+    addSelectedMonoTrack();
+    ON_CALL(*m_projectHistory, tracksAreOutsideHistory(_)).WillByDefault(Return(true));
+
+    //! [WHEN] Recording starts
+    ASSERT_TRUE(m_record->start());
+
+    //! [THEN] A history state doesn't keep the track: it only comes to be with the recording
+    const auto kept = Au3TrackList::Get(projectRef()).Duplicate();
+    EXPECT_EQ(kept->Any<Au3WaveTrack>().size(), 0u);
 }
 
 TEST_F(Au3RecordTests, RecordingWithOverdubPlaysOnlyTheTracksNotRecordedInto)

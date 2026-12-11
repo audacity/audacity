@@ -18,6 +18,7 @@
 #include "importexport/import/iimporter.h"
 #include "iselectioncontroller.h"
 #include "rcommand/icommanddispatcher.h"
+#include "record/irecordcontroller.h"
 
 #include "itrackeditinteraction.h"
 #include "iundomanager.h"
@@ -34,6 +35,7 @@ class TrackeditOperationController : public ITrackeditInteraction, public muse::
     muse::ContextInject<importexport::IImporter> importer { this };
     muse::ContextInject<au::trackedit::ISelectionController> selectionController{ this };
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher{ this };
+    muse::ContextInject<record::IRecordController> recordController{ this };
 
 public:
     TrackeditOperationController(const muse::modularity::ContextPtr& ctx, std::unique_ptr<IUndoManager> undoManager);
@@ -179,6 +181,7 @@ private:
     bool doRemoveTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips);
 
     std::optional<TrackType> itemTrackType(const TrackItemKey& key) const;
+    bool isBeingRecorded(const ClipKey& clipKey) const;
     void setItemGroupId(const TrackItemKey& key, int64_t id);
 
     muse::RetVal<ItemKeys> moveItems(const ClipKeyList& clips, const LabelKeyList& labels, secs_t timeOffset, int trackOffset);

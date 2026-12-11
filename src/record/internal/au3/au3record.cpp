@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cfloat>
+#include <mutex>
 
 #include "au3-strings/TranslatableString.h"
 
@@ -21,6 +22,7 @@
 #include "au3-track/PendingTracks.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
+#include "au3-wave-track/Sequence.h"
 #include "au3-clip-processing/ClipFades.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
 #include "au3-project-file-io/ProjectFileIO.h"
@@ -166,7 +168,9 @@ void Au3Record::init()
                 return;
             }
 
-            splitClipAtRecordingStart(*origWaveTrack, pendingClip->GetPlayStartTime());
+            if (auto split = splitClipAtRecordingStart(*origWaveTrack, pendingClip->GetPlayStartTime())) {
+                m_recordingStartSplits.push_back(std::move(*split));
+            }
 
             // Create a matching clip on the original track at the recording start position
             auto origClip = origWaveTrack->CreateClip(pendingClip->GetPlayStartTime(), pendingClip->GetName());
@@ -230,6 +234,7 @@ void Au3Record::init()
         });
 
         m_recordData.clear();
+        m_recordingStartSplits.clear();
         rebuildRecordingClipKeys();
     });
 
@@ -630,8 +635,12 @@ Ret Au3Record::doRecord(Au3Project& project,
     };
 
     auto& pendingTracks = PendingTracks::Get(project);
-    std::vector<RecordingStartSplit> recordingStartSplits;
+    m_recordingStartSplits.clear();
     const bool deferClipCreation = (leadInTime > 0.0);
+    const PendingTracks::Snapshotter withoutRecording = [this](const Au3Track& track) { return trackWithoutRecording(track); };
+    const auto snapshotterOf = [this, &withoutRecording](const Au3WaveTrack& track) {
+        return projectHistory()->tracksAreOutsideHistory({ track.GetId() }) ? PendingTracks::Snapshotter {} : withoutRecording;
+    };
 
     if (appendRecord) {
         // Append recording:
@@ -673,7 +682,7 @@ Ret Au3Record::doRecord(Au3Project& project,
                 };
 
                 const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt)
+                    pendingTracks.RegisterPendingChangedTrack(updater, wt, snapshotterOf(*wt))
                     );
 
                 // Insert clip on pending track only
@@ -688,7 +697,7 @@ Ret Au3Record::doRecord(Au3Project& project,
             } else {
                 // Normal recording: create clip on original track immediately
                 if (auto split = splitClipAtRecordingStart(*wt, t0)) {
-                    recordingStartSplits.push_back(std::move(*split));
+                    m_recordingStartSplits.push_back(std::move(*split));
                 }
                 Au3WaveTrack::IntervalHolder newClip{};
                 newClip = insertEmptyInterval(*wt, t0, true);
@@ -703,7 +712,7 @@ Ret Au3Record::doRecord(Au3Project& project,
                 };
 
                 const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt)
+                    pendingTracks.RegisterPendingChangedTrack(updater, wt, snapshotterOf(*wt))
                     );
 
                 if (newClip) {
@@ -848,7 +857,7 @@ Ret Au3Record::doRecord(Au3Project& project,
     success = (token > 0);
 
     if (!success) {
-        for (const RecordingStartSplit& split : recordingStartSplits) {
+        for (const RecordingStartSplit& split : m_recordingStartSplits) {
             undoSplitAtRecordingStart(split);
         }
         cancelRecording();
@@ -918,6 +927,42 @@ void Au3Record::cancelRecording()
 {
     Au3Project& project = projectRef();
     PendingTracks::Get(project).ClearPendingTracks();
+    m_recordingStartSplits.clear();
+}
+
+std::shared_ptr<Au3Track> Au3Record::trackWithoutRecording(const Au3Track& track) const
+{
+    const std::lock_guard recordingLock(Sequence::RecordingMutex());
+
+    const std::shared_ptr<Au3Track> copy = track.Duplicate(Au3Track::DuplicateOptions {}.Backup());
+    auto* const waveTrack = dynamic_cast<Au3WaveTrack*>(copy.get());
+    IF_ASSERT_FAILED(waveTrack) {
+        return copy;
+    }
+
+    for (const RecordData& recorded : m_recordData) {
+        if (recorded.deferredClipCreation || !(Au3TrackId(recorded.clipKey.trackId) == track.GetId())) {
+            continue;
+        }
+        if (const auto clip = DomAccessor::findWaveClip(waveTrack, recorded.clipKey.itemId)) {
+            waveTrack->RemoveInterval(clip);
+        }
+    }
+
+    for (const RecordingStartSplit& split : m_recordingStartSplits) {
+        if (!(split.track->GetId() == track.GetId())) {
+            continue;
+        }
+        const auto left = DomAccessor::findWaveClip(waveTrack, split.left->GetId());
+        const auto right = DomAccessor::findWaveClip(waveTrack, split.right->GetId());
+        if (left && right) {
+            waveTrack->RemoveInterval(right);
+            left->SetTrimRight(split.leftTrimRight);
+            ClipFades::Get(*left).setFadeOut(split.leftFadeOut);
+        }
+    }
+
+    return copy;
 }
 
 bool Au3Record::labelDropouts()

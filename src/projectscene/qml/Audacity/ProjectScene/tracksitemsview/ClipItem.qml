@@ -40,6 +40,7 @@ Rectangle {
     readonly property color classicHeaderHoveredColor: ui.theme.extra["classic_clip_header_hover_color"]
     property int currentClipStyle: ClipStyle.COLORFUL
     property bool isGrouped: false
+    property bool isBeingRecorded: false
     property bool clipSelected: false
     property bool clipMovesWithSelection: false
     property bool clipFocused: false
@@ -281,6 +282,10 @@ Rectangle {
     }
 
     function openContextMenu() {
+        if (root.isBeingRecorded) {
+            return
+        }
+
         navCtrl.requestActive()
 
         if (root.multiClipsSelected || root.isGrouped) {
@@ -292,7 +297,7 @@ Rectangle {
     }
 
     function openContextMenuAt(x, y, modifiers) {
-        if (!root.enableCursorInteraction) {
+        if (!root.enableCursorInteraction || root.isBeingRecorded) {
             return
         }
 
@@ -501,7 +506,7 @@ Rectangle {
         height: clipHandles.handleHeight
 
         hoverEnabled: true
-        visible: !root.clipSelected && root.enableCursorInteraction
+        visible: !root.clipSelected && root.enableCursorInteraction && !root.isBeingRecorded
 
         cursorShape: Qt.BlankCursor
 
@@ -561,7 +566,7 @@ Rectangle {
         height: clipHandles.handleHeight
 
         hoverEnabled: true
-        visible: !root.clipSelected && root.enableCursorInteraction
+        visible: !root.clipSelected && root.enableCursorInteraction && !root.isBeingRecorded
 
         cursorShape: Qt.BlankCursor
 
@@ -668,7 +673,7 @@ Rectangle {
 
                 acceptedButtons: Qt.LeftButton
                 hoverEnabled: true
-                cursorShape: root.splitToolActive ? Qt.ArrowCursor : Qt.OpenHandCursor
+                cursorShape: root.splitToolActive || playbackState.isRecording ? Qt.ArrowCursor : Qt.OpenHandCursor
 
                 property var lastClickTime: 0
                 property point doubleClickStartPosition
@@ -879,6 +884,7 @@ Rectangle {
                     hoverHitColor: root.clipSelectedColor
 
                     visible: header.width > (60 + menuBtn.implicitWidth)
+                    enabled: !root.isBeingRecorded
 
                     navigation.name: "ClipMenuBtn"
                     navigation.panel: root.clipNavigationPanel
@@ -1002,6 +1008,7 @@ Rectangle {
                     anchors.bottomMargin: 1
 
                     visible: root.isAutomationEnabled
+                    enabled: !root.isBeingRecorded
 
                     lineColor: ui.theme.extra["audio_envelope_line"]
                     lineWidth: 2
@@ -1220,6 +1227,7 @@ Rectangle {
         height: viewsColumn.height
         clipSelected: root.clipSelected && !root.moveActive
         clipHovered: root.hover
+        hasHandles: !root.isBeingRecorded
         // The header covers the top of a collapsed clip when shown
         drawingTop: header.visible ? Math.max(0, header.y + header.height - y) : 0
         // Level with the trim and stretch handles, but dropping down with the header of a collapsed clip
@@ -1267,7 +1275,7 @@ Rectangle {
         // +1 not to overlap with header
         y: !root.collapsed ? header.height + 1 : 0
         width: root.width
-        handlesVisible: root.clipSelected && !root.moveActive
+        handlesVisible: root.clipSelected && !root.moveActive && !root.isBeingRecorded
         canvas: root.canvas
         collapsed: root.collapsed
         clipHeight: root.height

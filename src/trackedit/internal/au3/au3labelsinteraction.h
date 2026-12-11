@@ -46,6 +46,7 @@ public:
     bool stretchLabelsRight(const LabelKeyList& labelKeys, secs_t deltaSec, bool completed) override;
 
     void resetLabelStretchState() override;
+    void cancelLabelStretch() override;
 
     int64_t labelGroupId(const LabelKey& labelKey) const override;
     void setLabelGroupId(const LabelKey& labelKey, int64_t id) override;
@@ -67,5 +68,6 @@ private:
 
     std::map<LabelKey, secs_t> m_leftStretchAnchors;
     std::map<LabelKey, secs_t> m_rightStretchAnchors;
+    std::map<LabelKey, std::pair<double, double> > m_regionsBeforeStretch;
 };
 }

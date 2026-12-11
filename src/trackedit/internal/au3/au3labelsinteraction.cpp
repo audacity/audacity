@@ -507,6 +507,7 @@ bool Au3LabelsInteraction::stretchLabelLeft(const LabelKey& labelKey, secs_t new
     Au3Label au3Label = au3labels[labelIndex];
 
     double anchorT1 = m_leftStretchAnchors.try_emplace(labelKey, au3Label.getT1()).first->second;
+    m_regionsBeforeStretch.try_emplace(labelKey, au3Label.getT0(), au3Label.getT1());
 
     newStartTime = std::max(0.0, newStartTime.to_double());
 
@@ -520,6 +521,7 @@ bool Au3LabelsInteraction::stretchLabelLeft(const LabelKey& labelKey, secs_t new
 
     if (completed) {
         m_leftStretchAnchors.erase(labelKey);
+        m_regionsBeforeStretch.erase(labelKey);
     }
 
     return true;
@@ -577,6 +579,7 @@ bool Au3LabelsInteraction::stretchLabelRight(const LabelKey& labelKey, secs_t ne
     Au3Label au3Label = au3labels[labelIndex];
 
     double anchorT0 = m_rightStretchAnchors.try_emplace(labelKey, au3Label.getT0()).first->second;
+    m_regionsBeforeStretch.try_emplace(labelKey, au3Label.getT0(), au3Label.getT1());
 
     newEndTime = std::max(0.0, newEndTime.to_double());
 
@@ -590,6 +593,7 @@ bool Au3LabelsInteraction::stretchLabelRight(const LabelKey& labelKey, secs_t ne
 
     if (completed) {
         m_rightStretchAnchors.erase(labelKey);
+        m_regionsBeforeStretch.erase(labelKey);
     }
 
     return true;
@@ -680,6 +684,27 @@ void Au3LabelsInteraction::resetLabelStretchState()
 {
     m_leftStretchAnchors.clear();
     m_rightStretchAnchors.clear();
+    m_regionsBeforeStretch.clear();
+}
+
+void Au3LabelsInteraction::cancelLabelStretch()
+{
+    for (const auto& [labelKey, region] : m_regionsBeforeStretch) {
+        Au3LabelTrack* labelTrack = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(labelKey.trackId));
+        const int labelIndex = labelTrack ? labelTrack->GetLabelIndex(labelKey.itemId) : -1;
+        if (labelIndex == -1) {
+            continue;
+        }
+
+        Au3Label au3Label = labelTrack->GetLabels()[labelIndex];
+        au3Label.selectedRegion.setTimes(region.first, region.second);
+        labelTrack->SetLabel(labelIndex, au3Label);
+
+        if (const auto prj = globalContext()->currentTrackeditProject()) {
+            prj->notifyAboutLabelChanged(DomConverter::label(labelTrack, DomAccessor::findLabel(labelTrack, au3Label.GetId())));
+        }
+    }
+    resetLabelStretchState();
 }
 
 muse::Progress Au3LabelsInteraction::progress() const

@@ -1752,6 +1752,42 @@ TEST_F(Au3LabelsInteractionsTests, ResetLabelStretchStateDropsStretchAnchors)
     ASSERT_DOUBLE_EQ(label->getT1(), 7.0) << "Label end time should be 7.0";
 }
 
+TEST_F(Au3LabelsInteractionsTests, CancelingALabelStretchGivesTheLabelsTheRegionsThatTheyHadBeforeIt)
+{
+    //! [GIVEN] A label from 2.0 to 5.0, and one next to it from 5.0 to 8.0
+    Au3TrackList& tracks = Au3TrackList::Get(projectRef());
+    Au3LabelTrack* labelTrack = ::LabelTrack::Create(tracks);
+    ASSERT_NE(labelTrack, nullptr);
+    SelectedRegion region;
+    region.setTimes(2.0, 5.0);
+    const LabelKey labelKey { labelTrack->GetId(), labelTrack->AddLabel(region, wxString("first")) };
+    region.setTimes(5.0, 8.0);
+    const LabelKey neighbourKey { labelTrack->GetId(), labelTrack->AddLabel(region, wxString("second")) };
+    EXPECT_CALL(*m_trackEditProject, notifyAboutLabelChanged(_)).Times(AtLeast(1));
+
+    //! [WHEN] The edge that they share is dragged, twice, and the drag is canceled
+    for (const double edge : { 6.0, 7.0 }) {
+        ASSERT_TRUE(m_labelsInteraction->stretchLabelRight(labelKey, edge, false));
+        ASSERT_TRUE(m_labelsInteraction->stretchLabelLeft(neighbourKey, edge, false));
+    }
+    m_labelsInteraction->cancelLabelStretch();
+
+    //! [THEN] Both labels are where they were, with no state of the history to restore them from
+    const Au3Label* label = DomAccessor::findLabel(labelTrack, labelKey.itemId);
+    const Au3Label* neighbour = DomAccessor::findLabel(labelTrack, neighbourKey.itemId);
+    ASSERT_NE(label, nullptr);
+    ASSERT_NE(neighbour, nullptr);
+    EXPECT_DOUBLE_EQ(label->getT0(), 2.0);
+    EXPECT_DOUBLE_EQ(label->getT1(), 5.0);
+    EXPECT_DOUBLE_EQ(neighbour->getT0(), 5.0);
+    EXPECT_DOUBLE_EQ(neighbour->getT1(), 8.0);
+
+    //! [THEN] A new stretch starts from there
+    ASSERT_TRUE(m_labelsInteraction->stretchLabelRight(labelKey, 4.0, false));
+    EXPECT_DOUBLE_EQ(DomAccessor::findLabel(labelTrack, labelKey.itemId)->getT0(), 2.0);
+    EXPECT_DOUBLE_EQ(DomAccessor::findLabel(labelTrack, labelKey.itemId)->getT1(), 4.0);
+}
+
 TEST_F(Au3LabelsInteractionsTests, TrailingStretchCallAfterCompletionDoesNotLeakIntoNextGesture)
 {
     //! [GIVEN] There is a project with a label track containing one label from 2.0 to 5.0

@@ -19,6 +19,7 @@ Item {
 
     property bool clipSelected: false
     property bool clipHovered: false
+    property bool hasHandles: true
 
     //! The fades span the whole item, the handles only a band of it, starting at `handlesY`
     property real handlesY: 0
@@ -87,6 +88,7 @@ Item {
         handleY: root.handlesY
         handleSize: prv.handleSize
         handleVisible: root.clipSelected || (root.clipHovered && root.fadeInWidth > 0)
+        hasHandle: root.hasHandles
 
         onFadeEditStarted: root.fadeEditStarted(ClipSide.Left)
 
@@ -125,6 +127,7 @@ Item {
         handleY: root.handlesY
         handleSize: prv.handleSize
         handleVisible: root.clipSelected || (root.clipHovered && root.fadeOutWidth > 0)
+        hasHandle: root.hasHandles
 
         onFadeEditStarted: root.fadeEditStarted(ClipSide.Right)
 

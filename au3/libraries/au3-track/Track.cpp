@@ -345,6 +345,9 @@ TrackListHolder TrackList::Duplicate() const
     const auto duplicate = TrackList::Create(nullptr);
     for (const auto* pTrack : *this) {
         if ((mOwner != nullptr) && PendingTracks::Get(*mOwner).FindPendingTrack(*pTrack) != nullptr) {
+            if (const auto snapshot = PendingTracks::Get(*mOwner).SnapshotForUndoState(*pTrack)) {
+                duplicate->Add(snapshot, TrackList::DoAssignId::No);
+            }
             continue;
         }
         duplicate->Add(

@@ -58,6 +58,10 @@ void PlayCursorController::init()
 
 void PlayCursorController::seekToTime(double secs, bool triggerPlay)
 {
+    if (globalContext()->isRecording()) {
+        return;
+    }
+
     if (playbackState()->isPlaying() && !triggerPlay) {
         //! NOTE: Ignore all seeks in play mode unless it is an activation of play or resume from a new position
         return;

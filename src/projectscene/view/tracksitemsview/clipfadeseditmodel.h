@@ -67,8 +67,10 @@ private:
     trackedit::Clips clips() const;
     void change(const std::function<void(const trackedit::ClipKey&)>& changeClip);
     void endEdit();
+    void giveBackFadesNotRolledBack(const trackedit::ITrackeditProject& project);
 
     trackedit::ClipKeyList m_clipKeys;
+    trackedit::Clips m_clipsAtLoad;
     bool m_editing = false;
     bool m_changed = false;
 };

@@ -68,6 +68,11 @@ public:
     //! channels
     using Updater = std::function<void (Track& dest, const Track& src)>;
 
+    //! Gives what an undo state keeps of the actual track while it has pending
+    //! changes: the changes that the pending track accumulates may have been
+    //! shown on the actual track already, and are not for an undo state yet
+    using Snapshotter = std::function<std::shared_ptr<Track>(const Track& src)>;
+
     //! Start a deferred update of the project.
     //
     /*!
@@ -81,9 +86,15 @@ public:
      accumulated pending changes.
      Pending track will have the same TrackId as the actual.
      Pending changed tracks will not occur in iterations.
+     Without a Snapshotter, the undo states that are pushed meanwhile lack the
+     actual track.
      */
     Track* RegisterPendingChangedTrack(
-        Updater updater, Track* src);
+        Updater updater, Track* src, Snapshotter snapshotter = {});
+
+    //! What an undo state taken now keeps of a track that has pending changes;
+    //! null if the track is left out of it
+    std::shared_ptr<Track> SnapshotForUndoState(const Track& track) const;
 
     //! Invoke the updaters of pending tracks.  Pass any exceptions from the
     //! updater functions.
@@ -119,7 +130,11 @@ private:
 
     TrackList& mTracks;
     Observer::Subscription mTrackListSubscription;
+    //! Null if the track has no pending changes
+    const Snapshotter* FindSnapshotter(const Track& track) const;
+
     std::vector<Updater> mUpdaters;
+    std::vector<Snapshotter> mSnapshotters;
     std::shared_ptr<TrackList> mPendingUpdates;
 };
 

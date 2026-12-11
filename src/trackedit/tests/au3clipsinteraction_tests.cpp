@@ -18,6 +18,7 @@
 #include "au3-realtime-effects/RealtimeEffectList.h"
 #include "au3-clip-processing/TempoChange.h"
 #include "au3-clip-processing/ClipFades.h"
+#include "au3-track/PendingTracks.h"
 #include "trackedit/internal/clipfadedrag.h"
 #include "au3-realtime-effects/RealtimeEffectState.h"
 #include "au3-xml/XMLFileReader.h"
@@ -1609,6 +1610,82 @@ TEST_F(Au3ClipsInteractionTests, NoUndoOrRedoWhileAFadeIsDragged)
     EXPECT_TRUE(history->undoAvailable());
     EXPECT_TRUE(history->redoAvailable());
 
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, AHistoryStateTakenWhileATrackHasPendingChangesKeepsWhatWasToldToBeKeptOfIt)
+{
+    //! [GIVEN] A track with pending changes, as while it is recorded to, for which it was told what a history state keeps
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    auto& pendingTracks = PendingTracks::Get(projectRef());
+    pendingTracks.RegisterPendingChangedTrack({}, projectTrack, [](const Au3Track& actual) {
+        return actual.Duplicate(Au3Track::DuplicateOptions {}.Backup());
+    });
+
+    //! [WHEN] A state is pushed meanwhile, and gone back to once the pending changes are over
+    history->pushHistoryState("meanwhile", "meanwhile");
+    pendingTracks.ClearPendingTracks();
+    history->pushHistoryState("after", "after");
+    history->undo();
+
+    //! [THEN] The track is there
+    EXPECT_NE(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), nullptr);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, ATrackThatTheCurrentHistoryStateLacksIsOutsideHistory)
+{
+    //! [GIVEN] A track that the current history state has
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    history->pushHistoryState("with the track", "with the track");
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId }));
+
+    //! [WHEN] Another track is added, as the one to record on a new track, and no state is pushed
+    const TrackId addedTrackId = factory.addTrackFromTemplate("added", {});
+
+    //! [THEN] Only that one is outside history
+    EXPECT_TRUE(history->tracksAreOutsideHistory({ addedTrackId }));
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId }));
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ trackId, addedTrackId }));
+
+    //! [THEN] No longer once a state is pushed
+    history->pushHistoryState("with both tracks", "with both tracks");
+    EXPECT_FALSE(history->tracksAreOutsideHistory({ addedTrackId }));
+
+    removeTrack(addedTrackId);
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, TheHistoryIsNotRolledBackWhileATrackHasPendingChanges)
+{
+    //! [GIVEN] A track with pending changes, as while it is recorded to, and a user interaction
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { 1.0, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    auto& pendingTracks = PendingTracks::Get(projectRef());
+    pendingTracks.RegisterPendingChangedTrack({}, projectTrack);
+    history->startUserInteraction();
+
+    //! [WHEN] The interaction is canceled
+    history->rollbackState();
+
+    //! [THEN] The track is the one that is recorded to still, and not one that a restored state would have put in its place
+    EXPECT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), projectTrack);
+    EXPECT_FALSE(history->interactionOngoing());
+
+    pendingTracks.ClearPendingTracks();
     removeTrack(trackId);
 }
 
