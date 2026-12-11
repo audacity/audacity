@@ -194,6 +194,16 @@ public:
             });
     }
 
+    void setTimeSelection(const secs_t start, const secs_t end)
+    {
+        ON_CALL(*m_selectionController, timeSelectionIsEmpty())
+        .WillByDefault(Return(false));
+        ON_CALL(*m_selectionController, dataSelectedStartTime())
+        .WillByDefault(Return(start));
+        ON_CALL(*m_selectionController, dataSelectedEndTime())
+        .WillByDefault(Return(end));
+    }
+
     //! NOTE: an active loop region is also the player's play region
     void setActiveLoopRegion(const secs_t start, const secs_t end)
     {
@@ -215,14 +225,26 @@ public:
         .WillByDefault(Return(std::max(PROJECT_END, end)));
     }
 
-    void setTimeSelection(const secs_t start, const secs_t end)
+    //! Let the player report the new position while it seeks, as Au3Player does: the
+    //! controller's position handling then runs re-entrantly, inside its own seek
+    void letSeeksReportThePosition()
     {
-        ON_CALL(*m_selectionController, timeSelectionIsEmpty())
-        .WillByDefault(Return(false));
-        ON_CALL(*m_selectionController, dataSelectedStartTime())
-        .WillByDefault(Return(start));
-        ON_CALL(*m_selectionController, dataSelectedEndTime())
-        .WillByDefault(Return(end));
+        ON_CALL(*m_player, seek(_, _))
+        .WillByDefault([this](const secs_t time, bool) {
+            ON_CALL(*m_player, playbackPosition())
+            .WillByDefault(Return(time));
+            m_playbackPositionChanged.send(time);
+        });
+    }
+
+    //! Let the player report itself stopped once stopped, as Au3Player does
+    void letStopsReportTheStatus()
+    {
+        ON_CALL(*m_player, stop())
+        .WillByDefault([this] {
+            ON_CALL(*m_player, playbackStatus())
+            .WillByDefault(Return(PlaybackStatus::Stopped));
+        });
     }
 
     void dragSelectionStart(const secs_t start)
@@ -1090,8 +1112,8 @@ TEST_F(PlaybackControllerTests, Seek_WithTriggeringPlay)
     EXPECT_CALL(*m_player, seek(newSeekTime, true /* applyIfPlaying */))
     .Times(1);
 
-    //! [THEN] Player should start playing
-    EXPECT_CALL(*m_player, play(_))
+    //! [THEN] Player should start playing from the seek time
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(newSeekTime)))
     .Times(1);
 
     //! [WHEN] Seek to the new time with triggering play
@@ -1148,6 +1170,451 @@ TEST_F(PlaybackControllerTests, Seek_WithTriggeringPlay_FromTimeThatIsMoreThanTo
 
     //! [WHEN] Seek to the new time with triggering play
     seek(newSeekTime, true);
+}
+
+/*
+ * Seeks with an active loop region, every state: the play region is the loop region, but a
+ * seek may leave it in either direction. Within the playable range a seek continues (or
+ * starts) playback from the seek time; beyond the playable end there is nothing to play.
+ * The engine side (where the stream lands, when it loops) is covered by
+ * DefaultPlaybackPolicyTests; the loop region {40, 60} lies inside a project ending at 100.
+ */
+
+/**
+ * @brief SPEC (PR #12755): a seek past the loop region end while playing continues playback from there
+ * @details The ruler click lands after the loop region: playback goes on from the clicked
+ *          time to the playable end, in-stream. Before, the seek counted as outside the
+ *          play region and stopped playback wherever the playhead was
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_PastTheLoopEnd_SeeksInStream)
+{
+    //! [GIVEN] Playback is running with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the loop region end, continuing playback
+    seek(70.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the loop region end without triggering play only moves the cursor
+ * @details A seek while playing that does not ask to continue from there (e.g. the clips view)
+ *          sets where the next play starts; playback is left alone
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_PastTheLoopEnd_WithoutTriggerPlay_OnlyMovesTheCursor)
+{
+    //! [GIVEN] Playback is running with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The position is forwarded without repositioning the stream; no stop, no play
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the loop region end without triggering play
+    seek(70.0, false);
+
+    //! [THEN] The cursor moved there
+    EXPECT_EQ(m_controller->lastPlaybackSeekTime(), secs_t(70.0));
+}
+
+/**
+ * @brief A seek before the loop region while playing continues playback from there
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_BeforeTheLoop_SeeksInStream)
+{
+    //! [GIVEN] Playback is running with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(10.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek before the loop region, continuing playback
+    seek(10.0, true);
+}
+
+/**
+ * @brief A seek inside the loop region while playing continues playback from there
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_InsideTheLoop_SeeksInStream)
+{
+    //! [GIVEN] Playback is running with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(45.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek inside the loop region, continuing playback
+    seek(45.0, true);
+}
+
+/**
+ * @brief A seek beyond the playable end while playing stops playback and parks the playhead there
+ * @details There is nothing to play from there; the next play restarts from the project start
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_BeyondThePlayableEnd_StopsAndMovesThePlayhead)
+{
+    //! [GIVEN] Playback is running with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] Playback is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(150.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the playable end (totalTime = 100)
+    seek(150.0, true);
+}
+
+/**
+ * @brief A seek exactly onto the playable end while playing stops and parks the playhead there
+ * @details Nothing can be played from the end. The player reports the new position while it
+ *          seeks; the end handling must neither move the cursor back nor restart the player
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_OnThePlayableEnd_StopsAndParksThePlayhead)
+{
+    //! [GIVEN] Playback is running from the cursor 20; the player reports its state as Au3Player does
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    m_controller->setLastPlaybackSeekTime(20.0);
+    letSeeksReportThePosition();
+    letStopsReportTheStatus();
+
+    //! [THEN] Playback is stopped and the playhead parked on the end; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(PROJECT_END, _))
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(20.0), _))
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek exactly onto the playable end
+    seek(PROJECT_END, true);
+
+    //! [THEN] The cursor is on the end
+    EXPECT_EQ(m_controller->lastPlaybackSeekTime(), PROJECT_END);
+}
+
+/**
+ * @brief A seek inside a loop region that extends past the project end continues playback
+ * @details The loop region {90, 120} reaches past the project end (100): the playable end
+ *          is the loop region end, so 110 is a valid seek
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoopPastTheProjectEnd_InsideTheLoop_SeeksInStream)
+{
+    //! [GIVEN] Playback is running with an active loop region {90, 120}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(90.0, 120.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(110.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the project end but inside the loop region
+    seek(110.0, true);
+}
+
+/**
+ * @brief A seek beyond the end of a loop region that extends past the project end stops playback
+ * @details Beyond the loop region end there is nothing to play: it is the playable end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoopPastTheProjectEnd_BeyondTheLoopEnd_Stops)
+{
+    //! [GIVEN] Playback is running with an active loop region {90, 120}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    setActiveLoopRegion(90.0, 120.0);
+
+    //! [THEN] Playback is stopped and nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the loop region end
+    seek(130.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the end of a played selection continues playback from there
+ * @details Playing the selection {10, 20}, the ruler click after it lands there and playback
+ *          goes on to the playable end, in-stream (the engine extends the stream). Before,
+ *          the seek counted as outside the play region and stopped playback
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_PastTheSelectionEnd_SeeksInStream)
+{
+    //! [GIVEN] The selection {10, 20} is being played (no loop region)
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setTimeSelection(10.0, 20.0);
+    playSelection();
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    ON_CALL(*m_player, playbackRegion())
+    .WillByDefault(Return(PlaybackRegion { secs_t(10.0), secs_t(20.0) }));
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the selection end, continuing playback
+    seek(30.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past a played selection while a loop region is active restarts from there
+ * @details With a loop region active the selection plays as a one-shot range the engine
+ *          cannot extend, so the player is restarted from the seek time
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheSelectionEnd_RestartsFromThere)
+{
+    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setActiveLoopRegion(40.0, 60.0);
+    setTimeSelection(10.0, 20.0);
+    playSelection();
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+
+    //! [THEN] The range playback is stopped and the player restarted from the seek time
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    .Times(1);
+
+    //! [WHEN] Seek past the selection end, continuing playback
+    seek(30.0, true);
+}
+
+/**
+ * @brief A seek beyond the project end while playing stops playback and parks the playhead there
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlaying_BeyondTheProjectEnd_StopsAndMovesThePlayhead)
+{
+    //! [GIVEN] Playback is running from the project start to its end (no loop region)
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    ON_CALL(*m_player, playbackRegion())
+    .WillByDefault(Return(PlaybackRegion { secs_t(0.0), PROJECT_END }));
+
+    //! [THEN] Playback is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(150.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the project end
+    seek(150.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the loop region end while paused stops the stream and plays from there
+ * @details A paused stream is torn down by a seek (as before); with triggering play the
+ *          playback restarts from the clicked time, after the loop region
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WithActiveLoop_PastTheLoopEnd_StopsAndPlaysFromThere)
+{
+    //! [GIVEN] Playback is paused with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The paused stream is stopped and playback starts from the seek time
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(70.0)))
+    .Times(1);
+
+    //! [WHEN] Seek past the loop region end, triggering play
+    seek(70.0, true);
+}
+
+/**
+ * @brief A seek past the loop region end while paused, without triggering play, only stops
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WithActiveLoop_PastTheLoopEnd_WithoutTriggerPlay_StopsOnly)
+{
+    //! [GIVEN] Playback is paused with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The paused stream is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the loop region end without triggering play
+    seek(70.0, false);
+}
+
+/**
+ * @brief A seek beyond the playable end while paused stops and does not play
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WithActiveLoop_BeyondThePlayableEnd_DoesNotPlay)
+{
+    //! [GIVEN] Playback is paused with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The paused stream is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(150.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the playable end, triggering play
+    seek(150.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the loop region end while stopped plays from there
+ * @details The ruler click after the loop region starts playback from the clicked time
+ *          (which then runs to the playable end). Before, the seek counted as outside the
+ *          play region and nothing played
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_PastTheLoopEnd_PlaysFromThere)
+{
+    //! [GIVEN] Playback is stopped with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] Playback starts from the seek time; no stop
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(70.0)))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] Seek past the loop region end, triggering play
+    seek(70.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek inside the loop region while stopped plays from the seek time
+ * @details With an active loop region the player's play region is the loop region, so a
+ *          play without an explicit start would begin at the loop start, not where the
+ *          user clicked
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_InsideTheLoop_PlaysFromTheSeekTime)
+{
+    //! [GIVEN] Playback is stopped with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] Playback starts from the seek time, not from the loop start
+    EXPECT_CALL(*m_player, seek(secs_t(45.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(45.0)))
+    .Times(1);
+
+    //! [WHEN] Seek inside the loop region, triggering play
+    seek(45.0, true);
+}
+
+/**
+ * @brief A seek beyond the playable end while stopped does not play
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_BeyondThePlayableEnd_DoesNotPlay)
+{
+    //! [GIVEN] Playback is stopped with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The playhead is moved; nothing plays
+    EXPECT_CALL(*m_player, seek(secs_t(150.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the playable end, triggering play
+    seek(150.0, true);
+}
+
+/**
+ * @brief A seek past the loop region end while stopped, without triggering play, only moves the playhead
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_PastTheLoopEnd_WithoutTriggerPlay_OnlyMovesThePlayhead)
+{
+    //! [GIVEN] Playback is stopped with an active loop region {40, 60}
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+    setActiveLoopRegion(40.0, 60.0);
+
+    //! [THEN] The playhead is moved; no stop, no play
+    EXPECT_CALL(*m_player, seek(secs_t(70.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek past the loop region end without triggering play
+    seek(70.0, false);
+
+    //! [THEN] The cursor moved there
+    EXPECT_EQ(m_controller->lastPlaybackSeekTime(), secs_t(70.0));
 }
 
 /**

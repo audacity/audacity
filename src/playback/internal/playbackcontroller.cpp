@@ -578,6 +578,15 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
 
     const bool isSeekStartPositionValid = isSeekPositionValid(secs);
 
+    if (isPlaying() && triggerPlay && isSeekStartPositionValid && m_isPlayingSelection && isLoopRegionActive()) {
+        //! NOTE: with a loop region active the selection plays as a one-shot range that the
+        //! engine cannot extend: restart from the seek time instead of repositioning the stream
+        stop();
+        doSeek(secs, false);
+        player()->play(secs);
+        return make_ok();
+    }
+
     if (isPaused() || (!isSeekStartPositionValid)) {
         player()->stop();
     }
@@ -585,7 +594,8 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
     doSeek(secs, triggerPlay);
 
     if (triggerPlay && !isPlaying() && isSeekStartPositionValid) {
-        player()->play();
+        //! NOTE: with an active loop region play() would start at the loop start
+        player()->play(secs);
     }
 
     return make_ok();
@@ -1161,10 +1171,10 @@ bool PlaybackController::isPlaybackStartPositionValid() const
     return lastPlaybackSeekTime() < playableEndTime();
 }
 
+//! Within the playable range the engine seeks anywhere, in or out of the current play range
 bool PlaybackController::isSeekPositionValid(const muse::secs_t& seekTime) const
 {
-    const auto playbackRegion = player()->playbackRegion();
-    return playbackRegion.isValid() ? (seekTime <= playbackRegion.end) : (seekTime <= playableEndTime());
+    return seekTime < playableEndTime();
 }
 
 muse::secs_t PlaybackController::playbackPosition() const
