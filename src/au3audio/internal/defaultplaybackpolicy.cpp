@@ -62,8 +62,17 @@ bool DefaultPlaybackPolicy::Done(
 double DefaultPlaybackPolicy::OffsetSequenceTime(
     PlaybackSchedule& schedule, double offset)
 {
+    double time = schedule.GetSequenceTime() + offset;
+
+    if (time > schedule.mT1) {
+        // Leaving the play range forwards: run on to the playable end. The producer thread is
+        // paused, and CallbackDoSeek reads mT1 for the mixer bounds after this
+        schedule.mT1 = std::max(schedule.mT0, mPlayableEndTime);
+        schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
+    }
+
     // No lower bound: a seek before the loop region runs into it, like a stream started there
-    const double time = std::min(schedule.GetSequenceTime() + offset, schedule.mT1);
+    time = std::min(time, schedule.mT1);
 
     schedule.RealTimeInit(time);
     return time;

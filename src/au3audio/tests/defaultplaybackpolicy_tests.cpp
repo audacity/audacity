@@ -10,6 +10,7 @@
 
 #include "au3wrap/au3types.h"
 #include "au3wrap/internal/au3project.h"
+#include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/tests/tracktemplatefactory.h"
 #include "project/tests/testtools.h"
 
@@ -21,6 +22,11 @@ constexpr double SAMPLE_RATE = 44100.0;
 constexpr double TRACK_DURATION = 0.5;
 constexpr double LOOP_START = 0.3;
 constexpr double LOOP_END = 0.8;
+//! A longer track and a loop region inside it, for playback past the loop region: the tail
+//! must clear the policy's 0.5 s allowance after the loop end
+constexpr double LONG_TRACK_DURATION = 3.0;
+constexpr double TAIL_LOOP_START = 1.0;
+constexpr double TAIL_LOOP_END = 1.5;
 constexpr double TIME_TOLERANCE = 1e-9;
 
 /**
@@ -28,7 +34,8 @@ constexpr double TIME_TOLERANCE = 1e-9;
  * @details The policy comes from Au3AudioEngine::defaultTransportOptions, so the values the
  *          engine feeds it (end times, loop state) are under test too. A real headless
  *          project provides the play region and the track list. The track ends at 0.5 and
- *          the loop region {0.3, 0.8} reaches past it
+ *          the loop region {0.3, 0.8} reaches past it; addLongTrack() extends the project
+ *          to 3.0 for the tests that play on past a loop region inside it
  */
 class DefaultPlaybackPolicyTests : public ::testing::Test
 {
@@ -81,13 +88,31 @@ protected:
         playRegion().SetActive(active);
     }
 
-    //! Start a default-policy stream from `streamStartTime`, as AudioIO::StartStream does
+    //! A second track ending at LONG_TRACK_DURATION, so the playable end moves there
+    void addLongTrack()
+    {
+        au3::TrackTemplateFactory factory(projectRef(), SAMPLE_RATE);
+        factory.addTrackFromTemplate("long track", {
+                { 0.0, { { LONG_TRACK_DURATION, au3::TrackTemplateFactory::createNoise } } }
+            });
+    }
+
+    double playableEndTime() const
+    {
+        return au3::DomAccessor::playableEndTime(projectRef());
+    }
+
+    //! Start a default-policy stream from `streamStartTime`, as Au3Player::play and
+    //! AudioIO::StartStream do: the stream covers the play region, or runs to the playable
+    //! end when it starts at or past the region end
     DefaultPlaybackPolicy& startStream(double streamStartTime)
     {
         AudioIOStartTransportOptions options = Au3AudioEngine::defaultTransportOptions(projectRef(), true);
         options.pStartTime = streamStartTime;
 
-        m_schedule->Init(playRegion().GetStart(), playRegion().GetEnd(), options, nullptr);
+        const double t0 = playRegion().GetStart();
+        const double t1 = streamStartTime >= playRegion().GetEnd() ? playableEndTime() : playRegion().GetEnd();
+        m_schedule->Init(t0, t1, options, nullptr);
         PlaybackPolicy& policy = m_schedule->GetPolicy();
         policy.Initialize(*m_schedule, SAMPLE_RATE);
 
@@ -103,6 +128,17 @@ protected:
     {
         const PlaybackPolicy::Mixers noMixers;
         policy.RepositionPlayback(*m_schedule, noMixers, 0, 0);
+    }
+
+    //! An in-stream seek to `target`, as AudioIO::CallbackDoSeek drives the policy, followed
+    //! by the producer's pass; returns where the seek landed
+    double seek(PlaybackPolicy& policy, double target)
+    {
+        const double landed = policy.OffsetSequenceTime(*m_schedule, target - m_schedule->GetSequenceTime());
+        m_schedule->SetSequenceTime(landed);
+        m_schedule->mTimeQueue.Prime(landed);
+        reposition(policy);
+        return landed;
     }
 
     std::shared_ptr<au3::Au3ProjectAccessor> m_projectAccessor;
@@ -188,20 +224,101 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBeforeTheLoopWhileLooping_LandsThere)
 }
 
 /**
- * @brief A seek past the loop region end while looping is clamped to the loop end
- * @details Pins the upper bound that stays: the schedule has nothing past its end
+ * @brief SPEC (PR #12755): a seek past the loop region end while looping runs on to the playable end
+ * @details The loop region {1.0, 1.5} lies inside a 3 s project. A ruler click after the loop
+ *          region must land there and play on to the playable end without looping, exactly
+ *          like a stream started from a cursor after the loop region. AU3 clamped the seek
+ *          to the loop end, which wrapped it back to the loop start
  */
-TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndWhileLooping_IsClampedToTheLoopEnd)
+TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndWhileLooping_RunsOnToThePlayableEnd)
 {
-    //! [GIVEN] An active loop region and a stream looping inside it
-    setLoopRegion(LOOP_START, LOOP_END, true);
-    DefaultPlaybackPolicy& policy = startStream(0.1);
-    m_schedule->SetSequenceTime(0.5);
+    //! [GIVEN] A loop region inside a 3 s project, and a stream looping inside it
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.2);
 
     //! [WHEN] The user seeks past the loop region end
-    const double landed = policy.OffsetSequenceTime(*m_schedule, 1.0);
+    const double landed = seek(policy, 2.2);
 
-    //! [THEN] The seek is clamped to the loop region end
-    EXPECT_NEAR(landed, LOOP_END, TIME_TOLERANCE);
+    //! [THEN] The seek lands there, the stream runs on to the playable end, no longer looping
+    EXPECT_NEAR(landed, 2.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), LONG_TRACK_DURATION - 2.2, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+    EXPECT_FALSE(policy.Done(*m_schedule, 0));
+
+    //! [THEN] It is done at the playable end
+    m_schedule->SetSequenceTime(LONG_TRACK_DURATION);
+    EXPECT_TRUE(policy.Done(*m_schedule, 0));
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the loop region end from before it runs on to the playable end
+ * @details Same as from inside the loop region: the playhead had not entered it yet
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndFromBeforeTheLoop_RunsOnToThePlayableEnd)
+{
+    //! [GIVEN] A loop region inside a 3 s project, and a stream started before it, not there yet
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(0.7);
+
+    //! [WHEN] The user seeks past the loop region end
+    const double landed = seek(policy, 2.2);
+
+    //! [THEN] The seek lands there and the stream runs on to the playable end
+    EXPECT_NEAR(landed, 2.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past the end of a played selection runs on to the playable end
+ * @details Playing the selection {0.5, 1.5} in a 3 s project, no loop region. A ruler click
+ *          after the selection lands there and plays on to the playable end; the player
+ *          collapses the play region onto the seek position on the way
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekPastTheSelectionEndWhilePlayingASelection_RunsOnToThePlayableEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.5, 1.5} of a 3 s project
+    addLongTrack();
+    playRegion().SetStart(0.5);
+    playRegion().SetEnd(1.5);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    ASSERT_NEAR(m_schedule->mT1, 1.5, TIME_TOLERANCE);
+    m_schedule->SetSequenceTime(1.2);
+
+    //! [WHEN] The user seeks past the selection end; the player collapses the play region first
+    playRegion().SetStart(2.2);
+    playRegion().SetEnd(2.2);
+    const double landed = seek(policy, 2.2);
+
+    //! [THEN] The seek lands there and the stream runs on to the playable end
+    EXPECT_NEAR(landed, 2.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief A seek beyond the playable end while looping is clamped to the playable end
+ * @details Pins the upper bound that stays: nothing can play past the playable end. The
+ *          controller stops such seeks before they reach the engine; this is the engine's
+ *          own guard
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBeyondThePlayableEndWhileLooping_IsClampedToThePlayableEnd)
+{
+    //! [GIVEN] A loop region inside a 3 s project, and a stream looping inside it
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.2);
+
+    //! [WHEN] The user seeks beyond the playable end
+    const double landed = seek(policy, 5.0);
+
+    //! [THEN] The seek is clamped to the playable end, not to the loop region end
+    EXPECT_NEAR(landed, LONG_TRACK_DURATION, TIME_TOLERANCE);
 }
 } // namespace au::au3audio
