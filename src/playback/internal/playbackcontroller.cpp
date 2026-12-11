@@ -303,13 +303,17 @@ void PlaybackController::onProjectChanged()
 
 void PlaybackController::onSelectionChanged()
 {
-    if (isStopped() || !m_isPlayingSelection) {
+    if (isStopped() || !m_playedSelection) {
         return;
     }
 
     const PlaybackRegion selection = selectionPlaybackRegion();
     if (selection.isValid()) {
         doChangePlaybackRegion(selection);
+        m_playedSelection->region = selection;
+        if (!isPlaybackPositionAfter(selection.end)) {
+            m_playedSelection->seekedPastTheEnd = false;
+        }
     }
 }
 
@@ -432,7 +436,7 @@ void PlaybackController::doPlay()
         }
     }
 
-    m_isPlayingSelection = false;
+    m_playedSelection.reset();
 
     //! NOTE: play from the cursor to the playable end
     const muse::secs_t end = playableEndTime();
@@ -469,7 +473,7 @@ muse::Ret PlaybackController::playSelectionAction()
         stop();
     }
 
-    m_isPlayingSelection = false;
+    m_playedSelection.reset();
 
     const PlaybackRegion selection = selectionPlaybackRegion();
     if (!selection.isValid()) {
@@ -490,7 +494,7 @@ muse::Ret PlaybackController::playSelectionAction()
         player()->play();
     }
 
-    m_isPlayingSelection = true;
+    m_playedSelection = PlayedSelection { selection };
     return make_ok();
 }
 
@@ -578,14 +582,13 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
 
     const bool isSeekStartPositionValid = isSeekPositionValid(secs);
 
-    if (isPlaying() && triggerPlay && isSeekStartPositionValid && m_isPlayingSelection && isLoopRegionActive()) {
-        //! NOTE: with a loop region active the selection plays as a one-shot range that the
-        //! engine cannot extend: restart from the seek time instead of repositioning the stream
-        stop();
-        doSeek(secs, false);
-        player()->play(secs);
+    if (m_playedSelection && !isStopped() && triggerPlay && isSeekStartPositionValid) {
+        seekWhilePlayingSelection(secs);
         return make_ok();
     }
+
+    //! NOTE: any other seek ends the selection playback
+    m_playedSelection.reset();
 
     if (isPaused() || (!isSeekStartPositionValid)) {
         player()->stop();
@@ -601,6 +604,38 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
     return make_ok();
 }
 
+//! A seek within the playable range while a selection is being played: the selection keeps
+//! bounding the playback, like a loop region keeps looping, except past its end, from where
+//! playback runs on to the playable end
+void PlaybackController::seekWhilePlayingSelection(const muse::secs_t secs)
+{
+    const PlaybackRegion selection = m_playedSelection->region;
+    const bool pastTheEnd = secs > selection.end;
+
+    //! NOTE: before the seek, as the player reports the new position re-entrantly
+    m_playedSelection->seekedPastTheEnd = pastTheEnd;
+
+    if (isPlaying() && !isLoopRegionActive()) {
+        doSeek(secs, true);
+    } else {
+        //! NOTE: a seek tears a paused stream down, and with a loop region active the selection
+        //! plays as a one-shot range the engine cannot reposition: restart from the seek time
+        player()->stop();
+        doSeek(secs, false);
+        if (isLoopRegionActive()) {
+            if (pastTheEnd) {
+                player()->play(secs);
+            } else {
+                player()->playRange({ secs, selection.end });
+            }
+        } else {
+            //! NOTE: the seek collapsed the play region onto the cursor
+            player()->setPlaybackRegion(selection);
+            player()->play(secs);
+        }
+    }
+}
+
 void PlaybackController::doSeek(const muse::secs_t secs, bool applyIfPlaying)
 {
     IF_ASSERT_FAILED(player()) {
@@ -611,7 +646,6 @@ void PlaybackController::doSeek(const muse::secs_t secs, bool applyIfPlaying)
     player()->seek(secs, applyIfPlaying);
     setLastPlaybackSeekTime(secs);
     m_pauseShouldStopPlayback = false;
-    m_isPlayingSelection = false;
 }
 
 muse::Ret PlaybackController::onChangePlaybackRegionAction(const Params& params)
@@ -634,7 +668,7 @@ void PlaybackController::doChangePlaybackRegion(const PlaybackRegion& region)
 {
     m_pausedResumePos.reset();
 
-    if (isStopped() || m_isPlayingSelection) {
+    if (isStopped() || m_playedSelection) {
         player()->setPlaybackRegion(region);
     }
 
@@ -684,7 +718,7 @@ void PlaybackController::stop()
     }
     m_pauseShouldStopPlayback = false;
     m_pausedResumePos.reset();
-    m_isPlayingSelection = false;
+    m_playedSelection.reset();
     player()->stop();
 }
 
@@ -1153,6 +1187,10 @@ muse::secs_t PlaybackController::playbackEndTime() const
     const secs_t playableEnd = playableEndTime();
     if (isLoopRegionActive()) {
         //! NOTE: the loop region end is the engine's business: it wraps there, or runs on past it
+        return playableEnd;
+    }
+
+    if (m_playedSelection && m_playedSelection->seekedPastTheEnd) {
         return playableEnd;
     }
 

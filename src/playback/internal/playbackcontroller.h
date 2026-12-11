@@ -135,6 +135,7 @@ private:
     muse::Ret rewindToEndAction();
     muse::Ret onSeekAction(const muse::rcommand::Params& params);
     void doSeek(const muse::secs_t secs, bool applyIfPlaying);
+    void seekWhilePlayingSelection(const muse::secs_t secs);
     muse::Ret onChangePlaybackRegionAction(const muse::rcommand::Params& params);
     void doChangePlaybackRegion(const PlaybackRegion& region);
     muse::Ret pauseAction();
@@ -201,7 +202,15 @@ private:
     muse::async::Notification m_currentSequenceIdChanged;
     muse::secs_t m_lastPlaybackSeekTime = 0.0;
     bool m_pauseShouldStopPlayback = false;
-    bool m_isPlayingSelection = false;
+
+    //! The selection a "play selection" playback was started on: it bounds that playback until
+    //! it stops, wherever the playhead is seeked meanwhile, except past its end
+    struct PlayedSelection {
+        PlaybackRegion region;
+        bool seekedPastTheEnd = false;
+    };
+    std::optional<PlayedSelection> m_playedSelection;
+
     std::optional<muse::secs_t> m_pausedResumePos;
 
     muse::async::Channel<playback::TrackId> m_trackAdded;

@@ -225,6 +225,33 @@ public:
         .WillByDefault(Return(std::max(PROJECT_END, end)));
     }
 
+    //! Let the player report itself stopped once stopped, as Au3Player does
+    void letStopsReportTheStatus()
+    {
+        ON_CALL(*m_player, stop())
+        .WillByDefault([this] {
+            ON_CALL(*m_player, playbackStatus())
+            .WillByDefault(Return(PlaybackStatus::Stopped));
+        });
+    }
+
+    //! Start playing the selection {start, end} from the stopped state, then let the player
+    //! report it running. Without a loop region the player's play region is the selection; with
+    //! one active (set up before) it stays the loop region and the selection plays as a range
+    void startPlayingSelection(const secs_t start, const secs_t end)
+    {
+        ON_CALL(*m_player, playbackStatus())
+        .WillByDefault(Return(PlaybackStatus::Stopped));
+        setTimeSelection(start, end);
+        playSelection();
+        ON_CALL(*m_player, playbackStatus())
+        .WillByDefault(Return(PlaybackStatus::Running));
+        if (!m_player->isLoopRegionActive()) {
+            ON_CALL(*m_player, playbackRegion())
+            .WillByDefault(Return(PlaybackRegion { start, end }));
+        }
+    }
+
     //! Let the player report the new position while it seeks, as Au3Player does: the
     //! controller's position handling then runs re-entrantly, inside its own seek
     void letSeeksReportThePosition()
@@ -234,16 +261,6 @@ public:
             ON_CALL(*m_player, playbackPosition())
             .WillByDefault(Return(time));
             m_playbackPositionChanged.send(time);
-        });
-    }
-
-    //! Let the player report itself stopped once stopped, as Au3Player does
-    void letStopsReportTheStatus()
-    {
-        ON_CALL(*m_player, stop())
-        .WillByDefault([this] {
-            ON_CALL(*m_player, playbackStatus())
-            .WillByDefault(Return(PlaybackStatus::Stopped));
         });
     }
 
@@ -1434,6 +1451,247 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTh
 }
 
 /**
+ * @brief SPEC (PR #12755): a seek inside a played selection keeps the selection as the play range
+ * @details A selection bounds its playback for as long as it runs, wherever the playhead is
+ *          seeked meanwhile (like a loop region keeps looping wherever the seek lands inside
+ *          it). The seek is applied in-stream, and the selection is still the one being played:
+ *          dragging its end afterwards still re-bounds playback. Before, any seek ended the
+ *          selection playback and playback ran on to the playable end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_InsideTheSelection_SeeksInStreamAndKeepsTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} is being played (no loop region)
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek inside the selection, continuing playback
+    seek(15.0, true);
+
+    //! [THEN] The selection is still being played: dragging its end re-bounds playback
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(25.0) }))
+    .Times(1);
+
+    //! [WHEN] User drags the selection end to 25
+    dragSelectionEnd(secs_t(25.0));
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek before a played selection keeps the selection as the play range
+ * @details Same as inside: playback runs into the selection and stops at its end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeforeTheSelectionStart_SeeksInStreamAndKeepsTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} is being played (no loop region)
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] The stream is repositioned, playback neither stops nor restarts
+    EXPECT_CALL(*m_player, seek(secs_t(5.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek before the selection start, continuing playback
+    seek(5.0, true);
+
+    //! [THEN] The selection is still being played: dragging its end re-bounds playback
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(25.0) }))
+    .Times(1);
+
+    //! [WHEN] User drags the selection end to 25
+    dragSelectionEnd(secs_t(25.0));
+}
+
+/**
+ * @brief SPEC (PR #12755): past a played selection by a seek, playback is not stopped at the selection end
+ * @details After a seek past the selection end playback runs on to the playable end; the
+ *          player still reports the selection as its play region (the stream's range), so the
+ *          controller must not take the playhead past it for "reached the end"
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_PastThePlayedSelection_AfterASeekPastItsEnd_DoesNotStop)
+{
+    //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it
+    startPlayingSelection(10.0, 20.0);
+    seek(30.0, true);
+
+    //! [GIVEN] The playhead is past the selection, before the playable end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(35.0)));
+
+    //! [THEN] Playback is not stopped
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(secs_t(35.0));
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past a played selection must not stop playback on the position the seek itself reports
+ * @details The player reports the new position during the seek, before the controller's seek
+ *          returns: the controller must already know the playhead is past the selection, or
+ *          it takes the position for "reached the selection end" and stops the playback it is
+ *          repositioning
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_PastTheSelectionEnd_WithThePositionReportedBySeek_DoesNotStop)
+{
+    //! [GIVEN] The selection {10, 20} is being played, and the player reports positions while seeking
+    startPlayingSelection(10.0, 20.0);
+    letSeeksReportThePosition();
+
+    //! [THEN] The stream is repositioned and playback is not stopped
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] Seek past the selection end, continuing playback
+    seek(30.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek inside a played selection while paused restarts bounded by the selection
+ * @details A paused stream is torn down by a seek (as elsewhere). The selection stays the play
+ *          region, so playback restarts from the seek time and stops at the selection end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_InsideTheSelection_RestartsBoundedByTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} was being played and is paused
+    startPlayingSelection(10.0, 20.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+
+    //! [THEN] The paused stream is stopped, the playhead moved, and playback restarts from the
+    //! seek time with the selection as the play region
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(15.0)))
+    .Times(1);
+
+    //! [WHEN] Seek inside the selection, triggering play
+    seek(15.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek past a played selection while paused restarts from there, to the playable end
+ * @details The selection stays the play region (a later seek back inside is bounded by it
+ *          again); started past its end, the player runs to the playable end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_PastTheSelectionEnd_RestartsFromThere)
+{
+    //! [GIVEN] The selection {10, 20} was being played and is paused
+    startPlayingSelection(10.0, 20.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+
+    //! [THEN] The paused stream is stopped, the playhead moved, and playback restarts from the
+    //! seek time with the selection as the play region
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    .Times(1);
+
+    //! [WHEN] Seek past the selection end, triggering play
+    seek(30.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek inside a played selection while a loop region is active restarts the rest of the selection
+ * @details With a loop region active the selection plays as a one-shot range the engine cannot
+ *          reposition, so the player is restarted with the range from the seek time to the
+ *          selection end. Before, it restarted a loop-aware playback that ignored the selection
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_InsideTheSelection_RestartsTheRestOfTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    setActiveLoopRegion(40.0, 60.0);
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] The range playback is stopped and the rest of the selection played from the seek time
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek inside the selection, continuing playback
+    seek(15.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): seeked past a played selection and back inside, with a loop region active, the selection bounds playback again
+ * @details The selection bounds its playback until it stops, however many seeks in between:
+ *          past the end playback restarts free (loop-aware); back inside it restarts the rest
+ *          of the selection
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheEndThenBackInside_RestartsTheRestOfTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    setActiveLoopRegion(40.0, 60.0);
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] Both seeks restart the player: free from 30, then the rest of the selection from 15
+    EXPECT_CALL(*m_player, stop())
+    .Times(2);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
+    .Times(1);
+
+    //! [WHEN] Seek past the selection end, then back inside the selection
+    seek(30.0, true);
+    seek(15.0, true);
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek inside a played selection while paused with a loop region active restarts the rest of the selection
+ */
+TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_WithActiveLoop_InsideTheSelection_RestartsTheRestOfTheSelection)
+{
+    //! [GIVEN] The selection {10, 20} was being played as a range, with an active loop region {40, 60}, and is paused
+    setActiveLoopRegion(40.0, 60.0);
+    startPlayingSelection(10.0, 20.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+
+    //! [THEN] The paused range playback is stopped and the rest of the selection played from the seek time
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek inside the selection, triggering play
+    seek(15.0, true);
+}
+
+/**
  * @brief A seek beyond the project end while playing stops playback and parks the playhead there
  */
 TEST_F(PlaybackControllerTests, Seek_WhilePlaying_BeyondTheProjectEnd_StopsAndMovesThePlayhead)
@@ -1749,6 +2007,87 @@ TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_Updates
 
     //! [WHEN] User drags the selection end to 25
     dragSelectionEnd(secs_t(25.0));
+}
+
+/**
+ * @brief The selection end dragged over the playhead bounds the playback again after a seek past the selection
+ * @details The user seeked past the played selection, so playback runs on to the playable end;
+ *          extending the selection past the playhead makes its end the playback end again
+ */
+TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_DraggedOverThePlayhead_BoundsPlaybackAgain)
+{
+    //! [GIVEN] The selection {10, 20} is being played, the user seeked past it, the playhead is at 35
+    startPlayingSelection(10.0, 20.0);
+    seek(30.0, true);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(35.0)));
+
+    //! [WHEN] User drags the selection end to 40, over the playhead
+    dragSelectionEnd(secs_t(40.0));
+    ON_CALL(*m_player, playbackRegion())
+    .WillByDefault(Return(PlaybackRegion { secs_t(10.0), secs_t(40.0) }));
+
+    //! [THEN] Reaching the new selection end stops playback there
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position reached the new selection end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(40.0)));
+    m_playbackPositionChanged.send(secs_t(40.0));
+}
+
+/**
+ * @brief The selection end dragged behind the playhead, after a seek past the selection, keeps playback running on
+ */
+TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_DraggedBehindThePlayheadAfterASeekPastTheEnd_KeepsRunningOn)
+{
+    //! [GIVEN] The selection {10, 20} is being played, the user seeked past it, the playhead is at 35
+    startPlayingSelection(10.0, 20.0);
+    seek(30.0, true);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(35.0)));
+
+    //! [WHEN] User drags the selection end to 18, still behind the playhead
+    dragSelectionEnd(secs_t(18.0));
+    ON_CALL(*m_player, playbackRegion())
+    .WillByDefault(Return(PlaybackRegion { secs_t(10.0), secs_t(18.0) }));
+
+    //! [THEN] Playback keeps running on
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(50.0)));
+    m_playbackPositionChanged.send(secs_t(50.0));
+}
+
+/**
+ * @brief The selection end dragged behind the playhead ends the selection playback at the next position update
+ */
+TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_DraggedBehindThePlayhead_Stops)
+{
+    //! [GIVEN] The selection {10, 20} is being played, the playhead is at 15
+    startPlayingSelection(10.0, 20.0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(15.0)));
+
+    //! [WHEN] User drags the selection end to 12, behind the playhead
+    dragSelectionEnd(secs_t(12.0));
+    ON_CALL(*m_player, playbackRegion())
+    .WillByDefault(Return(PlaybackRegion { secs_t(10.0), secs_t(12.0) }));
+
+    //! [THEN] Playback is stopped where the playhead is
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(secs_t(15.0));
 }
 
 /**
@@ -2333,6 +2672,106 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnSelectionEnd_StopsAndStaysThe
 
     //! [WHEN] Playback position changed
     m_playbackPositionChanged.send(secs_t(20.0));
+}
+
+/**
+ * @brief SPEC (PR #12755): reaching the selection end after a seek inside the played selection stops and stays there
+ * @details The seek did not end the selection playback: the selection end still ends it, the
+ *          playhead stays there and the cursor is the seek time
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekInside_StopsAndStaysThere)
+{
+    //! [GIVEN] The selection {10, 20} is being played, and the user seeked inside it
+    startPlayingSelection(10.0, 20.0);
+    seek(15.0, true);
+
+    //! [GIVEN] Playback position reached the selection end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(20.0)));
+
+    //! [THEN] Player is stopped without moving the playhead
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(secs_t(20.0));
+
+    //! [THEN] The cursor is the seek time
+    EXPECT_EQ(m_controller->lastPlaybackSeekTime(), secs_t(15.0));
+}
+
+/**
+ * @brief SPEC (PR #12755): seeked past the played selection and back inside, its end ends playback again
+ * @details The selection bounds its playback until it stops, however many seeks in between:
+ *          past the end playback runs on to the playable end, back inside it stops at the
+ *          selection end again
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekPastItsEndAndBack_StopsAndStaysThere)
+{
+    //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it, then back inside
+    startPlayingSelection(10.0, 20.0);
+    seek(30.0, true);
+    seek(15.0, true);
+
+    //! [GIVEN] Playback position reached the selection end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(20.0)));
+
+    //! [THEN] Player is stopped without moving the playhead
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(secs_t(20.0));
+}
+
+/**
+ * @brief Past a played selection by a seek, reaching the playable end stops and returns to the cursor
+ * @details The run past the selection ends like any run to the playable end: the playhead
+ *          returns to the cursor, which the seek placed past the selection
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_PastThePlayedSelection_OnThePlayableEnd_StopsAndReturnsToTheCursor)
+{
+    //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it
+    startPlayingSelection(10.0, 20.0);
+    seek(30.0, true);
+
+    //! [GIVEN] Playback position reached the playable end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(PROJECT_END));
+
+    //! [THEN] Player is stopped and the playhead returns to the cursor
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(PROJECT_END);
+}
+
+/**
+ * @brief A seek beyond the playable end while playing a selection stops and parks the playhead there
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeyondThePlayableEnd_StopsAndMovesThePlayhead)
+{
+    //! [GIVEN] The selection {10, 20} is being played (no loop region)
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] Playback is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(150.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the playable end
+    seek(150.0, true);
 }
 
 /**
