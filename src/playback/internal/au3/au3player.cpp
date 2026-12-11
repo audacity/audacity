@@ -16,6 +16,7 @@
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-project-rate/ProjectRate.h"
 
+#include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 #include "au3wrap/au3types.h"
 
@@ -400,15 +401,7 @@ void Au3Player::setPlaybackRegion(const PlaybackRegion& region)
 
 muse::secs_t Au3Player::playableEndTime() const
 {
-    Au3Project& project = projectRef();
-    const auto& playRegion = ViewInfo::Get(project).playRegion;
-
-    double end = Au3TrackList::Get(project).GetEndTime();
-    if (!playRegion.IsLastActiveRegionClear()) {
-        end = std::max(end, playRegion.GetLastActiveEnd());
-    }
-
-    return end;
+    return DomAccessor::playableEndTime(projectRef());
 }
 
 PlaybackRegion Au3Player::loopRegion() const

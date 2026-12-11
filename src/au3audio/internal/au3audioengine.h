@@ -28,6 +28,10 @@ public:
     void init();
     void deinit();
 
+    //! The AudioIO transport options of a project (the ProjectAudioIO::DefaultOptions hook).
+    //! With `newDefault` the stream is driven by a DefaultPlaybackPolicy
+    static AudioIOStartTransportOptions defaultTransportOptions(AudacityProject& project, bool newDefault);
+
     bool isBusy() const override;
     bool isCapturing() const override;
     bool isStreamActive(AudacityProject& project) const override;

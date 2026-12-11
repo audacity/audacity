@@ -8,10 +8,10 @@
 
 #include "au3-audio-io/AudioIO.h"
 #include "au3-audio-io/ProjectAudioIO.h"
-#include "au3-track/Track.h"
 #include "au3-time-frequency-selection/ViewInfo.h"
 
 #include "au3wrap/au3types.h"
+#include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
 #include "defaultplaybackpolicy.h"
@@ -64,32 +64,34 @@ int varispeedDeviceCallback(const void* input, void* output, unsigned long numFr
 }
 }
 
-static ProjectAudioIO::DefaultOptions::Scope s_defaultOptionsScope {
-    [](au::au3::Au3Project& project, const bool newDefault) -> AudioIOStartTransportOptions {
-        auto options = ProjectAudioIO::DefaultOptionsFactory(project, newDefault);
-        options.listener = s_audioIOListener;
+static ProjectAudioIO::DefaultOptions::Scope s_defaultOptionsScope { &Au3AudioEngine::defaultTransportOptions };
 
-        const auto& playRegion = ViewInfo::Get(project).playRegion;
-        const bool loopEnabled = playRegion.Active();
-        options.loopEnabled = loopEnabled;
+AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityProject& project, const bool newDefault)
+{
+    auto options = ProjectAudioIO::DefaultOptionsFactory(project, newDefault);
+    options.listener = s_audioIOListener;
 
-        if (newDefault) {
-            const double trackEndTime = TrackList::Get(project).GetEndTime();
-            const double loopEndTime = playRegion.GetEnd();
-            options.policyFactory = [&project, trackEndTime, loopEndTime](
-                const AudioIOStartTransportOptions& options) -> std::unique_ptr<PlaybackPolicy>
-            {
-                return std::make_unique<DefaultPlaybackPolicy>(project,
-                                                               trackEndTime, loopEndTime, options.pStartTime,
-                                                               options.loopEnabled);
-            };
+    const auto& playRegion = ViewInfo::Get(project).playRegion;
+    const bool loopEnabled = playRegion.Active();
+    options.loopEnabled = loopEnabled;
 
-            double startTime = playRegion.GetStart();
-            options.pStartTime.emplace(muse::RealIsEqualOrMore(startTime, 0.0) ? startTime : 0.0);
-        }
+    if (newDefault) {
+        const double playableEndTime = au::au3::DomAccessor::playableEndTime(project);
+        const double loopEndTime = playRegion.GetEnd();
+        options.policyFactory = [&project, playableEndTime, loopEndTime](
+            const AudioIOStartTransportOptions& options) -> std::unique_ptr<PlaybackPolicy>
+        {
+            return std::make_unique<DefaultPlaybackPolicy>(project,
+                                                           playableEndTime, loopEndTime, options.pStartTime,
+                                                           options.loopEnabled);
+        };
 
-        return options;
-    } };
+        double startTime = playRegion.GetStart();
+        options.pStartTime.emplace(muse::RealIsEqualOrMore(startTime, 0.0) ? startTime : 0.0);
+    }
+
+    return options;
+}
 
 void Au3AudioEngine::init()
 {
