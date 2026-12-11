@@ -19,7 +19,6 @@ class DistortionViewModel : public BuiltinEffectModel
     Q_PROPERTY(int type READ type WRITE setType NOTIFY typeChanged FINAL)
     Q_PROPERTY(QList<QObject*> knobs READ knobs NOTIFY knobsChanged FINAL)
     Q_PROPERTY(bool dcBlockUsed READ dcBlockUsed NOTIFY typeChanged FINAL)
-    Q_PROPERTY(bool dcBlock READ dcBlock WRITE setDcBlock NOTIFY dcBlockChanged FINAL)
 
 public:
     DistortionViewModel(QObject* parent, int instanceId);
@@ -32,20 +31,20 @@ public:
     QList<QObject*> knobs() const;
     bool dcBlockUsed() const;
 
-    bool dcBlock() const;
-    void setDcBlock(bool newDcBlock);
-
 signals:
     void typeChanged();
     void knobsChanged();
-    void dcBlockChanged();
 
 private:
     void doReload() override;
+    //! Undo and redo restore the settings of a realtime effect
+    void doUpdateSettings() override { doReload(); }
     void updateKnobs();
 
     QList<QObject*> m_knobs;
     std::optional<int> m_knobsType;
+    //! What the user chose for a type that uses the DC blocking filter, to restore it when coming back to one
+    bool m_savedDcBlock = false;
 };
 
 class DistortionViewModelFactory : public EffectViewModelFactory<DistortionViewModel>

@@ -14,6 +14,14 @@
 
 using namespace au::effects;
 
+namespace {
+bool usesDcBlock(int type)
+{
+    const auto t = static_cast<DistortionEffect::kTableType>(type);
+    return t == DistortionEffect::kEvenHarmonics || t == DistortionEffect::kRectifier;
+}
+}
+
 DistortionViewModel::DistortionViewModel(QObject* parent, int instanceId)
     : BuiltinEffectModel(parent, instanceId)
 {
@@ -21,9 +29,11 @@ DistortionViewModel::DistortionViewModel(QObject* parent, int instanceId)
 
 void DistortionViewModel::doReload()
 {
+    if (dcBlockUsed()) {
+        m_savedDcBlock = settings<EffectDistortionSettings>().mDCBlock;
+    }
     updateKnobs();
     emit typeChanged();
-    emit dcBlockChanged();
 }
 
 void DistortionViewModel::updateKnobs()
@@ -35,7 +45,7 @@ void DistortionViewModel::updateKnobs()
     m_knobsType = currentType;
 
     const QList<QObject*> oldKnobs = std::exchange(m_knobs, {});
-    std::ranges::transform(DistortionSettingSpecs::specs(currentType), std::back_inserter(m_knobs),
+    std::ranges::transform(DistortionSettingSpecs::knobSpecs(currentType), std::back_inserter(m_knobs),
                            [this](SettingSpec<EffectDistortionSettings> spec) -> QObject* {
         return new SettingSpecModel<EffectDistortionSettings>(this, m_instanceId, std::move(spec));
     });
@@ -65,8 +75,12 @@ void DistortionViewModel::setType(int newType)
     if (type() == newType) {
         return;
     }
-    modifySettings<EffectDistortionSettings>([newType](EffectSettings& settings) {
-        settings.cast<EffectDistortionSettings>()->mTableChoiceIndx = newType;
+    // The processing filters whenever the setting is on, so it is turned off for the types that do not use it
+    const bool newDcBlock = usesDcBlock(newType) && m_savedDcBlock;
+    modifySettings<EffectDistortionSettings>([newType, newDcBlock](EffectSettings& settings) {
+        auto* const s = settings.cast<EffectDistortionSettings>();
+        s->mTableChoiceIndx = newType;
+        s->mDCBlock = newDcBlock;
     });
     updateKnobs();
     emit typeChanged();
@@ -79,22 +93,5 @@ QList<QObject*> DistortionViewModel::knobs() const
 
 bool DistortionViewModel::dcBlockUsed() const
 {
-    const auto t = static_cast<DistortionEffect::kTableType>(type());
-    return t == DistortionEffect::kEvenHarmonics || t == DistortionEffect::kRectifier;
-}
-
-bool DistortionViewModel::dcBlock() const
-{
-    return settings<EffectDistortionSettings>().mDCBlock;
-}
-
-void DistortionViewModel::setDcBlock(bool newDcBlock)
-{
-    if (dcBlock() == newDcBlock) {
-        return;
-    }
-    modifySettings<EffectDistortionSettings>([newDcBlock](EffectSettings& settings) {
-        settings.cast<EffectDistortionSettings>()->mDCBlock = newDcBlock;
-    });
-    emit dcBlockChanged();
+    return usesDcBlock(type());
 }
