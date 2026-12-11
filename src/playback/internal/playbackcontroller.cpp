@@ -324,7 +324,7 @@ void PlaybackController::onPlaybackPositionChanged()
         return;
     }
 
-    if (isPlaybackPositionAtOrAfter(totalPlayTime())) {
+    if (isPlaybackPositionAtOrAfter(playableEndTime())) {
         stopAndSeekToLastSeekTime();
     } else {
         stop();
@@ -395,17 +395,15 @@ muse::Ret PlaybackController::togglePlay(TogglePlayMode mode)
     }
 
     if (isStopped()) {
-        if (hasReachedPlaybackEnd()) {
-            if (isPlaybackPositionAtOrAfter(totalPlayTime())) {
-                //! NOTE: on the project end: restart from the cursor, or from the project start
-                //! when the cursor is on the end too
-                doSeek(isPlaybackStartPositionValid() ? lastPlaybackSeekTime() : secs_t(0.0), false);
-            } else {
-                //! NOTE: reached the end of a played selection/region — continue from the
-                //! playhead rather than the region start, so the next play resumes where it
-                //! left off instead of jumping back
-                doSeek(playbackPosition(), false);
-            }
+        if (isPlaybackPositionAtOrAfter(playableEndTime())) {
+            //! NOTE: on the playable end: restart from the cursor, or from the project start
+            //! when the cursor is on the end too
+            doSeek(isPlaybackStartPositionValid() ? lastPlaybackSeekTime() : secs_t(0.0), false);
+        } else if (hasReachedPlaybackEnd()) {
+            //! NOTE: reached the end of a played selection/region — continue from the
+            //! playhead rather than the region start, so the next play resumes where it
+            //! left off instead of jumping back
+            doSeek(playbackPosition(), false);
         }
 
         doPlay();
