@@ -64,6 +64,7 @@ from the project that will own the track.
 #include "au3-exceptions/InconsistencyException.h"
 
 #include <cmath>
+#include "au3-project-history/HistoryPushTest.h"
 
 using std::max;
 
@@ -2900,7 +2901,11 @@ void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
         WaveTrackIORegistry::Get().CallWriters(track, xmlFile);
     }
 
+    const auto recordingClip = track.mRecordingClip.lock();
     for (const auto& clip : channel.Intervals()) {
+        if (&clip->GetClip() == recordingClip.get() && xmlFile.WritesFor<HistoryPushTest>()) {
+            continue;
+        }
         clip->WriteXML(xmlFile);
     }
 

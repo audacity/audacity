@@ -192,12 +192,17 @@ void UndoManager::ModifyState()
     if (current == wxNOT_FOUND) {
         return;
     }
+    DoModifyState(StateHash::Call(mProject));
+}
 
+void UndoManager::DoModifyState(std::optional<uint64_t> stateHash)
+{
 //   SonifyBeginModifyState();
-    auto& state = stack[current]->state;
+    auto& elem = *stack[current];
 
     // Re-create all captured project state
-    state.extensions = UndoRedoExtensionRegistry::GetExtensions(mProject);
+    elem.state.extensions = UndoRedoExtensionRegistry::GetExtensions(mProject);
+    elem.stateHash = stateHash;
 
 //   SonifyEndModifyState();
 
@@ -242,7 +247,7 @@ void UndoManager::PushState(const TranslatableString& longDescription,
         &&// compare full translations not msgids!
         lastAction.Translation() == longDescription.Translation()
         && mayConsolidate) {
-        ModifyState();
+        DoModifyState(StateHash::Call(mProject));
         // MB: If the "saved" state was modified by ModifyState, reset
         //  it so that UnsavedChanges returns true.
         if (current == saved) {
@@ -251,11 +256,18 @@ void UndoManager::PushState(const TranslatableString& longDescription,
         return;
     }
 
+    const auto stateHash = StateHash::Call(mProject);
+    if (stateHash && current != wxNOT_FOUND && stack[current]->stateHash == stateHash) {
+        DoModifyState(stateHash);
+        return;
+    }
+
     mayConsolidate = true;
 
     AbandonRedo();
 
     stack.push_back(std::make_unique<UndoStackElem>(UndoRedoExtensionRegistry::GetExtensions(mProject), longDescription, shortDescription));
+    stack.back()->stateHash = stateHash;
 
     current++;
 

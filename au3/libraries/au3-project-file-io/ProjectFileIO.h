@@ -111,6 +111,7 @@ public:
     void MarkTemporary();
 
     bool AutoSave();
+    uint64_t HistoryStateHash();
     bool AutoSaveDelete(sqlite3* db = nullptr);
 
     bool OpenProject();

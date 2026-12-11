@@ -10,6 +10,8 @@
 #ifndef __AUDACITY_XML_XML_FILE_WRITER__
 #define __AUDACITY_XML_XML_FILE_WRITER__
 
+#include <cstdint>
+#include <string_view>
 #include <vector>
 #include <wx/ffile.h> // to inherit
 
@@ -55,6 +57,10 @@ public:
 
     virtual void Write(const wxString& data) = 0;
 
+    //! For the serializers to adapt what they write to @p Purpose; @p Purpose::Name identifies it
+    template<typename Purpose> void WriteFor() { mPurpose = Purpose::Name; }
+    template<typename Purpose> bool WritesFor() const { return mPurpose == Purpose::Name; }
+
 private:
     // Escape a string, replacing certain characters with their
     // XML encoding, i.e. '<' becomes '&lt;'
@@ -66,6 +72,9 @@ protected:
     int mDepth;
     wxArrayString mTagstack;
     std::vector<int> mHasKids;
+
+private:
+    std::string_view mPurpose;
 };
 
 ///
@@ -144,6 +153,41 @@ public:
     void Write(const wxString& data) override;
 
 private:
+};
+
+///
+/// XMLHashWriter
+///
+/// Writes nothing, but hashes what is written, to tell whether two writings differ.
+class XML_API XMLHashWriter final : public XMLWriter
+{
+public:
+    void StartTag(const wxString& name) override;
+    void EndTag(const wxString& name) override;
+
+    void WriteAttr(const wxString& name, const wxString& value) override;
+    void WriteAttr(const wxString& name, const wxChar* value) override;
+
+    void WriteAttr(const wxString& name, int value) override;
+    void WriteAttr(const wxString& name, bool value) override;
+    void WriteAttr(const wxString& name, long value) override;
+    void WriteAttr(const wxString& name, long long value) override;
+    void WriteAttr(const wxString& name, size_t value) override;
+    void WriteAttr(const wxString& name, float value, int digits = -1) override;
+    void WriteAttr(const wxString& name, double value, int digits = -1) override;
+
+    void WriteData(const wxString& value) override;
+    void WriteSubTree(const wxString& value) override;
+    void Write(const wxString& data) override;
+
+    uint64_t GetHash() const { return mHash; }
+
+private:
+    void Hash(char token, const void* data, size_t size);
+    void Hash(char token, const wxString& string);
+    template<typename T> void HashAttr(const wxString& name, T value);
+
+    uint64_t mHash = 14695981039346656037ull;
 };
 
 class XML_API XMLUtf8BufferWriter final
