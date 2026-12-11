@@ -266,7 +266,9 @@ Item {
 
                 volumeLevel: Boolean(itemData) ? itemData.level : 0
                 leftCurrentVolumePressure: Boolean(itemData) ? itemData.leftChannelPressure : 0
+                leftCurrentRMS: Boolean(itemData) ? itemData.leftChannelRMS : -145
                 rightCurrentVolumePressure: Boolean(itemData) ? itemData.rightChannelPressure : 0
+                rightCurrentRMS: Boolean(itemData) ? itemData.rightChannelRMS : -145
 
                 recordingChannelsCount: Boolean(itemData) ? itemData.recordingChannelsCount : 0
 

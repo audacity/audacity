@@ -3,7 +3,11 @@
 */
 #pragma once
 
+#include <QRectF>
+
 #include "playback/view/common/volumepressuremeteritembase.h"
+
+class QBrush;
 
 namespace au::projectscene {
 class VolumePressureMeterItem : public au::playback::VolumePressureMeterItemBase
@@ -38,11 +42,20 @@ protected:
     qreal recentPeakFloor() const override { return -145.0; }
 
 private:
+    bool hasClipIndicator() const;
+    int clipIndicatorHeight() const;
+    QRectF barRect() const;
     qreal indicatorHeight() const;
     qreal sampleValueToHeight(qreal sampleValue) const;
 
+    qreal outlineWidth() const;
+    bool hasOutline() const;
+
     void drawBackground(QPainter& p) const;
+    void drawOutline(QPainter& p) const;
     void drawClippedIndicator(QPainter& p) const;
+    void drawClipping(QPainter& p) const;
+    void drawBar(QPainter& p, const QBrush& brush, qreal barHeight) const;
     void drawMeterBar(QPainter& p);
     void drawBarStyleDefault(QPainter& p);
     void drawBarStyleRMS(QPainter& p);
@@ -51,6 +64,7 @@ private:
 
     qreal m_indicatorWidth = 0.0;
     bool m_showClippedInfo = true;
-    int m_overloadHeight = 4;
+    //! Height of the clip indicator and of the gap that separates it from the meter
+    int m_overloadHeight = 8;
 };
 }
