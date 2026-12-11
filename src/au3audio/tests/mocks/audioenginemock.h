@@ -7,9 +7,6 @@
 
 #include "audio/iaudioengine.h"
 
-// gmock needs the complete TrackId type used by recordingClipChanged().
-#include "au3-track/Track.h"
-
 namespace au::audio {
 class AudioEngineMock : public IAudioEngine
 {
@@ -58,6 +55,5 @@ public:
     MOCK_METHOD(muse::async::Notification, recordingCommitRequested, (), (const, override));
     MOCK_METHOD(muse::async::Notification, recordingFinished, (), (const, override));
     MOCK_METHOD(muse::async::Notification, streamStopped, (), (const, override));
-    MOCK_METHOD((muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId>), recordingClipChanged, (), (const, override));
 };
 }
