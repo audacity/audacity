@@ -310,8 +310,14 @@ void TrackLabelsListModel::selectLabel(const LabelKey& key)
         return;
     }
 
+    //! NOTE As with a clip: a label pressed within the time selection is not selected, dragging it moves the selection
+    if (isWithinTimeSelection(key)) {
+        m_needToSelectTracksData = false;
+        return;
+    }
+
     if (trackeditInteraction()->itemGroupId(key.key) != -1) {
-        if (mode != SelectionMode::Toggle) {
+        if (!selectionController()->timeSelectionIsEmpty()) {
             selectionController()->resetDataSelection();
         }
         selectItemGroup(key.key, mode, true);
@@ -327,18 +333,16 @@ void TrackLabelsListModel::selectLabel(const LabelKey& key)
         if (muse::contains(selectionController()->selectedLabels(), key.key)) {
             m_pendingToggleDeselect.labels = { key.key };
         } else {
+            if (!selectionController()->timeSelectionIsEmpty()) {
+                selectionController()->resetDataSelection();
+            }
             selectionController()->addSelectedLabel(key.key);
         }
     } else {
         if (!muse::contains(selectionController()->selectedLabels(), key.key)) {
-            if (!selectionController()->timeSelectionIsEmpty()
-                && muse::contains(selectionController()->labelsIntersectingRangeSelection(), key.key)) {
-                selectionController()->addSelectedLabel(key.key);
-            } else {
-                selectionController()->resetDataSelection();
-                selectionController()->resetSelectedClips();
-                selectionController()->setSelectedLabels(LabelKeyList({ key.key }), true);
-            }
+            selectionController()->resetDataSelection();
+            selectionController()->resetSelectedClips();
+            selectionController()->setSelectedLabels(LabelKeyList({ key.key }), true);
         }
     }
 
@@ -377,7 +381,7 @@ void TrackLabelsListModel::selectLabelWithSharedStalk(const LabelKey& key, bool 
     }
 
     const SelectionMode mode = selectionMode();
-    if (keys.size() == 1 || mode == SelectionMode::Range) {
+    if (keys.size() == 1 || mode == SelectionMode::Range || isWithinTimeSelection(key)) {
         selectLabel(key);
         return;
     }
@@ -390,6 +394,9 @@ void TrackLabelsListModel::selectLabelWithSharedStalk(const LabelKey& key, bool 
         if (allSelected) {
             m_pendingToggleDeselect.labels = keys;
         } else {
+            if (!selectionController()->timeSelectionIsEmpty()) {
+                selectionController()->resetDataSelection();
+            }
             for (const trackedit::LabelKey& labelKey : keys) {
                 selectionController()->addSelectedLabel(labelKey);
             }
@@ -595,6 +602,12 @@ void TrackLabelsListModel::doSelectTracksData(const LabelKey& key)
     }
 
     selectionController()->setSelectedAllAudioData(label.startTime, label.endTime);
+}
+
+bool TrackLabelsListModel::isWithinTimeSelection(const LabelKey& key) const
+{
+    return !selectionController()->timeSelectionIsEmpty()
+           && muse::contains(selectionController()->labelsIntersectingRangeSelection(), key.key);
 }
 
 bool TrackLabelsListModel::isTrackDataSelected() const
