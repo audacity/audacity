@@ -215,6 +215,8 @@ function update() {
   elif [ "$2" == "-i" ]; then
     interactive="$2"
     prefix="$1"
+  else
+    prefix="$1"
   fi
   checkUpdate
   if [ "${interactive}" ]; then
@@ -235,11 +237,15 @@ function update() {
     readYes || install=""
   fi
   if [ "${install}" ]; then
-    "${NEW_APPIMAGE}" install "${interactive}" "${prefix}"
+    "${NEW_APPIMAGE}" install "${prefix}" "${interactive}"
   fi
 }
 
 function checkUpdate() {
+  if [[ ! -x "${APPDIR}/bin/appimageupdatetool" ]]; then
+    echo "Error: This build of Audacity cannot update itself. Download a new version from https://www.audacityteam.org/download/"
+    exit 1
+  fi
   echo "Checking for updates..."
   "${APPDIR}/bin/appimageupdatetool" --check-for-update -- "${APPIMAGE}"
   local -r result=$?
@@ -253,7 +259,8 @@ function checkUpdate() {
 
 function doUpdate() {
   echo "Updating to the latest version..."
-  local -r output="$(stdouterr "${APPDIR}/bin/appimageupdatetool" -- "${APPIMAGE}")"
+  local output
+  output="$(stdouterr "${APPDIR}/bin/appimageupdatetool" -- "${APPIMAGE}")"
   local -r result=$?
   NEW_APPIMAGE="$(sed -n "s|^Update successful. New file created: ||p" <<<"${output}")"
   case ${result} in

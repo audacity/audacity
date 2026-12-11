@@ -249,13 +249,11 @@ for fb_lib in "${fallback_libraries[@]}"; do
 done
 
 for name in "${extracted_appimages[@]}"; do
-  symlink="$(which "${name}")"
-  apprun="$(dirname "${symlink}")/$(readlink "${symlink}")"
-  if [[ ! -L "${symlink}" || ! -f "${apprun}" ]]; then
+  extracted_appdir_path="$(dirname "$(which "${name}")")/${name}-${PACKARCH}.AppDir"
+  if [[ ! -f "${extracted_appdir_path}/AppRun" ]]; then
     echo "$0: Warning: Unable to find AppImage for '${name}'. Will not bundle." >&2
     continue
   fi
-  extracted_appdir_path="$(dirname "${apprun}")"
   extracted_appdir_name="$(basename "${extracted_appdir_path}")"
   cp -r "${extracted_appdir_path}" "${appdir}/"
   cat >"${appdir}/bin/${name}" <<EOF

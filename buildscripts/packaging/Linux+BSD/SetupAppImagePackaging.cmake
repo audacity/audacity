@@ -13,7 +13,11 @@ endif()
 # Identify App's main window so that it receives the correct name
 # and icon in the OS dock / taskbar. Run `xprop WM_CLASS` and click on
 # App's main window to find out what string to use here.
-set(WINDOW_MANAGER_CLASS ${MUSE_APP_NAME_VERSION})
+if(MUSE_APP_UNSTABLE)
+    set(WINDOW_MANAGER_CLASS "${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR}Development")
+else()
+    set(WINDOW_MANAGER_CLASS "${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR}")
+endif()
 
 if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     # Build portable AppImage as per https://github.com/probonopd/AppImageKit
@@ -32,6 +36,11 @@ if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     install(FILES ${CMAKE_CURRENT_LIST_DIR}/portable/qt.conf DESTINATION bin COMPONENT portable)
 
     install(PROGRAMS ${CMAKE_CURRENT_LIST_DIR}/portable/wrappers/xdg-open DESTINATION wrappers COMPONENT portable)
+
+    set(DESKTOP_APPIMAGE_VERSION "X-AppImage-Version=${MUSE_APP_VERSION}")
+    if (MUSE_APP_VERSION_LABEL)
+        string(APPEND DESKTOP_APPIMAGE_VERSION "-${MUSE_APP_VERSION_LABEL}")
+    endif()
 endif()
 
 # Install desktop file (perform variable substitution first)

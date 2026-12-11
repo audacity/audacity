@@ -3,6 +3,7 @@
  */
 
 #include <QApplication>
+#include <QIcon>
 #include <QStyleHints>
 #include <QTextCodec>
 
@@ -203,6 +204,9 @@ int main(int argc, char** argv)
 
         QApplication* guiApp = new QApplication(argcFinal, argvFinal);
         guiApp->setQuitOnLastWindowClosed(false);
+#ifdef Q_OS_LINUX
+        QGuiApplication::setWindowIcon(QIcon(":/resources/appIcon.png"));
+#endif
         qApplication = guiApp;
     }
 

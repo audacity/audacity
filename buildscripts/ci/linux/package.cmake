@@ -41,11 +41,11 @@ audacity_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
 if(PACKTYPE STREQUAL "appimage")
     # To enable automatic updates for AppImages, set UPDATE_INFORMATION according to
     # https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
-    # case "${BUILD_MODE}" in
-    # "stable")  export UPDATE_INFORMATION="gh-releases-zsync|audacity|Audacity|latest|Audacity-*${PACKARCH}.AppImage.zsync";;
-    # "nightly") export UPDATE_INFORMATION="zsync|https://ftp.osuosl.org/pub/audacity-nightlies/linux/${MAJOR_VERSION}x/nightly/AudacityNightly-latest-${BUILD_BRANCH}-${PACKARCH}.AppImage.zsync";;
-    # *) unset UPDATE_INFORMATION;; # disable updates for other build modes
-    # esac
+    if (BUILD_MODE STREQUAL "stable")
+        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+    elseif (BUILD_MODE STREQUAL "testing")
+        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest-all|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+    endif()
 
     set(LOCAL_ROOT_PATH "${CMAKE_CURRENT_LIST_DIR}/_deps")
     get_filename_component(_repo_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
@@ -66,11 +66,12 @@ if(PACKTYPE STREQUAL "appimage")
     # Package file name, for the later CI steps (checksum, release)
     file(WRITE ${ARTIFACTS_DIR}/env/artifact_name.env ${ARTIFACT_NAME})
 
-
-    # if [ -v UPDATE_INFORMATION ]; then
-    #     # zsync file contains data for automatic delta updates
-    #     mv "${INSTALL_DIR}/../${ARTIFACT_NAME}.AppImage.zsync" "${ARTIFACTS_DIR}/"
-    # fi
+    if (DEFINED ENV{UPDATE_INFORMATION})
+        # zsync file contains data for automatic delta updates
+        execute_process(
+            COMMAND mv "${INSTALL_DIR}/../${ARTIFACT_NAME}.zsync" "${ARTIFACTS_DIR}/"
+        )
+    endif()
 endif()
 
 message(STATUS "Package has finished!")
