@@ -54,6 +54,7 @@ from the project that will own the track.
 #include "au3-clip-processing/TempoChange.h"
 #include "au3-project/Project.h"
 #include "au3-project-rate/ProjectRate.h"
+#include "au3-project-rate/SampleRate.h"
 #include "SampleBlock.h"
 
 #include "au3-basic-ui/BasicUI.h"
@@ -840,7 +841,7 @@ double WaveTrack::GetRate() const
 void WaveTrack::SetRate(double newRate)
 {
     assert(newRate > 0);
-    newRate = std::max(1.0, newRate);
+    newRate = std::max(SampleRate::Min, newRate);
     DoSetRate(newRate);
 
     for (const auto& clip : Intervals()) {
@@ -2688,7 +2689,7 @@ bool WaveTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
             if (attr == Rate_attr) {
                 // mRate is an int, but "rate" in the project file is a float.
                 if (!value.TryGet(dblValue)
-                    || (dblValue < 1.0) || (dblValue > 1000000.0)) { // allow a large range to be read
+                    || (dblValue < SampleRate::Min) || (dblValue > SampleRate::Max)) {
                     return false;
                 }
 
