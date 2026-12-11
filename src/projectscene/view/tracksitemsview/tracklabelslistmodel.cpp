@@ -312,6 +312,7 @@ void TrackLabelsListModel::selectLabel(const LabelKey& key)
 
     //! NOTE As with a clip: a label pressed within the time selection is not selected, dragging it moves the selection
     if (isWithinTimeSelection(key)) {
+        setFocusedItem(key);
         m_needToSelectTracksData = false;
         return;
     }
@@ -607,6 +608,7 @@ void TrackLabelsListModel::doSelectTracksData(const LabelKey& key)
 bool TrackLabelsListModel::isWithinTimeSelection(const LabelKey& key) const
 {
     return !selectionController()->timeSelectionIsEmpty()
+           && muse::contains(selectionController()->selectedTracks(), key.key.trackId)
            && muse::contains(selectionController()->labelsIntersectingRangeSelection(), key.key);
 }
 

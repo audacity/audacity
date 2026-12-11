@@ -298,6 +298,7 @@ TEST_F(TrackLabelsSelectionTests, SelectLabel_KeepsTheTimeSelection_WhenPressedW
     //! [GIVEN] A time selection that a label lies in
     auto key = makeKey(1, 10);
     ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(trackedit::TrackIdList { 1 }));
     ON_CALL(*m_selectionController, labelsIntersectingRangeSelection())
     .WillByDefault(Return(trackedit::LabelKeyList { key.key }));
 
@@ -305,6 +306,8 @@ TEST_F(TrackLabelsSelectionTests, SelectLabel_KeepsTheTimeSelection_WhenPressedW
     EXPECT_CALL(*m_selectionController, setSelectedLabels(_, _)).Times(0);
     EXPECT_CALL(*m_selectionController, addSelectedLabel(_)).Times(0);
     EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(0);
+    //! [EXPECT] The label is focused, so that its context menu acts on it
+    EXPECT_CALL(*m_trackNavController, setFocus(trackedit::TrackFocus::item(key.key), _)).Times(1);
 
     //! [WHEN] The label is pressed
     m_model->selectLabel(key);
@@ -340,6 +343,22 @@ TEST_F(TrackLabelsSelectionTests, SelectLabel_ResetsTheTimeSelection_WhenAddedWi
     EXPECT_CALL(*m_selectionController, addSelectedLabel(key.key)).Times(1);
 
     //! [WHEN] The label is pressed with Ctrl
+    m_model->selectLabel(key);
+}
+TEST_F(TrackLabelsSelectionTests, SelectLabel_SelectsTheLabel_WhenItsTrackIsNoLongerInTheTimeSelection)
+{
+    //! [GIVEN] A time selection, and a label still listed as lying in it though its track was deselected
+    auto key = makeKey(1, 10);
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(trackedit::TrackIdList { 2 }));
+    ON_CALL(*m_selectionController, labelsIntersectingRangeSelection())
+    .WillByDefault(Return(trackedit::LabelKeyList { key.key }));
+
+    //! [EXPECT] The label is selected in place of the time selection
+    EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(1);
+    EXPECT_CALL(*m_selectionController, setSelectedLabels(trackedit::LabelKeyList { key.key }, true)).Times(1);
+
+    //! [WHEN] The label is pressed
     m_model->selectLabel(key);
 }
 }
