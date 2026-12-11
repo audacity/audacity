@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <mutex>
 #include <thread>
 #include <utility>
 #include <variant>
@@ -823,7 +824,21 @@ muse::RetVal<muse::ProgressPtr> Au3AudioComService::shareAudio(const std::string
 {
     muse::ProgressPtr progress = std::make_shared<muse::Progress>();
 
-    std::thread([weak = weak_from_this(), title, progress]() {
+    struct UploadOp {
+        std::mutex mutex;
+        std::shared_ptr<audacity::cloud::audiocom::UploadService> service;
+        audacity::cloud::audiocom::UploadOperationHandle handle;
+    };
+    const auto op = std::make_shared<UploadOp>();
+
+    progress->canceled().onNotify(this, [op]() {
+        const std::lock_guard lock(op->mutex);
+        if (op->handle) {
+            op->handle->Abort();
+        }
+    });
+
+    std::thread([weak = weak_from_this(), title, progress, op]() {
         auto self = weak.lock();
         if (!self) {
             progress->finish(muse::make_ret(muse::Ret::Code::InternalError, muse::trc("cloud", "Service destroyed")));
@@ -878,16 +893,18 @@ muse::RetVal<muse::ProgressPtr> Au3AudioComService::shareAudio(const std::string
         const auto exportRet = self->exporter()->exportData(muse::io::path_t(tempPath), options, progress);
         if (!exportRet) {
             self->filesystem()->remove(tempPath);
-            progress->finish(exportRet);
+            if (!progress->isCanceled()) {
+                progress->finish(exportRet);
+            }
             return;
         }
 
-        struct UploadOp {
-            std::shared_ptr<audacity::cloud::audiocom::UploadService> service;
-            audacity::cloud::audiocom::UploadOperationHandle handle;
-        };
+        const std::lock_guard lock(op->mutex);
+        if (progress->isCanceled()) {
+            self->filesystem()->remove(tempPath);
+            return;
+        }
 
-        auto op = std::make_shared<UploadOp>();
         op->service = std::make_shared<audacity::cloud::audiocom::UploadService>(
             audacity::cloud::audiocom::GetServiceConfig(),
             audacity::cloud::audiocom::GetOAuthService());
@@ -899,6 +916,10 @@ muse::RetVal<muse::ProgressPtr> Au3AudioComService::shareAudio(const std::string
             isPublic,
             [op, progress, tempPath, filesystem = self->filesystem()](const audacity::cloud::audiocom::UploadOperationCompleted& result) {
             filesystem->remove(tempPath);
+
+            if (progress->isCanceled()) {
+                return;
+            }
 
             if (result.result == audacity::cloud::audiocom::UploadOperationCompleted::Result::Success) {
                 auto* payload = std::get_if<audacity::cloud::audiocom::UploadSuccessfulPayload>(&result.payload);

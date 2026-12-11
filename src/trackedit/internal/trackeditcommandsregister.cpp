@@ -313,6 +313,16 @@ const std::vector<CommandInfo> commandInfos = {
         Availability::All
     },
     CommandInfo{
+        TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Mix stereo down to mono"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Mix the two channels of the selected stereo tracks into one"),
+        InputSchema(),
+        Decoration(),
+        Availability::All
+    },
+    CommandInfo{
         TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Other…"),

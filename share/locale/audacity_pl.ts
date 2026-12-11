@@ -2361,7 +2361,7 @@ Po odzyskaniu zapisz projekty, aby mieć pewność, że zmiany zostaną zapisane
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangePitchBase.cpp" line="80"/>
         <source>Changes the pitch of a track without changing its tempo</source>
-        <translation>Zmienia tempo ścieżki bez zmiany jej wysokości</translation>
+        <translation>Zmienia wysokość ścieżki bez zmiany jej tempa</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangePitchBase.cpp" line="117"/>

@@ -18,6 +18,7 @@
 #include "au3-project-rate/QualitySettings.h"
 #include "au3-effects/MixAndRender.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
+#include "au3-exceptions/AudacityException.h"
 #include "au3-exceptions/UserException.h"
 
 #include "framework/global/types/number.h"
@@ -1199,6 +1200,69 @@ bool Au3TracksInteraction::splitStereoTracksToCenterMono(const TrackIdList& trac
     }
 
     return true;
+}
+
+bool Au3TracksInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksIds)
+{
+    std::vector<Au3WaveTrack*> stereoTracks;
+    for (const TrackId& trackId : tracksIds) {
+        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), ::TrackId(trackId));
+        if (waveTrack && waveTrack->NChannels() == 2) {
+            stereoTracks.push_back(waveTrack);
+        }
+    }
+    if (stereoTracks.empty()) {
+        return false;
+    }
+
+    bool failed = false;
+    const muse::Ret ret = utils::withProgress(*interactive(), mixingDownToMonoLabel,
+                                              [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
+    {
+        std::vector<std::pair<Au3WaveTrack*, std::shared_ptr<Au3WaveTrack> > > toReplace;
+        try {
+            for (Au3WaveTrack* waveTrack : stereoTracks) {
+                //! NOTE As in Audacity 3, a channel counts for as much as the pan and the volume of the track
+                //! give it: panned all the way to one side, the mix is that channel alone.
+                const float leftVolume = waveTrack->GetChannelVolume(0);
+                const float rightVolume = waveTrack->GetChannelVolume(1);
+                const float volume = leftVolume + rightVolume;
+                const float leftWeight = volume > 0.f ? leftVolume / volume : 0.5f;
+                const float rightWeight = volume > 0.f ? rightVolume / volume : 0.5f;
+
+                const auto copy
+                    = std::static_pointer_cast<Au3WaveTrack>(waveTrack->Duplicate(::Track::DuplicateOptions {}.Backup()));
+                if (!copy->MixDownToMono(progressCb, cancelCb, leftWeight, rightWeight)) {
+                    return false;
+                }
+                if (copy->NChannels() == 2) {
+                    //! NOTE A track without clips has nothing to mix, and is left with its two channels
+                    copy->MakeMono();
+                }
+                toReplace.emplace_back(waveTrack, copy);
+            }
+        } catch (const AudacityException&) {
+            //! NOTE E.g. the audio could not be read or written. The project is as it was.
+            failed = true;
+            return false;
+        }
+
+        //! NOTE Neither cancelled nor failed: only now the tracks of the project change
+        const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        for (const auto& [oldOne, newOne] : toReplace) {
+            utils::exchangeTrack(Au3TrackList::Get(projectRef()), *oldOne, *newOne);
+            prj->notifyAboutTrackChanged(DomConverter::track(newOne.get()));
+        }
+        return true;
+    });
+
+    if (failed) {
+        interactive()->errorSync(muse::trc("trackedit", "Could not mix down to mono"),
+                                 muse::trc("trackedit", "The audio of the tracks could not be read or written. "
+                                                        "The tracks were left as they were."));
+    }
+
+    return static_cast<bool>(ret);
 }
 
 bool Au3TracksInteraction::makeStereoTrack(const TrackId left, const TrackId right)

@@ -1084,7 +1084,8 @@ void WaveTrack::MakeMono()
     EraseChannelAttachments(1);
 }
 
-bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel)
+bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel, float leftWeight,
+                              float rightWeight)
 {
     WaveClipHolders stereoClips;
     std::copy_if(mClips.begin(), mClips.end(), std::back_inserter(stereoClips),
@@ -1098,7 +1099,7 @@ bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const
     const auto clipProgress = [&](double p)
     { progress((p + i) / stereoClips.size()); };
     for (; i < stereoClips.size(); ++i) {
-        if (!stereoClips[i]->MakeMono(clipProgress, cancel)) {
+        if (!stereoClips[i]->MakeMono(clipProgress, cancel, leftWeight, rightWeight)) {
             return false;
         }
     }
