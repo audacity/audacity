@@ -23,14 +23,39 @@ struct TrackListRestorer final : UndoStateExtension {
     void RestoreUndoRedoState(AudacityProject& project) override
     {
         auto& dstTracks = TrackList::Get(project);
+        const auto& pendingTracks = PendingTracks::Get(project);
+        // Only a rollback can happen while recording. What the recording added is in no undo state, and the tracks
+        // recorded into stay the objects it records into.
+        std::vector<std::shared_ptr<Track> > addedForRecording;
+        std::vector<std::shared_ptr<Track> > recordedInto;
+        for (const auto pTrack : dstTracks) {
+            if (pendingTracks.IsAddedForRecording(*pTrack)) {
+                addedForRecording.push_back(pTrack->SharedPointer());
+            } else if (pendingTracks.IsRecordedInto(*pTrack)) {
+                recordedInto.push_back(pTrack->SharedPointer());
+            }
+        }
         constexpr auto synchrony = TrackList::EventPublicationSynchrony::Asynchronous;
         dstTracks.BeginUndoRedo(synchrony);
         constexpr auto sendEvent = true;
         dstTracks.Clear(sendEvent);
         for (auto pTrack : *mpTracks) {
-            dstTracks.Add(
-                pTrack->Duplicate(Track::DuplicateOptions {}.Backup()),
-                TrackList::DoAssignId::No, synchrony);
+            const auto live = std::find_if(recordedInto.begin(), recordedInto.end(), [&](const auto& pLive) {
+                return pLive->GetId() == pTrack->GetId();
+            });
+            if (live == recordedInto.end()) {
+                dstTracks.Add(pTrack->Duplicate(Track::DuplicateOptions {}.Backup()), TrackList::DoAssignId::No, synchrony);
+            } else {
+                (*live)->RestoreFromHistory(*pTrack);
+                dstTracks.Add(*live, TrackList::DoAssignId::No, synchrony);
+                recordedInto.erase(live);
+            }
+        }
+        for (auto& pTrack : recordedInto) {
+            dstTracks.Add(std::move(pTrack), TrackList::DoAssignId::No, synchrony);
+        }
+        for (auto& pTrack : addedForRecording) {
+            dstTracks.Add(std::move(pTrack), TrackList::DoAssignId::No, synchrony);
         }
         dstTracks.EndUndoRedo(synchrony);
     }

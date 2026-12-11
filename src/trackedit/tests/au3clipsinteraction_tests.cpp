@@ -16,6 +16,7 @@
 #include "au3-project-history/UndoManager.h"
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-clip-processing/TempoChange.h"
 #include "au3-clip-processing/ClipFades.h"
 #include "trackedit/internal/clipfadedrag.h"
@@ -1910,6 +1911,58 @@ TEST_F(Au3ClipsInteractionTests, ClipGroupIdOfAMissingClipIsNone)
     EXPECT_EQ(m_clipsInteraction->clipGroupId(ClipKey { trackId + 1000, clip->GetId() }), -1);
 
     // Cleanup
+    removeTrack(trackId);
+}
+
+namespace {
+//! As a recording does it: a clip of the track's own that the undo history doesn't have until the recording stops
+std::shared_ptr<Au3WaveClip> startRecordingInto(Au3Project& project, Au3WaveTrack& track, double start)
+{
+    PendingTracks::Get(project).RegisterRecordedInto(track);
+    const auto clip = track.CreateClip(start, "recording");
+    track.InsertInterval(clip, true, true);
+    track.SetRecordingClip(clip);
+    return clip;
+}
+
+void stopRecordingInto(Au3Project& project, Au3WaveTrack& track)
+{
+    track.SetRecordingClip(nullptr);
+    PendingTracks::Get(project).ApplyPendingTracks();
+}
+}
+
+TEST_F(Au3ClipsInteractionTests, RollingBackWhileATrackIsRecordedIntoKeepsWhatTheRecordingHas)
+{
+    //! [GIVEN] A track with clips, recorded into, a new track recorded into, and a state taken meanwhile
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const auto clipId = track->GetClip(0)->GetId();
+    history->pushHistoryState("track", "track");
+    const auto recordingClip = startRecordingInto(projectRef(), *track, 100.0);
+    auto& tracks = Au3TrackList::Get(projectRef());
+    const auto newTracks = Au3TrackList::Create(&projectRef());
+    auto* newTrack = newTracks->Add(WaveTrackFactory::Get(projectRef()).Create(1));
+    PendingTracks::Get(projectRef()).RegisterPendingNewTracks(*newTracks);
+    const auto newTrackId = newTrack->GetId();
+    history->pushHistoryState("state", "state");
+
+    //! [WHEN] A clip that the track had is renamed, and the state is rolled back, as when a drag is cancelled
+    DomAccessor::findWaveClip(track, clipId)->SetName("renamed");
+    history->rollbackState();
+
+    //! [THEN] The track is the same object, with the clip as it was and the clip recorded into, still recorded
+    //! into, and the new track is still there
+    EXPECT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), track);
+    EXPECT_NE(DomAccessor::findWaveClip(track, clipId)->GetName(), wxString("renamed"));
+    EXPECT_EQ(DomAccessor::findWaveClip(track, recordingClip->GetId()), recordingClip);
+    EXPECT_EQ(track->GetRecordingClip(), recordingClip);
+    EXPECT_EQ(track->NIntervals(), 3u);
+    EXPECT_NE(tracks.FindById(newTrackId), nullptr);
+
+    PendingTracks::Get(projectRef()).ClearPendingTracks();
+    track->SetRecordingClip(nullptr);
     removeTrack(trackId);
 }
 }

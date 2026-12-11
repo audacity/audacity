@@ -423,7 +423,8 @@ TEST_F(Au3RecordTests, FailingToStartRecordingWithinAClipLeavesTheClipAsItWas)
     const muse::Ret ret = m_record->start();
     EXPECT_FALSE(ret);
 
-    //! [THEN] The clip keeps its length and its fades
+    //! [THEN] The clip keeps its length and its fades, and is the only one of the track
+    EXPECT_EQ(track->NIntervals(), 1u);
     EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), clipDuration);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeIn(), fadeIn);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeOut(), fadeOut);
@@ -861,5 +862,112 @@ TEST_F(Au3RecordTests, SelectedTracksWithDifferentRatesAreNotRecorded)
     muse::Ret ret = m_record->start();
     EXPECT_FALSE(ret);
     EXPECT_TRUE(recordedTrackIds().empty());
+}
+
+TEST_F(Au3RecordTests, RecordingWithinAClipGoesIntoTheRecordedClipOnly)
+{
+    //! [GIVEN] A selected track with a clip, and the playhead within the clip
+    constexpr double clipDuration = 2.0;
+    constexpr double recordingStart = 1.0;
+    Au3WaveTrack* track = addSelectedMonoTrack();
+    const auto clip = track->CreateClip(0.0, "clip");
+    const std::vector<float> samples(static_cast<size_t>(clipDuration * TEST_SAMPLE_RATE), 0.0f);
+    constSamplePtr buffer = reinterpret_cast<constSamplePtr>(samples.data());
+    clip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    clip->Flush();
+    track->InsertInterval(clip, true);
+    ON_CALL(*m_playbackState, playbackPosition()).WillByDefault(Return(muse::secs_t(recordingStart)));
+
+    //! [WHEN] Recording starts, and the engine appends half a second, then inserts the silence of a dropout
+    ASSERT_TRUE(m_record->start());
+    const size_t recorded = static_cast<size_t>(TEST_SAMPLE_RATE / 2);
+    track->Append(0, buffer, sampleFormat::floatSample, recorded, 1, sampleFormat::floatSample);
+    track->Flush();
+    track->InsertSilence(recordingStart + 0.25, 0.5);
+
+    //! [THEN] The recorded clip has them, and the clip it overlaps is neither longer nor moved
+    const auto keys = m_record->recordingClipKeys();
+    ASSERT_EQ(keys.size(), 1u);
+    const auto recordedClip = DomAccessor::findWaveClip(track, keys.front().itemId);
+    ASSERT_TRUE(recordedClip);
+    EXPECT_DOUBLE_EQ(recordedClip->GetPlayStartTime(), recordingStart);
+    EXPECT_DOUBLE_EQ(recordedClip->GetPlayEndTime(), recordingStart + 1.0);
+    const auto overlapped = DomAccessor::findWaveClip(track, clip->GetId());
+    ASSERT_TRUE(overlapped);
+    EXPECT_DOUBLE_EQ(overlapped->GetPlayStartTime(), 0.0);
+    EXPECT_DOUBLE_EQ(overlapped->GetPlayEndTime(), clipDuration);
+}
+
+TEST_F(Au3RecordTests, ATrackRecordedIntoStaysInTheUndoStateTakenDuringTheRecording)
+{
+    //! [GIVEN] A selected track
+    Au3WaveTrack* track = addSelectedMonoTrack();
+
+    //! [WHEN] Recording into it starts and its volume changes
+    ASSERT_TRUE(m_record->start());
+    track->SetVolume(0.5f);
+
+    //! [THEN] The undo state taken now has the track, with its new volume
+    const auto undoState = Au3TrackList::Get(projectRef()).Duplicate();
+    const auto tracks = undoState->Any<Au3WaveTrack>();
+    ASSERT_EQ(tracks.size(), 1u);
+    EXPECT_EQ((*tracks.begin())->GetId(), track->GetId());
+    EXPECT_FLOAT_EQ((*tracks.begin())->GetVolume(), 0.5f);
+}
+
+TEST_F(Au3RecordTests, ANewTrackRecordedIntoIsNotInTheUndoStateTakenDuringTheRecording)
+{
+    //! [GIVEN] No selected or focused track
+
+    //! [WHEN] Recording into a new track starts
+    ASSERT_TRUE(m_record->start());
+    ASSERT_EQ(Au3TrackList::Get(projectRef()).Any<Au3WaveTrack>().size(), 1u);
+
+    //! [THEN] The undo state taken now doesn't have it
+    EXPECT_TRUE(Au3TrackList::Get(projectRef()).Duplicate()->empty());
+}
+
+TEST_F(Au3RecordTests, TheUndoStateTakenDuringARecordingHasTheTrackRecordedIntoWithoutTheClipRecordedInto)
+{
+    //! [GIVEN] A selected track with a clip, and the playhead within the clip
+    constexpr double clipDuration = 2.0;
+    Au3WaveTrack* track = addSelectedMonoTrack();
+    const auto clip = track->CreateClip(0.0, "clip");
+    const std::vector<float> samples(static_cast<size_t>(clipDuration * TEST_SAMPLE_RATE), 0.0f);
+    constSamplePtr buffer = reinterpret_cast<constSamplePtr>(samples.data());
+    clip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    clip->Flush();
+    track->InsertInterval(clip, true);
+    ON_CALL(*m_playbackState, playbackPosition()).WillByDefault(Return(muse::secs_t(1.0)));
+
+    //! [WHEN] Recording starts, and the clip is renamed
+    ASSERT_TRUE(m_record->start());
+    clip->SetName("renamed");
+
+    //! [THEN] The track has the clip recorded into too, while the undo state taken now has the renamed clip only
+    EXPECT_EQ(track->NIntervals(), 2u);
+    const auto keys = m_record->recordingClipKeys();
+    ASSERT_EQ(keys.size(), 1u);
+    EXPECT_TRUE(DomAccessor::findWaveClip(track, keys.front().itemId));
+    const auto undoState = Au3TrackList::Get(projectRef()).Duplicate();
+    const auto* stateTrack = *undoState->Any<Au3WaveTrack>().begin();
+    ASSERT_EQ(stateTrack->NIntervals(), 1u);
+    const auto stateClip = *stateTrack->Intervals().begin();
+    EXPECT_EQ(stateClip->GetId(), clip->GetId());
+    EXPECT_EQ(stateClip->GetName(), wxString("renamed"));
+    EXPECT_DOUBLE_EQ(stateClip->GetPlayEndTime(), clipDuration);
+}
+
+TEST_F(Au3RecordTests, FailingToStartRecordingIntoANewTrackRemovesIt)
+{
+    //! [GIVEN] No selected or focused track
+
+    //! [WHEN] Recording into a new track fails to start
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _)).WillOnce(Return(0 /* failure */));
+    EXPECT_FALSE(m_record->start());
+
+    //! [THEN] There is no track
+    EXPECT_TRUE(Au3TrackList::Get(projectRef()).empty());
+    EXPECT_FALSE(PendingTracks::Get(projectRef()).HasPendingTracks());
 }
 }

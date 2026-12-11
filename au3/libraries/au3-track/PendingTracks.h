@@ -12,13 +12,12 @@
 
 #include "au3-registries/ClientData.h"
 #include "au3-utility/Observer.h"
+#include "Track.h"
+
+#include <vector>
 
 class AudacityProject;
 class Channel;
-class Track;
-class TrackId;
-class TrackList;
-struct TrackListEvent;
 
 class TRACK_API PendingTracks final : public ClientData::Base, public Observer::Publisher<TrackListEvent>
 {
@@ -35,16 +34,21 @@ public:
     //! not a replacement track.
     /*!
      Caller supplies the list, and there are no updates.
-     Pending tracks will have an unassigned TrackId.
-     Pending new tracks WILL occur in iterations, always after actual
-     tracks, and in the sequence that they were added.  They can be
-     distinguished from actual tracks because they have default TrackId.
+     The tracks get ids, but they are not in the undo history, nor saved,
+     until ApplyPendingTracks, and ClearPendingTracks removes them.
      */
     void RegisterPendingNewTracks(TrackList& list);
+
+    //! For a track of the project that a recording adds to, which the undo states have without what it adds
+    //! (see Track::DuplicateForHistory)
+    void RegisterRecordedInto(const Track& track);
 
     //! Return a corresponding pending track without substituting
     //! original track
     Track* FindPendingTrack(const Track& track) const;
+
+    bool IsAddedForRecording(const Track& track) const;
+    bool IsRecordedInto(const Track& track) const;
 
     //! Find anything registered with TrackList::RegisterPendingChangedTrack and
     //! not yet cleared or applied; if no such exists, return the given channel
@@ -90,14 +94,7 @@ public:
     void UpdatePendingTracks();
 
     //! Forget pending track additions and changes;
-    /*!
-     if requested, give back the pending added tracks, as channel groups,
-     stored in the vector at their original positions in iteration order and
-     nulls corresponding with non-added tracks in original iteration order; no
-     trailing nulls
-    */
-    void ClearPendingTracks(
-        std::vector<std::shared_ptr<Track> >* pAdded = nullptr);
+    void ClearPendingTracks();
 
     //! Change the state of the project.
     //
@@ -121,6 +118,8 @@ private:
     Observer::Subscription mTrackListSubscription;
     std::vector<Updater> mUpdaters;
     std::shared_ptr<TrackList> mPendingUpdates;
+    std::vector<TrackId> mAddedForRecording;
+    std::vector<TrackId> mRecordedInto;
 };
 
 #endif

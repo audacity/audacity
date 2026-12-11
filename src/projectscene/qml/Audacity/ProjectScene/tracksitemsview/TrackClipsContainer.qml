@@ -325,7 +325,7 @@ TrackItemsContainer {
                         x: itemData.x
 
                         visible: !itemData.dragged
-                        enabled: !itemData.dragged && !itemData.isDragGhost
+                        enabled: !itemData.dragged && !itemData.isDragGhost && !itemData.isBeingRecorded
 
                         asynchronous: false
 
@@ -405,6 +405,7 @@ TrackItemsContainer {
                                 isGrouped: itemData.isGrouped
                                 clipKey: itemData.key
                                 clipTime: itemData.time
+                                isBeingRecorded: itemData.isBeingRecorded
                                 pitch: itemData.pitch
                                 isPitchModified: itemData.isPitchModified
                                 fadeInDuration: itemData.fadeInDuration

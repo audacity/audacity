@@ -1937,12 +1937,6 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
     ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
     tracklist.Any().Visit([&](const Track& t) {
-        if (t.GetId() == TrackId {}) {
-            // This is a track added during a non-appending recording that is
-            // not yet in the undo history.  The UndoManager skips backing it up
-            // when pushing.  Don't auto-save it.
-            return;
-        }
         t.WriteXML(xmlFile);
     });
 
