@@ -32,6 +32,11 @@ if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     install(FILES ${CMAKE_CURRENT_LIST_DIR}/portable/qt.conf DESTINATION bin COMPONENT portable)
 
     install(PROGRAMS ${CMAKE_CURRENT_LIST_DIR}/portable/wrappers/xdg-open DESTINATION wrappers COMPONENT portable)
+
+    set(DESKTOP_APPIMAGE_VERSION "X-AppImage-Version=${MUSE_APP_VERSION}")
+    if (MUSE_APP_VERSION_LABEL)
+        string(APPEND DESKTOP_APPIMAGE_VERSION "-${MUSE_APP_VERSION_LABEL}")
+    endif()
 endif()
 
 # Install desktop file (perform variable substitution first)
