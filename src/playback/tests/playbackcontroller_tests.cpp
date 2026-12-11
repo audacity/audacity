@@ -235,6 +235,31 @@ public:
         });
     }
 
+    //! Let the loop region report its activation and, once looping is turned off, the play region
+    //! keep the loop bounds, as Au3Player's does; a play region that is set is reported back too
+    void letTheLoopRegionReportItsState()
+    {
+        ON_CALL(*m_player, setLoopRegionActive(_))
+        .WillByDefault([this](const bool active) {
+            ON_CALL(*m_player, isLoopRegionActive())
+            .WillByDefault(Return(active));
+            if (!active) {
+                ON_CALL(*m_player, playbackRegion())
+                .WillByDefault(Return(m_player->loopRegion()));
+            }
+        });
+        ON_CALL(*m_player, setPlaybackRegion(_))
+        .WillByDefault([this](const PlaybackRegion& region) {
+            ON_CALL(*m_player, playbackRegion())
+            .WillByDefault(Return(region));
+        });
+    }
+
+    void toggleLoop()
+    {
+        m_controller->toggleLoopPlayback();
+    }
+
     //! Start playing the selection {start, end} from the stopped state, then let the player
     //! report it running. Without a loop region the player's play region is the selection; with
     //! one active (set up before) it stays the loop region and the selection plays as a range
@@ -2642,6 +2667,178 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_StopsAndReturnsToL
 
     //! [THEN] The cursor is preserved
     EXPECT_EQ(m_controller->lastPlaybackSeekTime(), cursor);
+}
+
+/**
+ * @brief Turning looping off with the playhead inside the loop region runs on to the playable end (issue #13035)
+ * @details The player's play region keeps the loop bounds once looping is off; the controller
+ *          gives the running playback its own range back, so the loop region end is no end
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingInsideTheLoop_RunsOnPastTheLoopEnd)
+{
+    //! [GIVEN] Playback runs from the cursor 30 with an active loop region {40, 60}, the playhead inside it
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    m_controller->setLastPlaybackSeekTime(30.0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(50.0)));
+
+    //! [THEN] The play region runs from the cursor to the playable end again
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(30.0), PROJECT_END }))
+    .Times(1);
+
+    //! [WHEN] Looping is turned off
+    toggleLoop();
+
+    //! [THEN] Reaching the loop region end does not stop playback
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(60.0)));
+    m_playbackPositionChanged.send(secs_t(60.0));
+}
+
+/**
+ * @brief After looping was turned off mid-play, reaching the playable end returns the playhead to the cursor
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingInsideTheLoop_EndsAtThePlayableEndBackAtTheCursor)
+{
+    //! [GIVEN] Playback runs from the cursor 30 with an active loop region {40, 60}, and looping was turned off
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    m_controller->setLastPlaybackSeekTime(30.0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(50.0)));
+    toggleLoop();
+
+    //! [THEN] Player is stopped and the playhead returns to the cursor
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+
+    //! [WHEN] Playback position reached the playable end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(PROJECT_END));
+    m_playbackPositionChanged.send(PROJECT_END);
+}
+
+/**
+ * @brief Turning looping off with the playhead past the loop region keeps playing (issue #13035)
+ * @details Before, the loop region end became the playback end at once, and the playhead past
+ *          it stopped playback on the next position update
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingPastTheLoop_KeepsPlaying)
+{
+    //! [GIVEN] Playback runs from the cursor 30 past the active loop region {40, 60}, the playhead at 70
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+    m_controller->setLastPlaybackSeekTime(30.0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(70.0)));
+
+    //! [THEN] Playback is not stopped
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] Looping is turned off and the next position update arrives
+    toggleLoop();
+    m_playbackPositionChanged.send(secs_t(70.0));
+}
+
+/**
+ * @brief Turning looping off while paused gives the playback its range back for the resume
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePaused_RestoresThePlaybackRange)
+{
+    //! [GIVEN] Playback from the cursor 30 is paused inside the active loop region {40, 60}
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Paused));
+    m_controller->setLastPlaybackSeekTime(30.0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(50.0)));
+
+    //! [THEN] The play region runs from the cursor to the playable end again
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(30.0), PROJECT_END }))
+    .Times(1);
+
+    //! [WHEN] Looping is turned off
+    toggleLoop();
+}
+
+/**
+ * @brief Turning looping off while playing a selection keeps the selection as the playback end
+ * @details With looping on, the selection plays as a one-shot range and the play region is the
+ *          loop region; once looping is off, the selection must bound the playback, not the loop
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingASelection_KeepsTheSelectionEnd)
+{
+    //! [GIVEN] The selection {10, 20} is being played with the active loop region {40, 60}
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] The selection is the play region again
+    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    .Times(1);
+
+    //! [WHEN] Looping is turned off
+    toggleLoop();
+
+    //! [THEN] Reaching the selection end stops playback there
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(20.0)));
+    m_playbackPositionChanged.send(secs_t(20.0));
+}
+
+/**
+ * @brief Turning looping off while stopped leaves the play region alone
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOff_WhileStopped_LeavesThePlayRegionAlone)
+{
+    //! [GIVEN] Playback is stopped with an active loop region {40, 60}
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+
+    //! [THEN] The play region is not touched
+    EXPECT_CALL(*m_player, setPlaybackRegion(_))
+    .Times(0);
+
+    //! [WHEN] Looping is turned off
+    toggleLoop();
+}
+
+/**
+ * @brief Turning looping on while playing leaves the play region alone: the loop region is the play region
+ */
+TEST_F(PlaybackControllerTests, LoopTurnedOn_WhilePlaying_LeavesThePlayRegionAlone)
+{
+    //! [GIVEN] Playback runs from the cursor with an inactive loop region {40, 60}
+    letTheLoopRegionReportItsState();
+    setInactiveLoopRegion(40.0, 60.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+
+    //! [THEN] The play region is not touched
+    EXPECT_CALL(*m_player, setPlaybackRegion(_))
+    .Times(0);
+
+    //! [WHEN] Looping is turned on
+    toggleLoop();
 }
 
 /**

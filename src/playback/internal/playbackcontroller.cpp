@@ -877,7 +877,7 @@ muse::Ret PlaybackController::unmuteSelectedTracks()
 
 void PlaybackController::toggleLoopPlayback()
 {
-    player()->setLoopRegionActive(!isLoopRegionActive());
+    setLoopRegionActive(!isLoopRegionActive());
 }
 
 PlaybackRegion PlaybackController::loopRegion() const
@@ -903,6 +903,12 @@ void PlaybackController::setLoopRegionEnd(const muse::secs_t time)
 void PlaybackController::setLoopRegionActive(const bool active)
 {
     player()->setLoopRegionActive(active);
+
+    if (!active && !isStopped()) {
+        //! NOTE: the play region keeps the loop bounds: give the running playback its range back
+        player()->setPlaybackRegion(m_playedSelection ? m_playedSelection->region
+                                    : PlaybackRegion { lastPlaybackSeekTime(), playableEndTime() });
+    }
 }
 
 void PlaybackController::clearLoopRegion()
