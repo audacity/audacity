@@ -48,7 +48,6 @@ public:
     bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceClips(const ClipKeyList& clipKeyList) override;
-    bool tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
 
     bool changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle) override;
@@ -190,7 +189,7 @@ private:
     void pushProjectHistorySplitDeleteState();
     void pushProjectHistoryDeleteState(secs_t start, secs_t duration);
     std::optional<secs_t> shortestLabelDuration(const LabelKeyList& labelKeys) const;
-    secs_t clampBoundaryDeltaToSelectedItems(secs_t deltaSec, secs_t minClipDuration, const LabelKeyList& labelKeys) const;
+    secs_t clampShrinkDeltaToLabels(secs_t deltaSec, const LabelKeyList& labelKeys) const;
 
     bool isClipsSelected() const;
     ClipKeyList selectedClips() const;
@@ -199,9 +198,13 @@ private:
     LabelKeyList selectedLabels() const;
 
     std::pair<std::string, std::string> stretchHistoryDescriptions(const ClipKeyList& clipKeyList, bool hasLabels, bool isLeft) const;
+    //! A boundary drag reports each step; the step that completes it is often unchanged
+    //! (released where the last move left it), so what counts is whether the whole drag changed anything
+    bool accumulateBoundaryEdit(bool changed, bool completed);
 
     const std::unique_ptr<IUndoManager> m_undoManager;
     bool m_movingItems = false;
+    bool m_boundaryEditChanged = false;
     muse::async::Notification m_cancelDragEditRequested;
 };
 }

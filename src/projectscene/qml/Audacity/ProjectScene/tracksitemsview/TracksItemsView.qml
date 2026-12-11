@@ -131,9 +131,10 @@ Rectangle {
             let totalContentHeight = tracksModel.totalTracksHeight + tracksViewState.tracksVerticalScrollPadding
             timeline.context.onResizeFrameContentHeight(totalContentHeight)
 
-            let maxContentY = Math.max(totalContentHeight - tracksItemsView.height, 0) + tracksItemsView.originY + tracksItemsView.listHeaderHeight
-            if (tracksItemsView.contentY > maxContentY) {
-                tracksItemsView.contentY = maxContentY
+            const maxOffset = Math.max(totalContentHeight - tracksItemsView.height, 0) + tracksItemsView.listHeaderHeight
+            const offset = tracksItemsView.verticalOffset()
+            if (offset > maxOffset) {
+                tracksItemsView.contentY -= offset - maxOffset
             }
         }
 
@@ -148,10 +149,8 @@ Rectangle {
         onCaptureThumbnail: function captureThumbnail() {
             // hide playCursor for the time grabbing image
             playCursor.visible = false
-            content.grabToImage(function (result) {
-                playCursor.visible = true
-                project.onThumbnailCreated(result.image)
-            })
+            project.grabThumbnail(content)
+            playCursor.visible = true
         }
     }
 
@@ -243,7 +242,7 @@ Rectangle {
 
         //! NOTE setting verticalY has to be done after tracks are loaded,
         // otherwise project always starts at the very top
-        Qt.callLater(() => tracksItemsView.contentY = tracksViewState.tracksVerticalOffset + tracksItemsView.originY)
+        Qt.callLater(tracksItemsView.applyTracksVerticalOffset)
     }
 
     Rectangle {
@@ -885,7 +884,7 @@ Rectangle {
 
                 onContentYChanged: {
                     if (!verticalScrollLocked) {
-                        timeline.context.startVerticalScrollPosition = tracksItemsView.contentY - tracksItemsView.originY - tracksItemsView.listHeaderHeight
+                        timeline.context.startVerticalScrollPosition = tracksItemsView.verticalOffset() - tracksItemsView.listHeaderHeight
                         if (tracksItemsView.mouseMoveActive) {
                             itemsMoveController.update()
                         }
@@ -901,23 +900,16 @@ Rectangle {
                     target: timeline.context
 
                     function onViewContentYChangeRequested(delta) {
-                        let totalContentHeight = tracksModel.totalTracksHeight + tracksViewState.tracksVerticalScrollPadding
-                        let canMove = totalContentHeight > tracksItemsView.height
-                        if (!canMove) {
-                            return
-                        }
-
-                        let contentYOffset = tracksItemsView.contentY + delta
-
-                        let maxContentY = totalContentHeight - tracksItemsView.height + tracksItemsView.originY + tracksItemsView.listHeaderHeight
-                        maxContentY = Math.max(maxContentY, tracksItemsView.contentY)
-                        contentYOffset = Math.max(Math.min(contentYOffset, maxContentY), tracksItemsView.originY)
-
-                        tracksItemsView.contentY = contentYOffset
+                        tracksItemsView.scrollVerticallyBy(delta)
                     }
                 }
 
                 interactive: false
+
+                // Keeps tracks just outside the viewport alive, so scrolling
+                // vertically does not destroy and recreate their clips
+                // (matches the track headers in TracksPanel)
+                cacheBuffer: 3000
 
                 model: tracksModel
 

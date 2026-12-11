@@ -13,7 +13,6 @@ class TracksInteractionMock : public ITracksInteraction
 public:
     MOCK_METHOD(bool, trimTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
-    MOCK_METHOD(bool, tracksDataIsSilent, (const std::vector<TrackId>&, secs_t, secs_t), (const, override));
     MOCK_METHOD(bool, changeTrackTitle, (const TrackId, const muse::String&), (override));
 
     MOCK_METHOD(bool, changeTracksColor, (const TrackIdList&, ClipColorIndex), (override));

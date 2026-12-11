@@ -115,6 +115,12 @@ public:
         muse::modularity::removeIoC(m_testCtx);
     }
 
+    SelectedRegion labelRegion()
+    {
+        auto* track = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(m_sourceLabel.trackId));
+        return DomAccessor::findLabel(track, m_sourceLabel.itemId)->selectedRegion;
+    }
+
     void checkSelection()
     {
         for (const auto& key : m_selection->selectedClips()) {
@@ -498,6 +504,95 @@ TEST_P(TrackeditOperationMoveTests, RangeSelectionMoveItemsIncludeTheWholeGroup)
     //! [THEN] They are the clip under the selection and the rest of its group, without the ungrouped label
     EXPECT_EQ(items.clips, (ClipKeyList { m_sourceClip, otherClip }));
     EXPECT_TRUE(items.labels.empty());
+}
+
+TEST_P(TrackeditOperationMoveTests, BoundaryDragReleasedWithoutAFinalMovePushesOneState)
+{
+    //! [GIVEN] A trim drag that changes the clip, then a move and the release that change nothing
+    auto clips = std::make_shared<NiceMock<ClipsInteractionMock> >();
+    auto* ioc = muse::modularity::ioc(m_testCtx);
+    ioc->unregister<IClipsInteraction>("utests");
+    ioc->registerExport<IClipsInteraction>("utests", clips);
+    EXPECT_CALL(*clips, trimClipsRight(_, _, _, false)).WillOnce(Return(secs_t(-0.01))).WillOnce(Return(std::nullopt));
+    EXPECT_CALL(*clips, trimClipsRight(_, _, _, true)).WillOnce(Return(std::nullopt));
+
+    //! [EXPECT] The drag is recorded as one history state
+    EXPECT_CALL(*m_history, pushHistoryState(_, _, _)).Times(1);
+
+    //! [WHEN] The drag is reported step by step
+    //! [THEN] Every step reports that the drag changed the clip
+    EXPECT_TRUE(m_operation->trimClipsRight({ m_sourceClip }, 0.01, 0.001, false, UndoPushType::NONE));
+    EXPECT_TRUE(m_operation->trimClipsRight({ m_sourceClip }, 0.0, 0.001, false, UndoPushType::NONE));
+    EXPECT_TRUE(m_operation->trimClipsRight({ m_sourceClip }, 0.0, 0.001, true, UndoPushType::NONE));
+}
+
+TEST_P(TrackeditOperationMoveTests, BoundaryClickWithoutMovingPushesNoState)
+{
+    //! [GIVEN] A stretch handle clicked and released without changing the clip
+    auto clips = std::make_shared<NiceMock<ClipsInteractionMock> >();
+    auto* ioc = muse::modularity::ioc(m_testCtx);
+    ioc->unregister<IClipsInteraction>("utests");
+    ioc->registerExport<IClipsInteraction>("utests", clips);
+    EXPECT_CALL(*clips, stretchClipsLeft(_, _, _, true)).WillOnce(Return(std::nullopt));
+
+    //! [EXPECT] Nothing is recorded
+    EXPECT_CALL(*m_history, pushHistoryState(_, _, _)).Times(0);
+
+    //! [WHEN] The release is reported
+    //! [THEN] It reports no change
+    EXPECT_FALSE(m_operation->stretchClipsLeft({ m_sourceClip }, 0.0, 0.001, true, UndoPushType::NONE));
+}
+
+TEST_P(TrackeditOperationMoveTests, CoTrimThatLeavesTheClipLeavesTheLabels)
+{
+    //! [GIVEN] A trim released while the clip stays where it is, e.g. on its sample boundary, and a label is selected
+    auto clips = std::make_shared<NiceMock<ClipsInteractionMock> >();
+    auto* ioc = muse::modularity::ioc(m_testCtx);
+    ioc->unregister<IClipsInteraction>("utests");
+    ioc->registerExport<IClipsInteraction>("utests", clips);
+    EXPECT_CALL(*clips, trimClipsLeft(_, _, _, true)).WillOnce(Return(std::nullopt));
+
+    //! [EXPECT] Nothing is recorded
+    EXPECT_CALL(*m_history, pushHistoryState(_, _, _)).Times(0);
+
+    //! [WHEN] The release is reported with a move
+    //! [THEN] It reports no change, and the label is where it was
+    EXPECT_FALSE(m_operation->trimClipsLeft({ m_sourceClip }, 0.25, 0.001, true, UndoPushType::NONE));
+    EXPECT_DOUBLE_EQ(labelRegion().t0(), 2.0);
+}
+
+TEST_P(TrackeditOperationMoveTests, LabelsOfACoTrimFollowTheLeftEdgeOfTheClip)
+{
+    //! [GIVEN] A clip that moves its left edge by less than it is asked to, as one at the start of its audio does
+    auto clips = std::make_shared<NiceMock<ClipsInteractionMock> >();
+    auto* ioc = muse::modularity::ioc(m_testCtx);
+    ioc->unregister<IClipsInteraction>("utests");
+    ioc->registerExport<IClipsInteraction>("utests", clips);
+    ON_CALL(*clips, trimClipsLeft(_, _, _, _)).WillByDefault(Return(secs_t(-0.3)));
+
+    //! [WHEN] Its left edge is dragged a second to the left, with a label from 2 to 3 selected
+    m_operation->trimClipsLeft({ m_sourceClip }, -1.0, 0.001, false, UndoPushType::NONE);
+
+    //! [THEN] The label starts 0.3 earlier, as the clip does, and not a second earlier
+    EXPECT_NEAR(labelRegion().t0(), 1.7, 1e-9);
+    EXPECT_DOUBLE_EQ(labelRegion().t1(), 3.0);
+}
+
+TEST_P(TrackeditOperationMoveTests, LabelsOfACoTrimFollowTheRightEdgeOfTheClip)
+{
+    //! [GIVEN] A clip that moves its right edge by less than it is asked to
+    auto clips = std::make_shared<NiceMock<ClipsInteractionMock> >();
+    auto* ioc = muse::modularity::ioc(m_testCtx);
+    ioc->unregister<IClipsInteraction>("utests");
+    ioc->registerExport<IClipsInteraction>("utests", clips);
+    ON_CALL(*clips, trimClipsRight(_, _, _, _)).WillByDefault(Return(secs_t(0.2)));
+
+    //! [WHEN] Its right edge is dragged a second to the right, with a label from 2 to 3 selected
+    m_operation->trimClipsRight({ m_sourceClip }, -1.0, 0.001, false, UndoPushType::NONE);
+
+    //! [THEN] The label ends 0.2 later, as the clip does, and not a second later
+    EXPECT_DOUBLE_EQ(labelRegion().t0(), 2.0);
+    EXPECT_NEAR(labelRegion().t1(), 3.2, 1e-9);
 }
 
 INSTANTIATE_TEST_SUITE_P(SelectionOrder, TrackeditOperationMoveTests, Bool());

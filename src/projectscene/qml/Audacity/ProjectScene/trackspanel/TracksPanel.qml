@@ -346,14 +346,8 @@ Item {
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
                         onWheel: function (wheelEvent) {
-                            let delta = wheelEvent.pixelDelta.y !== 0 ? wheelEvent.pixelDelta.y : wheelEvent.angleDelta.y
-                            let offset = view.contentY - delta
-
-                            let maxContentY = view.originY + view.contentHeight - view.height
-                            maxContentY = Math.max(maxContentY, view.contentY)
-                            offset = Math.max(Math.min(offset, maxContentY), view.originY)
-
-                            view.contentY = offset
+                            const delta = wheelEvent.pixelDelta.y !== 0 ? wheelEvent.pixelDelta.y : wheelEvent.angleDelta.y
+                            view.scrollVerticallyBy(-delta)
                         }
                     }
                 }

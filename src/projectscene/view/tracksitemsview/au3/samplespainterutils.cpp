@@ -10,6 +10,7 @@
 
 #include "au3wrap/internal/domaccessor.h"
 #include "wavepainterutils.h"
+#include "../wavedisplaybounds.h"
 #include <cstdlib>
 
 static constexpr auto X_MIN_DISTANCE = 5;
@@ -178,108 +179,6 @@ int getWaveYPos(float value, float min, float max,
     return (int)(value * (height - 1) + 0.5);
 }
 
-void drawBackground(QPainter& painter, const au::projectscene::WaveMetrics& metrics, const IWavePainter::Style& style,
-                    const double trimLeft)
-{
-    const ZoomInfo zoomInfo{ metrics.fromTime, metrics.zoom };
-
-    // If there is no selection, just draw the normal background
-    if (metrics.selectionStartTime == metrics.selectionEndTime) {
-        painter.fillRect(metrics.left, metrics.top, metrics.width, metrics.height, style.normalBackground);
-        return;
-    }
-
-    const auto relativeSelectionStartTime = metrics.selectionStartTime - trimLeft;
-    const auto relativeSelectionEndTime = metrics.selectionEndTime - trimLeft;
-
-    if (relativeSelectionEndTime < metrics.fromTime || relativeSelectionStartTime > metrics.toTime) {
-        painter.fillRect(metrics.left, metrics.top, metrics.width, metrics.height, style.normalBackground);
-    } else {
-        const auto selectedStartPosition
-            = std::max(zoomInfo.TimeToPosition(relativeSelectionStartTime), zoomInfo.TimeToPosition(metrics.fromTime));
-        const auto selectedEndPosition
-            = std::min(zoomInfo.TimeToPosition(relativeSelectionEndTime), zoomInfo.TimeToPosition(metrics.toTime));
-
-        painter.fillRect(metrics.left, metrics.top, selectedStartPosition - metrics.left, metrics.height, style.normalBackground);
-        painter.fillRect(selectedStartPosition, metrics.top, selectedEndPosition - selectedStartPosition, metrics.height,
-                         style.selectedBackground);
-        painter.fillRect(selectedEndPosition, metrics.top, metrics.top + metrics.width, metrics.height, style.normalBackground);
-    }
-}
-
-void drawCenterLine(QPainter& painter, const au::projectscene::WaveMetrics& metrics, const IWavePainter::Style& style, const int y)
-{
-    painter.setPen(style.centerLine);
-    painter.drawLine(metrics.left, y, metrics.left + metrics.width, y);
-}
-
-void drawClippedSamples(const au::projectscene::SampleData& samples,
-                        const au::projectscene::WaveMetrics& metrics,
-                        QPainter& painter,
-                        const au::projectscene::IWavePainter::Style& style)
-{
-    if (samples.clippedX.empty()) {
-        return;
-    }
-
-    painter.setPen(style.clippedPen);
-    for (const double clippedX : samples.clippedX) {
-        const int x = static_cast<int>(std::round(metrics.left + clippedX));
-        const int y1 = static_cast<int>(std::round(metrics.top));
-        const int y2 = static_cast<int>(std::round(metrics.top + metrics.height));
-        painter.drawLine(x, y1, x, y2);
-    }
-}
-
-SampleData getSampleData(const au::au3::Au3WaveClip& clip, int channelIndex, const au::projectscene::WaveMetrics& metrics,
-                         bool dB, float dBRange, float zoomMax, float zoomMin)
-{
-    const ZoomInfo zoomInfo{ metrics.fromTime, metrics.zoom };
-    double rate = clip.GetRate() / clip.GetStretchRatio();
-    const double t0 = metrics.fromTime;
-    const auto s0 = sampleCount(floor(t0 * rate));
-    const auto snSamples = clip.GetVisibleSampleCount();
-    if (s0 > snSamples) {
-        return SampleData();
-    }
-
-    const double t1 = metrics.toTime;
-    const auto s1 = sampleCount(ceil(t1 * rate));
-
-    const auto samplesToRead = std::min(snSamples - s0, s1 - s0 + 1);
-    if (samplesToRead <= 0) {
-        return SampleData();
-    }
-    const auto slen = samplesToRead.as_size_t();
-
-    Floats buffer{ slen };
-    clip.GetSamples(channelIndex, (samplePtr)buffer.get(), floatSample, s0, slen, false);
-
-    auto xpos = std::vector<double>(slen);
-    auto ypos = std::vector<double>(slen);
-    auto clippedX = std::vector<double>();
-    const auto invRate = 1.0 / rate;
-    const auto fades = ClipFades::Get(clip).snapshot();
-
-    for (size_t s = 0; s < slen; s++) {
-        const double time = (s + s0).as_double() / rate;
-        const double xx = zoomInfo.TimeToPositionF(time);
-        xpos[s] = xx;
-
-        const double value = clip.GetEnvelope().GetValue(time, invRate) * fades.gainAt(time);
-        const double tt = buffer[s] * value;
-
-        if ((tt <= -MAX_AUDIO) || (tt >= MAX_AUDIO)) {
-            clippedX.push_back(xx);
-        }
-
-        ypos[s] = std::max(-1, std::min(static_cast<int>(metrics.height),
-                                        samplespainterutils::getWaveYPos(tt, zoomMin, zoomMax, metrics.height, dB, true, dBRange, false)));
-    }
-
-    return SampleData(ypos, xpos, clippedX);
-}
-
 std::optional<int> hitChannelIndex(std::shared_ptr<project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
                                    const QPoint& position, const IWavePainter::Params& params)
 {
@@ -334,6 +233,7 @@ std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAu
 
     const float dBRange = std::abs(params.dbRange);
     const bool dB = !params.isLinear;
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
 
     const std::vector<double> channelHeight {
         params.geometry.height * params.channelHeightRatio,
@@ -343,8 +243,8 @@ std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAu
     std::map<int, int> channelSampleDistance;
     int top = 0;
 
-    const auto value = waveClip->GetEnvelope().GetValue(adjustedTime, (1 / waveClip->GetRate())) * ClipFades::Get(*waveClip).gainAt(
-        adjustedTime);
+    const auto value = waveClip->GetEnvelope().GetValue(waveClip->GetPlayStartTime() + adjustedTime, (1 / waveClip->GetRate()))
+                       * ClipFades::Get(*waveClip).gainAt(adjustedTime);
 
     for (size_t i = 0; i < waveClip->NChannels(); i++) {
         waveMetrics.height = channelHeight[i];
@@ -358,8 +258,7 @@ std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAu
 
         const auto adjustedYPos = position.y() - top;
 
-        const auto baselineYPos = getWaveYPos(0.0, params.displayBounds.first, params.displayBounds.second, waveMetrics.height, dB, true,
-                                              dBRange, false);
+        const auto baselineYPos = getWaveYPos(0.0, displayMin, displayMax, waveMetrics.height, dB, true, dBRange, false);
         if (std::abs(adjustedYPos - baselineYPos) <= BASELINE_HIT_AREA_SIZE) {
             return i;
         }
@@ -370,8 +269,7 @@ std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAu
             continue;
         }
 
-        const auto ypos = getWaveYPos(tt, params.displayBounds.first, params.displayBounds.second, waveMetrics.height, dB, true, dBRange,
-                                      false);
+        const auto ypos = getWaveYPos(tt, displayMin, displayMax, waveMetrics.height, dB, true, dBRange, false);
 
         if (position.y() < top || position.y() > top + waveMetrics.height) {
             // Check bounderies
@@ -435,6 +333,7 @@ void setIsolatedPoint(const unsigned int currentChannel, const trackedit::ClipKe
 
     const float dBRange = std::abs(params.dbRange);
     const bool dB = !params.isLinear;
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
 
     const std::vector<double> channelHeights {
         params.geometry.height * params.channelHeightRatio,
@@ -460,8 +359,7 @@ void setIsolatedPoint(const unsigned int currentChannel, const trackedit::ClipKe
     const auto yy = std::max(y, 0); // Allow top edge
 
     float newValue
-        = samplespainterutils::ValueOfPixel(yy, waveMetrics.height, false, dB, dBRange, params.displayBounds.first,
-                                            params.displayBounds.second);
+        = samplespainterutils::ValueOfPixel(yy, waveMetrics.height, false, dB, dBRange, displayMin, displayMax);
 
     // Ensure value stays within valid audio range
     newValue = std::clamp(newValue, -1.0f, 1.0f);
@@ -504,6 +402,7 @@ void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::proj
 
     const float dBRange = std::abs(params.dbRange);
     const bool dB = !params.isLinear;
+    const auto [displayMin, displayMax] = waveDisplayBounds(params);
 
     auto waveMetrics = wavepainterutils::getWaveMetrics(project, clipKey, params);
     waveMetrics.height = channelHeights[currentChannel];
@@ -547,8 +446,7 @@ void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::proj
             static_cast<int>(point.y() - channelTopOffset), static_cast<int>(waveMetrics.height - 1)); // Allow bottom edge
         const auto yy = std::max(y, 0); // Allow top edge
 
-        float newValue = samplespainterutils::ValueOfPixel(yy, waveMetrics.height, false, dB, dBRange, params.displayBounds.first,
-                                                           params.displayBounds.second);
+        float newValue = samplespainterutils::ValueOfPixel(yy, waveMetrics.height, false, dB, dBRange, displayMin, displayMax);
 
         // Ensure value stays within valid audio range
         newValue = std::clamp(newValue, -1.0f, 1.0f);

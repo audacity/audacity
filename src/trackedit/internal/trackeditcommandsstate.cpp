@@ -73,7 +73,6 @@ const std::vector<Command> commandsDisabledDuringRecording {
 const std::vector<Command> historyCommands {
     TRACKEDIT_UNDO_COMMAND,
     TRACKEDIT_REDO_COMMAND,
-    TRACKEDIT_SILENCE_AUDIO_SELECTION_COMMAND,
 };
 
 //! Grouping changes the items' group ids, not the selection
@@ -92,6 +91,7 @@ const std::vector<Command> clipsSelectionCommands {
 
 const std::vector<Command> rangeSelectionCommands {
     TRACKEDIT_JOIN_COMMAND,
+    TRACKEDIT_SILENCE_AUDIO_SELECTION_COMMAND,
 };
 
 const std::vector<Command> labelsSelectionCommands {
@@ -399,20 +399,10 @@ bool TrackeditCommandsState::canJoin() const
 bool TrackeditCommandsState::canSilenceAudio() const
 {
     if (!selectionController()->timeSelectionIsEmpty()) {
-        return !trackeditInteraction()->tracksDataIsSilent(selectionController()->selectedTracks(),
-                                                           selectionController()->dataSelectedStartTime(),
-                                                           selectionController()->dataSelectedEndTime());
+        return !selectionController()->clipsIntersectingRangeSelection().empty();
     }
 
-    for (const auto& clipKey : selectionController()->selectedClips()) {
-        const secs_t begin = trackeditInteraction()->clipStartTime(clipKey);
-        const secs_t end = trackeditInteraction()->clipEndTime(clipKey);
-        if (!trackeditInteraction()->tracksDataIsSilent({ clipKey.trackId }, begin, end)) {
-            return true;
-        }
-    }
-
-    return false;
+    return !selectionController()->selectedClips().empty();
 }
 
 bool TrackeditCommandsState::hasAudibleAudioTracks() const

@@ -3,6 +3,10 @@
 */
 #include "tracksviewstatemodel.h"
 
+#include <algorithm>
+
+#include "trackedit/itrackeditproject.h"
+
 using namespace au::projectscene;
 using namespace au::project;
 
@@ -195,6 +199,43 @@ int TracksViewStateModel::trackVerticalPosition(trackedit::TrackId trackId) cons
         return vs->trackVerticalPosition(trackId);
     }
     return {};
+}
+
+int TracksViewStateModel::tracksHeightAbove(int trackIndex) const
+{
+    const IProjectViewStatePtr vs = viewState();
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!vs || !prj) {
+        return 0;
+    }
+
+    const trackedit::TrackIdList tracks = prj->trackIdList();
+    const int count = std::min(trackIndex, static_cast<int>(tracks.size()));
+    int height = 0;
+    for (int i = 0; i < count; ++i) {
+        height += vs->trackHeight(tracks[i]).val;
+    }
+    return height;
+}
+
+int TracksViewStateModel::trackIndexAtHeight(int height) const
+{
+    const IProjectViewStatePtr vs = viewState();
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!vs || !prj) {
+        return -1;
+    }
+
+    const trackedit::TrackIdList tracks = prj->trackIdList();
+    const int count = static_cast<int>(tracks.size());
+    int bottom = 0;
+    for (int i = 0; i < count; ++i) {
+        bottom += vs->trackHeight(tracks[i]).val;
+        if (height < bottom) {
+            return i;
+        }
+    }
+    return count - 1;
 }
 
 bool TracksViewStateModel::altPressed() const

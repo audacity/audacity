@@ -5,6 +5,8 @@
 #include "au3clipsinteraction.h"
 
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <set>
 
 #include <QCoreApplication>
@@ -59,6 +61,52 @@ static const std::string mixingDownToMonoLabel = muse::trc("trackedit", "Mixing 
     default:
         return ::FadeType::Linear;
     }
+}
+
+//! NOTE The clip edge and the audio it shows round a fractional trim to different samples
+double wholeSamples(const Au3WaveClip& clip, double duration)
+{
+    const double sampleDuration = clip.GetStretchRatio() / clip.GetRate();
+    return std::round(duration / sampleDuration) * sampleDuration;
+}
+
+double unroundedDuration(const Au3WaveClip& clip)
+{
+    return (clip.GetSequenceEndTime() - clip.GetTrimRight()) - (clip.GetSequenceStartTime() + clip.GetTrimLeft());
+}
+
+//! NOTE The edge is then rounded to the track's samples, which the clip's own samples need not line up with
+//! (a stretched clip, or one between samples), so of the trims around nearestTo the one landing nearest is kept
+template<typename TrimTo, typename Edge>
+void trimToNearestEdge(const Au3WaveClip& clip, double target, double nearestTo, double minDuration, TrimTo trimTo, Edge edge)
+{
+    if (edge() == target) {
+        return;
+    }
+
+    const double minSpan = minDuration - 0.5 / clip.GetRate();
+    const double sampleDuration = clip.GetStretchRatio() / clip.GetRate();
+    double bestTo = nearestTo;
+    double bestError = std::numeric_limits<double>::infinity();
+    double longestTo = nearestTo;
+    double longestSpan = -std::numeric_limits<double>::infinity();
+    for (const double to : { nearestTo - sampleDuration, nearestTo, nearestTo + sampleDuration }) {
+        trimTo(to);
+        const double span = clip.GetPlayEndTime() - clip.GetPlayStartTime();
+        if (span > longestSpan) {
+            longestSpan = span;
+            longestTo = to;
+        }
+        if (span < minSpan) {
+            continue;
+        }
+        const double error = std::abs(edge() - target);
+        if (error < bestError) {
+            bestError = error;
+            bestTo = to;
+        }
+    }
+    trimTo(std::isinf(bestError) ? longestTo : bestTo);
 }
 }
 
@@ -756,24 +804,51 @@ bool Au3ClipsInteraction::clipSplitDelete(const ClipKey& clipKey)
     return true;
 }
 
-bool Au3ClipsInteraction::trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed)
+std::optional<secs_t> Au3ClipsInteraction::trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                         bool completed)
 {
     secs_t adjustedDelta = clampLeftTrimDelta(clipKeyList, deltaSec, minClipDuration);
 
     //! NOTE: don't be tempted to early return if delta is 0.0 or by any other reason:
     //! we still need to trigger cannibalistic clip behaviour and save project state
     //! to the history so this function has to execute till the end
-    return trimClipsLeft(clipKeyList, adjustedDelta, completed);
+    return applyClipEdit(clipKeyList, completed, [adjustedDelta, minClipDuration](Au3WaveClip& clip) -> std::optional<secs_t> {
+        ClipFades::Get(clip).setDraggingSide(::ClipSide::Left);
+        const double trimBefore = clip.GetTrimLeft();
+        const double startBefore = clip.GetPlayStartTime();
+        const double sequenceStart = clip.GetSequenceStartTime();
+        const double target = startBefore + adjustedDelta;
+        trimToNearestEdge(clip, target, sequenceStart + wholeSamples(clip, target - sequenceStart), minClipDuration.to_double(),
+                          [&clip, sequenceStart](double to) { clip.TrimLeftTo(std::max(to, sequenceStart)); },
+                          [&clip]() { return clip.GetPlayStartTime(); });
+        if (clip.GetTrimLeft() == trimBefore) {
+            return std::nullopt;
+        }
+        return clip.GetPlayStartTime() - startBefore;
+    });
 }
 
-bool Au3ClipsInteraction::trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed)
+std::optional<secs_t> Au3ClipsInteraction::trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                          bool completed)
 {
     secs_t adjustedDelta = clampRightTrimDelta(clipKeyList, deltaSec, minClipDuration);
 
     //! NOTE: don't be tempted to early return if delta is 0.0 or by any other reason:
     //! we still need to trigger cannibalistic clip behaviour and save project state
     //! to the history so this function has to execute till the end
-    return trimClipsRight(clipKeyList, adjustedDelta, completed);
+    return applyClipEdit(clipKeyList, completed, [adjustedDelta, minClipDuration](Au3WaveClip& clip) -> std::optional<secs_t> {
+        ClipFades::Get(clip).setDraggingSide(::ClipSide::Right);
+        const double trimBefore = clip.GetTrimRight();
+        const double endBefore = clip.GetPlayEndTime();
+        const double sequenceEnd = clip.SnapToTrackSample(clip.GetSequenceEndTime());
+        const double target = endBefore - adjustedDelta;
+        trimToNearestEdge(clip, target, sequenceEnd - wholeSamples(clip, sequenceEnd - target), minClipDuration.to_double(),
+                          [&clip](double to) { clip.TrimRightTo(to); }, [&clip]() { return clip.GetPlayEndTime(); });
+        if (clip.GetTrimRight() == trimBefore) {
+            return std::nullopt;
+        }
+        return clip.GetPlayEndTime() - endBefore;
+    });
 }
 
 std::optional<secs_t> Au3ClipsInteraction::leftmostClipStartTime(const ClipKeyList& clipKeys) const
@@ -1107,8 +1182,9 @@ std::optional<secs_t> Au3ClipsInteraction::shortestClipDuration(const ClipKeyLis
     return shortestClipDuration;
 }
 
-bool Au3ClipsInteraction::anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) const
+double Au3ClipsInteraction::smallestTrim(const ClipKeyList& clipKeys, bool left) const
 {
+    double smallest = std::numeric_limits<double>::max();
     for (const auto& selectedClip : clipKeys) {
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
         IF_ASSERT_FAILED(waveTrack) {
@@ -1119,32 +1195,10 @@ bool Au3ClipsInteraction::anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) con
         IF_ASSERT_FAILED(clip) {
             continue;
         }
-        if (muse::RealIsEqualOrLess(clip->GetTrimLeft(), 0.0)) {
-            return true;
-        }
+        smallest = std::min(smallest, left ? clip->GetTrimLeft() : clip->GetTrimRight());
     }
 
-    return false;
-}
-
-bool Au3ClipsInteraction::anyRightFullyUntrimmed(const ClipKeyList& clipKeys) const
-{
-    for (const auto& selectedClip : clipKeys) {
-        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
-        IF_ASSERT_FAILED(waveTrack) {
-            continue;
-        }
-
-        std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
-        IF_ASSERT_FAILED(clip) {
-            continue;
-        }
-        if (muse::RealIsEqualOrLess(clip->GetTrimRight(), 0.0)) {
-            return true;
-        }
-    }
-
-    return false;
+    return smallest;
 }
 
 ClipKeyList Au3ClipsInteraction::determineClipsForInteraction(const ClipKey& clipKey) const
@@ -1191,9 +1245,13 @@ secs_t Au3ClipsInteraction::clampLeftTrimDelta(const ClipKeyList& clipKeys,
             return duration.value() - minClipDuration;
         }
 
-        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())
-            || (muse::RealIsEqualOrLess(deltaSec, 0.0) && anyLeftFullyUntrimmed(clipKeys))) {
+        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())) {
             return 0.0;
+        }
+
+        // un-trim all clips only as far as the clip with the least hidden audio allows
+        if (deltaSec < 0.0) {
+            deltaSec = std::max(deltaSec.to_double(), -smallestTrim(clipKeys, true));
         }
 
         //! NOTE: check that no clip in selection extends beyond its track start
@@ -1243,9 +1301,13 @@ secs_t Au3ClipsInteraction::clampRightTrimDelta(const ClipKeyList& clipKeys,
             return duration.value() - minClipDuration;
         }
 
-        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())
-            || (muse::RealIsEqualOrLess(deltaSec, 0.0) && anyRightFullyUntrimmed(clipKeys))) {
+        if (!muse::RealIsEqualOrLess(deltaSec, duration.value())) {
             return 0.0;
+        }
+
+        // un-trim all clips only as far as the clip with the least hidden audio allows
+        if (deltaSec < 0.0) {
+            deltaSec = std::max(deltaSec.to_double(), -smallestTrim(clipKeys, false));
         }
     }
 
@@ -1288,15 +1350,15 @@ secs_t Au3ClipsInteraction::clampRightStretchDelta(const ClipKeyList& clipKeys,
     return deltaSec;
 }
 
-bool Au3ClipsInteraction::applyClipEdit(const ClipKeyList& clipKeys, bool completed,
-                                        const std::function<bool(Au3WaveClip&)>& edit)
+std::optional<secs_t> Au3ClipsInteraction::applyClipEdit(const ClipKeyList& clipKeys, bool completed,
+                                                         const std::function<std::optional<secs_t>(Au3WaveClip&)>& edit)
 {
-    bool ok = false;
+    std::optional<secs_t> edgeMovementDelta;
     const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
     for (const auto& selectedClip : clipKeys) {
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
         IF_ASSERT_FAILED(waveTrack) {
-            return false;
+            return std::nullopt;
         }
 
         std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
@@ -1306,7 +1368,10 @@ bool Au3ClipsInteraction::applyClipEdit(const ClipKeyList& clipKeys, bool comple
             continue;
         }
 
-        ok = edit(*clip);
+        const std::optional<secs_t> clipEdgeMovementDelta = edit(*clip);
+        if (!edgeMovementDelta) {
+            edgeMovementDelta = clipEdgeMovementDelta;
+        }
 
         prj->notifyAboutClipChanged(DomConverter::clip(waveTrack, clip.get()));
 
@@ -1319,42 +1384,46 @@ bool Au3ClipsInteraction::applyClipEdit(const ClipKeyList& clipKeys, bool comple
         clipGainInteraction()->clipGainChanged().send(selectedClip, completed);
     }
 
-    return ok;
+    return edgeMovementDelta;
 }
 
-bool Au3ClipsInteraction::trimClipsLeft(const ClipKeyList& clipKeys, secs_t deltaSec, bool completed)
-{
-    return applyClipEdit(clipKeys, completed, [deltaSec](Au3WaveClip& clip) {
-        ClipFades::Get(clip).setDraggingSide(::ClipSide::Left);
-        return clip.TrimLeft(deltaSec);
-    });
-}
-
-bool Au3ClipsInteraction::trimClipsRight(const ClipKeyList& clipKeys, secs_t deltaSec, bool completed)
-{
-    return applyClipEdit(clipKeys, completed, [deltaSec](Au3WaveClip& clip) {
-        ClipFades::Get(clip).setDraggingSide(::ClipSide::Right);
-        return clip.TrimRight(deltaSec);
-    });
-}
-
-bool Au3ClipsInteraction::stretchClipsLeft(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration, bool completed)
+std::optional<secs_t> Au3ClipsInteraction::stretchClipsLeft(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration,
+                                                            bool completed)
 {
     const secs_t adjustedDelta = clampLeftStretchDelta(clipKeys, deltaSec, minClipDuration);
-    return applyClipEdit(clipKeys, completed, [adjustedDelta](Au3WaveClip& clip) {
+    return applyClipEdit(clipKeys, completed, [adjustedDelta](Au3WaveClip& clip) -> std::optional<secs_t> {
         ClipFades::Get(clip).setDraggingSide(::ClipSide::Left);
-        clip.StretchLeftTo(clip.GetPlayStartTime() + adjustedDelta);
-        return true;
+        const double end = clip.GetPlayEndTime();
+        const double startBefore = clip.GetPlayStartTime();
+        const double target = clip.SnapToTrackSample(startBefore + adjustedDelta.to_double());
+        const double duration = unroundedDuration(clip);
+        if (target >= end || duration <= 0.0 || target == startBefore) {
+            return std::nullopt;
+        }
+
+        // Stretched from the start and shifted back, so that both edges land exactly on samples
+        clip.StretchBy((end - target) / duration);
+        clip.ShiftBy(target - clip.GetPlayStartTime());
+        return clip.GetPlayStartTime() - startBefore;
     });
 }
 
-bool Au3ClipsInteraction::stretchClipsRight(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration, bool completed)
+std::optional<secs_t> Au3ClipsInteraction::stretchClipsRight(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration,
+                                                             bool completed)
 {
     const secs_t adjustedDelta = clampRightStretchDelta(clipKeys, deltaSec, minClipDuration);
-    return applyClipEdit(clipKeys, completed, [adjustedDelta](Au3WaveClip& clip) {
+    return applyClipEdit(clipKeys, completed, [adjustedDelta](Au3WaveClip& clip) -> std::optional<secs_t> {
         ClipFades::Get(clip).setDraggingSide(::ClipSide::Right);
-        clip.StretchRightTo(clip.GetPlayEndTime() - adjustedDelta);
-        return true;
+        const double start = clip.GetPlayStartTime();
+        const double endBefore = clip.GetPlayEndTime();
+        const double target = clip.SnapToTrackSample(endBefore - adjustedDelta.to_double());
+        const double duration = unroundedDuration(clip);
+        if (target <= start || duration <= 0.0 || target == endBefore) {
+            return std::nullopt;
+        }
+
+        clip.StretchBy((target - start) / duration);
+        return clip.GetPlayEndTime() - endBefore;
     });
 }
 

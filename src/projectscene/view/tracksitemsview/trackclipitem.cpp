@@ -11,6 +11,10 @@ using namespace au::projectscene;
 TrackClipItem::TrackClipItem(QObject* parent)
     : ViewTrackItem(parent)
 {
+    for (const auto signal : { &ViewTrackItem::selectedChanged, &ViewTrackItem::focusedChanged, &ViewTrackItem::draggedChanged,
+                               &ViewTrackItem::isDragGhostChanged, &ViewTrackItem::titleEditRequestedChanged }) {
+        connect(this, signal, this, &TrackClipItem::updateClipItemWanted);
+    }
 }
 
 void TrackClipItem::setClip(const trackedit::Clip& clip)
@@ -26,6 +30,8 @@ void TrackClipItem::setClip(const trackedit::Clip& clip)
     m_fadeOutDuration = clip.fadeOutDuration;
     m_fadeInType = toFadeTypesType(clip.fadeInType);
     m_fadeOutType = toFadeTypesType(clip.fadeOutType);
+    m_clipStartTime = clip.startTime;
+    m_clipEndTime = clip.endTime;
 
     emit titleChanged();
     emit pitchChanged();
@@ -62,11 +68,6 @@ bool TrackClipItem::isSpeedModified() const
     return !muse::RealIsEqual(m_speed, 1.0);
 }
 
-double TrackClipItem::speed() const
-{
-    return m_speed;
-}
-
 double TrackClipItem::fadeInDuration() const
 {
     return m_fadeInDuration;
@@ -85,4 +86,91 @@ FadeTypes::Type TrackClipItem::fadeInType() const
 FadeTypes::Type TrackClipItem::fadeOutType() const
 {
     return m_fadeOutType;
+}
+
+void TrackClipItem::setSelectionPixels(double start, double width)
+{
+    if (muse::RealIsEqual(m_selectionStart, start) && muse::RealIsEqual(m_selectionWidth, width)) {
+        return;
+    }
+    m_selectionStart = start;
+    m_selectionWidth = width;
+    emit selectionPixelsChanged();
+}
+
+void TrackClipItem::setDelegateRequested(bool requested)
+{
+    if (m_delegateRequested == requested) {
+        return;
+    }
+    m_delegateRequested = requested;
+    emit delegateRequestedChanged();
+    updateClipItemWanted();
+}
+
+void TrackClipItem::setNeedsFullView(bool needsFullView)
+{
+    if (m_needsFullView == needsFullView) {
+        return;
+    }
+    m_needsFullView = needsFullView;
+    emit needsFullViewChanged();
+    updateClipItemWanted();
+}
+
+void TrackClipItem::setInView(bool inView)
+{
+    if (m_inView == inView) {
+        return;
+    }
+    m_inView = inView;
+    emit inViewChanged();
+}
+
+void TrackClipItem::setNavigationEntry(bool entry)
+{
+    if (m_navigationEntry == entry) {
+        return;
+    }
+    m_navigationEntry = entry;
+    emit navigationEntryChanged();
+}
+
+void TrackClipItem::setReachableByKeyboard(bool reachable)
+{
+    if (m_reachableByKeyboard == reachable) {
+        return;
+    }
+    m_reachableByKeyboard = reachable;
+    updateClipItemWanted();
+}
+
+void TrackClipItem::updateClipItemWanted()
+{
+    const bool wanted = m_needsFullView || m_delegateRequested || selected() || focused() || dragged() || isDragGhost()
+                        || titleEditRequested() || m_reachableByKeyboard;
+    if (m_clipItemWanted == wanted) {
+        return;
+    }
+    m_clipItemWanted = wanted;
+    emit clipItemWantedChanged();
+}
+
+void TrackClipItem::setNeighborDistances(double left, double right)
+{
+    if (muse::RealIsEqual(m_distanceToLeftNeighbor, left) && muse::RealIsEqual(m_distanceToRightNeighbor, right)) {
+        return;
+    }
+    m_distanceToLeftNeighbor = left;
+    m_distanceToRightNeighbor = right;
+    emit neighborDistancesChanged();
+}
+
+void TrackClipItem::setFullViewShown(bool shown)
+{
+    if (m_fullViewShown == shown) {
+        return;
+    }
+    m_fullViewShown = shown;
+    emit fullViewShownChanged();
 }

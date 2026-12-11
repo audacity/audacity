@@ -25,6 +25,8 @@
 #include <QAbstractListModel>
 #include <QVariant>
 
+class QQuickItem;
+
 #include "framework/global/modularity/ioc.h"
 #include "framework/interactive/iplatforminteractive.h"
 
@@ -50,7 +52,7 @@ public:
     explicit ProjectPropertiesModel(QObject* parent = nullptr);
 
     Q_INVOKABLE void init();
-    Q_INVOKABLE void onThumbnailCreated(const QVariant& image);
+    Q_INVOKABLE void grabThumbnail(QQuickItem* item);
 
     QVariant data(const QModelIndex& index, int role) const override;
     bool setData(const QModelIndex& index, const QVariant& value, int role) override;
