@@ -27,6 +27,7 @@ public:
 
     MOCK_METHOD(PlaybackRegion, playbackRegion, (), (const, override));
     MOCK_METHOD(void, setPlaybackRegion, (const PlaybackRegion&), (override));
+    MOCK_METHOD(muse::secs_t, playableEndTime, (), (const, override));
 
     MOCK_METHOD(PlaybackRegion, loopRegion, (), (const, override));
     MOCK_METHOD(void, loopEditingBegin, (), (override));

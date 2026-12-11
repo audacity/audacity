@@ -50,6 +50,7 @@ public:
 
     PlaybackRegion playbackRegion() const override;
     void setPlaybackRegion(const PlaybackRegion& region) override;
+    muse::secs_t playableEndTime() const override;
 
     PlaybackRegion loopRegion() const override;
     void loopEditingBegin() override;

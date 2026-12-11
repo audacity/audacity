@@ -1134,19 +1134,17 @@ bool PlaybackController::isPlaybackPositionAtOrAfter(const secs_t time) const
     return playbackPosition() >= time - TIME_EPS;
 }
 
-//! The end of the current play range, bounded by the project end
+//! The end of the current play range, bounded by the playable end
 muse::secs_t PlaybackController::playbackEndTime() const
 {
-    const secs_t projectEnd = totalPlayTime();
+    const secs_t playableEnd = playableEndTime();
     const PlaybackRegion playbackRegion = player()->playbackRegion();
-    return playbackRegion.isValid() ? std::min(playbackRegion.end, projectEnd) : projectEnd;
+    return playbackRegion.isValid() ? std::min(playbackRegion.end, playableEnd) : playableEnd;
 }
 
-//! The furthest point playback can start from: an active loop region may extend past the last clip
 muse::secs_t PlaybackController::playableEndTime() const
 {
-    const secs_t projectEnd = totalPlayTime();
-    return isLoopRegionActive() ? std::max(projectEnd, player()->playbackRegion().end) : projectEnd;
+    return player()->playableEndTime();
 }
 
 //! Non-looped playback has run to the end of its range. While a loop region is active the
@@ -1168,7 +1166,7 @@ bool PlaybackController::isPlaybackStartPositionValid() const
 bool PlaybackController::isSeekPositionValid(const muse::secs_t& seekTime) const
 {
     const auto playbackRegion = player()->playbackRegion();
-    return playbackRegion.isValid() ? (seekTime <= playbackRegion.end) : (seekTime <= totalPlayTime());
+    return playbackRegion.isValid() ? (seekTime <= playbackRegion.end) : (seekTime <= playableEndTime());
 }
 
 muse::secs_t PlaybackController::playbackPosition() const
