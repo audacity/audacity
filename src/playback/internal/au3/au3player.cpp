@@ -548,10 +548,14 @@ void Au3Player::updateStreamState()
 
 void Au3Player::updatePlaybackState()
 {
-    const double time = std::max(0.0, audioEngine()->transportTime());
+    // Until the engine applies a seek in its audio callback, its transport time still runs on
+    // from before the seek: keep reporting the seek target (set by seek()) meanwhile
+    if (!audioEngine()->isSeekPending()) {
+        const double time = std::max(0.0, audioEngine()->transportTime());
 
-    if (!muse::is_equal(time, m_playbackPosition.val.raw())) {
-        m_playbackPosition.set(time);
+        if (!muse::is_equal(time, m_playbackPosition.val.raw())) {
+            m_playbackPosition.set(time);
+        }
     }
 
     updateStreamState();

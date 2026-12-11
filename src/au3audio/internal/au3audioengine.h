@@ -36,6 +36,7 @@ public:
     bool isCapturing() const override;
     bool isStreamActive(AudacityProject& project) const override;
     double transportTime() const override;
+    bool isSeekPending() const override;
     bool isMonitoring() const override;
     std::optional<audio::AudioStreamDescriptor> currentStream() const override;
 

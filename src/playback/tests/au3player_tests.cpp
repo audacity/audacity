@@ -345,6 +345,46 @@ TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
 }
 
 /**
+ * @brief SPEC (PR #12755): the position stays on the seek target until the engine applies the seek
+ * @details The engine applies a seek in its audio callback; until then its transport time still
+ *          advances from the position before the seek. Reporting that stale time moves the
+ *          playhead back where it came from for a moment, and makes the controller take a
+ *          position past a played selection end (seeked back into) for its end
+ */
+TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhileTheSeekIsPending_KeepsTheSeekPosition)
+{
+    //! [GIVEN] Playback is running and the user seeked back to 0.2 while the stream was at 0.4
+    m_player->play();
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
+    ON_CALL(*m_audioEngine, isStreamActive(_))
+    .WillByDefault(Return(true));
+    m_player->seek(muse::secs_t(0.2), true);
+    ASSERT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+
+    //! [GIVEN] The engine has not applied the seek yet: its transport time still runs on from 0.4
+    ON_CALL(*m_audioEngine, isSeekPending())
+    .WillByDefault(Return(true));
+    ON_CALL(*m_audioEngine, transportTime())
+    .WillByDefault(Return(0.42));
+
+    //! [WHEN] The position timer fires
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The reported position stays on the seek target
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+
+    //! [WHEN] The engine has applied the seek and the timer fires again
+    ON_CALL(*m_audioEngine, isSeekPending())
+    .WillByDefault(Return(false));
+    ON_CALL(*m_audioEngine, transportTime())
+    .WillByDefault(Return(0.21));
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The reported position follows the engine again
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.21, TIME_TOLERANCE);
+}
+
+/**
  * @brief A stream that went inactive while running flips the status to stopped
  * @details This is the drain-detection seam of updateStreamState(), reached through
  *          the public updatePlaybackPosition()

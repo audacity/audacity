@@ -20,6 +20,7 @@ public:
     MOCK_METHOD(std::optional<AudioStreamDescriptor>, currentStream, (), (const, override));
     MOCK_METHOD(bool, isStreamActive, (AudacityProject &), (const, override));
     MOCK_METHOD(double, transportTime, (), (const, override));
+    MOCK_METHOD(bool, isSeekPending, (), (const, override));
 
     MOCK_METHOD(int, startTransport, (const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime,
                                       AudacityProject & project, const StartTransportOptions& options), (override));

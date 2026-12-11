@@ -209,6 +209,8 @@ public:
         constSamplePtr inputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackFlags statusFlags, float* tempFloats);
     void UpdateTimePosition(
         unsigned long framesPerBuffer);
+    //! Whether a SeekTo() has been requested that the audio callback has not applied yet
+    bool IsSeekPending() const { return mSeekPending.load(std::memory_order_acquire); }
     void DoPlaythrough(
         constSamplePtr inputBuffer, float* outputBuffer, unsigned long framesPerBuffer, float* outputMeterFloats);
     void SendVuInputMeterData(const float* inputSamples, unsigned long framesPerBuffer, const TimePoint& dacTime);
@@ -287,7 +289,9 @@ public:
     /*! Read by a worker thread but unchanging during playback */
     bool mbMicroFades;
 
-    double mSeek;
+    //! Seek requested by the main thread (SeekTo), applied by the audio callback (CallbackDoSeek)
+    std::atomic<double> mSeekTarget{ 0.0 };
+    std::atomic<bool> mSeekPending{ false };
     PlaybackPolicy::Duration mPlaybackRingBufferSecs;
     double mCaptureRingBufferSecs;
 
@@ -517,7 +521,8 @@ public:
     void StopTransport();
     /** \brief Move the playback / recording position of the current transport run
      * by the specified amount from where it is now */
-    void Seek(double seconds);
+    //! Move the playback position of the running stream to an absolute time
+    void SeekTo(double time);
 
     using PostRecordingAction = std::function<void ()>;
 

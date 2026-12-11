@@ -156,6 +156,11 @@ double Au3AudioEngine::transportTime() const
     return AudioIO::Get()->GetTransportTime();
 }
 
+bool Au3AudioEngine::isSeekPending() const
+{
+    return AudioIO::Get()->IsSeekPending();
+}
+
 bool Au3AudioEngine::isMonitoring() const
 {
     return AudioIO::Get()->IsMonitoring();
@@ -246,7 +251,7 @@ void Au3AudioEngine::pauseTransport(const bool pause)
 
 void Au3AudioEngine::seek(double time)
 {
-    AudioIO::Get()->Seek(time - AudioIO::Get()->GetTransportTime());
+    AudioIO::Get()->SeekTo(time);
 }
 
 void Au3AudioEngine::startMonitoring(AudacityProject& project)
