@@ -57,6 +57,7 @@ PRIVATE
    au3-basic-ui
    au3-exceptions
    au3-project
+   au3-project-history
    au3-project-rate
    au3-realtime-effects
    au3-time-and-pitch

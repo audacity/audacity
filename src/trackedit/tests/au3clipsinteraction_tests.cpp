@@ -1914,6 +1914,37 @@ TEST_F(Au3ClipsInteractionTests, ClipGroupIdOfAMissingClipIsNone)
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, APushWithNothingToUndoTakesTheCurrentStateInsteadAndKeepsWhatThereIsToRedo)
+{
+    //! [GIVEN] A renamed clip, the renaming undone
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    history->pushHistoryState("track", "track");
+    const auto clipId = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->GetClip(0)->GetId();
+    DomAccessor::findWaveClip(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), clipId)->SetName("renamed");
+    history->pushHistoryState("rename", "rename");
+    history->undo();
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] The track and the clip get selected, which modifies the state, and a state is pushed
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    track->SetSelected(true);
+    DomAccessor::findWaveClip(track, clipId)->SetSelected(true);
+    history->modifyState(false);
+    history->pushHistoryState("selection", "selection");
+
+    //! [THEN] No state is pushed, the renaming can still be redone, and undoing it later restores the selection
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount);
+    EXPECT_TRUE(history->redoAvailable());
+    history->redo();
+    history->undo();
+    track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    EXPECT_TRUE(track->GetSelected());
+    EXPECT_TRUE(DomAccessor::findWaveClip(track, clipId)->GetSelected());
+
+    removeTrack(trackId);
+}
+
 namespace {
 //! As a recording does it: a clip of the track's own that the undo history doesn't have until the recording stops
 std::shared_ptr<Au3WaveClip> startRecordingInto(Au3Project& project, Au3WaveTrack& track, double start)
@@ -1930,6 +1961,36 @@ void stopRecordingInto(Au3Project& project, Au3WaveTrack& track)
     track.SetRecordingClip(nullptr);
     PendingTracks::Get(project).ApplyPendingTracks();
 }
+}
+
+TEST_F(Au3ClipsInteractionTests, WhileATrackIsRecordedIntoOnlyChangesToItsOtherClipsPushStates)
+{
+    //! [GIVEN] A track with two clips, recorded into
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    history->pushHistoryState("track", "track");
+    const auto recordingClip = startRecordingInto(projectRef(), *track, 100.0);
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] The clip recorded into is renamed, and a state is pushed
+    recordingClip->SetName("renamed");
+    history->pushHistoryState("recording clip edit", "recording clip edit");
+
+    //! [THEN] No state is pushed for it
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount);
+
+    //! [WHEN] One of its other clips is renamed, and a state is pushed
+    track->GetClip(0)->SetName("renamed");
+    history->pushHistoryState("edit", "edit");
+
+    //! [THEN] A state is pushed, and undo isn't available until the recording stops
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount + 1);
+    EXPECT_FALSE(history->undoAvailable());
+    stopRecordingInto(projectRef(), *track);
+    EXPECT_TRUE(history->undoAvailable());
+
+    removeTrack(trackId);
 }
 
 TEST_F(Au3ClipsInteractionTests, RollingBackWhileATrackIsRecordedIntoKeepsWhatTheRecordingHas)

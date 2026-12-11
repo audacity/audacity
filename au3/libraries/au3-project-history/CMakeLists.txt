@@ -10,6 +10,7 @@ set( SOURCES
    ProjectHistory.h
    UndoManager.cpp
    UndoManager.h
+   History.h
 )
 set( LIBRARIES
 PUBLIC

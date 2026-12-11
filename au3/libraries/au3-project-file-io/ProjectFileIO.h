@@ -113,6 +113,8 @@ public:
     void MarkTemporary();
 
     bool AutoSave();
+    //! Of the project as the undo history has it
+    uint64_t HistoryHash();
     bool AutoSaveDelete(sqlite3* db = nullptr);
 
     bool OpenProject();
