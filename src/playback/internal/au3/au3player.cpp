@@ -265,13 +265,17 @@ void Au3Player::seek(const muse::secs_t newPosition, bool applyIfPlaying)
 
     Au3Project& project = projectRef();
 
+    const bool inStream = applyIfPlaying && m_playbackStatus.val == PlaybackStatus::Running;
+
     auto& playRegion = ViewInfo::Get(project).playRegion;
-    if (!playRegion.Active()) {
+    if (!playRegion.Active() && !inStream) {
+        // The inactive play region holds the cursor between streams; while a stream runs it is
+        // the stream's play range, which the engine seeks within, past, and back into
         playRegion.SetStart(pos);
         playRegion.SetEnd(pos);
     }
 
-    if (applyIfPlaying && m_playbackStatus.val == PlaybackStatus::Running) {
+    if (inStream) {
         audioEngine()->seek(pos);
     }
 

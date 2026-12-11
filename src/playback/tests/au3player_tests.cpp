@@ -288,6 +288,63 @@ TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangePlayRegion)
 }
 
 /**
+ * @brief SPEC (PR #12755): an in-stream seek keeps the play region the stream was started on
+ * @details The inactive play region is the range of the running stream (a played selection
+ *          here). The engine seeks within it, past it to the playable end, or back into it, and
+ *          needs the range for that; collapsing the region onto the seek position made the
+ *          engine run on to the playable end from any seek
+ */
+TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
+{
+    //! [GIVEN] The selection {0.1, 0.3} is being played (an inactive play region)
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetStart(0.1);
+    playRegion.SetEnd(0.3);
+    playRegion.SetActive(false);
+    m_player->play();
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
+
+    //! [THEN] The engine is repositioned
+    EXPECT_CALL(*m_audioEngine, seek(DoubleNear(0.2, TIME_TOLERANCE)))
+    .Times(1);
+
+    //! [WHEN] Seek inside the selection, applied to the running stream
+    m_player->seek(muse::secs_t(0.2), true);
+
+    //! [THEN] The play region still is the selection, the position moved
+    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetEnd(), 0.3, TIME_TOLERANCE);
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+}
+
+/**
+ * @brief A seek while stopped moves the play region onto the seek time
+ * @details Pins the cursor semantics between streams: the next play() starts there and, the
+ *          region being collapsed, runs to the playable end
+ */
+TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
+{
+    //! [GIVEN] The inactive play region is the former selection {0.1, 0.3}, nothing plays
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetStart(0.1);
+    playRegion.SetEnd(0.3);
+    playRegion.SetActive(false);
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
+
+    //! [THEN] The engine is not involved
+    EXPECT_CALL(*m_audioEngine, seek(_))
+    .Times(0);
+
+    //! [WHEN] Seek
+    m_player->seek(muse::secs_t(0.2), true);
+
+    //! [THEN] The play region is collapsed onto the seek time
+    EXPECT_NEAR(playRegion.GetStart(), 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetEnd(), 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+}
+
+/**
  * @brief A stream that went inactive while running flips the status to stopped
  * @details This is the drain-detection seam of updateStreamState(), reached through
  *          the public updatePlaybackPosition()

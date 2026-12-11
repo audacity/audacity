@@ -64,10 +64,19 @@ double DefaultPlaybackPolicy::OffsetSequenceTime(
 {
     double time = schedule.GetSequenceTime() + offset;
 
+    // The end of the play range the stream was started on (a loop region or a played
+    // selection; RepositionPlayback tracks its changes). A collapsed play region has none
+    const double rangeEnd = mLoopEndTime;
+    const bool hasRange = rangeEnd > schedule.mT0;
+
     if (time > schedule.mT1) {
         // Leaving the play range forwards: run on to the playable end. The producer thread is
         // paused, and CallbackDoSeek reads mT1 for the mixer bounds after this
         schedule.mT1 = std::max(schedule.mT0, mPlayableEndTime);
+        schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
+    } else if (hasRange && time <= rangeEnd && schedule.mT1 > rangeEnd) {
+        // Back into the play range from past it: its end bounds playback again
+        schedule.mT1 = rangeEnd;
         schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
     }
 

@@ -457,4 +457,108 @@ TEST_F(DefaultPlaybackPolicyTests, LoopEndDraggedLeftOfTheLoopingPlayhead_KeepsL
     EXPECT_NEAR(m_schedule->mT1, 1.6, TIME_TOLERANCE);
     EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), TAIL_LOOP_START, TIME_TOLERANCE);
 }
+
+/**
+ * @brief SPEC (PR #12755): a seek back into a played selection from past it ends at the selection end
+ * @details A selection bounds its playback for as long as it runs, wherever the playhead is
+ *          seeked meanwhile, like a loop region keeps looping wherever the seek lands inside it.
+ *          Playing the selection {0.5, 1.5} of a 3 s project, a seek past the selection runs on
+ *          to the playable end; a seek back inside is bounded by the selection end again
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBackIntoAPlayedSelectionFromTheTail_EndsAtTheSelectionEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.5, 1.5} of a 3 s project
+    addLongTrack();
+    playRegion().SetStart(0.5);
+    playRegion().SetEnd(1.5);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.2);
+
+    //! [GIVEN] The user seeked past the selection end: the stream runs on to the playable end
+    seek(policy, 2.2);
+    ASSERT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+
+    //! [WHEN] The user seeks back inside the selection
+    const double landed = seek(policy, 1.0);
+
+    //! [THEN] The seek lands there and the stream ends at the selection end again
+    EXPECT_NEAR(landed, 1.0, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, 1.5, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), 0.5, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Done(*m_schedule, 0));
+    m_schedule->SetSequenceTime(1.5);
+    EXPECT_TRUE(policy.Done(*m_schedule, 0));
+}
+
+/**
+ * @brief SPEC (PR #12755): a seek before a played selection from past it runs into it and ends at its end
+ * @details Same as back inside: the playhead plays up to the selection, through it, and stops
+ *          at the selection end
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBeforeAPlayedSelectionFromTheTail_EndsAtTheSelectionEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.5, 1.5} of a 3 s project, seeked past the selection
+    addLongTrack();
+    playRegion().SetStart(0.5);
+    playRegion().SetEnd(1.5);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.2);
+    seek(policy, 2.2);
+    ASSERT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+
+    //! [WHEN] The user seeks before the selection start
+    const double landed = seek(policy, 0.2);
+
+    //! [THEN] The seek lands there and the stream runs through the selection to its end
+    EXPECT_NEAR(landed, 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, 1.5, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), 1.3, TIME_TOLERANCE);
+}
+
+/**
+ * @brief A seek inside a played selection keeps the selection end
+ * @details Pins the plain case the player relies on: the play region survives in-stream seeks,
+ *          so the policy sees no region change and the stream still ends at the selection end
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekInsideAPlayedSelection_KeepsTheSelectionEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.5, 1.5} of a 3 s project
+    addLongTrack();
+    playRegion().SetStart(0.5);
+    playRegion().SetEnd(1.5);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(0.7);
+
+    //! [WHEN] The user seeks inside the selection
+    const double landed = seek(policy, 1.0);
+
+    //! [THEN] The seek lands there and the stream still ends at the selection end
+    EXPECT_NEAR(landed, 1.0, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, 1.5, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), 0.5, TIME_TOLERANCE);
+}
+
+/**
+ * @brief A seek backwards in a stream started from the cursor runs on to the playable end
+ * @details Pins that a stream without a play range is never bounded: Play from a cursor at 1.0
+ *          collapses the play region onto the cursor (Au3Player::seek while stopped), so the
+ *          range end is the start; seeking past the cursor and back must not end at the cursor
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBackwardsInAStreamStartedFromTheCursor_RunsOnToThePlayableEnd)
+{
+    //! [GIVEN] A stream started from the cursor at 1.0 in a 3 s project (collapsed play region)
+    addLongTrack();
+    playRegion().SetStart(1.0);
+    playRegion().SetEnd(1.0);
+    DefaultPlaybackPolicy& policy = startStream(1.0);
+    ASSERT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+
+    //! [WHEN] The user seeks forwards, then back before the cursor
+    seek(policy, 2.0);
+    const double landed = seek(policy, 0.5);
+
+    //! [THEN] The seek lands there and the stream still runs to the playable end
+    EXPECT_NEAR(landed, 0.5, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+}
 } // namespace au::au3audio
