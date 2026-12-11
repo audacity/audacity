@@ -238,6 +238,9 @@ bool DefaultPlaybackPolicy::RepositionPlayback(
             pMixer->SetTimes(schedule.mT0, schedule.mT1, true);
         }
         schedule.RealTimeRestart();
+        // The time queue restarts too: after a seek onto the loop end nothing was produced to
+        // wrap it, and the producer would stamp the next slices from the loop end on
+        schedule.mTimeQueue.SetLastTime(schedule.mT0);
     } else if (kicked) {
         // Play bounds need redefinition
         const auto time = schedule.mTimeQueue.GetLastTime();

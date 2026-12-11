@@ -147,6 +147,28 @@ protected:
 };
 
 /**
+ * @brief A seek exactly onto the loop end while looping restarts the time queue at the loop start
+ * @details The schedule wraps at once (nothing is left to play before the end); the time queue
+ *          must follow, or the producer stamps the next slices from the loop end on, past it
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekOntoTheLoopEndWhileLooping_RestartsTheTimeQueueAtTheLoopStart)
+{
+    //! [GIVEN] An active loop region and a stream looping inside it
+    setLoopRegion(LOOP_START, LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(LOOP_START);
+    m_schedule->SetSequenceTime(LOOP_START + 0.1);
+
+    //! [WHEN] The user seeks exactly onto the loop end, and the producer takes its pass
+    const double landed = seek(policy, LOOP_END);
+    EXPECT_NEAR(landed, LOOP_END, TIME_TOLERANCE);
+
+    //! [THEN] The schedule restarts at the loop start, and so does the time queue
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), LOOP_END - LOOP_START, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), LOOP_START, TIME_TOLERANCE);
+    EXPECT_TRUE(policy.Looping(*m_schedule));
+}
+
+/**
  * @brief SPEC (issue #11477, PR #12755): turning looping off mid-stream continues to the playable end
  * @details The loop region {0.3, 0.8} reaches past the track end (0.5). When the user turns
  *          looping off while the stream runs, playback must go on to the loop region end,
