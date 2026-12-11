@@ -178,6 +178,7 @@ private:
     void updateAuxMuteStates();
 
     bool isPlaybackPositionAtOrAfter(muse::secs_t time) const;
+    bool isPlaybackPositionAfter(muse::secs_t time) const;
     muse::secs_t playbackEndTime() const;
     muse::secs_t playableEndTime() const;
     bool hasReachedPlaybackEnd() const;

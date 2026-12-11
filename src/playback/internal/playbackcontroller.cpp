@@ -1142,10 +1142,20 @@ bool PlaybackController::isPlaybackPositionAtOrAfter(const secs_t time) const
     return playbackPosition() >= time - TIME_EPS;
 }
 
+bool PlaybackController::isPlaybackPositionAfter(const secs_t time) const
+{
+    return playbackPosition() > time + TIME_EPS;
+}
+
 //! The end of the current play range, bounded by the playable end
 muse::secs_t PlaybackController::playbackEndTime() const
 {
     const secs_t playableEnd = playableEndTime();
+    if (isLoopRegionActive()) {
+        //! NOTE: the loop region end is the engine's business: it wraps there, or runs on past it
+        return playableEnd;
+    }
+
     const PlaybackRegion playbackRegion = player()->playbackRegion();
     return playbackRegion.isValid() ? std::min(playbackRegion.end, playableEnd) : playableEnd;
 }
@@ -1155,11 +1165,11 @@ muse::secs_t PlaybackController::playableEndTime() const
     return player()->playableEndTime();
 }
 
-//! Non-looped playback has run to the end of its range. While a loop region is active the
-//! engine loops by itself, and the controller must never stop it on a position update
+//! Non-looped playback has run to the end of its range. While looping the engine wraps by
+//! itself; past the loop region it runs on to the playable end, which ends like any run
 bool PlaybackController::hasReachedPlaybackEnd() const
 {
-    if (isLoopRegionActive()) {
+    if (isLoopRegionActive() && !isPlaybackPositionAfter(loopRegion().end)) {
         return false;
     }
 
