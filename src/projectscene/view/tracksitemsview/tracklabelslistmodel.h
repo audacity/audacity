@@ -52,6 +52,7 @@ private:
     void selectTracksDataFromLabelRange(const LabelKey& key);
     void doSelectTracksData(const LabelKey& key);
     bool isTrackDataSelected() const;
+    bool isWithinTimeSelection(const LabelKey& key) const;
 
     void resetSelectedTracksData();
 
