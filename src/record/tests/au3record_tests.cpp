@@ -423,7 +423,7 @@ TEST_F(Au3RecordTests, FailingToStartRecordingWithinAClipLeavesTheClipAsItWas)
     const muse::Ret ret = m_record->start();
     EXPECT_FALSE(ret);
 
-    //! [THEN] The clip is neither split nor stripped of its fades
+    //! [THEN] The clip keeps its length and its fades
     EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), clipDuration);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeIn(), fadeIn);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*clip).fadeOut(), fadeOut);
