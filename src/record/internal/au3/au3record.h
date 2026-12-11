@@ -72,10 +72,10 @@ public:
 
 private:
     struct RecordData {
-        trackedit::ClipKey clipKey;          // clip on original track (for commit). In deferred mode, set when recording starts.
-        au3::Au3ClipId pendingClipId;        // clip ID on pending track (for callback lookup)
-        bool linkedToPendingClip;
-        bool deferredClipCreation = false;   // true for lead-in-recording: clip on pending only, not on original yet
+        //! The clip recorded into, in the pending copy of an existing track, or in a new track
+        trackedit::ClipKey clipKey;
+        //! With a lead-in time, the clip is shown and the track split only once capture starts
+        bool deferredClipCreation = false;
     };
 
     au3::Au3Project& projectRef() const;
@@ -96,6 +96,8 @@ private:
     void notifyAboutRecordClipsChanged();
 
     void rebuildRecordingClipKeys();
+    au3::Au3WaveTrack* recordedTrack(const RecordData& recordEntry) const;
+    void updateRecordingClips();
 
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 

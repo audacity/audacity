@@ -299,6 +299,12 @@ public:
     virtual Holder Duplicate(DuplicateOptions = {}) const;
     Holder GetEmptyCopy() const;
 
+    //! A backup of the track as the undo history has it, without what a recording in progress adds to it
+    virtual Holder DuplicateForHistory() const;
+    //! Take the state of @p historyCopy, as made by DuplicateForHistory(), keeping what a recording in progress
+    //! adds to this track
+    virtual void RestoreFromHistory(const Track& historyCopy);
+
     void ReparentAllAttachments();
 
     //! Name is always the same for all channels of a group

@@ -44,6 +44,7 @@ class TrackClipItem : public ViewTrackItem
     Q_PROPERTY(bool clipItemWanted READ clipItemWanted NOTIFY clipItemWantedChanged FINAL)
     //! A full ClipItem shows the clip, so the view of the track leaves it out
     Q_PROPERTY(bool fullViewShown READ fullViewShown WRITE setFullViewShown NOTIFY fullViewShownChanged FINAL)
+    Q_PROPERTY(bool isBeingRecorded READ isBeingRecorded NOTIFY isBeingRecordedChanged FINAL)
     // Q_PROPERTY(QObject * envelopeModel READ envelopeModel NOTIFY envelopeModelChanged)
 
 public:
@@ -86,6 +87,9 @@ public:
     bool fullViewShown() const { return m_fullViewShown; }
     void setFullViewShown(bool shown);
 
+    bool isBeingRecorded() const;
+    void setIsBeingRecorded(bool isBeingRecorded);
+
 signals:
     void groupIdChanged();
     void pitchChanged();
@@ -100,6 +104,7 @@ signals:
     void needsFullViewChanged();
     void clipItemWantedChanged();
     void fullViewShownChanged();
+    void isBeingRecordedChanged();
 
 private:
     void updateClipItemWanted();
@@ -124,5 +129,6 @@ private:
     bool m_delegateRequested = false;
     bool m_needsFullView = false;
     bool m_fullViewShown = false;
+    bool m_isBeingRecorded = false;
 };
 }

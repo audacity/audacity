@@ -292,6 +292,8 @@ private:
      * @return Track::Holder
      */
     Track::Holder Clone(bool backup) const override;
+    Track::Holder DuplicateForHistory() const override;
+    void RestoreFromHistory(const Track& historyCopy) override;
 
     friend class WaveTrackFactory;
     friend struct WaveTrackUtilities::EmptyCopyAccess;
@@ -645,6 +647,11 @@ public:
     */
     IntervalHolder RightmostOrNewClip();
 
+    //! While set, Append, Flush and InsertSilence act on this clip only, rather than the rightmost one or all of them:
+    //! the track recorded into may have clips anywhere. The undo history doesn't have it.
+    void SetRecordingClip(const IntervalHolder& clip);
+    IntervalHolder GetRecordingClip() const;
+
     // Get number of clips in this WaveTrack
     int GetNumClips() const;
 
@@ -813,6 +820,8 @@ private:
      * @invariant all are non-null
      */
     WaveClipHolders mClips;
+
+    std::weak_ptr<Interval> mRecordingClip;
 
     mutable int mLegacyRate{ 0 }; //!< used only during deserialization
     sampleFormat mLegacyFormat{ undefinedSample }; //!< used only during deserialization
