@@ -34,6 +34,7 @@ public:
 
     bool solo(long trackId) const override;
     void setSolo(long trackId, bool solo, bool exclusive) override;
+    void setSolo(const trackedit::TrackIdList& trackIds, bool solo) override;
 
     bool muted(long trackId) const override;
     void setMuted(long trackId, bool mute, bool exclusive) override;

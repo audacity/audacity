@@ -52,8 +52,6 @@ RowLayout {
     signal valueChangeRequested(var newValue)
     signal valueEditingFinished
 
-    implicitHeight: 28
-
     spacing: root.arrowSpacing
 
     Component.onCompleted: {
@@ -86,6 +84,8 @@ RowLayout {
     RoundedRectangle {
         Layout.preferredWidth: contentItem.width
         Layout.fillHeight: true
+
+        implicitHeight: 28
 
         z: root.navigation.highlight ? 1 : 0
 

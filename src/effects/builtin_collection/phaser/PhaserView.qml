@@ -14,8 +14,8 @@ BuiltinEffectBase {
     property string title: qsTrc("effects/phaser", "Phaser")
     property bool isApplyAllowed: true
 
-    implicitWidth: row.implicitWidth
-    implicitHeight: row.implicitHeight
+    implicitWidth: column.implicitWidth
+    implicitHeight: column.implicitHeight + prv.focusBorderSpace
 
     builtinEffectModel: BuiltinEffectModelFactory.createModel(root, root.instanceId)
     numNavigationPanels: 2
@@ -44,17 +44,19 @@ BuiltinEffectBase {
         readonly property int columnSpacing: 32
         readonly property int cardRadius: 4
         readonly property int knobRadius: 24
+        readonly property real focusBorderSpace: ui.theme.navCtrlBorderWidth
     }
 
-    RowLayout {
-        id: row
+    ColumnLayout {
+        id: column
 
         width: parent.width
         spacing: prv.rowSpacing
 
         RoundedRectangle {
-            Layout.preferredWidth: mainGrid.implicitWidth + 2 * prv.rowSpacing
-            Layout.preferredHeight: mainGrid.implicitHeight + 2 * prv.columnSpacing
+            Layout.fillWidth: true
+            Layout.preferredWidth: mainRow.implicitWidth + 2 * prv.rowSpacing
+            Layout.preferredHeight: mainRow.implicitHeight + 2 * prv.columnSpacing
 
             color: ui.theme.backgroundTertiaryColor
 
@@ -63,27 +65,19 @@ BuiltinEffectBase {
 
             radius: prv.cardRadius
 
-            GridLayout {
-                id: mainGrid
+            RowLayout {
+                id: mainRow
 
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.leftMargin: prv.rowSpacing
-                anchors.topMargin: prv.columnSpacing
+                anchors.centerIn: parent
 
-                rows: 2
-                columns: 2
-                rowSpacing: prv.rowSpacing
-                columnSpacing: prv.columnSpacing
+                spacing: prv.columnSpacing
 
                 Repeater {
-                    model: ["Freq", "Depth", "Stages", "Feedback"]
+                    model: ["Depth", "Stages", "Feedback"]
 
                     delegate: SettingKnob {
                         required property string modelData
                         required property int index
-
-                        Layout.fillWidth: true
 
                         navigationPanel: root.mainNavigationPanel
                         navigationOrder: index
@@ -96,36 +90,54 @@ BuiltinEffectBase {
             }
         }
 
-        ColumnLayout {
-            Layout.fillHeight: true
+        RowLayout {
             Layout.fillWidth: true
 
-            spacing: prv.narrowRowSpacing
+            spacing: prv.rowSpacing
 
-            SettingKnob {
+            ColumnLayout {
                 Layout.fillWidth: true
 
-                navigationPanel: root.secondaryNavigationPanel
-                navigationOrder: 0
+                spacing: prv.narrowRowSpacing
 
-                model: PhaserSettingModelFactory.createModel(root, root.instanceId, "Phase")
+                Repeater {
+                    model: ["Freq", "Phase"]
+
+                    delegate: SettingKnob {
+                        required property string modelData
+                        required property int index
+
+                        Layout.fillWidth: true
+
+                        navigationPanel: root.secondaryNavigationPanel
+                        navigationOrder: index
+
+                        model: PhaserSettingModelFactory.createModel(root, root.instanceId, modelData)
+                    }
+                }
             }
 
             SeparatorLine {}
 
-            Repeater {
-                model: ["DryWet", "Gain"]
+            ColumnLayout {
+                Layout.fillWidth: true
 
-                delegate: SettingKnob {
-                    required property string modelData
-                    required property int index
+                spacing: prv.narrowRowSpacing
 
-                    Layout.fillWidth: true
+                Repeater {
+                    model: ["DryWet", "Gain"]
 
-                    navigationPanel: root.secondaryNavigationPanel
-                    navigationOrder: index + 1
+                    delegate: SettingKnob {
+                        required property string modelData
+                        required property int index
 
-                    model: PhaserSettingModelFactory.createModel(root, root.instanceId, modelData)
+                        Layout.fillWidth: true
+
+                        navigationPanel: root.secondaryNavigationPanel
+                        navigationOrder: index + 2
+
+                        model: PhaserSettingModelFactory.createModel(root, root.instanceId, modelData)
+                    }
                 }
             }
         }

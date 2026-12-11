@@ -3,6 +3,7 @@
 */
 #pragma once
 
+#include <map>
 #include <optional>
 #include <string>
 #include <utility>
@@ -10,6 +11,7 @@
 #include <vector>
 
 #include "framework/global/types/datetime.h"
+#include "framework/global/types/translatablestring.h"
 #include "framework/global/types/val.h"
 #include "framework/rcommand/commandtypes.h"
 
@@ -57,4 +59,33 @@ struct Macro {
 };
 
 using MacroList = std::vector<Macro>;
+
+struct TimeWidget {};
+
+struct FileWidget {};
+
+struct Choice {
+    muse::Val value;
+    muse::TranslatableString label;
+};
+
+struct ChoiceWidget {
+    std::vector<Choice> choices;
+};
+
+using ArgWidget = std::variant<TimeWidget, FileWidget, ChoiceWidget>;
+
+enum class ArgWidth {
+    Full,
+    Half
+};
+
+struct ArgUi {
+    std::optional<ArgWidget> widget;
+    ArgWidth width = ArgWidth::Full;
+};
+
+struct CommandUi {
+    std::map<std::string, ArgUi> args;
+};
 }

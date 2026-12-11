@@ -3,6 +3,10 @@
 */
 #include "playbackcontroller.h"
 
+#include <algorithm>
+#include <iterator>
+#include <optional>
+
 #include "record/recordcommands.h"
 
 #include "../playbackcommands.h"
@@ -98,6 +102,14 @@ void PlaybackController::init()
     cd->onRequest(this, PLAYBACK_UNMUTE_ALL_TRACKS_COMMAND, [this]() { return unmuteAllTracks(); });
     cd->onRequest(this, PLAYBACK_MUTE_SELECTED_TRACKS_COMMAND, [this]() { return muteSelectedTracks(); });
     cd->onRequest(this, PLAYBACK_UNMUTE_SELECTED_TRACKS_COMMAND, [this]() { return unmuteSelectedTracks(); });
+    cd->onRequest(this, PLAYBACK_SOLO_SELECTED_TRACKS_COMMAND, [this]() { return soloSelectedTracks(); });
+    cd->onRequest(this, PLAYBACK_UNSOLO_SELECTED_TRACKS_COMMAND, [this]() { return unsoloSelectedTracks(); });
+    cd->onRequest<SetSelectedTracksVolumeCommand>(this, [this](const SetSelectedTracksVolumeCommand& command) {
+        return setSelectedTracksVolume(command);
+    });
+    cd->onRequest<SetSelectedTracksPanCommand>(this, [this](const SetSelectedTracksPanCommand& command) {
+        return setSelectedTracksPan(command);
+    });
 
     globalContext()->currentProjectChanged().onNotify(this, [this]() {
         onProjectChanged();
@@ -792,14 +804,102 @@ muse::Ret PlaybackController::unmuteAllTracks()
 
 muse::Ret PlaybackController::muteSelectedTracks()
 {
-    trackPlaybackControl()->setMuted(selectionController()->selectedTracks(), true);
+    const trackedit::TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    trackPlaybackControl()->setMuted(tracks, true);
     return make_ok();
 }
 
 muse::Ret PlaybackController::unmuteSelectedTracks()
 {
-    trackPlaybackControl()->setMuted(selectionController()->selectedTracks(), false);
+    const trackedit::TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    trackPlaybackControl()->setMuted(tracks, false);
     return make_ok();
+}
+
+muse::Ret PlaybackController::soloSelectedTracks()
+{
+    const trackedit::TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    trackPlaybackControl()->setSolo(tracks, true);
+    return make_ok();
+}
+
+muse::Ret PlaybackController::unsoloSelectedTracks()
+{
+    const trackedit::TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    trackPlaybackControl()->setSolo(tracks, false);
+    return make_ok();
+}
+
+muse::Ret PlaybackController::setSelectedTracksVolume(const SetSelectedTracksVolumeCommand& command)
+{
+    const trackedit::TrackIdList tracks = audioTracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    for (const trackedit::TrackId trackId : tracks) {
+        trackPlaybackControl()->setVolume(trackId, static_cast<volume_dbfs_t>(command.volume), true);
+    }
+    return make_ok();
+}
+
+muse::Ret PlaybackController::setSelectedTracksPan(const SetSelectedTracksPanCommand& command)
+{
+    const trackedit::TrackIdList tracks = audioTracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    for (const trackedit::TrackId trackId : tracks) {
+        trackPlaybackControl()->setPan(trackId, static_cast<pan_t>(command.pan / 100.0), true);
+    }
+    return make_ok();
+}
+
+au::trackedit::TrackIdList PlaybackController::tracksForInteraction() const
+{
+    const trackedit::TrackIdList selected = selectionController()->selectedTracks();
+    if (!selected.empty()) {
+        return selected;
+    }
+
+    const trackedit::TrackId focused = trackNavigationController()->focusedTrack();
+    if (focused == trackedit::INVALID_TRACK) {
+        return {};
+    }
+
+    return { focused };
+}
+
+au::trackedit::TrackIdList PlaybackController::audioTracksForInteraction() const
+{
+    const trackedit::ITrackeditProjectPtr project = globalContext()->currentTrackeditProject();
+    if (!project) {
+        return {};
+    }
+
+    trackedit::TrackIdList result;
+    std::ranges::copy_if(tracksForInteraction(), std::back_inserter(result), [&project](const trackedit::TrackId trackId) {
+        const std::optional<trackedit::Track> track = project->track(trackId);
+        return track && track->type != trackedit::TrackType::Label;
+    });
+    return result;
 }
 
 void PlaybackController::toggleLoopPlayback()

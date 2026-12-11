@@ -35,6 +35,7 @@ public:
     MOCK_METHOD(void, modifyState, (bool autoSave), (override));
     MOCK_METHOD(void, modifyState, (const std::type_index& undoStateExtensionTypeIndex), (override));
     MOCK_METHOD(void, markUnsaved, (), (override));
+    MOCK_METHOD(void, stopConsolidating, (), (override));
 
     MOCK_METHOD(void, startUserInteraction, (), (override));
     MOCK_METHOD(void, endUserInteraction, (bool modifyState), (override));

@@ -51,6 +51,7 @@ public:
     virtual void modifyState(const std::type_index& undoStateExtensionTypeIndex) = 0;
 
     virtual void markUnsaved() = 0;
+    virtual void stopConsolidating() = 0;
 
     /**
      * @brief Start and end user interaction.

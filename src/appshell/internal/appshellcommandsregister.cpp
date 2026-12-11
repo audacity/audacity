@@ -91,8 +91,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         APP_PREFERENCES_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Preferences"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Preferences…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Open preferences"),
         InputSchema(),
         Decoration(),
         Availability::UI

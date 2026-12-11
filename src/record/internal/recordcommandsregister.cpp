@@ -51,8 +51,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         RECORD_PAUSE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Pause"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Pause"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Pause recording"),
         InputSchema(),
         Decoration(IconCode::Code::PAUSE_FILL),
         Availability::All

@@ -51,6 +51,7 @@ async::Promise<Ret> MacroRunner::run(const Macro& macro)
     const size_t startStateIndex = projectHistory()->currentStateIndex();
 
     return runSteps(macro.steps).then<Ret>(this, [this, macro, startStateIndex](const Ret& ret, auto resolve) {
+        projectHistory()->stopConsolidating();
         if (ret) {
             showCompleted(macro.name);
         } else {
@@ -265,6 +266,7 @@ async::Promise<Ret> MacroRunner::runSteps(const std::vector<MacroStep>& items)
                 return resolve(make_ret(Ret::Code::Cancel));
             }
 
+            projectHistory()->stopConsolidating();
             runItem(item).onResolve(this, [resolve](const Ret& ret) {
                 (void)resolve(ret);
             });
