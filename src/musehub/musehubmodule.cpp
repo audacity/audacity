@@ -6,7 +6,11 @@
 #include "framework/interactive/iinteractiveuriregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
+#include "framework/shortcuts_v2/icommandshortcutsregister.h"
 
+#include "context/shortcutscopes.h"
+
+#include "musehubcommands.h"
 #include "internal/musehubcommandscontroller.h"
 #include "internal/musehubcommandsregister.h"
 #include "internal/musehubcommandsstate.h"
@@ -32,6 +36,11 @@ void MuseHubModule::resolveImports()
     if (cr) {
         m_commandsRegister = std::make_shared<MuseHubCommandsRegister>();
         cr->reg(m_commandsRegister);
+    }
+
+    auto sr = globalIoc()->resolve<muse::shortcuts::ICommandShortcutsRegister>(mname);
+    if (sr) {
+        sr->setCommandScope(GET_EFFECTS_COMMAND, au::context::PROJECT_PAGE_SHORTCUT_SCOPE);
     }
 }
 

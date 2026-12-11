@@ -325,6 +325,11 @@ muse::Ret PlaybackController::togglePlayPauseAction()
 
 muse::Ret PlaybackController::togglePlayStopAction()
 {
+    if (recordController()->isRecording()) {
+        commandDispatcher()->dispatch(record::RECORD_STOP_COMMAND);
+        return make_ok();
+    }
+
     return togglePlay(TogglePlayMode::PlayStop);
 }
 

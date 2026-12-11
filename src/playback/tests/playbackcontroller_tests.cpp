@@ -1677,6 +1677,21 @@ TEST_F(PlaybackControllerTests, Stop_WhenRecording_StopsTheRecorder)
     stop();
 }
 
+TEST_F(PlaybackControllerTests, TogglePlayStop_WhenRecording_StopsTheRecorder)
+{
+    setRecording(true);
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(::testing::Field(&muse::rcommand::Request::command, record::RECORD_STOP_COMMAND), _))
+    .Times(1);
+
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    togglePlayStop();
+}
+
 TEST_F(PlaybackControllerTests, TogglePlayPause_WhenRecording_PausesTheRecorder)
 {
     //! [GIVEN] Recording is running (not in lead-in)
