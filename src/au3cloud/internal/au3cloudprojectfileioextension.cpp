@@ -35,11 +35,6 @@ void CloudProjectFileIOExtension::OnUpdateSaved(AudacityProject&, const ProjectS
 {
 }
 
-bool CloudProjectFileIOExtension::IsBlockLocked(const AudacityProject& project, int64_t blockId) const
-{
-    return audacity::cloud::audiocom::sync::ProjectCloudExtension::Get(project).IsBlockLocked(blockId);
-}
-
 CloudProjectFileIOExtension& GetExtension()
 {
     static CloudProjectFileIOExtension extension;

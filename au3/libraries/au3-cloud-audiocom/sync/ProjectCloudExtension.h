@@ -90,8 +90,6 @@ public:
 
     std::string GetCloudProjectPage(AudiocomTrace) const;
 
-    bool IsBlockLocked(int64_t blockID) const;
-
     ProjectSyncStatus GetCurrentSyncStatus() const;
 
     bool IsFirstSyncDialogShown() const;
