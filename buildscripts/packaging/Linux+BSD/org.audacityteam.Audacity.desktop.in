@@ -11,6 +11,7 @@ Terminal=false
 MimeType=application/x-audacity;
 StartupNotify=true
 StartupWMClass=@WINDOW_MANAGER_CLASS@
+@DESKTOP_APPIMAGE_VERSION@
 
 Categories=AudioVideo;Audio;AudioVideoEditing;
 
