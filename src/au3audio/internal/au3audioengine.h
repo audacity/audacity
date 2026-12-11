@@ -80,7 +80,6 @@ public:
     muse::async::Notification recordingCommitRequested() const override;
     muse::async::Notification recordingFinished() const override;
     muse::async::Notification streamStopped() const override;
-    muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId> recordingClipChanged() const override;
 
 private:
     void setUpVarispeedDevice(AudioIOStartTransportOptions& options, bool streamOnlyPlays);

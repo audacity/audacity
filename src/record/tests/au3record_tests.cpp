@@ -98,8 +98,6 @@ public:
         .WillByDefault(Return(false));
         ON_CALL(*m_audioEngine, stopTransport())
         .WillByDefault(Invoke([this]() { m_engineBusy = false; }));
-        ON_CALL(*m_audioEngine, recordingClipChanged())
-        .WillByDefault(Return(m_recordingClipChanged));
         ON_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
         .WillByDefault(Return(1));
 
@@ -250,7 +248,6 @@ public:
     std::shared_ptr<Au3ProjectAccessor> m_au3ProjectAccessor;
     std::string m_workingProjectPath;
 
-    muse::async::Channel<Au3TrackId, Au3ClipId> m_recordingClipChanged;
     bool m_engineBusy = false;
 };
 
