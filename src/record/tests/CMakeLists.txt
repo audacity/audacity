@@ -33,6 +33,7 @@ set(MODULE_TEST_INCLUDE
 set(MODULE_TEST_LINK
     record
     au3wrap
+    au3-project-history
     au3-track
     au3-wave-track
 

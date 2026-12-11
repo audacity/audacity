@@ -19,10 +19,12 @@
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-track/Track.h"
 #include "au3-track/PendingTracks.h"
+#include "au3-track/UndoTracks.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
 #include "au3-project-file-io/ProjectFileIO.h"
+#include "au3-project-history/UndoManager.h"
 #include "au3-project-rate/ProjectRate.h"
 
 #include "au3wrap/internal/domconverter.h"
@@ -40,6 +42,21 @@ using namespace muse;
 using namespace muse::async;
 using namespace au::record;
 using namespace au::au3;
+
+namespace {
+bool isInCurrentUndoState(Au3Project& project, const Au3Track& track)
+{
+    auto& undoManager = ::UndoManager::Get(project);
+    const size_t currentState = undoManager.GetCurrentState();
+    bool found = true;
+    undoManager.VisitStates([&](const UndoStackElem& state) {
+        if (const ::TrackList* tracks = UndoTracks::Find(state)) {
+            found = tracks->FindById(track.GetId()) != nullptr;
+        }
+    }, currentState, currentState + 1);
+    return found;
+}
+}
 
 TransportSequences MakeTransportTracks(Au3TrackList& trackList, bool selectedOnly, bool nonWaveToo)
 {
@@ -581,8 +598,13 @@ Ret Au3Record::doRecord(Au3Project& project,
                 transportSequences.leadInTimeSequences.push_back(*leadInTimeSequence);
             }
 
-            // The undo history keeps the track without the clip recorded into until the recording stops
-            pendingTracks.RegisterRecordedInto(*wt);
+            if (isInCurrentUndoState(project, *wt)) {
+                // The undo history keeps the track without the clip recorded into until the recording stops
+                pendingTracks.RegisterRecordedInto(*wt);
+            } else {
+                // As the track added to record on a new track: it comes to be with the recording
+                pendingTracks.RegisterAddedForRecording(*wt);
+            }
 
             const auto newClip = insertEmptyInterval(*wt, t0);
             wt->SetRecordingClip(newClip);
