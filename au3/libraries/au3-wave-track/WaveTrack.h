@@ -98,6 +98,7 @@ public:
 
     //! Takes volume and pan into account
     float GetChannelVolume(int channel) const override;
+    float GetVolume() const override;
 
     //! This fails if any clip overlapping the range has non-unit stretch ratio!
     bool DoGet(
@@ -349,7 +350,7 @@ public:
     void SetRate(double newRate);
 
     // Multiplicative factor.  Only converted to dB for display.
-    float GetVolume() const;
+    float GetVolume() const override;
     void SetVolume(float newVolume);
 
     // -1.0 (left) -> 1.0 (right)

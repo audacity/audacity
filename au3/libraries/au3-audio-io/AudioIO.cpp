@@ -2298,11 +2298,7 @@ bool AudioIO::ProcessPlaybackSlices(
                         samplesAvailable, 0);
                 }
             } else if (numChannels == 1) {
-                float maxVolume = 0.0f;
-
-                for (unsigned n = 0; n < mNumPlaybackChannels; ++n) {
-                    maxVolume = std::max(maxVolume, seq->GetChannelVolume(n));
-                }
+                const float trackVolume = seq->GetVolume();
 
                 // Mix mono source is duplicated into every output channel
                 // accounting for panning
@@ -2314,7 +2310,7 @@ bool AudioIO::ProcessPlaybackSlices(
                 }
 
                 for (unsigned i = 0; i < samplesAvailable; ++i) {
-                    mProcessingBuffers[bufferIndex][i] *= maxVolume;
+                    mProcessingBuffers[bufferIndex][i] *= trackVolume;
                 }
 
                 for (unsigned n = 0; n < mNumPlaybackChannels; ++n) {

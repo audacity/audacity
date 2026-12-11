@@ -41,6 +41,11 @@ public:
         return 1.f;
     }
 
+    float GetVolume() const override
+    {
+        return 1.f;
+    }
+
     double GetStartTime() const override
     {
         return 0.;

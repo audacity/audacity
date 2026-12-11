@@ -34,9 +34,16 @@ size_t SequenceDownmixSource::NChannels() const
     return mSequence.NChannels();
 }
 
-float SequenceDownmixSource::GetChannelGain(size_t channel) const
+float SequenceDownmixSource::GetChannelVolume(size_t numOutChannels, size_t sourceChannel, size_t outChannel) const
 {
-    return mSequence.GetChannelVolume(channel);
+    if (numOutChannels > 1) {
+        return mSequence.GetChannelVolume(outChannel);
+    }
+    // get volume without panning when mixing mono to mono
+    if (mSequence.NChannels() == 1) {
+        return mSequence.GetVolume();
+    }
+    return mSequence.GetChannelVolume(sourceChannel);
 }
 
 void SequenceDownmixSource::FindChannelFlags(unsigned char* channelFlags, size_t numChannels, size_t iChannel)
@@ -80,7 +87,7 @@ size_t SimpleDonwmixSource::NChannels() const
     return mNChannels;
 }
 
-float SimpleDonwmixSource::GetChannelGain(size_t) const
+float SimpleDonwmixSource::GetChannelVolume(size_t, size_t, size_t) const
 {
     return 1.0f;
 }

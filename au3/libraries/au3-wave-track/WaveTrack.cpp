@@ -901,6 +901,11 @@ float WaveChannel::GetChannelVolume(int channel) const
     return GetTrack().GetChannelVolume(channel);
 }
 
+float WaveChannel::GetVolume() const
+{
+    return GetTrack().GetVolume();
+}
+
 float WaveTrack::GetChannelVolume(int channel) const
 {
     // channel is not necessarily less than the channel group width but
