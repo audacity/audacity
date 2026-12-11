@@ -82,6 +82,7 @@ Rectangle {
         id: prv
 
         property bool playRegionActivated: false
+        property bool itemHeaderPressed: false
         readonly property int headerHeight: 20
 
         function cancelItemDragEdit() {
@@ -604,7 +605,7 @@ Rectangle {
                 }
 
                 if (e.button === Qt.LeftButton) {
-                    if (root.itemHeaderHovered && !(splitToolController.active && splitToolController.hoveredTrackSplittable)) {
+                    if ((root.itemHeaderHovered || prv.itemHeaderPressed) && !(splitToolController.active && splitToolController.hoveredTrackSplittable)) {
                         itemsMoveController.start(hoveredItemKey)
                         lastItemClickKey = root.hoveredItemKey
                     } else {
@@ -1193,6 +1194,13 @@ Rectangle {
 
                             onItemHeaderHoveredChanged: function (val) {
                                 root.itemHeaderHovered = val
+                            }
+
+                            //! NOTE Whether a header is hovered can be out of date at the press: a label tells that it took the press
+                            onItemHeaderPressed: function (itemKey) {
+                                root.hoveredItemKey = itemKey
+                                prv.itemHeaderPressed = true
+                                Qt.callLater(() => prv.itemHeaderPressed = false)
                             }
 
                             onInteractionStarted: {
