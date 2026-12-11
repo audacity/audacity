@@ -173,6 +173,30 @@ TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 }
 
 /**
+ * @brief Play with an explicit start time past the loop region end runs to the track end
+ * @details The stream bounds are the loop region, but a start at or past its end extends
+ *          the end to the playable end: the loop region is behind the playhead and playback
+ *          runs on without looping (see DefaultPlaybackPolicyTests)
+ */
+TEST_F(Au3PlayerTests, Play_WithExplicitStartTimePastTheLoopEnd_RunsToTheTrackEnd)
+{
+    //! [GIVEN] An active loop region inside the track
+    setLoopRegion(0.1, 0.2);
+
+    //! [THEN] The transport starts at the requested time and runs to the track end
+    EXPECT_CALL(*m_audioEngine, startTransport(_,
+                                               DoubleNear(0.1, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _,
+                                               testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
+                                                              testing::Optional(DoubleNear(0.3, TIME_TOLERANCE)))))
+    .WillOnce(Return(1));
+
+    //! [WHEN] Play from 0.3 secs, after the loop region
+    m_player->play(muse::secs_t(0.3));
+}
+
+/**
  * @brief Play with an inactive play region streams from the cursor to the track end
  */
 TEST_F(Au3PlayerTests, Play_WithInactivePlayRegion_CoversFromCursorToTrackEnd)

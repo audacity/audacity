@@ -170,8 +170,11 @@ bool DefaultPlaybackPolicy::RepositionPlayback(
     // that the loop region is non-empty and the playhead is not far to its
     // right
     bool loopWasEnabled = !RevertToOldDefault(schedule);
+    // The allowance only keeps a loop end dragged left of a looping playhead looping; a
+    // playhead that was started or seeked past the loop end stays past it
+    const double captureEnd = data.mT1 + (loopWasEnabled ? allowance : 0.0);
     mLoopEnabled = data.mLoopEnabled && !empty
-                   && schedule.mTimeQueue.GetLastTime() <= data.mT1 + allowance;
+                   && schedule.mTimeQueue.GetLastTime() <= captureEnd;
 
     // Four cases:  looping transitions off, or transitions on, or stays on,
     // or stays off.

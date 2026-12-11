@@ -321,4 +321,140 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBeyondThePlayableEndWhileLooping_IsClampe
     //! [THEN] The seek is clamped to the playable end, not to the loop region end
     EXPECT_NEAR(landed, LONG_TRACK_DURATION, TIME_TOLERANCE);
 }
+
+/**
+ * @brief SPEC (PR #12755): a seek just past the loop region end runs on, it does not snap back
+ * @details The policy tolerates a loop end dragged up to 0.5 s left of a looping playhead.
+ *          That allowance must not capture a playhead that lands just past the loop end by
+ *          a seek: after the loop region the cursor wins and playback runs on
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekJustPastTheLoopEnd_WithinTheOldAllowance_RunsOn)
+{
+    //! [GIVEN] A loop region inside a 3 s project, and a stream looping inside it
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.2);
+
+    //! [WHEN] The user seeks to 0.2 s past the loop region end
+    const double landed = seek(policy, TAIL_LOOP_END + 0.2);
+
+    //! [THEN] The playhead stays there and the stream runs on to the playable end
+    EXPECT_NEAR(landed, TAIL_LOOP_END + 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), TAIL_LOOP_END + 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief SPEC (PR #12755): playback started just past the loop region end runs on, it does not snap back
+ * @details Same allowance, from Play with the cursor 0.2 s after the loop region end
+ */
+TEST_F(DefaultPlaybackPolicyTests, PlayFromJustPastTheLoopEnd_WithinTheOldAllowance_RunsOn)
+{
+    //! [GIVEN] A loop region inside a 3 s project
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+
+    //! [WHEN] A stream starts 0.2 s past the loop region end and the producer runs its first pass
+    DefaultPlaybackPolicy& policy = startStream(TAIL_LOOP_END + 0.2);
+    reposition(policy);
+
+    //! [THEN] The playhead stays there and the stream runs on to the playable end
+    EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), TAIL_LOOP_END + 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief Playback started past the loop region runs to the playable end without looping
+ * @details Pins the engine behaviour the seek rules build on: Play with the cursor after
+ *          the loop region is a plain run to the playable end
+ */
+TEST_F(DefaultPlaybackPolicyTests, StreamStartedPastTheLoop_RunsToThePlayableEnd)
+{
+    //! [GIVEN] A loop region inside a 3 s project
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+
+    //! [WHEN] A stream starts after the loop region and the producer runs its first pass
+    DefaultPlaybackPolicy& policy = startStream(2.2);
+    reposition(policy);
+
+    //! [THEN] The stream runs to the playable end, not looping, and is done there
+    EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+    EXPECT_FALSE(policy.Done(*m_schedule, 0));
+    m_schedule->SetSequenceTime(LONG_TRACK_DURATION);
+    EXPECT_TRUE(policy.Done(*m_schedule, 0));
+}
+
+/**
+ * @brief A seek back into the loop region from past it resumes looping
+ * @details Pins the re-entry: the loop region captures a playhead seeked into it
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBackIntoTheLoopFromTheTail_ResumesLooping)
+{
+    //! [GIVEN] A stream running past the loop region of a 3 s project
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(2.2);
+    reposition(policy);
+    ASSERT_FALSE(policy.Looping(*m_schedule));
+
+    //! [WHEN] The user seeks back into the loop region
+    const double landed = seek(policy, 1.2);
+
+    //! [THEN] The seek lands there and the stream loops again, bounded by the loop region end
+    EXPECT_NEAR(landed, 1.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), 1.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, TAIL_LOOP_END, TIME_TOLERANCE);
+    EXPECT_TRUE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief A seek before the loop region from past it runs into the loop region
+ * @details Pins the re-entry from before: the playhead plays up to the loop region and loops
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekBeforeTheLoopFromTheTail_RunsIntoTheLoop)
+{
+    //! [GIVEN] A stream running past the loop region of a 3 s project
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, TAIL_LOOP_END, true);
+    DefaultPlaybackPolicy& policy = startStream(2.2);
+    reposition(policy);
+
+    //! [WHEN] The user seeks before the loop region
+    const double landed = seek(policy, 0.5);
+
+    //! [THEN] The seek lands there, the current pass runs to the loop region end, then loops
+    EXPECT_NEAR(landed, 0.5, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, TAIL_LOOP_END, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), TAIL_LOOP_END - 0.5, TIME_TOLERANCE);
+    EXPECT_TRUE(policy.Looping(*m_schedule));
+}
+
+/**
+ * @brief A loop end dragged left of the looping playhead keeps looping
+ * @details Pins what the allowance is for: while looping, a loop end moved up to 0.5 s left
+ *          of the playhead still captures it, and the playhead wraps to the loop start
+ */
+TEST_F(DefaultPlaybackPolicyTests, LoopEndDraggedLeftOfTheLoopingPlayhead_KeepsLooping)
+{
+    //! [GIVEN] A stream looping in {1.0, 2.0} of a 3 s project, playhead at 1.9
+    addLongTrack();
+    setLoopRegion(TAIL_LOOP_START, 2.0, true);
+    DefaultPlaybackPolicy& policy = startStream(0.5);
+    m_schedule->SetSequenceTime(1.9);
+    m_schedule->mTimeQueue.SetLastTime(1.9);
+
+    //! [WHEN] The user drags the loop end to 1.6, left of the playhead, and the producer sees it
+    playRegion().SetEnd(1.6);
+    reposition(policy);
+
+    //! [THEN] The stream keeps looping in the new region, the playhead wrapped to its start
+    EXPECT_TRUE(policy.Looping(*m_schedule));
+    EXPECT_NEAR(m_schedule->mT1, 1.6, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mTimeQueue.GetLastTime(), TAIL_LOOP_START, TIME_TOLERANCE);
+}
 } // namespace au::au3audio
