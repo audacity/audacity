@@ -3,6 +3,8 @@
 */
 #include "tracklabelslistmodel.h"
 
+#include <algorithm>
+
 #include "global/async/async.h"
 
 #include "types/projectscenetypes.h"
@@ -374,14 +376,29 @@ void TrackLabelsListModel::selectLabelWithSharedStalk(const LabelKey& key, bool 
         }
     }
 
-    if (keys.size() == 1) {
+    const SelectionMode mode = selectionMode();
+    if (keys.size() == 1 || mode == SelectionMode::Range) {
         selectLabel(key);
         return;
     }
 
-    selectionController()->resetDataSelection();
-    selectionController()->resetSelectedClips();
-    selectionController()->setSelectedLabels(keys, true);
+    if (mode == SelectionMode::Toggle) {
+        const LabelKeyList selectedLabels = selectionController()->selectedLabels();
+        const bool allSelected = std::all_of(keys.begin(), keys.end(), [&selectedLabels](const trackedit::LabelKey& labelKey) {
+            return muse::contains(selectedLabels, labelKey);
+        });
+        if (allSelected) {
+            m_pendingToggleDeselect.labels = keys;
+        } else {
+            for (const trackedit::LabelKey& labelKey : keys) {
+                selectionController()->addSelectedLabel(labelKey);
+            }
+        }
+    } else {
+        selectionController()->resetDataSelection();
+        selectionController()->resetSelectedClips();
+        selectionController()->setSelectedLabels(keys, true);
+    }
 
     setFocusedItem(key);
     m_needToSelectTracksData = false;

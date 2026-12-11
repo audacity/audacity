@@ -5,7 +5,10 @@
 
 #include "projectscene/view/tracksitemsview/trackclipslistmodel.h"
 #include "projectscene/view/tracksitemsview/tracklabelslistmodel.h"
+#include "projectscene/view/tracksitemsview/tracklabelitem.h"
 #include "projectscene/view/timeline/timelinecontext.h"
+
+#include "global/tests/mocks/applicationmock.h"
 
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
@@ -139,6 +142,31 @@ protected:
         delete m_model;
     }
 
+    TrackItemKey addLabel(trackedit::TrackItemId itemId, double startTime, double endTime)
+    {
+        trackedit::Label label;
+        label.key = trackedit::LabelKey(1, itemId);
+
+        TrackItemTime time;
+        time.startTime = startTime;
+        time.endTime = endTime;
+
+        auto* item = new TrackLabelItem(m_model);
+        item->setLabel(label);
+        item->setTime(time);
+        m_model->m_items.append(item);
+
+        return item->key();
+    }
+
+    void holdCtrl()
+    {
+        m_application = std::make_shared<NiceMock<muse::ApplicationMock> >();
+        ON_CALL(*m_application, keyboardModifiers()).WillByDefault(Return(Qt::KeyboardModifiers(Qt::ControlModifier)));
+        m_model->application.set(m_application);
+    }
+
+    std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
     TrackLabelsListModel* m_model = nullptr;
     std::shared_ptr<NiceMock<trackedit::SelectionControllerMock> > m_selectionController;
     std::shared_ptr<NiceMock<trackedit::TrackNavigationControllerMock> > m_trackNavController;
@@ -197,5 +225,71 @@ TEST_F(TrackLabelsSelectionTests, SelectLabel_SetsFocusedItem_WhenAlreadySelecte
 
     EXPECT_CALL(*m_trackNavController, setFocus(trackedit::TrackFocus::item(key.key), _)).Times(1);
     m_model->selectLabel(key);
+}
+
+TEST_F(TrackLabelsSelectionTests, SelectLabelWithSharedStalk_ReplacesTheSelection_WithoutModifier)
+{
+    //! [GIVEN] Two labels that meet at one edge
+    TimelineContext context;
+    m_model->setTimelineContext(&context);
+    const TrackItemKey left = addLabel(10, 10.0, 20.0);
+    const TrackItemKey right = addLabel(11, 20.0, 30.0);
+
+    //! [EXPECT] Both become the selection
+    EXPECT_CALL(*m_selectionController, setSelectedLabels(trackedit::LabelKeyList { left.key, right.key }, true)).Times(1);
+
+    //! [WHEN] The stalk they share is pressed
+    m_model->selectLabelWithSharedStalk(left, true);
+    m_model->setTimelineContext(nullptr);
+}
+
+TEST_F(TrackLabelsSelectionTests, SelectLabelWithSharedStalk_AddsToTheSelection_WithCtrl)
+{
+    //! [GIVEN] Two labels that meet at one edge, neither of them selected
+    TimelineContext context;
+    m_model->setTimelineContext(&context);
+    const TrackItemKey left = addLabel(10, 10.0, 20.0);
+    const TrackItemKey right = addLabel(11, 20.0, 30.0);
+    holdCtrl();
+    ON_CALL(*m_selectionController, selectedLabels())
+    .WillByDefault(Return(trackedit::LabelKeyList { trackedit::LabelKey(1, 12) }));
+
+    //! [EXPECT] Both are added, and what was selected stays
+    EXPECT_CALL(*m_selectionController, addSelectedLabel(left.key)).Times(1);
+    EXPECT_CALL(*m_selectionController, addSelectedLabel(right.key)).Times(1);
+    EXPECT_CALL(*m_selectionController, setSelectedLabels(_, _)).Times(0);
+    EXPECT_CALL(*m_selectionController, resetSelectedLabels()).Times(0);
+    EXPECT_CALL(*m_selectionController, resetDataSelection()).Times(0);
+
+    //! [WHEN] The stalk they share is pressed with Ctrl
+    m_model->selectLabelWithSharedStalk(left, true);
+    m_model->setTimelineContext(nullptr);
+}
+
+TEST_F(TrackLabelsSelectionTests, SelectLabelWithSharedStalk_DeselectsOnRelease_WithCtrlOnSelectedLabels)
+{
+    //! [GIVEN] Two selected labels that meet at one edge
+    TimelineContext context;
+    m_model->setTimelineContext(&context);
+    const TrackItemKey left = addLabel(10, 10.0, 20.0);
+    const TrackItemKey right = addLabel(11, 20.0, 30.0);
+    holdCtrl();
+    ON_CALL(*m_selectionController, selectedLabels())
+    .WillByDefault(Return(trackedit::LabelKeyList { left.key, right.key }));
+
+    //! [EXPECT] Nothing changes on the press, so that the labels can still be dragged
+    EXPECT_CALL(*m_selectionController, removeLabelSelection(_)).Times(0);
+
+    //! [WHEN] The stalk they share is pressed with Ctrl
+    m_model->selectLabelWithSharedStalk(left, true);
+    Mock::VerifyAndClearExpectations(m_selectionController.get());
+
+    //! [EXPECT] Both are deselected
+    EXPECT_CALL(*m_selectionController, removeLabelSelection(left.key)).Times(1);
+    EXPECT_CALL(*m_selectionController, removeLabelSelection(right.key)).Times(1);
+
+    //! [WHEN] The press is released without a drag
+    m_model->toggleTracksDataSelectionByLabel(left);
+    m_model->setTimelineContext(nullptr);
 }
 }
