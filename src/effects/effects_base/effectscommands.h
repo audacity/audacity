@@ -31,7 +31,7 @@ inline static const muse::rcommand::Command EFFECTS_PRESET_EXPORT_COMMAND("comma
 inline static const std::string EFFECTS_EFFECT_ID_PARAM("effectId");
 inline static const std::string EFFECTS_INSTANCE_ID_PARAM("instanceId");
 inline static const std::string EFFECTS_PRESET_ID_PARAM("presetId");
-inline static const std::string EFFECTS_PLUGIN_MANAGER_CATEGORY_PARAM("category");
+inline static const std::string EFFECTS_PLUGIN_MANAGER_CATEGORY_PARAM("initialCategory");
 
 constexpr std::string_view EFFECTS_SCHEME = "effects";
 constexpr std::string_view EFFECT_OPEN_COMMAND = "open";
