@@ -1,5 +1,7 @@
 #include "reverbeffect.h"
 
+#include <map>
+
 #include "framework/global/types/number.h"
 #include "framework/global/log.h"
 
@@ -350,9 +352,18 @@ size_t ReverbEffect::Instance::InstanceProcess(
 RegistryPaths ReverbEffect::GetFactoryPresets() const
 {
     RegistryPaths names;
+    std::map<wxString, size_t> nameCounts;
+    for (const auto& preset : FactoryPresets) {
+        names.push_back(preset.name.Translation());
+        ++nameCounts[names.back()];
+    }
 
-    for (size_t i = 0; i < WXSIZEOF(FactoryPresets); i++) {
-        names.push_back(FactoryPresets[i].name.Translation());
+    // Names double as preset IDs. Qualify every duplicate so an ambiguous saved name
+    // cannot silently select the first preset with that translation.
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (nameCounts.at(names[i]) > 1) {
+            names[i] += wxT(" (") + ::au3::qtToWx(FactoryPresets[i].name.msgid()) + wxT(")");
+        }
     }
 
     return names;
