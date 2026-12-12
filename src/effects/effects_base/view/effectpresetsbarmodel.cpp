@@ -9,6 +9,8 @@
 #include "au3-effects/Effect.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
+#include <wx/strconv.h>
+
 using namespace muse;
 using namespace au::effects;
 
@@ -16,6 +18,27 @@ namespace {
 constexpr int USER_PRESET_ICON_CODE = 0xEF99;
 
 const QString DEFAULT_PRESET_ID = QStringLiteral("default");
+
+// Reverb used to pass UTF-8 through wxString's locale-dependent std::string constructor.
+QString findLegacyReverbPresetId(const QString& storedId, const QStringList& factoryPresetIds)
+{
+    const wxString legacyId = au::au3::wxFromString(String::fromQString(storedId));
+    // Also recognize settings copied from a Windows installation using code page 1251.
+    const wxCSConv cyrillic(wxFONTENCODING_CP1251);
+    QString match;
+    for (const QString& presetId : factoryPresetIds) {
+        const std::string utf8 = presetId.toStdString();
+        if (wxString(utf8) != legacyId && wxString(utf8.c_str(), cyrillic) != legacyId) {
+            continue;
+        }
+
+        if (!match.isEmpty() && match != presetId) {
+            return {};
+        }
+        match = presetId;
+    }
+    return match;
+}
 }
 
 EffectPresetsBarModel::EffectPresetsBarModel(QObject* parent)
@@ -184,9 +207,21 @@ void EffectPresetsBarModel::captureInitialPresetState()
 
 void EffectPresetsBarModel::restoreLastUsedPreset(const EffectId& effectId)
 {
-    const QString storedPresetId = QString::fromStdString(configuration()->lastUsedPreset(effectId));
-    if (storedPresetId.isEmpty() || !hasPreset(storedPresetId)) {
+    QString storedPresetId = QString::fromStdString(configuration()->lastUsedPreset(effectId));
+    if (storedPresetId.isEmpty()) {
         return;
+    }
+
+    if (!hasPreset(storedPresetId)) {
+        const Effect* effect = effectsProvider()->effect(effectId);
+        if (!effect || effect->GetFamily().Internal() != wxT("Audacity") || effect->GetSymbol().Internal() != wxT("Reverb")) {
+            return;
+        }
+
+        storedPresetId = findLegacyReverbPresetId(storedPresetId, m_factoryPresets);
+        if (storedPresetId.isEmpty()) {
+            return;
+        }
     }
 
     m_currentPreset = storedPresetId;
