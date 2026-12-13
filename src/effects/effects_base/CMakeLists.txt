@@ -80,6 +80,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/realtimeeffectserviceutils.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/effectpresetsprovider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/effectpresetsprovider.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/reverbpresetids.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/effectpresetsscenario.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/effectpresetsscenario.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/effectviewlaunchregister.cpp

@@ -61,6 +61,7 @@ static const struct
     const ::TranslatableString name;
     ReverbSettings preset;
 } FactoryPresets[] = {
+    // Preset IDs in the effects UI use these indices. Append new presets without reordering existing ones.
     //                         Room  Pre            Hf       Tone Tone  Wet   Dry
     //                         Stereo Wet
     // Name                    Size, Delay, Reverb, Damping, Low, High, Gain,
@@ -358,8 +359,8 @@ RegistryPaths ReverbEffect::GetFactoryPresets() const
         ++nameCounts[names.back()];
     }
 
-    // Names double as preset IDs. Qualify every duplicate so an ambiguous saved name
-    // cannot silently select the first preset with that translation.
+    // Qualify duplicate translations so both entries are distinguishable in the menu.
+    // The unqualified legacy name is intentionally not resolved to either entry.
     for (size_t i = 0; i < names.size(); ++i) {
         if (nameCounts.at(names[i]) > 1) {
             names[i] += wxT(" (") + ::au3::qtToWx(FactoryPresets[i].name.msgid()) + wxT(")");
