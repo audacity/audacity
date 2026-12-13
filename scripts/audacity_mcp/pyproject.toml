@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audacity-mcp"
+version = "0.1.0"
+description = "Local MCP server for controlling Audacity through mod-script-pipe"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.0,<2"]
+
+[project.scripts]
+audacity-mcp = "audacity_mcp.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
