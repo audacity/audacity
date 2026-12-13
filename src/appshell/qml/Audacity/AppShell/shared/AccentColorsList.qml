@@ -24,83 +24,103 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents
 
-RadioButtonGroup {
+Grid {
     id: root
 
-    property alias colors: root.model
-    property alias currentColorIndex: root.currentIndex
+    property alias colors: repeater.model
+    property int currentColorIndex: -1
+    readonly property alias count: repeater.count
+
+    //! The palette wraps into rows so that it fits its container
+    property int maxColumns: 9
 
     property NavigationPanel navigationPanel: NavigationPanel {
         name: "AccentColorsList"
         enabled: root.enabled && root.visible
-        direction: NavigationPanel.Horizontal
+        direction: NavigationPanel.Both
 
         onNavigationEvent: function (event) {
             if (event.type === NavigationEvent.AboutActive) {
-                event.setData("controlIndex", [navigationRow, navigationColumnStart + root.currentIndex])
+                const index = Math.max(0, root.currentColorIndex)
+                event.setData("controlIndex", [root.navigationRowOf(index), root.navigationColumnOf(index)])
             }
         }
     }
 
     property int navigationRow: -1
     property int navigationColumnStart: 0
-    property int navigationColumnEnd: navigationColumnStart + count
 
     property real sampleSize: 20
     readonly property real totalSampleSize: sampleSize + 2
 
     signal accentColorChangeRequested(var newColorIndex)
 
-    implicitWidth: count * totalSampleSize + (count - 1) * spacing
-    implicitHeight: totalSampleSize
+    function navigationRowOf(index) {
+        return root.navigationRow + Math.floor(index / root.columns)
+    }
+
+    function navigationColumnOf(index) {
+        return root.navigationColumnStart + index % root.columns
+    }
+
+    columns: Math.max(1, Math.min(count, maxColumns))
     spacing: 6
 
-    delegate: RoundedRadioButton {
-        id: button
+    opacity: root.enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
-        width: root.totalSampleSize
-        height: width
+    Repeater {
+        id: repeater
 
-        checked: root.currentIndex === model.index
+        delegate: RoundedRadioButton {
+            id: button
 
-        property color accentColor: modelData
+            required property int index
+            required property var modelData
 
-        navigation.name: "AccentColorButton"
-        navigation.panel: root.navigationPanel
-        navigation.row: root.navigationRow
-        navigation.column: root.navigationColumnStart + model.index
-        navigation.accessible.name: Utils.accessibleColorDescription(accentColor)
+            width: root.totalSampleSize
+            height: width
 
-        onToggled: {
-            root.accentColorChangeRequested(model.index)
-        }
+            checked: root.currentColorIndex === index
 
-        indicator: Rectangle {
-            anchors.fill: parent
+            property color accentColor: modelData
 
-            color: "transparent"
-            border.color: ui.theme.fontPrimaryColor
-            border.width: parent.checked ? 1 : 0
-            radius: width / 2
+            navigation.name: "AccentColorButton"
+            navigation.panel: root.navigationPanel
+            navigation.row: root.navigationRowOf(index)
+            navigation.column: root.navigationColumnOf(index)
+            navigation.accessible.name: Utils.accessibleColorDescription(accentColor)
 
-            NavigationFocusBorder {
-                navigationCtrl: button.navigation
+            onToggled: {
+                root.accentColorChangeRequested(index)
             }
 
-            Rectangle {
-                anchors.centerIn: parent
+            indicator: Rectangle {
+                anchors.fill: parent
 
-                width: root.sampleSize
-                height: width
+                color: "transparent"
+                border.color: ui.theme.fontPrimaryColor
+                border.width: parent.checked ? 1 : 0
                 radius: width / 2
 
-                border.color: ui.theme.strokeColor
-                border.width: 1
+                NavigationFocusBorder {
+                    navigationCtrl: button.navigation
+                }
 
-                color: button.accentColor
+                Rectangle {
+                    anchors.centerIn: parent
+
+                    width: root.sampleSize
+                    height: width
+                    radius: width / 2
+
+                    border.color: ui.theme.strokeColor
+                    border.width: 1
+
+                    color: button.accentColor
+                }
             }
-        }
 
-        background: Item {}
+            background: Item {}
+        }
     }
 }
