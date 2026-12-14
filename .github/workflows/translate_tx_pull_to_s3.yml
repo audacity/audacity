@@ -20,6 +20,9 @@ jobs:
   tx_pull:
     runs-on: ubuntu-slim
     if: github.event_name != 'schedule' || github.repository == 'audacity/audacity'
+    env:
+      # Same version as "server_url" in src/app/configs/languages.cfg
+      S3_UPLOAD_URL: s3://audacity-updates/languages/4.1/
     steps:
       - name: Check preconditions
         run: |
@@ -119,14 +122,10 @@ jobs:
 
       - name: Pack and send to s3
         if: steps.configure.outputs.DO_PUSH_TO_S3 == 'true'
-        env:
-          S3_UPLOAD_URL: s3://audacity-updates/languages/4.0/
         run: bash ./buildscripts/ci/translation/s3_packandsend.sh
 
       - name: Check that the upload is publicly readable
         if: steps.configure.outputs.DO_PUSH_TO_S3 == 'true'
-        env:
-          S3_UPLOAD_URL: s3://audacity-updates/languages/4.0/
         run: |
           bucket_path="${S3_UPLOAD_URL#s3://}"
           url="https://${bucket_path%%/*}.s3.amazonaws.com/${bucket_path#*/}details.json"
