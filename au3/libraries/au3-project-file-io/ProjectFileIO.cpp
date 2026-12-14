@@ -1159,7 +1159,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
             sql = "INSERT INTO outbound.project (id, dict, doc) SELECT id, dict, doc FROM main.project;";
             if (sqlite3_exec(db, sql, nullptr, nullptr, nullptr) != SQLITE_OK) {
                 SetDBError(
-                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(sql)
+                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(
+                        sql)
                     );
                 return false;
             }
@@ -1838,7 +1839,8 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
         t.WriteXML(xmlFile);
     });
 
-    SavedMasterEffectList::Get(proj).List().WriteXML(xmlFile);
+    // Like its name suggests, the `SavedMasterEffectList` only gets updated on save ...
+    (xmlFile.WritesFor<HistoryPushTest>() ? RealtimeEffectList::Get(proj) : SavedMasterEffectList::Get(proj).List()).WriteXML(xmlFile);
 
     xmlFile.EndTag(wxT("project"));
 

@@ -2156,6 +2156,32 @@ void stopRecordingInto(Au3Project& project, Au3WaveTrack& track)
 }
 }
 
+TEST_F(Au3ClipsInteractionTests, AddingAMasterEffectPushesAState)
+{
+    //! [GIVEN] A project with a track
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    history->pushHistoryState("track", "track");
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] A master effect is added, and a state is pushed
+    const project::DummyEffectInstanceFactory factory;
+    RealtimeEffectState::EffectFactory::Scope factoryScope {
+        [&](const PluginID&) -> const EffectInstanceFactory* { return &factory; }
+    };
+    auto& masterEffects = RealtimeEffectList::Get(projectRef());
+    const auto effect = RealtimeEffectState::make_shared("au-test:master");
+    ASSERT_TRUE(masterEffects.AddState(effect));
+    const muse::Defer cleanup([&] {
+        masterEffects.RemoveState(effect);
+        removeTrack(trackId);
+    });
+    history->pushHistoryState("effect", "effect");
+
+    //! [THEN] A state is pushed
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount + 1);
+}
+
 TEST_F(Au3ClipsInteractionTests, WhileATrackIsRecordedIntoOnlyChangesToItsOtherClipsPushStates)
 {
     //! [GIVEN] A track with two clips, recorded into
