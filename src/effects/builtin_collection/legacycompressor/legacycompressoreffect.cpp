@@ -9,7 +9,7 @@ using namespace au::effects;
 
 EffectGroup LegacyCompressorEffect::GetGroup() const
 {
-    return EffectGroup::VolumeAndCompression;
+    return EffectGroup::Legacy;
 }
 
 bool operator==(const LegacyCompressorSettings& a, const LegacyCompressorSettings& b)
