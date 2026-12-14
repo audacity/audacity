@@ -47,7 +47,7 @@ Grid {
         }
     }
 
-    property int navigationRow: -1
+    property int navigationRow: 0
     property int navigationColumnStart: 0
 
     property real sampleSize: 20
