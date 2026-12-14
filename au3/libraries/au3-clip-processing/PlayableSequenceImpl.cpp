@@ -23,6 +23,11 @@ float PlayableSequenceImpl::GetChannelVolume(int channel) const
     return mSequence.GetChannelVolume(channel);
 }
 
+float PlayableSequenceImpl::GetVolume() const
+{
+    return mSequence.GetVolume();
+}
+
 const ChannelGroup* PlayableSequenceImpl::FindChannelGroup() const
 {
     return mSequence.FindChannelGroup();

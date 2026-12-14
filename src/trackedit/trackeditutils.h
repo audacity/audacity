@@ -10,7 +10,7 @@
 #include "trackedit/itrackeditproject.h"
 
 namespace au::trackedit::utils {
-bool hasStereoTrack(const TrackList& tracks);
+bool hasStereoOrPannedTrack(const TrackList& tracks);
 
 TrackIdList itemTrackIds(const ItemKeys& items);
 

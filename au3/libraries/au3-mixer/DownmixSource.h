@@ -30,8 +30,8 @@ public:
     virtual AudioGraph::Source& GetDownstream() const = 0;
     //! Number of output channels of the underlying Source
     virtual size_t NChannels() const = 0;
-    //! Gain multiplier that should be applied to the channel
-    virtual float GetChannelGain(size_t channel) const = 0;
+    //! Volume for `sourceChannel` mixed into `outChannel` of `numOutChannels`
+    virtual float GetChannelVolume(size_t numOutChannels, size_t sourceChannel, size_t outChannel) const = 0;
     //! For the given `iChannel` fills the channelFlags array, that describes
     //! to which output it should go.
     virtual void FindChannelFlags(unsigned char* channelFlags, size_t numChannels, size_t iChannel) = 0;
@@ -56,7 +56,7 @@ public:
 
     AudioGraph::Source& GetDownstream() const override;
     size_t NChannels() const override;
-    float GetChannelGain(size_t channel) const override;
+    float GetChannelVolume(size_t numOutChannels, size_t sourceChannel, size_t outChannel) const override;
     void FindChannelFlags(unsigned char* channelFlags, size_t numChannels, size_t iChannel) override;
     bool CanMakeMono() const override;
 };
@@ -73,7 +73,7 @@ public:
 
     AudioGraph::Source& GetDownstream() const override;
     size_t NChannels() const override;
-    float GetChannelGain(size_t channel) const override;
+    float GetChannelVolume(size_t numOutChannels, size_t sourceChannel, size_t outChannel) const override;
     void FindChannelFlags(unsigned char* channelFlags, size_t numChannels, size_t iChannel) override;
     bool CanMakeMono() const override;
 };

@@ -34,6 +34,9 @@ public:
     //! may change asynchronously
     virtual float GetChannelVolume(int channel) const = 0;
 
+    //! Gain factor without pan, may change asynchronously
+    virtual float GetVolume() const = 0;
+
     //! Retrieve samples from a sequence in floating-point format, regardless of
     //! the storage format
     /*!
