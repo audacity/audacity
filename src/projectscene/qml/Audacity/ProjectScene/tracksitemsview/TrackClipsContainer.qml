@@ -410,7 +410,7 @@ TrackItemsContainer {
                         //! NOTE A clip too narrow for a border is drawn by the view of the track also when it has
                         //! a ClipItem, so that it looks the same in both cases: the ClipItem only takes the input.
                         //! Its ClipItem shows while it has the keyboard focus, as the focus border is a part of it.
-                        opacity: root.lightViewPossible && itemData.width < 5 && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
+                        opacity: root.lightViewPossible && itemData.width < 5 && !itemData.isBeingRecorded && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
 
                         readonly property bool clipSelected: itemData.selected
                         onClipSelectedChanged: clipsView.scheduleUpdate()
