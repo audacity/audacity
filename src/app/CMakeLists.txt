@@ -280,6 +280,15 @@ if (OS_IS_MAC)
         SKIP_PRECOMPILE_HEADERS ON
     )
 
+    if (TARGET museupdater)
+        set_property(TARGET audacity APPEND PROPERTY LINK_DEPENDS "$<TARGET_FILE:museupdater>")
+        add_custom_command(TARGET audacity POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:museupdater>" "$<TARGET_FILE_DIR:audacity>/museupdater"
+            COMMAND codesign --force --sign - "$<TARGET_FILE_DIR:audacity>/museupdater"
+            VERBATIM
+        )
+    endif()
+
     add_custom_command(TARGET audacity POST_BUILD
         COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:audacity>"
         VERBATIM
