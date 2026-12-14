@@ -1016,7 +1016,9 @@ bool TrackeditOperationController::makeStereoTrack(const TrackId left, const Tra
 bool TrackeditOperationController::resampleTracks(const TrackIdList& tracksIds, int rate)
 {
     if (tracksInteraction()->resampleTracks(tracksIds, rate)) {
-        projectHistory()->pushHistoryState(muse::trc("trackedit", "Resampled audio track(s)"), muse::trc("trackedit", "Resample track"));
+        const int count = static_cast<int>(tracksIds.size());
+        projectHistory()->pushHistoryState(muse::qtrc("trackedit", "Resampled audio track(s)", nullptr, count).toStdString(),
+                                           muse::trc("trackedit", "Resample track"));
         return true;
     }
     return false;
@@ -1042,11 +1044,11 @@ muse::RetVal<TrackId> TrackeditOperationController::mixAndRender(const TrackIdLi
                                            muse::trc("trackedit", "Render"));
     } else {
         const bool stereo = track && track->type == TrackType::Stereo;
+        const int count = static_cast<int>(tracksIds.size());
         const QString longDescription = stereo
-                                        ? muse::qtrc("trackedit", "Mixed and rendered %1 tracks into one new stereo track")
-                                        : muse::qtrc("trackedit", "Mixed and rendered %1 tracks into one new mono track");
-        projectHistory()->pushHistoryState(longDescription.arg(static_cast<int>(tracksIds.size())).toStdString(),
-                                           muse::trc("trackedit", "Mix and render"));
+                                        ? muse::qtrc("trackedit", "Mixed and rendered %n tracks into one new stereo track", nullptr, count)
+                                        : muse::qtrc("trackedit", "Mixed and rendered %n tracks into one new mono track", nullptr, count);
+        projectHistory()->pushHistoryState(longDescription.toStdString(), muse::trc("trackedit", "Mix and render"));
     }
 
     return mix;
