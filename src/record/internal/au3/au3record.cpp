@@ -721,15 +721,16 @@ void Au3Record::cancelRecording()
 {
     Au3Project& project = projectRef();
     auto& pendingTracks = PendingTracks::Get(project);
-    for (const trackedit::ClipKey& clipKey : m_recordingClipKeys) {
-        if (Au3WaveTrack* track = recordedTrack(clipKey)) {
-            track->SetRecordingClip(nullptr);
-            if (pendingTracks.IsRecordedInto(*track)) {
-                if (const auto clip = DomAccessor::findWaveClip(track, clipKey.itemId)) {
-                    track->RemoveInterval(clip);
-                }
-            }
+    // Not by `m_recordingClipKeys`: a failed start notifies the end of the recording, which clears them
+    for (const trackedit::TrackId& trackId : m_recordingTrackIds) {
+        Au3WaveTrack* track = DomAccessor::findWaveTrack(project, ::TrackId(trackId));
+        if (!track) {
+            continue;
         }
+        if (const auto clip = track->GetRecordingClip(); clip && pendingTracks.IsRecordedInto(*track)) {
+            track->RemoveInterval(clip);
+        }
+        track->SetRecordingClip(nullptr);
     }
     std::vector<trackedit::Track> added;
     std::vector<trackedit::Track> changed;
