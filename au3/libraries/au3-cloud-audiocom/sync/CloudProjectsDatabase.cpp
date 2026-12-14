@@ -569,31 +569,6 @@ void CloudProjectsDatabase::RemovePendingCloudProject(std::string_view localPath
     statement->Prepare(localPath).Run();
 }
 
-bool CloudProjectsDatabase::IsProjectBlockLocked(
-    std::string_view projectId, int64_t blockId) const
-{
-    auto connection = GetConnection();
-
-    if (!connection) {
-        return false;
-    }
-
-    auto statement = connection->CreateStatement(
-        "SELECT 1 FROM pending_project_blocks WHERE project_id = ? AND block_id = ? LIMIT 1");
-
-    if (!statement) {
-        return false;
-    }
-
-    auto result = statement->Prepare(projectId, blockId).Run();
-
-    for (auto row : result) {
-        return true;
-    }
-
-    return false;
-}
-
 void CloudProjectsDatabase::AddPendingSnapshot(
     const PendingSnapshotData& snapshotData)
 {
