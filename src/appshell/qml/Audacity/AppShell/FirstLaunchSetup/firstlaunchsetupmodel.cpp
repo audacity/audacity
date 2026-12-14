@@ -52,7 +52,10 @@ void FirstLaunchSetupModel::load()
     }
 
     if (au3CloudService()->enabled()) {
+        m_signInPageIndex = m_pages.size();
         m_pages.append(Page { SIGNIN_AUDIO_COM_PAGE, "audacity://project", { { "isCreateAccountMode", true } } });
+
+        m_usageInfoPageIndex = m_pages.size();
         m_pages.append(Page { APP_UPDATES_AND_USAGE_INFO_PAGE, "audacity://project" });
     }
 
@@ -133,11 +136,19 @@ QString FirstLaunchSetupModel::nextButtonText() const
         return "";
     }
 
-    if (m_pages.at(m_currentPageIndex).m_url.contains(SIGNIN_AUDIO_COM_PAGE)) {
+    if (m_currentPageIndex == m_signInPageIndex) {
         return muse::qtrc("global", "Skip");
     }
 
-    return !canFinish() ? muse::qtrc("global", "Next") : muse::qtrc("appshell/gettingstarted", "Accept & continue");
+    if (m_currentPageIndex == m_usageInfoPageIndex) {
+        return muse::qtrc("appshell/gettingstarted", "Turn on");
+    }
+
+    if (canFinish()) {
+        return muse::qtrc("appshell/gettingstarted", "Accept & continue");
+    }
+
+    return muse::qtrc("global", "Next");
 }
 
 QString FirstLaunchSetupModel::formatPageProgress(int current, int total) const

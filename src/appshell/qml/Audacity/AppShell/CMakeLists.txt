@@ -87,6 +87,7 @@ qt_add_qml_module(appshell_qml
         PublishPage/PublishToolBar.qml
         shared/AccentColorsList.qml
         shared/ThemeSamplesList.qml
+        shared/UsageInfoDescription.qml
         shared/internal/ThemeSample.qml
         WelcomeDialog.qml
         WindowContent.qml

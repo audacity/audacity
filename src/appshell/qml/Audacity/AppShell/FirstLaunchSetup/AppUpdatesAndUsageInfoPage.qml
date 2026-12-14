@@ -11,7 +11,7 @@ import Audacity.AppShell
 Page {
     id: root
 
-    extraButtonTitle: prv.disableUUIDBtnText
+    extraButtonTitle: prv.dontTurnOnButtonText
     extraButtonAccent: false
 
     property string activeButtonTitle: ""
@@ -43,10 +43,7 @@ Page {
         readonly property string crashReportsBodyText2: qsTrc("appshell/gettingstarted", "You can turn this off anytime in %1.").arg(prv.preferencesLink)
         readonly property string usageInfoTitleText: qsTrc("appshell/gettingstarted", "Usage info")
         readonly property string privacyPolicyUrl: "https://www.audacityteam.org/legal/privacy-notice/"
-        readonly property string privacyPolicyLink: "<a href=\"%1\">%2</a>".arg(prv.privacyPolicyUrl).arg(qsTrc("appshell/gettingstarted", "privacy policy"))
-        readonly property string usageInfoBodyText1: qsTrc("appshell/gettingstarted", "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This ID does not contain any personally identifiable information. Want to know more? Check out our %1.").arg(prv.privacyPolicyLink)
-        readonly property string usageInfoBodyText2: qsTrc("appshell/gettingstarted", "You can disable this anytime in %1.").arg(prv.preferencesLink)
-        readonly property string disableUUIDBtnText: qsTrc("appshell/gettingstarted", "Disable UUID")
+        readonly property string dontTurnOnButtonText: qsTrc("appshell/gettingstarted", "Don't turn on")
     }
 
     AppUpdateUsageInfoPageModel {
@@ -92,153 +89,130 @@ Page {
         }
     }
 
-    Column {
-        id: content
-
+    StyledFlickable {
         anchors.fill: parent
-        anchors.margins: prv.contentMargins
-        spacing: prv.columnSpacing
+        contentHeight: sections.implicitHeight + 2 * prv.contentMargins
 
         Column {
-            id: updatesColumn
+            id: sections
 
-            width: parent.width
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: prv.contentMargins
+            spacing: prv.columnSpacing
 
-            spacing: prv.titleTextSpacing
+            Column {
+                id: updatesColumn
 
-            StyledTextLabel {
-                text: prv.updatesTitleText
-                font: ui.theme.largeBodyBoldFont
+                width: parent.width
+
+                spacing: prv.titleTextSpacing
+
+                StyledTextLabel {
+                    text: prv.updatesTitleText
+                    font: ui.theme.largeBodyBoldFont
+                }
+
+                Column {
+                    width: parent.width
+                    spacing: prv.contentTextSpacing
+
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.Wrap
+
+                        text: prv.updatesBodyText1
+                    }
+
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.Wrap
+
+                        color: ui.theme.fontPrimaryColor
+                        linkColor: ui.theme.linkColor
+                        font: ui.theme.bodyFont
+
+                        text: prv.updatesBodyText2
+
+                        onLinkActivated: function (link) {
+                            api.launcher.open(prv.preferencesUrl)
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.NoButton
+                            cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        }
+                    }
+                }
             }
 
             Column {
+                id: crashReportsColumn
+
                 width: parent.width
-                spacing: prv.contentTextSpacing
+
+                spacing: prv.titleTextSpacing
 
                 StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
-
-                    text: prv.updatesBodyText1
+                    text: prv.crashReportsTitleText
+                    font: ui.theme.largeBodyBoldFont
                 }
 
-                Text {
+                Column {
                     width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
+                    spacing: prv.contentTextSpacing
 
-                    color: ui.theme.fontPrimaryColor
-                    linkColor: ui.theme.linkColor
-                    font: ui.theme.bodyFont
+                    StyledTextLabel {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.Wrap
 
-                    text: prv.updatesBodyText2
-
-                    onLinkActivated: function (link) {
-                        api.launcher.open(prv.preferencesUrl)
+                        text: prv.crashReportsBodyText1
                     }
 
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.NoButton
-                        cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.Wrap
+
+                        color: ui.theme.fontPrimaryColor
+                        linkColor: ui.theme.linkColor
+                        font: ui.theme.bodyFont
+
+                        text: prv.crashReportsBodyText2
+
+                        onLinkActivated: function (link) {
+                            api.launcher.open(prv.preferencesUrl)
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.NoButton
+                            cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        }
                     }
                 }
-            }
-        }
-
-        Column {
-            id: crashReportsColumn
-
-            width: parent.width
-
-            spacing: prv.titleTextSpacing
-
-            StyledTextLabel {
-                text: prv.crashReportsTitleText
-                font: ui.theme.largeBodyBoldFont
             }
 
             Column {
+                id: usageInfoColumn
+
                 width: parent.width
-                spacing: prv.contentTextSpacing
+
+                spacing: prv.titleTextSpacing
 
                 StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
-
-                    text: prv.crashReportsBodyText1
+                    text: prv.usageInfoTitleText
+                    font: ui.theme.largeBodyBoldFont
                 }
 
-                Text {
+                UsageInfoDescription {
                     width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
-
-                    color: ui.theme.fontPrimaryColor
-                    linkColor: ui.theme.linkColor
-                    font: ui.theme.bodyFont
-
-                    text: prv.crashReportsBodyText2
-
-                    onLinkActivated: function (link) {
-                        api.launcher.open(prv.preferencesUrl)
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.NoButton
-                        cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    }
-                }
-            }
-        }
-
-        Column {
-            id: usageInfoColumn
-
-            width: parent.width
-
-            spacing: prv.titleTextSpacing
-
-            StyledTextLabel {
-                text: prv.usageInfoTitleText
-                font: ui.theme.largeBodyBoldFont
-            }
-
-            Column {
-                width: parent.width
-                spacing: prv.contentTextSpacing
-
-                StyledTextLabel {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
-
-                    text: prv.usageInfoBodyText1
-                }
-
-                Text {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignLeft
-                    wrapMode: Text.Wrap
-
-                    color: ui.theme.fontPrimaryColor
-                    linkColor: ui.theme.linkColor
-                    font: ui.theme.bodyFont
-
-                    text: prv.usageInfoBodyText2
-
-                    onLinkActivated: function (link) {
-                        api.launcher.open(prv.preferencesUrl)
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.NoButton
-                        cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    }
+                    privacyPolicyUrl: prv.privacyPolicyUrl
                 }
             }
         }

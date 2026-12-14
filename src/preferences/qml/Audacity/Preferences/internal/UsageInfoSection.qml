@@ -6,6 +6,7 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents
 
+import Audacity.AppShell
 import Audacity.UiComponents 1.0
 
 BaseSection {
@@ -33,13 +34,8 @@ BaseSection {
         }
     }
 
-    StyledTextLabel {
+    UsageInfoDescription {
         width: parent.width
-
-        text: qsTrc("appshell/preferences", "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This ID does not contain any personally identifiable information. Want to know more? Check out our <a href=\"%1\">privacy policy</a>.").arg(root.privacyPolicyUrl).replace("\n", "<br>")
-
-        horizontalAlignment: Qt.AlignLeft
-        wrapMode: Text.WordWrap
-        maximumLineCount: 3
+        privacyPolicyUrl: root.privacyPolicyUrl
     }
 }
