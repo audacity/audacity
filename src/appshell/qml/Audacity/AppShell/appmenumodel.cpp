@@ -493,7 +493,7 @@ muse::uicomponents::MenuItem* AppMenuModel::makeDiagnosticMenu()
         items << makeMenu(TranslatableString("appshell-menu-diagnostics", "A&ctions"), actionsItems, "menu-actions")
               << makeMenu(TranslatableString("appshell-menu-diagnostics", "&Accessibility"), accessibilityItems, "menu-accessibility")
               << makeMenu(TranslatableString("appshell-menu-diagnostics", "E&xtensions"), extensionsItems, "menu-extensions")
-              << makeMenu(TranslatableString("appshell-menu-diagnostics", "Test&flow"), testflowItems, "menu-testflow");
+              << makeMenu(TranslatableString::untranslatable("Test&flow"), testflowItems, "menu-testflow");
         //! TODO AU4
         // << makeMenuItem("multiwindows-dev-show-info");
     }
