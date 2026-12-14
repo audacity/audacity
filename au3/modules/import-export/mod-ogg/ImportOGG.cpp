@@ -74,7 +74,8 @@ private:
 };
 
 static const auto exts = {
-    wxT("ogg")
+    wxT("ogg"),
+    wxT("mogg")
 };
 
 OggImportPlugin::OggImportPlugin()
