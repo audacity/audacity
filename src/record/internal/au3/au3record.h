@@ -71,13 +71,6 @@ public:
     muse::async::Notification recordingFinished() const override;
 
 private:
-    struct RecordData {
-        //! The clip recorded into, in the pending copy of an existing track, or in a new track
-        trackedit::ClipKey clipKey;
-        //! With a lead-in time, the clip is shown and the track split only once capture starts
-        bool deferredClipCreation = false;
-    };
-
     au3::Au3Project& projectRef() const;
 
     bool canStopTransport() const;
@@ -95,14 +88,12 @@ private:
 
     void notifyAboutRecordClipsChanged();
 
-    void rebuildRecordingClipKeys();
-    au3::Au3WaveTrack* recordedTrack(const RecordData& recordEntry) const;
+    au3::Au3WaveTrack* recordedTrack(const trackedit::ClipKey& clipKey) const;
     void updateRecordingClips();
 
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 
     IAudioInputPtr m_audioInput;
-    std::vector<RecordData> m_recordData;
     std::vector<trackedit::ClipKey> m_recordingClipKeys;
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 
