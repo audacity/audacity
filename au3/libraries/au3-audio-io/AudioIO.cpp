@@ -1023,7 +1023,7 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
 
     mNumFramesThroughCallback = 0;
 
-    mSeekPending.store(false, std::memory_order_relaxed);
+    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     mLastRecordingOffset = 0;
     mCaptureSequences = sequences.captureSequences;
     mPlaybackSequences = sequences.playbackSequences;
@@ -1589,7 +1589,7 @@ void AudioIO::StopTransport()
         return;
     }
 
-    mSeekPending.store(false, std::memory_order_relaxed);
+    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     StopMeters();
     ResetMeters();
 
@@ -1815,8 +1815,7 @@ void AudioIO::StopTransport()
 
 void AudioIO::SeekTo(double time)
 {
-    mSeekTarget.store(time, std::memory_order_relaxed);
-    mSeekPending.store(true, std::memory_order_release);
+    mSeekTime.store(time, std::memory_order_release);
 }
 
 void AudioIO::SetPaused(bool state, bool publish)
@@ -2789,11 +2788,12 @@ bool AudioIoCallback::FillOutputBuffers(
         return false;
     }
 
-    if (mSeekPending.load(std::memory_order_acquire)) {
+    if (double seekTime = mSeekTime.load(std::memory_order_acquire); !std::isnan(seekTime)) {
         if (!mPlaybackSchedule.GetPolicy().AllowSeek(mPlaybackSchedule)) {
-            mSeekPending.store(false, std::memory_order_relaxed);
+            // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
+            mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_relaxed);
         } else {
-            mCallbackReturn = CallbackDoSeek();
+            mCallbackReturn = CallbackDoSeek(seekTime);
             return true;
         }
     }
@@ -3505,7 +3505,7 @@ int AudioIoCallback::AudioCallback(
     return mCallbackReturn;
 }
 
-int AudioIoCallback::CallbackDoSeek()
+int AudioIoCallback::CallbackDoSeek(double seekTime)
 {
     const int token = mStreamToken;
     wxMutexLocker locker(mSuspendAudioThread);
@@ -3537,7 +3537,7 @@ int AudioIoCallback::CallbackDoSeek()
 
     // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
     // the sequence time now, as the main thread may have advanced it since SeekTo()
-    const double offset = mSeekTarget.load(std::memory_order_relaxed) - mPlaybackSchedule.GetSequenceTime();
+    const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
     const auto time
         =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
 
@@ -3565,8 +3565,8 @@ int AudioIoCallback::CallbackDoSeek()
 
     mPlaybackSchedule.mTimeQueue.Prime(time);
 
-    // The main thread may read the new position from now on
-    mSeekPending.store(false, std::memory_order_release);
+    // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
+    mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_release);
 
     // Reload the ring buffers
     ProcessOnceAndWait();

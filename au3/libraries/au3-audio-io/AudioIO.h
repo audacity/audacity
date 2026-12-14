@@ -28,6 +28,8 @@
 #include <utility>
 #include <array>
 #include <span>
+#include <cmath>
+#include <limits>
 #include <wx/atomic.h> // member variable
 #include <wx/thread.h>
 
@@ -185,7 +187,7 @@ public:
     long long NumFramesThroughCallback() const { return mNumFramesThroughCallback; }
 
     // Part of the callback
-    int CallbackDoSeek();
+    int CallbackDoSeek(double target);
 
     // Part of the callback
     void CallbackCheckCompletion(
@@ -210,7 +212,7 @@ public:
     void UpdateTimePosition(
         unsigned long framesPerBuffer);
     //! Whether a SeekTo() has been requested that the audio callback has not applied yet
-    bool IsSeekPending() const { return mSeekPending.load(std::memory_order_acquire); }
+    bool IsSeekPending() const { return !std::isnan(mSeekTime.load(std::memory_order_acquire)); }
     void DoPlaythrough(
         constSamplePtr inputBuffer, float* outputBuffer, unsigned long framesPerBuffer, float* outputMeterFloats);
     void SendVuInputMeterData(const float* inputSamples, unsigned long framesPerBuffer, const TimePoint& dacTime);
@@ -289,9 +291,10 @@ public:
     /*! Read by a worker thread but unchanging during playback */
     bool mbMicroFades;
 
-    //! Seek requested by the main thread (SeekTo), applied by the audio callback (CallbackDoSeek)
-    std::atomic<double> mSeekTarget{ 0.0 };
-    std::atomic<bool> mSeekPending{ false };
+    //! Absolute seek target requested by the main thread (SeekTo), applied by the audio callback
+    //! (CallbackDoSeek); NoSeek when none is pending. Cleared only once the seek has been applied.
+    static constexpr double NoSeek = std::numeric_limits<double>::quiet_NaN();
+    std::atomic<double> mSeekTime{ NoSeek };
     PlaybackPolicy::Duration mPlaybackRingBufferSecs;
     double mCaptureRingBufferSecs;
 
