@@ -2843,6 +2843,35 @@ void WaveTrack::WriteXML(XMLWriter& xmlFile) const
     }
 }
 
+namespace {
+std::optional<std::vector<std::shared_ptr<WaveClip> > > WithRoomForRecording(const WaveClip& clip, const WaveClip& recordingClip,
+                                                                             const SampleBlockFactoryPtr& factory)
+{
+    const double begin = recordingClip.GetPlayStartTime();
+    // `GetSequenceEndTime` rather than `GetPlayEndTime` because we only want to account for the audio that was flushed.
+    const double end = recordingClip.GetSequenceEndTime();
+    if (end <= begin || end <= clip.GetPlayStartTime() || begin >= clip.GetPlayEndTime()) {
+        return std::nullopt;
+    }
+    constexpr auto copyGroupId = true;
+    constexpr auto backup = true;
+    std::vector<std::shared_ptr<WaveClip> > result;
+    if (begin > clip.GetPlayStartTime()) {
+        const auto left = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        left->TrimRightTo(begin);
+        left->OnSplit(ClipSide::Right);
+        result.push_back(left);
+    }
+    if (end < clip.GetPlayEndTime()) {
+        const auto right = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        right->TrimLeftTo(end);
+        right->OnSplit(ClipSide::Left);
+        result.push_back(right);
+    }
+    return result;
+}
+}
+
 void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
                             size_t iChannel, size_t nChannels)
 // may throw
@@ -2902,9 +2931,23 @@ void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
     }
 
     const auto recordingClip = track.mRecordingClip.lock();
+    // The history must be free of pending, recording clips.
+    const bool forHistoryPushTest = xmlFile.WritesFor<HistoryPushTest>();
     for (const auto& clip : channel.Intervals()) {
-        if (&clip->GetClip() == recordingClip.get() && xmlFile.WritesFor<HistoryPushTest>()) {
+        if (recordingClip && &clip->GetClip() == recordingClip.get()) {
+            if (!forHistoryPushTest) {
+                // The recording clip is always written as-is. It's the other clips that need to make room.
+                clip->WriteXML(xmlFile);
+            }
             continue;
+        }
+        if (recordingClip && !forHistoryPushTest) {
+            if (const auto pieces = WithRoomForRecording(clip->GetClip(), *recordingClip, track.mpFactory)) {
+                for (const auto& piece : *pieces) {
+                    piece->WriteXML(iChannel, xmlFile);
+                }
+                continue;
+            }
         }
         clip->WriteXML(xmlFile);
     }

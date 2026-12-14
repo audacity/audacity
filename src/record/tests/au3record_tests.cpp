@@ -3,6 +3,8 @@
  */
 #include <algorithm>
 #include <cfloat>
+#include <map>
+#include <regex>
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -35,16 +37,21 @@
 #include "au3-track/PendingTracks.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
+#include "au3-xml/XMLWriter.h"
 #include "au3-clip-processing/ClipFades.h"
 
 using ::testing::_;
 using ::testing::DoAll;
+using ::testing::DoubleNear;
+using ::testing::ElementsAre;
 using ::testing::InSequence;
 using ::testing::Invoke;
 using ::testing::NiceMock;
+using ::testing::Pair;
 using ::testing::Return;
 using ::testing::SaveArg;
 using ::testing::Truly;
+using ::testing::UnorderedElementsAre;
 
 using namespace au::au3;
 
@@ -898,6 +905,61 @@ TEST_F(Au3RecordTests, RecordingWithinAClipGoesIntoTheRecordedClipOnly)
     ASSERT_TRUE(overlapped);
     EXPECT_DOUBLE_EQ(overlapped->GetPlayStartTime(), 0.0);
     EXPECT_DOUBLE_EQ(overlapped->GetPlayEndTime(), clipDuration);
+}
+
+TEST_F(Au3RecordTests, WhatIsSavedDuringARecordingHasTheClipItOverlapsAsTheRecordingWillLeaveIt)
+{
+    //! [GIVEN] A selected track with a clip and another clip after it, and the playhead within the first clip
+    constexpr double clipDuration = 2.0;
+    constexpr double recordingStart = 1.0;
+    constexpr double recordingDuration = 0.5;
+    Au3WaveTrack* const track = addSelectedMonoTrack();
+    const auto clip = track->CreateClip(0.0, "clip");
+    const std::vector<float> samples(static_cast<size_t>(clipDuration * TEST_SAMPLE_RATE), 0.0f);
+    constSamplePtr buffer = reinterpret_cast<constSamplePtr>(samples.data());
+    clip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    clip->Flush();
+    track->InsertInterval(clip, true /*newClip=*/);
+    constexpr double otherClipStart = clipDuration + 1.0;
+    const auto otherClip = track->CreateClip(otherClipStart, "other clip");
+    otherClip->Append(&buffer, sampleFormat::floatSample, samples.size(), 1, sampleFormat::floatSample);
+    otherClip->Flush();
+    track->InsertInterval(otherClip, true /*newClip=*/);
+    ON_CALL(*m_playbackState, playbackPosition()).WillByDefault(Return(muse::secs_t(recordingStart)));
+
+    //! [WHEN] Recording starts, the engine appends and flushes half a second, appends a tenth more, and the track is saved
+    ASSERT_TRUE(m_record->start());
+    track->Append(0 /*channel=*/, buffer, sampleFormat::floatSample, static_cast<size_t>(TEST_SAMPLE_RATE * recordingDuration));
+    track->Flush();
+    constexpr auto tenthOfSecondOfSamples = static_cast<size_t>(TEST_SAMPLE_RATE / 10);
+    track->Append(0 /*channel=*/, buffer, sampleFormat::floatSample, tenthOfSecondOfSamples);
+    XMLStringWriter xml;
+    track->WriteXML(xml);
+
+    //! [THEN] It has the first clip split around what the recorded clip flushed, as when the recording stops, the other
+    //! clip as it is, and the recorded clip
+    const auto keys = m_record->recordingClipKeys();
+    ASSERT_EQ(keys.size(), 1u);
+    const auto recordedClip = DomAccessor::findWaveClip(track, keys.front().itemId);
+    ASSERT_TRUE(recordedClip);
+    const std::string written = xml.ToStdString();
+    const std::regex attributes("<waveclip [^>]*trimLeft=\"([^\"]*)\" trimRight=\"([^\"]*)\"[^>]* name=\"([^\"]*)\"");
+    std::map<std::string, std::vector<std::pair<double, double> > > trimsByName;
+    for (auto it = std::sregex_iterator(written.begin(), written.end(), attributes); it != std::sregex_iterator(); ++it) {
+        trimsByName[(*it)[3]].emplace_back(std::stod((*it)[1]), std::stod((*it)[2]));
+    }
+    const auto trims = [](double left, double right) {
+        return Pair(DoubleNear(left, 1e-6), DoubleNear(right, 1e-6));
+    };
+    ASSERT_EQ(trimsByName.size(), 3u);
+    EXPECT_THAT(trimsByName["clip"], UnorderedElementsAre(trims(0.0, clipDuration - recordingStart),
+                                                          trims(recordingStart + recordingDuration, 0.0)));
+    EXPECT_THAT(trimsByName["other clip"], ElementsAre(trims(0.0, 0.0)));
+    EXPECT_THAT(trimsByName[recordedClip->GetName().ToStdString()], ElementsAre(trims(0.0, 0.0)));
+
+    //! [THEN] The clip itself is as it was
+    EXPECT_DOUBLE_EQ(clip->GetPlayStartTime(), 0.0);
+    EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), clipDuration);
 }
 
 TEST_F(Au3RecordTests, ATrackRecordedIntoStaysInTheUndoStateTakenDuringTheRecording)
