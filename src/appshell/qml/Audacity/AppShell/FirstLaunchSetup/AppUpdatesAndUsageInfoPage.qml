@@ -2,7 +2,6 @@
  * Audacity: A Digital Audio Editor
  */
 import QtQuick 2.15
-import QtQuick.Layouts 1.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents
@@ -29,20 +28,32 @@ Page {
         id: prv
 
         readonly property int columnSpacing: 24
-        readonly property int titleTextSpacing: 16
+        readonly property int titleTextSpacing: 8
         readonly property int contentMargins: 24
-        readonly property int contentTextSpacing: 16
+        readonly property int contentTextSpacing: 8
 
+        //: Link to the General page in Preferences in the Getting Started dialog.
         readonly property string preferencesLink: "<a href=\"preferences\">%1</a>".arg(qsTrc("appshell/gettingstarted", "Preferences > General"))
         readonly property string preferencesUrl: "audacity://preferences?currentPageId=general"
+
+        //: Heading for notifications about new versions of Audacity in the Getting Started dialog.
         readonly property string updatesTitleText: qsTrc("appshell/gettingstarted", "App updates")
+        //: This message describes an update notification inside Audacity in the Getting Started dialog.
         readonly property string updatesBodyText1: qsTrc("appshell/gettingstarted", "Audacity notifies you in-app when a new version is available to download.")
+        //: %1 links to Preferences > General. "This" refers to update notifications or crash reports in the Getting Started dialog.
         readonly property string updatesBodyText2: qsTrc("appshell/gettingstarted", "You can turn this off anytime in %1.").arg(prv.preferencesLink)
+
+        //: Heading for automatic crash reporting in the Getting Started dialog.
         readonly property string crashReportsTitleText: qsTrc("appshell/gettingstarted", "Crash reports")
+        //: This message explains why Audacity sends a report after a crash in the Getting Started dialog.
         readonly property string crashReportsBodyText1: qsTrc("appshell/gettingstarted", "Audacity automatically sends crash reports to help us improve product quality.")
+        //: %1 links to Preferences > General. "This" refers to update notifications or crash reports in the Getting Started dialog.
         readonly property string crashReportsBodyText2: qsTrc("appshell/gettingstarted", "You can turn this off anytime in %1.").arg(prv.preferencesLink)
+
+        //: Heading for the choice to share anonymous information about how often people use Audacity in the Getting Started dialog.
         readonly property string usageInfoTitleText: qsTrc("appshell/gettingstarted", "Usage info")
         readonly property string privacyPolicyUrl: "https://www.audacityteam.org/legal/privacy-notice/"
+        //: This button completes setup without sharing anonymous usage information in the Getting Started dialog.
         readonly property string dontTurnOnButtonText: qsTrc("appshell/gettingstarted", "Don't turn on")
     }
 
@@ -75,7 +86,7 @@ Page {
         visualItem: root
         role: MUAccessible.Button
 
-        //: %1 is the page title, %2 is the active button title (e.g. "Next" or "Done")
+        //: Screen readers announce the updates and usage information page. %1 is the active button label in the Getting Started dialog.
         name: qsTrc("appshell/gettingstarted", "UpdatesUsage. %1").arg(root.activeButtonTitle)
 
         function readInfo() {

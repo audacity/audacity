@@ -12,6 +12,7 @@ import Audacity.UiComponents 1.0
 BaseSection {
     id: root
 
+    //: Heading for anonymous usage information in Preferences > General.
     title: qsTrc("appshell/preferences", "Usage info")
 
     property alias sendAnonymousUsageInfo: sendUsageInfoCheckBox.checked
@@ -23,6 +24,7 @@ BaseSection {
         id: sendUsageInfoCheckBox
         width: parent.width
 
+        //: This checkbox controls whether Audacity sends anonymous usage information.
         text: qsTrc("appshell/preferences", "Send anonymous usage info")
 
         navigation.name: "SendUsageInfoCheckBox"

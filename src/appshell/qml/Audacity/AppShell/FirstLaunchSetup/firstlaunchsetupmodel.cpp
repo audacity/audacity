@@ -122,11 +122,13 @@ void FirstLaunchSetupModel::setCurrentPageIndex(int index)
 
 QString FirstLaunchSetupModel::dialogTitle() const
 {
+    //: Title of the setup dialog that opens when Audacity starts for the first time.
     return muse::qtrc("appshell/gettingstarted", "Getting started");
 }
 
 QString FirstLaunchSetupModel::backButtonText() const
 {
+    //: This button returns to the previous setup page.
     return muse::qtrc("global", "Back");
 }
 
@@ -137,23 +139,27 @@ QString FirstLaunchSetupModel::nextButtonText() const
     }
 
     if (m_currentPageIndex == m_signInPageIndex) {
+        //: This button continues setup without signing in to audio.com.
         return muse::qtrc("global", "Skip");
     }
 
     if (m_currentPageIndex == m_usageInfoPageIndex) {
+        //: This button enables sharing of anonymous usage information and completes setup.
         return muse::qtrc("appshell/gettingstarted", "Turn on");
     }
 
     if (canFinish()) {
+        //: This button accepts the selected settings and completes setup.
         return muse::qtrc("appshell/gettingstarted", "Accept & continue");
     }
 
+    //: This button opens the next setup page.
     return muse::qtrc("global", "Next");
 }
 
 QString FirstLaunchSetupModel::formatPageProgress(int current, int total) const
 {
-    //: %1 is the current page number, %2 is the total number of pages
+    //: %1 is the current setup page number. %2 is the total number of setup pages.
     return muse::qtrc("appshell/gettingstarted", "%1 of %2").arg(current).arg(total);
 }
 
