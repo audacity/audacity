@@ -757,7 +757,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="165"/>
         <source>Choosing “Yes” permanently deletes the selected projects immediately.</source>
-        <translation>&quot;はい&quot;を選択すると、選択したプロジェクトはただちに完全に削除されます。</translation>
+        <translation>“はい”を選択すると、選択したプロジェクトはただちに完全に削除されます。</translation>
     </message>
 </context>
 <context>
@@ -2318,12 +2318,12 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="210"/>
         <source>The plugin “%1” does not support the required block size</source>
-        <translation>プラグイン”%1”は指定されたブロックサイズに対応していません</translation>
+        <translation>プラグイン“%1”は指定されたブロックサイズに対応していません</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="316"/>
         <source>The plugin “%1” has crashed while processing audio</source>
-        <translation>プラグイン”%1”がオーディオ処理中にクラッシュしました</translation>
+        <translation>プラグイン“%1”がオーディオ処理中にクラッシュしました</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="482"/>
@@ -7278,7 +7278,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="85"/>
         <source>Reduces (ducks) the volume of one or more tracks whenever the volume of a specified “control” track reaches a particular level</source>
-        <translation>指定した”コントロール”トラックの音量が特定のレベルに達したときに、ほかのトラックの音量を自動的に下げます</translation>
+        <translation>指定した“コントロール”トラックの音量が特定のレベルに達したときに、ほかのトラックの音量を自動的に下げます</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="212"/>
@@ -7340,7 +7340,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp" line="58"/>
         <source>Reduces “dynamic range”, or differences between loud and quiet parts.</source>
-        <translation>”ダイナミックレンジ”または大音量と小音量の差を減らします。</translation>
+        <translation>“ダイナミックレンジ”または大音量と小音量の差を減らします。</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp" line="13"/>
@@ -7656,7 +7656,7 @@ frequency range for the effect to act on.</source>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="658"/>
         <source>error: File “%1” specified in header but not found in plug-in path.
 </source>
-        <translation>エラー: ヘッダで指定されているファイル”%1”が、プラグインのパス内に見つかりません。
+        <translation>エラー: ヘッダで指定されているファイル“%1”が、プラグインのパス内に見つかりません。
 </translation>
     </message>
     <message>
@@ -8830,7 +8830,7 @@ Right channel</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="209"/>
         <source>Plug-ins installed.~%(Use the Plug-in Manager to enable effects):</source>
-        <translation>プラグインをインストールしました。~%（”プラグインマネージャ”から有効にしてください）:</translation>
+        <translation>プラグインをインストールしました。~%（“プラグインマネージャ”から有効にしてください）:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="210"/>
@@ -9615,7 +9615,7 @@ Daulton</source>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="103"/>
         <source>Paulstretch is only for an extreme time-stretch or “stasis” effect</source>
-        <translation>Paulstretchは極端なタイムストレッチあるいは”停滞的”エフェクト用です</translation>
+        <translation>Paulstretchは極端なタイムストレッチあるいは“停滞的”エフェクト用です</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="187"/>
@@ -9845,7 +9845,7 @@ Please select an area to repair with some audio on at least one side (the more t
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="120"/>
         <source>Adds ambience or a “hall effect”</source>
-        <translation>アンビエンスまたは”ホール効果”を追加</translation>
+        <translation>アンビエンスまたは“ホール効果”を追加</translation>
     </message>
 </context>
 <context>
@@ -10398,7 +10398,7 @@ Please select an area to repair with some audio on at least one side (the more t
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="78"/>
         <source>Select a few seconds of isolated noise so Audacity knows what to filter out, then click Get noise profile.</source>
-        <translation>除去すべきノイズを判断するため、ノイズ部分を数秒分選択し、”ノイズプロファイルを取得”をクリックしてください。</translation>
+        <translation>除去すべきノイズを判断するため、ノイズ部分を数秒分選択し、“ノイズプロファイルを取得”をクリックしてください。</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="92"/>
@@ -11344,7 +11344,7 @@ Some codecs may only accept specific values (128k, 192k, 256k, etc.)
     <message>
         <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="728"/>
         <source>Could not export to “%1”: the destination folder could not be created. Check that the path is valid and that you have permission to write to it.</source>
-        <translation>”%1”に書き出すことができませんでした: 書き出し先のフォルダを作成することができませんでした。パスが正しいかや書き込み権限があるかを確認してください。</translation>
+        <translation>“%1”に書き出すことができませんでした: 書き出し先のフォルダを作成することができませんでした。パスが正しいかや書き込み権限があるかを確認してください。</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="777"/>
@@ -11496,7 +11496,7 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="73"/>
         <source>Another version of the extension “%1” is already installed (version %2). Do you want to replace it with version %3?</source>
-        <translation>拡張機能”%1”の別のバージョン（バージョン%2）がすでにインストールされています。バージョン%3に置き換えもよろしいですか?</translation>
+        <translation>拡張機能“%1”の別のバージョン（バージョン%2）がすでにインストールされています。バージョン%3に置き換えもよろしいですか?</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="77"/>
@@ -11511,12 +11511,12 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensionsactioncontroller.cpp" line="74"/>
         <source>The plugin “%1” is currently disabled. Do you want to enable it now?</source>
-        <translation>プラグイン”%1”は現在無効になっています。今すぐ有効にしますか?</translation>
+        <translation>プラグイン“%1”は現在無効になっています。今すぐ有効にしますか?</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensionsactioncontroller.cpp" line="75"/>
         <source>Alternatively, you can enable it at any time from Home &gt; Plugins.</source>
-        <translation>または、”ホーム &gt; プラグイン”からいつでも有効にすることができます。</translation>
+        <translation>または、“ホーム”＞“プラグイン”からいつでも有効にすることができます。</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensionsregister.cpp" line="101"/>
@@ -13641,7 +13641,7 @@ WAVやAIFFのような対応しているオーディオフォーマットに変�
 Without the optional FFmpeg library, Audacity cannot open this type of file.
 Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はAdvanced Audio Codingファイルです。
+        <translation>“%1”はAdvanced Audio Codingファイルです。
 オプションのFFmpegライブラリを使用しないと、Audacityはこの種類のファイルを開けません。
 または、WAVやAIFFのような対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -13665,7 +13665,7 @@ Audacityで録音するか、オーディオCDに焼いからCDトラックをWA
 Audacity cannot open this proprietary format. 
 You need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はRealPlayerメディアファイルです。
+        <translation>“%1”はRealPlayerメディアファイルです。
 Audacityはこの商用形式を開くことができません。
 WAVやAIFFのような対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -13676,7 +13676,7 @@ Audacity cannot open this type of file.
 Try converting it to an audio file such as WAV or AIFF and 
 then import it, or record it into Audacity.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はオーディオファイルではなく、メモ形式のファイルです。
+        <translation>“%1”はオーディオファイルではなく、メモ形式のファイルです。
 Audacityはこの種類のファイルを開くことはできません。
 WAVやAIFFのようなオーディオファイルに変換してから読み込むか、
 Audacityで録音してください。</translation>
@@ -13689,7 +13689,7 @@ If you think it might be an mp3 file, rename it to end with “.mp3”
 and try importing it again. Otherwise you need to convert it to a supported audio 
 format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はMusepackオーディオファイルです。
+        <translation>“%1”はMusepackオーディオファイルです。
 Audacityではこの種類のファイルを開くことはできません。
 mp3ファイルの可能性がある場合は、”.mp3”で終わるよう名称変更し、
 読み込み直してください。そうでない場合は、WAVやAIFFのような
@@ -13701,7 +13701,7 @@ mp3ファイルの可能性がある場合は、”.mp3”で終わるよう名�
 Audacity cannot open this type of file. 
 You need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”は Wavpackオーディオファイルです。
+        <translation>“%1”は Wavpackオーディオファイルです。
 Audacityはこのファイルタイプを開くことができません。
 WAVやAIFFのような対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -13711,7 +13711,7 @@ WAVやAIFFのような対応しているオーディオフォーマットに変�
 Audacity cannot currently open this type of file. 
 You need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はDolby Digitalオーディオファイルです。
+        <translation>“%1”はDolby Digitalオーディオファイルです。
 Audacityは現在このファイルタイプを開くことができません。
 WAVやAIFFのような対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -13721,7 +13721,7 @@ WAVやAIFFのような対応しているオーディオフォーマットに変�
 Audacity cannot currently open this type of file. 
 You need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はOgg Speexオーディオファイルです。
+        <translation>“%1”はOgg Speexオーディオファイルです。
 Audacityは現在このファイルタイプを開くことができません。
 WAVやAIFFのような対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -13731,14 +13731,14 @@ WAVやAIFFのような対応しているオーディオフォーマットに変�
 Audacity cannot currently open this type of file. 
 You need to extract the audio to a supported format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>”%1”はビデオファイルです。
+        <translation>“%1”はビデオファイルです。
 Audacityは現在このファイルタイプを開くことができません。
 WAVやAIFFのような対応しているフォーマットでオーディオを取り出す必要があります。</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="795"/>
         <source>File “%1” not found.</source>
-        <translation>”%1”ファイルが見つかりません。</translation>
+        <translation>“%1”ファイルが見つかりません。</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="810"/>
@@ -13746,7 +13746,7 @@ WAVやAIFFのような対応しているフォーマットでオーディオを�
 
 %2For uncompressed files, also try File &gt; Import &gt; Raw Data.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>Audacityはファイル”%1”の形式を認識できませんでした。
+        <translation>Audacityはファイル“%1”の形式を認識できませんでした。
 
 %2圧縮されていないファイルの場合は、
 ”ファイル &gt; 読み込む &gt; Rawデータ”も試してください。</translation>
@@ -13764,7 +13764,7 @@ Importers supposedly supporting such files are:
 %2,
 but none of them understood this file format.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>Audacityはファイル”%1”の形式を認識しました。
+        <translation>Audacityはファイル“%1”の形式を認識しました。
 このファイルタイプに対応していると思われる読み込み用アプリは
 %2ですが、
 いずれもこのファイルフォーマットを認識できませんでした。</translation>
@@ -14035,7 +14035,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="699"/>
         <source>FFmpeg : ERROR - Can’t determine format description for file “%1”.</source>
         <extracomment>%1 is the file path</extracomment>
-        <translation>FFmpeg : エラー - ファイル”%1”のフォーマットを特定することができません。</translation>
+        <translation>FFmpeg : エラー - ファイル“%1”のフォーマットを特定することができません。</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="707"/>
@@ -14046,7 +14046,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="718"/>
         <source>FFmpeg : ERROR - Can’t add audio stream to output file “%1”.</source>
         <extracomment>%1 is the file path</extracomment>
-        <translation>FFmpeg : エラー - 出力ファイル”%1”にオーディオストリームを追加できません。</translation>
+        <translation>FFmpeg : エラー - 出力ファイル“%1”にオーディオストリームを追加できません。</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="745"/>
@@ -14058,7 +14058,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="780"/>
         <source>FFmpeg : ERROR - Can’t write headers to output file “%1”. Error code is %2.</source>
         <extracomment>%1 is the file path, %2 is the error code</extracomment>
-        <translation>FFmpeg : エラー - 出力ファイル”%1”にヘッダを書き込むことができません。エラーコードは%2です。</translation>
+        <translation>FFmpeg : エラー - 出力ファイル“%1”にヘッダを書き込むことができません。エラーコードは%2です。</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1001"/>
@@ -14133,7 +14133,7 @@ Support for this codec is probably not compiled in.</source>
         <source>Properly configured FFmpeg is required to proceed.
 You can configure it at Preferences &gt; General.</source>
         <translation>続行するにはFFmpegを正しく構成しておく必要があります。
-“設定 &gt; 一般”で構成を行うことができます。</translation>
+“設定”＞“一般”で構成を行うことができます。</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1418"/>
@@ -15400,7 +15400,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="107"/>
         <source>Run macro “%1”</source>
-        <translation>マクロ&quot;%1&quot;を実行</translation>
+        <translation>マクロ“%1”を実行</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="142"/>
@@ -15530,7 +15530,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="147"/>
         <source>Step %1 of “%2”: %3</source>
-        <translation>&quot;%2&quot;-ステップ%1:%3</translation>
+        <translation>“%2”-ステップ%1:%3</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="152"/>
@@ -15542,17 +15542,17 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="177"/>
         <source>macro “%1”</source>
-        <translation>マクロ&quot;%1&quot;</translation>
+        <translation>マクロ“%1”</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="285"/>
         <source>Macro “%1” not found</source>
-        <translation>マクロ&quot;%1&quot;が見つかりません</translation>
+        <translation>マクロ“%1”が見つかりません</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="334"/>
         <source>“%1” ran successfully</source>
-        <translation>&quot;%1&quot;を実行しました</translation>
+        <translation>“%1”を実行しました</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="335"/>
@@ -15588,12 +15588,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="125"/>
         <source>Macro “%1” calls itself</source>
-        <translation>マクロ&quot;%1&quot;は自己呼び出しです</translation>
+        <translation>マクロ“%1”は自己呼び出しです</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="126"/>
         <source>Macro “%1” calls itself through “%2”</source>
-        <translation>マクロ&quot;%1&quot;は&quot;%2&quot;経由の自己呼び出しです</translation>
+        <translation>マクロ“%1”は“%2”経由の自己呼び出しです</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="327"/>
@@ -15608,12 +15608,12 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="45"/>
         <source>“%1” will be deleted</source>
-        <translation>&quot;%1&quot;は削除されます</translation>
+        <translation>“%1”は削除されます</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="46"/>
         <source>“%1” is used by other macros. Deleting it will also remove it from: %2</source>
-        <translation>&quot;%1&quot;はほかのマクロで使用されています。これを削除するとマクロ&quot;%2&quot;からも削除されます</translation>
+        <translation>“%1”はほかのマクロで使用されています。これを削除するとマクロ“%2”からも削除されます</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="64"/>
@@ -15669,7 +15669,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="202"/>
         <source>A macro named “%1” already exists. Do you want to replace it?</source>
-        <translation>&quot;%1&quot;という名前のマクロはすでに存在します。置き換えますか?</translation>
+        <translation>“%1”という名前のマクロはすでに存在します。置き換えますか?</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="48"/>
@@ -16032,7 +16032,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 
 Error: %2</source>
         <extracomment>%1 is the module name, %2 is the system error message</extracomment>
-        <translation>”%1”モジュールを読み込むことができません。
+        <translation>“%1”モジュールを読み込むことができません。
 
 エラー: %2</translation>
     </message>
@@ -16041,7 +16041,7 @@ Error: %2</source>
         <source>The module “%1” does not provide a version string.
 
 It will not be loaded.</source>
-        <translation>モジュール”%1”にはバージョン文字列がありません。
+        <translation>モジュール“%1”にはバージョン文字列がありません。
 
 このモジュールは読み込まれません。</translation>
     </message>
@@ -16060,14 +16060,14 @@ It will not be loaded.</source>
         <source>The module “%1” failed to initialize.
 
 It will not be loaded.</source>
-        <translation>モジュール”%1”を初期化できませんでした。
+        <translation>モジュール“%1”を初期化できませんでした。
 
 このモジュールは読み込まれません。</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/ModuleManager.cpp" line="320"/>
         <source>Module “%1” found.</source>
-        <translation>モジュール”%1”が見つかりました。</translation>
+        <translation>モジュール“%1”が見つかりました。</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/ModuleManager.cpp" line="321"/>
@@ -16103,7 +16103,7 @@ Only use modules from trusted sources</source>
         <source>The module “%1” does not provide any of the required functions.
 
 It will not be loaded.</source>
-        <translation>モジュール”%1”には必要な機能がまったく含まれていません。
+        <translation>モジュール“%1”には必要な機能がまったく含まれていません。
 
 このモジュールは読み込まれません。</translation>
     </message>
@@ -17399,7 +17399,7 @@ It will not be loaded.</source>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="139"/>
         <source>Please select a path that contains “%1”</source>
         <extracomment>%1 is the FFmpeg avformat library file name (e.g. libavformat.dylib)</extracomment>
-        <translation>”%1”を含むパスを選択してください</translation>
+        <translation>“%1”を含むパスを選択してください</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="146"/>
@@ -17534,7 +17534,7 @@ It will not be loaded.</source>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="68"/>
         <source>Your version of “%1” is up to date.</source>
         <extracomment>%1 is the name of the language whose translation files are up to date</extracomment>
-        <translation>このバージョン”%1”は最新の状態です。</translation>
+        <translation>このバージョン“%1”は最新の状態です。</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
@@ -20313,13 +20313,13 @@ Do you want to overwrite them?</source>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="58"/>
         <source>Starts when you press Start timed recording and ends %1 (%2).</source>
         <extracomment>%1 is when the recording ends, e.g. &quot;today at 16:28:20&quot;, and %2 its duration, e.g. &quot;1h&quot;</extracomment>
-        <translation>&quot;タイマー録音を開始&quot;を押すと録音が始まり、%1に終了します（%2）。</translation>
+        <translation>“タイマー録音を開始”を押すと録音が始まり、%1に終了します（%2）。</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="63"/>
         <source>Starts when you press Start timed recording and records for %1.</source>
         <extracomment>%1 is the duration of the recording, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation>&quot;タイマー録音を開始&quot;を押すと録音が始まり、%1録音します。</translation>
+        <translation>“タイマー録音を開始”を押すと録音が始まり、%1録音します。</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="67"/>
