@@ -40,6 +40,14 @@ public:
     virtual void stop() = 0;
     //! Underruns of the output, and overflows of the input if open, so far
     virtual int xrunCount() const = 0;
+
+    //! How many frames the callback gives per frame that plays: other than 1 if the device plays faster or slower than
+    //! its rate says, e.g. to play at another speed. From the callback, that of what it gives then.
+    virtual double clockRatio() const { return 1.0; }
+    //! What the clock ratio is about to be: what the callback is to have enough ready for
+    virtual double nextClockRatio() const { return clockRatio(); }
+    //! The most the clock ratio may be
+    virtual double maxClockRatio() const { return 1.0; }
 };
 
 //! The hardware volume of the devices the audio settings select, where they have a mixer

@@ -150,3 +150,19 @@ TEST(LockFreeQueueNodeTests, withoutResyncLeadAWaitingReaderGetsAllTheInput)
     }));
     EXPECT_EQ(read(*queue, 0, TEST_CHUNK_SIZE), values(TEST_CHANGED_OFFSET, TEST_CHUNK_SIZE));
 }
+
+TEST(LockFreeQueueNodeTests, queuesNoMoreThanItsTarget)
+{
+    // Started with a target of fewer chunks than there is room for, the queue only reads ahead as many
+    const auto queue = makeQueue(std::make_shared<IndexNode>());
+    constexpr size_t targetNumChunks = TEST_NUM_CHUNKS / 2;
+    constexpr size_t target = targetNumChunks * TEST_CHUNK_SIZE;
+    queue->SetTargetNumChunks(targetNumChunks);
+    queue->Start();
+    EXPECT_EQ(queue->Available(0, TEST_CAPACITY), target);
+
+    // Once the target is raised, the worker queues up to it
+    queue->SetTargetNumChunks(TEST_NUM_CHUNKS);
+    EXPECT_TRUE(waitFor([&] { return queue->Available(0, TEST_CAPACITY) == TEST_CAPACITY; }));
+    EXPECT_EQ(read(*queue, 0, TEST_CAPACITY), values(0, TEST_CAPACITY));
+}

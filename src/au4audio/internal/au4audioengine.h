@@ -14,6 +14,9 @@
 #include "audio/iaudioengine.h"
 #include "record/irecordconfiguration.h"
 
+#include "au3-audio-devices/VarispeedDevice.h"
+#include "au3-time-and-pitch/SpeedChangerFactory.h"
+#include "au3-time-and-pitch/SpeedChangers/SpeedChangerSwitch.h"
 #include "au3-utility/LockFreeQueue.h"
 
 #include "au3wrap/au3audioiolistener.h"
@@ -82,9 +85,8 @@ public:
     void setPlaybackVolume(float newPlaybackVolume) override;
     float getPlaybackVolume() const override;
 
-    //! TODO: it plays at speed 1, without a varispeed device
-    void setPlaybackSpeed(double) override {}
-    void setPlaybackPreservePitch(bool) override {}
+    void setPlaybackSpeed(double speed) override;
+    void setPlaybackPreservePitch(bool preserve) override;
 
     bool canStopTransport(AudacityProject& project) const override;
 
@@ -119,6 +121,10 @@ private:
     std::optional<int64_t> m_monitoredTrack;
     //! Whose meters show the input while monitoring
     std::vector<audio::MonitoredTrack> m_monitoredTracks;
+    //! As master's Au3AudioEngine: a stream that only plays goes through them, at the speed set. One that records plays
+    //! at speed 1. Declared before the stream, which stops with them.
+    const std::shared_ptr<SpeedChangerSwitch> m_speedChanger = std::make_shared<SpeedChangerSwitch>(&MakeSpeedChanger);
+    VarispeedDevice m_varispeedDevice { m_speedChanger };
     std::unique_ptr<IoCallback> m_stream;
     std::unique_ptr<MonitoringCallback> m_monitoring;
     int m_nextStreamToken = 1;
