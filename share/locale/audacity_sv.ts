@@ -20372,19 +20372,19 @@ Vill du skriva över dem?</translation>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="189"/>
         <source>Plug-in group at %1 was merged with a previously defined group</source>
         <extracomment>%1 is the registry path of the merged plug-in group</extracomment>
-        <translation>Plug-ingrupp på %1 slogs ihop med tidigare definierad grupp</translation>
+        <translation>Insticksmodulgruppen på %1 slogs ihop med en tidigare definierad grupp</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="197"/>
         <source>Plug-in item at %1 conflicts with a previously defined item and was discarded</source>
         <extracomment>%1 is the registry path of the conflicting plug-in item</extracomment>
-        <translation>Plug-indelen på %1 orsakade prloblem med tidigare inställd och blev avstängd</translation>
+        <translation>Insticksmodulposten på %1 står i konflikt med en tidigare definierad post och uteslöts</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="205"/>
         <source>Plug-in items at %1 specify conflicting placements</source>
         <extracomment>%1 is the registry path of the conflicting plug-in items</extracomment>
-        <translation>Plug-inmodul på %1 anger problemplaceringar</translation>
+        <translation>Insticksmodulposterna på %1 anger motstridiga placeringar</translation>
     </message>
 </context>
 <context>
@@ -21571,7 +21571,7 @@ Vill du skriva över dem?</translation>
     <message>
         <location filename="../../src/automation/internal/au3/au3clipgaininteraction.cpp" line="191"/>
         <source>Added enveloped point</source>
-        <translation>Lade till envelopppunkt</translation>
+        <translation>Lade till punkt på volymhöljet</translation>
     </message>
     <message>
         <location filename="../../src/automation/internal/au3/au3clipgaininteraction.cpp" line="191"/>
@@ -21583,12 +21583,12 @@ Vill du skriva över dem?</translation>
     <message>
         <location filename="../../src/automation/internal/au3/au3clipgaininteraction.cpp" line="224"/>
         <source>Removed enveloped point</source>
-        <translation>Tog bort envelopppunkt</translation>
+        <translation>Tog bort punkt på volymhöljet</translation>
     </message>
     <message>
         <location filename="../../src/automation/internal/au3/au3clipgaininteraction.cpp" line="345"/>
         <source>Dragged enveloped point</source>
-        <translation>Drog envelopppunkt</translation>
+        <translation>Drog punkt på volymhöljet</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="891"/>
