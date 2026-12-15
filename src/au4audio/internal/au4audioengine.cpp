@@ -14,6 +14,7 @@
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-realtime-effects/RealtimeEffectManager.h"
 #include "au3-track/Track.h"
+#include "au3-wave-track/WaveTrack.h"
 
 #include "au3wrap/internal/wxtypes_convert.h"
 
@@ -125,6 +126,11 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     const double softwareBufferLength = configuration()->softwareBufferLength() / 1000.0;
     auto stream = std::make_unique<IoCallback>(project, m_nextStreamToken, std::move(device), options.playbackMapper,
                                                m_callbackInfoQueue, m_playedRanges, m_playbackVolume, softwareBufferLength);
+    // Monitored through the effects
+    const bool monitors = capture && recordConfiguration()->isInputMonitoringOn();
+    if (monitors) {
+        stream->monitorThrough(monitoredTrack(project), capture->numInputChannels, m_inputVolume);
+    }
     std::optional<IoCallback::RecordingRange> recordingRange;
     if (recording) {
         recordingRange = IoCallback::RecordingRange { startTime, endTime };
@@ -133,7 +139,6 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     if (capture) {
         auto recordingCapture = std::make_unique<RecordingCapture>(project, std::move(*capture), m_listener,
                                                                    options.captureMeter, m_inputGain,
-                                                                   recordConfiguration()->isInputMonitoringOn(),
                                                                    [this] { stopTransport(); });
         if (!recordingCapture->start()) {
             m_lastError = u"Cannot allocate the recording buffers";
@@ -200,7 +205,14 @@ std::shared_ptr<RealtimeEffectState> Au4AudioEngine::replaceRealtimeEffectState(
 
 RealtimeEffects::InitializationScope* Au4AudioEngine::effectsInitialization(AudacityProject& project) const
 {
-    return m_stream && &m_stream->project == &project ? m_stream->effectsInitialization() : nullptr;
+    if (m_stream && &m_stream->project == &project) {
+        return m_stream->effectsInitialization();
+    }
+    // Or the input monitored through them
+    if (m_monitoring && &m_monitoring->project == &project) {
+        return m_monitoring->effectsInitialization();
+    }
+    return nullptr;
 }
 
 void Au4AudioEngine::startMonitoring(AudacityProject& project, const audio::IAudioMeterPtr& captureMeter)
@@ -209,8 +221,15 @@ void Au4AudioEngine::startMonitoring(AudacityProject& project, const audio::IAud
         return;
     }
     const bool playThrough = recordConfiguration()->isInputMonitoringOn();
+    std::optional<MonitoringCallback::Effects> effects;
+    if (playThrough) {
+        effects = MonitoringCallback::Effects { monitoredTrack(project) };
+    }
     if (m_monitoring) {
-        if (&m_monitoring->project == &project && m_monitoring->meter() == captureMeter && m_monitoring->playThrough == playThrough) {
+        const auto& current = m_monitoring->effects;
+        const bool sameEffects = current.has_value() == effects.has_value() && (!current || current->track == effects->track);
+        if (&m_monitoring->project == &project && m_monitoring->meter() == captureMeter && m_monitoring->playThrough == playThrough
+            && sameEffects) {
             return;
         }
         stopMonitoring();
@@ -222,7 +241,8 @@ void Au4AudioEngine::startMonitoring(AudacityProject& project, const audio::IAud
         LOGE() << "cannot monitor the input: " << m_lastError;
         return;
     }
-    m_monitoring = std::make_unique<MonitoringCallback>(project, std::move(device), playThrough, captureMeter, m_inputGain);
+    m_monitoring = std::make_unique<MonitoringCallback>(project, std::move(device), playThrough, captureMeter, m_inputGain,
+                                                        std::move(effects));
     m_monitoring->start();
 }
 
@@ -232,6 +252,27 @@ void Au4AudioEngine::stopMonitoring()
         m_monitoring->stop();
         m_monitoring.reset();
     }
+}
+
+void Au4AudioEngine::setMonitoredTrack(std::optional<int64_t> track)
+{
+    if (track == m_monitoredTrack) {
+        return;
+    }
+    m_monitoredTrack = track;
+    // Monitoring follows; a stream keeps the track it started with
+    if (m_monitoring) {
+        startMonitoring(m_monitoring->project, m_monitoring->meter());
+    }
+}
+
+std::shared_ptr<const PlayableSequence> Au4AudioEngine::monitoredTrack(AudacityProject& project) const
+{
+    if (!m_monitoredTrack) {
+        return nullptr;
+    }
+    const auto track = dynamic_cast<WaveTrack*>(TrackList::Get(project).FindById(TrackId { *m_monitoredTrack }));
+    return track ? track->SharedPointer<const WaveTrack>() : nullptr;
 }
 
 std::unique_ptr<au::audio::IDevice> Au4AudioEngine::openDevice(int numInputChannels, int numOutputChannels, double sampleRate)

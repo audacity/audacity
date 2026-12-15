@@ -18,6 +18,7 @@ class BlockContext;
 class IEffectsContext;
 class IMuteSoloContext;
 class MeterTapNode;
+class MonitoredInput;
 
 //! A track as a callback keeps it: its chain, by its last node, and what the callback needs of it
 struct Track {
@@ -25,7 +26,7 @@ struct Track {
     std::shared_ptr<ISequenceProcessingNode> output;
     //! Its meter's tap, in the chain
     std::shared_ptr<MeterTapNode> tap;
-    //! What reads its chain up to its effects ahead, if anything, in the chain
+    //! What reads its sequence, or its chain up to its effects, ahead, if anything, in the chain
     std::shared_ptr<LockFreeQueueNode> queue;
     //! How far ahead of what plays the queue is read: by the latency of the effects after it
     int64_t queueLead = 0;
@@ -33,10 +34,13 @@ struct Track {
     std::optional<int64_t> meterId;
 };
 
-//! How a track renders its chain ahead, up to its effects, on a worker, behind a LockFreeQueueNode
+//! How a track reads its sequence ahead, on a worker, behind a LockFreeQueueNode
 struct TrackReadAhead {
     size_t chunkSize = 0;
     size_t numChunks = 0;
+    //! Whether the worker renders the chain up to its effects, rather than reading the sequence only. Mute/solo, volume/pan
+    //! and the meter's tap are after the queue either way, where the device is.
+    bool withEffects = false;
 };
 
 //! What a track's chain needs besides its sequence
@@ -50,18 +54,25 @@ struct TrackSettings {
     size_t maxFrames = 0;
     //! The most its meter's tap keeps: what a block reads of it
     size_t meterCapacity = 0;
-    //! If it renders its chain ahead
+    //! If it reads its sequence ahead
     std::optional<TrackReadAhead> readAhead;
-    //! If it renders its chain ahead: what sets the state of its blocks, which must then be its effects context
+    //! If it reads its chain ahead up to its effects: what sets the state of its blocks, which must then be its effects
+    //! context
     BlockContext* chainContext = nullptr;
-    //! The master effects' latency, by which the master reads the chains ahead
+    //! If the input is monitored through the chain's effects; then the master effects' latency, by which the master reads
+    //! the chains ahead
+    std::shared_ptr<const MonitoredInput> monitoredInput;
     int masterLatency = 0;
 };
 
-//! The chain of `sequence`, read as it processes its clips: where the playhead reads, the end of the track, its effects,
-//! ahead up to there if it renders ahead, mute/solo and volume/pan, and its meter
+//! The chain of `sequence`, read as it processes its clips: where the playhead reads, ahead if it reads ahead,
+//! the end of the track, its effects, mute/solo, volume/pan and meter
 //! @param stop where the track stops, in the timeline, in samples, if it does
+//! If `settings` has a monitored input, the track is monitored: the input joins what it reads, before its effects.
 Track buildTrack(std::shared_ptr<const PlayableSequence> sequence, const TrackSettings& settings,
                  std::optional<int64_t> stop = std::nullopt);
 
+//! The monitored input of `settings`, as the mix sums it, through `track`, which isn't played: its effects, mute/solo and
+//! volume/pan; as it comes if null, the master's effects following
+std::shared_ptr<ISequenceProcessingNode> buildMonitoredInput(std::shared_ptr<const PlayableSequence> track, const TrackSettings& settings);
 }

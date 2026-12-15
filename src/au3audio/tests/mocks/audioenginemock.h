@@ -33,6 +33,7 @@ public:
     MOCK_METHOD(void, startMonitoring, (AudacityProject & project, const IAudioMeterPtr& captureMeter), (override));
     MOCK_METHOD(void, stopMonitoring, (), (override));
     MOCK_METHOD(void, setMonitoredTracks, (const std::vector<MonitoredTrack>& tracks), (override));
+    MOCK_METHOD(void, setMonitoredTrack, (std::optional<int64_t>), (override));
     MOCK_METHOD(void, setInputVolume, (float newInputVolume), (override));
     MOCK_METHOD(float, getInputVolume, (), (const, override));
     MOCK_METHOD(void, setPlaybackVolume, (float newPlaybackVolume), (override));

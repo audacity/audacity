@@ -20,6 +20,7 @@
 #include "../internal/ieffectscontext.h"
 #include "../internal/imutesolocontext.h"
 #include "../internal/metertapnode.h"
+#include "../internal/monitoredinput.h"
 #include "../internal/mutesolonode.h"
 #include "../internal/sequentialmixnode.h"
 #include "../internal/stereo.h"
@@ -360,6 +361,45 @@ TEST(EndOfTrackNodeTests, SilencesWhereTheTrackStops)
     EXPECT_EQ(output.right, rampUntil(TEST_READ_LEN, audible));
 }
 
+namespace {
+constexpr int64_t TEST_BLOCK_INDEX = 500;
+constexpr int64_t TEST_INPUT_LEAD = 20;
+constexpr float TEST_INPUT_VOLUME = 0.5f;
+}
+
+TEST(MonitoredInputNodeTests, GivesTheBlocksInputWhereItIsReadLive)
+{
+    const std::atomic<float> volume { TEST_INPUT_VOLUME };
+    const auto input = std::make_shared<MonitoredInput>(1, TEST_MAX_FRAMES, volume);
+    const auto samples = ramp(0, TEST_MAX_FRAMES);
+    const float* const device[] { samples.data() };
+    input->read(device, 0, TEST_MAX_FRAMES, TEST_BLOCK_INDEX);
+    MonitoredInputNode node { input, au::au4audio::numChannels, TEST_INPUT_LEAD };
+
+    const auto output = read(node, TEST_BLOCK_INDEX + TEST_INPUT_LEAD, TEST_MAX_FRAMES);
+
+    for (size_t i = 0; i < TEST_MAX_FRAMES; ++i) {
+        // A mono input in both channels
+        EXPECT_FLOAT_EQ(output.left[i], samples[i] * TEST_INPUT_VOLUME);
+        EXPECT_FLOAT_EQ(output.right[i], samples[i] * TEST_INPUT_VOLUME);
+    }
+}
+
+TEST(MonitoredInputNodeTests, IsSilentWhereItIsNotReadLive)
+{
+    const std::atomic<float> volume { 1.f };
+    const auto input = std::make_shared<MonitoredInput>(1, TEST_MAX_FRAMES, volume);
+    const auto samples = std::vector<float>(TEST_MAX_FRAMES, TEST_LEVEL);
+    const float* const device[] { samples.data() };
+    input->read(device, 0, TEST_MAX_FRAMES, TEST_BLOCK_INDEX);
+    MonitoredInputNode node { input, au::au4audio::numChannels, TEST_INPUT_LEAD };
+
+    // As where effects are primed, before what plays
+    const auto output = read(node, TEST_BLOCK_INDEX, TEST_MAX_FRAMES);
+
+    EXPECT_EQ(output.left, std::vector<float>(TEST_MAX_FRAMES, 0.f));
+}
+
 TEST(TrackTests, MutesWhatItRenderedAheadAtOnce)
 {
     constexpr size_t numChunks = 4;
@@ -372,7 +412,7 @@ TEST(TrackTests, MutesWhatItRenderedAheadAtOnce)
     settings.sampleRate = track->GetRate();
     settings.maxFrames = TEST_MAX_FRAMES;
     settings.meterCapacity = TEST_MAX_FRAMES;
-    settings.readAhead = TrackReadAhead { TEST_MAX_FRAMES, numChunks };
+    settings.readAhead = TrackReadAhead { TEST_MAX_FRAMES, numChunks, true };
     const auto built = buildTrack(track, settings);
     built.queue->Start();
     built.queue->Prepare(0);
