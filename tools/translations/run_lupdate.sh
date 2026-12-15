@@ -51,7 +51,7 @@ SRC_DIRS=(
     muse/framework/learn
     muse/framework/multiwindows
     muse/framework/network
-    muse/framework/shortcuts
+    muse/framework/shortcuts_v2
     muse/framework/testflow
     muse/framework/toast
     muse/framework/ui
