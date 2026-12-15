@@ -3094,6 +3094,28 @@ TEST_F(PlaybackControllerTests, PlaySelection_EntirelyPastThePlayableEnd_PlaysIt
 }
 
 /**
+ * @brief A seek beyond the end of a played selection reaching past the playable end stops and parks the playhead
+ * @details Beyond the selection end there is nothing to play: the seek is handled like one beyond
+ *          the playable end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeyondTheSelectionEndPastThePlayableEnd_StopsAndMovesThePlayhead)
+{
+    //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
+    startPlayingSelection(90.0, 120.0);
+
+    //! [THEN] Playback is stopped and the playhead moved; nothing plays
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(130.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek beyond the selection end
+    seek(130.0, true);
+}
+
+/**
  * @brief Play selection plays exactly the selected time range
  * @details User triggered the "play-selection" action with a selection of 10-20 secs
  *          Playback region should be the selection, so playback starts at 10s

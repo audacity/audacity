@@ -53,8 +53,9 @@ private:
 
     Observer::Subscription mRegionSubscription;
 
-    //! Where non-looped play ends: the last clip end, or a loop region end past it
-    const double mPlayableEndTime;
+    //! Where non-looped play ends: the last clip end, a loop region end past it, or the end of
+    //! the stream's own range past both (a played selection)
+    double mPlayableEndTime;
     double mLoopEndTime;
     size_t mRemaining{ 0 };
     bool mLoopEnabled{ true };

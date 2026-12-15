@@ -328,7 +328,11 @@ void PlaybackController::onPlaybackPositionChanged()
         return;
     }
 
-    if (isPlaybackPositionAtOrAfter(playableEndTime())) {
+    //! NOTE: the end of a played selection keeps the playhead there, even on the playable end;
+    //! the playable end otherwise returns it to the cursor
+    if (m_playedSelection && !m_playedSelection->seekedPastTheEnd) {
+        stop();
+    } else if (isPlaybackPositionAtOrAfter(playableEndTime())) {
         stopAndSeekToLastSeekTime();
     } else {
         stop();
@@ -482,7 +486,11 @@ muse::Ret PlaybackController::playSelectionAction()
 
     doChangePlaybackRegion(selection);
 
+    //! NOTE: before the start check: the selection is playable to its end, even past the last clip
+    m_playedSelection = PlayedSelection { selection };
+
     if (!isPlaybackStartPositionValid()) {
+        m_playedSelection.reset();
         return make_ret(Ret::Code::NotSupported);
     }
 
@@ -494,7 +502,6 @@ muse::Ret PlaybackController::playSelectionAction()
         player()->play();
     }
 
-    m_playedSelection = PlayedSelection { selection };
     return make_ok();
 }
 
@@ -1204,9 +1211,14 @@ muse::secs_t PlaybackController::playbackEndTime() const
     return playbackRegion.isValid() ? std::min(playbackRegion.end, playableEnd) : playableEnd;
 }
 
+//! The player's playable end, or the end of the played selection when it reaches past it
 muse::secs_t PlaybackController::playableEndTime() const
 {
-    return player()->playableEndTime();
+    const secs_t playableEnd = player()->playableEndTime();
+    if (m_playedSelection) {
+        return std::max(playableEnd, m_playedSelection->region.end);
+    }
+    return playableEnd;
 }
 
 //! Non-looped playback has run to the end of its range. While looping the engine wraps by

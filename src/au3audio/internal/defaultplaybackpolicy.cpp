@@ -22,6 +22,8 @@ void DefaultPlaybackPolicy::Initialize(
     PlaybackSchedule& schedule, double rate)
 {
     PlaybackPolicy::Initialize(schedule, rate);
+    // The stream's own range is playable: a played selection may reach past the last clip
+    mPlayableEndTime = std::max(mPlayableEndTime, schedule.mT1);
     // mMessageChannel.Initialize()
     mMessageChannel.Write({ schedule.mT0, mLoopEndTime, mLoopEnabled });
 

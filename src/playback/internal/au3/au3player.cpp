@@ -146,7 +146,7 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
         hasaudio = !tracks.Any<Au3WaveTrack>().empty();
     }
 
-    const double latestEnd = playableEndTime();
+    double latestEnd = playableEndTime();
 
     if (!hasaudio) {
         return /*-1*/;  // No need to continue without audio tracks
@@ -162,6 +162,8 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
             std::swap(t0, t1);
         }
 
+        // A play region reaching past the playable end (a played selection) is played to its end
+        latestEnd = std::max(latestEnd, t1);
         t0 = std::max(0.0, std::min(t0, latestEnd));
         t1 = std::max(0.0, std::min(t1, latestEnd));
 
