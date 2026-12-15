@@ -243,6 +243,7 @@ void Au4AudioEngine::startMonitoring(AudacityProject& project, const audio::IAud
     }
     m_monitoring = std::make_unique<MonitoringCallback>(project, std::move(device), playThrough, captureMeter, m_inputGain,
                                                         std::move(effects));
+    m_monitoring->setMeteredTracks(m_monitoredTracks);
     m_monitoring->start();
 }
 
@@ -263,6 +264,14 @@ void Au4AudioEngine::setMonitoredTrack(std::optional<int64_t> track)
     // Monitoring follows; a stream keeps the track it started with
     if (m_monitoring) {
         startMonitoring(m_monitoring->project, m_monitoring->meter());
+    }
+}
+
+void Au4AudioEngine::setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks)
+{
+    m_monitoredTracks = tracks;
+    if (m_monitoring) {
+        m_monitoring->setMeteredTracks(m_monitoredTracks);
     }
 }
 

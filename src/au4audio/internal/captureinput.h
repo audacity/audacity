@@ -14,6 +14,9 @@
 class CaptureSink;
 
 namespace au::au4audio {
+//! As many channels as a track recorded into may have
+constexpr size_t maxCaptureChannelsPerTrack = 2;
+
 //! A channel of a track, and the input channels its meter shows, as a recording into it routes them
 struct MeteredTrackChannel {
     int64_t trackId = 0;
