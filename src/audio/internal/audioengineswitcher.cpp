@@ -186,6 +186,11 @@ void AudioEngineSwitcher::stopMonitoring()
     engine().stopMonitoring();
 }
 
+void AudioEngineSwitcher::setMonitoredTrack(std::optional<int64_t> track)
+{
+    engine().setMonitoredTrack(track);
+}
+
 void AudioEngineSwitcher::setMonitoredTracks(const std::vector<MonitoredTrack>& tracks)
 {
     engine().setMonitoredTracks(tracks);

@@ -62,6 +62,8 @@ public:
     void startMonitoring(AudacityProject& project) override;
     void stopMonitoring() override;
     void setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks) override;
+    //! AudioIO monitors the input as it comes
+    void setMonitoredTrack(std::optional<int64_t>) override {}
 
     void setInputVolume(float newInputVolume) override;
     float getInputVolume() const override;

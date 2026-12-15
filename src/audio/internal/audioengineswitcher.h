@@ -50,6 +50,7 @@ public:
 
     void startMonitoring(AudacityProject& project) override;
     void stopMonitoring() override;
+    void setMonitoredTrack(std::optional<int64_t> track) override;
     void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) override;
 
     void setInputVolume(float newInputVolume) override;

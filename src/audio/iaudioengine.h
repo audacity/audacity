@@ -4,6 +4,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -89,6 +90,9 @@ public:
     virtual void stopMonitoring() = 0;
     //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
     virtual void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) = 0;
+    //! The track whose realtime effects the monitored input goes through, then the master's, if the engine can do that;
+    //! the master's only if none. Engines that can't monitor through the effects monitor the input as it comes.
+    virtual void setMonitoredTrack(std::optional<int64_t> track) = 0;
 
     virtual void setInputVolume(float newInputVolume) = 0;
     virtual float getInputVolume() const = 0;

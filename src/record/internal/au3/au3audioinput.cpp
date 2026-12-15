@@ -124,12 +124,21 @@ void Au3AudioInput::onRecordingTracksChanged()
 bool Au3AudioInput::updateMonitoredTracks()
 {
     std::vector<audio::MonitoredTrack> tracks;
-    Au3Project* project = isTransportActive() ? nullptr : projectRef();
-    if (project) {
-        for (const auto& track : ChooseRecordingTracks(*project, trackNavigationController()->focusedTrack(), m_inputChannelsCount)) {
-            tracks.push_back({ track->GetId(), track->NChannels() });
+    // While recording too, the input is monitored through the effects of the track it would be recorded into, if it goes
+    // into one track, of as many channels; else through the master's only
+    std::optional<int64_t> throughTrack;
+    if (Au3Project* project = projectRef()) {
+        const auto chosen = ChooseRecordingTracks(*project, trackNavigationController()->focusedTrack(), m_inputChannelsCount);
+        if (chosen.size() == 1 && static_cast<int>(chosen.front()->NChannels()) == m_inputChannelsCount) {
+            throughTrack = chosen.front()->GetId();
+        }
+        if (!isTransportActive()) {
+            for (const auto& track : chosen) {
+                tracks.push_back({ track->GetId(), track->NChannels() });
+            }
         }
     }
+    audioEngine()->setMonitoredTrack(throughTrack);
 
     if (tracks == m_monitoredTracks) {
         return false;
