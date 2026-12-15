@@ -2972,6 +2972,128 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeyondThePlayableEnd_
 }
 
 /**
+ * @brief A played selection reaching past the playable end is not stopped at the playable end
+ * @details Play-selection plays the selection to its end even past the last clip (a normal play
+ *          still stops at the playable end). The selection {90, 120} reaches past the playable
+ *          end (100): reaching 100 does not stop playback
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_OnThePlayableEnd_WhilePlayingASelectionReachingPastIt_DoesNotStop)
+{
+    //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
+    startPlayingSelection(90.0, 120.0);
+
+    //! [GIVEN] Playback position reached the playable end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(PROJECT_END));
+
+    //! [THEN] Playback goes on
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(PROJECT_END);
+}
+
+/**
+ * @brief The end of a played selection past the playable end stops playback, the playhead staying there
+ * @details The selection {90, 120} reaches past the playable end (100). Its end ends the
+ *          playback like any selection end: the playhead stays there, it does not return to
+ *          the cursor as it does at the playable end
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_PastThePlayableEnd_StopsAndStaysThere)
+{
+    //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
+    startPlayingSelection(90.0, 120.0);
+
+    //! [GIVEN] Playback position reached the selection end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(secs_t(120.0)));
+
+    //! [THEN] Player is stopped without moving the playhead
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(secs_t(120.0));
+}
+
+/**
+ * @brief A played selection ending exactly on the playable end stops there, the playhead staying there
+ * @details The selection end wins over the playable end: play-selection ends like any selection,
+ *          with the playhead at the selection end, instead of returning to the cursor
+ */
+TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_OnThePlayableEnd_StopsAndStaysThere)
+{
+    //! [GIVEN] The selection {10, 100}, ending on the playable end, is being played
+    startPlayingSelection(10.0, PROJECT_END);
+
+    //! [GIVEN] Playback position reached the selection end
+    ON_CALL(*m_player, playbackPosition())
+    .WillByDefault(Return(PROJECT_END));
+
+    //! [THEN] Player is stopped without moving the playhead
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(_, _))
+    .Times(0);
+
+    //! [WHEN] Playback position changed
+    m_playbackPositionChanged.send(PROJECT_END);
+}
+
+/**
+ * @brief A seek inside a played selection, past the playable end, continues playback from there
+ * @details The selection {90, 120} reaches past the playable end (100): a ruler click at 110 is
+ *          within the played selection, so playback continues in-stream from there, up to the
+ *          selection end
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_InsideTheSelectionPastThePlayableEnd_SeeksInStream)
+{
+    //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
+    startPlayingSelection(90.0, 120.0);
+
+    //! [THEN] The stream is seeked, nothing is stopped or restarted
+    EXPECT_CALL(*m_player, seek(secs_t(110.0), true))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+
+    //! [WHEN] Seek inside the selection, past the playable end
+    seek(110.0, true);
+}
+
+/**
+ * @brief Play selection plays a selection lying entirely past the playable end
+ * @details The selection {110, 120} lies past the last clip (100). Play-selection plays it to
+ *          its end like any selection (silence), instead of refusing a start past the playable end
+ */
+TEST_F(PlaybackControllerTests, PlaySelection_EntirelyPastThePlayableEnd_PlaysIt)
+{
+    //! [GIVEN] Playback is stopped
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Stopped));
+
+    //! [GIVEN] There is a selection from 110 to 120 secs, past the playable end (100)
+    PlaybackRegion selectionRegion = { secs_t(110.0), secs_t(120.0) };
+    setTimeSelection(selectionRegion.start, selectionRegion.end);
+
+    //! [THEN] The playback region is the selection and the player starts playing
+    EXPECT_CALL(*m_player, setPlaybackRegion(selectionRegion))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(_))
+    .Times(1);
+
+    //! [WHEN] Play selection
+    playSelection();
+}
+
+/**
  * @brief Play selection plays exactly the selected time range
  * @details User triggered the "play-selection" action with a selection of 10-20 secs
  *          Playback region should be the selection, so playback starts at 10s

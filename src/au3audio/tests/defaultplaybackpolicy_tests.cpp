@@ -583,4 +583,66 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBackwardsInAStreamStartedFromTheCursor_Ru
     EXPECT_NEAR(landed, 0.5, TIME_TOLERANCE);
     EXPECT_NEAR(m_schedule->mT1, LONG_TRACK_DURATION, TIME_TOLERANCE);
 }
+
+/**
+ * @brief A played selection reaching past the playable end is playable to its end
+ * @details Play-selection sets the selection {0.3, 0.8} as the play region of a track ending at
+ *          0.5, with no loop region. The stream covers the selection, so the policy treats the
+ *          selection end as the playable end: the track end does not end the stream, and a seek
+ *          beyond the selection end is clamped to the selection end, not to the track end
+ */
+TEST_F(DefaultPlaybackPolicyTests, PlayedSelectionPastThePlayableEnd_IsPlayableToItsEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.3, 0.8}, reaching past the track end (0.5)
+    playRegion().SetStart(0.3);
+    playRegion().SetEnd(0.8);
+    DefaultPlaybackPolicy& policy = startStream(0.3);
+    ASSERT_NEAR(playableEndTime(), TRACK_DURATION, TIME_TOLERANCE);
+    ASSERT_NEAR(m_schedule->mT1, 0.8, TIME_TOLERANCE);
+
+    //! [THEN] The track end does not end the stream, the selection end does
+    m_schedule->SetSequenceTime(TRACK_DURATION);
+    EXPECT_FALSE(policy.Done(*m_schedule, 0));
+    m_schedule->SetSequenceTime(0.8);
+    EXPECT_TRUE(policy.Done(*m_schedule, 0));
+
+    //! [WHEN] A seek beyond the selection end (the engine's own guard: the controller stops such seeks)
+    m_schedule->SetSequenceTime(0.4);
+    const double landed = seek(policy, 0.9);
+
+    //! [THEN] It is clamped to the selection end, not to the track end
+    EXPECT_NEAR(landed, 0.8, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, 0.8, TIME_TOLERANCE);
+}
+
+/**
+ * @brief Looping turned on and off while playing a selection past the playable end keeps the selection end
+ * @details The played selection {0.3, 0.8} reaches past the track end (0.5). Looping is turned on
+ *          with a loop region ahead of the playhead, then off again, and the controller gives the
+ *          selection back as the play region: the stream must end at the selection end again, not
+ *          at the track end
+ */
+TEST_F(DefaultPlaybackPolicyTests, LoopTurnedOnAndOffWhilePlayingASelectionPastThePlayableEnd_KeepsTheSelectionEnd)
+{
+    //! [GIVEN] A stream playing the selection {0.3, 0.8}, reaching past the track end (0.5)
+    playRegion().SetStart(0.3);
+    playRegion().SetEnd(0.8);
+    DefaultPlaybackPolicy& policy = startStream(0.3);
+
+    //! [GIVEN] The user turned looping on with a loop region ahead of the playhead, and the producer saw it
+    setLoopRegion(0.35, 0.45, true);
+    reposition(policy);
+    ASSERT_TRUE(policy.Looping(*m_schedule));
+    ASSERT_NEAR(m_schedule->mT1, 0.45, TIME_TOLERANCE);
+
+    //! [WHEN] Looping is turned off and the controller gives the selection back as the play region
+    playRegion().SetActive(false);
+    playRegion().SetStart(0.3);
+    playRegion().SetEnd(0.8);
+    reposition(policy);
+
+    //! [THEN] The stream ends at the selection end again, not at the track end
+    EXPECT_FALSE(policy.Looping(*m_schedule));
+    EXPECT_NEAR(m_schedule->mT1, 0.8, TIME_TOLERANCE);
+}
 } // namespace au::au3audio

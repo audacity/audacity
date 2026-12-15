@@ -242,6 +242,28 @@ TEST_F(Au3PlayerTests, Play_WithInactiveLoopRegionPastTrackEnd_RunsToTheLoopEnd)
 }
 
 /**
+ * @brief Play with a play region reaching past the track end streams to the region end
+ * @details Play-selection sets the selection as the play region; the selection {0.3, 0.8}
+ *          reaches past the track end (0.5) and there is no loop region. Both the stream end
+ *          and the mixer end are the selection end, not the track end
+ */
+TEST_F(Au3PlayerTests, Play_WithPlayRegionPastTheTrackEnd_RunsToTheRegionEnd)
+{
+    //! [GIVEN] The play region is the selection {0.3, 0.8}, reaching past the track end
+    m_player->setPlaybackRegion({ muse::secs_t(0.3), muse::secs_t(0.8) });
+
+    //! [THEN] The transport runs from the region start to the region end
+    EXPECT_CALL(*m_audioEngine, startTransport(_,
+                                               DoubleNear(0.3, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE), _, _))
+    .WillOnce(Return(1));
+
+    //! [WHEN] Play
+    m_player->play();
+}
+
+/**
  * @brief playRange streams the exact range once, ignoring an active loop region
  * @details The mechanism behind "Play the selected time range" with looping enabled
  *          (issue #9393): a non-default policy stream bounded by the range itself
