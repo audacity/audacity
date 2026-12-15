@@ -1,13 +1,16 @@
 /*
  * Audacity: A Digital Audio Editor
  *
- * TC4.1: Loop region past the clip end (issues #12683, #12171, #11477; PR #12755)
+ * TC4.1: Loop region past the clip end (issues #12683, #12171, #11477, #13035; PR #12755)
  *
  * A loop region {1.5, 3.0} reaches past a 2 s clip. Playback must:
  *   - run through the clip end into the loop region and keep looping
  *   - when looping is turned off mid-loop, run on to the loop region end, then stop
- *     and return the playhead to the cursor
+ *     and return the playhead to the cursor (#13035, #12171)
  *   - land where a seek before the loop region asks, then enter the loop region again
+ *   - with looping off, run from a cursor inside the clip past the clip end to the loop region
+ *     end, return to the cursor, and restart from the cursor, not from the start (#11477)
+ *   - keep looping when the loop region ends exactly on the clip end (#12683)
  *
  * The playhead is polled until it passes a point or a timeout elapses, so stream
  * start-up latency and the sleep granularity do not matter.
@@ -61,7 +64,7 @@ function expectPlayheadAt(label, time) {
 
 var testCase = {
     name: "TC4.1: Loop region past the clip end",
-    description: "Playback runs into a loop region past the last clip and keeps looping; turning looping off ends at the loop region end; a seek may leave the loop region.",
+    description: "Playback runs into a loop region past the last clip and keeps looping; turning looping off ends at the loop region end; a seek may leave the loop region; with looping off the region still extends playback from the cursor; a loop region ending on the clip end keeps looping.",
     steps: [
         u.step("Create a project with a 2 s clip", function () {
             u.run("command://project/close")
@@ -113,6 +116,41 @@ var testCase = {
             waitForPlayheadPast("back into the loop region", LOOP_START + 0.2, 3000)
             waitForPlayheadPast("to the loop region end again", LOOP_END - 0.3, 3000)
             waitForPlayheadBefore("looping again", LOOP_START + 0.5, 3000)
+            stop()
+        }),
+        u.step("Looping off, cursor inside the clip and the loop region: play runs past the clip end to the loop region end, then back to the cursor", function () {
+            toggleLoop()
+            u.sleep(300)
+            if (Playback.loopRegion.active) u.fail("looping should be off")
+            seek(1.7, false)
+            togglePlay()
+            waitForPlayheadPast("past the clip end with looping off", CLIP_END + 0.2, 3000)
+            waitForStop("at the loop region end", 3000)
+            expectPlayheadAt("after the stop", 1.7)
+            u.approx(Playback.cursor, 1.7, "cursor")
+        }),
+        u.step("Play again after that run: restarts from the cursor, not from the project start", function () {
+            togglePlay()
+            if (!waitFor(playing, 2000)) u.fail("play again: playback did not start (" + state() + ")")
+            if (pos() < 1.7 - 0.05) u.fail("play again: restarted before the cursor (" + state() + ")")
+            waitForPlayheadPast("from the cursor", 1.9, 1500)
+            waitForStop("at the loop region end again", 3000)
+            expectPlayheadAt("after the stop", 1.7)
+        }),
+        u.step("A loop region ending exactly on the clip end keeps looping", function () {
+            u.select(1.0, CLIP_END)
+            u.run("command://playback/set-loop-region-to-selection")
+            u.sleep(300)
+            var loop = Playback.loopRegion
+            u.approx(loop.end, CLIP_END, "loop region end")
+            if (!loop.active) u.fail("looping should be on")
+            u.select(0, 0)
+            seek(1.2, false)
+            togglePlay()
+            for (var pass = 1; pass <= 3; pass++) {
+                waitForPlayheadPast("to the clip end, pass " + pass, CLIP_END - 0.3, 3000)
+                waitForPlayheadBefore("wrapped to the loop region start, pass " + pass, 1.0 + 0.5, 3000)
+            }
             stop()
         })
     ]
