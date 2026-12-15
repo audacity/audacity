@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       retyped_branch_name:
-        description: "Retype the current branch name to confirm you are on the correct branch"
+        description: "This replaces the source strings on Transifex with those of the selected branch. Retype the branch name to confirm"
         required: true
 
 jobs:
