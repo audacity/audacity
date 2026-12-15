@@ -197,6 +197,8 @@ OptionalMessage AmplifyEffect::DoLoadFactoryDefaults(EffectSettings& /*settings*
 
 bool AmplifyEffect::Init()
 {
+    DestroyOutputTracks();
+
     auto range = inputTracks()->Selected<const Au3WaveTrack>();
     if (range.empty() || muse::RealIsEqualOrMore(mT0, mT1)) {
         mLastError = TranslatableString("effects-amplify", "No audio selected").translated().toStdString();
