@@ -230,10 +230,8 @@ void TrackeditActionsController::init()
     cd->onRequest<SelectTimeCommand>(this, [this](const SelectTimeCommand& command) { return selectTime(command); });
     cd->onRequest<SelectTracksCommand>(this, [this](const SelectTracksCommand& command) { return selectTracks(command); });
     cd->onRequest<SelectCommand>(this, [this](const SelectCommand& command) { return select(command); });
-    cd->onRequest<SelectNextClipCommand>(this, [this](const SelectNextClipCommand&) { return selectAdjacentClip(ClipStep::Next); });
-    cd->onRequest<SelectPreviousClipCommand>(this, [this](const SelectPreviousClipCommand&) {
-        return selectAdjacentClip(ClipStep::Previous);
-    });
+    cd->onRequest<SelectNextClipCommand>(this, [this]() { return selectAdjacentClip(ClipStep::Next); });
+    cd->onRequest<SelectPreviousClipCommand>(this, [this]() { return selectAdjacentClip(ClipStep::Previous); });
     cd->onRequest(this, TRACKEDIT_ZERO_CROSS_COMMAND, [this]() { return moveCursorToClosestZeroCrossing(); });
 
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND, [this](const Params& params) {
