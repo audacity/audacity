@@ -71,6 +71,24 @@ au::au3cloud::UploadMode toUploadMode(CloudSaveMode mode)
 
     return au::au3cloud::UploadMode::NormalUpdate;
 }
+
+std::string extensionPatterns(const std::vector<std::string>& extensions)
+{
+    std::string patterns;
+    for (const std::string& ext : extensions) {
+        if (ext.empty()) {
+            continue;
+        }
+
+        if (!patterns.empty()) {
+            patterns += " ";
+        }
+
+        patterns += "*." + ext;
+    }
+
+    return patterns;
+}
 }
 
 ProjectActionsController::ProjectActionsController(muse::modularity::ContextPtr ctx)
@@ -741,20 +759,7 @@ async::Notification ProjectActionsController::projectBeingDownloadedChanged() co
 
 muse::io::paths_t ProjectActionsController::selectOpeningFiles()
 {
-    std::vector<std::string> supportedExtensions = importer()->supportedExtensions();
-
-    std::string mediaExt;
-    for (const std::string& ext : supportedExtensions) {
-        if (ext.empty()) {
-            continue;
-        }
-
-        if (!mediaExt.empty()) {
-            mediaExt += " ";
-        }
-
-        mediaExt += "*." + ext;
-    }
+    const std::string mediaExt = extensionPatterns(importer()->supportedExtensions());
 
     const std::string projectExt = "*.aup3 *.aup4";
     const std::string allExt = mediaExt.empty() ? projectExt : projectExt + " " + mediaExt;
@@ -792,9 +797,11 @@ muse::io::paths_t ProjectActionsController::selectOpeningFiles()
 muse::io::paths_t ProjectActionsController::selectImportFiles()
 {
     std::string audioFileExt
-        = "*.aac *.ac3 *.mp2 *.mp3 *.wma *.wav *.flac *.ogg *.opus *.aif *.aiff *.amr *.ape *.au *.dts *.mpc *.tta *.wv *.shn *.voc *.mmf";
+        = "*.aac *.ac3 *.mp2 *.mp3 *.m4a *.m4b *.m4r *.wma *.wav *.flac *.ogg *.mogg *.opus *.aif *.aiff *.amr *.ape *.au "
+          "*.dts *.dtshd *.mpc *.tta *.wv *.shn *.voc *.mmf *.dsf *.dsd *.dff";
     std::string videoFileExt
-        = "*.avi *.mp4 *.mkv *.mov *.flv *.wmv *.asf *.webm *.mpg *.mpeg *.m4v *.ts *.gxf *.mxf *.nut *.dv *.3gp *.3g2 *.mj2";
+        = "*.avi *.mp4 *.mkv *.mov *.flv *.wmv *.asf *.webm *.mpg *.mpeg *.m4v *.ts *.m2t *.m2ts *.mts "
+          "*.gxf *.mxf *.nut *.dv *.3gp *.3g2 *.mj2";
     std::string gameMediaFileExt
         =
             "*.roq *.bethsoftvid *.c93 *.dsicin *.dxa *.ea *.cdata *.film_cpk *.idcin *.ipmovie *.psxstr *.rl2 *.siff *.smk *.thp *.tiertexseq *.vmd *.wc3movie *.wsaud *.wsvqa *.txd";
@@ -803,10 +810,8 @@ muse::io::paths_t ProjectActionsController::selectImportFiles()
     std::string rawFileExt
         =
             "*.al *.ul *.s16be *.u16be *.s8 *.u8 *.ub *.uw *.4xm *.MTV *.afc *.aifc *.apc *.apl *.mac *.avs *.302 *.daud *.ffm *.cgi *.mm *.mpegtsraw *.mpegvideo *.nuv *.sw *.sb *.son *.sol *.vfwcap";
-    std::string textFileExt = "*.txt *.srt *.vtt";
 
-    std::string allExt = audioFileExt + " " + videoFileExt + " " + gameMediaFileExt + " " + streamingFileExt + " "
-                         + animationAndImageFileExt + " " + rawFileExt + " " + textFileExt;
+    const std::string allExt = extensionPatterns(importer()->supportedExtensions());
 
     std::vector<std::string> filter {
         trc("project", "All supported files") + " (*.mp3,*.aac, ...) (" + allExt + ")",
@@ -815,7 +820,8 @@ muse::io::paths_t ProjectActionsController::selectImportFiles()
         trc("project", "Game media files") + " (*.roq,*.ea, ...) (" + gameMediaFileExt + ")",
         trc("project", "Streaming files") + " (*.rtsp,*.sdp, ...) (" + streamingFileExt + ")",
         trc("project", "Animation and image files") + " (*.gif, ...) (" + animationAndImageFileExt + ")",
-        trc("project", "Raw files") + " (*.al,*.ul, ...) (" + rawFileExt + ")"
+        trc("project", "Raw files") + " (*.al,*.ul, ...) (" + rawFileExt + ")",
+        trc("global", "All files") + " (*)"
     };
 
     io::path_t defaultDir = configuration()->lastOpenedProjectsPath();
