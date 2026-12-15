@@ -622,11 +622,15 @@ void PlaybackController::seekWhilePlayingSelection(const muse::secs_t secs)
     //! NOTE: before the seek, as the player reports the new position re-entrantly
     m_playedSelection->seekedPastTheEnd = pastTheEnd;
 
-    if (isPlaying() && !isLoopRegionActive()) {
+    // Check if we can seek on the fly or if we must stop before. If we started the play-selection
+    // command with looping ON, the old (non-default) playback policy was chosen. If the loop was
+    // turned off since and we're still with the non-default, a stop is needed first.
+    // TODO: This is a mess and the fundaments will have to be reworked.
+    if (isPlaying() && !isLoopRegionActive() && player()->isPlayingWithDefaultPolicy()) {
         doSeek(secs, true);
     } else {
-        //! NOTE: a seek tears a paused stream down, and with a loop region active the selection
-        //! plays as a one-shot range the engine cannot reposition: restart from the seek time
+        //! NOTE: a seek tears a paused stream down, and the others cannot be repositioned within
+        //! the selection by the engine: restart from the seek time
         player()->stop();
         doSeek(secs, false);
         if (isLoopRegionActive()) {

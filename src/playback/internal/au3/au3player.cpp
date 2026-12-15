@@ -376,6 +376,11 @@ muse::ValNt<bool> Au3Player::reachedEnd() const
     return m_reachedEnd;
 }
 
+bool Au3Player::isPlayingWithDefaultPolicy() const
+{
+    return audioEngine()->transportUsesDefaultPolicy();
+}
+
 PlaybackRegion Au3Player::playbackRegion() const
 {
     Au3Project& project = projectRef();

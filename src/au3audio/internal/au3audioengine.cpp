@@ -161,6 +161,11 @@ bool Au3AudioEngine::isSeekPending() const
     return AudioIO::Get()->IsSeekPending();
 }
 
+bool Au3AudioEngine::transportUsesDefaultPolicy() const
+{
+    return m_transportUsesDefaultPolicy;
+}
+
 bool Au3AudioEngine::isMonitoring() const
 {
     return AudioIO::Get()->IsMonitoring();
@@ -212,6 +217,7 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     auto& audioIO = *AudioIO::Get();
     const int token = audioIO.StartTransport(sequences, startTime, endTime, mixerEndTime, au3Options);
     if (token > 0) {
+        m_transportUsesDefaultPolicy = options.isDefaultPolicy;
         ProjectAudioIO::Get(project).SetAudioIOToken(token);
         LOGI() << "PortAudio latency report (ms): outputLatency=" << audioIO.GetHardwarePlaybackLatencyMs() <<
             ", inputLatency=" << audioIO.GetHardwareCaptureLatencyMs();
@@ -221,6 +227,7 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
 
 void Au3AudioEngine::stopTransport()
 {
+    m_transportUsesDefaultPolicy = false;
     AudioIO::Get()->StopTransport();
     AudioIO::Get()->StopMonitoring();
     AudioIO::Get()->WaitWhileBusy();

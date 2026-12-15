@@ -91,6 +91,22 @@ public:
         ON_CALL(*m_player, playbackPositionChanged())
         .WillByDefault(Return(m_playbackPositionChanged));
 
+        //! NOTE: report the running playback's policy as Au3Player does: play() starts it with the
+        //! default policy, playRange() as a one-shot range. A stream that a test merely reports
+        //! running, without starting it, is a default-policy one
+        ON_CALL(*m_player, isPlayingWithDefaultPolicy())
+        .WillByDefault(Return(true));
+        ON_CALL(*m_player, play(_))
+        .WillByDefault([this](std::optional<secs_t>) {
+            ON_CALL(*m_player, isPlayingWithDefaultPolicy())
+            .WillByDefault(Return(true));
+        });
+        ON_CALL(*m_player, playRange(_))
+        .WillByDefault([this](const PlaybackRegion&) {
+            ON_CALL(*m_player, isPlayingWithDefaultPolicy())
+            .WillByDefault(Return(false));
+        });
+
         EXPECT_CALL(*m_playback, player(_))
         .WillOnce(Return(m_player));
 
@@ -2801,6 +2817,44 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingASelection_KeepsTheSel
     ON_CALL(*m_player, playbackPosition())
     .WillByDefault(Return(secs_t(20.0)));
     m_playbackPositionChanged.send(secs_t(20.0));
+}
+
+/**
+ * @brief A seek past a selection whose playback started with looping on restarts from there, even once looping is off
+ * @details With looping on, the selection plays as a one-shot range (Au3Player::playRange), whose
+ *          stream cannot run past the selection end: its policy (au3's PlaybackPolicy) clamps a seek
+ *          to the range and ends there.
+ *          Turning looping off does not replace that stream, so a seek past the selection must
+ *          restart playback from the seek time, as while looping is on, not seek in-stream.
+ *          Review comment on PR #12755: discussion_r4910550174
+ */
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_StartedWithActiveLoop_ThenLoopTurnedOff_PastTheSelectionEnd_RestartsFromThere)
+{
+    //! [GIVEN] The selection {10, 20} is being played as a one-shot range, with the active loop region {40, 60}
+    letTheLoopRegionReportItsState();
+    setActiveLoopRegion(40.0, 60.0);
+    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    .Times(1);
+    startPlayingSelection(10.0, 20.0);
+
+    //! [GIVEN] Looping is turned off while it plays
+    toggleLoop();
+    ASSERT_FALSE(m_player->isLoopRegionActive());
+
+    //! [THEN] The one-shot stream is not seeked in-stream: it would land on the selection end and stop
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
+    .Times(0);
+
+    //! [THEN] Playback is restarted from the seek time
+    EXPECT_CALL(*m_player, stop())
+    .Times(1);
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
+    .Times(1);
+    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    .Times(1);
+
+    //! [WHEN] Seek past the selection end, continuing playback
+    seek(30.0, true);
 }
 
 /**

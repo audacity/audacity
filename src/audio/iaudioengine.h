@@ -49,6 +49,7 @@ public:
     virtual double transportTime() const = 0;
     //! Whether a seek() is requested that the stream has not applied yet (transportTime() still runs on from before it)
     virtual bool isSeekPending() const = 0;
+    virtual bool transportUsesDefaultPolicy() const = 0;
 
     struct StartTransportOptions {
         bool isDefaultPolicy = true;

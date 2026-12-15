@@ -48,6 +48,8 @@ public:
     muse::async::Channel<PlaybackStatus> playbackStatusChanged() const override;
     muse::ValNt<bool> reachedEnd() const override;
 
+    bool isPlayingWithDefaultPolicy() const override;
+
     PlaybackRegion playbackRegion() const override;
     void setPlaybackRegion(const PlaybackRegion& region) override;
     muse::secs_t playableEndTime() const override;

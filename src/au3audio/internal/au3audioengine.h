@@ -37,6 +37,7 @@ public:
     bool isStreamActive(AudacityProject& project) const override;
     double transportTime() const override;
     bool isSeekPending() const override;
+    bool transportUsesDefaultPolicy() const override;
     bool isMonitoring() const override;
     std::optional<audio::AudioStreamDescriptor> currentStream() const override;
 
@@ -95,5 +96,6 @@ private:
      * @brief How much of what AudioIO gave the varispeed device let hear, for the playback position.
      */
     HeardFrames m_heardFrames;
+    bool m_transportUsesDefaultPolicy = false;
 };
 }
