@@ -3,14 +3,20 @@
 */
 #pragma once
 
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <limits>
 #include <optional>
+#include <type_traits>
 #include <memory>
 #include <vector>
 
+#include "audio/audiotypes.h"
 #include "audio/iaudiometer.h"
+
+#include "au3-utility/MemoryX.h" // MessageBuffer.h needs it first
+#include "au3-utility/MessageBuffer.h"
 
 #include "au3-realtime-effects/RealtimeEffectManager.h"
 
@@ -55,6 +61,11 @@ public:
     void start();
     void stop();
 
+    //! Any thread: the tracks whose meters show the input, as a recording would route it into them. Only the first
+    //! MaxMeteredTracks are kept.
+    void setMeteredTracks(const std::vector<audio::MonitoredTrack>& tracks);
+    static constexpr size_t MaxMeteredTracks = 64;
+
     // IDeviceCallback
     void process(const float* const* input, int numInputChannels, float* const* output, int numOutputChannels, int frames) override;
 
@@ -66,6 +77,15 @@ private:
     const std::atomic<float>& m_inputVolume;
     CaptureInput m_input;
     std::vector<const float*> m_inputPointers;
+
+    struct MeteredTracks {
+        std::array<audio::MonitoredTrack, MaxMeteredTracks> tracks {};
+        size_t count = 0;
+    };
+    static_assert(std::is_trivially_copyable_v<MeteredTracks>, "MessageBuffer::Read moves from its slot");
+    MessageBuffer<MeteredTracks> m_meteredTracks;
+    //! Device thread: the channels of those tracks
+    std::array<MeteredTrackChannel, MaxMeteredTracks * maxCaptureChannelsPerTrack> m_meteredTrackChannels {};
 
     // If played through the effects: the input's chain, then the master's effects, rendered as a block by stream index
     std::optional<RealtimeEffects::InitializationScope> m_effectsInitialization;

@@ -77,8 +77,7 @@ public:
 
     void startMonitoring(AudacityProject& project) override;
     void stopMonitoring() override;
-    //! TODO: the meters of these tracks don't show the input while monitoring, as AudioIO's do
-    void setMonitoredTracks(const std::vector<audio::MonitoredTrack>&) override {}
+    void setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks) override;
     //! The input is monitored through its effects, then the master's
     void setMonitoredTrack(std::optional<int64_t> track) override;
 
@@ -123,6 +122,8 @@ private:
     const audio::IAudioDriverController* m_driverController = nullptr;
 
     std::optional<int64_t> m_monitoredTrack;
+    //! Whose meters show the input while monitoring
+    std::vector<audio::MonitoredTrack> m_monitoredTracks;
     std::unique_ptr<IoCallback> m_stream;
     std::unique_ptr<MonitoringCallback> m_monitoring;
     int m_nextStreamToken = 1;

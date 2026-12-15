@@ -26,6 +26,7 @@ MonitoringCallback::MonitoringCallback(AudacityProject& project, std::unique_ptr
     m_meter{std::move(meter)}, m_inputVolume{inputVolume}, m_input{m_device->numInputChannels(), m_blockSize},
     m_inputPointers(static_cast<size_t>(m_input.numChannels()))
 {
+    m_meteredTracks.Initialize();
     if (!this->effects) {
         return;
     }
@@ -56,6 +57,14 @@ MonitoringCallback::MonitoringCallback(AudacityProject& project, std::unique_ptr
     for (auto& buffer : m_stereo) {
         buffer.assign(maxFrames, 0.f);
     }
+}
+
+void MonitoringCallback::setMeteredTracks(const std::vector<audio::MonitoredTrack>& tracks)
+{
+    MeteredTracks metered;
+    metered.count = std::min(tracks.size(), MaxMeteredTracks);
+    std::copy_n(tracks.begin(), metered.count, metered.tracks.begin());
+    m_meteredTracks.Write(metered);
 }
 
 RealtimeEffects::InitializationScope* MonitoringCallback::effectsInitialization()
@@ -104,6 +113,19 @@ void MonitoringCallback::process(const float* const* inputChannelData, int numIn
         return;
     }
 
+    // As AudioIO, the input shows on the meters of the tracks it would be recorded into, routed as it would be
+    const auto inputChannels = static_cast<size_t>(m_input.numChannels());
+    const MeteredTracks metered = m_meteredTracks.Read();
+    size_t numMeteredChannels = 0;
+    for (size_t i = 0; i < metered.count; ++i) {
+        const auto& track = metered.tracks[i];
+        for (size_t ch = 0; ch < std::min(track.channels, maxCaptureChannelsPerTrack); ++ch) {
+            m_meteredTrackChannels[numMeteredChannels++]
+                = { track.trackId, static_cast<uint8_t>(ch), GetCaptureChannelSources(inputChannels, track.channels, ch) };
+        }
+    }
+    const std::span<const MeteredTrackChannel> meteredTrackChannels { m_meteredTrackChannels.data(), numMeteredChannels };
+
     // The device may call back with more frames than it said it would
     const auto now = std::chrono::steady_clock::now();
     for (int done = 0; done < numSamples;) {
@@ -113,7 +135,7 @@ void MonitoringCallback::process(const float* const* inputChannelData, int numIn
         }
         m_input.read(m_inputPointers.data(), frames, m_inputVolume.load(std::memory_order_relaxed));
         if (m_meter) {
-            m_input.sendToMeter(*m_meter, {}, now);
+            m_input.sendToMeter(*m_meter, meteredTrackChannels, now);
         }
         if (m_chain) {
             // Through the effects, rendered as the block from the next stream index
