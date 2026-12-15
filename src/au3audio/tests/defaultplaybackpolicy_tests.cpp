@@ -169,7 +169,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekOntoTheLoopEndWhileLooping_RestartsTheTim
 }
 
 /**
- * @brief SPEC (issue #11477, PR #12755): turning looping off mid-stream continues to the playable end
+ * @brief SPEC (issues #11477, #13035; PR #12755): turning looping off mid-stream continues to the playable end
  * @details The loop region {0.3, 0.8} reaches past the track end (0.5). When the user turns
  *          looping off while the stream runs, playback must go on to the loop region end,
  *          because a disabled loop region still marks the play range. Ending at the track
@@ -246,7 +246,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBeforeTheLoopWhileLooping_LandsThere)
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end while looping runs on to the playable end
+ * @brief SPEC (issue #13028, PR #12755): a seek past the loop region end while looping runs on to the playable end
  * @details The loop region {1.0, 1.5} lies inside a 3 s project. A ruler click after the loop
  *          region must land there and play on to the playable end without looping, exactly
  *          like a stream started from a cursor after the loop region. AU3 clamped the seek
@@ -276,7 +276,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndWhileLooping_RunsOnToThePla
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end from before it runs on to the playable end
+ * @brief SPEC (issue #13028, PR #12755): a seek past the loop region end from before it runs on to the playable end
  * @details Same as from inside the loop region: the playhead had not entered it yet
  */
 TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndFromBeforeTheLoop_RunsOnToThePlayableEnd)
@@ -345,7 +345,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBeyondThePlayableEndWhileLooping_IsClampe
 }
 
 /**
- * @brief SPEC (PR #12755): a seek just past the loop region end runs on, it does not snap back
+ * @brief SPEC (issue #13021, PR #12755): a seek just past the loop region end runs on, it does not snap back
  * @details The policy tolerates a loop end dragged up to 0.5 s left of a looping playhead.
  *          That allowance must not capture a playhead that lands just past the loop end by
  *          a seek: after the loop region the cursor wins and playback runs on
@@ -369,7 +369,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekJustPastTheLoopEnd_WithinTheOldAllowance_
 }
 
 /**
- * @brief SPEC (PR #12755): playback started just past the loop region end runs on, it does not snap back
+ * @brief SPEC (issue #13021, PR #12755): playback started just past the loop region end runs on, it does not snap back
  * @details Same allowance, from Play with the cursor 0.2 s after the loop region end
  */
 TEST_F(DefaultPlaybackPolicyTests, PlayFromJustPastTheLoopEnd_WithinTheOldAllowance_RunsOn)
@@ -389,7 +389,7 @@ TEST_F(DefaultPlaybackPolicyTests, PlayFromJustPastTheLoopEnd_WithinTheOldAllowa
 }
 
 /**
- * @brief Playback started past the loop region runs to the playable end without looping
+ * @brief Playback started past the loop region runs to the playable end without looping (issue #13021)
  * @details Pins the engine behaviour the seek rules build on: Play with the cursor after
  *          the loop region is a plain run to the playable end
  */

@@ -1,7 +1,7 @@
 /*
  * Audacity: A Digital Audio Editor
  *
- * TC4.2: Seeks past the loop region end (PR #12755)
+ * TC4.2: Seeks past the loop region end (issues #13028, #13021, #13035, #12171; PR #12755)
  *
  * A loop region {1.0, 2.0} inside a 4 s clip. A seek within the playable range continues
  * (or starts) playback from the seek time, whatever the state:

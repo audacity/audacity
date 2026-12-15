@@ -1223,7 +1223,7 @@ TEST_F(PlaybackControllerTests, Seek_WithTriggeringPlay_FromTimeThatIsMoreThanTo
  */
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end while playing continues playback from there
+ * @brief SPEC (issue #13028, PR #12755): a seek past the loop region end while playing continues playback from there
  * @details The ruler click lands after the loop region: playback goes on from the clicked
  *          time to the playable end, in-stream. Before, the seek counted as outside the
  *          play region and stopped playback wherever the playhead was
@@ -1248,7 +1248,7 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlaying_WithActiveLoop_PastTheLoopEnd_
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end without triggering play only moves the cursor
+ * @brief SPEC (issue #13028, PR #12755): a seek past the loop region end without triggering play only moves the cursor
  * @details A seek while playing that does not ask to continue from there (e.g. the clips view)
  *          sets where the next play starts; playback is left alone
  */
@@ -1740,7 +1740,7 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlaying_BeyondTheProjectEnd_StopsAndMo
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end while paused stops the stream and plays from there
+ * @brief SPEC (issue #13028, PR #12755): a seek past the loop region end while paused stops the stream and plays from there
  * @details A paused stream is torn down by a seek (as before); with triggering play the
  *          playback restarts from the clicked time, after the loop region
  */
@@ -1808,7 +1808,7 @@ TEST_F(PlaybackControllerTests, Seek_WhenPaused_WithActiveLoop_BeyondThePlayable
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past the loop region end while stopped plays from there
+ * @brief SPEC (issue #13021, PR #12755): a seek past the loop region end while stopped plays from there
  * @details The ruler click after the loop region starts playback from the clicked time
  *          (which then runs to the playable end). Before, the seek counted as outside the
  *          play region and nothing played
