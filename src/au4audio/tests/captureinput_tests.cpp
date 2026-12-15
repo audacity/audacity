@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 
 #include <map>
+#include <utility>
 #include <vector>
 
 #include "../internal/captureinput.h"
@@ -12,16 +13,13 @@ namespace {
 constexpr int TEST_FRAMES = 4;
 constexpr float TEST_VOLUME = 0.5f;
 
-//! Records what each channel of the main meter got
+//! Records what each channel of the main meter, and of each track's meter, got
 class TestMeter final : public au::audio::IAudioMeter
 {
 public:
     void push(uint8_t channel, const InterleavedSampleData& data, const std::optional<TrackId>& trackId) override
     {
-        if (trackId) {
-            return;
-        }
-        auto& samples = main[channel];
+        auto& samples = trackId ? tracks[{ trackId->value, channel }] : main[channel];
         samples.clear();
         for (size_t i = 0; i < data.frames; ++i) {
             samples.push_back(data.buffer[i * data.nChannels]);
@@ -35,6 +33,7 @@ public:
     }
 
     std::map<uint8_t, std::vector<float> > main;
+    std::map<std::pair<int64_t, uint8_t>, std::vector<float> > tracks;
 };
 }
 
@@ -75,5 +74,39 @@ TEST(CaptureInputTests, MainMeterShowsTheLoudestChannelsOfInputsOfMoreThanTwo)
     //! [THEN] each side of the main meter shows the louder of its channels
     EXPECT_EQ(meter.main[0], third);
     EXPECT_EQ(meter.main[1], second);
+}
+
+TEST(CaptureInputTests, TrackMetersShowTheInputChannelsRoutedToThem)
+{
+    //! [GIVEN] a stereo input
+    const std::vector<float> left { 0.2f, 0.4f, 0.6f, 0.8f };
+    const std::vector<float> right { 0.4f, 0.6f, 0.8f, 1.f };
+    const float* input[] { left.data(), right.data() };
+    constexpr int numChannels = 2;
+    CaptureInput capture { numChannels, TEST_FRAMES };
+    constexpr float unitVolume = 1.f;
+    capture.read(input, TEST_FRAMES, unitVolume);
+
+    //! [WHEN] it is metered on a mono track, which takes both channels, and on a stereo track, each a channel
+    constexpr int64_t monoTrack = 1;
+    constexpr int64_t stereoTrack = 2;
+    constexpr size_t mono = 1;
+    constexpr size_t stereo = 2;
+    const std::vector<MeteredTrackChannel> trackChannels {
+        { monoTrack, 0, GetCaptureChannelSources(numChannels, mono, 0) },
+        { stereoTrack, 0, GetCaptureChannelSources(numChannels, stereo, 0) },
+        { stereoTrack, 1, GetCaptureChannelSources(numChannels, stereo, 1) },
+    };
+    TestMeter meter;
+    capture.sendToMeter(meter, trackChannels, {});
+
+    //! [THEN] the mono track shows their average, as it records it, and the stereo track each of them
+    const auto& monoSamples = meter.tracks[{ monoTrack, 0 }];
+    ASSERT_EQ(monoSamples.size(), left.size());
+    for (size_t i = 0; i < left.size(); ++i) {
+        EXPECT_FLOAT_EQ(monoSamples[i], (left[i] + right[i]) / 2);
+    }
+    EXPECT_EQ((meter.tracks[{ stereoTrack, 0 }]), left);
+    EXPECT_EQ((meter.tracks[{ stereoTrack, 1 }]), right);
 }
 }

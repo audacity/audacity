@@ -41,6 +41,7 @@ RecordingCapture::RecordingCapture(AudacityProject& project, Settings settings, 
         schedule.mCrossfadeData.swap(*settings.crossfadeData);
     }
     m_sink.ConfigureRouting(static_cast<size_t>(settings.numInputChannels));
+    m_meteredTrackChannels = meteredTrackChannels(m_sink);
 }
 
 RecordingCapture::~RecordingCapture()
@@ -138,7 +139,7 @@ void RecordingCapture::process(const float* const* input, int offset, int frames
     const auto samples = m_input.read(m_inputPointers.data(), frames, m_inputVolume.load(std::memory_order_relaxed));
     // As AudioIO, metered even when paused
     if (m_meter) {
-        m_input.sendToMeter(*m_meter, m_sink.Sequences(), time);
+        m_input.sendToMeter(*m_meter, m_meteredTrackChannels, time);
     }
     if (paused) {
         return;

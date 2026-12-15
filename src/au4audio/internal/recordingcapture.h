@@ -89,6 +89,8 @@ private:
 
     CaptureSink m_sink;
     CaptureInput m_input;
+    //! Those of the tracks recorded into
+    std::vector<MeteredTrackChannel> m_meteredTrackChannels;
     std::vector<float> m_scratch;
     std::vector<const float*> m_inputPointers;
 
