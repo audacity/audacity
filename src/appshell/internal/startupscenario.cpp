@@ -126,6 +126,12 @@ void StartupScenario::setStartupUrl(const QString& url)
 
 muse::async::Promise<muse::Ret> StartupScenario::runOnSplashScreen()
 {
+    //! NOTE Before the first window and the dialogs of the startup are shown, which come before the first launch setup
+    if (multiwindowsProvider()->isFirstWindow() && !configuration()->hasCompletedFirstLaunchSetup()
+        && uiConfiguration()->isFollowSystemThemeAvailable()) {
+        uiConfiguration()->setFollowSystemTheme(true);
+    }
+
     return muse::async::make_promise<muse::Ret>([this](auto resolve, auto) {
         if (multiwindowsProvider()->isFirstWindow()) {
             tryCheckForUpdate();
