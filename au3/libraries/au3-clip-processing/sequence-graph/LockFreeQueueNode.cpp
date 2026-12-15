@@ -19,6 +19,7 @@ LockFreeQueueNode::LockFreeQueueNode(std::shared_ptr<ISequenceProcessingNode> in
     , mChunkSize{chunkSize}
     , mResyncLead{static_cast<long long>(resyncLead)}
     , mChunks(numChunks)
+    , mTargetNumChunks{numChunks}
     , mWritePointers(numChannels)
 {
     for (auto& chunk : mChunks) {
@@ -40,6 +41,11 @@ void LockFreeQueueNode::Start()
     while (Produce()) {
     }
     mWorker = std::thread { [this] { Work(); } };
+}
+
+void LockFreeQueueNode::SetTargetNumChunks(size_t numChunks)
+{
+    mTargetNumChunks.store(std::clamp<size_t>(numChunks, 1, mChunks.size()), std::memory_order_relaxed);
 }
 
 void LockFreeQueueNode::Invalidate()
@@ -67,7 +73,7 @@ bool LockFreeQueueNode::Produce()
     }
 
     const auto numWritten = mNumWritten.load(std::memory_order_relaxed);
-    if (numWritten - mNumRead.load(std::memory_order_acquire) == mChunks.size()) {
+    if (numWritten - mNumRead.load(std::memory_order_acquire) >= mTargetNumChunks.load(std::memory_order_relaxed)) {
         return false;
     }
     if (mNext + static_cast<long long>(mChunkSize) <= readerIndex) {

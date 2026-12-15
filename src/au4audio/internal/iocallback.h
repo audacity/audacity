@@ -103,6 +103,10 @@ private:
     int64_t toSamples(double time) const { return static_cast<int64_t>(std::llround(time * m_sampleRate)); }
     double toTime(int64_t samples) const { return samples / m_sampleRate; }
 
+    //! How many chunks the tracks keep rendered ahead, for a device of this clock ratio
+    size_t readAheadNumChunks(double clockRatio) const;
+    //! Device thread: as many as the clock ratio is about to need
+    void updateReadAheadTarget();
     //! Once the playhead is set
     void startReadingAhead();
     //! Any thread, after the playhead changed what it plays ahead of the device: what was rendered ahead isn't played
@@ -130,7 +134,13 @@ private:
     const std::weak_ptr<AudacityProject> m_wProject;
     const int m_blockSize;
     const size_t m_readAheadChunkSize;
+    //! As the setting says
+    const size_t m_readAheadSettingNumChunks;
+    //! As much as the device may ask for at once, at clock ratio 1
+    const size_t m_readAheadFramesAtOnce;
+    //! Room for the fastest the device's clock may run; the tracks keep less rendered ahead when it runs slower
     const size_t m_readAheadNumChunks;
+    size_t m_readAheadTargetNumChunks = 0;
     LockFreeQueue<audio::AudioCallbackInfo>& m_callbackInfos;
     LockFreeQueue<PlayedRange>& m_playedRanges;
     const std::atomic<float>& m_playbackVolume;
