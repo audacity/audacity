@@ -27,6 +27,8 @@
  * ahead.
  *
  * Once started, the input is only read by the worker.
+ *
+ * The worker may queue fewer chunks than there is room for: see `SetTargetNumChunks`.
  */
 class LockFreeQueueNode final : public ISequenceProcessingNode
 {
@@ -39,6 +41,10 @@ public:
 
     //! Fills the queue, then starts the worker. Call once, before reading.
     void Start();
+
+    //! Any thread: how many chunks the worker keeps queued, within the room there is. All of them, until set.
+    //! E.g. a stream whose device runs faster reads more at a time, and needs more queued: the room is for the fastest.
+    void SetTargetNumChunks(size_t numChunks);
 
     //! Any thread, after the input changed: what is queued isn't read anymore, and the worker resynchronizes
     void Invalidate();
@@ -86,6 +92,7 @@ private:
     //! How many chunks were written and read in total; a chunk is queued from its writing to its reading
     std::atomic<size_t> mNumWritten { 0 };
     std::atomic<size_t> mNumRead { 0 };
+    std::atomic<size_t> mTargetNumChunks;
 
     //! Incremented when the input changes
     std::atomic<uint32_t> mGeneration { 0 };

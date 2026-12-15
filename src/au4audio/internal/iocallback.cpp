@@ -24,13 +24,12 @@
 using namespace au::au4audio;
 
 namespace {
-//! However short the setting, as much as the device may ask for at once, and the chunk being rendered: the device waits for
-//! whole blocks. Its blocks may come in a burst, as much as it buffers, e.g. when it also captures: its latency.
-size_t readAheadNumChunks(const au::audio::IDevice& device, size_t settingNumChunks, size_t chunkSize)
+//! As much as the device may ask for at once, at clock ratio 1: the device waits for whole blocks. Its blocks may come in
+//! a burst, as much as it buffers, e.g. when it also captures: its latency.
+size_t framesAtOnce(const au::audio::IDevice& device)
 {
     const auto buffered = std::ceil(std::max(device.inputLatency(), device.outputLatency()) * device.sampleRate());
-    const auto atOnce = std::max(static_cast<size_t>(device.blockSize()), static_cast<size_t>(buffered));
-    return std::max(settingNumChunks, (atOnce + chunkSize - 1) / chunkSize + 1);
+    return std::max(static_cast<size_t>(device.blockSize()), static_cast<size_t>(buffered));
 }
 
 using Segments = std::vector<std::pair<int64_t, int64_t> >;
@@ -57,9 +56,8 @@ IoCallback::IoCallback(AudacityProject& project, int token, std::unique_ptr<audi
     : project{project}, token{token}, followsPlayRegion{followsPlayRegion}, m_sampleRate{device->sampleRate()},
     m_wProject{project.shared_from_this()}, m_blockSize{device->blockSize()},
     m_readAheadChunkSize{static_cast<size_t>(std::max(1L, std::lround(readAheadChunkDuration * m_sampleRate)))},
-    m_readAheadNumChunks{readAheadNumChunks(*device,
-                                            static_cast<size_t>(std::max(1L, std::lround(readAheadDuration / readAheadChunkDuration))),
-                                            m_readAheadChunkSize)},
+    m_readAheadSettingNumChunks{static_cast<size_t>(std::max(1L, std::lround(readAheadDuration / readAheadChunkDuration)))},
+    m_readAheadFramesAtOnce{framesAtOnce(*device)}, m_readAheadNumChunks{readAheadNumChunks(device->maxClockRatio())},
     m_callbackInfos{callbackInfos}, m_playedRanges{playedRanges}, m_playbackVolume{playbackVolume}, m_device{std::move(device)}
 {
 }
@@ -292,8 +290,29 @@ void IoCallback::stop()
     m_effectsInitialization.reset();
 }
 
+size_t IoCallback::readAheadNumChunks(double clockRatio) const
+{
+    // However short the setting, as much as the device may ask for at once, and the chunk being rendered. Slower, it asks
+    // for less, but no less than at clock ratio 1 is kept.
+    const auto atOnce = static_cast<size_t>(std::ceil(static_cast<double>(m_readAheadFramesAtOnce) * std::max(1.0, clockRatio)));
+    return std::max(m_readAheadSettingNumChunks, (atOnce + m_readAheadChunkSize - 1) / m_readAheadChunkSize + 1);
+}
+
+void IoCallback::updateReadAheadTarget()
+{
+    const auto target = std::min(readAheadNumChunks(m_device->nextClockRatio()), m_readAheadNumChunks);
+    if (target == m_readAheadTargetNumChunks) {
+        return;
+    }
+    m_readAheadTargetNumChunks = target;
+    for (const auto& track : m_tracks) {
+        track.queue->SetTargetNumChunks(target);
+    }
+}
+
 void IoCallback::startReadingAhead()
 {
+    updateReadAheadTarget();
     for (const auto& track : m_tracks) {
         track.queue->Start();
     }
@@ -349,6 +368,9 @@ void IoCallback::process(const float* const* inputChannelData, int numInputChann
     const auto monitored = m_monitoredInput && numInputChannels >= m_monitoredInput->numInputChannels() ? inputChannelData : nullptr;
     m_seeksSeen = m_seeks.load(std::memory_order_acquire);
 
+    updateReadAheadTarget();
+    // A device whose clock runs faster plays what it is given in less time
+    const double playedRate = m_sampleRate * m_device->clockRatio();
     const auto callbackStart = std::chrono::steady_clock::now();
     const auto dacTime = callbackStart
                          + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
@@ -358,7 +380,7 @@ void IoCallback::process(const float* const* inputChannelData, int numInputChann
     while (done < numSamples && !m_finished) {
         const int frames = std::min(numSamples - done, m_blockSize);
         const auto chunkDacTime = dacTime + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-            std::chrono::duration<double>(done / m_sampleRate));
+            std::chrono::duration<double>(done / playedRate));
         int chunkUnplayed = 0;
         if (!paused) {
             if (m_monitoredInput) {
@@ -375,7 +397,7 @@ void IoCallback::process(const float* const* inputChannelData, int numInputChann
     if (m_finished) {
         // After what the device buffered
         m_endHeard = dacTime + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-            std::chrono::duration<double>(numSamples / m_sampleRate));
+            std::chrono::duration<double>(numSamples / playedRate));
     }
     if (paused) {
         return;
@@ -384,10 +406,10 @@ void IoCallback::process(const float* const* inputChannelData, int numInputChann
     if (numSamples > unplayed) {
         const auto played = numSamples - unplayed;
         m_callbackInfos.Put({ dacTime, played, std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                  std::chrono::duration<double>(played / m_sampleRate)) });
+                                  std::chrono::duration<double>(played / playedRate)) });
     }
     const double duration = std::chrono::duration<double>(std::chrono::steady_clock::now() - callbackStart).count();
-    const double block = numSamples / m_sampleRate;
+    const double block = numSamples / playedRate;
     m_dropouts.frames += numSamples;
     if (duration > block) {
         ++m_dropouts.lateCallbacks;

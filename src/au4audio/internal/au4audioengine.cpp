@@ -24,6 +24,7 @@
 #include "iocallback.h"
 #include "monitoringcallback.h"
 #include "recordingcapture.h"
+#include "speedchangingdevice.h"
 
 using namespace au::au4audio;
 
@@ -116,6 +117,11 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     auto device = openDevice(recording ? configuration.inputChannels : 0, numChannels, options.sampleRate);
     if (!device) {
         return 0;
+    }
+    if (!recording) {
+        m_speedChanger->Prepare(options.sampleRate, numChannels);
+        m_varispeedDevice.Prepare(options.sampleRate, numChannels);
+        device = std::make_unique<SpeedChangingDevice>(std::move(device), m_varispeedDevice, *m_speedChanger);
     }
 
     // As AudioIO, recording plays from before where it starts by the lead-in, and to after where it ends by the latency
@@ -462,7 +468,18 @@ std::vector<std::pair<double, double> > Au4AudioEngine::lostCaptureIntervals() c
 
 double Au4AudioEngine::getPlaybackSampleRate() const
 {
-    return m_lastSampleRate;
+    // The device's clock runs faster at another speed: only here does it show
+    return m_lastSampleRate * m_varispeedDevice.ClockRatio();
+}
+
+void Au4AudioEngine::setPlaybackSpeed(double speed)
+{
+    m_varispeedDevice.SetSpeed(speed);
+}
+
+void Au4AudioEngine::setPlaybackPreservePitch(bool preserve)
+{
+    m_speedChanger->SetPreservePitch(preserve);
 }
 
 void Au4AudioEngine::updateTimePosition(unsigned long newlyConsumedSamples)

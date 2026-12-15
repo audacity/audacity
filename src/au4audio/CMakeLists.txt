@@ -38,6 +38,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/monitoredinput.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/monitoringcallback.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/monitoringcallback.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/speedchangingdevice.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/speedchangingdevice.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/mutesolonode.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/mutesolonode.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/playedrange.h
@@ -55,6 +57,7 @@ set(MODULE_SRC
 set_source_files_properties(${MODULE_SRC} PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
 
 set(MODULE_LINK
+    au3-audio-devices
     au3-clip-processing
     au3-mixer
     audio
