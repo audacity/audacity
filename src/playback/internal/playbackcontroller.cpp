@@ -66,7 +66,7 @@ void PlaybackController::init()
     cd->onRequest(this, PLAYBACK_TOGGLE_PLAY_STOP_COMMAND, [this]() { return togglePlayStopAction(); });
     cd->onRequest(this, PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND, [this]() { return togglePlayStopAndSetCursorAction(); });
     cd->onRequest(this, PLAYBACK_PLAY_SELECTION_COMMAND, [this]() { return playSelectionAction(); });
-    cd->onRequest<PlayFromStartCommand>(this, [this](const PlayFromStartCommand&) { return playFromStartAction(); });
+    cd->onRequest<PlayFromStartCommand>(this, [this]() { return playFromStartAction(); });
     cd->onRequest(this, PLAYBACK_PLAY_TRACKS_COMMAND, [this](const Params& params) { return playTracksAction(params); });
     cd->onRequest(this, PLAYBACK_PAUSE_COMMAND, [this]() { return pauseAction(); });
     cd->onRequest(this, PLAYBACK_STOP_COMMAND, [this]() { return stopAction(); });
