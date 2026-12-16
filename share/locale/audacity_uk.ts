@@ -761,7 +761,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
-        <translation type="unfinished"/>
+        <translation>Налаштування → Загальне</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="38"/>
@@ -1720,7 +1720,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <translation>Параметри швидкості відтворення</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
@@ -1731,17 +1731,17 @@ After recovery, save the projects to ensure changes are written to disk.</source
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Швидкість відтворення</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Збільшити швидкість відтворення</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Зменшити швидкість відтворення</translation>
     </message>
 </context>
 <context>
@@ -3070,7 +3070,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1433"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Скасувати вивантаження</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="700"/>
@@ -3078,7 +3078,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1440"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Вивантаження скасовано</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1372"/>
@@ -3626,7 +3626,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Редагувати згасання</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3674,37 +3674,37 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="216"/>
         <source>Increase track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Збільшити висоту доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="228"/>
         <source>Decrease track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зменшити висоту доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="240"/>
         <source>Increase all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Збільшити висоту усіх доріжок</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="250"/>
         <source>Decrease all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зменшити висоту усіх доріжок</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="260"/>
         <source>Collapse tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Згорнути доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="272"/>
         <source>Expand tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Розгорнути доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="284"/>
@@ -3716,31 +3716,31 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="294"/>
         <source>Expand collapsed tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Розгорнути згорнуті доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="304"/>
         <source>Fit tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Підібрати доріжки за висотою</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="316"/>
         <source>Fit all tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Підібрати усі доріжки за висотою</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="326"/>
         <source>Reset track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Скинути висоту доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="338"/>
         <source>Reset all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Скинути висоту усіх доріжок</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="348"/>
@@ -4066,19 +4066,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="368"/>
         <source>Increase playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Збільшити швидкість відтворення</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="378"/>
         <source>Decrease playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зменшити швидкість відтворення</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="388"/>
         <source>Toggle normal playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Увімкнути або вимкнути звичайну швидкість відтворення</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="398"/>
@@ -4108,7 +4108,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="42"/>
         <source>Record (second choice)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. Records the other way than Record: on a new track, or on the current track when &quot;Record on a new track&quot; is turned on</extracomment>
-        <translation type="unfinished"/>
+        <translation>Записати (другий варіант)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="73"/>
@@ -4313,7 +4313,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="318"/>
         <source>Mix stereo down to mono</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Змікшувати стерео у моно</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="328"/>
@@ -4775,43 +4775,43 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/importexport/export/exportcommands.h" line="424"/>
         <source>Export as WAV with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати як WAV з параметрами</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="468"/>
         <source>Export as MP3 with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати як MP3 з параметрами</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="513"/>
         <source>Export as FLAC with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати як FLAC з параметрами</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="563"/>
         <source>Export as OGG with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати як OGG з параметрами</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="72"/>
         <source>Play from start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відтворити з початку</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="217"/>
         <source>Select time</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Виберіть час</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="246"/>
         <source>Select tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Позначити доріжки</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="276"/>
@@ -4823,19 +4823,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/trackeditcommands.h" line="321"/>
         <source>Select next clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Позначити наступний кліп</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="330"/>
         <source>Select previous clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Позначити попередній кліп</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="27"/>
         <source>&amp;Project recovery…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відновлення про&amp;єкту…</translation>
     </message>
 </context>
 <context>
@@ -5210,7 +5210,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="138"/>
         <source>Edit the fades of the selected clips</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Редагувати згасання позначених кліпів</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="148"/>
@@ -5258,37 +5258,37 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="218"/>
         <source>Make the focused or selected tracks taller</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зробити фокусовані або позначені доріжки вищими</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="230"/>
         <source>Make the focused or selected tracks shorter</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зробити фокусовані або позначені доріжки нижчими</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="242"/>
         <source>Make all tracks taller</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зробити усі доріжки вищими</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="252"/>
         <source>Make all tracks shorter</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зробити усі доріжки нижчими</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="262"/>
         <source>Collapse the focused or selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Згорнути фокусовані або позначені доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="274"/>
         <source>Expand the focused or selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Розгорнути фокусовані або позначені доріжки до їхньої висоти до згортання</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="286"/>
@@ -5300,7 +5300,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="296"/>
         <source>Expand all collapsed tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Розгорнути усі згорнуті доріжки до їхньої висоти до згортання</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="306"/>
@@ -5649,13 +5649,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="370"/>
         <source>Play at the next faster speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відтворити на наступній вищій швидкості</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="380"/>
         <source>Play at the next slower speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відтворити на наступній нижчій швидкості</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="390"/>
@@ -6051,7 +6051,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="591"/>
         <source>Resample the selected tracks to a new sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Змінити дискретизацію позначених доріжок на нову</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="607"/>
@@ -6381,37 +6381,37 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/importexport/export/exportcommands.h" line="426"/>
         <source>Export the project audio as a WAV file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати звукові дані проєкту до файла WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="470"/>
         <source>Export the project audio as an MP3 file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати звукові дані проєкту до файла MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="515"/>
         <source>Export the project audio as a FLAC file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати звукові дані проєкту до файла FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="565"/>
         <source>Export the project audio as an Ogg Vorbis file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Експортувати звукові дані проєкту до файла Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="74"/>
         <source>Play the project from the start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відтворити проєкт з початку</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="219"/>
         <source>Select a time range relative to the project or to the current selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Виберіть діапазон часу відносно проєкту або поточного позначення</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="248"/>
@@ -6441,7 +6441,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="29"/>
         <source>Recover a corrupted project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відновити пошкоджений проєкт</translation>
     </message>
 </context>
 <context>
@@ -6499,7 +6499,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/importexport/export/exportcommands.h" line="528"/>
         <source>Bit depth</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Бітова глибина</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="533"/>
@@ -6512,21 +6512,21 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/trackeditcommands.h" line="291"/>
         <source>Start (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Початок (у секундах)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="234"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="295"/>
         <source>End (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Кінець (у секундах)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="238"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="299"/>
         <source>Relative to</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відносно</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="258"/>
@@ -6540,21 +6540,21 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/trackeditcommands.h" line="308"/>
         <source>Track count</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Кількість композицій</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="268"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="313"/>
         <source>Mode</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Режим</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="595"/>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="596"/>
         <source>Sample rate in Hz</source>
         <extracomment>Command parameter label: shown in the command parameters dialog and in the macro step summary</extracomment>
-        <translation type="unfinished"/>
+        <translation>Частота дискретизації у Гц</translation>
     </message>
 </context>
 <context>
@@ -6668,17 +6668,17 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="37"/>
         <source>Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Зробити відкритою</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="38"/>
         <source>Dock: Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Панель: зробити відкритою</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="48"/>
         <source>Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Увімкнути або вимкнути панель</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="49"/>
@@ -10546,7 +10546,7 @@ Please select an area to repair with some audio on at least one side (the more t
         <extracomment>Label of the Distortion effect dropdown that selects the kind of distortion
 ----------
 Accessible name of the Distortion effect dropdown that selects the kind of distortion</extracomment>
-        <translation type="unfinished"/>
+        <translation>Тип викривлення</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/DistortionView.qml" line="93"/>
@@ -10612,7 +10612,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="91"/>
         <source>Noise floor</source>
         <extracomment>Label of the Distortion effect knob that sets the level below which the sound is treated as silence, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Нижній поріг шуму</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="93"/>
@@ -10624,13 +10624,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="95"/>
         <source>Degree of levelling</source>
         <extracomment>Label of the Distortion effect knob that sets how strongly the levels are made equal, from 0 to 5</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ступінь вирівнювання</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="104"/>
         <source>Limit</source>
         <extracomment>Label of the Distortion effect knob that sets the level that the sound cannot go above, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Обмеження</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="106"/>
@@ -10716,13 +10716,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="17"/>
         <source>Delay time</source>
         <extracomment>Label of the Echo effect control that sets the time between the original sound and each echo, in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Час затримки</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="21"/>
         <source>Decay factor</source>
         <extracomment>Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Коефіцієнт спадання</translation>
     </message>
 </context>
 <context>
@@ -10806,7 +10806,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="21"/>
         <source>Noise floor</source>
         <extracomment>Label of the Legacy Compressor effect knob that sets the level below which the sound is not made louder, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Нижній поріг шуму</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="25"/>
@@ -10830,13 +10830,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
         <source>Make-up gain for 0 dB after compressing</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the result is made louder so that its peak is at 0 dB. &quot;Make-up&quot; means to correct for the reduction.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Косметичне підсилення для 0 дБ після стискання</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="41"/>
         <source>Compress based on peaks</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the compression uses the peak levels of the sound, not the average (RMS) levels.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Стиснути на основі пікових значень</translation>
     </message>
 </context>
 <context>
@@ -11083,13 +11083,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="19"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Phaser effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Частота LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="23"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Phaser effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Початкова фаза LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="27"/>
@@ -11101,25 +11101,25 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="32"/>
         <source>Depth</source>
         <extracomment>Label of the Phaser effect knob that sets how far the filter frequency moves</extracomment>
-        <translation type="unfinished"/>
+        <translation>Глибина</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="36"/>
         <source>Feedback</source>
         <extracomment>Label of the Phaser effect knob that sets how much of the output goes back into the input, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зворотній зв’язок</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="40"/>
         <source>Dry/wet</source>
         <extracomment>Label of the Phaser effect knob that sets the mix between the original sound (dry) and the processed sound (wet)</extracomment>
-        <translation type="unfinished"/>
+        <translation>Холодний-Теплий</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="44"/>
         <source>Output gain</source>
         <extracomment>Label of the Phaser effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Підсилення на виході</translation>
     </message>
 </context>
 <context>
@@ -11462,19 +11462,19 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="17"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Wahwah effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Частота LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="21"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Wahwah effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Початкова фаза LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="25"/>
         <source>Depth</source>
         <extracomment>Label of the Wahwah effect knob that sets how far the filter frequency moves, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Глибина</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="29"/>
@@ -11486,13 +11486,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="33"/>
         <source>Wah frequency offset</source>
         <extracomment>Label of the Wahwah effect knob that moves the whole filter sweep up or down in frequency, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Зсув частоти «вау»</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="37"/>
         <source>Output gain</source>
         <extracomment>Label of the Wahwah effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Підсилення на виході</translation>
     </message>
 </context>
 <context>
@@ -12101,7 +12101,7 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="31"/>
         <source>Choose the output folder</source>
-        <translation type="unfinished"/>
+        <translation>Вибрати теку результатів</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="132"/>
@@ -12118,32 +12118,32 @@ Master effects will be turned back on after export.</source>
         <location filename="../../src/importexport/export/exportcommands.h" line="91"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="95"/>
         <source>Project rate</source>
-        <translation type="unfinished"/>
+        <translation>Частота проєкту</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="40"/>
         <source>Preset: %1</source>
-        <translation type="unfinished"/>
+        <translation>Шаблон: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="41"/>
         <source>Variable: %1</source>
-        <translation type="unfinished"/>
+        <translation>Змінна: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="42"/>
         <source>Average: %1</source>
-        <translation type="unfinished"/>
+        <translation>Середня: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="43"/>
         <source>Constant: %1</source>
-        <translation type="unfinished"/>
+        <translation>Стала: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="179"/>
         <source>Unknown export format: %1</source>
-        <translation type="unfinished"/>
+        <translation>Невідомий формат експортування: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="225"/>
@@ -12153,22 +12153,22 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="36"/>
         <source>WAV</source>
-        <translation type="unfinished"/>
+        <translation>WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="37"/>
         <source>MP3</source>
-        <translation type="unfinished"/>
+        <translation>MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="38"/>
         <source>FLAC</source>
-        <translation type="unfinished"/>
+        <translation>FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="39"/>
         <source>Ogg Vorbis</source>
-        <translation type="unfinished"/>
+        <translation>Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="43"/>
@@ -12198,7 +12198,7 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="319"/>
         <source>Bit rate mode</source>
-        <translation type="unfinished"/>
+        <translation>Режим бітової швидкості</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="325"/>
@@ -12208,7 +12208,7 @@ Master effects will be turned back on after export.</source>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="359"/>
         <source>Bit depth</source>
-        <translation type="unfinished"/>
+        <translation>Бітова глибина</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="361"/>
@@ -17858,12 +17858,12 @@ It will not be loaded.</source>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="48"/>
         <source>Playing at %1%</source>
         <extracomment>%1 is the playback speed, as a percentage of the normal speed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Відтворення на %1%</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="52"/>
         <source>Paused</source>
-        <translation type="unfinished"/>
+        <translation>Призупинено</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="55"/>
@@ -18140,7 +18140,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
         <source>Hear other tracks while recording (overdub)</source>
-        <translation type="unfinished"/>
+        <translation>Відтворювати інші доріжки під час запису (перекриття)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
@@ -18709,7 +18709,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
         <source>Play-at-speed</source>
-        <translation type="unfinished"/>
+        <translation>Відтворення на швидкості</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
@@ -19146,7 +19146,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="783"/>
         <source>Project not saved</source>
-        <translation type="unfinished"/>
+        <translation>Проєкт не збережено</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="800"/>
@@ -19274,12 +19274,12 @@ Use the default location instead? It can be changed later in Preferences.</sourc
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1351"/>
         <source>Recover…</source>
-        <translation type="unfinished"/>
+        <translation>Відновити…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1354"/>
         <source>Open the project recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Відкрити інструмент відновлення проєкту</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="585"/>
@@ -19370,7 +19370,7 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
         <source>A channel of a stereo track is missing.</source>
-        <translation type="unfinished"/>
+        <translation>Пропущено канал для стереодоріжки.</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
@@ -19380,7 +19380,7 @@ Please remove the write protection by checking the file’s properties, ensuring
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
         <source>“%1” is damaged: %2</source>
-        <translation type="unfinished"/>
+        <translation>«%1» пошкоджено: %2</translation>
     </message>
 </context>
 <context>
@@ -20190,7 +20190,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Відновлення проєкту</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
@@ -20230,7 +20230,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
         <source>1. Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>1. Відновлення без втрат</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
@@ -20240,7 +20240,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
         <source>2. Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>2. Відновлення з втратами</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
@@ -20250,47 +20250,47 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
         <source>3. Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Відновлення бази даних</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
         <source>Last resort for severely corrupted files</source>
-        <translation type="unfinished"/>
+        <translation>Останній варіант для суттєво пошкоджених файлів</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
         <source>Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>Відновлення без втрат</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
         <source>Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Відновлення з втратами</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
         <source>Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>Відновлення бази даних</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
         <source>PASSED</source>
-        <translation type="unfinished"/>
+        <translation>ПРОЙДЕНО</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
         <source>FAILED</source>
-        <translation type="unfinished"/>
+        <translation>ПОМИЛКА</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
         <source>NOT CHECKED</source>
-        <translation type="unfinished"/>
+        <translation>НЕ ПЕРЕВІРЕНО</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
         <source>Your original file was not changed</source>
-        <translation type="unfinished"/>
+        <translation>Ваш початковий файл не змінено</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
@@ -20316,23 +20316,23 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
         <source>Send diagnostics report</source>
-        <translation type="unfinished"/>
+        <translation>Надіслати діагностичний звіт</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
         <source>Run lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Виконати відновлення з втратами</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
         <source>Open project</source>
-        <translation type="unfinished"/>
+        <translation>Відкрити проєкт</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
         <source>Select a project to recover</source>
-        <translation type="unfinished"/>
+        <translation>Виберіть проєкт для відновлення</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
@@ -20343,7 +20343,7 @@ Please try again and select an original name.</source>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
         <source>Project file path</source>
-        <translation type="unfinished"/>
+        <translation>Шлях до файлів проєкту</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
@@ -20353,7 +20353,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
         <source>Audacity projects</source>
-        <translation type="unfinished"/>
+        <translation>Проєкти Audacity</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
@@ -20363,12 +20363,12 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Running project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Відновлення проєкту</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Analyzing your project</source>
-        <translation type="unfinished"/>
+        <translation>Аналіз вашого проєкту</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
@@ -20383,12 +20383,12 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis complete</source>
-        <translation type="unfinished"/>
+        <translation>Аналіз завершено</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis failed</source>
-        <translation type="unfinished"/>
+        <translation>Не вдалося проаналізувати</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
@@ -20445,7 +20445,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
         <source>Integrity check:</source>
-        <translation type="unfinished"/>
+        <translation>Перевірка цілісності:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
@@ -20495,7 +20495,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
         <source>Tracks:</source>
-        <translation type="unfinished"/>
+        <translation>Доріжки:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
@@ -20550,7 +20550,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery failed</source>
-        <translation type="unfinished"/>
+        <translation>Помилка під час спроби відновлення</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
@@ -20580,7 +20580,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
         <source>Recovered</source>
-        <translation type="unfinished"/>
+        <translation>Відновлено</translation>
     </message>
 </context>
 <context>
@@ -21237,7 +21237,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
         <source>Mixed</source>
-        <translation type="unfinished"/>
+        <translation>Мішані</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
@@ -21272,7 +21272,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
         <source>Square root</source>
-        <translation type="unfinished"/>
+        <translation>Квадратний корінь</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
@@ -22707,7 +22707,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/tests/commandparamsmodel_tests.cpp" line="152"/>
         <source>Start (seconds)</source>
-        <translation type="unfinished"/>
+        <translation>Початок (у секундах)</translation>
     </message>
 </context>
 <context>
@@ -22831,7 +22831,7 @@ Do you want to overwrite them?</source>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="96"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="119"/>
         <source>Track height</source>
-        <translation type="unfinished"/>
+        <translation>Висота доріжки</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="72"/>
@@ -22881,7 +22881,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="523"/>
         <source>Fit to height</source>
-        <translation type="unfinished"/>
+        <translation>За висотою</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="525"/>
@@ -23446,7 +23446,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1001"/>
         <source>Mix stereo down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Змікшувати стерео у моно</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1010"/>
@@ -23713,12 +23713,12 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="314"/>
         <source>Track count</source>
-        <translation type="unfinished"/>
+        <translation>Кількість композицій</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="327"/>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>Режим</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="346"/>
@@ -23786,12 +23786,12 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="27"/>
         <source>Project start</source>
-        <translation type="unfinished"/>
+        <translation>Початок проєкту</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="28"/>
         <source>Project end</source>
-        <translation type="unfinished"/>
+        <translation>Завершення проєкту</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="29"/>
@@ -24011,7 +24011,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackspanelcontextmenumodel.cpp" line="28"/>
         <source>Fit tracks to height</source>
-        <translation type="unfinished"/>
+        <translation>Підібрати доріжки за висотою</translation>
     </message>
 </context>
 <context>
@@ -24492,7 +24492,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
         <source>Step %1 of %2</source>
-        <translation type="unfinished"/>
+        <translation>Крок %1 з %2</translation>
     </message>
 </context>
 <context>
