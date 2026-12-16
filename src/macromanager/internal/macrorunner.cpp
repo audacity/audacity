@@ -48,13 +48,17 @@ async::Promise<Ret> MacroRunner::run(const Macro& macro)
         return resolved(ready);
     }
 
+    const std::weak_ptr startProject = globalContext()->currentProject();
     const size_t startStateIndex = projectHistory()->currentStateIndex();
 
-    return runSteps(macro.steps).then<Ret>(this, [this, macro, startStateIndex](const Ret& ret, auto resolve) {
+    return runSteps(macro.steps).then<Ret>(this, [this, macro, startProject, startStateIndex](const Ret& ret, auto resolve) {
+        const auto project = globalContext()->currentProject();
+        const bool sameProject = project && project == startProject.lock();
+
         projectHistory()->stopConsolidating();
         if (ret) {
             showCompleted(macro.name);
-        } else {
+        } else if (sameProject) {
             undoToState(startStateIndex);
         }
 

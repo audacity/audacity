@@ -134,6 +134,10 @@ void Au3ProjectHistory::markUnsaved()
 
 void Au3ProjectHistory::stopConsolidating()
 {
+    if (!globalContext()->currentProject()) {
+        return;
+    }
+
     auto& project = projectRef();
     ::UndoManager::Get(project).StopConsolidating();
 }
