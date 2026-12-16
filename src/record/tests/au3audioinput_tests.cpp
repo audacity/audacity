@@ -15,6 +15,7 @@
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 
 #include "au3audio/tests/mocks/audioenginemock.h"
+#include "audio/tests/mocks/audiobackendselectormock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -58,6 +59,7 @@ public:
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_meterController = std::make_shared<NiceMock<RecordMeterControllerMock> >();
         m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
+        m_audioBackendSelector = std::make_shared<NiceMock<audio::AudioBackendSelectorMock> >();
 
         ON_CALL(*m_globalContext, currentProjectChanged()).WillByDefault(Return(m_projectChanged));
         ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_currentProject));
@@ -93,6 +95,7 @@ public:
         globalIoc->registerExport<audio::IAudioEngine>(MODULE_NAME, m_audioEngine);
         globalIoc->registerExport<IRecordMeterController>(MODULE_NAME, m_meterController);
         globalIoc->registerExport<audio::IAudioDriverController>(MODULE_NAME, m_audioDriverController);
+        globalIoc->registerExport<audio::IAudioBackendSelector>(MODULE_NAME, m_audioBackendSelector);
 
         initTestProject();
     }
@@ -114,6 +117,7 @@ public:
         globalIoc->unregister<audio::IAudioEngine>(MODULE_NAME);
         globalIoc->unregister<IRecordMeterController>(MODULE_NAME);
         globalIoc->unregister<audio::IAudioDriverController>(MODULE_NAME);
+        globalIoc->unregister<audio::IAudioBackendSelector>(MODULE_NAME);
         muse::modularity::removeIoC(m_context);
     }
 
@@ -174,6 +178,7 @@ public:
     std::shared_ptr<audio::AudioEngineMock> m_audioEngine;
     std::shared_ptr<RecordMeterControllerMock> m_meterController;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
+    std::shared_ptr<audio::AudioBackendSelectorMock> m_audioBackendSelector;
 
     muse::async::Notification m_projectChanged;
     muse::async::Notification m_playingChanged;
