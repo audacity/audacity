@@ -140,7 +140,8 @@ bool GeneralPreferencesModel::canUpdateCurrentLanguage() const
     // Empty when "System default" finds no supported language
     const QString code = languagesService()->language(currentLanguageCode()).code;
 
-    return !code.isEmpty() && code != SOURCE_LANGUAGE_CODE;
+    // The placeholder translations are built with the app, the server has none
+    return !code.isEmpty() && code != SOURCE_LANGUAGE_CODE && code != PLACEHOLDER_LANGUAGE_CODE;
 }
 
 QStringList GeneralPreferencesModel::keyboardLayouts() const
