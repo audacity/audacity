@@ -328,8 +328,6 @@ void PlaybackController::onPlaybackPositionChanged()
         return;
     }
 
-    //! NOTE: the end of a played selection keeps the playhead there, even on the playable end;
-    //! the playable end otherwise returns it to the cursor
     if (m_playedSelection && !m_playedSelection->seekedPastTheEnd) {
         stop();
     } else if (isPlaybackPositionAtOrAfter(playableEndTime())) {
