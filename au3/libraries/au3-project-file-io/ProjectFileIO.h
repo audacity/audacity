@@ -178,6 +178,7 @@ private:
     bool RenameOrWarn(const FilePath& src, const FilePath& dst);
 
     bool MoveProject(const FilePath& src, const FilePath& dst);
+    void ShowSaveError(const FilePath& fileName);
 
 public:
     //! Remove any files associated with a project at given path; return true if successful

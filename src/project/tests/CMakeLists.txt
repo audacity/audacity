@@ -16,6 +16,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mocks/au3audiocomservicemock.h
     ${CMAKE_CURRENT_LIST_DIR}/audacityproject_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/projectrecovery_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/projectsave_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/damagedproject_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/realtimeeffectspersistence_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/cliptempopersistence_tests.cpp

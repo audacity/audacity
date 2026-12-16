@@ -1287,6 +1287,17 @@ FilePath ProjectFileIO::SafetyFileName(const FilePath& src)
     return result;
 }
 
+void ProjectFileIO::ShowSaveError(const FilePath& fileName)
+{
+    ShowError(*ProjectFramePlacement(&mProject),
+              TranslatableString("project-file-io", "Error Saving Project"),
+              //: %1 is the file path
+              TranslatableString("project-file-io",
+                                 "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+              .Format(fileName),
+              "Error:_Disk_full_or_not_writable");
+}
+
 bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
 {
     std::atomic_bool done = { false };
@@ -2330,11 +2341,7 @@ bool ProjectFileIO::SaveProject(
         // Do NOT prune here since we need to retain the Undo history
         // after we switch to the new file.
         if (!CopyTo(fileName, TranslatableString("project-file-io", "Saving project"), false)) {
-            ShowError({},
-                      TranslatableString("project-file-io", "Error Saving Project"),
-                      FileException::WriteFailureMessage(fileName),
-                      "Error:_Disk_full_or_not_writable"
-                      );
+            ShowSaveError(fileName);
             return false;
         }
 
@@ -2384,22 +2391,11 @@ bool ProjectFileIO::SaveProject(
             thread.join();
 
             if (!success) {
-                // Additional help via a Help button links to the manual.
-                ShowError({},
-                          TranslatableString("project-file-io", "Error Saving Project"),
-                          //: %1 is the underlying error message
-                          TranslatableString("project-file-io",
-                                             "The project failed to open, possibly due to limited space\non the storage device.\n\n%1").arg(
-                              GetLastError()),
-                          "Error:_Disk_full_or_not_writable");
-
-                newConn = nullptr;
-
                 // Clean up the destination project
-                if (!wxRemoveFile(fileName)) {
-                    wxLogMessage("Failed to remove destination project after open failure: %s", fileName);
-                }
+                RemoveProject(fileName);
 
+                // Additional help via a Help button links to the manual.
+                ShowSaveError(fileName);
                 return false;
             }
         }
@@ -2439,10 +2435,7 @@ bool ProjectFileIO::SaveProject(
     }
 
     if (!UpdateSaved()) {
-        ShowError(
-            {}, TranslatableString("project-file-io", "Error Saving Project"),
-            FileException::WriteFailureMessage(fileName),
-            "Error:_Disk_full_or_not_writable");
+        ShowSaveError(fileName);
         return false;
     }
 

@@ -671,6 +671,11 @@ bool DBConnectionTransactionScopeImpl::TransactionCommit(const wxString& name)
 
 bool DBConnectionTransactionScopeImpl::TransactionRollback(const wxString& name)
 {
+    // at this point the transaction may be already rolled back automatically by SQLite itself
+    if (sqlite3_get_autocommit(mConnection.DB())) {
+        return true;
+    }
+
     char* errmsg = nullptr;
 
     int rc = sqlite3_exec(mConnection.DB(),
