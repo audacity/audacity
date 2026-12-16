@@ -256,6 +256,9 @@ void PlaybackController::stopAndSeekToLastSeekTime()
         //! NOTE: the seek line follows the playhead, so leave it where playback stops; take
         //! the exact position rather than the last position update, which may lag behind it
         stopAndSeekToPlaybackPosition();
+        //! NOTE: move the selection anchor too, so that a Shift+click extends the selection
+        //! from where playback stopped, not from the click before playback
+        selectionController()->setSelectionStartTime(lastPlaybackSeekTime());
         return;
     }
 
