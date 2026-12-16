@@ -82,6 +82,14 @@ TEST_F(ProjectSaveTests, FailedAutosaveDeletionKeepsPreviousDocument)
     ASSERT_TRUE(fileIO().ReadDoc("project", dict, current));
     EXPECT_EQ(current, original);
     EXPECT_TRUE(fileIO().ReadDoc("autosave", dict, current));
+
+    // Save As must still work if the original database cannot delete the autosave.
+    ASSERT_TRUE(m_project.save(m_destination));
+    m_project.close();
+    ASSERT_TRUE(m_project.load(m_destination, false));
+    EXPECT_FALSE(m_project.isRecovered());
+    ASSERT_TRUE(fileIO().ReadDoc("project", dict, current));
+    EXPECT_NE(current, original);
 }
 
 TEST_F(ProjectSaveTests, FailedCopyCommitRestoresDestinationAndAllowsRetry)

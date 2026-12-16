@@ -2382,40 +2382,24 @@ bool ProjectFileIO::SaveProject(
         }
 
         // Autosave no longer needed in original project file.
-        if (!AutoSaveDelete()) {
-            // Additional help via a Help button links to the manual.
-            ShowError({},
-                      TranslatableString("project-file-io", "Error Saving Project"),
-                      //: %1 is the underlying error message
-                      TranslatableString("project-file-io",
-                                         "Unable to remove autosave information, possibly due to limited space\non the storage device.\n\n%1").arg(
-                          GetLastError()),
-                      "Error:_Disk_full_or_not_writable");
-
-            newConn = nullptr;
-
-            // Clean up the destination project
-            if (!wxRemoveFile(fileName)) {
-                wxLogMessage("Failed to remove destination project after AutoSaveDelete failure: %s", fileName);
-            }
-
-            return false;
+        // AutoSaveDelete() may fail if the original disk is full, do not treat this as a "save-as" failure
+        if (!IsTemporary() && AutoSaveDelete()) {
+            // Try to compact the original project file.
+            auto empty = TrackList::Create(&mProject);
+            Compact({ lastSaved ? lastSaved : empty.get() }, true);
         }
-
-        // Try to compact the original project file.
-        auto empty = TrackList::Create(&mProject);
-        Compact({ lastSaved ? lastSaved : empty.get() }, true);
 
         // Safe to close the original project file now. Not much we can do if this fails,
         // but we should still be in good shape since we'll be switching to the newly
         // saved database below.
         CloseProject();
 
+        // The project is saved at this point, reset the temporary flag so it is assigned the correct name in UseConnection
+        mTemporary = false;
+
         // And make it the active project file
         UseConnection(std::move(newConn), fileName);
-    }
-
-    if (!UpdateSaved()) {
+    } else if (!UpdateSaved()) {
         ShowSaveError(fileName);
         return false;
     }
