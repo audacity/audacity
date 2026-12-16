@@ -20,6 +20,7 @@
 var Home = require("steps/Home.js")
 var Create = require("steps/Create.js")
 var u = require("steps/TestUtils.js")
+var T = require("steps/Transport.js")
 var Playback = require("Audacity.Playback")
 
 var CLIP_END = 4.0
@@ -27,66 +28,21 @@ var SEL_START = 0.5
 var SEL_END = 1.5
 var LOOP_START = 2.5
 var LOOP_END = 3.0
-var POLL_MS = 100
 
-function seek(time, triggerPlay) {
-    u.run("command://playback/seek?seekTime=" + time + "&triggerPlay=" + (triggerPlay ? "true" : "false"))
-}
-function pause()         { u.run("command://playback/pause") }
-function stop()          { u.run("command://playback/stop") }
-function toggleLoop()    { u.run("command://playback/toggle-loop-region") }
-function playSelection() { u.run("command://playback/play-selection") }
-
-function playing() { return Playback.isPlaying }
-function pos()     { return Playback.position }
-function state()   { return "playing: " + playing() + ", playhead at " + pos().toFixed(2) }
-
-// Poll until the predicate holds or the timeout elapses
-function waitFor(predicate, timeoutMs) {
-    for (var waited = 0; waited < timeoutMs; waited += POLL_MS) {
-        if (predicate()) return true
-        u.sleep(POLL_MS)
-    }
-    return predicate()
-}
-function waitForPlayheadPast(label, time, timeoutMs) {
-    if (!waitFor(function () { return playing() && pos() >= time }, timeoutMs))
-        u.fail(label + ": the playhead did not pass " + time + " within " + timeoutMs + " ms (" + state() + ")")
-}
-function waitForPlayheadBetween(label, from, to, timeoutMs) {
-    if (!waitFor(function () { return playing() && pos() >= from && pos() < to }, timeoutMs))
-        u.fail(label + ": the playhead was not seen in [" + from + ", " + to + ") within " + timeoutMs + " ms (" + state() + ")")
-}
-// Wait for playback to stop, failing the moment the invariant breaks while it still plays
-function waitForStopWhile(label, invariant, timeoutMs) {
-    for (var waited = 0; waited < timeoutMs; waited += POLL_MS) {
-        if (!playing()) return
-        if (!invariant()) u.fail(label + ": broke the invariant while playing (" + state() + ")")
-        u.sleep(POLL_MS)
-    }
-    if (playing()) u.fail(label + ": playback did not stop within " + timeoutMs + " ms (" + state() + ")")
-}
-function expectPlayheadAt(label, time) {
-    var p = pos()
-    if (Math.abs(p - time) > 0.05) u.fail(label + ": expected the playhead at " + time + ", got " + p.toFixed(2))
-}
-function expectCursorAt(label, time) {
-    u.approx(Playback.cursor, time, label + ": cursor")
-}
-function withinTheSelection() { return pos() < SEL_END + 0.1 }
-function pastTheSelection()   { return pos() >= SEL_END }
+function withinTheSelection() { return T.position() < SEL_END + 0.1 }
+function pastTheSelection()   { return T.position() >= SEL_END }
 
 // Start playing the selection and let the playhead get inside it
 function startPlayingTheSelection() {
     u.select(SEL_START, SEL_END)
-    playSelection()
-    waitForPlayheadPast("into the selection", SEL_START + 0.2, 4000)
+    T.playSelection()
+    T.waitForPlayheadPast("into the selection", SEL_START + 0.2, 4000)
 }
 // From the seek inside the selection: plays on to the selection end and stays there
 function expectToEndAtTheSelectionEnd(label) {
-    waitForPlayheadBetween(label + ": after the seek", SEL_START - 0.4, SEL_END, 2500)
-    waitForStopWhile(label + ": to the selection end", withinTheSelection, 3000)
-    expectPlayheadAt(label + ": after the stop", SEL_END)
+    T.waitForPlayheadBetween(label + ": after the seek", SEL_START - 0.4, SEL_END, 2500)
+    T.waitForStopWhile(label + ": to the selection end", withinTheSelection, 3000)
+    T.expectPlayheadAt(label + ": after the stop", SEL_END)
 }
 
 var testCase = {
@@ -110,47 +66,47 @@ var testCase = {
         }),
         u.step("Seek inside the played selection: stops at the selection end, the playhead stays there", function () {
             startPlayingTheSelection()
-            seek(1.0, true)
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("inside")
-            expectCursorAt("after the stop", 1.0)
+            T.expectCursorAt("after the stop", 1.0)
         }),
         u.step("Seek before the played selection: runs into it and stops at the selection end", function () {
             startPlayingTheSelection()
-            seek(0.2, true)
-            waitForPlayheadBetween("after the seek", 0.2, SEL_START, 1500)
+            T.seek(0.2, true)
+            T.waitForPlayheadBetween("after the seek", 0.2, SEL_START, 1500)
             expectToEndAtTheSelectionEnd("before the start")
-            expectCursorAt("after the stop", 0.2)
+            T.expectCursorAt("after the stop", 0.2)
         }),
         u.step("Seek past the played selection: runs on to the playable end, then back to the cursor", function () {
             startPlayingTheSelection()
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek", 3.0, 1500)
-            waitForStopWhile("to the playable end", pastTheSelection, 2500)
-            expectPlayheadAt("after the stop", 3.0)
-            expectCursorAt("after the stop", 3.0)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek", 3.0, 1500)
+            T.waitForStopWhile("to the playable end", pastTheSelection, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
+            T.expectCursorAt("after the stop", 3.0)
         }),
         u.step("Seek past the played selection, then back inside: stops at the selection end again", function () {
             startPlayingTheSelection()
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek past", 3.0, 1500)
-            seek(1.0, true)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek past", 3.0, 1500)
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("back inside")
         }),
         u.step("Paused inside the played selection, seek inside: restarts and stops at the selection end", function () {
             startPlayingTheSelection()
-            pause()
+            T.pause()
             u.sleep(300)
-            if (playing()) u.fail("pause: playback should be paused")
-            seek(1.0, true)
+            if (T.playing()) u.fail("pause: playback should be paused")
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("paused, inside")
         }),
         u.step("Paused, seek past the played selection, then back inside while playing: stops at the selection end", function () {
             startPlayingTheSelection()
-            pause()
+            T.pause()
             u.sleep(300)
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek past", 3.0, 2500)
-            seek(1.0, true)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek past", 3.0, 2500)
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("paused then back inside")
         }),
         u.step("Loop region active: seek inside the played selection restarts the rest of it and stops at the selection end", function () {
@@ -159,16 +115,16 @@ var testCase = {
             u.sleep(300)
             if (!Playback.loopRegion.active) u.fail("looping should be on")
             startPlayingTheSelection()
-            seek(1.0, true)
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("loop on, inside")
         }),
         u.step("Loop region active: seek past the played selection (loops), then back inside: stops at the selection end", function () {
             startPlayingTheSelection()
-            seek(2.0, true)
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.1, 3000)
-            seek(1.0, true)
+            T.seek(2.0, true)
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.1, 3000)
+            T.seek(1.0, true)
             expectToEndAtTheSelectionEnd("loop on, back inside")
-            toggleLoop()
+            T.toggleLoop()
         })
     ]
 }

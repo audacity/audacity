@@ -22,67 +22,14 @@
 var Home = require("steps/Home.js")
 var Create = require("steps/Create.js")
 var u = require("steps/TestUtils.js")
+var T = require("steps/Transport.js")
 var Playback = require("Audacity.Playback")
 
 var CLIP_END = 4.0
 var LOOP_START = 1.0
 var LOOP_END = 2.0
-var POLL_MS = 100
 
-function seek(time, triggerPlay) {
-    u.run("command://playback/seek?seekTime=" + time + "&triggerPlay=" + (triggerPlay ? "true" : "false"))
-}
-function togglePlay()    { u.run("command://playback/toggle-play-pause") }
-function pause()         { u.run("command://playback/pause") }
-function stop()          { u.run("command://playback/stop") }
-function toggleLoop()    { u.run("command://playback/toggle-loop-region") }
-function playSelection() { u.run("command://playback/play-selection") }
-
-function playing() { return Playback.isPlaying }
-function pos()     { return Playback.position }
-function state()   { return "playing: " + playing() + ", playhead at " + pos().toFixed(2) }
-
-// Poll until the predicate holds or the timeout elapses
-function waitFor(predicate, timeoutMs) {
-    for (var waited = 0; waited < timeoutMs; waited += POLL_MS) {
-        if (predicate()) return true
-        u.sleep(POLL_MS)
-    }
-    return predicate()
-}
-function waitForPlayheadPast(label, time, timeoutMs) {
-    if (!waitFor(function () { return playing() && pos() >= time }, timeoutMs))
-        u.fail(label + ": the playhead did not pass " + time + " within " + timeoutMs + " ms (" + state() + ")")
-}
-function waitForPlayheadBefore(label, time, timeoutMs) {
-    if (!waitFor(function () { return playing() && pos() < time }, timeoutMs))
-        u.fail(label + ": the playhead did not come back before " + time + " within " + timeoutMs + " ms (" + state() + ")")
-}
-function waitForPlayheadBetween(label, from, to, timeoutMs) {
-    if (!waitFor(function () { return playing() && pos() >= from && pos() < to }, timeoutMs))
-        u.fail(label + ": the playhead was not seen in [" + from + ", " + to + ") within " + timeoutMs + " ms (" + state() + ")")
-}
-function waitForStop(label, timeoutMs) {
-    if (!waitFor(function () { return !playing() }, timeoutMs))
-        u.fail(label + ": playback did not stop within " + timeoutMs + " ms (" + state() + ")")
-}
-// Wait for playback to stop, failing the moment the invariant breaks while it still plays
-function waitForStopWhile(label, invariant, timeoutMs) {
-    for (var waited = 0; waited < timeoutMs; waited += POLL_MS) {
-        if (!playing()) return
-        if (!invariant()) u.fail(label + ": broke the invariant while playing (" + state() + ")")
-        u.sleep(POLL_MS)
-    }
-    if (playing()) u.fail(label + ": playback did not stop within " + timeoutMs + " ms (" + state() + ")")
-}
-function expectPlayheadAt(label, time) {
-    var p = pos()
-    if (Math.abs(p - time) > 0.05) u.fail(label + ": expected the playhead at " + time + ", got " + p.toFixed(2))
-}
-function expectCursorAt(label, time) {
-    u.approx(Playback.cursor, time, label + ": cursor")
-}
-function pastTheLoopRegion() { return pos() >= LOOP_END }
+function pastTheLoopRegion() { return T.position() >= LOOP_END }
 
 var testCase = {
     name: "TC4.2: Seeks past the loop region end",
@@ -111,133 +58,133 @@ var testCase = {
             u.approx(loop.end, LOOP_END, "loop region end")
             if (!loop.active) u.fail("looping should be on")
             u.select(0, 0)
-            seek(0, false)
+            T.seek(0, false)
         }),
         u.step("Seek past the loop region while looping: runs on to the playable end, then back to the cursor", function () {
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek", 3.0, 1500)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 3.0)
-            expectCursorAt("after the stop", 3.0)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek", 3.0, 1500)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
+            T.expectCursorAt("after the stop", 3.0)
         }),
         u.step("Play with the cursor after the loop region: runs on to the playable end, then back to the cursor", function () {
-            togglePlay()
-            waitForPlayheadPast("from the cursor", 3.2, 3000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 3.0)
+            T.togglePlay()
+            T.waitForPlayheadPast("from the cursor", 3.2, 3000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
         }),
         u.step("Seek past the loop region while stopped: plays from there", function () {
-            seek(2.5, true)
-            waitForPlayheadPast("from the seek", 2.7, 3000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 3000)
-            expectPlayheadAt("after the stop", 2.5)
+            T.seek(2.5, true)
+            T.waitForPlayheadPast("from the seek", 2.7, 3000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 3000)
+            T.expectPlayheadAt("after the stop", 2.5)
         }),
         u.step("Seek past the loop region while paused: plays from there", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
-            pause()
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.pause()
             u.sleep(300)
-            if (playing()) u.fail("pause: playback should be paused")
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek", 3.0, 3000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 3.0)
+            if (T.playing()) u.fail("pause: playback should be paused")
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek", 3.0, 3000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
         }),
         u.step("Seek back into the loop region from past it: loops again", function () {
-            seek(2.5, true)
-            waitForPlayheadPast("from past the loop region", 2.7, 3000)
-            seek(1.2, true)
-            waitForPlayheadBetween("after the seek", 1.2, LOOP_END, 1500)
-            waitForPlayheadPast("to the loop region end", LOOP_END - 0.2, 2000)
-            waitForPlayheadBefore("wrapped to the loop region start", LOOP_START + 0.5, 2000)
-            stop()
+            T.seek(2.5, true)
+            T.waitForPlayheadPast("from past the loop region", 2.7, 3000)
+            T.seek(1.2, true)
+            T.waitForPlayheadBetween("after the seek", 1.2, LOOP_END, 1500)
+            T.waitForPlayheadPast("to the loop region end", LOOP_END - 0.2, 2000)
+            T.waitForPlayheadBefore("wrapped to the loop region start", LOOP_START + 0.5, 2000)
+            T.stop()
         }),
         u.step("Seek past the end of a played selection (looping off): runs on to the playable end", function () {
-            toggleLoop()
+            T.toggleLoop()
             u.select(0.5, 1.5)
-            playSelection()
-            waitForPlayheadPast("into the selection", 0.7, 4000)
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek", 3.0, 2000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 3.0)
+            T.playSelection()
+            T.waitForPlayheadPast("into the selection", 0.7, 4000)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek", 3.0, 2000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
             u.select(0, 0)
         }),
         u.step("Seek past the end of a played selection (looping on): restarts from there", function () {
-            toggleLoop()
+            T.toggleLoop()
             u.select(0.5, 1.5)
-            playSelection()
-            waitForPlayheadPast("into the selection", 0.7, 4000)
-            seek(3.0, true)
-            waitForPlayheadPast("after the seek", 3.0, 2000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 3.0)
+            T.playSelection()
+            T.waitForPlayheadPast("into the selection", 0.7, 4000)
+            T.seek(3.0, true)
+            T.waitForPlayheadPast("after the seek", 3.0, 2000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 3.0)
             u.select(0, 0)
         }),
         u.step("Seek beyond the playable end while playing: stops with the playhead there", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("from the start", 0.3, 3000)
-            seek(5.0, true)
-            waitForStop("beyond the playable end", 1500)
-            expectPlayheadAt("beyond the playable end", 5.0)
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("from the start", 0.3, 3000)
+            T.seek(5.0, true)
+            T.waitForStop("beyond the playable end", 1500)
+            T.expectPlayheadAt("beyond the playable end", 5.0)
         }),
         u.step("Seek just past the loop region end while looping: runs on, no snap back to the loop start", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
-            seek(LOOP_END + 0.2, true)
-            waitForPlayheadPast("just past the loop region end", LOOP_END + 0.3, 1500)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", LOOP_END + 0.2)
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.seek(LOOP_END + 0.2, true)
+            T.waitForPlayheadPast("just past the loop region end", LOOP_END + 0.3, 1500)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", LOOP_END + 0.2)
         }),
         u.step("Seek exactly onto the loop region end while looping: keeps looping, every time", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
             //! NOTE: repeated: a seek that lands late by one position tick leaves the loop region and
             //! turns looping off, but only when a position update slips in before the audio callback
             for (var i = 0; i < 5; i++) {
                 var label = "seek onto the loop end (" + (i + 1) + ")"
-                seek(LOOP_END, true)
+                T.seek(LOOP_END, true)
                 u.sleep(300)
                 var sawTheLoopStart = false
-                for (var waited = 0; waited < 1300; waited += POLL_MS) {
-                    if (!playing() || pos() >= LOOP_END + 0.05) u.fail(label + ": left the loop region (" + state() + ")")
-                    if (pos() < LOOP_START + 0.5) sawTheLoopStart = true
-                    u.sleep(POLL_MS)
+                for (var waited = 0; waited < 1300; waited += T.POLL_MS) {
+                    if (!T.playing() || T.position() >= LOOP_END + 0.05) u.fail(label + ": left the loop region (" + T.state() + ")")
+                    if (T.position() < LOOP_START + 0.5) sawTheLoopStart = true
+                    u.sleep(T.POLL_MS)
                 }
-                if (!sawTheLoopStart) u.fail(label + ": did not wrap to the loop region start (" + state() + ")")
+                if (!sawTheLoopStart) u.fail(label + ": did not wrap to the loop region start (" + T.state() + ")")
             }
-            stop()
+            T.stop()
         }),
         u.step("Turn looping off with the playhead inside the loop region: runs on to the playable end, back to the cursor", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
-            toggleLoop()
-            waitForPlayheadPast("past the loop region end", LOOP_END + 0.2, 2000)
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 0)
-            toggleLoop()
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.toggleLoop()
+            T.waitForPlayheadPast("past the loop region end", LOOP_END + 0.2, 2000)
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 0)
+            T.toggleLoop()
             u.sleep(300)
             if (!Playback.loopRegion.active) u.fail("looping should be on again")
         }),
         u.step("Turn looping off with the playhead past the loop region: keeps playing to the playable end", function () {
-            seek(0, false)
-            togglePlay()
-            waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
-            seek(2.5, true)
-            waitForPlayheadPast("past the loop region", 2.6, 2000)
-            toggleLoop()
+            T.seek(0, false)
+            T.togglePlay()
+            T.waitForPlayheadPast("into the loop region", LOOP_START + 0.2, 6000)
+            T.seek(2.5, true)
+            T.waitForPlayheadPast("past the loop region", 2.6, 2000)
+            T.toggleLoop()
             u.sleep(300)
-            if (!playing()) u.fail("looping off past the loop region: playback stopped (" + state() + ")")
-            waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
-            expectPlayheadAt("after the stop", 2.5)
-            toggleLoop()
+            if (!T.playing()) u.fail("looping off past the loop region: playback stopped (" + T.state() + ")")
+            T.waitForStopWhile("to the playable end", pastTheLoopRegion, 2500)
+            T.expectPlayheadAt("after the stop", 2.5)
+            T.toggleLoop()
             u.sleep(300)
             if (!Playback.loopRegion.active) u.fail("looping should be on again")
         })
