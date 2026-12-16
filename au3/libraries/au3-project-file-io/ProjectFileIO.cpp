@@ -2391,7 +2391,7 @@ bool ProjectFileIO::SaveProject(
 
         // And make it the active project file
         UseConnection(std::move(newConn), fileName);
-    } else if (!UpdateSaved()) {
+    } else if (!GetConnection().RetryFailedCheckpoint() || !UpdateSaved()) {
         ShowSaveError(fileName);
         return false;
     }

@@ -52,6 +52,7 @@ public:
 
     int Open(const FilePath fileName);
     bool Close();
+    bool RetryFailedCheckpoint();
 
     //! throw and show appropriate message box
     [[noreturn]] void ThrowException(
@@ -111,9 +112,11 @@ private:
     std::thread mCheckpointThread;
     std::condition_variable mCheckpointCondition;
     std::mutex mCheckpointMutex;
+    std::mutex mCheckpointRunMutex;
     std::atomic_bool mCheckpointStop{ false };
     std::atomic_bool mCheckpointPending{ false };
     std::atomic_bool mCheckpointActive{ false };
+    std::atomic_bool mCheckpointFailed{ false };
 
     std::mutex mStatementMutex;
     using StatementIndex = std::pair<enum StatementID, std::thread::id>;

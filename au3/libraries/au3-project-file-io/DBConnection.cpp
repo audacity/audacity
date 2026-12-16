@@ -149,6 +149,7 @@ int DBConnection::Open(const FilePath fileName)
     mCheckpointStop = false;
     mCheckpointPending = false;
     mCheckpointActive = false;
+    mCheckpointFailed = false;
     rc = OpenStepByStep(fileName);
     if (rc != SQLITE_OK) {
         if (mCheckpointDB) {
@@ -482,11 +483,31 @@ sqlite3_stmt* DBConnection::Prepare(enum StatementID id, const char* sql)
     return stmt;
 }
 
+bool DBConnection::RetryFailedCheckpoint()
+{
+    if (!mCheckpointFailed) {
+        return true;
+    }
+
+    // Re-check mCheckpointFailed in case the checkpoint succeeded on the background thread while we were waiting for the lock
+    std::lock_guard<std::mutex> guard(mCheckpointRunMutex);
+    if (!mCheckpointFailed) {
+        return true;
+    }
+
+    const int rc = sqlite3_wal_checkpoint_v2(mDB, "main", SQLITE_CHECKPOINT_FULL, nullptr, nullptr);
+    if (rc != SQLITE_OK) {
+        SetDBError({}, {}, rc);
+        return false;
+    }
+    mCheckpointFailed = false;
+    return true;
+}
+
 void DBConnection::CheckpointThread(sqlite3* db, const FilePath& fileName)
 {
     int rc = SQLITE_OK;
     // do not giveUp on checkpointing
-    bool warned = false;
 
     while (true)
     {
@@ -509,6 +530,8 @@ void DBConnection::CheckpointThread(sqlite3* db, const FilePath& fileName)
             mCheckpointPending = false;
         }
 
+        // Not mCheckpointMutex: checkpoint can be long, and mCheckpointMutex is only needed to guard the queue access
+        std::unique_lock<std::mutex> runLock(mCheckpointRunMutex);
         // And kick off the checkpoint. This may not checkpoint ALL frames
         // in the WAL.  They'll be gotten the next time around.
         using namespace std::chrono;
@@ -521,12 +544,11 @@ void DBConnection::CheckpointThread(sqlite3* db, const FilePath& fileName)
         // may perform reads
         while (rc == SQLITE_BUSY && (std::this_thread::sleep_for(1ms), true));
 
+        const bool warned = mCheckpointFailed.exchange(rc != SQLITE_OK);
+        runLock.unlock();
+
         // Reset
         mCheckpointActive = false;
-
-        if (rc == SQLITE_OK) {
-            warned = false;
-        }
 
         if (rc != SQLITE_OK) {
             ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
@@ -558,7 +580,6 @@ void DBConnection::CheckpointThread(sqlite3* db, const FilePath& fileName)
             if (warned) {
                 continue;
             }
-            warned = true;
 
             // Stop the audio.
             GuardedCall(
