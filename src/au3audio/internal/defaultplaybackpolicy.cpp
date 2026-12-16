@@ -10,12 +10,11 @@
 
 namespace au::au3audio {
 DefaultPlaybackPolicy::DefaultPlaybackPolicy(AudacityProject& project,
-                                             double trackEndTime, double loopEndTime, std::optional<double> pStartTime,
+                                             double playableEndTime, double loopEndTime,
                                              bool loopEnabled)
     : mProject{project}
-    , mTrackEndTime{trackEndTime}
+    , mPlayableEndTime{playableEndTime}
     , mLoopEndTime{loopEndTime}
-    , mpStartTime{pStartTime}
     , mLoopEnabled{loopEnabled}
 {}
 
@@ -23,6 +22,8 @@ void DefaultPlaybackPolicy::Initialize(
     PlaybackSchedule& schedule, double rate)
 {
     PlaybackPolicy::Initialize(schedule, rate);
+    // The stream's own range is playable: a played selection may reach past the last clip
+    mPlayableEndTime = std::max(mPlayableEndTime, schedule.mT1);
     // mMessageChannel.Initialize()
     mMessageChannel.Write({ schedule.mT0, mLoopEndTime, mLoopEnabled });
 
@@ -63,20 +64,26 @@ bool DefaultPlaybackPolicy::Done(
 double DefaultPlaybackPolicy::OffsetSequenceTime(
     PlaybackSchedule& schedule, double offset)
 {
-    auto time = schedule.GetSequenceTime();
+    double time = schedule.GetSequenceTime() + offset;
 
-    // Assuming that mpStartTime always has a value when this policy is used
-    if (mpStartTime) {
-        if (mLoopEnabled) {
-            if (time < schedule.mT0) {
-                time = std::clamp(time + offset, *mpStartTime, schedule.mT1);
-            } else {
-                time = std::clamp(time + offset, schedule.mT0, schedule.mT1);
-            }
-        } else {
-            time += offset;
-        }
+    // The end of the play range the stream was started on (a loop region or a played
+    // selection; RepositionPlayback tracks its changes). A collapsed play region has none
+    const double rangeEnd = mLoopEndTime;
+    const bool hasRange = rangeEnd > schedule.mT0;
+
+    if (time > schedule.mT1) {
+        // Leaving the play range forwards: run on to the playable end. The producer thread is
+        // paused, and CallbackDoSeek reads mT1 for the mixer bounds after this
+        schedule.mT1 = std::max(schedule.mT0, mPlayableEndTime);
+        schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
+    } else if (hasRange && time <= rangeEnd && schedule.mT1 > rangeEnd) {
+        // Back into the play range from past it: its end bounds playback again
+        schedule.mT1 = rangeEnd;
+        schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
     }
+
+    // No lower bound: a seek before the loop region runs into it, like a stream started there
+    time = std::min(time, schedule.mT1);
 
     schedule.RealTimeInit(time);
     return time;
@@ -174,8 +181,11 @@ bool DefaultPlaybackPolicy::RepositionPlayback(
     // that the loop region is non-empty and the playhead is not far to its
     // right
     bool loopWasEnabled = !RevertToOldDefault(schedule);
+    // The allowance only keeps a loop end dragged left of a looping playhead looping; a
+    // playhead that was started or seeked past the loop end stays past it
+    const double captureEnd = data.mT1 + (loopWasEnabled ? allowance : 0.0);
     mLoopEnabled = data.mLoopEnabled && !empty
-                   && schedule.mTimeQueue.GetLastTime() <= data.mT1 + allowance;
+                   && schedule.mTimeQueue.GetLastTime() <= captureEnd;
 
     // Four cases:  looping transitions off, or transitions on, or stays on,
     // or stays off.
@@ -191,8 +201,8 @@ bool DefaultPlaybackPolicy::RepositionPlayback(
             schedule.mT1 = data.mT1;
         }
         if (!mLoopEnabled) {
-            // Continue play to the end
-            schedule.mT1 = std::max(schedule.mT0, mTrackEndTime);
+            // Continue play to the playable end
+            schedule.mT1 = std::max(schedule.mT0, mPlayableEndTime);
         }
         schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
 
@@ -230,6 +240,9 @@ bool DefaultPlaybackPolicy::RepositionPlayback(
             pMixer->SetTimes(schedule.mT0, schedule.mT1, true);
         }
         schedule.RealTimeRestart();
+        // The time queue restarts too: after a seek onto the loop end nothing was produced to
+        // wrap it, and the producer would stamp the next slices from the loop end on
+        schedule.mTimeQueue.SetLastTime(schedule.mT0);
     } else if (kicked) {
         // Play bounds need redefinition
         const auto time = schedule.mTimeQueue.GetLastTime();

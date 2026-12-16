@@ -28,10 +28,16 @@ public:
     void init();
     void deinit();
 
+    //! The AudioIO transport options of a project (the ProjectAudioIO::DefaultOptions hook).
+    //! With `newDefault` the stream is driven by a DefaultPlaybackPolicy
+    static AudioIOStartTransportOptions defaultTransportOptions(AudacityProject& project, bool newDefault);
+
     bool isBusy() const override;
     bool isCapturing() const override;
     bool isStreamActive(AudacityProject& project) const override;
     double transportTime() const override;
+    bool isSeekPending() const override;
+    bool transportUsesDefaultPolicy() const override;
     bool isMonitoring() const override;
     std::optional<audio::AudioStreamDescriptor> currentStream() const override;
 
@@ -90,5 +96,6 @@ private:
      * @brief How much of what AudioIO gave the varispeed device let hear, for the playback position.
      */
     HeardFrames m_heardFrames;
+    bool m_transportUsesDefaultPolicy = false;
 };
 }

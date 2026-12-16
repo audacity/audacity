@@ -14,8 +14,7 @@ namespace au::au3audio {
 class DefaultPlaybackPolicy final : public PlaybackPolicy, public NonInterferingBase
 {
 public:
-    DefaultPlaybackPolicy(AudacityProject& project, double trackEndTime, double loopEndTime, std::optional<double> pStartTime,
-                          bool loopEnabled);
+    DefaultPlaybackPolicy(AudacityProject& project, double playableEndTime, double loopEndTime, bool loopEnabled);
     ~DefaultPlaybackPolicy() override = default;
 
     void Initialize(PlaybackSchedule& schedule, double rate) override;
@@ -54,9 +53,10 @@ private:
 
     Observer::Subscription mRegionSubscription;
 
-    const double mTrackEndTime;
+    //! Where non-looped play ends: the last clip end, a loop region end past it, or the end of
+    //! the stream's own range past both (a played selection)
+    double mPlayableEndTime;
     double mLoopEndTime;
-    std::optional<double> mpStartTime;
     size_t mRemaining{ 0 };
     bool mLoopEnabled{ true };
 };
