@@ -350,7 +350,7 @@ MenuItem* AppMenuModel::makeViewMenu()
         << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_RMS_IN_WAVEFORM_COMMAND)
         << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_VERTICAL_RULERS_COMMAND)
         << makeSeparator()
-        << makeMenuItem(dock::DOCK_RESTORE_DEFAULT_LAYOUT_COMMAND);
+        << makeMenuItem(dock::RestoreDefaultLayoutCommand::id);
 
     return makeMenu(TranslatableString("appshell-menu-view", "&View"), viewItems, "menu-view");
 }
@@ -452,7 +452,7 @@ MenuItem* AppMenuModel::makeHelpMenu()
 
     if (updateConfiguration()->isAppUpdatable()) {
         helpItems.push_front(makeSeparator());
-        helpItems.push_front(makeMenuItem(update::UPDATE_CHECK_COMMAND));
+        helpItems.push_front(makeMenuItem(update::CheckForUpdateCommand::id));
     }
 
     return makeMenu(TranslatableString("appshell-menu-help", "&Help"), helpItems, "menu-help");
@@ -461,29 +461,29 @@ MenuItem* AppMenuModel::makeHelpMenu()
 muse::uicomponents::MenuItem* AppMenuModel::makeDiagnosticMenu()
 {
     MenuItemList systemItems {
-        makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_PATHS_COMMAND),
-        makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_GRAPHICSINFO_COMMAND),
-        makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_PROFILER_COMMAND),
+        makeMenuItem(diagnostics::ShowPathsCommand::id),
+        makeMenuItem(diagnostics::ShowGraphicsInfoCommand::id),
+        makeMenuItem(diagnostics::ShowProfilerCommand::id),
     };
 
     MenuItemList items {
-        makeMenuItem(diagnostics::DIAGNOSTICS_SAVE_FILES_COMMAND),
+        makeMenuItem(diagnostics::SaveFilesCommand::id),
         makeMenu(TranslatableString("appshell-menu-diagnostics", "&System"), systemItems, "menu-system")
     };
 
     if (globalConfiguration()->devModeEnabled()) {
         MenuItemList actionsItems {
-            makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_ACTIONS_COMMAND)
+            makeMenuItem(diagnostics::ShowActionsCommand::id)
         };
 
         MenuItemList accessibilityItems {
-            makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_NAVIGATION_TREE_COMMAND),
-            makeMenuItem(diagnostics::DIAGNOSTICS_SHOW_ACCESSIBLE_TREE_COMMAND),
-            makeMenuItem(diagnostics::DIAGNOSTICS_DUMP_ACCESSIBLE_TREE_COMMAND),
+            makeMenuItem(diagnostics::ShowNavigationTreeCommand::id),
+            makeMenuItem(diagnostics::ShowAccessibleTreeCommand::id),
+            makeMenuItem(diagnostics::DumpAccessibleTreeCommand::id),
         };
 
         MenuItemList testflowItems {
-            makeMenuItem(testflow::TESTFLOW_OPEN_SCRIPTS_COMMAND),
+            makeMenuItem(testflow::OpenScriptsCommand::id),
         };
 
         MenuItemList extensionsItems {
