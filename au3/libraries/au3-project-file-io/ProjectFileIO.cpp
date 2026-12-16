@@ -1286,49 +1286,17 @@ void ProjectFileIO::ShowSaveError(const FilePath& fileName)
 
 bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
 {
-    std::atomic_bool done = { false };
-    bool success = false;
-    auto thread = std::thread([&]
-    {
-        success = wxRenameFile(src, dst);
-        done = true;
-    });
-
-    // Provides a progress dialog with indeterminate mode
-    using namespace BasicUI;
-    auto pd = MakeGenericProgress(*ProjectFramePlacement(&mProject),
-                                  TranslatableString("project-file-io", "Copying Project"),
-                                  TranslatableString("project-file-io", "This may take several seconds"));
-    wxASSERT(pd);
-
-    // Wait for the checkpoints to end
-    while (!done)
-    {
-        using namespace std::chrono;
-        std::this_thread::sleep_for(50ms);
-        pd->Pulse();
-    }
-    thread.join();
-
-    if (!success) {
-        ShowError(*ProjectFramePlacement(&mProject),
-                  TranslatableString("project-file-io", "Error Writing to File"),
-                  //: %1 is the file path
-                  TranslatableString("project-file-io",
-                                     "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
-                  .Format(dst),
-                  "Error:_Disk_full_or_not_writable"
-                  );
+    if (wxRename(src, dst) != 0) {
+        ShowSaveError(dst);
         return false;
     }
-
     return true;
 }
 
 bool ProjectFileIO::MoveProject(const FilePath& src, const FilePath& dst)
 {
     // Assume the src database file is not busy.
-    if (!RenameOrWarn(src, dst)) {
+    if (wxRename(src, dst) != 0) {
         return false;
     }
 
@@ -1343,10 +1311,8 @@ bool ProjectFileIO::MoveProject(const FilePath& src, const FilePath& dst)
             // If any one of the renames failed, back out the previous ones.
             // This should be a no-fail recovery!  Not clear what to do if any
             // of these renames fails.
-            for (auto& pair : pairs) {
-                if (!(pair.first.empty() && pair.second.empty())) {
-                    wxRenameFile(pair.second, pair.first);
-                }
+            for (const auto& pair : pairs) {
+                RenameOrWarn(pair.second, pair.first);
             }
         }
     });
@@ -1453,6 +1419,7 @@ ProjectFileIO::BackupProject::BackupProject(
 {
     auto safety = SafetyFileName(path);
     if (!projectFileIO.MoveProject(path, safety)) {
+        projectFileIO.ShowSaveError(path);
         return;
     }
 
@@ -2267,6 +2234,30 @@ bool ProjectFileIO::UpdateSaved(const TrackList* tracks)
     return WriteDoc("project", doc);
 }
 
+static bool OnSameDevice(const FilePath& src, const FilePath& dst)
+{
+    const auto directory = wxFileName(dst).GetPath(wxPATH_GET_VOLUME | wxPATH_GET_SEPARATOR);
+#if defined(__WXMSW__)
+    // We can't simply test the drive letter, because NTFS allows volume mounting
+    const auto volumeName = [](const FilePath& path) {
+        wchar_t root[MAX_PATH + 1];
+        wchar_t volume[MAX_PATH + 1];
+        if (!GetVolumePathNameW(path.wc_str(), root, WXSIZEOF(root))
+            || GetDriveTypeW(root) == DRIVE_REMOTE
+            || !GetVolumeNameForVolumeMountPointW(root, volume, WXSIZEOF(volume))) {
+            return wxString{};
+        }
+        return wxString(volume);
+    };
+    const auto source = volumeName(src);
+    return !source.empty() && source.IsSameAs(volumeName(directory), false);
+#else
+    wxStructStat source, destination;
+    return wxStat(src, &source) == 0 && wxStat(directory, &destination) == 0
+           && source.st_dev == destination.st_dev;
+#endif
+}
+
 // REVIEW: This function is believed to report an error to the user in all cases
 // of failure.  Callers are believed not to need to do so if they receive 'false'.
 // LLL: All failures checks should now be displaying an error.
@@ -2276,11 +2267,12 @@ bool ProjectFileIO::SaveProject(
     // In the case where we're saving a temporary project to a permanent project,
     // we'll try to simply rename the project to save a bit of time. We then fall
     // through to the normal Save (not SaveAs) processing.
-    if (IsTemporary() && mFileName != fileName) {
+    if (IsTemporary() && mFileName != fileName && OnSameDevice(mFileName, fileName)) {
         FilePath savedName = mFileName;
         if (CloseConnection()) {
             bool reopened = false;
             bool moved = false;
+            bool copyRequired = false;
             if (true == (moved = MoveProject(savedName, fileName))) {
                 if (OpenConnection(fileName)) {
                     reopened = true;
@@ -2291,13 +2283,13 @@ bool ProjectFileIO::SaveProject(
                     reopened = OpenConnection(savedName);
                 }
             } else {
-                // Rename can fail -- if it's to a different device, requiring
-                // real copy of contents, which might exhaust space
+                // Rename is not possible, will try to copy later
+                copyRequired = true;
                 reopened = OpenConnection(savedName);
             }
 
-            // Warning issued in MoveProject()
-            if (reopened && !moved) {
+            if (reopened && !moved && !copyRequired) {
+                ShowSaveError(fileName);
                 return false;
             }
 

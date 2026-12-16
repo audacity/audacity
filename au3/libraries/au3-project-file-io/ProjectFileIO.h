@@ -174,7 +174,6 @@ private:
     static FilePath SafetyFileName(const FilePath& src);
 
     //! Rename a file or put up appropriate warning message.
-    /*! Failure might happen when renaming onto another device, doing copy of contents */
     bool RenameOrWarn(const FilePath& src, const FilePath& dst);
 
     bool MoveProject(const FilePath& src, const FilePath& dst);
