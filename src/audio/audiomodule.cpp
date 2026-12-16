@@ -48,6 +48,7 @@ void AudioModule::registerExports()
     globalIoc()->registerExport<IAudioEngine>(moduleName(), m_audioEngineSwitcher);
     globalIoc()->registerExport<IAudioDriverController>(moduleName(), m_audioEngineSwitcher);
     globalIoc()->registerExport<IAudioBackendRegister>(moduleName(), m_audioEngineSwitcher);
+    globalIoc()->registerExport<IAudioBackendSelector>(moduleName(), m_audioEngineSwitcher);
     globalIoc()->registerExport<ISystemAudioDevicesListener>(moduleName(), m_systemAudioDevicesListener);
 
     // for muse

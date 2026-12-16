@@ -4,22 +4,32 @@
 #pragma once
 
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "framework/global/async/asyncable.h"
 
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudiobackendregister.h"
+#include "audio/iaudiobackendselector.h"
 #include "audio/iaudioengine.h"
 
 namespace au::audio {
-class AudioEngineSwitcher final : public IAudioEngine, public IAudioDriverController, public IAudioBackendRegister
+class AudioEngineSwitcher final : public IAudioEngine, public IAudioDriverController, public IAudioBackendRegister,
+    public IAudioBackendSelector
 {
 public:
     void onAllInited();
 
     // IAudioBackendRegister
     void registerBackend(const AudioBackend& backend) override;
+
+    // IAudioBackendSelector
+    std::vector<std::string> backends() const override;
+    std::string activeBackend() const override;
+    std::string backendTitle(const std::string& id) const override;
+    ApplyResult setActiveBackend(const std::string& id) override;
+    muse::async::Notification activeBackendChanged() const override;
 
     // IAudioEngine
     bool isBusy() const override;
@@ -108,7 +118,13 @@ private:
     IAudioDriverController& driver() const;
 
     std::vector<AudioBackend> m_backends;
+    std::string m_activeId;
     std::shared_ptr<IAudioEngine> m_engine;
+    //! Given to each engine activated
+    std::vector<MonitoredTrack> m_monitoredTracks;
+    double m_playbackSpeed = 1.0;
+    bool m_playbackPreservePitch = false;
+    std::optional<int64_t> m_monitoredTrack;
     std::shared_ptr<IAudioDriverController> m_driver;
 
     //! Subscriptions to the active backend; replaced on activation.
@@ -124,5 +140,6 @@ private:
     muse::async::Notification m_audioDeviceListChanged;
     muse::async::Channel<std::string> m_usedOutputDeviceChanged;
     muse::async::Channel<std::string> m_usedInputDeviceChanged;
+    muse::async::Notification m_activeBackendChanged;
 };
 }
