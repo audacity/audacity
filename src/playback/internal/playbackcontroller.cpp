@@ -95,6 +95,7 @@ void PlaybackController::init()
     cd->onRequest(this, PLAYBACK_SET_SELECTION_TO_LOOP_COMMAND, [this]() { return setSelectionToLoop(); });
     cd->onRequest(this, PLAYBACK_SET_LOOP_REGION_IN_OUT_COMMAND, [this]() { return setLoopRegionInOut(); });
     cd->onRequest(this, PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND, [this]() { return setSelectionFollowsLoopRegion(); });
+    cd->onRequest(this, PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND, [this]() { return toggleSelectionPlayheadLock(); });
 
     cd->onRequest(this, PLAYBACK_INCREASE_SPEED_COMMAND, [this]() { return stepPlaybackSpeed(true); });
     cd->onRequest(this, PLAYBACK_DECREASE_SPEED_COMMAND, [this]() { return stepPlaybackSpeed(false); });
@@ -251,6 +252,13 @@ PlaybackStatus PlaybackController::playbackStatus() const
 
 void PlaybackController::stopAndSeekToLastSeekTime()
 {
+    if (isSeekLineLockedToPlayhead()) {
+        //! NOTE: the seek line follows the playhead, so leave it where playback stops; take
+        //! the exact position rather than the last position update, which may lag behind it
+        stopAndSeekToPlaybackPosition();
+        return;
+    }
+
     stop();
 
     doSeek(lastPlaybackSeekTime(), false);
@@ -315,6 +323,10 @@ void PlaybackController::onSelectionChanged()
 
 void PlaybackController::onPlaybackPositionChanged()
 {
+    //! NOTE: before the end check below, which stops the player: the seek line must reach
+    //! the position where playback ends
+    moveSeekLineToPlayhead();
+
     if (isPlaybackPositionOnTheEndOfProject() || isPlaybackPositionAtOrAfterPlaybackRegionEnd()) {
         //! NOTE: just stop, without seek
         player()->stop();
@@ -947,6 +959,56 @@ muse::Ret PlaybackController::setSelectionFollowsLoopRegion()
 {
     playbackConfiguration()->setSelectionFollowsLoopRegion(!playbackConfiguration()->selectionFollowsLoopRegion());
     return make_ok();
+}
+
+muse::Ret PlaybackController::toggleSelectionPlayheadLock()
+{
+    playbackConfiguration()->setSelectionPlayheadLock(!playbackConfiguration()->selectionPlayheadLock());
+    return make_ok();
+}
+
+bool PlaybackController::isSeekLineLockedToPlayhead() const
+{
+    if (!playbackConfiguration()->selectionPlayheadLock()) {
+        return false;
+    }
+
+    if (!isPlaying() && !isPaused()) {
+        return false;
+    }
+
+    if (recordController()->isRecording()) {
+        return false;
+    }
+
+    //! NOTE: a time selection, or playing it, keeps the seek line at the selection
+    if (m_isPlayingSelection || !selectionController()->timeSelectionIsEmpty()) {
+        return false;
+    }
+
+    //! NOTE: the user placed the seek line while playing; leave it there
+    if (m_pauseShouldStopPlayback) {
+        return false;
+    }
+
+    return true;
+}
+
+void PlaybackController::moveSeekLineToPlayhead()
+{
+    if (!isSeekLineLockedToPlayhead()) {
+        return;
+    }
+
+    const muse::secs_t position = playbackPosition();
+    if (muse::RealIsEqual(m_lastPlaybackSeekTime, position)) {
+        return;
+    }
+
+    //! NOTE: not setLastPlaybackSeekTime(): that marks a seek made by the user while
+    //! playing, which turns the next pause into a stop
+    m_lastPlaybackSeekTime = position;
+    m_lastPlaybackSeekTimeChanged.notify();
 }
 
 muse::Ret PlaybackController::stepPlaybackSpeed(const bool faster)
