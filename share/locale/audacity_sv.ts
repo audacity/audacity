@@ -6967,7 +6967,7 @@ Försök återställa tidsutsträckta klipp eller mixa och rendera spåren före
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="69"/>
         <source>Preset name</source>
         <extracomment>Placeholder text of the preset name input field</extracomment>
-        <translation>Förinställningsnamn</translation>
+        <translation>Namn på förinställningen</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/NyquistPromptView.qml" line="63"/>
