@@ -903,10 +903,8 @@ bool ProjectFileIO::ReadSavedDocBlockIDs(BlockIDs& blockids)
 
 bool ProjectFileIO::CopyTo(const FilePath& destpath,
                            const TranslatableString& msg,
-                           bool isTemporary,
-                           bool prune /* = false */,
-                           const std::vector<const TrackList*>& tracks /* = {} */,
-                           bool keepSavedDoc /* = false */)
+                           CopyMode mode,
+                           const std::vector<const TrackList*>& tracks /* = {} */)
 {
     using namespace BasicUI;
 
@@ -918,6 +916,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
     // Get access to the active tracklist
     auto pProject = &mProject;
 
+    // Copy the stored project doc and keep only the blocks it references
+    const bool keepSavedDoc = mode == CopyMode::Compact && !IsTemporary();
     WaveTrackUtilities::SampleBlockIDSet blockids;
 
     // Collect the blockids of the stored project doc
@@ -927,7 +927,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         }
     }
     // Collect all active blockids
-    else if (prune) {
+    else if (!tracks.empty()) {
         for (auto trackList : tracks) {
             if (trackList) {
                 WaveTrackUtilities::InspectBlocks(*trackList, {}, &blockids);
@@ -1146,7 +1146,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
                     );
                 return false;
             }
-        } else if (!WriteDoc(isTemporary ? "autosave" : "project", doc, "outbound")) {
+        } else if (!WriteDoc(mode == CopyMode::Compact ? "autosave" : "project", doc, "outbound")) {
             return false;
         }
 
@@ -1544,8 +1544,7 @@ void ProjectFileIO::Compact(
     // REVIEW: Compact can fail on the CopyTo with no error messages.  That's OK?
     // LLL: We could display an error message or just ignore the failure and allow
     // the file to be compacted the next time it's saved.
-    if (CopyTo(tempName, TranslatableString("project-file-io", "Compacting project"), IsTemporary(), !tracks.empty(), tracks,
-               !IsTemporary())) {
+    if (CopyTo(tempName, TranslatableString("project-file-io", "Compacting project"), CopyMode::Compact, tracks)) {
         // Must close the database to rename it
         if (CloseConnection()) {
             // Only use the new file if it is actually smaller than the original.
@@ -2323,7 +2322,7 @@ bool ProjectFileIO::SaveProject(
     if (mFileName != fileName) {
         // Do NOT prune here since we need to retain the Undo history
         // after we switch to the new file.
-        if (!CopyTo(fileName, TranslatableString("project-file-io", "Saving project"), false)) {
+        if (!CopyTo(fileName, TranslatableString("project-file-io", "Saving project"), CopyMode::SaveAs)) {
             ShowSaveError(fileName);
             return false;
         }
@@ -2441,7 +2440,7 @@ bool ProjectFileIO::SaveProject(
 
 bool ProjectFileIO::SaveCopy(const FilePath& fileName)
 {
-    return CopyTo(fileName, TranslatableString("project-file-io", "Backing up project"), false, true,
+    return CopyTo(fileName, TranslatableString("project-file-io", "Backing up project"), CopyMode::Backup,
                   { &TrackList::Get(mProject) });
 }
 
