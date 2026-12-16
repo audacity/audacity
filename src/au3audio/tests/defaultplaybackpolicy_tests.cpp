@@ -221,6 +221,30 @@ TEST_F(DefaultPlaybackPolicyTests, SeekWithAnInactiveLoopRegion_ContinuesToThePl
 }
 
 /**
+ * @brief A seek into the silent tail of an inactive loop region lands there and keeps the playable end
+ * @details The loop region reaches past the track end (0.5) and looping is off: a seek to 0.65, past
+ *          the last clip, is not clamped to the track end, and the stream still ends at the loop
+ *          region end
+ */
+TEST_F(DefaultPlaybackPolicyTests, SeekIntoTheTailOfAnInactiveLoopRegion_LandsThereAndKeepsThePlayableEnd)
+{
+    //! [GIVEN] An inactive loop region reaching past the track end, the play region from the cursor to its end
+    setLoopRegion(LOOP_START, LOOP_END, false);
+    playRegion().SetStart(0.1);
+    playRegion().SetEnd(LOOP_END);
+    DefaultPlaybackPolicy& policy = startStream(0.1);
+    ASSERT_NEAR(m_schedule->mT1, LOOP_END, TIME_TOLERANCE);
+
+    //! [WHEN] The user seeks past the track end, into the loop region's silent tail
+    const double landed = seek(policy, 0.65);
+
+    //! [THEN] The seek lands there and the stream still ends at the loop region end
+    EXPECT_NEAR(landed, 0.65, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->mT1, LOOP_END, TIME_TOLERANCE);
+    EXPECT_NEAR(m_schedule->RealTimeRemaining(), LOOP_END - 0.65, TIME_TOLERANCE);
+}
+
+/**
  * @brief SPEC (PR #12755): a seek before the loop region while looping lands where asked
  * @details A ruler click before the loop must not be clamped onto the loop start: playback
  *          continues from the clicked position, runs into the loop region and loops from there,
@@ -299,8 +323,8 @@ TEST_F(DefaultPlaybackPolicyTests, SeekPastTheLoopEndFromBeforeTheLoop_RunsOnToT
 /**
  * @brief SPEC (PR #12755): a seek past the end of a played selection runs on to the playable end
  * @details Playing the selection {0.5, 1.5} in a 3 s project, no loop region. A ruler click
- *          after the selection lands there and plays on to the playable end; the player
- *          collapses the play region onto the seek position on the way
+ *          after the selection lands there and plays on to the playable end, the play region
+ *          staying the selection, as the player keeps it while the stream runs
  */
 TEST_F(DefaultPlaybackPolicyTests, SeekPastTheSelectionEndWhilePlayingASelection_RunsOnToThePlayableEnd)
 {
@@ -312,9 +336,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekPastTheSelectionEndWhilePlayingASelection
     ASSERT_NEAR(m_schedule->mT1, 1.5, TIME_TOLERANCE);
     m_schedule->SetSequenceTime(1.2);
 
-    //! [WHEN] The user seeks past the selection end; the player collapses the play region first
-    playRegion().SetStart(2.2);
-    playRegion().SetEnd(2.2);
+    //! [WHEN] The user seeks past the selection end
     const double landed = seek(policy, 2.2);
 
     //! [THEN] The seek lands there and the stream runs on to the playable end

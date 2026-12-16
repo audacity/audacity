@@ -1690,12 +1690,16 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTh
     setActiveLoopRegion(40.0, 60.0);
     startPlayingSelection(10.0, 20.0);
 
-    //! [THEN] Both seeks restart the player: free from 30, then the rest of the selection from 15
+    //! [THEN] Both seeks restart the player, each stop before its restart: free from 30, then the
+    //! rest of the selection from 15
+    testing::InSequence inSequence;
     EXPECT_CALL(*m_player, stop())
-    .Times(2);
+    .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
     .Times(1);
     EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
     .Times(1);
@@ -2887,7 +2891,9 @@ TEST_F(PlaybackControllerTests, LoopTurnedOn_WhilePlaying_LeavesThePlayRegionAlo
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Running));
 
-    //! [THEN] The play region is not touched
+    //! [THEN] Looping is turned on and the play region is not touched
+    EXPECT_CALL(*m_player, setLoopRegionActive(true))
+    .Times(1);
     EXPECT_CALL(*m_player, setPlaybackRegion(_))
     .Times(0);
 
