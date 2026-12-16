@@ -46,7 +46,9 @@ static const char* FastConfig
     ="PRAGMA <schema>.busy_timeout = 5000;"
      "PRAGMA <schema>.locking_mode = SHARED;"
      "PRAGMA <schema>.synchronous = OFF;"
-     "PRAGMA <schema>.journal_mode = OFF;";
+     // A journal is needed to be able to roll back during a failed transaction,
+     // otherwise the app would be stuck with an invalid connection
+     "PRAGMA <schema>.journal_mode = MEMORY;";
 
 DBConnection::DBConnection(
     const std::weak_ptr<AudacityProject>& pProject,

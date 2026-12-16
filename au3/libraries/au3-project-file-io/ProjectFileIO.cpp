@@ -957,35 +957,18 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
     }
 
     auto db = DB();
-    Connection destConn = nullptr;
     bool success = false;
+    bool transactionStarted = false;
     int rc = SQLITE_OK;
-    ProgressResult res = ProgressResult::Success;
 
     // Cleanup in case things go awry
     auto cleanup = finally([&]
     {
         if (!success) {
-            if (destConn) {
-                destConn->Close();
-                destConn = nullptr;
-            }
-
             // Rollback transaction in case one was active.
-            // If this fails (probably due to memory or disk space), the transaction will
-            // (presumably) still be active, so further updates to the project file will
-            // fail as well. Not really much we can do about it except tell the user.
-            auto result = sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-
-            // Only capture the error if there wasn't a previous error
-            if (result != SQLITE_OK && (rc == SQLITE_DONE || rc == SQLITE_OK)) {
-                ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
-                ADD_EXCEPTION_CONTEXT(
-                    "sqlite3.context", "ProjectFileIO::CopyTo.cleanup");
-
-                SetDBError(
-                    TranslatableString("project-file-io", "Failed to rollback transaction during import")
-                    );
+            // SQLite can roll back the transaction automatically when the disk is full.
+            if (transactionStarted && !sqlite3_get_autocommit(db)) {
+                sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
             }
 
             // And detach the outbound DB in case (if it's attached). Don't check for
@@ -1025,8 +1008,10 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         return false;
     }
 
-    if (pConn->SetPageSize("outbound") != SQLITE_OK) {
-        wxLogError(wxT("Failed to set the page size of %s"), destpath);
+    rc = pConn->SetPageSize("outbound");
+    if (rc != SQLITE_OK) {
+        SetDBError(TranslatableString("project-file-io", "Unable to initialize the project file"), {}, rc);
+        return false;
     }
 
     // Install our schema into the new database
@@ -1079,14 +1064,11 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         wxLongLong_t count = 0;
         wxLongLong_t total = blockids.size();
 
-        // Start a transaction.  Since we're running without a journal,
-        // this really doesn't provide rollback.  It just prevents SQLite
-        // from auto committing after each step through the loop.
-        //
-        // Also note that we will have an open transaction if we fail
-        // while copying the blocks. This is fine since we're just going
-        // to delete the database anyway.
-        sqlite3_exec(db, "BEGIN;", nullptr, nullptr, nullptr);
+        // Use one transaction so SQLite does not commit each sample block separately.
+        if (Exec("BEGIN;", {}) != SQLITE_OK) {
+            return false;
+        }
+        transactionStarted = true;
 
         // Copy sample blocks from the main DB to the outbound DB
         for (auto blockid : blockids) {
@@ -1169,7 +1151,11 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         }
 
         // See BEGIN above...
-        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
+        // The last pages can fail to write when SQLite commits the copy.
+        if (Exec("COMMIT;", {}) != SQLITE_OK) {
+            return false;
+        }
+        transactionStarted = false;
     }
 
     // Detach the destination database
@@ -2349,8 +2335,7 @@ bool ProjectFileIO::SaveProject(
 
         // NOTE: There is a noticeable delay here when dealing with large multi-hour
         //       projects that we just created. The delay occurs in Open() when it
-        //       calls SafeMode() and is due to the switch from the NONE journal mode
-        //       to the WAL journal mode.
+        //       calls SafeMode() to switch to the WAL journal mode.
         //
         //       So, we do the Open() in a thread and display a progress dialog. Since
         //       this is currently the only known instance where this occurs, we do the

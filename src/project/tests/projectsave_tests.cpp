@@ -8,6 +8,7 @@
 #include <QTemporaryDir>
 #include <sqlite3.h>
 
+#include <string_view>
 #include <vector>
 
 #include "au3-project/Project.h"
@@ -81,5 +82,39 @@ TEST_F(ProjectSaveTests, FailedAutosaveDeletionKeepsPreviousDocument)
     ASSERT_TRUE(fileIO().ReadDoc("project", dict, current));
     EXPECT_EQ(current, original);
     EXPECT_TRUE(fileIO().ReadDoc("autosave", dict, current));
+}
+
+TEST_F(ProjectSaveTests, FailedCopyCommitRestoresDestinationAndAllowsRetry)
+{
+    QFile destination(m_destination);
+    ASSERT_TRUE(destination.open(QIODevice::WriteOnly));
+    ASSERT_EQ(destination.write("original"), 8);
+    destination.close();
+
+    // Reject only the commit that contains the copied project document.
+    auto db = fileIO().GetConnection().DB();
+    bool copied = false;
+    sqlite3_update_hook(db, [](void* data, int, const char* schema, const char* table, sqlite3_int64) {
+        if (std::string_view(schema) == "outbound" && std::string_view(table) == "project") {
+            *static_cast<bool*>(data) = true;
+        }
+    }, &copied);
+    sqlite3_commit_hook(db, [](void* data) { return int(*static_cast<bool*>(data)); }, &copied);
+
+    const bool saved = m_project.save(m_destination);
+    db = fileIO().GetConnection().DB();
+    sqlite3_commit_hook(db, nullptr, nullptr);
+    sqlite3_update_hook(db, nullptr, nullptr);
+    ASSERT_FALSE(saved);
+    ASSERT_EQ(m_project.getFileName(), muse::io::path_t(m_source));
+    EXPECT_TRUE(copied);
+    EXPECT_TRUE(fileIO().IsModified());
+    ASSERT_TRUE(destination.open(QIODevice::ReadOnly));
+    EXPECT_EQ(destination.readAll(), QByteArray("original"));
+    destination.close();
+
+    ASSERT_TRUE(m_project.save(m_destination));
+    EXPECT_EQ(m_project.getFileName(), muse::io::path_t(m_destination));
+    EXPECT_FALSE(fileIO().IsModified());
 }
 }
