@@ -2106,7 +2106,7 @@ bool ProjectFileIO::WriteDoc(const char* table,
     }
 
     const wxString setVersionSql
-        =wxString::Format("PRAGMA user_version = %u", ProjectSchemaVersion.GetPacked());
+        =wxString::Format("PRAGMA %s.user_version = %u", schema, ProjectSchemaVersion.GetPacked());
 
     if (!Query(setVersionSql.c_str(), [](auto...) { return 0; })) {
         // DV: Very unlikely case.
@@ -2117,18 +2117,20 @@ bool ProjectFileIO::WriteDoc(const char* table,
     }
 
     // Write the project journal
-    if (!strcmp(table, "project") && !strcmp(schema, "main")) {
-        const wxString journalSql = wxString::Format(
-            "INSERT INTO main.project_history(saved_at, dict, doc)"
+    if (!strcmp(table, "project")) {
+        wxString journalSql = wxString::Format(
+            "INSERT INTO <schema>.project_history(saved_at, dict, doc)"
             "  SELECT CAST(strftime('%%s','now') AS INTEGER), dict, doc"
-            "  FROM main.project WHERE id = 1;"
-            "DELETE FROM main.project_history WHERE generation NOT IN"
-            "  (SELECT generation FROM main.project_history"
-            "   ORDER BY generation DESC LIMIT %d);",
+            "  FROM <schema>.project WHERE id = 1;"
+            "DELETE FROM <schema>.project_history WHERE generation NOT IN"
+            "  (SELECT generation FROM <schema>.project_history"
+            "   ORDER BY generation DESC LIMIT %d);"
+            // Autosave no longer needed
+            "DELETE FROM <schema>.autosave;",
             kProjectHistoryDepth);
+        journalSql.Replace("<schema>", schema);
 
-        if (!Query(journalSql.c_str(), [](auto...) { return 0; })) {
-            reportError(journalSql);
+        if (Exec(journalSql.c_str(), {}) != SQLITE_OK) {
             return false;
         }
     }
@@ -2277,12 +2279,7 @@ bool ProjectFileIO::UpdateSaved(const TrackList* tracks)
     WriteXMLHeader(doc);
     WriteXML(doc, tracks);
 
-    if (!WriteDoc("project", doc)) {
-        return false;
-    }
-
-    // Autosave no longer needed
-    return AutoSaveDelete();
+    return WriteDoc("project", doc);
 }
 
 // REVIEW: This function is believed to report an error to the user in all cases

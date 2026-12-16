@@ -66,4 +66,20 @@ TEST_F(ProjectSaveTests, FullDatabaseKeepsSavedDocumentAndUnsavedChanges)
     ASSERT_TRUE(m_project.load(m_destination, false));
     EXPECT_FALSE(m_project.isRecovered());
 }
+
+TEST_F(ProjectSaveTests, FailedAutosaveDeletionKeepsPreviousDocument)
+{
+    std::vector<uint8_t> dict, original, current;
+    ASSERT_TRUE(fileIO().ReadDoc("project", dict, original));
+    auto db = fileIO().GetConnection().DB();
+    ASSERT_EQ(sqlite3_exec(db, "CREATE TEMP TRIGGER fail_delete BEFORE DELETE ON autosave"
+                               " BEGIN SELECT RAISE(ABORT, 'Delete failed'); END;", nullptr, nullptr, nullptr), SQLITE_OK);
+    m_project.saveThumbnail({ 1, 2, 3 });
+
+    ASSERT_FALSE(m_project.save(m_source));
+    EXPECT_TRUE(fileIO().IsModified());
+    ASSERT_TRUE(fileIO().ReadDoc("project", dict, current));
+    EXPECT_EQ(current, original);
+    EXPECT_TRUE(fileIO().ReadDoc("autosave", dict, current));
+}
 }
