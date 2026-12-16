@@ -48,6 +48,7 @@ Item {
     signal setHoveredItemKey(var itemKey)
 
     signal itemHeaderHoveredChanged(bool val)
+    signal itemHeaderPressed(var itemKey)
 
     signal itemSelectedRequested
     signal selectionResetRequested
