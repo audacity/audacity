@@ -755,7 +755,7 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
-        <translation type="unfinished"/>
+        <translation>Preferencias &gt; General</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="38"/>
@@ -1714,7 +1714,7 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <translation>Opciones de la velocidad de reproducción</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
@@ -1725,17 +1725,17 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Velocidad de reproducción</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Incrementar velocidad de reproducción</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Disminuir velocidad de reproducción</translation>
     </message>
 </context>
 <context>
@@ -3064,7 +3064,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1433"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Cancelar subida</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="700"/>
@@ -3072,7 +3072,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1440"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Subida cancelada</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1372"/>
@@ -3620,7 +3620,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Editar fundidos</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3910,7 +3910,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="102"/>
         <source>Rewind to end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Retroceder al final</translation>
+        <translation>Ir al final</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="112"/>
@@ -4060,13 +4060,13 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="368"/>
         <source>Increase playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Incrementar velocidad de reproducción</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="378"/>
         <source>Decrease playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Disminuir velocidad de reproducción</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="388"/>
@@ -5493,7 +5493,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="104"/>
         <source>Rewind to end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Retroceder al final</translation>
+        <translation>Ir al final</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="114"/>
@@ -10544,7 +10544,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/DistortionView.qml" line="93"/>
         <source>DC blocking filter</source>
         <extracomment>Label of the Distortion effect checkbox that removes the DC offset (a constant shift away from zero) from the result</extracomment>
-        <translation>Flitro de bloqueo DC</translation>
+        <translation>Filtro de bloqueo de CC</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="44"/>
@@ -10816,7 +10816,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="33"/>
         <source>Release time</source>
         <extracomment>Label of the Legacy Compressor effect knob that sets how fast the compression stops when the sound gets quieter, in seconds</extracomment>
-        <translation>Tiempo de retraso</translation>
+        <translation>Tiempo de liberación</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
@@ -12175,7 +12175,7 @@ Los efectos de máster se reactivarán tras la exportación.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="45"/>
         <source>Average</source>
-        <translation>Intermedio</translation>
+        <translation>Promedio</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="46"/>
@@ -16961,7 +16961,7 @@ No se puede cargar.</translation>
         <extracomment>A plug-in is an optional added program for a sound effect, or generator, or analyzer. Plural form of &quot;Enable this plug-in?&quot;: &quot;Enable these plug-ins?&quot;</extracomment>
         <translation><numerusform>¿Habilitar este complemento?
 </numerusform><numerusform>¿Habilitar estos complementos?
-</numerusform><numerusform>¿Habilitar estos complementos?
+</numerusform><numerusform>¿Habilitar este complemento?
 </numerusform></translation>
     </message>
     <message>

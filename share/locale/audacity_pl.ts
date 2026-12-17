@@ -7006,7 +7006,7 @@ Spróbuj zresetować rozciągnięte klipy lub zmiksować i wyrenderować ścież
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="20"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Compressor effect knob that sets the gain added after the compression, to make up for the lost volume, in decibels</extracomment>
-        <translation>Upiększanie wzmocnienia</translation>
+        <translation>Wzmocnienie kompensujące</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="24"/>
@@ -8987,7 +8987,7 @@ prawy kanał</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="172"/>
         <source>Apply Make-up Gain</source>
-        <translation>Zastosuj upiększanie wzmocnienia</translation>
+        <translation>Zastosuj wzmocnienie kompensujące</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="173"/>
@@ -10563,7 +10563,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="48"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Distortion effect knob that sets how much the volume is raised again after clipping</extracomment>
-        <translation>Upiększanie wzmocnienia</translation>
+        <translation>Wzmocnienie kompensujące</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="54"/>
@@ -10575,7 +10575,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="56"/>
         <source>Drive</source>
         <extracomment>Label of the Distortion effect knob that sets how much the sound is amplified before clipping</extracomment>
-        <translation>Napęd</translation>
+        <translation>Przesterowanie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="62"/>
