@@ -54,7 +54,7 @@ Page {
         readonly property string usageInfoTitleText: qsTrc("appshell/gettingstarted", "Usage info")
         readonly property string privacyPolicyUrl: "https://www.audacityteam.org/legal/privacy-notice/"
         //: This button completes setup without sharing anonymous usage information in the Getting Started dialog.
-        readonly property string dontTurnOnButtonText: qsTrc("appshell/gettingstarted", "Don't turn on")
+        readonly property string dontTurnOnButtonText: qsTrc("appshell/gettingstarted", "Don’t turn on")
     }
 
     AppUpdateUsageInfoPageModel {
