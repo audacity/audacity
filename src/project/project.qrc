@@ -22,18 +22,12 @@
         <file alias="SaveToCloud/images/Cloud.png">qml/Audacity/Project/internal/SaveToCloud/images/Cloud.png</file>
         <file alias="SaveToCloud/images/Laptop.png">qml/Audacity/Project/internal/SaveToCloud/images/Laptop.png</file>
         <file>qml/Audacity/Project/ProjectPropertiesDialog.qml</file>
-        <file>qml/Audacity/Project/ProjectUploadedDialog.qml</file>
         <file>qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml</file>
         <file>qml/Audacity/Project/internal/Properties/ProjectPropertiesView.qml</file>
         <file>qml/Audacity/Project/internal/Properties/PropertyItem.qml</file>
-        <file>resources/CloudProject.svg</file>
         <file>resources/ProjectPlaceholder.svg</file>
         <file>resources/AudioFilePlaceholder.svg</file>
-        <file>resources/PublishProjects.png</file>
-        <file>resources/Waveform.svg</file>
         <file>qml/Audacity/Project/UploadProgressDialog.qml</file>
-        <file>qml/Audacity/Project/AlsoShareAudioComDialog.qml</file>
-        <file>resources/AudioCom_Waveform.png</file>
         <file>qml/Audacity/Project/ProjectsView.qml</file>
         <file>qml/Audacity/Project/Message.qml</file>
         <file>qml/Audacity/Project/ProjectsListView.qml</file>
