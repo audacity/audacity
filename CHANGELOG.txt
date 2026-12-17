@@ -1,5 +1,26 @@
 List of significant changes and bug fixes going back to version 1.1.0
 
+# Changes in version 4.1.0 beta 1
+
+A lot of new features, improvements and restored functionality from Audacity 3!
+
+## Features
+
+- The Macro Manager is back. Now it has an improved UI and the ability to assign shortcuts to macros (#12543, #12830)
+- Clip fades allow you to quickly and non-destructively apply fades by dragging handles (#12557, #12793)
+- Marquee selection (as opposed to data selection) allows you to select clips and labels and then group them, edit, or apply fades, etc (#12293, #12286)
+- Play at speed is back, but now you can preserve pitch (#12931)
+- Timed recording and Sound-activated recording are back too (#12658, #12690)
+- Mix and render (#12500, #12938)
+- Restored Auto Duck, Distortion, Echo, Legacy Compressor, Phaser and Wahwah (#12418, #12864, #12923, #12934)
+- A project selector allows you to select which files you want to recover after a crash (#12466)
+- Project recovery tool allows you to recover a project that got corrupted and no longer opens (#12744)
+
+## Bug fixes
+
+- Fixed a file corruption if compaction is cancelled (#13024)
+- Fixed loop playback and other playhead issues (#12755)
+
 # Changes in version 4.0.2
 
 This is a patch release. It contains the following changes:
