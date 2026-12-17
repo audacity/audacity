@@ -90,6 +90,7 @@ set(_archive_root "${_archive_stage}/${_archive_name}")
 file(REMOVE_RECURSE "${_archive_root}")
 file(MAKE_DIRECTORY "${_archive_root}")
 file(COPY "${INSTALL_DIR}/" DESTINATION "${_archive_root}")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/../../packaging/Windows/Archive/" DESTINATION "${_archive_root}")
 get_filename_component(_archive_path "${ARTIFACTS_DIR}/${ARCHIVE_NAME}" ABSOLUTE)
 execute_process(
   COMMAND "${CMAKE_COMMAND}" -E tar cf "${_archive_path}" --format=7zip "${_archive_name}"
