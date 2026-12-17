@@ -4,8 +4,14 @@ if(NOT(OS_IS_LIN OR OS_IS_FBSD))
     return()
 endif()
 
+set(APPSTREAM_VERSION "${MUSE_APP_VERSION}")
+if (MUSE_APP_VERSION_LABEL)
+    string(APPEND APPSTREAM_VERSION "-${MUSE_APP_VERSION_LABEL}")
+endif()
+
 if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     set(DESKTOP_LAUNCHER_NAME "${MUSE_APP_NAME_VERSION} Portable")
+    set(DESKTOP_APPIMAGE_VERSION "X-AppImage-Version=${APPSTREAM_VERSION}")
 else()
     set(DESKTOP_LAUNCHER_NAME "${MUSE_APP_NAME_VERSION}")
 endif()
@@ -36,11 +42,6 @@ if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     install(FILES ${CMAKE_CURRENT_LIST_DIR}/portable/qt.conf DESTINATION bin COMPONENT portable)
 
     install(PROGRAMS ${CMAKE_CURRENT_LIST_DIR}/portable/wrappers/xdg-open DESTINATION wrappers COMPONENT portable)
-
-    set(DESKTOP_APPIMAGE_VERSION "X-AppImage-Version=${MUSE_APP_VERSION}")
-    if (MUSE_APP_VERSION_LABEL)
-        string(APPEND DESKTOP_APPIMAGE_VERSION "-${MUSE_APP_VERSION_LABEL}")
-    endif()
 endif()
 
 # Install desktop file (perform variable substitution first)
@@ -55,6 +56,13 @@ if("${MUSE_APP_INSTALL_SUFFIX}" MATCHES "-")
         "inside the <id> tag in *.appdata.xml and hyphens are discouraged there."
     )
 endif()
+
+if (MUSE_APP_IS_PRERELEASE)
+    set(APPSTREAM_RELEASE_TYPE "development")
+else()
+    set(APPSTREAM_RELEASE_TYPE "stable")
+endif()
+string(TIMESTAMP APPSTREAM_RELEASE_DATE "%Y-%m-%d" UTC)
 
 configure_file(${CMAKE_CURRENT_LIST_DIR}/org.audacityteam.Audacity.appdata.xml.in org.audacityteam.Audacity${MUSE_APP_INSTALL_SUFFIX}.appdata.xml)
 install(FILES ${PROJECT_BINARY_DIR}/org.audacityteam.Audacity${MUSE_APP_INSTALL_SUFFIX}.appdata.xml DESTINATION share/metainfo)

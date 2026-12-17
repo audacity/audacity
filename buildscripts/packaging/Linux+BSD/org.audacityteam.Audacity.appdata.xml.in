@@ -31,13 +31,6 @@
   <url type="help">https://support.audacityteam.org/</url>
   <url type="translate">https://support.audacityteam.org/community/contributing/translating</url>
   <releases>
-    <release version="4.0.0 beta" date="2024-09-12">
-     <description>
-        <p>New Audacity 4.0</p>
-        <p>Watch the release video or read the changelog to learn more.</p>
-      </description>
-      <url>https://support.audacityteam.org/additional-resources/changelog/audacity-3.6</url>
-      <url>https://www.audacityteam.org/3.6.0-video</url>
-    </release>
+    <release version="@APPSTREAM_VERSION@" type="@APPSTREAM_RELEASE_TYPE@" date="@APPSTREAM_RELEASE_DATE@"/>
   </releases>
 </component>
