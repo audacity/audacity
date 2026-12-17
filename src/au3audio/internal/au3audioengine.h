@@ -55,9 +55,15 @@ public:
     std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group, size_t effectListIndex,
                                                                     const std::string& newEffectId) override;
 
+    void setPlaybackMeter(AudacityProject& project, const audio::IAudioMeterPtr& meter) override;
+    void setCaptureMeter(AudacityProject& project, const audio::IAudioMeterPtr& meter) override;
+    void stopMeters(AudacityProject& project) override;
+
     void startMonitoring(AudacityProject& project) override;
     void stopMonitoring() override;
     void setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks) override;
+    //! AudioIO monitors the input as it comes
+    void setMonitoredTrack(std::optional<int64_t>) override {}
 
     void setInputVolume(float newInputVolume) override;
     float getInputVolume() const override;
@@ -71,6 +77,7 @@ public:
 
     void handleDeviceChange() override;
     muse::String lastErrorString() const override;
+    std::vector<std::pair<double, double> > lostCaptureIntervals() const override;
     double getPlaybackSampleRate() const override;
     void updateTimePosition(unsigned long newlyConsumedSamples) override;
     std::optional<au::audio::AudioCallbackInfo> consumeNextCallbackInfo() override;
@@ -80,9 +87,12 @@ public:
     muse::async::Notification recordingCommitRequested() const override;
     muse::async::Notification recordingFinished() const override;
     muse::async::Notification streamStopped() const override;
+    std::optional<audio::DeviceLatency> deviceLatency() const override;
+    muse::async::Notification deviceLatencyChanged() const override;
 
 private:
     void setUpVarispeedDevice(AudioIOStartTransportOptions& options, bool streamOnlyPlays);
+    void updateDeviceLatency();
 
     Observer::Subscription m_streamStatusSubscription;
     muse::async::Notification m_streamStopped;
@@ -96,5 +106,8 @@ private:
      */
     HeardFrames m_heardFrames;
     bool m_transportUsesDefaultPolicy = false;
+    //! As AudioIO took it from PortAudio, at the stream's start
+    std::optional<audio::DeviceLatency> m_deviceLatency;
+    muse::async::Notification m_deviceLatencyChanged;
 };
 }

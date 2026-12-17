@@ -36,6 +36,10 @@ public:
     MOCK_METHOD(void, startMonitoring, (AudacityProject & project), (override));
     MOCK_METHOD(void, stopMonitoring, (), (override));
     MOCK_METHOD(void, setMonitoredTracks, (const std::vector<MonitoredTrack>& tracks), (override));
+    MOCK_METHOD(void, setMonitoredTrack, (std::optional<int64_t>), (override));
+    MOCK_METHOD(void, setPlaybackMeter, (AudacityProject&, const IAudioMeterPtr&), (override));
+    MOCK_METHOD(void, setCaptureMeter, (AudacityProject&, const IAudioMeterPtr&), (override));
+    MOCK_METHOD(void, stopMeters, (AudacityProject &), (override));
     MOCK_METHOD(void, setInputVolume, (float newInputVolume), (override));
     MOCK_METHOD(float, getInputVolume, (), (const, override));
     MOCK_METHOD(void, setPlaybackVolume, (float newPlaybackVolume), (override));
@@ -48,6 +52,7 @@ public:
     MOCK_METHOD(void, handleDeviceChange, (), (override));
 
     MOCK_METHOD(muse::String, lastErrorString, (), (const, override));
+    MOCK_METHOD((std::vector<std::pair<double, double> >), lostCaptureIntervals, (), (const, override));
     MOCK_METHOD(double, getPlaybackSampleRate, (), (const, override));
     MOCK_METHOD(void, updateTimePosition, (unsigned long newlyConsumedSamples), (override));
     MOCK_METHOD(std::optional<AudioCallbackInfo>, consumeNextCallbackInfo, (), (override));
@@ -57,5 +62,7 @@ public:
     MOCK_METHOD(muse::async::Notification, recordingCommitRequested, (), (const, override));
     MOCK_METHOD(muse::async::Notification, recordingFinished, (), (const, override));
     MOCK_METHOD(muse::async::Notification, streamStopped, (), (const, override));
+    MOCK_METHOD(std::optional<DeviceLatency>, deviceLatency, (), (const, override));
+    MOCK_METHOD(muse::async::Notification, deviceLatencyChanged, (), (const, override));
 };
 }

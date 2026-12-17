@@ -7,6 +7,7 @@
 #include "framework/global/translation.h"
 #include "framework/global/log.h"
 
+#include "au3-bus-track/BusTrack.h"
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-realtime-effects/SavedMasterEffectList.h"
@@ -223,6 +224,12 @@ muse::Ret Au3ProjectAccessor::load(const muse::io::path_t& filePath, bool ignore
         ret.setData("body", muse::mtrc("project", "“%1” is damaged: %2")
                     .arg(muse::io::toNativeSeparators(filePath).toString(), damage).toStdString());
         return ret;
+    }
+
+    // Once all the tracks are loaded: the busses they go and send to
+    for (auto pTrack : tracks) {
+        TrackOutput::Get(*pTrack).ResolveSaved();
+        TrackSends::Get(*pTrack).ResolveSaved();
     }
 
     conn->Commit();

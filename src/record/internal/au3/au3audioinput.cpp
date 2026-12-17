@@ -5,12 +5,9 @@
 #include "au3audioinput.h"
 
 #include "global/async/async.h"
-
-#include "au3-audio-io/ProjectAudioIO.h"
 #include "au3-wave-track/WaveTrack.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometerfactory.h"
 
 #include "au3recordingtracks.h"
 
@@ -24,8 +21,13 @@ using namespace au::playback;
 using namespace au::au3;
 
 Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
-    : muse::Contextable(ctx), m_inputMeter{au::au3::createAudioMeter()}
+    : muse::Contextable(ctx), m_inputMeter{audio::IAudioMeter::create()}
 {
+    // The meter is the backend's
+    audioBackendSelector()->activeBackendChanged().onNotify(this, [this]() {
+        initMeter();
+    });
+
     globalContext()->currentProjectChanged().onNotify(this, [this](){
         m_monitoredTracks.clear();
         audioEngine()->setMonitoredTracks(m_monitoredTracks);
@@ -127,12 +129,21 @@ void Au3AudioInput::onRecordingTracksChanged()
 bool Au3AudioInput::updateMonitoredTracks()
 {
     std::vector<audio::MonitoredTrack> tracks;
-    Au3Project* project = isTransportActive() ? nullptr : projectRef();
-    if (project) {
-        for (const auto& track : ChooseRecordingTracks(*project, trackNavigationController()->focusedTrack(), m_inputChannelsCount)) {
-            tracks.push_back({ track->GetId(), track->NChannels() });
+    // While recording too, the input is monitored through the effects of the track it would be recorded into, if it goes
+    // into one track, of as many channels; else through the master's only
+    std::optional<int64_t> throughTrack;
+    if (Au3Project* project = projectRef()) {
+        const auto chosen = ChooseRecordingTracks(*project, trackNavigationController()->focusedTrack(), m_inputChannelsCount);
+        if (chosen.size() == 1 && static_cast<int>(chosen.front()->NChannels()) == m_inputChannelsCount) {
+            throughTrack = chosen.front()->GetId();
+        }
+        if (!isTransportActive()) {
+            for (const auto& track : chosen) {
+                tracks.push_back({ track->GetId(), track->NChannels() });
+            }
         }
     }
+    audioEngine()->setMonitoredTrack(throughTrack);
 
     if (tracks == m_monitoredTracks) {
         return false;
@@ -150,8 +161,7 @@ void Au3AudioInput::initMeter()
         return;
     }
 
-    auto& projectAudioIO = ProjectAudioIO::Get(*project);
-    projectAudioIO.SetCaptureMeter(m_inputMeter);
+    audioEngine()->setCaptureMeter(*project, m_inputMeter);
 }
 
 float Au3AudioInput::recordVolume() const
