@@ -14,6 +14,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/iaudiobackendregister.h
     ${CMAKE_CURRENT_LIST_DIR}/iaudioengine.h
     ${CMAKE_CURRENT_LIST_DIR}/iaudiometer.h
+    ${CMAKE_CURRENT_LIST_DIR}/iplaybackmapper.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/audioengineswitcher.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/audioengineswitcher.h
