@@ -154,7 +154,17 @@ Ret RecordController::startWithNewTrack()
 
     Ret ret = record()->start();
     if (!ret) {
-        trackeditInteraction()->deleteTracks(newTracks);
+        // The recording removes them itself if it failed after taking them on
+        const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        trackedit::TrackIdList remainingTracks;
+        for (const trackedit::TrackId& trackId : newTracks) {
+            if (prj && prj->track(trackId)) {
+                remainingTracks.push_back(trackId);
+            }
+        }
+        if (!remainingTracks.empty()) {
+            trackeditInteraction()->deleteTracks(remainingTracks);
+        }
         interactive()->error(muse::trc("record", "Recording error"), ret.text());
         return ret;
     }

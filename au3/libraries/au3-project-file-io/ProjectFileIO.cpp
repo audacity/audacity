@@ -39,7 +39,9 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-project/Project.h"
 #include "ProjectFileIOExtension.h"
 #include "au3-project-history/ProjectHistory.h"
+#include "au3-project-history/UndoManager.h"
 #include "ProjectSerializer.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-files/FileNames.h"
 #include "au3-wave-track/SampleBlock.h"
 #include "au3-files/TempDirectory.h"
@@ -50,6 +52,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-basic-ui/BasicUI.h"
 #include "au3-files/wxFileNameWrapper.h"
 #include "au3-xml/XMLFileReader.h"
+#include "au3-xml/XMLWriter.h"
 #include "au3-sentry-reporting/SentryHelper.h"
 #include "au3-utility/MemoryX.h"
 #include "au3-realtime-effects/SavedMasterEffectList.h"
@@ -61,6 +64,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-string-utils/FromChars.h"
 
 #include "au3-sqlite-helpers/sqlite/SQLiteUtils.h"
+#include "au3-project-history/HistoryPushTest.h"
 
 // Identifies the XML format version embedded in the project blob.
 // Update this only when making irrevocable changes to the XML schema.
@@ -1155,7 +1159,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
             sql = "INSERT INTO outbound.project (id, dict, doc) SELECT id, dict, doc FROM main.project;";
             if (sqlite3_exec(db, sql, nullptr, nullptr, nullptr) != SQLITE_OK) {
                 SetDBError(
-                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(sql)
+                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(
+                        sql)
                     );
                 return false;
             }
@@ -1823,17 +1828,19 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
 
     ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
+    const auto& pendingTracks = PendingTracks::Get(proj);
     tracklist.Any().Visit([&](const Track& t) {
-        if (t.GetId() == TrackId {}) {
-            // This is a track added during a non-appending recording that is
-            // not yet in the undo history.  The UndoManager skips backing it up
-            // when pushing.  Don't auto-save it.
+        if (pendingTracks.IsAddedForRecording(t) && xmlFile.WritesFor<HistoryPushTest>()) {
+            // Modifications on pending items that recording start created (whether new track, like here, or just new clip)
+            // are nothing undoable because a single undo after they are committed will make them disappear from the project,
+            // and we don't want the history to have items that refer to something that's not there anymore.
             return;
         }
         t.WriteXML(xmlFile);
     });
 
-    SavedMasterEffectList::Get(proj).List().WriteXML(xmlFile);
+    // Like its name suggests, the `SavedMasterEffectList` only gets updated on save ...
+    (xmlFile.WritesFor<HistoryPushTest>() ? RealtimeEffectList::Get(proj) : SavedMasterEffectList::Get(proj).List()).WriteXML(xmlFile);
 
     xmlFile.EndTag(wxT("project"));
 
@@ -1852,6 +1859,14 @@ bool ProjectFileIO::AutoSave()
     }
 
     return false;
+}
+
+uint64_t ProjectFileIO::HistoryStateHash()
+{
+    XMLHashWriter hash;
+    hash.WriteFor<HistoryPushTest>();
+    WriteXML(hash);
+    return hash.GetHash();
 }
 
 bool ProjectFileIO::AutoSaveDelete(sqlite3* db /* = nullptr */)
@@ -2759,6 +2774,11 @@ InvisibleTemporaryProject::~InvisibleTemporaryProject()
         BasicUI::Yield();
     } catch (...) {}
 }
+
+static UndoManager::StateHash::Scope stateHashScope {
+    [](AudacityProject& project) -> std::optional<uint64_t> {
+        return ProjectFileIO::Get(project).HistoryStateHash();
+    } };
 
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {

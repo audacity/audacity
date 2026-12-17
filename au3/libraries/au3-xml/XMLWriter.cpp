@@ -219,6 +219,104 @@ void XMLWriter::WriteSubTree(const wxString& value)
     Write(value);
 }
 
+///
+/// XMLHashWriter
+///
+void XMLHashWriter::Hash(char token, const void* data, size_t size)
+{
+    constexpr uint64_t prime = 1099511628211ull;
+    const auto mix = [this](const void* bytes, size_t count) {
+        for (size_t i = 0; i < count; ++i) {
+            mHash = (mHash ^ static_cast<const unsigned char*>(bytes)[i]) * prime;
+        }
+    };
+    mix(&token, 1);
+    mix(&size, sizeof(size));
+    mix(data, size);
+}
+
+void XMLHashWriter::Hash(char token, const wxString& string)
+{
+    Hash(token, string.wx_str(), string.length() * sizeof(wxChar));
+}
+
+template<typename T> void XMLHashWriter::HashAttr(const wxString& name, T value)
+{
+    Hash('a', name);
+    Hash('v', &value, sizeof(value));
+}
+
+void XMLHashWriter::StartTag(const wxString& name)
+{
+    Hash('<', name);
+}
+
+void XMLHashWriter::EndTag(const wxString& name)
+{
+    Hash('>', name);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, const wxString& value)
+{
+    Hash('a', name);
+    Hash('s', value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, const wxChar* value)
+{
+    WriteAttr(name, wxString(value));
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, int value)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, bool value)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, long value)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, long long value)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, size_t value)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, float value, int)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteAttr(const wxString& name, double value, int)
+{
+    HashAttr(name, value);
+}
+
+void XMLHashWriter::WriteData(const wxString& value)
+{
+    Hash('d', value);
+}
+
+void XMLHashWriter::WriteSubTree(const wxString& value)
+{
+    Hash('t', value);
+}
+
+void XMLHashWriter::Write(const wxString& data)
+{
+    Hash('w', data);
+}
+
 // See http://www.w3.org/TR/REC-xml for reference
 wxString XMLWriter::XMLEsc(const wxString& s)
 {

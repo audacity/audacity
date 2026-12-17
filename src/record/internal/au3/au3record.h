@@ -5,7 +5,6 @@
 #pragma once
 
 #include <memory>
-#include <optional>
 #include <vector>
 
 #include "framework/global/async/asyncable.h"
@@ -72,13 +71,6 @@ public:
     muse::async::Notification recordingFinished() const override;
 
 private:
-    struct RecordData {
-        trackedit::ClipKey clipKey;          // clip on original track (for commit). In deferred mode, set when recording starts.
-        au3::Au3ClipId pendingClipId;        // clip ID on pending track (for callback lookup)
-        bool linkedToPendingClip;
-        bool deferredClipCreation = false;   // true for lead-in-recording: clip on pending only, not on original yet
-    };
-
     au3::Au3Project& projectRef() const;
 
     bool canStopTransport() const;
@@ -96,25 +88,12 @@ private:
 
     void notifyAboutRecordClipsChanged();
 
-    void rebuildRecordingClipKeys();
-
-    //! What splitting a clip at the recording start changed, to undo it if the recording doesn't start
-    struct RecordingStartSplit {
-        au3::Au3WaveTrack* track = nullptr;
-        //! The clip that was split
-        std::shared_ptr<au3::Au3WaveClip> left;
-        std::shared_ptr<au3::Au3WaveClip> right;
-        double leftTrimRight = 0.0;
-        double leftFadeOut = 0.0;
-    };
-
-    std::optional<RecordingStartSplit> splitClipAtRecordingStart(au3::Au3WaveTrack& track, double recordingStart);
-    void undoSplitAtRecordingStart(const RecordingStartSplit& split);
+    au3::Au3WaveTrack* recordedTrack(const trackedit::ClipKey& clipKey) const;
+    void updateRecordingClips();
 
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 
     IAudioInputPtr m_audioInput;
-    std::vector<RecordData> m_recordData;
     std::vector<trackedit::ClipKey> m_recordingClipKeys;
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 

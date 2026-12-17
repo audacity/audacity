@@ -404,13 +404,13 @@ TrackItemsContainer {
                         //! NOTE: The scene graph doesn't skip items outside the window: clips
                         //! outside the view are hidden, so that each frame only syncs and draws
                         //! the visible ones. A focused clip stays visible to keep its focus.
-                        visible: !itemData.dragged && (inView || itemData.focused)
-                        enabled: !itemData.dragged && !itemData.isDragGhost
+                        visible: !itemData.dragged && (inView || itemData.focused) && !(itemData.isBeingRecorded && root.isLeadInRecordingTrack)
+                        enabled: !itemData.dragged && !itemData.isDragGhost && !itemData.isBeingRecorded
 
                         //! NOTE A clip too narrow for a border is drawn by the view of the track also when it has
                         //! a ClipItem, so that it looks the same in both cases: the ClipItem only takes the input.
                         //! Its ClipItem shows while it has the keyboard focus, as the focus border is a part of it.
-                        opacity: root.lightViewPossible && itemData.width < 5 && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
+                        opacity: root.lightViewPossible && itemData.width < 5 && !itemData.isBeingRecorded && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
 
                         readonly property bool clipSelected: itemData.selected
                         onClipSelectedChanged: clipsView.scheduleUpdate()
@@ -448,7 +448,8 @@ TrackItemsContainer {
                             clipsView.scheduleUpdate()
                         }
 
-                        z: item && item.raised ? 1 : 0
+                        //! NOTE The clip being recorded stays above the clips it overlaps until the recording stops and makes room for it
+                        z: itemData.isBeingRecorded ? 2 : (item && item.raised ? 1 : 0)
 
                         property bool hadFullClipItem: false
                         property bool itemHeaderHovered: false

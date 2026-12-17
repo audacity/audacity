@@ -516,8 +516,8 @@ Rectangle {
         readonly property string rightStretchShape: ":/images/customCursorShapes/ClipStretchRight.png"
 
         active: {
-            // Don't show custom cursor during playback for sample editing
-            if ((content.isNearSample || content.isIsolationMode) && playbackState.isPlaying) {
+            // Don't show custom cursor during playback or recording for sample editing
+            if ((content.isNearSample || content.isIsolationMode) && (playbackState.isPlaying || playbackState.isRecording)) {
                 return false
             }
 

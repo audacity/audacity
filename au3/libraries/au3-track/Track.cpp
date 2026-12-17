@@ -127,6 +127,16 @@ auto Track::Duplicate(DuplicateOptions options) const -> Holder
     return result;
 }
 
+auto Track::DuplicateForHistory() const -> Holder
+{
+    return Duplicate(DuplicateOptions {}.Backup());
+}
+
+void Track::RestoreFromHistory(const Track& historyCopy)
+{
+    CopyGroupProperties(historyCopy);
+}
+
 Track::Holder Track::GetEmptyCopy() const
 {
     return TrackEmptyCopy();
@@ -344,12 +354,10 @@ TrackListHolder TrackList::Duplicate() const
 {
     const auto duplicate = TrackList::Create(nullptr);
     for (const auto* pTrack : *this) {
-        if ((mOwner != nullptr) && PendingTracks::Get(*mOwner).FindPendingTrack(*pTrack) != nullptr) {
+        if ((mOwner != nullptr) && PendingTracks::Get(*mOwner).IsAddedForRecording(*pTrack)) {
             continue;
         }
-        duplicate->Add(
-            pTrack->Duplicate(Track::DuplicateOptions {}.Backup()),
-            TrackList::DoAssignId::No);
+        duplicate->Add(pTrack->DuplicateForHistory(), TrackList::DoAssignId::No);
     }
     return duplicate;
 }

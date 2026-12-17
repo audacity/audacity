@@ -64,6 +64,7 @@ from the project that will own the track.
 #include "au3-exceptions/InconsistencyException.h"
 
 #include <cmath>
+#include "au3-project-history/HistoryPushTest.h"
 
 using std::max;
 
@@ -788,6 +789,36 @@ WaveClipHolders& WaveTrack::NarrowClips()
 const WaveClipHolders& WaveTrack::NarrowClips() const
 {
     return mClips;
+}
+
+Track::Holder WaveTrack::DuplicateForHistory() const
+{
+    const auto recordingClip = mRecordingClip.lock();
+    if (!recordingClip) {
+        return Track::DuplicateForHistory();
+    }
+    // Not even copied: the recording appends to it meanwhile
+    WaveClipHolders clips;
+    std::copy_if(mClips.begin(), mClips.end(), std::back_inserter(clips), [&](const auto& clip) { return clip != recordingClip; });
+    auto newTrack = EmptyCopy(NChannels());
+    newTrack->mLegacyFormat = mLegacyFormat;
+    newTrack->mLegacyRate = mLegacyRate;
+    newTrack->CopyClips(newTrack->mClips, newTrack->mpFactory, clips, true);
+    Track::CopyAttachments(*newTrack, *this, true);
+    return newTrack;
+}
+
+void WaveTrack::RestoreFromHistory(const Track& historyCopy)
+{
+    Track::RestoreFromHistory(historyCopy);
+    const auto& copy = static_cast<const WaveTrack&>(historyCopy);
+    assert(copy.NChannels() == NChannels());
+    WaveClipHolders clips;
+    CopyClips(clips, mpFactory, copy.mClips, true);
+    if (const auto recordingClip = mRecordingClip.lock()) {
+        clips.push_back(recordingClip);
+    }
+    mClips.swap(clips);
 }
 
 Track::Holder WaveTrack::Clone(bool backup) const
@@ -2127,7 +2158,11 @@ void WaveTrack::InsertSilence(double t, double len)
         THROW_INCONSISTENCY_EXCEPTION;
     }
 
-    auto&& clips = Intervals();
+    WaveClipHolders recordingClips;
+    if (const auto pClip = mRecordingClip.lock()) {
+        recordingClips.push_back(pClip);
+    }
+    const WaveClipHolders& clips = recordingClips.empty() ? mClips : recordingClips;
     if (clips.empty()) {
         // Special case if there is no clip yet
         auto clip = CreateClip(0);
@@ -2147,7 +2182,7 @@ void WaveTrack::InsertSilence(double t, double len)
         }
 
         // use No-fail-guarantee
-        for (const auto&& clip : clips) {
+        for (const auto& clip : clips) {
             if (clip->BeforePlayRegion(t)) {
                 clip->ShiftBy(len);
             }
@@ -2574,7 +2609,11 @@ bool WaveTrack::Append(size_t iChannel,
     assert(iChannel < NChannels());
     auto pTrack = this;
     constSamplePtr buffers[]{ buffer };
-    auto pClip = RightmostOrNewClip();
+    // The recording clip isn't necessarily the rightmost anymore
+    auto pClip = mRecordingClip.lock();
+    if (!pClip) {
+        pClip = RightmostOrNewClip();
+    }
     return pClip->Append(iChannel, 1,
                          buffers, format, len, stride, effectiveFormat);
 }
@@ -2634,6 +2673,10 @@ size_t WaveTrack::GetIdealBlockSize()
 clip gets appended; no previously saved contents are lost. */
 void WaveTrack::Flush()
 {
+    if (const auto pClip = mRecordingClip.lock()) {
+        pClip->Flush();
+        return;
+    }
     if (NIntervals() == 0) {
         return;
     }
@@ -2800,6 +2843,35 @@ void WaveTrack::WriteXML(XMLWriter& xmlFile) const
     }
 }
 
+namespace {
+std::optional<std::vector<std::shared_ptr<WaveClip> > > WithRoomForRecording(const WaveClip& clip, const WaveClip& recordingClip,
+                                                                             const SampleBlockFactoryPtr& factory)
+{
+    const double begin = recordingClip.GetPlayStartTime();
+    // `GetSequenceEndTime` rather than `GetPlayEndTime` because we only want to account for the audio that was flushed.
+    const double end = recordingClip.GetSequenceEndTime();
+    if (end <= begin || end <= clip.GetPlayStartTime() || begin >= clip.GetPlayEndTime()) {
+        return std::nullopt;
+    }
+    constexpr auto copyGroupId = true;
+    constexpr auto backup = true;
+    std::vector<std::shared_ptr<WaveClip> > result;
+    if (begin > clip.GetPlayStartTime()) {
+        const auto left = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        left->TrimRightTo(begin);
+        left->OnSplit(ClipSide::Right);
+        result.push_back(left);
+    }
+    if (end < clip.GetPlayEndTime()) {
+        const auto right = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        right->TrimLeftTo(end);
+        right->OnSplit(ClipSide::Left);
+        result.push_back(right);
+    }
+    return result;
+}
+}
+
 void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
                             size_t iChannel, size_t nChannels)
 // may throw
@@ -2858,7 +2930,25 @@ void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
         WaveTrackIORegistry::Get().CallWriters(track, xmlFile);
     }
 
+    const auto recordingClip = track.mRecordingClip.lock();
+    // The history must be free of pending, recording clips.
+    const bool forHistoryPushTest = xmlFile.WritesFor<HistoryPushTest>();
     for (const auto& clip : channel.Intervals()) {
+        if (recordingClip && &clip->GetClip() == recordingClip.get()) {
+            if (!forHistoryPushTest) {
+                // The recording clip is always written as-is. It's the other clips that need to make room.
+                clip->WriteXML(xmlFile);
+            }
+            continue;
+        }
+        if (recordingClip && !forHistoryPushTest) {
+            if (const auto pieces = WithRoomForRecording(clip->GetClip(), *recordingClip, track.mpFactory)) {
+                for (const auto& piece : *pieces) {
+                    piece->WriteXML(iChannel, xmlFile);
+                }
+                continue;
+            }
+        }
         clip->WriteXML(xmlFile);
     }
 
@@ -3349,6 +3439,16 @@ auto WaveTrack::NewestOrNewClip() -> IntervalHolder
     } else {
         return mClips.back();
     }
+}
+
+void WaveTrack::SetRecordingClip(const IntervalHolder& clip)
+{
+    mRecordingClip = clip;
+}
+
+auto WaveTrack::GetRecordingClip() const -> IntervalHolder
+{
+    return mRecordingClip.lock();
 }
 
 /*! @excsafety{No-fail} */

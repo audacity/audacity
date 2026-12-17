@@ -697,7 +697,7 @@ void WaveView::setLastClickPos(const unsigned lastX, const unsigned lastY, const
     }
 
     // Prevent sample editing during playback
-    if (playbackState()->isPlaying()) {
+    if (playbackState()->isPlaying() || globalContext()->isRecording()) {
         return;
     }
 
@@ -726,7 +726,7 @@ void WaveView::smoothLastClickPos(unsigned int x, const unsigned int y)
     }
 
     // Prevent sample editing during playback
-    if (playbackState()->isPlaying()) {
+    if (playbackState()->isPlaying() || globalContext()->isRecording()) {
         return;
     }
 
@@ -760,7 +760,7 @@ void WaveView::setIsolatedPoint(const unsigned int x, const unsigned int y)
     }
 
     // Prevent sample editing during playback
-    if (playbackState()->isPlaying()) {
+    if (playbackState()->isPlaying() || globalContext()->isRecording()) {
         return;
     }
 

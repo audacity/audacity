@@ -174,3 +174,17 @@ void TrackClipItem::setFullViewShown(bool shown)
     m_fullViewShown = shown;
     emit fullViewShownChanged();
 }
+
+bool TrackClipItem::isBeingRecorded() const
+{
+    return m_isBeingRecorded;
+}
+
+void TrackClipItem::setIsBeingRecorded(bool isBeingRecorded)
+{
+    if (m_isBeingRecorded == isBeingRecorded) {
+        return;
+    }
+    m_isBeingRecorded = isBeingRecorded;
+    emit isBeingRecordedChanged();
+}
