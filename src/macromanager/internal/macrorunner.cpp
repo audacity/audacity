@@ -288,6 +288,10 @@ async::Promise<Ret> MacroRunner::runItem(const MacroStep& item)
         return runMacro(*reference);
     }
 
+    if (!globalContext()->currentProject() && !canRunWithoutProject(item)) {
+        return resolved(make_ret(Ret::Code::NotSupported, trc("macromanager", "The remaining steps need an open project")));
+    }
+
     async::Promise<Ret> applied = std::holds_alternative<CommandStep>(item)
                                   ? runCommand(std::get<CommandStep>(item))
                                   : runCustomStep(std::get<CustomStep>(item));
@@ -299,6 +303,12 @@ async::Promise<Ret> MacroRunner::runItem(const MacroStep& item)
 
         return resolve(ret);
     });
+}
+
+bool MacroRunner::canRunWithoutProject(const MacroStep& item) const
+{
+    const CommandStep* step = std::get_if<CommandStep>(&item);
+    return step && commandsState()->commandState(step->command).enabled;
 }
 
 async::Promise<Ret> MacroRunner::runCommand(const CommandStep& step)
