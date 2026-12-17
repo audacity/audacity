@@ -134,6 +134,7 @@ private:
     bool m_isImported = false;
     bool m_isCloudProject = false;
     bool m_needAutoSave = false;
+    bool m_isSavingOrClosing = false;
 
     std::shared_ptr<au::au3::IAu3Project> m_au3Project;
 
