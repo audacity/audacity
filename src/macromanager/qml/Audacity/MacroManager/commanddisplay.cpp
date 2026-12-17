@@ -43,7 +43,7 @@ CommandDisplay au::macromanager::commandDisplay(const CommandInfo& info, const e
 {
     const std::optional<effects::EffectDisplayInfo> effect = appliedEffect(info.command, effectsProvider);
     if (!effect) {
-        return { info.title.qTranslatedWithoutMnemonic(), QString() };
+        return { info.description.isEmpty() ? info.title.qTranslatedPlain() : info.description.qTranslated(), QString() };
     }
 
     QStringList origin { effect->family.toQString(), effect->vendor.toQString() };

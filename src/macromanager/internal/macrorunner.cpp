@@ -48,12 +48,17 @@ async::Promise<Ret> MacroRunner::run(const Macro& macro)
         return resolved(ready);
     }
 
+    const std::weak_ptr startProject = globalContext()->currentProject();
     const size_t startStateIndex = projectHistory()->currentStateIndex();
 
-    return runSteps(macro.steps).then<Ret>(this, [this, macro, startStateIndex](const Ret& ret, auto resolve) {
+    return runSteps(macro.steps).then<Ret>(this, [this, macro, startProject, startStateIndex](const Ret& ret, auto resolve) {
+        const auto project = globalContext()->currentProject();
+        const bool sameProject = project && project == startProject.lock();
+
+        projectHistory()->stopConsolidating();
         if (ret) {
             showCompleted(macro.name);
-        } else {
+        } else if (sameProject) {
             undoToState(startStateIndex);
         }
 
@@ -265,6 +270,7 @@ async::Promise<Ret> MacroRunner::runSteps(const std::vector<MacroStep>& items)
                 return resolve(make_ret(Ret::Code::Cancel));
             }
 
+            projectHistory()->stopConsolidating();
             runItem(item).onResolve(this, [resolve](const Ret& ret) {
                 (void)resolve(ret);
             });
@@ -282,6 +288,10 @@ async::Promise<Ret> MacroRunner::runItem(const MacroStep& item)
         return runMacro(*reference);
     }
 
+    if (!globalContext()->currentProject() && !canRunWithoutProject(item)) {
+        return resolved(make_ret(Ret::Code::NotSupported, trc("macromanager", "The remaining steps need an open project")));
+    }
+
     async::Promise<Ret> applied = std::holds_alternative<CommandStep>(item)
                                   ? runCommand(std::get<CommandStep>(item))
                                   : runCustomStep(std::get<CustomStep>(item));
@@ -293,6 +303,12 @@ async::Promise<Ret> MacroRunner::runItem(const MacroStep& item)
 
         return resolve(ret);
     });
+}
+
+bool MacroRunner::canRunWithoutProject(const MacroStep& item) const
+{
+    const CommandStep* step = std::get_if<CommandStep>(&item);
+    return step && commandsState()->commandState(step->command).enabled;
 }
 
 async::Promise<Ret> MacroRunner::runCommand(const CommandStep& step)

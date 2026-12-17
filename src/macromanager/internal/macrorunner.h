@@ -11,6 +11,7 @@
 #include "framework/interactive/iinteractive.h"
 #include "framework/rcommand/icommanddispatcher.h"
 #include "framework/rcommand/icommandsregister.h"
+#include "framework/rcommand/icommandsstate.h"
 #include "framework/toast/itoastservice.h"
 #include "context/iglobalcontext.h"
 #include "trackedit/iprojecthistory.h"
@@ -37,6 +38,7 @@ class MacroRunner : public IMacroRunner, public muse::Contextable, public muse::
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher{ this };
+    muse::ContextInject<muse::rcommand::ICommandsState> commandsState{ this };
     muse::ContextInject<IMacroStepHandlersRegister> stepHandlersRegister{ this };
     muse::ContextInject<muse::IInteractive> interactive{ this };
     muse::ContextInject<context::IGlobalContext> globalContext{ this };
@@ -71,6 +73,7 @@ private:
     muse::async::Promise<muse::Ret> runFile(const Macro& macro, const muse::io::path_t& file);
     muse::async::Promise<muse::Ret> runSteps(const std::vector<MacroStep>& items);
     muse::async::Promise<muse::Ret> runItem(const MacroStep& item);
+    bool canRunWithoutProject(const MacroStep& item) const;
     muse::async::Promise<muse::Ret> runCommand(const CommandStep& step);
     muse::async::Promise<muse::Ret> runCustomStep(const CustomStep& step);
     muse::async::Promise<muse::Ret> runMacro(const MacroReference& reference);

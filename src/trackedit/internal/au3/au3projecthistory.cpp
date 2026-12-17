@@ -132,6 +132,16 @@ void Au3ProjectHistory::markUnsaved()
     ::UndoManager::Get(project).MarkUnsaved();
 }
 
+void Au3ProjectHistory::stopConsolidating()
+{
+    if (!globalContext()->currentProject()) {
+        return;
+    }
+
+    auto& project = projectRef();
+    ::UndoManager::Get(project).StopConsolidating();
+}
+
 void Au3ProjectHistory::undoRedoToIndex(size_t index)
 {
     if (currentStateIndex() == index) {

@@ -438,6 +438,7 @@ void MacroCommandsModel::requestEffectParams(const Command& command, const Param
 void MacroCommandsModel::requestSchemaParams(const Command& command, const Params& current, const OnParams& onParams)
 {
     UriQuery uri(COMMAND_PARAMS_URI);
+    uri.addParam("title", Val(displayOf(command).title));
     uri.addParam("command", Val(command.toString()));
     uri.addParam("params", Val(ValMap(current)));
 

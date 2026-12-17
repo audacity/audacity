@@ -16,6 +16,7 @@ namespace {
 const std::vector<Command> commandsAllowedWithoutProject {
     PROJECT_NEW_COMMAND,
     PROJECT_OPEN_COMMAND,
+    OpenFileCommand::id,
     PROJECT_OPEN_CLOUD_COMMAND,
     PROJECT_CLEAR_RECENT_COMMAND,
     PROJECT_IMPORT_STARTUP_MEDIA_COMMAND,
@@ -26,6 +27,7 @@ const std::vector<Command> commandsAllowedWithoutProject {
 const std::vector<Command> commandsDisabledDuringRecording {
     PROJECT_CLOSE_COMMAND,
     PROJECT_IMPORT_COMMAND,
+    ImportFileCommand::id,
     PROJECT_SAVE_COMMAND,
     PROJECT_SAVE_TO_CLOUD_COMMAND,
     PROJECT_SAVE_AS_COMMAND,

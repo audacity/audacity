@@ -3,11 +3,22 @@
 */
 #include "macromanagermodule.h"
 
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
 #include "framework/global/modularity/ioc.h"
 #include "framework/interactive/iinteractiveuriregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
 
+#include "playback/playbackcommands.h"
+#include "project/projectcommands.h"
+#include "projectscene/iprojectsceneconfiguration.h"
+#include "trackedit/dom/track.h"
+#include "trackedit/trackeditcommands.h"
+
+#include "internal/macroarguiregister.h"
 #include "internal/macrorunner.h"
 #include "internal/macroscommandscontroller.h"
 #include "internal/macroscommandsregister.h"
@@ -73,9 +84,11 @@ void MacroManagerContext::registerExports()
 {
     m_runner = std::make_shared<MacroRunner>(iocContext());
     m_stepHandlersRegister = std::make_shared<MacroStepHandlersRegister>();
+    m_argUiRegister = std::make_shared<MacroArgUiRegister>();
 
     ioc()->registerExport<IMacroRunner>(mname, m_runner);
     ioc()->registerExport<IMacroStepHandlersRegister>(mname, m_stepHandlersRegister);
+    ioc()->registerExport<IMacroArgUiRegister>(mname, m_argUiRegister);
 }
 
 void MacroManagerContext::resolveImports()
@@ -84,6 +97,59 @@ void MacroManagerContext::resolveImports()
     if (cs) {
         cs->reg(std::make_shared<MacrosCommandsState>(iocContext()));
     }
+
+    const ArgUi halfTime { .widget = TimeWidget {}, .width = ArgWidth::Half };
+
+    std::vector<Choice> formats;
+    std::ranges::transform(trackedit::availableTrackFormats(), std::back_inserter(formats), [](const trackedit::TrackFormatInfo& info) {
+        return Choice { .value = Val(static_cast<int>(info.format)), .label = info.description };
+    });
+
+    const std::vector<projectscene::ClipColorInfo>& colorInfos
+        = globalIoc()->resolve<projectscene::IProjectSceneConfiguration>(mname)->clipColorInfos();
+
+    std::vector<Choice> colors;
+    std::ranges::transform(colorInfos, std::back_inserter(colors), [](const projectscene::ClipColorInfo& info) {
+        return Choice { .value = Val(info.index), .label = info.title };
+    });
+    const ArgUi color { .widget = ChoiceWidget { .choices = colors } };
+
+    m_argUiRegister->reg(project::OpenFileCommand::id, CommandUi {
+        .args = {
+            { project::PROJECT_FILE_PARAM, { .widget = FileWidget {} } },
+        }
+    });
+    m_argUiRegister->reg(project::ImportFileCommand::id, CommandUi {
+        .args = {
+            { project::PROJECT_FILE_PARAM, { .widget = FileWidget {} } },
+        }
+    });
+    m_argUiRegister->reg(playback::PLAYBACK_SEEK_COMMAND, CommandUi {
+        .args = {
+            { playback::PLAYBACK_SEEK_TIME_PARAM, { .widget = TimeWidget {} } },
+        }
+    });
+    m_argUiRegister->reg(trackedit::TRACKEDIT_SET_SELECTION_COMMAND, CommandUi {
+        .args = {
+            { trackedit::TRACKEDIT_START_PARAM, halfTime },
+            { trackedit::TRACKEDIT_END_PARAM, halfTime },
+        }
+    });
+    m_argUiRegister->reg(trackedit::TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, CommandUi {
+        .args = {
+            { trackedit::TRACKEDIT_FORMAT_PARAM, { .widget = ChoiceWidget { .choices = formats } } },
+        }
+    });
+    m_argUiRegister->reg(trackedit::TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND, CommandUi {
+        .args = {
+            { trackedit::TRACKEDIT_COLOR_INDEX_PARAM, color },
+        }
+    });
+    m_argUiRegister->reg(trackedit::TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, CommandUi {
+        .args = {
+            { trackedit::TRACKEDIT_COLOR_INDEX_PARAM, color },
+        }
+    });
 }
 
 void MacroManagerContext::onAllInited(const IApplication::RunMode& mode)

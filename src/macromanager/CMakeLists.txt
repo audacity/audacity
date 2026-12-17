@@ -10,12 +10,15 @@ target_sources(macromanager PRIVATE
     macromanagercommands.cpp
     macromanagercommands.h
     macromanagertypes.h
+    imacroarguiregister.h
     imacrosrepository.h
     imacrorunner.h
     imacrostephandler.h
     imacrostephandlersregister.h
     irunonfilesrequests.h
 
+    internal/macroarguiregister.cpp
+    internal/macroarguiregister.h
     internal/macrooutputnames.cpp
     internal/macrooutputnames.h
     internal/macroscommandscontroller.cpp

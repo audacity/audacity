@@ -29,6 +29,7 @@
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectfilescontroller.h"
 #include "project/iaudacityproject.h"
+#include "project/projectcommands.h"
 #include "multiwindows/imultiwindowsprovider.h"
 
 namespace au::project {
@@ -82,9 +83,11 @@ private:
 
     muse::Ret newProject();
     muse::Ret open(const muse::rcommand::Params& params);
+    muse::Ret openFile(const OpenFileCommand& command);
     muse::Ret openCloudProject(const muse::rcommand::Params& params);
     muse::Ret openCloudProject(const QString& cloudProjectId, const QString& snapshotId);
     muse::Ret importFiles(const muse::rcommand::Params& params);
+    muse::Ret importFile(const ImportFileCommand& command);
 
     muse::Ret importStartupMedia(const muse::rcommand::Params& params);
     muse::Ret processMediaFiles(const muse::io::paths_t& paths);

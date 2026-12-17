@@ -79,6 +79,30 @@ void TrackHeightController::init()
         reset(allTracks());
         return make_ok();
     });
+    cd->onRequest(this, PROJECTSCENE_INCREASE_SELECTED_TRACK_HEIGHTS_COMMAND, [this]() {
+        changeHeight(selectionController()->selectedTracks(), TRACK_HEIGHT_STEP);
+        return make_ok();
+    });
+    cd->onRequest(this, PROJECTSCENE_DECREASE_SELECTED_TRACK_HEIGHTS_COMMAND, [this]() {
+        changeHeight(selectionController()->selectedTracks(), -TRACK_HEIGHT_STEP);
+        return make_ok();
+    });
+    cd->onRequest(this, PROJECTSCENE_COLLAPSE_SELECTED_TRACKS_COMMAND, [this]() {
+        collapse(selectionController()->selectedTracks());
+        return make_ok();
+    });
+    cd->onRequest(this, PROJECTSCENE_EXPAND_SELECTED_TRACKS_COMMAND, [this]() {
+        expand(selectionController()->selectedTracks());
+        return make_ok();
+    });
+    cd->onRequest(this, PROJECTSCENE_FIT_SELECTED_TRACKS_TO_HEIGHT_COMMAND, [this]() {
+        fitToHeight(selectionController()->selectedTracks());
+        return make_ok();
+    });
+    cd->onRequest(this, PROJECTSCENE_RESET_SELECTED_TRACK_HEIGHTS_COMMAND, [this]() {
+        reset(selectionController()->selectedTracks());
+        return make_ok();
+    });
 }
 
 au::trackedit::TrackIdList TrackHeightController::targetTracks(std::optional<trackedit::TrackId> track) const

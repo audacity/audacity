@@ -57,6 +57,10 @@ void ProjectSceneActionsController::init()
                         &IPlayPositionViewController::cursorToSelectionStart);
     registerViewCommand(PROJECTSCENE_CURSOR_TO_SELECTION_END_COMMAND, &ProjectSceneActionsController::m_playPositionViewController,
                         &IPlayPositionViewController::cursorToSelectionEnd);
+    registerViewCommand(PROJECTSCENE_CURSOR_TO_TRACK_START_COMMAND, &ProjectSceneActionsController::m_playPositionViewController,
+                        &IPlayPositionViewController::cursorToTrackStart);
+    registerViewCommand(PROJECTSCENE_CURSOR_TO_TRACK_END_COMMAND, &ProjectSceneActionsController::m_playPositionViewController,
+                        &IPlayPositionViewController::cursorToTrackEnd);
 
     cd->onRequest(this, PROJECTSCENE_TOGGLE_EFFECTS_PANEL_COMMAND, [this]() { return toggleEffectsPanel(); });
     cd->onRequest(this, PROJECTSCENE_AUDIO_SETUP_COMMAND, [this]() { return requestAudioSetupContextMenu(); });

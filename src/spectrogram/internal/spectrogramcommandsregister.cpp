@@ -21,8 +21,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         TRACK_SPECTROGRAM_SETTINGS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         muse::TranslatableString("command", "Spectrogram settings…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        muse::TranslatableString("command_description", "Spectrogram settings…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        muse::TranslatableString("command_description", "Spectrogram settings"),
         InputSchema({
                     { TRACK_SPECTROGRAM_SETTINGS_TRACK_ID_PARAM, Arg(DataType::Int, u"Id of the track") },
                 }),
