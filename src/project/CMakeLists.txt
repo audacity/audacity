@@ -57,7 +57,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/iprojectcreator.h
     ${CMAKE_CURRENT_LIST_DIR}/iprojectfilescontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/irecentfilescontroller.h
-    ${CMAKE_CURRENT_LIST_DIR}/iprojectautosaver.h
     ${CMAKE_CURRENT_LIST_DIR}/ithumbnailcreator.h
     ${CMAKE_CURRENT_LIST_DIR}/imetadata.h
 
@@ -70,8 +69,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectconfiguration.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectcreator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectcreator.h
-    ${CMAKE_CURRENT_LIST_DIR}/internal/projectautosaver.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/internal/projectautosaver.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectactionscontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectactionscontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectcommandsregister.cpp
@@ -126,7 +123,6 @@ set(MODULE_SRC
 # TODO: Warnings suppression. Remove once all functionality is implemented
 set(SUPPRESS_WARNINGS_FOR
     ${CMAKE_CURRENT_LIST_DIR}/internal/opensaveprojectscenario.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/internal/projectautosaver.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectactionscontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/newprojectmodel.cpp
 )

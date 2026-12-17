@@ -33,7 +33,6 @@
 #include "internal/projectcommandsregister.h"
 #include "internal/projectcommandsstate.h"
 #include "internal/thumbnailcreator.h"
-#include "internal/projectautosaver.h"
 #include "internal/projectprovider.h"
 #include "internal/au3/au3metadata.h"
 

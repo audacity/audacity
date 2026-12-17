@@ -24,6 +24,7 @@
 #include "project/tests/mocks/dummyeffectinstancefactory.h"
 #include "project/tests/mocks/cloudprojectsprovidermock.h"
 #include "trackedit/tests/mocks/clipboardmock.h"
+#include "context/tests/mocks/globalcontextmock.h"
 
 #include "testtools.h"
 #include "testing/testcontext.h"
@@ -44,12 +45,14 @@ protected:
     std::shared_ptr<au::projectscene::ProjectViewStateCreatorMock> m_projectViewStateCreator;
     std::shared_ptr<au::trackedit::ClipboardMock> m_clipboard;
     std::shared_ptr<au::au3cloud::CloudProjectsProviderMock> m_cloudProjectsProvider;
+    std::shared_ptr<au::context::GlobalContextMock> m_globalContext;
 
     void SetUp() override
     {
         m_testCtx = au::testutils::makeTestContext();
         m_clipboard = std::make_shared<::testing::NiceMock<au::trackedit::ClipboardMock> >();
         m_cloudProjectsProvider = std::make_shared<::testing::NiceMock<au::au3cloud::CloudProjectsProviderMock> >();
+        m_globalContext = std::make_shared<::testing::NiceMock<au::context::GlobalContextMock> >();
         m_currentProject = makeProject();
     }
 
@@ -67,6 +70,7 @@ protected:
         project->viewStateCreator.set(m_projectViewStateCreator);
         project->clipboard.set(m_clipboard);
         project->cloudProjectsProvider.set(m_cloudProjectsProvider);
+        project->globalContext.set(m_globalContext);
         return project;
     }
 

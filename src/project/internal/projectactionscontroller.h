@@ -25,6 +25,7 @@
 #include "au3cloud/iauthorization.h"
 #include "au3cloud/icloudprojectsprovider.h"
 #include "effects/effects_base/imissingeffectchecker.h"
+#include "record/irecord.h"
 
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectfilescontroller.h"
@@ -57,6 +58,9 @@ class ProjectActionsController : public IProjectFilesController, public muse::rc
     muse::ContextInject<importexport::IImporter> importer { this };
     muse::ContextInject<au3cloud::IAu3AudioComService> audioComService { this };
     muse::ContextInject<effects::IMissingEffectChecker> missingEffectChecker { this };
+    muse::ContextInject<record::IRecord> record { this };
+
+    friend class ProjectActionsControllerTests;
 
 public:
     ProjectActionsController(muse::modularity::ContextPtr ctx = nullptr);
@@ -114,6 +118,7 @@ private:
 
     muse::IInteractive::Button askAboutSavingProject(IAudacityProjectPtr project);
     bool confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project);
+    bool stopOngoingRecording();
     bool doCloseOpenedProject(bool quitApp);
 
     muse::Ret canSaveProject() const;
