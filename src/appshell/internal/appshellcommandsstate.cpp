@@ -29,7 +29,7 @@ void AppShellCommandsState::init()
     });
 
     mainWindow()->isFullScreenChanged().onNotify(this, [this]() {
-        updateCommandStates({ APP_TOGGLE_FULLSCREEN_COMMAND });
+        updateCommandStates({ APP_TOGGLE_FULLSCREEN_COMMAND, APP_MINIMIZE_WINDOW_COMMAND, APP_ZOOM_WINDOW_COMMAND });
     });
 
     uiContextResolver()->currentUiContextChanged().onNotify(this, [this]() {
@@ -106,6 +106,10 @@ CommandState AppShellCommandsState::commandState(const Command& command) const
 
     if (command == APP_TOGGLE_FULLSCREEN_COMMAND) {
         return CommandState(true, mainWindow()->isFullScreen());
+    }
+
+    if (command == APP_MINIMIZE_WINDOW_COMMAND || command == APP_ZOOM_WINDOW_COMMAND) {
+        return CommandState(!mainWindow()->isFullScreen(), false);
     }
 
     if (command == APP_CONTEXT_MENU_COMMAND) {

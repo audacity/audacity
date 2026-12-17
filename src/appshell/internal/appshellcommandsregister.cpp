@@ -48,6 +48,26 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        APP_MINIMIZE_WINDOW_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Minimize window"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Minimize the window"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        APP_ZOOM_WINDOW_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Zoom window"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Make the window fill the screen, or restore its size"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         APP_ABOUT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&About Audacity…"),

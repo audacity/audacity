@@ -109,6 +109,7 @@ private:
     muse::uicomponents::MenuItem* makeEffectMenu();
     muse::uicomponents::MenuItem* makeAnalyzeMenu();
     muse::uicomponents::MenuItem* makeToolsMenu();
+    muse::uicomponents::MenuItem* makeWindowMenu();
     muse::uicomponents::MenuItem* makeHelpMenu();
     muse::uicomponents::MenuItem* makeDiagnosticMenu();
 

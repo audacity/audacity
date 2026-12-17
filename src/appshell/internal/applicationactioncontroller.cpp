@@ -33,6 +33,7 @@
 
 #include "framework/global/async/async.h"
 #include "framework/global/defer.h"
+#include "framework/global/log.h"
 #include "framework/global/translation.h"
 
 #include "au3cloud/cloudcommands.h"
@@ -79,6 +80,8 @@ void ApplicationActionController::init()
     });
     cd->onRequest(this, APP_RESTART_COMMAND, [this]() { return restart(); });
     cd->onRequest(this, APP_TOGGLE_FULLSCREEN_COMMAND, [this]() { return toggleFullScreen(); });
+    cd->onRequest(this, APP_MINIMIZE_WINDOW_COMMAND, [this]() { return minimizeWindow(); });
+    cd->onRequest(this, APP_ZOOM_WINDOW_COMMAND, [this]() { return zoomWindow(); });
     cd->onRequest(this, APP_ABOUT_COMMAND, [this]() { return openAboutDialog(); });
     cd->onRequest(this, APP_ABOUT_QT_COMMAND, [this]() { return openAboutQtDialog(); });
     cd->onRequest(this, APP_ONLINE_HANDBOOK_COMMAND, [this]() { return openOnlineHandbookPage(); });
@@ -367,6 +370,32 @@ muse::Ret ApplicationActionController::restart()
 muse::Ret ApplicationActionController::toggleFullScreen()
 {
     mainWindow()->toggleFullScreen();
+    return make_ok();
+}
+
+muse::Ret ApplicationActionController::minimizeWindow()
+{
+    QWindow* window = mainWindow()->qWindow();
+    IF_ASSERT_FAILED(window) {
+        return make_ret(Ret::Code::InternalError);
+    }
+
+    window->showMinimized();
+    return make_ok();
+}
+
+muse::Ret ApplicationActionController::zoomWindow()
+{
+    QWindow* window = mainWindow()->qWindow();
+    IF_ASSERT_FAILED(window) {
+        return make_ret(Ret::Code::InternalError);
+    }
+
+    if (window->visibility() == QWindow::Maximized) {
+        window->showNormal();
+    } else {
+        window->showMaximized();
+    }
     return make_ok();
 }
 
