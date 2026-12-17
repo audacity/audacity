@@ -44,7 +44,6 @@ qt_add_qml_module(appshell_qml
         AboutDialog.qml
         AboutDialogAudacityTab.qml
         AboutDialogPrivacyTab.qml
-        AlphaWelcomePopup.qml
         AppWindow.qml
         AutoRecoveryDialog.qml
         DevTools/CrashHandler/CrashHandlerDevTools.qml
@@ -53,7 +52,6 @@ qt_add_qml_module(appshell_qml
         DevTools/Extensions/ExtensionsListView.qml
         DevTools/Gallery/GeneralComponentsGallery.qml
         DevTools/Interactive/InteractiveTests.qml
-        DevTools/Interactive/SampleDialog.qml
         DevTools/KeyNav/KeyNavExample.qml
         DevTools/KeyNav/KeyNavSection.qml
         DevTools/KeyNav/KeyNavSubSection.qml
