@@ -214,6 +214,16 @@ void VolumePressureMeterItemBase::setMeterStrokeColor(const QColor& c)
     update();
 }
 
+void VolumePressureMeterItemBase::setMeterStrokeWidth(qreal v)
+{
+    if (m_meterStrokeWidth == v) {
+        return;
+    }
+    m_meterStrokeWidth = v;
+    emit meterStrokeWidthChanged();
+    update();
+}
+
 void VolumePressureMeterItemBase::setMaxPeakMarkerColor(const QColor& c)
 {
     if (m_maxPeakMarkerColor == c) {
@@ -267,5 +277,16 @@ QColor VolumePressureMeterItemBase::recentPeakMarkerColor() const
     }
     }
     return m_maxPeakMarkerColor;
+}
+
+//! Themes with a border width (the high-contrast ones) get the stroke drawn over the meter,
+//! so that the bar does not hide it. The stroke has to fit twice inside the smallest shape it surrounds
+qreal VolumePressureMeterItemBase::outlineWidthFor(qreal smallestSide) const
+{
+    if (!m_meterStrokeColor.isValid() || m_meterStrokeColor.alpha() == 0) {
+        return 0.0;
+    }
+
+    return std::clamp(m_meterStrokeWidth, 0.0, std::max(0.0, smallestSide / 2));
 }
 }

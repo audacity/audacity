@@ -3,6 +3,8 @@
 */
 #pragma once
 
+#include <QRectF>
+
 #include "volumepressuremeteritembase.h"
 
 namespace au::playback {
@@ -43,9 +45,14 @@ protected:
 
 private:
     qreal indicatorWidth() const;
+    QRectF barRect() const;
     qreal sampleValueToWidth(qreal sampleValue) const;
 
+    qreal outlineWidth() const;
+    bool hasOutline() const;
+
     void drawBackground(QPainter& p) const;
+    void drawOutline(QPainter& p) const;
     void drawClippedIndicator(QPainter& p) const;
     void drawMeterBar(QPainter& p);
     void drawBarStyleDefault(QPainter& p);
