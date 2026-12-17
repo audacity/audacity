@@ -12232,7 +12232,7 @@ Les effets master seront réactivés après l&apos;exportation.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="40"/>
         <source>Add %1 to the file name to run the macro on files</source>
-        <translation type="unfinished"/>
+        <translation>Ajouter %1 au nom du fichier pour exécuter la macro sur des fichiers</translation>
     </message>
 </context>
 <context>
@@ -16380,7 +16380,7 @@ Remarque : Maitriser MuseScore est disponible principalement en anglais (Certain
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="312"/>
         <source>The step type “%1” is not available</source>
-        <translation type="unfinished"/>
+        <translation>Le type d’étape &quot;%1&quot; n’est pas disponible</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="323"/>
@@ -16421,7 +16421,7 @@ Remarque : Maitriser MuseScore est disponible principalement en anglais (Certain
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="114"/>
         <source>custom macro step has no id</source>
-        <translation type="unfinished"/>
+        <translation>l&apos;étape de macro personnalisée n&apos;a pas d&apos;id</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="123"/>
@@ -17866,12 +17866,12 @@ Il ne sera pas chargé.</translation>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="48"/>
         <source>Playing at %1%</source>
         <extracomment>%1 is the playback speed, as a percentage of the normal speed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Lecture à %1%</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="52"/>
         <source>Paused</source>
-        <translation type="unfinished"/>
+        <translation>En pause</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="55"/>
@@ -18148,7 +18148,7 @@ Il ne sera pas chargé.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
         <source>Hear other tracks while recording (overdub)</source>
-        <translation type="unfinished"/>
+        <translation>Écouter les autres pistes pendant l’enregistrement (overdub)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
@@ -18717,13 +18717,13 @@ Il ne sera pas chargé.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
         <source>Play-at-speed</source>
-        <translation type="unfinished"/>
+        <translation>Lecture-à-la-vitesse</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
         <source>Preserve pitch when playing at speed</source>
-        <translation type="unfinished"/>
+        <translation>Préserver la hauteur lors de la lecture à la vitesse</translation>
     </message>
 </context>
 <context>
@@ -19154,7 +19154,7 @@ Il ne sera pas chargé.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="783"/>
         <source>Project not saved</source>
-        <translation type="unfinished"/>
+        <translation>Projet non enregistré</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="800"/>
@@ -19282,12 +19282,12 @@ Utiliser l’emplacement par défaut ? Il sera possible de le modifier ultérieu
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1351"/>
         <source>Recover…</source>
-        <translation type="unfinished"/>
+        <translation>Récupérer…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1354"/>
         <source>Open the project recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Ouvrir l’outil de récupération de projet</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="585"/>
@@ -19368,7 +19368,7 @@ Veuillez supprimer la protection en écriture en vérifiant les propriétés du 
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="70"/>
         <source>“%1” contains audio but no project document.</source>
-        <translation type="unfinished"/>
+        <translation>&quot;%1&quot; contient de l&apos;audio, mais aucun document de projet.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
@@ -19378,17 +19378,17 @@ Veuillez supprimer la protection en écriture en vérifiant les propriétés du 
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
         <source>A channel of a stereo track is missing.</source>
-        <translation type="unfinished"/>
+        <translation>Un canal d&apos;une piste stéréo est manquant.</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
         <source>A clip has negative length after trimming</source>
-        <translation type="unfinished"/>
+        <translation>Un clip a une durée négative après rognage</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
         <source>“%1” is damaged: %2</source>
-        <translation type="unfinished"/>
+        <translation>“%1” est endommagé : %2</translation>
     </message>
 </context>
 <context>
@@ -19700,7 +19700,10 @@ The following command failed:
 
 %1</source>
         <extracomment>%1 is the SQL command that failed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Échec de la lecture du fichier de projet.
+La commande suivante a échoué :
+
+%1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1994"/>
@@ -20198,7 +20201,7 @@ Veuillez recommencer et choisissez un nom diffèrent.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Récupération de projet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
