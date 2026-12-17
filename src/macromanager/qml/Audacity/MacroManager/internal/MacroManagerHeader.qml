@@ -15,10 +15,8 @@ Rectangle {
     property NavigationPanel navigationPanel: null
     property int navigationOrderStart: 0
 
-    property alias menuModel: menuButton.menuModel
-
     signal newMacroRequested
-    signal handleMenuItemRequested(string itemId)
+    signal importMacroRequested
 
     implicitHeight: prv.height
 
@@ -96,21 +94,22 @@ Rectangle {
                 }
             }
 
-            MenuButton {
-                id: menuButton
+            FlatButton {
+                id: importMacroButton
 
                 Layout.preferredWidth: newMacroButton.height
                 Layout.preferredHeight: newMacroButton.height
 
-                transparent: false
+                icon: IconCode.IMPORT
+                toolTipTitle: qsTrc("macromanager", "Import macro")
 
                 navigation.panel: root.navigationPanel
                 navigation.order: root.navigationOrderStart + 1
-                navigation.name: "MacroManagerMenu"
-                navigation.accessible.name: qsTrc("macromanager", "Macro manager menu")
+                navigation.name: "ImportMacro"
+                navigation.accessible.name: qsTrc("macromanager", "Import macro")
 
-                onHandleMenuItem: function (itemId) {
-                    root.handleMenuItemRequested(itemId)
+                onClicked: {
+                    root.importMacroRequested()
                 }
             }
         }
