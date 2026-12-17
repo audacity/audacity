@@ -28,7 +28,7 @@ namespace au::appshell {
 class MacOSAppMenuModelHook : public IAppMenuModelHook
 {
 public:
-    void onAppMenuInited() override;
+    void onAppMenuInited(const QString& windowMenuTitle) override;
 };
 }
 

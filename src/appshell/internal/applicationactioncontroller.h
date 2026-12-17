@@ -104,6 +104,8 @@ private:
     muse::Ret restart();
 
     muse::Ret toggleFullScreen();
+    muse::Ret minimizeWindow();
+    muse::Ret zoomWindow();
     muse::Ret openAboutDialog();
     muse::Ret openAboutQtDialog();
 

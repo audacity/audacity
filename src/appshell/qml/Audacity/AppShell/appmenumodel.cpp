@@ -66,6 +66,8 @@ static QString makeId(const Command& command, int itemIndex)
 static const QString RENAME_CLIP_ITEM_ID("rename-clip-item");
 static const QString RENAME_LABEL_ITEM_ID("rename-label-item");
 
+static const TranslatableString WINDOW_MENU_TITLE("appshell-menu-window", "&Window");
+
 AppMenuModel::AppMenuModel(QObject* parent)
     : AbstractMenuModel(parent)
 {
@@ -95,6 +97,9 @@ void AppMenuModel::load()
         makeEffectMenu(),
         makeAnalyzeMenu(),
         makeToolsMenu(),
+#ifdef Q_OS_MAC
+        makeWindowMenu(),
+#endif
         makeHelpMenu()
     };
 
@@ -109,7 +114,11 @@ void AppMenuModel::load()
 
     //! NOTE: removes some undesired platform-specific items
     //! (such as "Start Dictation" and "Special Characters" on macOS)
-    appMenuModelHook()->onAppMenuInited();
+#ifdef Q_OS_MAC
+    appMenuModelHook()->onAppMenuInited(WINDOW_MENU_TITLE.qTranslated());
+#else
+    appMenuModelHook()->onAppMenuInited(QString());
+#endif
 }
 
 bool AppMenuModel::isGlobalMenuAvailable()
@@ -435,6 +444,16 @@ MenuItemList AppMenuModel::makeExtensionItems()
         return left.translatedTitle() < right.translatedTitle();
     });
     return items;
+}
+
+MenuItem* AppMenuModel::makeWindowMenu()
+{
+    const MenuItemList windowItems {
+        makeMenuItem(APP_MINIMIZE_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Minimize")),
+        makeMenuItem(APP_ZOOM_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Zoom"))
+    };
+
+    return makeMenu(WINDOW_MENU_TITLE, windowItems, "menu-window");
 }
 
 MenuItem* AppMenuModel::makeHelpMenu()

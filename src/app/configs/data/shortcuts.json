@@ -31,7 +31,9 @@
             { "command": "command://cloud/open-profile-page", "sequences": [] },
             { "command": "command://cloud/show-tour-page", "sequences": [] },
             { "command": "command://diagnostics/save-files", "sequences": [] },
-            { "command": "command://app/context-menu", "sequences": ["Shift+F10", "Ctrl+Shift+F10"] }
+            { "command": "command://app/context-menu", "sequences": ["Shift+F10", "Ctrl+Shift+F10"] },
+            { "command": "command://app/minimize-window", "sequences": [] },
+            { "command": "command://app/zoom-window", "sequences": [] }
         ]
     },
     {
