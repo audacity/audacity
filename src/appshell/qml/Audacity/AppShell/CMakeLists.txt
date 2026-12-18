@@ -44,7 +44,6 @@ qt_add_qml_module(appshell_qml
         AboutDialog.qml
         AboutDialogAudacityTab.qml
         AboutDialogPrivacyTab.qml
-        AlphaWelcomePopup.qml
         AppWindow.qml
         AutoRecoveryDialog.qml
         DevTools/CrashHandler/CrashHandlerDevTools.qml
@@ -53,7 +52,6 @@ qt_add_qml_module(appshell_qml
         DevTools/Extensions/ExtensionsListView.qml
         DevTools/Gallery/GeneralComponentsGallery.qml
         DevTools/Interactive/InteractiveTests.qml
-        DevTools/Interactive/SampleDialog.qml
         DevTools/KeyNav/KeyNavExample.qml
         DevTools/KeyNav/KeyNavSection.qml
         DevTools/KeyNav/KeyNavSubSection.qml
@@ -63,10 +61,7 @@ qt_add_qml_module(appshell_qml
         FirstLaunchSetup/DoublePage.qml
         FirstLaunchSetup/FirstLaunchSetupDialog.qml
         FirstLaunchSetup/Page.qml
-        FirstLaunchSetup/PlaybackPage.qml
         FirstLaunchSetup/ThemesPage.qml
-        FirstLaunchSetup/TutorialsPage.qml
-        FirstLaunchSetup/UnderConstructionPage.qml
         FirstLaunchSetup/WorkspaceLayoutPage.qml
         FirstLaunchSetup/SigninAudiocomPage.qml
         FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml
@@ -95,9 +90,6 @@ qt_add_qml_module(appshell_qml
     RESOURCES
         FirstLaunchSetup/resources/ClipVisuals_ClassicClips.png
         FirstLaunchSetup/resources/ClipVisuals_ColorfulClips.png
-        FirstLaunchSetup/resources/MuseSounds.png
-        FirstLaunchSetup/resources/UnderConstruction.png
-        FirstLaunchSetup/resources/VideoTutorials.png
     IMPORTS
         TARGET muse_ui_qml
         TARGET muse_uicomponents_qml

@@ -123,8 +123,6 @@ void ProjectSceneModule::resolveImports()
                            "Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/editclipfades"),
                            "Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/insertsilence"),
-                           "Audacity/ProjectScene/common/InsertSilence.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/openlabeleditor"),
                            "Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/addnewlabeltrack"),
