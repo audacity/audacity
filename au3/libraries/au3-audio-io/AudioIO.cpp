@@ -902,12 +902,10 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
                                                         mPlaybackSamplesToCopy);
 
     if (pStartTime) {
-        // Calculate the NEW time position
-        const auto time = *pStartTime;
-
         // Main thread's initialization of mTime
-        mPlaybackSchedule.SetSequenceTime(time);
-        mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, 0);
+        mPlaybackSchedule.SetSequenceTime(*pStartTime);
+        // The policy may start elsewhere, e.g. at a loop start
+        const auto time = mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, 0).time;
 
         // Reset mixer positions for all playback sequences
         for (auto& mixer : mPlaybackMixers) {
@@ -2276,8 +2274,8 @@ bool AudioIoCallback::FillOutputBuffers(
                     +=(oldVolume + deltaVolume * i) * tempBufs[n][i];
             }
         }
-        CallbackCheckCompletion(mCallbackReturn, numberOfRetrievedFrames);
     }
+    CallbackCheckCompletion(mCallbackReturn, mMaxFramesOutput);
 
     mOldPlaybackVolume = playbackVolume;
 

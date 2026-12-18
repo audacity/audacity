@@ -20,8 +20,11 @@
 #include "au3wrap/internal/wxtypes_convert.h"
 #include "au3wrap/au3types.h"
 
+#include "playback/internal/playbackmapper.h"
+
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 
 using namespace au::playback;
 using namespace au::au3;
@@ -85,6 +88,23 @@ bool Au3Player::isBusy() const
     return audioEngine()->isBusy();
 }
 
+namespace {
+void updatePlaybackMapper(PlaybackMapper& mapper, const PlayRegion& playRegion, double playableEndTime)
+{
+    mapper.setPlayableEnd(playableEndTime);
+    if (playRegion.Active()) {
+        mapper.setSelection(std::nullopt);
+        mapper.setLoop(Loop { playRegion.GetStart(), playRegion.GetEnd() });
+    } else {
+        mapper.setLoop(std::nullopt);
+        const double start = playRegion.GetStart();
+        const double end = playRegion.GetEnd();
+        const bool isSelection = std::isfinite(start) && std::isfinite(end) && start < end;
+        mapper.setSelection(isSelection ? std::optional { Selection { start, end } } : std::nullopt);
+    }
+}
+}
+
 void Au3Player::play(std::optional<muse::secs_t> startTime)
 {
     if (m_playbackStatus.val == PlaybackStatus::Paused) {
@@ -143,15 +163,25 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
         t1 = latestEnd;
     }
 
+    const auto mapper = std::make_shared<PlaybackMapper>();
+    updatePlaybackMapper(*mapper, playRegion, playableEndTime());
+
     PlayTracksOptions opts;
-    if (startTime.has_value()) {
-        opts.streamStartTime = startTime->to_double();
-    }
+    opts.playbackMapper = mapper;
+    opts.streamStartTime = streamStartTime;
     opts.mixerEndTime = latestEnd;
 
     const muse::Ret ret = doPlayTracks(TrackList::Get(project), t0, t1, std::move(opts));
     if (ret) {
+        // The policy owns the mapper
+        m_playRegionSubscription = ViewInfo::Get(project).playRegion.Subscribe([this, weakMapper = std::weak_ptr { mapper }](auto&) {
+            if (const auto playbackMapper = weakMapper.lock()) {
+                updatePlaybackMapper(*playbackMapper, ViewInfo::Get(projectRef()).playRegion, playableEndTime());
+            }
+        });
         m_playbackStatus.set(PlaybackStatus::Running);
+    } else {
+        m_playRegionSubscription.Reset();
     }
 }
 
@@ -171,6 +201,8 @@ void Au3Player::playRange(const PlaybackRegion& range)
 
 muse::Ret Au3Player::playTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options)
 {
+    m_playRegionSubscription.Reset();
+
     muse::Ret ret = doPlayTracks(trackList, startTime, endTime, options);
     if (ret) {
         m_playbackStatus.set(PlaybackStatus::Running);
@@ -193,6 +225,7 @@ muse::Ret Au3Player::doPlayTracks(TrackList& trackList, double startTime, double
     engineOptions.isDefaultPolicy = options.isDefaultPolicy;
     engineOptions.sampleRate = ProjectRate::Get(project).GetRate();
     engineOptions.streamStartTime = options.streamStartTime;
+    engineOptions.playbackMapper = options.playbackMapper;
 
     int token = audioEngine()->startTransport(seqs, startTime, endTime, mixerEndTime, project, engineOptions);
     bool success = token > 0;
@@ -245,6 +278,7 @@ void Au3Player::stop()
     }
 
     m_playbackStatus.set(PlaybackStatus::Stopped);
+    m_playRegionSubscription.Reset();
 
     //! NOTE: copied from ProjectAudioManager::Stop
     if (!canStopTransport()) {
