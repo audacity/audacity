@@ -18,6 +18,7 @@
 #include "spectrogram/ispectrogramservice.h"
 #include "spectrogram/iglobalspectrogramconfiguration.h"
 #include "trackedit/internal/itracknavigationcontroller.h"
+#include "playback/iplaybackcontroller.h"
 
 #include "types/projectscenetypes.h"
 #include "../timeline/timelinecontext.h"
@@ -45,6 +46,7 @@ class SelectionViewController : public QObject, public muse::async::Asyncable, p
     muse::ContextInject<trackedit::ISelectionController> selectionController { this };
     muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction { this };
     muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController { this };
+    muse::ContextInject<playback::IPlaybackController> playbackController { this };
 
     muse::ContextInject<spectrogram::IFrequencySelectionController> frequencySelectionController { this };
     muse::ContextInject<spectrogram::ISpectrogramService> spectrogramService { this };
