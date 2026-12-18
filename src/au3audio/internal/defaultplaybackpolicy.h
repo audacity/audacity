@@ -23,7 +23,7 @@ public:
 
     bool Done(PlaybackSchedule& schedule, unsigned long) override;
 
-    double OffsetSequenceTime(PlaybackSchedule& schedule, double offset) override;
+    Repositioned OffsetSequenceTime(PlaybackSchedule& schedule, double offset) override;
 
     PlaybackSlice GetPlaybackSlice(
         PlaybackSchedule& schedule, size_t available) override;

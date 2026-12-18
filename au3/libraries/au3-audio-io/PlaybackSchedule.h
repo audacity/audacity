@@ -92,11 +92,16 @@ public:
     //! Called when what the ring buffers held was discarded, before OffsetSequenceTime
     virtual void Flush(PlaybackSchedule& schedule);
 
-    //! Called when the playhead needs to jump a certain distance
+    struct Repositioned {
+        double time; //!< The schedule's new sequence time
+        double end; //!< Where the mixers stop
+    };
+
+    //! Called when the playhead needs to jump a certain distance; sets the schedule's sequence time
     /*! @param offset signed amount requested to be added to schedule::GetSequenceTime()
-       @return the new value that will be set as the schedule's track time
+       @return where the mixers go
      */
-    virtual double OffsetSequenceTime(PlaybackSchedule& schedule, double offset);
+    virtual Repositioned OffsetSequenceTime(PlaybackSchedule& schedule, double offset);
 
     //! @section Called by the AudioIO::SequenceBufferExchange thread
 
