@@ -106,6 +106,9 @@ public:
     virtual bool Done(PlaybackSchedule& schedule, unsigned long outputFrames //!< how many playback frames were taken from RingBuffers
                       );
 
+    //! Called when what the ring buffers held was discarded, before OffsetSequenceTime
+    virtual void Flush(PlaybackSchedule& schedule);
+
     //! Called when the playhead needs to jump a certain distance
     /*! @param offset signed amount requested to be added to schedule::GetSequenceTime()
        @return the new value that will be set as the schedule's track time
