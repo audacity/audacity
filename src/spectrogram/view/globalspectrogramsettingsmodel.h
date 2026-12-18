@@ -61,6 +61,12 @@ public:
     int zeroPaddingFactor() const override;
     void setZeroPaddingFactor(int value) override;
 
+    int bandwidthMode() const override;
+    void setBandwidthMode(int value) override;
+
+    int qfactor() const override;
+    void setQfactor(int value) override;
+
 signals:
     void spectralSelectionEnabledChanged();
 

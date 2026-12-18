@@ -46,6 +46,12 @@ void GlobalSpectrogramSettingsModel::componentComplete()
     configuration()->zeroPaddingFactorChanged().onReceive(this, [this](auto){
         emit zeroPaddingFactorChanged();
     });
+    configuration()->bandwidthModeChanged().onReceive(this, [this](auto){
+        emit bandwidthModeChanged();
+    });
+    configuration()->qfactorChanged().onReceive(this, [this](auto){
+        emit qfactorChanged();
+    });
 }
 
 bool GlobalSpectrogramSettingsModel::spectralSelectionEnabled() const
@@ -166,5 +172,25 @@ int GlobalSpectrogramSettingsModel::zeroPaddingFactor() const
 void GlobalSpectrogramSettingsModel::setZeroPaddingFactor(int value)
 {
     configuration()->setZeroPaddingFactor(value);
+}
+
+int GlobalSpectrogramSettingsModel::bandwidthMode() const
+{
+    return static_cast<int>(configuration()->bandwidthMode());
+}
+
+void GlobalSpectrogramSettingsModel::setBandwidthMode(int value)
+{
+    configuration()->setBandwidthMode(static_cast<spectrogram::SpectrogramBandwidthMode>(value));
+}
+
+int GlobalSpectrogramSettingsModel::qfactor() const
+{
+    return static_cast<int>(configuration()->qfactor());
+}
+
+void GlobalSpectrogramSettingsModel::setQfactor(int value)
+{
+    configuration()->setQfactor(static_cast<spectrogram::SpectrogramQfactor>(value));
 }
 } // namespace au::spectrogram

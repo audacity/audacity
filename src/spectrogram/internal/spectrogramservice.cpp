@@ -48,6 +48,8 @@ void SpectrogramService::copyConfiguration(ISpectrogramConfiguration& source,
     destination.setWindowType(source.windowType());
     destination.setWinSizeLog2(source.winSizeLog2());
     destination.setZeroPaddingFactor(source.zeroPaddingFactor());
+    destination.setBandwidthMode(source.bandwidthMode());
+    destination.setQfactor(source.qfactor());
 }
 
 double SpectrogramService::trackSampleRate(int trackId) const
