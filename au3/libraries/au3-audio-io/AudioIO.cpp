@@ -2820,20 +2820,6 @@ int AudioIoCallback::CallbackDoSeek(double seekTime)
         std::this_thread::sleep_for(50ms);
     }
 
-    // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
-    // the sequence time now, as the main thread may have advanced it since SeekTo()
-    const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
-    const auto time
-        =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
-
-    mPlaybackSchedule.SetSequenceTime(time);
-
-    // Reset mixer bounds and positions, and flush buffers, for all sequences.
-    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
-    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
-    for (auto& mixer : mPlaybackMixers) {
-        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
-    }
     for (auto& buffer : mPlaybackBuffers) {
         const auto toDiscard = buffer->AvailForGet();
         const auto discarded = buffer->Discard(toDiscard);
@@ -2846,6 +2832,22 @@ int AudioIoCallback::CallbackDoSeek(double seekTime)
             const auto toDiscard = buffer->AvailForGet();
             buffer->Discard(toDiscard);
         }
+    }
+    mPlaybackSchedule.GetPolicy().Flush(mPlaybackSchedule);
+
+    // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
+    // the sequence time now, as the main thread may have advanced it since SeekTo()
+    const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
+    const auto time
+        =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
+
+    mPlaybackSchedule.SetSequenceTime(time);
+
+    // Reset mixer bounds and positions for all sequences.
+    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
+    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
+    for (auto& mixer : mPlaybackMixers) {
+        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
     }
 
     mPlaybackSchedule.mTimeQueue.Prime(time);
