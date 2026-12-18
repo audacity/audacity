@@ -53,6 +53,10 @@ public:
     void setSelectionFollowsLoopRegion(bool follows) override;
     muse::async::Notification selectionFollowsLoopRegionChanged() const override;
 
+    bool selectionPlayheadLock() const override;
+    void setSelectionPlayheadLock(bool locked) override;
+    muse::async::Notification selectionPlayheadLockChanged() const override;
+
     double playbackSpeed() const override;
     void setPlaybackSpeed(double speed) override;
     muse::async::Notification playbackSpeedChanged() const override;
@@ -74,6 +78,7 @@ private:
     muse::async::Notification m_shortSkipChanged;
     muse::async::Notification m_longSkipChanged;
     muse::async::Notification m_selectionFollowsLoopRegionChanged;
+    muse::async::Notification m_selectionPlayheadLockChanged;
     muse::async::Notification m_playbackSpeedChanged;
     muse::async::Notification m_preservePitchAtSpeedChanged;
 };

@@ -44,6 +44,7 @@ static PlaybackToolBarModel::ItemType itemType(const Command& command)
         { PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND, PlaybackToolBarModel::PLAYBACK_CONTROL },
         { PROJECTSCENE_TOGGLE_SPLIT_TOOL_COMMAND, PlaybackToolBarModel::PLAYBACK_CONTROL },
         { au::trackedit::TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, PlaybackToolBarModel::PLAYBACK_CONTROL },
+        { PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND, PlaybackToolBarModel::PLAYBACK_CONTROL },
         { PROJECTSCENE_SNAP_COMMAND, PlaybackToolBarModel::SNAP }
     };
 
@@ -87,6 +88,10 @@ void PlaybackToolBarModel::load()
 
         playbackController()->loopRegionChanged().onNotify(this, [this]() {
             updateLoopState();
+        });
+
+        configuration()->selectionPlayheadLockChanged().onNotify(this, [this]() {
+            updateSelectionPlayheadLockState();
         });
 
         recordController()->isRecordingChanged().onNotify(this, [this]() {
@@ -134,6 +139,7 @@ void PlaybackToolBarModel::updateStates()
     updateClipGainAutomationState();
     updateSplitState();
     updateGlobalSpectrogramViewState();
+    updateSelectionPlayheadLockState();
 }
 
 void PlaybackToolBarModel::updatePlayState()
@@ -273,6 +279,11 @@ void PlaybackToolBarModel::updateGlobalSpectrogramViewState()
     }
 
     updateToggleState(trackedit::TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, prj->viewState()->globalSpectrogramToggleIsOn());
+}
+
+void PlaybackToolBarModel::updateSelectionPlayheadLockState()
+{
+    updateToggleState(PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND, configuration()->selectionPlayheadLock());
 }
 
 QColor PlaybackToolBarModel::themeColor(muse::ui::ThemeStyleKey key) const

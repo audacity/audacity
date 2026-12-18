@@ -63,6 +63,10 @@ void PlaybackCommandsState::init()
         updateCommandStates({ PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND });
     });
 
+    playbackConfiguration()->selectionPlayheadLockChanged().onNotify(this, [this]() {
+        updateCommandStates({ PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND });
+    });
+
     updateCommandStates();
 }
 
@@ -74,6 +78,7 @@ void PlaybackCommandsState::deinit()
     selectionController()->dataSelectedStartTimeChanged().disconnect(this);
     selectionController()->dataSelectedEndTimeChanged().disconnect(this);
     playbackConfiguration()->selectionFollowsLoopRegionChanged().disconnect(this);
+    playbackConfiguration()->selectionPlayheadLockChanged().disconnect(this);
     controller()->loopRegionChanged().disconnect(this);
 }
 
@@ -131,6 +136,10 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
 
     if (command == PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND) {
         return CommandState(true, playbackConfiguration()->selectionFollowsLoopRegion());
+    }
+
+    if (command == PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND) {
+        return CommandState(true, playbackConfiguration()->selectionPlayheadLock());
     }
 
     return CommandState(true, false);
