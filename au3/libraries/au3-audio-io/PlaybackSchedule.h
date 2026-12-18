@@ -155,10 +155,6 @@ public:
         size_t available //!< how many more samples may be buffered
         );
 
-    //! @section To be removed
-
-    virtual bool Looping(const PlaybackSchedule& schedule) const;
-
 protected:
     double mRate = 0;
 };
