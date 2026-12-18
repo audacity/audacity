@@ -71,7 +71,6 @@ Rectangle {
                 Layout.preferredHeight: Layout.preferredWidth
 
                 accentButton: effectList.trackEffectsActive
-                isMasterEffect: root.isMasterTrack
 
                 onClicked: {
                     accentButton = !accentButton
