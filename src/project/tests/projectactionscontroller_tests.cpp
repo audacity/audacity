@@ -196,4 +196,20 @@ TEST_F(ProjectActionsControllerTests, NoUnsavedChanges_ClosesWithoutAsking)
     //! [WHEN] Closing
     EXPECT_TRUE(m_controller->closeOpenedProject());
 }
+
+TEST_F(ProjectActionsControllerTests, QuitDuringSaveToPath_KeepsProjectOpen)
+{
+    //! [GIVEN] Everything is saved, so a quit would not ask
+    ON_CALL(*m_project, hasUnsavedChanges()).WillByDefault(Return(false));
+
+    //! [WHEN] A quit arrives while the project is being saved to a path, as at the end of a timed recording
+    ON_CALL(*m_project, save(_, _)).WillByDefault([this](const muse::io::path_t&, SaveMode) {
+        EXPECT_FALSE(m_controller->closeOpenedProject(true /*quitApp*/));
+        return muse::make_ok();
+    });
+
+    //! [THEN] The project is not closed under the save
+    EXPECT_CALL(*m_project, close()).Times(0);
+    EXPECT_TRUE(m_controller->saveProject(muse::io::path_t("timed_recording.aup4")));
+}
 }
