@@ -53,6 +53,8 @@ we can afford even smaller times.
 #endif
 }
 
+void PlaybackPolicy::Flush(PlaybackSchedule&) {}
+
 bool PlaybackPolicy::AllowSeek(PlaybackSchedule&)
 {
     return true;
