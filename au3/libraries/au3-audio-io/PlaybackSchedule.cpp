@@ -73,13 +73,14 @@ bool PlaybackPolicy::Done(PlaybackSchedule& schedule,
            outputFrames == 0;
 }
 
-double PlaybackPolicy::OffsetSequenceTime(
+PlaybackPolicy::Repositioned PlaybackPolicy::OffsetSequenceTime(
     PlaybackSchedule& schedule, double offset)
 {
     auto time = schedule.GetSequenceTime() + offset;
     time = std::clamp(time, schedule.mT0, schedule.mT1);
     schedule.RealTimeInit(time);
-    return time;
+    schedule.SetSequenceTime(time);
+    return { time, schedule.mT1 };
 }
 
 std::chrono::milliseconds PlaybackPolicy::SleepInterval(PlaybackSchedule&)

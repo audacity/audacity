@@ -61,7 +61,7 @@ bool DefaultPlaybackPolicy::Done(
     return false;
 }
 
-double DefaultPlaybackPolicy::OffsetSequenceTime(
+PlaybackPolicy::Repositioned DefaultPlaybackPolicy::OffsetSequenceTime(
     PlaybackSchedule& schedule, double offset)
 {
     double time = schedule.GetSequenceTime() + offset;
@@ -72,8 +72,7 @@ double DefaultPlaybackPolicy::OffsetSequenceTime(
     const bool hasRange = rangeEnd > schedule.mT0;
 
     if (time > schedule.mT1) {
-        // Leaving the play range forwards: run on to the playable end. The producer thread is
-        // paused, and CallbackDoSeek reads mT1 for the mixer bounds after this
+        // Leaving the play range forwards: run on to the playable end
         schedule.mT1 = std::max(schedule.mT0, mPlayableEndTime);
         schedule.mWarpedLength = schedule.RealDuration(schedule.mT1);
     } else if (hasRange && time <= rangeEnd && schedule.mT1 > rangeEnd) {
@@ -86,7 +85,8 @@ double DefaultPlaybackPolicy::OffsetSequenceTime(
     time = std::min(time, schedule.mT1);
 
     schedule.RealTimeInit(time);
-    return time;
+    schedule.SetSequenceTime(time);
+    return { time, schedule.mT1 };
 }
 
 PlaybackSlice

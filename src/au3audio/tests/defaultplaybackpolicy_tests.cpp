@@ -134,8 +134,7 @@ protected:
     //! by the producer's pass; returns where the seek landed
     double seek(PlaybackPolicy& policy, double target)
     {
-        const double landed = policy.OffsetSequenceTime(*m_schedule, target - m_schedule->GetSequenceTime());
-        m_schedule->SetSequenceTime(landed);
+        const double landed = policy.OffsetSequenceTime(*m_schedule, target - m_schedule->GetSequenceTime()).time;
         m_schedule->mTimeQueue.Prime(landed);
         reposition(policy);
         return landed;
@@ -260,7 +259,7 @@ TEST_F(DefaultPlaybackPolicyTests, SeekBeforeTheLoopWhileLooping_LandsThere)
     m_schedule->SetSequenceTime(0.5);
 
     //! [WHEN] The user seeks back before the loop region (AudioIO::CallbackDoSeek)
-    const double landed = policy.OffsetSequenceTime(*m_schedule, -0.4);
+    const double landed = policy.OffsetSequenceTime(*m_schedule, -0.4).time;
 
     //! [THEN] The seek lands where asked, not on the loop start
     EXPECT_NEAR(landed, 0.1, TIME_TOLERANCE);

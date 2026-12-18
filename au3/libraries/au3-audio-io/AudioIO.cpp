@@ -3553,16 +3553,14 @@ int AudioIoCallback::CallbackDoSeek(double seekTime)
     // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
     // the sequence time now, as the main thread may have advanced it since SeekTo()
     const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
-    const auto time
+    const auto [time, end]
         =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
-
-    mPlaybackSchedule.SetSequenceTime(time);
 
     // Reset mixer bounds and positions for all sequences.
     // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
-    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
+    // loop region: widen them to [time, end] so that a seek outside the loop region lands there
     for (auto& mixer : mPlaybackMixers) {
-        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
+        mixer->SetTimes(time, end, true);
     }
 
     mPlaybackSchedule.mTimeQueue.Prime(time);
