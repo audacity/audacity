@@ -8,6 +8,7 @@
 #include "framework/global/types/secs.h" // IWYU pragma: export
 
 #include "audio/audiotypes.h"
+#include "audio/iplaybackmapper.h"
 
 namespace au::playback {
 using msecs_t = int64_t; //! TODO need to remove
@@ -47,6 +48,7 @@ struct PlayTracksOptions {
     double mixerEndTime = -1.0;  // Time at which mixer stops producing, maybe > endTime, if not set then == endTime
     bool isDefaultPolicy = true;
     std::optional<double> streamStartTime;
+    std::shared_ptr<audio::IPlaybackMapper> playbackMapper;
 };
 
 class DitherTypePrefs

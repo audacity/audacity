@@ -16,6 +16,7 @@
 #include "au3wrap/au3types.h"
 #include "audioconfigurationtypes.h"
 #include "audiotypes.h"
+#include "iplaybackmapper.h"
 
 struct TransportSequences;
 struct AudioIOStartTransportOptions;
@@ -60,6 +61,8 @@ public:
         std::optional<double> streamStartTime;
         bool soundActivatedRecording = false;
         double soundActivationLevelDb = DEFAULT_SOUND_ACTIVATION_LEVEL_DB;
+        //! What the stream plays; the stream's start position is what it maps the first frame to
+        std::shared_ptr<IPlaybackMapper> playbackMapper;
     };
 
     //! Returns a positive stream token on success, 0 otherwise.

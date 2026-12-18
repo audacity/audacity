@@ -76,15 +76,6 @@ AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityPro
     options.loopEnabled = loopEnabled;
 
     if (newDefault) {
-        const double playableEndTime = au::au3::DomAccessor::playableEndTime(project);
-        const double loopEndTime = playRegion.GetEnd();
-        options.policyFactory = [&project, playableEndTime, loopEndTime](
-            const AudioIOStartTransportOptions& options) -> std::unique_ptr<PlaybackPolicy>
-        {
-            return std::make_unique<DefaultPlaybackPolicy>(project, playableEndTime, loopEndTime,
-                                                           options.loopEnabled);
-        };
-
         double startTime = playRegion.GetStart();
         options.pStartTime.emplace(muse::RealIsEqualOrMore(startTime, 0.0) ? startTime : 0.0);
     }
@@ -210,6 +201,11 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     }
     if (options.streamStartTime.has_value()) {
         au3Options.pStartTime = *options.streamStartTime;
+    }
+    if (options.playbackMapper) {
+        au3Options.policyFactory = [mapper = options.playbackMapper](const AudioIOStartTransportOptions&) {
+            return std::make_unique<DefaultPlaybackPolicy>(mapper);
+        };
     }
 
     setUpVarispeedDevice(au3Options, sequences.captureSequences.empty() /*streamOnlyPlays=*/);

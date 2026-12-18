@@ -19,6 +19,8 @@
 
 #include "../internal/au3/au3player.h"
 
+#include <cmath>
+
 using ::testing::_;
 using ::testing::DoubleNear;
 using ::testing::NiceMock;
@@ -133,12 +135,14 @@ public:
 TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_CoversLoopRegionBounds)
 {
     //! [GIVEN] An active loop region inside the track
-    setLoopRegion(0.1, 0.2);
+    constexpr auto loopStart = 0.1;
+    constexpr auto loopEnd = 0.2;
+    setLoopRegion(loopStart, loopEnd);
 
     //! [THEN] The transport covers the loop region; the mixer runs to the project end
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(0.1, TIME_TOLERANCE),
-                                               DoubleNear(0.2, TIME_TOLERANCE),
+                                               DoubleNear(loopStart, TIME_TOLERANCE),
+                                               DoubleNear(loopEnd, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _, _))
     .WillOnce(Return(1));
 
@@ -157,12 +161,14 @@ TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_CoversLoopRegionBounds)
 TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 {
     //! [GIVEN] An active loop region inside the track
-    setLoopRegion(0.1, 0.2);
+    constexpr auto loopStart = 0.1;
+    constexpr auto loopEnd = 0.2;
+    setLoopRegion(loopStart, loopEnd);
 
     //! [THEN] The transport covers the loop region, but starts at the requested time
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(0.1, TIME_TOLERANCE),
-                                               DoubleNear(0.2, TIME_TOLERANCE),
+                                               DoubleNear(loopStart, TIME_TOLERANCE),
+                                               DoubleNear(loopEnd, TIME_TOLERANCE),
                                                _, _,
                                                testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
                                                               testing::Optional(DoubleNear(0.05, TIME_TOLERANCE)))))
@@ -181,11 +187,13 @@ TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 TEST_F(Au3PlayerTests, Play_WithExplicitStartTimePastTheLoopEnd_RunsToTheTrackEnd)
 {
     //! [GIVEN] An active loop region inside the track
-    setLoopRegion(0.1, 0.2);
+    constexpr auto loopStart = 0.1;
+    constexpr auto loopEnd = 0.2;
+    setLoopRegion(loopStart, loopEnd);
 
     //! [THEN] The transport starts at the requested time and runs to the track end
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(0.1, TIME_TOLERANCE),
+                                               DoubleNear(loopStart, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _,
                                                testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
@@ -194,6 +202,68 @@ TEST_F(Au3PlayerTests, Play_WithExplicitStartTimePastTheLoopEnd_RunsToTheTrackEn
 
     //! [WHEN] Play from 0.3 secs, after the loop region
     m_player->play(muse::secs_t(0.3));
+}
+
+TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_GivesTheEngineAMapperThatLoopsIt)
+{
+    //! [GIVEN] An active loop region inside the track
+    constexpr auto loopStart = 0.1;
+    constexpr auto loopEnd = 0.2;
+    setLoopRegion(loopStart, loopEnd);
+
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->seek(options.streamStartTime.value());
+        return 1;
+    });
+
+    //! [WHEN] Play from 0.15 secs
+    constexpr auto streamStart = 0.15;
+    m_player->play(muse::secs_t(streamStart));
+
+    //! [THEN] The engine reads to the loop end, then from the loop start
+    ASSERT_TRUE(mapper);
+    const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
+    const auto toLoopEnd = frames(loopEnd) - frames(streamStart);
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }), (audio::ProjectPeriod { frames(streamStart), toLoopEnd, false /*endsPlayback*/ }));
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ toLoopEnd }).sample, frames(loopStart));
+}
+
+TEST_F(Au3PlayerTests, PlayRegionExtendedWhilePlaying_MovesWhereTheEngineStops)
+{
+    constexpr double playRegionStart = 0.1;
+    constexpr double playRegionEnd = 0.2;
+    constexpr double newPlayRegionEnd = 0.4;
+
+    //! [GIVEN] Playing the inactive play region, as when playing a selection
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetTimes(playRegionStart, playRegionEnd);
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->seek(options.streamStartTime.value());
+        return 1;
+    });
+    m_player->play();
+    ASSERT_TRUE(mapper);
+
+    //! [WHEN] The play region is extended
+    static_assert(newPlayRegionEnd > playRegionEnd);
+    playRegion.SetTimes(playRegionStart, newPlayRegionEnd);
+    mapper->advanceDeviceClock(0); // As on the engine's next callback
+
+    //! [THEN] The engine plays on to there
+    const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }),
+              (audio::ProjectPeriod { frames(playRegionStart), frames(newPlayRegionEnd) - frames(playRegionStart),
+                                      true /*endsPlayback*/ }));
 }
 
 /**
@@ -297,7 +367,9 @@ TEST_F(Au3PlayerTests, PlayRange_WithActiveLoopRegion_CoversExactRangeOnce)
 TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangePlayRegion)
 {
     //! [GIVEN] An active loop region
-    setLoopRegion(0.1, 0.2);
+    constexpr auto loopStart = 0.1;
+    constexpr auto loopEnd = 0.2;
+    setLoopRegion(loopStart, loopEnd);
 
     //! [WHEN] Seek outside of it
     m_player->seek(muse::secs_t(0.05));

@@ -14,6 +14,7 @@
 #include "audio/iaudioengine.h"
 
 #include "au3wrap/au3types.h"
+#include "au3-utility/Observer.h"
 
 #include <QTimer>
 
@@ -21,6 +22,8 @@
 #include <optional>
 
 struct TransportSequences;
+class PlayRegion;
+
 namespace au::playback {
 class Au3Player : public IPlayer, public muse::async::Asyncable, public muse::Contextable
 {
@@ -98,6 +101,9 @@ private:
         const std::chrono::steady_clock::time_point time;
         const unsigned long long consumedSamples;
     };
+
+    //! Tells the stream's mapper of play region changes
+    Observer::Subscription m_playRegionSubscription;
 
     std::optional<TargetPoint> m_currentTarget;
     unsigned long long m_consumedSamplesSoFar = 0;
