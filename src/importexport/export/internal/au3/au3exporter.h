@@ -61,6 +61,14 @@ public:
     std::optional<OptionValue> value(int id) const override;
     void setValue(int id, const OptionValue&) override;
 
+    muse::RetVal<NoReencodePreparation> prepareExportWithoutReencoding(
+        const muse::io::path_t& sourcePathOverride = {}, const std::vector<muse::io::path_t>& recentFiles = {},
+        au::project::IAudacityProjectPtr project = nullptr) const override;
+
+    muse::Ret exportWithoutReencoding(
+        const muse::io::path_t& sourcePath, const std::vector<NoReencodeSegment>& segments, const muse::io::path_t& outputPath,
+        au::project::IAudacityProjectPtr project = nullptr) override;
+
     OptionsEditorUPtr optionsEditor() const;
 
 private:
