@@ -13,7 +13,8 @@ class PlayerMock : public IPlayer
 public:
     MOCK_METHOD(bool, isBusy, (), (const, override));
     MOCK_METHOD(void, play, (std::optional<muse::secs_t>), (override));
-    MOCK_METHOD(void, playRange, (const PlaybackRegion&), (override));
+    MOCK_METHOD(void, playSelection, (const PlaybackRegion&, std::optional<muse::secs_t>), (override));
+    MOCK_METHOD(void, setPlayedSelection, (const PlaybackRegion&), (override));
     MOCK_METHOD(void, seek, (const muse::secs_t, bool), (override));
     MOCK_METHOD(void, rewind, (), (override));
     MOCK_METHOD(void, stop, (), (override));
@@ -25,7 +26,6 @@ public:
     MOCK_METHOD(muse::async::Channel<PlaybackStatus>, playbackStatusChanged, (), (const, override));
     MOCK_METHOD(muse::ValNt<bool>, reachedEnd, (), (const, override));
 
-    MOCK_METHOD(bool, isPlayingWithDefaultPolicy, (), (const, override));
     MOCK_METHOD(PlaybackRegion, playbackRegion, (), (const, override));
     MOCK_METHOD(void, setPlaybackRegion, (const PlaybackRegion&), (override));
     MOCK_METHOD(muse::secs_t, playableEndTime, (), (const, override));

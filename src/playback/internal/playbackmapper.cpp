@@ -13,6 +13,7 @@ using namespace au::audio;
 void PlaybackMapper::setSelection(std::optional<Selection> selection)
 {
     m_set.selection = selection;
+    ++m_set.selectionChanges;
     post();
 }
 
@@ -38,7 +39,7 @@ void PlaybackMapper::post()
 void PlaybackMapper::seek(double time)
 {
     takeInputs();
-    resync(toSamples(time), ResyncReason::Other);
+    resync(toSamples(time), ResyncReason::Seek);
 }
 
 ProjectPeriod PlaybackMapper::deviceToProjectPeriod(DevicePeriod period) const
@@ -80,7 +81,7 @@ int64_t PlaybackMapper::playheadSample() const
 
 std::optional<PlaybackMapper::ResyncReason> PlaybackMapper::takeInputs()
 {
-    const auto posted = m_posted.load();
+    const Inputs posted = m_posted.load();
     if (posted.changes == m_inputs.changes) {
         return std::nullopt;
     }
@@ -95,14 +96,24 @@ void PlaybackMapper::resync(int64_t playheadSample, ResyncReason reason)
     Mapping mapping;
     mapping.endSample = toSamples(m_inputs.playableEndTime);
 
+    const bool selectionChanged = m_inputs.selectionChanges != m_resyncedSelectionChanges;
+    m_resyncedSelectionChanges = m_inputs.selectionChanges;
+
     // When playing a selection, it takes precedence over the loop. At least that's the current UX spec, may change.
     if (m_inputs.selection) {
         const auto selectionEnd = toSamples(m_inputs.selection->endTime);
-        // If the playhead hasn't escaped of the selection, it stops at its end.
-        if (playheadSample <= selectionEnd) {
+        // Only a seek lets the playhead escape the selection: then it plays on as without it, until a seek or a change
+        // of the selection brings it back in.
+        if (playheadSample <= selectionEnd && (reason == ResyncReason::Seek || selectionChanged)) {
+            m_seekedPastTheSelection = false;
+        } else if (reason == ResyncReason::Seek) {
+            m_seekedPastTheSelection = true;
+        }
+        if (!m_seekedPastTheSelection) {
             mapping.endSample = selectionEnd;
         }
-    } else if (m_inputs.loop) {
+    }
+    if (m_inputs.loop && (!m_inputs.selection || m_seekedPastTheSelection)) {
         const auto loopStartSample = toSamples(m_inputs.loop->startTime);
         const auto loopEndSample = toSamples(m_inputs.loop->endTime);
         //! Behavior already in AU3
