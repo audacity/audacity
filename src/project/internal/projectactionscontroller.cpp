@@ -734,6 +734,12 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
 
 bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePath, SaveMode saveMode)
 {
+    const bool wasSaving = m_isProjectSaving;
+    m_isProjectSaving = true;
+    DEFER {
+        m_isProjectSaving = wasSaving;
+    };
+
     IAudacityProjectPtr project = currentProject();
     if (!project) {
         return false;
