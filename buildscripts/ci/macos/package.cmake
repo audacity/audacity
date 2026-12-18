@@ -77,6 +77,7 @@ audacity_package_name(ARTIFACT_NAME macOS ${PACKARCH} dmg)
 
 execute_process(
     COMMAND bash ${PACKAGING_DIR}/make_dmg.sh --long_name "${LONG_NAME}" --version ${BUILD_VERSION}
+    COMMAND_ERROR_IS_FATAL ANY
 )
 
 file(COPY_FILE ${INSTALL_DIR}/${DMG_NAME} ${ARTIFACTS_DIR}/${ARTIFACT_NAME})
