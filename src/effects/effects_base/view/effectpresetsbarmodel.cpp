@@ -3,8 +3,11 @@
 */
 #include "effectpresetsbarmodel.h"
 
+#include <algorithm>
+
 #include "effects/effects_base/effectscommands.h"
 #include "effects/effects_base/effectstypes.h"
+#include "effects/effects_base/numberedfactorypresets.h"
 #include "au3-components/EffectInterface.h"
 #include "au3-effects/Effect.h"
 #include "au3wrap/internal/wxtypes_convert.h"
@@ -119,15 +122,20 @@ void EffectPresetsBarModel::reload(const EffectId& effectId, const EffectInstanc
         m_basePresetNames.insert(name.toQString(), name.toQString());
     }
 
-    PresetIdList factoryPresets = presetsController()->factoryPresets(effectId);
-    for (const PresetId& p : factoryPresets) {
-        String name = au3::wxToString(p);
-        m_factoryPresets << name.toQString();
+    const auto* numbered = dynamic_cast<const NumberedFactoryPresets*>(effectsProvider()->effect(effectId));
+    const PresetIdList factoryPresets = presetsController()->factoryPresets(effectId);
+    for (size_t i = 0; i < factoryPresets.size(); ++i) {
+        QString name = au3::wxToString(factoryPresets[i]).toQString();
+        const QString id = numbered ? QString::fromStdString(numbered->factoryId(i)) : name;
+        if (numbered && std::count(factoryPresets.begin(), factoryPresets.end(), factoryPresets[i]) > 1) {
+            name += QStringLiteral(" (%1)").arg(QString::fromStdString(numbered->factorySourceName(i)));
+        }
+        m_factoryPresets << id;
         presets << QVariantMap {
-            { "id", name.toQString() },
-            { "name", name.toQString() },
+            { "id", id },
+            { "name", name },
             { "iconCode", 0 } };
-        m_basePresetNames.insert(name.toQString(), name.toQString());
+        m_basePresetNames.insert(id, name);
     }
 
     m_allPresets = presets;
@@ -182,9 +190,26 @@ void EffectPresetsBarModel::captureInitialPresetState()
     m_initialPresetUnsaved = false;
 }
 
+QString EffectPresetsBarModel::lastUsedPresetId(const EffectId& effectId) const
+{
+    const auto stored = configuration()->lastUsedPreset(effectId);
+    const QString id = QString::fromStdString(stored);
+    const auto* numbered = dynamic_cast<const NumberedFactoryPresets*>(effectsProvider()->effect(effectId));
+    if (!numbered || stored.empty() || id == DEFAULT_PRESET_ID || isFactoryPreset(id)) {
+        return id;
+    }
+
+    if (const auto userName = numbered->storedUserName(stored)) {
+        const QString name = QString::fromStdString(std::string(*userName));
+        return isUserPreset(name) ? name : QString();
+    }
+
+    return QString::fromStdString(numbered->resolveLegacyId(stored, isUserPreset(id)));
+}
+
 void EffectPresetsBarModel::restoreLastUsedPreset(const EffectId& effectId)
 {
-    const QString storedPresetId = QString::fromStdString(configuration()->lastUsedPreset(effectId));
+    const QString storedPresetId = lastUsedPresetId(effectId);
     if (storedPresetId.isEmpty() || !hasPreset(storedPresetId)) {
         return;
     }
@@ -358,7 +383,13 @@ void EffectPresetsBarModel::commitSelectedPreset()
         return;
     }
 
-    configuration()->setLastUsedPreset(effectId, m_currentPreset.toStdString());
+    std::string id = m_currentPreset.toStdString();
+    if (m_currentPreset != DEFAULT_PRESET_ID && isUserPreset(m_currentPreset)) {
+        if (const auto* numbered = dynamic_cast<const NumberedFactoryPresets*>(effectsProvider()->effect(effectId))) {
+            id = numbered->storedUserId(id);
+        }
+    }
+    configuration()->setLastUsedPreset(effectId, id);
     persistPresetState();
 }
 
