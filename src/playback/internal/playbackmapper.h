@@ -40,6 +40,7 @@ struct PlaybackMapperInputs {
     double playableEndTime = 0.0;
     uint64_t changes = 0;
     uint64_t loopChanges = 0;
+    uint64_t selectionChanges = 0;
 };
 
 struct PlaybackMapping {
@@ -84,6 +85,7 @@ private:
     using Mapping = detail::PlaybackMapping;
 
     enum class ResyncReason {
+        Seek,
         LoopAdjustment,
         Other
     };
@@ -103,6 +105,8 @@ private:
     // Engine thread
     double m_sampleRate = 0.0;
     Inputs m_inputs;
+    bool m_seekedPastTheSelection = false;
+    uint64_t m_resyncedSelectionChanges = 0;
     Mapping m_mapping;
     int64_t m_deviceSample = 0;
 

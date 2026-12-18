@@ -1016,7 +1016,6 @@ muse::Ret EffectExecutionScenario::doPreviewEffect(const EffectId& effectId, Eff
     {
         playback::PlayTracksOptions opt;
         opt.selectedOnly = true;
-        opt.isDefaultPolicy = false;
 
         // Setting looping to `false` ensures that the loop region won't interfere with preview.
         // Also, looping is of course not effective during preview. Having it visually disabled

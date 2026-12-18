@@ -123,11 +123,6 @@ bool AudioEngineSwitcher::isSeekPending() const
     return engine().isSeekPending();
 }
 
-bool AudioEngineSwitcher::transportUsesDefaultPolicy() const
-{
-    return engine().transportUsesDefaultPolicy();
-}
-
 std::shared_ptr<RealtimeEffectState> AudioEngineSwitcher::addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                                  const std::string& effectId)
 {

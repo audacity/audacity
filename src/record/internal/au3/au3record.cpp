@@ -683,7 +683,6 @@ Ret Au3Record::doRecord(Au3Project& project,
     }
 
     au::audio::IAudioEngine::StartTransportOptions options;
-    options.isDefaultPolicy = false;
     options.sampleRate = audioStreamSampleRate;
     options.leadInTime = leadInTime;
     options.crossfadeData = crossfadeData;
