@@ -495,6 +495,10 @@ muse::Ret ProjectActionsController::closeProject()
 
 bool ProjectActionsController::closeOpenedProject(const bool quitApp)
 {
+    if (m_isProjectSaving) {
+        return false;
+    }
+
     const IAudacityProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return true;
@@ -555,7 +559,7 @@ bool ProjectActionsController::stopOngoingRecording()
 
 bool ProjectActionsController::doCloseOpenedProject(const bool quitApp)
 {
-    if (m_isProjectClosing) {
+    if (m_isProjectClosing || m_isProjectSaving) {
         return false;
     }
 
@@ -731,6 +735,12 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
 
 bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePath, SaveMode saveMode)
 {
+    const bool wasSaving = m_isProjectSaving;
+    m_isProjectSaving = true;
+    DEFER {
+        m_isProjectSaving = wasSaving;
+    };
+
     IAudacityProjectPtr project = currentProject();
     if (!project) {
         return false;
