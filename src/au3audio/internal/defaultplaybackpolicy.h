@@ -5,16 +5,14 @@
 
 #include "au3-audio-io/PlaybackSchedule.h"
 
+#include "audio/iplaybackmapper.h"
+
 namespace au::au3audio {
 //! The PlaybackPolicy used by Audacity for most playback.
-/*! It subscribes to messages from ViewInfo and PlayRegion for loop bounds
- adjustment.  Therefore it is not a low-level class that can be defined with
- the playback engine.
- */
 class DefaultPlaybackPolicy final : public PlaybackPolicy, public NonInterferingBase
 {
 public:
-    DefaultPlaybackPolicy(AudacityProject& project, double playableEndTime, double loopEndTime, bool loopEnabled);
+    explicit DefaultPlaybackPolicy(std::shared_ptr<audio::IPlaybackMapper> mapper);
     ~DefaultPlaybackPolicy() override = default;
 
     void Initialize(PlaybackSchedule& schedule, double rate) override;
@@ -23,6 +21,7 @@ public:
 
     bool Done(PlaybackSchedule& schedule, unsigned long) override;
 
+    void Flush(PlaybackSchedule& schedule) override;
     Repositioned OffsetSequenceTime(PlaybackSchedule& schedule, double offset) override;
 
     PlaybackSlice GetPlaybackSlice(
@@ -34,30 +33,24 @@ public:
     bool RepositionPlayback(
         PlaybackSchedule& schedule, const Mixers& playbackMixers, size_t frames, size_t available) override;
 
-    bool Looping(const PlaybackSchedule&) const override;
-
 private:
-    bool RevertToOldDefault(const PlaybackSchedule& schedule) const;
-    void WriteMessage();
+    void Restart();
+    double ToSeconds(int64_t frames) const;
 
-    AudacityProject& mProject;
+    const std::shared_ptr<audio::IPlaybackMapper> mMapper;
 
-    // The main thread writes changes in response to user events, and
-    // the audio thread later reads, and changes the playback.
-    struct SlotData {
-        double mT0;
-        double mT1;
-        bool mLoopEnabled;
-    };
-    MessageBuffer<SlotData> mMessageChannel;
+    // Audio callback thread
+    int64_t mConsumed{ 0 };
 
-    Observer::Subscription mRegionSubscription;
-
-    //! Where non-looped play ends: the last clip end, a loop region end past it, or the end of
-    //! the stream's own range past both (a played selection)
-    double mPlayableEndTime;
-    double mLoopEndTime;
-    size_t mRemaining{ 0 };
-    bool mLoopEnabled{ true };
+    // Producer thread, or any thread while it is suspended
+    int64_t mProduced{ 0 };
+    audio::ProjectPeriod mNext;
+    uint64_t mVersion{ 0 };
+    //! Where the mixers read next, and where they were told to stop
+    int64_t mMixerPosition{ 0 };
+    int64_t mMixerEnd{ 0 };
+    int64_t mSlicePosition{ 0 };
+    int64_t mSliceLength{ 0 };
+    int64_t mSliceAdvanced{ 0 };
 };
 }
