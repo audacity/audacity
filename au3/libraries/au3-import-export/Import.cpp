@@ -49,6 +49,18 @@ ImportFileHandle
 #include "ImportProgressListener.h"
 #include "au3-basic-ui/BasicUI.h"
 
+#ifdef __WXMAC__
+#include <sys/stat.h>
+
+namespace {
+bool IsDataless(const wxString& path)
+{
+    struct stat s;
+    return stat(path.data(), &s) == 0 && S_ISREG(s.st_mode) && (s.st_flags & SF_DATALESS);
+}
+}
+#endif
+
 namespace {
 //Proxy class used by importer to capture import result
 class ImportProgressResultProxy final : public ImportProgressListener
@@ -614,25 +626,19 @@ bool Importer::Import(
         wxLogMessage(wxT("Opening with %s"), plugin->GetPluginStringID());
 
 #ifdef __WXMAC__
-        struct stat s;
-        memset(&s, 0, sizeof(struct stat));
-        auto err = stat(fName.data(), &s);
-        if (err != 0 || (S_ISREG(s.st_mode) && s.st_blocks == 0)) {
+        if (IsDataless(fName)) {
             int dialogStyle = BasicUI::ProgressCanAbort | BasicUI::ProgressAppModal | BasicUI::ProgressShowElapsedTime
                               | BasicUI::ProgressSmooth;
             auto dialog
                 = BasicUI::MakeGenericProgress({}, TranslatableString("import-export", "Importing files"),
                                                //: %1 is the name of the file being imported
                                                TranslatableString("import-export", "Importing %1…").arg(fName.AfterLast(wxFileName::GetPathSeparator())), dialogStyle);
-            while (err != 0 || s.st_blocks == 0)
-            {
+            while (IsDataless(fName)) {
                 BasicUI::Yield();
                 if (dialog->Pulse() != BasicUI::ProgressResult::Success) {
                     errorMessage = TranslatableString("import-export", "Operation was canceled by user");
                     return false;
                 }
-                memset(&s, 0, sizeof(struct stat));
-                err = stat(fName.data(), &s);
             }
         }
 #endif
