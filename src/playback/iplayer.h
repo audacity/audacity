@@ -21,8 +21,10 @@ public:
 
     //! `startTime` does not change the current playback region.
     virtual void play(std::optional<muse::secs_t> startTime = std::nullopt) = 0;
-    //! Plays the given time range once, regardless of the play region and loop region.
-    virtual void playRange(const PlaybackRegion& range) = 0;
+    //! Plays `selection` from `startTime`, or from its start. It wins over the loop region, unless playback is seeked past its end.
+    virtual void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) = 0;
+    //! Moves the bounds of the selection being played: only for a playback started with playSelection.
+    virtual void setPlayedSelection(const PlaybackRegion& selection) = 0;
     virtual void seek(const muse::secs_t newPosition, bool applyIfPlaying = false) = 0;
     virtual void rewind() = 0;
     virtual void stop() = 0;
@@ -33,8 +35,6 @@ public:
     virtual PlaybackStatus playbackStatus() const = 0;
     virtual muse::async::Channel<PlaybackStatus> playbackStatusChanged() const = 0;
     virtual muse::ValNt<bool> reachedEnd() const = 0;
-
-    virtual bool isPlayingWithDefaultPolicy() const = 0;
 
     virtual PlaybackRegion playbackRegion() const = 0;
     virtual void setPlaybackRegion(const PlaybackRegion& region) = 0;

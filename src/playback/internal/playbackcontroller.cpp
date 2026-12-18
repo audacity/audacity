@@ -324,6 +324,7 @@ void PlaybackController::onSelectionChanged()
         if (!isPlaybackPositionAfter(selection.end)) {
             m_playedSelection->seekedPastTheEnd = false;
         }
+        player()->setPlayedSelection(selection);
     }
 }
 
@@ -502,13 +503,7 @@ muse::Ret PlaybackController::playSelectionAction()
         return make_ret(Ret::Code::NotSupported);
     }
 
-    if (isLoopRegionActive()) {
-        //! NOTE: the play region cannot be updated while a loop region is active —
-        //! play the selected range directly so the selection is played, not the loop region
-        player()->playRange(selection);
-    } else {
-        player()->play();
-    }
+    player()->playSelection(selection);
 
     return make_ok();
 }
@@ -624,35 +619,18 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
 //! playback runs on to the playable end
 void PlaybackController::seekWhilePlayingSelection(const muse::secs_t secs)
 {
-    const PlaybackRegion selection = m_playedSelection->region;
-    const bool pastTheEnd = secs > selection.end;
-
     //! NOTE: before the seek, as the player reports the new position re-entrantly
-    m_playedSelection->seekedPastTheEnd = pastTheEnd;
+    m_playedSelection->seekedPastTheEnd = secs > m_playedSelection->region.end;
 
-    // Check if we can seek on the fly or if we must stop before. If we started the play-selection
-    // command with looping ON, the old (non-default) playback policy was chosen. If the loop was
-    // turned off since and we're still with the non-default, a stop is needed first.
-    // TODO: This is a mess and the fundaments will have to be reworked.
-    if (isPlaying() && !isLoopRegionActive() && player()->isPlayingWithDefaultPolicy()) {
+    if (isPlaying()) {
         doSeek(secs, true);
-    } else {
-        //! NOTE: a seek tears a paused stream down, and the others cannot be repositioned within
-        //! the selection by the engine: restart from the seek time
-        player()->stop();
-        doSeek(secs, false);
-        if (isLoopRegionActive()) {
-            if (pastTheEnd) {
-                player()->play(secs);
-            } else {
-                player()->playRange({ secs, selection.end });
-            }
-        } else {
-            //! NOTE: the seek collapsed the play region onto the cursor
-            player()->setPlaybackRegion(selection);
-            player()->play(secs);
-        }
+        return;
     }
+
+    //! NOTE: a seek tears a paused stream down: restart from the seek time
+    player()->stop();
+    doSeek(secs, false);
+    player()->playSelection(m_playedSelection->region, secs);
 }
 
 void PlaybackController::doSeek(const muse::secs_t secs, bool applyIfPlaying)
