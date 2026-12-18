@@ -12,6 +12,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/pluginmigration_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/realtimeeffectscopy_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/realtimeeffectservice_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/reverbpresetids_tests.cpp
 )
 
 set(MODULE_TEST_LINK

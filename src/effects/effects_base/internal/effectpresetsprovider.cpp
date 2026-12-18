@@ -2,6 +2,7 @@
 * Audacity: A Digital Audio Editor
 */
 #include "effectpresetsprovider.h"
+#include "reverbpresetids.h"
 
 #include "global/containers.h"
 #include "global/io/file.h"
@@ -20,6 +21,11 @@ using namespace muse;
 using namespace au::effects;
 
 static const PresetId DEFAULT_PRESET(wxT("default"));
+
+bool reverb_presets::isBuiltin(const ::Effect& effect)
+{
+    return effect.GetFamily().Internal() == wxT("Audacity") && effect.GetSymbol().Internal() == wxT("Reverb");
+}
 
 PresetIdList EffectPresetsProvider::factoryPresets(const EffectId& effectId) const
 {
@@ -77,10 +83,17 @@ Ret EffectPresetsProvider::applyPreset(const EffectInstanceId& effectInstanceId,
         }
     }
 
-    // try apply factory
-    if (!isApplied) {
-        PresetIdList presets = factoryPresets(effectId);
-        int idx = muse::indexOf(presets, presetId);
+    // Reverb factory IDs are separate from display names, including ones that match custom presets.
+    const bool isReverb = reverb_presets::isBuiltin(*effect);
+    const std::string reverbId = isReverb ? au3::wxToStdString(presetId) : std::string{};
+    const bool isReverbFactory = reverb_presets::isFactoryId(reverbId);
+    if (!isApplied && (!isReverb || isReverbFactory)) {
+        const PresetIdList presets = factoryPresets(effectId);
+        const int idx = isReverb ? reverb_presets::factoryIndex(reverbId, presets.size()).value_or(-1)
+                        : muse::indexOf(presets, presetId);
+        if (isReverbFactory && idx < 0) {
+            return make_ret(Err::InternalError);
+        }
         if (idx >= 0) {
             isApplied = true;
 
@@ -163,6 +176,16 @@ muse::Ret EffectPresetsProvider::deletePreset(const EffectId& effectId, const Pr
         );
 
     if (ok) {
+        const Effect* effect = effectsProvider()->effect(effectId);
+        if (effect && reverb_presets::isBuiltin(*effect)) {
+            const auto stored = configuration()->lastUsedPreset(effectId);
+            const auto name = au3::wxToStdString(presetId);
+            // Untagged values can belong to custom presets saved before this change.
+            if (stored == name || stored == reverb_presets::storedUserId(name)) {
+                configuration()->setLastUsedPreset(effectId, {});
+            }
+        }
+
         m_userPresetsChanged.send(effectId);
     }
 

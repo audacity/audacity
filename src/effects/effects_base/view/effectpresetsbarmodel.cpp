@@ -2,12 +2,15 @@
 * Audacity: A Digital Audio Editor
 */
 #include "effectpresetsbarmodel.h"
+#include "../internal/reverbpresetids.h"
 
 #include "effects/effects_base/effectscommands.h"
 #include "effects/effects_base/effectstypes.h"
 #include "au3-components/EffectInterface.h"
 #include "au3-effects/Effect.h"
 #include "au3wrap/internal/wxtypes_convert.h"
+
+#include <wx/strconv.h>
 
 using namespace muse;
 using namespace au::effects;
@@ -16,6 +19,29 @@ namespace {
 constexpr int USER_PRESET_ICON_CODE = 0xEF99;
 
 const QString DEFAULT_PRESET_ID = QStringLiteral("default");
+
+// Older Reverb versions stored the translated name, sometimes decoded through the system code page.
+QString findLegacyReverbPresetId(const QString& storedId, const QStringList& factoryPresetIds,
+                                 const QHash<QString, QString>& factoryPresetNames)
+{
+    const wxString legacyId = au::au3::wxFromString(String::fromQString(storedId));
+    // Also recognize settings copied from a Windows installation using code page 1251.
+    const wxCSConv cyrillic(wxFONTENCODING_CP1251);
+    QString match;
+    for (const QString& presetId : factoryPresetIds) {
+        const QString name = factoryPresetNames.value(presetId);
+        const std::string utf8 = name.toStdString();
+        if (name != storedId && wxString(utf8) != legacyId && wxString(utf8.c_str(), cyrillic) != legacyId) {
+            continue;
+        }
+
+        if (!match.isEmpty() && match != presetId) {
+            return {};
+        }
+        match = presetId;
+    }
+    return match;
+}
 }
 
 EffectPresetsBarModel::EffectPresetsBarModel(QObject* parent)
@@ -119,15 +145,18 @@ void EffectPresetsBarModel::reload(const EffectId& effectId, const EffectInstanc
         m_basePresetNames.insert(name.toQString(), name.toQString());
     }
 
-    PresetIdList factoryPresets = presetsController()->factoryPresets(effectId);
-    for (const PresetId& p : factoryPresets) {
-        String name = au3::wxToString(p);
-        m_factoryPresets << name.toQString();
+    const Effect* effect = effectsProvider()->effect(effectId);
+    const bool isReverb = effect && reverb_presets::isBuiltin(*effect);
+    const PresetIdList factoryPresets = presetsController()->factoryPresets(effectId);
+    for (std::size_t i = 0; i < factoryPresets.size(); ++i) {
+        const QString name = au3::wxToString(factoryPresets[i]).toQString();
+        const QString id = isReverb ? QString::fromStdString(reverb_presets::factoryId(i)) : name;
+        m_factoryPresets << id;
         presets << QVariantMap {
-            { "id", name.toQString() },
-            { "name", name.toQString() },
+            { "id", id },
+            { "name", name },
             { "iconCode", 0 } };
-        m_basePresetNames.insert(name.toQString(), name.toQString());
+        m_basePresetNames.insert(id, name);
     }
 
     m_allPresets = presets;
@@ -184,8 +213,24 @@ void EffectPresetsBarModel::captureInitialPresetState()
 
 void EffectPresetsBarModel::restoreLastUsedPreset(const EffectId& effectId)
 {
-    const QString storedPresetId = QString::fromStdString(configuration()->lastUsedPreset(effectId));
-    if (storedPresetId.isEmpty() || !hasPreset(storedPresetId)) {
+    const std::string stored = configuration()->lastUsedPreset(effectId);
+    if (stored.empty()) {
+        return;
+    }
+
+    QString storedPresetId = QString::fromStdString(stored);
+    const Effect* effect = effectsProvider()->effect(effectId);
+    if (effect && reverb_presets::isBuiltin(*effect)) {
+        if (const auto userName = reverb_presets::storedUserName(stored)) {
+            storedPresetId = QString::fromStdString(std::string(*userName));
+            if (!isUserPreset(storedPresetId)) {
+                return;
+            }
+        } else if (!hasPreset(storedPresetId)) {
+            storedPresetId = findLegacyReverbPresetId(storedPresetId, m_factoryPresets, m_basePresetNames);
+        }
+    }
+    if (!hasPreset(storedPresetId)) {
         return;
     }
 
@@ -358,7 +403,13 @@ void EffectPresetsBarModel::commitSelectedPreset()
         return;
     }
 
-    configuration()->setLastUsedPreset(effectId, m_currentPreset.toStdString());
+    std::string id = m_currentPreset.toStdString();
+    const Effect* effect = effectsProvider()->effect(effectId);
+    if (effect && reverb_presets::isBuiltin(*effect) && m_currentPreset != DEFAULT_PRESET_ID && isUserPreset(m_currentPreset)) {
+        id = reverb_presets::storedUserId(id);
+    }
+
+    configuration()->setLastUsedPreset(effectId, id);
     persistPresetState();
 }
 

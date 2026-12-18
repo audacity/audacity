@@ -1,5 +1,7 @@
 #include "reverbeffect.h"
 
+#include <map>
+
 #include "framework/global/types/number.h"
 #include "framework/global/log.h"
 
@@ -59,6 +61,7 @@ static const struct
     const ::TranslatableString name;
     ReverbSettings preset;
 } FactoryPresets[] = {
+    // Preset IDs in the effects UI use these indices. Append new presets without reordering existing ones.
     //                         Room  Pre            Hf       Tone Tone  Wet   Dry
     //                         Stereo Wet
     // Name                    Size, Delay, Reverb, Damping, Low, High, Gain,
@@ -350,9 +353,18 @@ size_t ReverbEffect::Instance::InstanceProcess(
 RegistryPaths ReverbEffect::GetFactoryPresets() const
 {
     RegistryPaths names;
+    std::map<wxString, size_t> nameCounts;
+    for (const auto& preset : FactoryPresets) {
+        names.push_back(preset.name.Translation());
+        ++nameCounts[names.back()];
+    }
 
-    for (size_t i = 0; i < WXSIZEOF(FactoryPresets); i++) {
-        names.push_back(FactoryPresets[i].name.translated().toStdString());
+    // Qualify duplicate translations so both entries are distinguishable in the menu.
+    // The unqualified legacy name is intentionally not resolved to either entry.
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (nameCounts.at(names[i]) > 1) {
+            names[i] += wxT(" (") + ::au3::qtToWx(FactoryPresets[i].name.msgid()) + wxT(")");
+        }
     }
 
     return names;
