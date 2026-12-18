@@ -54,6 +54,7 @@ jobs:
   run:
     needs: discover
     runs-on: ubuntu-24.04
+    container: ${{ matrix.status != 'DISABLED' && 'ghcr.io/audacity/ci-testflow:latest' || '' }}
     permissions:
       actions: read # to list the artifacts of another run when reusing one
       contents: read
@@ -78,21 +79,10 @@ jobs:
         persist-credentials: false
         sparse-checkout: buildscripts/ci/tools
 
-    - name: Setup environment
+    - name: Configure the recording device
       if: matrix.status != 'DISABLED'
-      # A virtual display, plus the libraries the AppImage excludelist leaves to the host
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-          xvfb openbox dbus-x11 \
-          libgl1 libglx0 libopengl0 libegl1 \
-          libx11-6 libx11-xcb1 libxcb1 \
-          libfontconfig1 libfreetype6 libexpat1 \
-          libasound2t64
-        # The runner has no sound card. PortAudio ignores ALSA's predefined "null" device, but not an alias of it.
-        # With no recording device in its (fresh) settings, the app falls back to PortAudio's default input,
-        # which is then this one, the only device ALSA can open.
-        echo 'pcm.test_null { type null }' >> ~/.asoundrc
+      # PortAudio can use an alias of the ALSA null device on a runner without a sound card.
+      run: echo 'pcm.test_null { type null }' >> ~/.asoundrc
 
     - name: Download AppImage artifact
       if: matrix.status != 'DISABLED'

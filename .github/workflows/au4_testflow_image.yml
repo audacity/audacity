@@ -1,0 +1,40 @@
+name: '[AU4] Build: Testflow image'
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - buildscripts/ci/linux/testflow/Dockerfile
+  schedule:
+    - cron: '17 4 * * 1'
+
+concurrency: au4-testflow-image
+
+jobs:
+  build:
+    if: github.repository == 'audacity/audacity' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+    - name: Clone repository
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+        sparse-checkout: buildscripts/ci/linux/testflow
+
+    - name: Sign in to GitHub Container Registry
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+    - name: Build and publish the Testflow image
+      run: |
+        image=ghcr.io/audacity/ci-testflow
+        version="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+        docker buildx build --pull --push \
+          --tag "$image:$version" --tag "$image:latest" \
+          buildscripts/ci/linux/testflow
+        echo "Published \`$image:$version\` as \`latest\`." >> "$GITHUB_STEP_SUMMARY"
