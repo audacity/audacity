@@ -19,12 +19,15 @@
 #include <QTimer>
 
 #include <chrono>
+#include <memory>
 #include <optional>
 
 struct TransportSequences;
 class PlayRegion;
 
 namespace au::playback {
+class PlaybackMapper;
+
 class Au3Player : public IPlayer, public muse::async::Asyncable, public muse::Contextable
 {
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
@@ -39,7 +42,8 @@ public:
     bool isBusy() const override;
 
     void play(std::optional<muse::secs_t> startTime = std::nullopt) override;
-    void playRange(const PlaybackRegion& range) override;
+    void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) override;
+    void setPlayedSelection(const PlaybackRegion& selection) override;
     void seek(const muse::secs_t newPosition, bool applyIfPlaying = false) override;
     void rewind() override;
     void stop() override;
@@ -50,8 +54,6 @@ public:
     PlaybackStatus playbackStatus() const override;
     muse::async::Channel<PlaybackStatus> playbackStatusChanged() const override;
     muse::ValNt<bool> reachedEnd() const override;
-
-    bool isPlayingWithDefaultPolicy() const override;
 
     PlaybackRegion playbackRegion() const override;
     void setPlaybackRegion(const PlaybackRegion& region) override;
@@ -83,6 +85,7 @@ private:
 
     TransportSequences makeTransportTracks(au3::Au3TrackList& trackList, bool selectedOnly);
 
+    void doPlay(std::optional<muse::secs_t> startTime, const std::optional<PlaybackRegion>& selection);
     muse::Ret doPlayTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options = {});
 
     void updateStreamState();
@@ -102,7 +105,7 @@ private:
         const unsigned long long consumedSamples;
     };
 
-    //! Tells the stream's mapper of play region changes
+    std::weak_ptr<PlaybackMapper> m_playbackMapper;
     Observer::Subscription m_playRegionSubscription;
 
     std::optional<TargetPoint> m_currentTarget;

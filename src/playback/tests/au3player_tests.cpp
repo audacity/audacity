@@ -233,15 +233,13 @@ TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_GivesTheEngineAMapperThatLoopsI
     EXPECT_EQ(mapper->deviceToProjectPeriod({ toLoopEnd }).sample, frames(loopStart));
 }
 
-TEST_F(Au3PlayerTests, PlayRegionExtendedWhilePlaying_MovesWhereTheEngineStops)
+TEST_F(Au3PlayerTests, PlayedSelectionExtendedWhilePlaying_MovesWhereTheEngineStops)
 {
-    constexpr double playRegionStart = 0.1;
-    constexpr double playRegionEnd = 0.2;
-    constexpr double newPlayRegionEnd = 0.4;
+    constexpr double selectionStart = 0.1;
+    constexpr double selectionEnd = 0.2;
+    constexpr double newSelectionEnd = 0.4;
 
-    //! [GIVEN] Playing the inactive play region, as when playing a selection
-    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-    playRegion.SetTimes(playRegionStart, playRegionEnd);
+    //! [GIVEN] Playing a selection
     std::shared_ptr<audio::IPlaybackMapper> mapper;
     EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
     .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
@@ -251,18 +249,18 @@ TEST_F(Au3PlayerTests, PlayRegionExtendedWhilePlaying_MovesWhereTheEngineStops)
         mapper->seek(options.streamStartTime.value());
         return 1;
     });
-    m_player->play();
+    m_player->playSelection({ muse::secs_t(selectionStart), muse::secs_t(selectionEnd) });
     ASSERT_TRUE(mapper);
 
-    //! [WHEN] The play region is extended
-    static_assert(newPlayRegionEnd > playRegionEnd);
-    playRegion.SetTimes(playRegionStart, newPlayRegionEnd);
+    //! [WHEN] The selection is extended
+    static_assert(newSelectionEnd > selectionEnd);
+    m_player->setPlayedSelection({ muse::secs_t(selectionStart), muse::secs_t(newSelectionEnd) });
     mapper->advanceDeviceClock(0); // As on the engine's next callback
 
     //! [THEN] The engine plays on to there
     const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
     EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }),
-              (audio::ProjectPeriod { frames(playRegionStart), frames(newPlayRegionEnd) - frames(playRegionStart),
+              (audio::ProjectPeriod { frames(selectionStart), frames(newSelectionEnd) - frames(selectionStart),
                                       true /*endsPlayback*/ }));
 }
 
@@ -334,31 +332,31 @@ TEST_F(Au3PlayerTests, Play_WithPlayRegionPastTheTrackEnd_RunsToTheRegionEnd)
 }
 
 /**
- * @brief playRange streams the exact range once, ignoring an active loop region
- * @details The mechanism behind "Play the selected time range" with looping enabled
- *          (issue #9393): a non-default policy stream bounded by the range itself
+ * @brief playSelection plays the selection once, even with an active loop region (issue #9393)
  */
-TEST_F(Au3PlayerTests, PlayRange_WithActiveLoopRegion_CoversExactRangeOnce)
+TEST_F(Au3PlayerTests, PlaySelection_WithActiveLoopRegion_GivesTheEngineAMapperThatPlaysTheSelectionOnce)
 {
     //! [GIVEN] An active loop region elsewhere in the track
     setLoopRegion(0.3, 0.4);
 
-    //! [THEN] The transport covers exactly the requested range with a non-default
-    //! (one-shot) policy — the loop region does not leak into the bounds
-    EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(0.1, TIME_TOLERANCE),
-                                               DoubleNear(0.2, TIME_TOLERANCE),
-                                               DoubleNear(0.2, TIME_TOLERANCE),
-                                               _,
-                                               testing::Field(&audio::IAudioEngine::StartTransportOptions::isDefaultPolicy,
-                                                              false)))
-    .WillOnce(Return(1));
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->seek(options.streamStartTime.value());
+        return 1;
+    });
 
-    //! [WHEN] Play the range 0.1-0.2 secs
-    m_player->playRange({ muse::secs_t(0.1), muse::secs_t(0.2) });
+    //! [WHEN] Play the selection 0.1-0.2 secs
+    m_player->playSelection({ muse::secs_t(0.1), muse::secs_t(0.2) });
 
-    //! [THEN] The player is running
+    //! [THEN] The player is running, and the engine plays the selection, then ends
     EXPECT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
+    ASSERT_TRUE(mapper);
+    const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ 0, 1000000 }), (audio::ProjectPeriod { frames(0.1), frames(0.2) - frames(0.1), true }));
 }
 
 /**

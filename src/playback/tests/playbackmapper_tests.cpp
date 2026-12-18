@@ -213,6 +213,47 @@ TEST_F(PlaybackMapperTests, SeekPastTheSelectionEndPlaysToThePlayableEnd)
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
 }
 
+TEST_F(PlaybackMapperTests, SeekPastTheSelectionEndIntoTheLoopLoops)
+{
+    constexpr Loop loop { 3, 5 };
+    constexpr int64_t seekTime = 4;
+
+    //! [GIVEN] A selection being played, and a loop right of it
+    player.setPlayableEnd(10);
+    player.setSelection(Selection { 0, 1 });
+    player.setLoop(loop);
+
+    //! [WHEN] Playback is seeked into the loop
+    seek(seekTime);
+
+    //! [THEN] It plays to the loop end, then from the loop start
+    EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, loop.endTime, !endsPlayback));
+    EXPECT_EQ(engine.deviceToProjectPeriod({ 1 }), projectPeriod(loop.startTime, loop.endTime, !endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, LoopEditedAfterTheLoopWrappedBackIntoTheEscapedSelectionKeepsLooping)
+{
+    constexpr int64_t played = 5;
+
+    //! [GIVEN] A selection being played, seeked past into a loop that wraps back into the selection range
+    player.setPlayableEnd(20);
+    player.setSelection(Selection { 0, 5 });
+    player.setLoop(Loop { 0, 10 });
+    seek(0);
+    seek(6);
+    engine.advanceDeviceClock(played);
+    ASSERT_EQ(engine.deviceToProjectPeriod({ played }).sample, 1);
+
+    //! [WHEN] The loop end is moved
+    constexpr Loop extended { 0, 11 };
+    player.setLoop(extended);
+    engineTakesChanges();
+
+    //! [THEN] It keeps looping, within the new loop
+    EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(1, extended.endTime, !endsPlayback));
+    EXPECT_FALSE(player.endsAtTheSelectionEnd());
+}
+
 TEST_F(PlaybackMapperTests, SeekBackIntoTheSelectionMakesItBoundPlaybackAgain)
 {
     constexpr Selection selection { 0, 2 };
@@ -228,6 +269,61 @@ TEST_F(PlaybackMapperTests, SeekBackIntoTheSelectionMakesItBoundPlaybackAgain)
 
     //! [THEN] It stops at the selection end again
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, selection.endTime, endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, SeekedPastTheSelectionPlaybackKeepsGoingOnAnotherChange)
+{
+    constexpr int64_t playableEnd = 5;
+    constexpr int64_t seekTime = 2;
+
+    //! [GIVEN] Playback seeked past the end of the selection being played
+    player.setPlayableEnd(playableEnd);
+    player.setSelection(Selection { 0, 1 });
+    engine.seek(seekTime);
+
+    //! [WHEN] Something else changes, such as the playable end
+    constexpr int64_t newPlayableEnd = 6;
+    player.setPlayableEnd(newPlayableEnd);
+    engineTakesChanges();
+
+    //! [THEN] It still plays to the playable end
+    EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, newPlayableEnd, endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, SelectionEndMovedBehindPlaybackEndsIt)
+{
+    constexpr int64_t played = 3;
+
+    //! [GIVEN] A selection being played, 3 s in
+    player.setPlayableEnd(5);
+    player.setSelection(Selection { 0, 4 });
+    engine.seek(0);
+    engine.advanceDeviceClock(played);
+
+    //! [WHEN] Its end is moved behind the playback
+    player.setSelection(Selection { 0, 2 });
+    engineTakesChanges();
+
+    //! [THEN] Playback has ended: only a seek lets it run past the selection end
+    EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(2, 2, endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, SelectionEndMovedPastPlaybackSeekedPastItBoundsPlaybackAgain)
+{
+    constexpr int64_t seekTime = 2;
+    constexpr Selection extended { 0, 4 };
+
+    //! [GIVEN] Playback seeked past the end of the selection being played
+    player.setPlayableEnd(5);
+    player.setSelection(Selection { 0, 1 });
+    engine.seek(seekTime);
+
+    //! [WHEN] The selection end is moved past the playback
+    player.setSelection(extended);
+    engineTakesChanges();
+
+    //! [THEN] Playback stops at the new selection end
+    EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, extended.endTime, endsPlayback));
 }
 
 TEST_F(PlaybackMapperTests, LoopWrapsAtItsEnd)

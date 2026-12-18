@@ -91,22 +91,6 @@ public:
         ON_CALL(*m_player, playbackPositionChanged())
         .WillByDefault(Return(m_playbackPositionChanged));
 
-        //! NOTE: report the running playback's policy as Au3Player does: play() starts it with the
-        //! default policy, playRange() as a one-shot range. A stream that a test merely reports
-        //! running, without starting it, is a default-policy one
-        ON_CALL(*m_player, isPlayingWithDefaultPolicy())
-        .WillByDefault(Return(true));
-        ON_CALL(*m_player, play(_))
-        .WillByDefault([this](std::optional<secs_t>) {
-            ON_CALL(*m_player, isPlayingWithDefaultPolicy())
-            .WillByDefault(Return(true));
-        });
-        ON_CALL(*m_player, playRange(_))
-        .WillByDefault([this](const PlaybackRegion&) {
-            ON_CALL(*m_player, isPlayingWithDefaultPolicy())
-            .WillByDefault(Return(false));
-        });
-
         EXPECT_CALL(*m_playback, player(_))
         .WillOnce(Return(m_player));
 
@@ -1464,13 +1448,12 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_PastTheSelectionEnd_S
 }
 
 /**
- * @brief SPEC (PR #12755): a seek past a played selection while a loop region is active restarts from there
- * @details With a loop region active the selection plays as a one-shot range the engine
- *          cannot extend, so the player is restarted from the seek time
+ * @brief SPEC (PR #12755): a seek past a played selection while a loop region is active seeks the playback
+ * @details The player plays on from the seek time to the playable end
  */
-TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheSelectionEnd_RestartsFromThere)
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheSelectionEnd_SeeksThePlayback)
 {
-    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    //! [GIVEN] The selection {10, 20} is being played, with an active loop region {40, 60}
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Stopped));
     setActiveLoopRegion(40.0, 60.0);
@@ -1479,13 +1462,11 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTh
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Running));
 
-    //! [THEN] The range playback is stopped and the player restarted from the seek time
+    //! [THEN] The playback is seeked, not restarted
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
+    .Times(1);
     EXPECT_CALL(*m_player, stop())
-    .Times(1);
-    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
-    .Times(1);
+    .Times(0);
 
     //! [WHEN] Seek past the selection end, continuing playback
     seek(30.0, true);
@@ -1600,8 +1581,8 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_PastTheSelectionEnd_W
 
 /**
  * @brief SPEC (PR #12755): a seek inside a played selection while paused restarts bounded by the selection
- * @details A paused stream is torn down by a seek (as elsewhere). The selection stays the play
- *          region, so playback restarts from the seek time and stops at the selection end
+ * @details A paused stream is torn down by a seek (as elsewhere). The selection is played again
+ *          from the seek time, so playback stops at its end
  */
 TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_InsideTheSelection_RestartsBoundedByTheSelection)
 {
@@ -1610,15 +1591,13 @@ TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_InsideTheS
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Paused));
 
-    //! [THEN] The paused stream is stopped, the playhead moved, and playback restarts from the
-    //! seek time with the selection as the play region
+    //! [THEN] The paused stream is stopped, the playhead moved, and the selection played again
+    //! from the seek time
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
     .Times(1);
-    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(15.0)))
+    EXPECT_CALL(*m_player, playSelection(PlaybackRegion { secs_t(10.0), secs_t(20.0) }, std::optional<muse::secs_t>(15.0)))
     .Times(1);
 
     //! [WHEN] Seek inside the selection, triggering play
@@ -1627,7 +1606,7 @@ TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_InsideTheS
 
 /**
  * @brief SPEC (PR #12755): a seek past a played selection while paused restarts from there, to the playable end
- * @details The selection stays the play region (a later seek back inside is bounded by it
+ * @details The selection is still the one played (a later seek back inside is bounded by it
  *          again); started past its end, the player runs to the playable end
  */
 TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_PastTheSelectionEnd_RestartsFromThere)
@@ -1637,15 +1616,13 @@ TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_PastTheSel
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Paused));
 
-    //! [THEN] The paused stream is stopped, the playhead moved, and playback restarts from the
-    //! seek time with the selection as the play region
+    //! [THEN] The paused stream is stopped, the playhead moved, and the selection played again
+    //! from the seek time
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
     .Times(1);
-    EXPECT_CALL(*m_player, setPlaybackRegion(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    EXPECT_CALL(*m_player, playSelection(PlaybackRegion { secs_t(10.0), secs_t(20.0) }, std::optional<muse::secs_t>(30.0)))
     .Times(1);
 
     //! [WHEN] Seek past the selection end, triggering play
@@ -1653,25 +1630,21 @@ TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_PastTheSel
 }
 
 /**
- * @brief SPEC (PR #12755): a seek inside a played selection while a loop region is active restarts the rest of the selection
- * @details With a loop region active the selection plays as a one-shot range the engine cannot
- *          reposition, so the player is restarted with the range from the seek time to the
- *          selection end. Before, it restarted a loop-aware playback that ignored the selection
+ * @brief SPEC (PR #12755): a seek inside a played selection while a loop region is active seeks the playback
+ * @details The player keeps playing the selection, which wins over the loop region, from the seek time
  */
-TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_InsideTheSelection_RestartsTheRestOfTheSelection)
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_InsideTheSelection_SeeksThePlayback)
 {
-    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    //! [GIVEN] The selection {10, 20} is being played, with an active loop region {40, 60}
     setActiveLoopRegion(40.0, 60.0);
     startPlayingSelection(10.0, 20.0);
 
-    //! [THEN] The range playback is stopped and the rest of the selection played from the seek time
+    //! [THEN] The playback is seeked, not restarted
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), true))
+    .Times(1);
     EXPECT_CALL(*m_player, stop())
-    .Times(1);
-    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
-    .Times(1);
-    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(_))
+    .Times(0);
+    EXPECT_CALL(*m_player, playSelection(_, _))
     .Times(0);
 
     //! [WHEN] Seek inside the selection, continuing playback
@@ -1680,31 +1653,23 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_Inside
 
 /**
  * @brief SPEC (PR #12755): seeked past a played selection and back inside, with a loop region active, the selection bounds playback again
- * @details The selection bounds its playback until it stops, however many seeks in between:
- *          past the end playback restarts free (loop-aware); back inside it restarts the rest
- *          of the selection
+ * @details The selection bounds its playback until it stops, however many seeks in between: the
+ *          player decides where playback ends, so both seeks just seek it
  */
-TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheEndThenBackInside_RestartsTheRestOfTheSelection)
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTheEndThenBackInside_SeeksThePlayback)
 {
-    //! [GIVEN] The selection {10, 20} is being played as a range, with an active loop region {40, 60}
+    //! [GIVEN] The selection {10, 20} is being played, with an active loop region {40, 60}
     setActiveLoopRegion(40.0, 60.0);
     startPlayingSelection(10.0, 20.0);
 
-    //! [THEN] Both seeks restart the player, each stop before its restart: free from 30, then the
-    //! rest of the selection from 15
+    //! [THEN] Both seeks seek the playback, which is not restarted
     testing::InSequence inSequence;
-    EXPECT_CALL(*m_player, stop())
+    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
     .Times(1);
-    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
+    EXPECT_CALL(*m_player, seek(secs_t(15.0), true))
     .Times(1);
     EXPECT_CALL(*m_player, stop())
-    .Times(1);
-    EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
-    .Times(1);
-    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
-    .Times(1);
+    .Times(0);
 
     //! [WHEN] Seek past the selection end, then back inside the selection
     seek(30.0, true);
@@ -1716,18 +1681,18 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_WithActiveLoop_PastTh
  */
 TEST_F(PlaybackControllerTests, Seek_WhenPaused_WhilePlayingSelection_WithActiveLoop_InsideTheSelection_RestartsTheRestOfTheSelection)
 {
-    //! [GIVEN] The selection {10, 20} was being played as a range, with an active loop region {40, 60}, and is paused
+    //! [GIVEN] The selection {10, 20} was being played, with an active loop region {40, 60}, and is paused
     setActiveLoopRegion(40.0, 60.0);
     startPlayingSelection(10.0, 20.0);
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Paused));
 
-    //! [THEN] The paused range playback is stopped and the rest of the selection played from the seek time
+    //! [THEN] The paused playback is stopped and the selection played again from the seek time
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(15.0), false))
     .Times(1);
-    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(15.0), secs_t(20.0) }))
+    EXPECT_CALL(*m_player, playSelection(PlaybackRegion { secs_t(10.0), secs_t(20.0) }, std::optional<muse::secs_t>(15.0)))
     .Times(1);
     EXPECT_CALL(*m_player, play(_))
     .Times(0);
@@ -2824,20 +2789,17 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingASelection_KeepsTheSel
 }
 
 /**
- * @brief A seek past a selection whose playback started with looping on restarts from there, even once looping is off
- * @details With looping on, the selection plays as a one-shot range (Au3Player::playRange), whose
- *          stream cannot run past the selection end: its policy (au3's PlaybackPolicy) clamps a seek
- *          to the range and ends there.
- *          Turning looping off does not replace that stream, so a seek past the selection must
- *          restart playback from the seek time, as while looping is on, not seek in-stream.
+ * @brief A seek past a selection whose playback started with looping on seeks the playback, even once looping is off
+ * @details The player plays the selection the same way whether looping is on or off, so turning
+ *          looping off needs no restart for a seek to apply.
  *          Review comment on PR #12755: discussion_r4910550174
  */
-TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_StartedWithActiveLoop_ThenLoopTurnedOff_PastTheSelectionEnd_RestartsFromThere)
+TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_StartedWithActiveLoop_ThenLoopTurnedOff_PastTheSelectionEnd_SeeksThePlayback)
 {
-    //! [GIVEN] The selection {10, 20} is being played as a one-shot range, with the active loop region {40, 60}
+    //! [GIVEN] The selection {10, 20} is being played, with the active loop region {40, 60}
     letTheLoopRegionReportItsState();
     setActiveLoopRegion(40.0, 60.0);
-    EXPECT_CALL(*m_player, playRange(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    EXPECT_CALL(*m_player, playSelection(PlaybackRegion { secs_t(10.0), secs_t(20.0) }, std::optional<muse::secs_t>()))
     .Times(1);
     startPlayingSelection(10.0, 20.0);
 
@@ -2845,17 +2807,11 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_StartedWithActiveLoop
     toggleLoop();
     ASSERT_FALSE(m_player->isLoopRegionActive());
 
-    //! [THEN] The one-shot stream is not seeked in-stream: it would land on the selection end and stop
+    //! [THEN] The playback is seeked, not restarted
     EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
-    .Times(0);
-
-    //! [THEN] Playback is restarted from the seek time
+    .Times(1);
     EXPECT_CALL(*m_player, stop())
-    .Times(1);
-    EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
-    .Times(1);
-    EXPECT_CALL(*m_player, play(std::optional<muse::secs_t>(30.0)))
-    .Times(1);
+    .Times(0);
 
     //! [WHEN] Seek past the selection end, continuing playback
     seek(30.0, true);
@@ -3146,7 +3102,7 @@ TEST_F(PlaybackControllerTests, PlaySelection_EntirelyPastThePlayableEnd_PlaysIt
     //! [THEN] The playback region is the selection and the player starts playing
     EXPECT_CALL(*m_player, setPlaybackRegion(selectionRegion))
     .Times(1);
-    EXPECT_CALL(*m_player, play(_))
+    EXPECT_CALL(*m_player, playSelection(_, std::optional<muse::secs_t>()))
     .Times(1);
 
     //! [WHEN] Play selection
@@ -3201,7 +3157,7 @@ TEST_F(PlaybackControllerTests, PlaySelection_WithSelection)
     .Times(1);
 
     //! [THEN] Player should start playing
-    EXPECT_CALL(*m_player, play(_))
+    EXPECT_CALL(*m_player, playSelection(_, std::optional<muse::secs_t>()))
     .Times(1);
 
     //! [WHEN] Play selection
@@ -3212,11 +3168,9 @@ TEST_F(PlaybackControllerTests, PlaySelection_WithSelection)
 }
 
 /**
- * @brief Play selection with an active loop region plays the selection, not the loop
- * @details The play region cannot be updated while a loop region is active, so the
- *          selection must be played as an explicit range (issue #9393)
+ * @brief Play selection with an active loop region plays the selection, not the loop (issue #9393)
  */
-TEST_F(PlaybackControllerTests, PlaySelection_WithActiveLoop_PlaysSelectionRange)
+TEST_F(PlaybackControllerTests, PlaySelection_WithActiveLoop_PlaysTheSelection)
 {
     //! [GIVEN] Playback is stopped
     ON_CALL(*m_player, playbackStatus())
@@ -3235,8 +3189,8 @@ TEST_F(PlaybackControllerTests, PlaySelection_WithActiveLoop_PlaysSelectionRange
     ON_CALL(*m_selectionController, dataSelectedEndTime())
     .WillByDefault(Return(selectionRegion.end));
 
-    //! [THEN] The selection is played as an explicit range, not via the play region
-    EXPECT_CALL(*m_player, playRange(selectionRegion))
+    //! [THEN] The selection is played
+    EXPECT_CALL(*m_player, playSelection(selectionRegion, std::optional<muse::secs_t>()))
     .Times(1);
     EXPECT_CALL(*m_player, play(_))
     .Times(0);
@@ -3246,9 +3200,7 @@ TEST_F(PlaybackControllerTests, PlaySelection_WithActiveLoop_PlaysSelectionRange
 }
 
 /**
- * @brief Play selection while playing with an active loop restarts with the selection range
- * @details Active playback is stopped first, then the selection is played as an
- *          explicit range because the loop region blocks play region updates
+ * @brief Play selection while playing with an active loop restarts with the selection
  */
 TEST_F(PlaybackControllerTests, PlaySelection_WhilePlaying_WithActiveLoop_Restarts)
 {
@@ -3269,10 +3221,10 @@ TEST_F(PlaybackControllerTests, PlaySelection_WhilePlaying_WithActiveLoop_Restar
     ON_CALL(*m_selectionController, dataSelectedEndTime())
     .WillByDefault(Return(selectionRegion.end));
 
-    //! [THEN] Player is stopped, then the selection is played as an explicit range
+    //! [THEN] Player is stopped, then the selection is played
     EXPECT_CALL(*m_player, stop())
     .Times(1);
-    EXPECT_CALL(*m_player, playRange(selectionRegion))
+    EXPECT_CALL(*m_player, playSelection(selectionRegion, std::optional<muse::secs_t>()))
     .Times(1);
     EXPECT_CALL(*m_player, play(_))
     .Times(0);
@@ -3378,7 +3330,7 @@ TEST_F(PlaybackControllerTests, PlaySelection_WhilePlaying_Restarts)
     //! [THEN] Player is stopped, then restarted
     EXPECT_CALL(*m_player, stop())
     .Times(1);
-    EXPECT_CALL(*m_player, play(_))
+    EXPECT_CALL(*m_player, playSelection(_, std::optional<muse::secs_t>()))
     .Times(1);
 
     //! [WHEN] Play selection
