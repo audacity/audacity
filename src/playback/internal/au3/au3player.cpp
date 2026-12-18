@@ -98,14 +98,12 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
 
     Au3Project& project = projectRef();
 
-    const bool newDefault = true; //(mode == PlayMode::loopedPlay);
-    bool backwards = false;
+    const auto& tracks = Au3TrackList::Get(project);
+    if (tracks.Any<const PlayableTrack>().empty()) {
+        return;
+    }
 
-    auto& tracks = Au3TrackList::Get(project);
-
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-
-    SelectedRegion selectedRegion(playRegion.GetStart(), playRegion.GetEnd());
+    const auto& playRegion = ViewInfo::Get(project).playRegion;
 
     if (!canStopTransport()) {
         if (audioEngine()->isCapturing()) {
@@ -115,102 +113,45 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
         audioEngine()->stopTransport();
     }
 
-    const std::optional<double> pStartTime = std::max(0.0, playRegion.GetStart());
-
-    const bool nonWaveToo = true;
-
-    double t0 = selectedRegion.t0();
-    double t1 = selectedRegion.t1();
-
-    if (backwards) {
-        std::swap(t0, t1);
-    }
-
     if (audioEngine()->isBusy()) {
         LOGW() << "Audio engine still busy after stopping other stream";
         return;
     }
 
-    const bool cutpreview = false;//mode == PlayMode::cutPreviewPlay;
-    if (cutpreview && t0 == t1) {
-        return /*-1*/; /* msmeyer: makes no sense */
-    }
-
-    // mLastPlayMode = mode;
-
-    bool hasaudio;
-    if (nonWaveToo) {
-        hasaudio = !tracks.Any<PlayableTrack>().empty();
-    } else {
-        hasaudio = !tracks.Any<Au3WaveTrack>().empty();
-    }
-
-    double latestEnd = playableEndTime();
-
-    if (!hasaudio) {
-        return /*-1*/;  // No need to continue without audio tracks
-    }
+    double t0 = playRegion.GetStart();
+    double t1 = playRegion.GetEnd();
+    double latestEnd = DomAccessor::playableEndTime(projectRef());
 
     if (t1 == t0) {
         // move t0 to valid range
         t0 = std::clamp(t0, tracks.GetStartTime(), latestEnd);
         t1 = latestEnd;
     } else {
-        // maybe t1 < t0, with backwards scrubbing for instance
-        if (backwards) {
-            std::swap(t0, t1);
-        }
-
         // A play region reaching past the playable end (a played selection) is played to its end
         latestEnd = std::max(latestEnd, t1);
         t0 = std::max(0.0, std::min(t0, latestEnd));
         t1 = std::max(0.0, std::min(t1, latestEnd));
-
-        if (backwards) {
-            std::swap(t0, t1);
-        }
     }
 
-    muse::Ret ret;
+    if (muse::is_equal(t1, t0)) {
+        return;
+    }
+
+    // Starting at/past the region end extends to the project end.
+    const double streamStartTime = startTime.value_or(t0);
+    if (streamStartTime >= t1) {
+        t1 = latestEnd;
+    }
+
     PlayTracksOptions opts;
-    if (!muse::is_equal(t1, t0)) {
-        if (cutpreview) {
-            const double tless = std::min(t0, t1);
-            const double tgreater = std::max(t0, t1);
-            double beforeLen, afterLen;
-            gPrefs->Read(wxT("/AudioIO/CutPreviewBeforeLen"), &beforeLen, 2.0);
-            gPrefs->Read(wxT("/AudioIO/CutPreviewAfterLen"), &afterLen, 1.0);
-            double tcp0 = tless - beforeLen;
-            double tcp1 = tgreater + afterLen;
-            if (backwards) {
-                std::swap(tcp0, tcp1);
-            }
+    if (startTime.has_value()) {
+        opts.streamStartTime = startTime->to_double();
+    }
+    opts.mixerEndTime = latestEnd;
 
-            ret = doPlayTracks(Au3TrackList::Get(project), tcp0, tcp1, opts);
-        } else {
-            if (startTime.has_value()) {
-                opts.streamStartTime = startTime->to_double();
-            }
-            double mixerEndTime = t1;
-            if (newDefault) {
-                mixerEndTime = latestEnd;
-                // Starting at/past the region end extends to the project end.
-                const std::optional<double> streamStartTime = opts.streamStartTime.has_value() ? opts.streamStartTime : pStartTime;
-                if (streamStartTime && *streamStartTime >= t1) {
-                    t1 = latestEnd;
-                }
-            }
-            opts.mixerEndTime = mixerEndTime;
-            ret = doPlayTracks(TrackList::Get(project), t0, t1, opts);
-        }
-
-        //! NOTE: only flip to Running when a stream was actually started.
-        //! Doing it unconditionally (as before) left the UI in a "playing"
-        //! state when t1 == t0 short-circuits doPlayTracks, with no audible
-        //! playback and no playhead movement.
-        if (ret) {
-            m_playbackStatus.set(PlaybackStatus::Running);
-        }
+    const muse::Ret ret = doPlayTracks(TrackList::Get(project), t0, t1, std::move(opts));
+    if (ret) {
+        m_playbackStatus.set(PlaybackStatus::Running);
     }
 }
 
