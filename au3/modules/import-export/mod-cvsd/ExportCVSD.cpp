@@ -17,7 +17,7 @@ public:
     int GetOptionsCount() const override;
     bool GetOption(int, ExportOption& option) const override;
     bool GetValue(ExportOptionID, ExportValue& value) const override;
-    bool SetValue(ExportOptionID, const ExpoMortValue& value) override;
+    bool SetValue(ExportOptionID, const ExportValue& value) override;
 
     SampleRateList GetSampleRateList() const override;
 
@@ -260,6 +260,9 @@ ExportResult ExportCVSDProcessor::Process(ExportProcessorDelegate& delegate)
             if (!EncodeData.empty()) {
                 context.mfile->Write(EncodeData.data(), EncodeData.size());
             }
+
+            exportResult = ExportPluginHelpers::UpdateProgress(
+                delegate, *context.mMixer, context.t0, context.t1);
         }
 
         // Emit the trailing partial byte, if the total sample count was not a multiple of 8
