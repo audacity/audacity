@@ -2,6 +2,62 @@
 
 #include <cstdlib>
 
+#include "CVSD.h"
+#include "au3-import-export/ExportPluginHelpers.h"
+#include "au3-files/FileIO.h"
+#include "au3-mixer/Mix.h"
+#include "au3-tags/Tags.h"
+
+class ExportOptionCVSDEditor final : public ExportOptionsEditor
+{
+public:
+    ExportOptionCVSDEditor() = default;
+
+    std::string GetName() const override;
+    int GetOptionsCount() const override;
+    bool GetOption(int, ExportOption& option) const override;
+    bool GetValue(ExportOptionID, ExportValue& value) const override;
+    bool SetValue(ExportOptionID, const ExpoMortValue& value) override;
+
+    SampleRateList GetSampleRateList() const override;
+
+    void Load(const audacity::BasicSettings& config) override;
+    void Store(audacity::BasicSettings& config) const override;
+
+private:
+    int mQualityUnscaled = 0;
+};
+
+class ExportCVSDProcessor final : public ExportProcessor
+{
+private:
+    T_CVSD_MAIN_STRUCT mEncoderParams {};
+    CVSD_BITPACKER mBitPacker {};
+    struct {
+        std::unique_ptr<FileIO> mfile;
+        std::unique_ptr<Mixer> mMixer;
+        TranslatableString status;
+        double t0;
+        double t1;
+        size_t max_block_len;
+        unsigned channels;
+    } context;
+public:
+    ExportCVSDProcessor() = default;
+
+    ~ExportCVSDProcessor() = default;
+
+    bool Initialize(AudacityProject& project,
+     const Parameters& parameters,
+     const wxFileNameWrapper& filename,
+     double t0, double t1, bool selectedOnly,
+     double sampleRate, unsigned channels,
+     MixerOptions::Downmix* mixerSpec,
+     const Tags* tags) override;
+
+    ExportResult Process(ExportProcessorDelegate& delegate) override;
+};
+
 void cvsd_encode(const int16_t *voice_frame, size_t len, T_CVSD_MAIN_STRUCT& params,
                  CVSD_BITPACKER& packer, std::vector<u_int8_t>& cvsd_out)
 {

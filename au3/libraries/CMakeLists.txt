@@ -17,8 +17,7 @@ before processing individual library subdirectories.
 # - The restrictions do NOT propagate to consumers (PRIVATE, not INTERFACE)
 # - Libraries can choose between wxBase (no GUI) or wxwidgets::wxwidgets (full GUI)
 if(NOT TARGET wxBase)
-    add_library(wxBase INTERFACE
-            ../modules/import-export/mod-cvsd/ImportCVSD.h)
+    add_library(wxBase INTERFACE)
     target_link_libraries(wxBase INTERFACE wxwidgets::wxwidgets)
 endif()
 

@@ -2,23 +2,52 @@
 
 #include <cstdlib>
 
-#include <MacTypes.h>
 #include <wx/log.h>
-#include <wx/setup.h>
 #include <wx/ffile.h>
-#include <_deps/wavpack/include/wavpack/wavpack.h>
 
 #include "au3-import-export/ImportPlugin.h"
+#include "au3-import-export/Import.h"
 #include "au3-import-export/ImportProgressListener.h"
 #include "CVSD.h"
 #include "au3-import-export/ImportUtils.h"
+#include "au3-tags/Tags.h"
 #include "au3-wave-track/WaveTrack.h"
-#include "io/path.h"
+
+class CVSDImportFileHandle final : public ImportFileHandleEx
+{
+public:
+    CVSDImportFileHandle(const FilePath& filename);
+    ~CVSDImportFileHandle();
+
+    TranslatableString GetFileDescription() override;
+    double GetDuration() const override;
+    int GetRequiredTrackCount() const override;
+    ByteCount GetFileUncompressedBytes() override;
+    void Import(
+        ImportProgressListener& progressListener, WaveTrackFactory* trackFactory, TrackHolders& outTracks, Tags* tags,
+        std::optional<LibFileFormats::AcidizerTags>& outAcidTags) override;
+    wxInt32 GetStreamCount() override;
+    const TranslatableStrings& GetStreamInfo() override;
+    void SetStreamUsage(wxInt32 StreamID, bool Use) override;
+
+private:
+    TranslatableStrings mStreamInfo;
+    int mNumChannels;
+    uint32_t mSampleRate;
+    int mBitsPerSample;
+    int mBytesPerSample;
+    int64_t mNumSamples;
+    // Fixed-point decoder state. Zero-initialised once per file and carried across
+    // Import()'s block reads, so the integrator does not restart at every block boundary.
+    T_CVSD_MAIN_STRUCT mDecoderParams {};
+    sampleFormat mFormat;
+    std::unique_ptr<wxFFile> wxCVSDFile;
+};
 
 #define DESC XO("CVSD files")
 
 static const auto exts = {
-  wxT("CVSD"), wxT("CVSDM")
+  wxT("cvsd"), wxT("cvsdm")
 };
 
 void cvsd_decode(int16_t *voice_frame, const uint8_t *cvsd_in_pack, size_t len, T_CVSD_MAIN_STRUCT& params)
@@ -72,11 +101,6 @@ void cvsd_decode(int16_t *voice_frame, const uint8_t *cvsd_in_pack, size_t len, 
 CVSDImportPlugin::CVSDImportPlugin()
     :  ImportPlugin(FileExtensions(exts.begin(), exts.end()))
 {
-}
-
-FileExtensions CVSDImportPlugin::GetSupportedExtensions()
-{
-    return wxArrayString{"*.cvsd"};
 }
 
 TranslatableString CVSDImportPlugin::GetPluginFormatDescription()
