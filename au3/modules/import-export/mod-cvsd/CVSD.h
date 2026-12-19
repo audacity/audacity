@@ -1,6 +1,8 @@
 #ifndef AUDACITY_CVSD_H
 #define AUDACITY_CVSD_H
 
+#include <cstdint>
+
 #include "au3-math/SampleFormat.h"
 
 #define DELTA_MIN           (int32_t)(0.0001 * 32768)//(0.0002 * 32768)
@@ -27,7 +29,7 @@ typedef struct
 
 // Preserve bit packing for the :: Process function
 struct CVSD_BITPACKER {
-    u_int8_t partialByte = 0;
+    uint8_t partialByte = 0;
     int partialBits = 0;
 };
 

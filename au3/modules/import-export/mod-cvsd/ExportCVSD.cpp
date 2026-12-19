@@ -59,7 +59,7 @@ public:
 };
 
 void cvsd_encode(const int16_t *voice_frame, size_t len, T_CVSD_MAIN_STRUCT& params,
-                 CVSD_BITPACKER& packer, std::vector<u_int8_t>& cvsd_out)
+                 CVSD_BITPACKER& packer, std::vector<uint8_t>& cvsd_out)
 {
     int16_t current_bit;
     int32_t tmp1, tmp2;
@@ -107,7 +107,7 @@ void cvsd_encode(const int16_t *voice_frame, size_t len, T_CVSD_MAIN_STRUCT& par
 
 // Left-aligns any leftover bits into a final byte.
 // Only valid after the last block.
-void cvsd_encode_flush(CVSD_BITPACKER& packer, std::vector<u_int8_t>& cvsd_out)
+void cvsd_encode_flush(CVSD_BITPACKER& packer, std::vector<uint8_t>& cvsd_out)
 {
     if (packer.partialBits > 0) {
         packer.partialByte <<= (8 - packer.partialBits);
@@ -254,7 +254,7 @@ ExportResult ExportCVSDProcessor::Process(ExportProcessorDelegate& delegate)
                 LinearPCMBuffer.push_back(linearSample);
             }
 
-            std::vector<u_int8_t> EncodeData;
+            std::vector<uint8_t> EncodeData;
             EncodeData.reserve(pcmNumSamples / 8 + 1);
             cvsd_encode(LinearPCMBuffer.data(), pcmNumSamples, mEncoderParams, mBitPacker, EncodeData);
             if (!EncodeData.empty()) {
@@ -266,7 +266,7 @@ ExportResult ExportCVSDProcessor::Process(ExportProcessorDelegate& delegate)
         }
 
         // Emit the trailing partial byte, if the total sample count was not a multiple of 8
-        std::vector<u_int8_t> FinalByte;
+        std::vector<uint8_t> FinalByte;
         cvsd_encode_flush(mBitPacker, FinalByte);
         if (!FinalByte.empty()) {
             context.mfile->Write(FinalByte.data(), FinalByte.size());
