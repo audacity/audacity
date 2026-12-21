@@ -60,6 +60,8 @@ struct PlaybackMapping {
     //! In samples
     int64_t deviceToPlayheadOffsetSample = 0;
     bool looping = false;
+    //! Whether `end` is that of the selection, rather than the playable end
+    bool endsAtTheSelectionEnd = false;
     int64_t loopStartSample = 0;
     int64_t loopEndSample = 0;
     //! Where playback stops, if not looping
@@ -89,6 +91,10 @@ public:
     void seek(double time);
     //! Whether the engine has not applied the last requested seek yet
     bool isSeekPending() const;
+
+    //! Whether playback stops at the end of the selection, rather than at the playable end. Once the engine stopped
+    //! on its own, says where it stopped
+    bool endsAtTheSelectionEnd() const;
 
 private:
     // For the engines, through IPlaybackMapper only
