@@ -124,6 +124,7 @@ private:
 
     void stopAndSeekToLastSeekTime();
     void stopAndSeekToPlaybackPosition();
+    void playFrom(muse::secs_t position, const std::optional<PlaybackRegion>& selection);
 
     muse::Ret togglePlayPauseAction();
     muse::Ret togglePlayStopAction();
@@ -220,6 +221,7 @@ private:
     std::optional<PlayedSelection> m_playedSelection;
 
     std::optional<muse::secs_t> m_pausedResumePos;
+    std::optional<PlaybackRegion> m_pausedResumeSelection;
 
     muse::async::Channel<playback::TrackId> m_trackAdded;
     muse::async::Channel<playback::TrackId> m_trackRemoved;

@@ -130,19 +130,18 @@ public:
 };
 
 /**
- * @brief Play with an active loop region covers the loop region bounds
+ * @brief Play with an active loop region streams from the playback position to the playable end
+ * @details The mapper given to the engine loops the loop region
  */
-TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_CoversLoopRegionBounds)
+TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_StreamsFromThePlaybackPositionToThePlayableEnd)
 {
     //! [GIVEN] An active loop region inside the track
-    constexpr auto loopStart = 0.1;
-    constexpr auto loopEnd = 0.2;
-    setLoopRegion(loopStart, loopEnd);
+    setLoopRegion(0.1, 0.2);
 
-    //! [THEN] The transport covers the loop region; the mixer runs to the project end
+    //! [THEN] The transport runs from the playback position to the track end
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(loopStart, TIME_TOLERANCE),
-                                               DoubleNear(loopEnd, TIME_TOLERANCE),
+                                               DoubleNear(0.0, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _, _))
     .WillOnce(Return(1));
 
@@ -155,20 +154,17 @@ TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_CoversLoopRegionBounds)
 
 /**
  * @brief Play with an explicit start time forwards it as the stream start
- * @details With an active loop region the stream bounds are the loop region, but the
- *          playhead must start where the caller asked (issue #11074 mechanism)
+ * @details With an active loop region, the playhead must start where the caller asked (issue #11074 mechanism)
  */
 TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 {
     //! [GIVEN] An active loop region inside the track
-    constexpr auto loopStart = 0.1;
-    constexpr auto loopEnd = 0.2;
-    setLoopRegion(loopStart, loopEnd);
+    setLoopRegion(0.1, 0.2);
 
-    //! [THEN] The transport covers the loop region, but starts at the requested time
+    //! [THEN] The transport starts at the requested time
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(loopStart, TIME_TOLERANCE),
-                                               DoubleNear(loopEnd, TIME_TOLERANCE),
+                                               DoubleNear(0.05, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
                                                _, _,
                                                testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
                                                               testing::Optional(DoubleNear(0.05, TIME_TOLERANCE)))))
@@ -180,20 +176,15 @@ TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 
 /**
  * @brief Play with an explicit start time past the loop region end runs to the track end
- * @details The stream bounds are the loop region, but a start at or past its end extends
- *          the end to the playable end: the loop region is behind the playhead and playback
- *          runs on without looping (see DefaultPlaybackPolicyTests)
  */
 TEST_F(Au3PlayerTests, Play_WithExplicitStartTimePastTheLoopEnd_RunsToTheTrackEnd)
 {
     //! [GIVEN] An active loop region inside the track
-    constexpr auto loopStart = 0.1;
-    constexpr auto loopEnd = 0.2;
-    setLoopRegion(loopStart, loopEnd);
+    setLoopRegion(0.1, 0.2);
 
     //! [THEN] The transport starts at the requested time and runs to the track end
     EXPECT_CALL(*m_audioEngine, startTransport(_,
-                                               DoubleNear(loopStart, TIME_TOLERANCE),
+                                               DoubleNear(0.3, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _,
                                                testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
@@ -310,25 +301,21 @@ TEST_F(Au3PlayerTests, Play_WithInactiveLoopRegionPastTrackEnd_RunsToTheLoopEnd)
 }
 
 /**
- * @brief Play with a play region reaching past the track end streams to the region end
- * @details Play-selection sets the selection as the play region; the selection {0.3, 0.8}
- *          reaches past the track end (0.5) and there is no loop region. Both the stream end
- *          and the mixer end are the selection end, not the track end
+ * @brief A selection reaching past the track end is played to its end
+ * @details The selection {0.3, 0.8} reaches past the track end (0.5), and there is no loop region.
+ *          Both the stream end and the mixer end are the selection end, not the track end
  */
-TEST_F(Au3PlayerTests, Play_WithPlayRegionPastTheTrackEnd_RunsToTheRegionEnd)
+TEST_F(Au3PlayerTests, PlaySelection_PastTheTrackEnd_RunsToTheSelectionEnd)
 {
-    //! [GIVEN] The play region is the selection {0.3, 0.8}, reaching past the track end
-    m_player->setPlaybackRegion({ muse::secs_t(0.3), muse::secs_t(0.8) });
-
-    //! [THEN] The transport runs from the region start to the region end
+    //! [THEN] The transport runs from the selection start to its end
     EXPECT_CALL(*m_audioEngine, startTransport(_,
                                                DoubleNear(0.3, TIME_TOLERANCE),
                                                DoubleNear(0.8, TIME_TOLERANCE),
                                                DoubleNear(0.8, TIME_TOLERANCE), _, _))
     .WillOnce(Return(1));
 
-    //! [WHEN] Play
-    m_player->play();
+    //! [WHEN] The selection {0.3, 0.8} is played
+    m_player->playSelection({ muse::secs_t(0.3), muse::secs_t(0.8) });
 }
 
 /**
@@ -419,13 +406,11 @@ TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
 }
 
 /**
- * @brief A seek while stopped moves the play region onto the seek time
- * @details Pins the cursor semantics between streams: the next play() starts there and, the
- *          region being collapsed, runs to the playable end
+ * @brief A seek while stopped moves the playback position, where the next play() starts, and leaves the loop region alone
  */
-TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
+TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlaybackPositionOnly)
 {
-    //! [GIVEN] The inactive play region is the former selection {0.1, 0.3}, nothing plays
+    //! [GIVEN] An inactive loop region {0.1, 0.3}, nothing plays
     auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
     playRegion.SetStart(0.1);
     playRegion.SetEnd(0.3);
@@ -435,10 +420,10 @@ TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
     //! [WHEN] Seek
     m_player->seek(muse::secs_t(0.2), true);
 
-    //! [THEN] The play region is collapsed onto the seek time
-    EXPECT_NEAR(playRegion.GetStart(), 0.2, TIME_TOLERANCE);
-    EXPECT_NEAR(playRegion.GetEnd(), 0.2, TIME_TOLERANCE);
+    //! [THEN] The playback position moves, the loop region does not
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetEnd(), 0.3, TIME_TOLERANCE);
 }
 
 /**
