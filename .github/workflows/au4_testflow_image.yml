@@ -13,7 +13,7 @@ concurrency: au4-testflow-image
 
 jobs:
   build:
-    if: github.repository == 'audacity/audacity' && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -32,9 +32,10 @@ jobs:
 
     - name: Build and publish the Testflow image
       run: |
-        image=ghcr.io/audacity/ci-testflow
+        image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ci-testflow
         version="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
         docker buildx build --pull --push \
+          --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
           --tag "$image:$version" --tag "$image:latest" \
           buildscripts/ci/linux/testflow
         echo "Published \`$image:$version\` as \`latest\`." >> "$GITHUB_STEP_SUMMARY"
