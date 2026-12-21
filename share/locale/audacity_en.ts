@@ -556,11 +556,6 @@ This action will not delete any of your projects.</translation>
 <context>
     <name>appshell/about</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AlphaWelcomePopup.qml" line="14"/>
-        <source>Audacity 4</source>
-        <translation>Audacity 4</translation>
-    </message>
-    <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="273"/>
         <source>Unstable prerelease for %1</source>
         <translation>Unstable prerelease for %1</translation>
@@ -836,16 +831,6 @@ After recovery, save the projects to ensure changes are written to disk.</transl
         <translation>%1. %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="31"/>
-        <source>Playback</source>
-        <translation>Playback</translation>
-    </message>
-    <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="36"/>
-        <source>Watch video</source>
-        <translation>Watch video</translation>
-    </message>
-    <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="16"/>
         <source>Connect to your audio.com account</source>
         <translation>Connect to your audio.com account</translation>
@@ -941,28 +926,6 @@ After recovery, save the projects to ensure changes are written to disk.</transl
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
         <source>Create account link</source>
         <translation>Create account link</translation>
-    </message>
-    <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="31"/>
-        <source>Video tutorials</source>
-        <translation>Video tutorials</translation>
-    </message>
-    <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="32"/>
-        <source>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
-(Video tutorials require an internet connection)</source>
-        <translation>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
-(Video tutorials require an internet connection)</translation>
-    </message>
-    <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="12"/>
-        <source>Pre-alpha build</source>
-        <translation>Pre-alpha build</translation>
-    </message>
-    <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="13"/>
-        <source>Many features are currently unavailable, but our team is actively developing and implementing them for future releases.</source>
-        <translation>Many features are currently unavailable, but our team is actively developing and implementing them for future releases.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="91"/>
@@ -3079,101 +3042,101 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation>Sign in failed. Please return to Audacity and try again.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="696"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1171"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1438"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="695"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1170"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1437"/>
         <source>View on audio.com</source>
         <translation>View on audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="720"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1191"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1461"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="719"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1190"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1460"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
         <translation type="unfinished">Cancel upload</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="728"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1199"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1468"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="727"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1198"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1467"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
         <translation type="unfinished">Upload cancelled</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1400"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1399"/>
         <source>Track title</source>
         <translation>Track title</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1401"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1400"/>
         <source>Share audio</source>
         <translation>Share audio</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1402"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1401"/>
         <source>Share</source>
         <translation>Share</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1433"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1432"/>
         <source>Audio shared to audio.com</source>
         <translation>Audio shared to audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1453"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1452"/>
         <source>Sharing audio to audio.com…</source>
         <translation>Sharing audio to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1525"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1524"/>
         <source>Downloading audio from cloud…</source>
         <translation>Downloading audio from cloud…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1565"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1564"/>
         <source>The project must be saved before updating the audio preview</source>
         <translation>The project must be saved before updating the audio preview</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1566"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1565"/>
         <source>Save your changes to continue, or cancel the update.</source>
         <translation>Save your changes to continue, or cancel the update.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1570"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1569"/>
         <source>Unsaved changes</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1591"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1627"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1640"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1653"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1660"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1667"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1590"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1626"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1639"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1652"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1659"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1666"/>
         <source>Generate audio preview</source>
         <extracomment>Title of an error dialog shown when generating the audio preview fails</extracomment>
         <translation>Generate audio preview</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1621"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1620"/>
         <source>Audio preview is up to date</source>
         <translation>Audio preview is up to date</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1622"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1621"/>
         <source>The audio preview already matches the latest saved version of this project.</source>
         <translation>The audio preview already matches the latest saved version of this project.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1632"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1631"/>
         <source>Updating cloud audio preview…</source>
         <translation>Updating cloud audio preview…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1661"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1660"/>
         <source>Could not determine the local path of the downloaded project</source>
         <translation>Could not determine the local path of the downloaded project</translation>
     </message>
@@ -12938,7 +12901,6 @@ For tips on suitable drives, click the help button.</translation>
 <context>
     <name>global</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AlphaWelcomePopup.qml" line="146"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="299"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="116"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="167"/>
@@ -12947,7 +12909,6 @@ For tips on suitable drives, click the help button.</translation>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="385"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="122"/>
         <source>OK</source>
-        <extracomment>Label of a dialog button</extracomment>
         <translation>OK</translation>
     </message>
     <message>
@@ -12989,7 +12950,6 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="155"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="140"/>
         <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="176"/>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="115"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="321"/>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="120"/>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="101"/>
@@ -13003,7 +12963,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="508"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="530"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="646"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1067"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1066"/>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="245"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="135"/>
         <source>Cancel</source>
@@ -13033,10 +12993,9 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialog.qml" line="81"/>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="115"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="117"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="258"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="331"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="160"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1378"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1377"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="134"/>
         <source>Close</source>
         <extracomment>Label of a dialog button</extracomment>
@@ -13088,13 +13047,11 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Don’t show again</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/TitleListView.qml" line="124"/>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/ProjectGridItem.qml" line="297"/>
         <location filename="../../src/project/qml/Audacity/Project/ProjectsGridView.qml" line="233"/>
         <location filename="../../src/project/qml/Audacity/Project/ProjectsListView.qml" line="385"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/filteredflyoutmodel.cpp" line="130"/>
         <source>No results found</source>
-        <extracomment>Message shown when a search returns nothing</extracomment>
         <translation>No results found</translation>
     </message>
     <message>
@@ -13126,7 +13083,6 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Please check your internet connection or try again later.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="125"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="311"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="132"/>
         <source>Back</source>
@@ -13134,7 +13090,6 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="136"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="341"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="157"/>
         <source>Next</source>
@@ -13143,15 +13098,9 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="752"/>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="148"/>
         <source>Done</source>
         <extracomment>Label of the button that starts the export</extracomment>
         <translation>Done</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="104"/>
-        <source>Success!</source>
-        <translation>Success!</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="143"/>
@@ -13161,20 +13110,20 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="109"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="852"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="851"/>
         <source>All files</source>
         <translation>All files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="688"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1164"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1432"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="687"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1163"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1431"/>
         <source>Success</source>
         <translation>Success</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1437"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1459"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1436"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1458"/>
         <source>Dismiss</source>
         <translation>Dismiss</translation>
     </message>
@@ -19144,42 +19093,9 @@ It will not be loaded.</translation>
 <context>
     <name>project</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="68"/>
-        <source>Title</source>
-        <translation>Title</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="70"/>
         <location filename="../../src/project/internal/audacityproject.cpp" line="17"/>
         <source>Untitled project</source>
         <translation>Untitled project</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="82"/>
-        <source>Composer</source>
-        <translation>Composer</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="84"/>
-        <source>Composer / arranger</source>
-        <translation>Composer / arranger</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="108"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="110"/>
-        <source>Subtitle</source>
-        <translation>Subtitle</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="123"/>
-        <source>Lyricist</source>
-        <translation>Lyricist</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="137"/>
-        <source>Copyright</source>
-        <extracomment>The caption of a field to specify copyright information</extracomment>
-        <translation>Copyright</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="172"/>
@@ -19276,16 +19192,10 @@ It will not be loaded.</translation>
         <translation>Recent projects list</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="34"/>
         <location filename="../../src/project/qml/Audacity/Project/ProjectsListView.qml" line="168"/>
         <location filename="../../src/project/view/recentprojectsmodel.cpp" line="78"/>
         <source>New project</source>
         <translation>New project</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectPropertiesDialog.qml" line="112"/>
-        <source>New property</source>
-        <translation>New property</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/ProjectsGridView.qml" line="87"/>
@@ -19376,46 +19286,6 @@ It will not be loaded.</translation>
         <translation>Open other…</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="116"/>
-        <source>All saved changes will now update to the cloud</source>
-        <translation>All saved changes will now update to the cloud</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="158"/>
-        <source>Publish your finished projects on Audio.com</source>
-        <translation>Publish your finished projects on Audio.com</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
-        <source>Create a portfolio to showcase your music</source>
-        <translation>Create a portfolio to showcase your music</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
-        <source>Gain followers and receive project comments and ratings</source>
-        <translation>Gain followers and receive project comments and ratings</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
-        <source>Share your projects and collaborate with other musicians</source>
-        <translation>Share your projects and collaborate with other musicians</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="215"/>
-        <source>Watch video</source>
-        <translation>Watch video</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="243"/>
-        <source>View project online</source>
-        <translation>View project online</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/UploadProgressDialog.qml" line="48"/>
-        <source>Saving online…</source>
-        <translation>Saving online…</translation>
-    </message>
-    <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="215"/>
         <source>Accent color</source>
         <translation>Accent color</translation>
@@ -19427,8 +19297,8 @@ It will not be loaded.</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="741"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="796"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="795"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="844"/>
         <source>All supported files</source>
         <translation>All supported files</translation>
     </message>
@@ -19454,42 +19324,42 @@ It will not be loaded.</translation>
         <translation>Imported multiple files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="268"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="267"/>
         <source>Error opening file</source>
         <translation>Error opening file</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="269"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="268"/>
         <source>Could not open file: %1</source>
         <translation>Could not open file: %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="695"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="718"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1170"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1189"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="694"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="717"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1169"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1188"/>
         <source>Dismiss</source>
         <extracomment>Label of the button that dismisses a notification</extracomment>
         <translation>Dismiss</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="712"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="711"/>
         <source>Upload project to audio.com…</source>
         <translation>Upload project to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="797"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="796"/>
         <source>Audacity project files</source>
         <translation>Audacity project files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="798"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="797"/>
         <source>Audacity 3 files</source>
         <translation>Audacity 3 files</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="191"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="799"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="798"/>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="181"/>
         <source>Audacity 4 files</source>
         <translation>Audacity 4 files</translation>
@@ -19546,88 +19416,88 @@ It will not be loaded.</translation>
         <translation>Network error</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="689"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1165"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="688"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1164"/>
         <source>All saved changes will now update to the cloud.
 You can manage this file from your updated projects page on audio.com</source>
         <translation>All saved changes will now update to the cloud.
 You can manage this file from your updated projects page on audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="800"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="799"/>
         <source>Importable audio and media files</source>
         <translation>Importable audio and media files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="814"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="865"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="813"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="864"/>
         <source>Open</source>
         <extracomment>Title of a file picker dialog</extracomment>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="846"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
         <source>Audio files</source>
         <translation>Audio files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="847"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="846"/>
         <source>Video files</source>
         <translation>Video files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="848"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="847"/>
         <source>Game media files</source>
         <translation>Game media files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="849"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="848"/>
         <source>Streaming files</source>
         <translation>Streaming files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="850"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="849"/>
         <source>Animation and image files</source>
         <translation>Animation and image files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="851"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="850"/>
         <source>Raw files</source>
         <translation>Raw files</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="881"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="880"/>
         <source>Do you want to save changes to the project before closing?</source>
         <translation>Do you want to save changes to the project before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="883"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="882"/>
         <source>Do you want to save changes to the project “%1” before closing?</source>
         <translation>Do you want to save changes to the project “%1” before closing?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="887"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="886"/>
         <source>Your changes will be lost if you don’t save them.</source>
         <translation>Your changes will be lost if you don’t save them.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="894"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="893"/>
         <source>Unsaved changes</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1068"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1067"/>
         <source>Use default location</source>
         <translation type="unfinished">Use default location</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1071"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1086"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1070"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1085"/>
         <source>Could not create a new project</source>
         <translation type="unfinished">Could not create a new project</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1072"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1071"/>
         <source>The temporary files location is not accessible: %1
 
 Use the default location instead? It can be changed later in Preferences.</source>
@@ -19636,40 +19506,40 @@ Use the default location instead? It can be changed later in Preferences.</sourc
 Use the default location instead? It can be changed later in Preferences.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1087"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1086"/>
         <source>Make sure the temporary files location is accessible: %1</source>
         <translation type="unfinished">Make sure the temporary files location is accessible: %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1183"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1182"/>
         <source>Resuming sync to audio.com…</source>
         <translation>Resuming sync to audio.com…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1136"/>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1677"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1135"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1676"/>
         <source>Syncing project from cloud…</source>
         <translation>Syncing project from cloud…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1362"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1361"/>
         <location filename="../../src/project/projecterrors.cpp" line="32"/>
         <location filename="../../src/project/projecterrors.cpp" line="51"/>
         <source>Cannot read file %1</source>
         <translation>Cannot read file %1</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1367"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1366"/>
         <source>An error occurred while reading this file.</source>
         <translation>An error occurred while reading this file.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1379"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1378"/>
         <source>Recover…</source>
         <translation type="unfinished">Recover…</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1382"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1381"/>
         <source>Open the project recovery tool</source>
         <translation type="unfinished">Open the project recovery tool</translation>
     </message>
@@ -20203,26 +20073,6 @@ You need to run that version of Audacity to recover the project.</translation>
 <context>
     <name>project/cloud</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="117"/>
-        <source>Would you also like to share your music on Audio.com?</source>
-        <translation>Would you also like to share your music on Audio.com?</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="126"/>
-        <source>Share your project’s audio with millions of listeners on this free streaming platform</source>
-        <translation>Share your project’s audio with millions of listeners on this free streaming platform</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="145"/>
-        <source>You can change this setting in Preferences at any time.</source>
-        <translation>You can change this setting in Preferences at any time.</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="165"/>
-        <source>Remember my choice</source>
-        <translation>Remember my choice</translation>
-    </message>
-    <message>
         <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="11"/>
         <source>Syncing with audio.com</source>
         <translation>Syncing with audio.com</translation>
@@ -20276,19 +20126,6 @@ You need to run that version of Audacity to recover the project.</translation>
     </message>
 </context>
 <context>
-    <name>project/newscore</name>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="48"/>
-        <source>General project info</source>
-        <translation>General project info</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/ProjectInfoPage.qml" line="67"/>
-        <source>Additional project information</source>
-        <translation>Additional project information</translation>
-    </message>
-</context>
-<context>
     <name>project/open</name>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="458"/>
@@ -20331,58 +20168,19 @@ You need to run that version of Audacity to recover the project.</translation>
         <translation>Project saved</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1226"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1225"/>
         <source>Time Track not supported</source>
         <translation>Time Track not supported</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1227"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1226"/>
         <source>The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project.</source>
         <translation>The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project.</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1231"/>
+        <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1230"/>
         <source>OK</source>
         <translation>OK</translation>
-    </message>
-</context>
-<context>
-    <name>project/properties</name>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="51"/>
-        <source>File path:</source>
-        <translation>File path:</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="81"/>
-        <source>Audacity version:</source>
-        <translation>Audacity version:</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90"/>
-        <source>Revision:</source>
-        <translation>Revision:</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="104"/>
-        <source>API-Level:</source>
-        <translation>API-Level:</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/PropertyItem.qml" line="68"/>
-        <source>Property</source>
-        <extracomment>Placeholder text of an empty project property field</extracomment>
-        <translation>Property</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/PropertyItem.qml" line="88"/>
-        <source>Value</source>
-        <translation>Value</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectPropertiesDialog.qml" line="34"/>
-        <source>Project properties</source>
-        <translation>Project properties</translation>
     </message>
 </context>
 <context>
