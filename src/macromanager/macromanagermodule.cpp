@@ -99,6 +99,7 @@ void MacroManagerContext::resolveImports()
     }
 
     const ArgUi halfTime { .widget = TimeWidget {}, .width = ArgWidth::Half };
+    const ArgUi sampleAccurateOffset { .decimals = 6 };
 
     std::vector<Choice> formats;
     std::ranges::transform(trackedit::availableTrackFormats(), std::back_inserter(formats), [](const trackedit::TrackFormatInfo& info) {
@@ -133,6 +134,12 @@ void MacroManagerContext::resolveImports()
         .args = {
             { trackedit::TRACKEDIT_START_PARAM, halfTime },
             { trackedit::TRACKEDIT_END_PARAM, halfTime },
+        }
+    });
+    m_argUiRegister->reg(trackedit::SelectTimeCommand::id, CommandUi {
+        .args = {
+            { trackedit::TRACKEDIT_START_PARAM, sampleAccurateOffset },
+            { trackedit::TRACKEDIT_END_PARAM, sampleAccurateOffset },
         }
     });
     m_argUiRegister->reg(trackedit::TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, CommandUi {

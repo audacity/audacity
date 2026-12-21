@@ -154,7 +154,7 @@ StyledDialogView {
             minValue: -86400
             maxValue: 86400
             step: 0.1
-            decimals: 3
+            decimals: 6
             measureUnitsSymbol: "s"
 
             navigation.panel: edgeRow.navigationPanel

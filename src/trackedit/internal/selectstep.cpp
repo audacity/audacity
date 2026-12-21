@@ -142,7 +142,7 @@ String edgeText(SelectAnchor anchor, double offset)
         return anchorText;
     }
 
-    const String seconds = String::number(std::abs(offset), 3);
+    const String seconds = String::number(std::abs(offset), 6);
     return offset > 0.0
            //: Part of a macro step summary: a time after a time point. %1 is the time point, for example "Project start". %2 is a number of seconds. "s" is the abbreviation for seconds
            ? mtrc("trackedit", "%1 + %2 s").arg(anchorText, seconds)

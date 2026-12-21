@@ -56,7 +56,8 @@ private:
         OptionsRole,
         OptionalRole,
         IncludedRole,
-        HalfWidthRole
+        HalfWidthRole,
+        DecimalsRole
     };
 
     struct Item {
@@ -70,6 +71,7 @@ private:
         bool optional = false;
         bool included = true;
         bool halfWidth = false;
+        int decimals = 0;
     };
 
     QList<Item> m_items;
