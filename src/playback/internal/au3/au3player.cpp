@@ -69,9 +69,9 @@ Au3Player::Au3Player(const muse::modularity::ContextPtr& ctx)
             auto tempoChange = oldTempo / ts.tempo;
 
             Au3Project& project = projectRef();
-            auto& playRegion = ViewInfo::Get(project).playRegion;
+            auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-            playRegion.SetAllTimes(playRegion.GetStart() * tempoChange, playRegion.GetEnd() * tempoChange);
+            loopRegion.SetAllTimes(loopRegion.GetStart() * tempoChange, loopRegion.GetEnd() * tempoChange);
 
             oldTempo = ts.tempo;
             m_loopRegionChanged.notify();
@@ -89,10 +89,10 @@ bool Au3Player::isBusy() const
 }
 
 namespace {
-void updatePlaybackMapper(PlaybackMapper& mapper, const PlayRegion& playRegion, double playableEndTime)
+void updatePlaybackMapper(PlaybackMapper& mapper, const LoopRegion& loopRegion, double playableEndTime)
 {
     mapper.setPlayableEnd(playableEndTime);
-    mapper.setLoop(playRegion.Active() ? std::optional { Loop { playRegion.GetStart(), playRegion.GetEnd() } } : std::nullopt);
+    mapper.setLoop(loopRegion.Active() ? std::optional { Loop { loopRegion.GetStart(), loopRegion.GetEnd() } } : std::nullopt);
 }
 
 std::optional<Selection> toSelection(const std::optional<PlaybackRegion>& region)
@@ -124,7 +124,7 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
         return;
     }
 
-    const auto& playRegion = ViewInfo::Get(project).playRegion;
+    const auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
     if (!canStopTransport()) {
         if (audioEngine()->isCapturing()) {
@@ -150,7 +150,7 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
     }
 
     const auto mapper = std::make_shared<PlaybackMapper>();
-    updatePlaybackMapper(*mapper, playRegion, playableEndTime());
+    updatePlaybackMapper(*mapper, loopRegion, playableEndTime());
     mapper->setSelection(toSelection(selection));
     mapper->seek(streamStartTime);
 
@@ -162,14 +162,14 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
     const muse::Ret ret = doPlayTracks(TrackList::Get(project), streamStartTime, latestEnd, std::move(opts));
     if (ret) {
         m_playbackMapper = mapper;
-        m_playRegionSubscription = ViewInfo::Get(project).playRegion.Subscribe([this](auto&) {
+        m_loopRegionSubscription = ViewInfo::Get(project).loopRegion.Subscribe([this](auto&) {
             if (const auto playbackMapper = m_playbackMapper.lock()) {
-                updatePlaybackMapper(*playbackMapper, ViewInfo::Get(projectRef()).playRegion, playableEndTime());
+                updatePlaybackMapper(*playbackMapper, ViewInfo::Get(projectRef()).loopRegion, playableEndTime());
             }
         });
         m_playbackStatus.set(PlaybackStatus::Running);
     } else {
-        m_playRegionSubscription.Reset();
+        m_loopRegionSubscription.Reset();
     }
 }
 
@@ -196,7 +196,7 @@ void Au3Player::setPlayedSelection(const PlaybackRegion& selection)
 //! Plays the tracks from `startTime` to `endTime`, regardless of the loop region
 muse::Ret Au3Player::playTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options)
 {
-    m_playRegionSubscription.Reset();
+    m_loopRegionSubscription.Reset();
     const auto mapper = std::make_shared<PlaybackMapper>();
     mapper->setPlayableEnd(endTime);
     mapper->setSelection(Selection { startTime, endTime });
@@ -275,7 +275,7 @@ void Au3Player::stop()
     }
 
     m_playbackStatus.set(PlaybackStatus::Stopped);
-    m_playRegionSubscription.Reset();
+    m_loopRegionSubscription.Reset();
     m_playbackMapper.reset();
 
     //! NOTE: copied from ProjectAudioManager::Stop
@@ -345,10 +345,10 @@ muse::secs_t Au3Player::playableEndTime() const
 PlaybackRegion Au3Player::loopRegion() const
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    double start = playRegion.GetLastActiveStart();
-    double end = playRegion.GetLastActiveEnd();
+    double start = loopRegion.GetLastActiveStart();
+    double end = loopRegion.GetLastActiveEnd();
 
     return { std::isinf(start) ? 0 : start, std::isinf(end) ? 0 : end };
 }
@@ -360,8 +360,8 @@ void Au3Player::loopEditingBegin()
 void Au3Player::loopEditingEnd()
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-    playRegion.Order();
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
+    loopRegion.Order();
 }
 
 void Au3Player::setLoopRegion(const PlaybackRegion& region)
@@ -371,10 +371,10 @@ void Au3Player::setLoopRegion(const PlaybackRegion& region)
     }
 
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    playRegion.SetAllTimes(region.start, region.end);
-    playRegion.SetActive(true);
+    loopRegion.SetAllTimes(region.start, region.end);
+    loopRegion.SetActive(true);
 
     m_loopRegionChanged.notify();
 }
@@ -382,9 +382,9 @@ void Au3Player::setLoopRegion(const PlaybackRegion& region)
 void Au3Player::setLoopRegionStart(const muse::secs_t time)
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    playRegion.SetStart(time);
+    loopRegion.SetStart(time);
 
     m_loopRegionChanged.notify();
 }
@@ -392,9 +392,9 @@ void Au3Player::setLoopRegionStart(const muse::secs_t time)
 void Au3Player::setLoopRegionEnd(const muse::secs_t time)
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    playRegion.SetEnd(time);
+    loopRegion.SetEnd(time);
 
     m_loopRegionChanged.notify();
 }
@@ -402,9 +402,9 @@ void Au3Player::setLoopRegionEnd(const muse::secs_t time)
 void Au3Player::clearLoopRegion()
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-    playRegion.SetActive(false);
-    playRegion.Clear();
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
+    loopRegion.SetActive(false);
+    loopRegion.Clear();
 
     m_loopRegionChanged.notify();
 }
@@ -412,25 +412,25 @@ void Au3Player::clearLoopRegion()
 bool Au3Player::isLoopRegionClear() const
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    return playRegion.IsLastActiveRegionClear();
+    return loopRegion.IsLastActiveRegionClear();
 }
 
 bool Au3Player::isLoopRegionActive() const
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    return playRegion.Active();
+    return loopRegion.Active();
 }
 
 void Au3Player::setLoopRegionActive(const bool active)
 {
     Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
+    auto& loopRegion = ViewInfo::Get(project).loopRegion;
 
-    if (active && playRegion.IsLastActiveRegionClear()) {
+    if (active && loopRegion.IsLastActiveRegionClear()) {
         double start = 0;
         double end = 0;
 
@@ -446,10 +446,10 @@ void Au3Player::setLoopRegionActive(const bool active)
             end = 4 * ts.upper * (4.0 / ts.lower) * (60.0 / ts.tempo);
         }
 
-        playRegion.SetAllTimes(start, end);
+        loopRegion.SetAllTimes(start, end);
     }
 
-    playRegion.SetActive(active);
+    loopRegion.SetActive(active);
 
     m_loopRegionChanged.notify();
 }
