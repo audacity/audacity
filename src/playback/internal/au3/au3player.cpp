@@ -36,7 +36,6 @@ Au3Player::Au3Player(const muse::modularity::ContextPtr& ctx)
         if (st == PlaybackStatus::Running) {
             m_currentTarget.reset();
             m_consumedSamplesSoFar = 0;
-            m_reachedEnd.val = false;
         }
 
         if (st != PlaybackStatus::Stopped) {
@@ -341,9 +340,9 @@ muse::async::Channel<PlaybackStatus> Au3Player::playbackStatusChanged() const
     return m_playbackStatus.ch;
 }
 
-muse::ValNt<bool> Au3Player::reachedEnd() const
+muse::async::Channel<PlaybackEnd> Au3Player::playbackEnded() const
 {
-    return m_reachedEnd;
+    return m_playbackEnded;
 }
 
 muse::secs_t Au3Player::playableEndTime() const
@@ -477,7 +476,10 @@ void Au3Player::updateStreamState()
             //! NOTE: the stream ended on its own (e.g. an explicit range played to its
             //! end) — do a full stop so the audio engine releases the stream token;
             //! otherwise isBusy() stays true and no new playback can ever start
+            const auto mapper = m_playbackMapper.lock();
+            const auto end = mapper && mapper->endsAtTheSelectionEnd() ? PlaybackEnd::SelectionEnd : PlaybackEnd::PlayableEnd;
             stop();
+            m_playbackEnded.send(end);
         } else if (playbackStatus() == PlaybackStatus::Paused) {
             //! NOTE: e.g. a device change tore the stream down while paused; the
             //! stream lifecycle is handled by that flow — only update the status

@@ -87,9 +87,8 @@ public:
 
         m_player = std::make_shared<PlayerMock>();
 
-        //! NOTE: use a persistent channel so tests can inject playback position events
-        ON_CALL(*m_player, playbackPositionChanged())
-        .WillByDefault(Return(m_playbackPositionChanged));
+        ON_CALL(*m_player, playbackEnded())
+        .WillByDefault(Return(m_playbackEnded));
 
         EXPECT_CALL(*m_playback, player(_))
         .WillOnce(Return(m_player));
@@ -259,15 +258,13 @@ public:
         .WillByDefault(Return(PlaybackStatus::Running));
     }
 
-    //! Let the player report the new position while it seeks, as Au3Player does: the
-    //! controller's position handling then runs re-entrantly, inside its own seek
+    //! Let the player report the new position once it seeked, as Au3Player does
     void letSeeksReportThePosition()
     {
         ON_CALL(*m_player, seek(_, _))
         .WillByDefault([this](const secs_t time, bool) {
             ON_CALL(*m_player, playbackPosition())
             .WillByDefault(Return(time));
-            m_playbackPositionChanged.send(time);
         });
     }
 
@@ -342,7 +339,7 @@ public:
     std::shared_ptr<PlaybackMock> m_playback;
     std::shared_ptr<PlayerMock> m_player;
 
-    muse::async::Channel<muse::secs_t> m_playbackPositionChanged;
+    muse::async::Channel<PlaybackEnd> m_playbackEnded;
     muse::async::Channel<trackedit::secs_t> m_selectionStartTimeChanged;
     muse::async::Channel<trackedit::secs_t> m_selectionEndTimeChanged;
 };
@@ -457,9 +454,7 @@ TEST_F(PlaybackControllerTests, TogglePlay_WhenStopped_OnTheEndOfAPlayedSelectio
     //! [GIVEN] The selection {10, 20} was played to its end
     letStopsReportTheStatus();
     startPlayingSelection(10.0, 20.0);
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
-    m_playbackPositionChanged.send(secs_t(20.0));
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
 
     //! [THEN] Player continues from the playhead
@@ -1456,53 +1451,6 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeforeTheSelectionSta
 }
 
 /**
- * @brief SPEC (PR #12755): past a played selection by a seek, playback is not stopped at the selection end
- * @details After a seek past the selection end playback runs on to the playable end; the
- *          player still reports the selection as its play region (the stream's range), so the
- *          controller must not take the playhead past it for "reached the end"
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_PastThePlayedSelection_AfterASeekPastItsEnd_DoesNotStop)
-{
-    //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it
-    startPlayingSelection(10.0, 20.0);
-    seek(30.0, true);
-
-    //! [GIVEN] The playhead is past the selection, before the playable end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(35.0)));
-
-    //! [THEN] Playback is not stopped
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(35.0));
-}
-
-/**
- * @brief SPEC (PR #12755): a seek past a played selection must not stop playback on the position the seek itself reports
- * @details The player reports the new position during the seek, before the controller's seek
- *          returns: the controller must already know the playhead is past the selection, or
- *          it takes the position for "reached the selection end" and stops the playback it is
- *          repositioning
- */
-TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_PastTheSelectionEnd_WithThePositionReportedBySeek_DoesNotStop)
-{
-    //! [GIVEN] The selection {10, 20} is being played, and the player reports positions while seeking
-    startPlayingSelection(10.0, 20.0);
-    letSeeksReportThePosition();
-
-    //! [THEN] The stream is repositioned and playback is not stopped
-    EXPECT_CALL(*m_player, seek(secs_t(30.0), true))
-    .Times(1);
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Seek past the selection end, continuing playback
-    seek(30.0, true);
-}
-
-/**
  * @brief SPEC (PR #12755): a seek inside a played selection while paused restarts bounded by the selection
  * @details A paused stream is torn down by a seek (as elsewhere). The selection is played again
  *          from the seek time, so playback stops at its end
@@ -1955,38 +1903,12 @@ TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_Dragged
     EXPECT_CALL(*m_player, seek(secs_t(40.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position reached the new selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(40.0)));
-    m_playbackPositionChanged.send(secs_t(40.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
- * @brief The selection end dragged behind the playhead, after a seek past the selection, keeps playback running on
- */
-TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_DraggedBehindThePlayheadAfterASeekPastTheEnd_KeepsRunningOn)
-{
-    //! [GIVEN] The selection {10, 20} is being played, the user seeked past it, the playhead is at 35
-    startPlayingSelection(10.0, 20.0);
-    seek(30.0, true);
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(35.0)));
-
-    //! [WHEN] User drags the selection end to 18, still behind the playhead
-    dragSelectionEnd(secs_t(18.0));
-
-    //! [THEN] Playback keeps running on
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(50.0)));
-    m_playbackPositionChanged.send(secs_t(50.0));
-}
-
-/**
- * @brief The selection end dragged behind the playhead ends the selection playback at the next position update
+ * @brief The selection end dragged behind the playhead ends the selection playback there
  */
 TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_DraggedBehindThePlayhead_Stops)
 {
@@ -2004,8 +1926,8 @@ TEST_F(PlaybackControllerTests, SelectionEndChange_WhilePlayingSelection_Dragged
     EXPECT_CALL(*m_player, seek(secs_t(12.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(15.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2097,7 +2019,7 @@ TEST_F(PlaybackControllerTests, SelectionChange_WhenStopped_DoesNotTouchPlayback
 /**
  * @brief Shrinking the selection behind the playhead stops selection playback
  * @details A selection is being played and its end is dragged to before the
- *          current playback position, so the next position update stops the player
+ *          current playback position, which ends the playback
  */
 TEST_F(PlaybackControllerTests, SelectionShrunkBehindPlayhead_WhilePlayingSelection_Stops)
 {
@@ -2123,12 +2045,12 @@ TEST_F(PlaybackControllerTests, SelectionShrunkBehindPlayhead_WhilePlayingSelect
 
     //! [GIVEN] The player now reports the shrunken region
 
-    //! [THEN] Player is stopped on the next position update
+    //! [THEN] Player is stopped
     EXPECT_CALL(*m_player, stop())
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(50.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2164,37 +2086,11 @@ TEST_F(PlaybackControllerTests, TogglePlay_AfterRecord_PlaysFromSeekToProjectEnd
 }
 
 /**
- * @brief Playback does not stop when passing a former selection end
- * @details Playback runs with region {5, 100} (playhead to project end).
- *          Reaching a position in the middle (e.g. the end of a time selection
- *          at 20s) must not stop the player.
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_InsideRegion_DoesNotStop)
-{
-    //! [GIVEN] Playback is running with region {5, 100}
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    ON_CALL(*m_player, isLoopRegionActive())
-    .WillByDefault(Return(false));
-
-    //! [GIVEN] Playback position is at 20s (inside the region)
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
-
-    //! [THEN] Player is not stopped
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(20.0));
-}
-
-/**
  * @brief Playback stops at the end of the playback region / project
  * @details The region {5, 100} ends on the project end, so the playhead also returns
  *          to the cursor (the region start) when it is reached
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnRegionEnd_Stops)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnRegionEnd_Stops)
 {
     //! [GIVEN] The playback region is {5, 100}
     ON_CALL(*m_player, playbackStatus())
@@ -2207,93 +2103,14 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnRegionEnd_Stops)
     ON_CALL(*m_player, isLoopRegionActive())
     .WillByDefault(Return(false));
 
-    //! [GIVEN] Playback position reached the region end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-
     //! [THEN] Player is stopped and the playhead returns to the cursor
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(5.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
-}
-
-/**
- * @brief Loop playback is not stopped at the loop region end
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnLoopRegionEnd_DoesNotStop)
-{
-    //! [GIVEN] Playback is running with an active loop region {10, 20}
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    setActiveLoopRegion(10.0, 20.0);
-
-    //! [GIVEN] Playback position reached the loop region end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
-
-    //! [THEN] Player is not stopped (the loop wraps around)
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(20.0));
-}
-
-/**
- * @brief Loop playback is not stopped when the loop region ends on the project end
- * @details Loop region {90, 100} is active and the project ends at 100. A position
- *          update that lands exactly on the project end must not stop the player:
- *          the engine wraps to the loop start by itself (issue #12683)
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_WithActiveLoopEndingOnProjectEnd_DoesNotStop)
-{
-    //! [GIVEN] Playback is running with an active loop region {90, 100}
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    setActiveLoopRegion(90.0, PROJECT_END);
-
-    //! [GIVEN] Playback position landed exactly on the project end (totalTime = 100)
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-
-    //! [THEN] Player is not stopped (the loop wraps around)
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
-}
-
-/**
- * @brief Loop playback is not stopped when the loop region extends past the project end
- * @details Loop region {90, 120} is active and the project ends at 100. Neither a
- *          position update on the project end nor one beyond it (the player plays
- *          silence up to the loop end) must stop the player (issue #12683)
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_WithActiveLoopPastProjectEnd_DoesNotStop)
-{
-    //! [GIVEN] Playback is running with an active loop region {90, 120}
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    setActiveLoopRegion(90.0, 120.0);
-
-    //! [THEN] Player is never stopped
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position landed exactly on the project end (totalTime = 100)
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-    m_playbackPositionChanged.send(PROJECT_END);
-
-    //! [WHEN] Playback position is past the project end, inside the loop region
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(110.0)));
-    m_playbackPositionChanged.send(secs_t(110.0));
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 }
 
 /**
@@ -2304,7 +2121,7 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_WithActiveLoopPast
  *          Before, an active loop region exempted every position update and the playhead
  *          was left on the end
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_PastActiveLoop_OnThePlayableEnd_StopsAndReturnsToLastSeekPosition)
+TEST_F(PlaybackControllerTests, PlaybackEnded_PastActiveLoop_OnThePlayableEnd_StopsAndReturnsToLastSeekPosition)
 {
     //! [GIVEN] The cursor is at 70s, after the active loop region {40, 60}, and playback is running
     const secs_t cursor = 70.0;
@@ -2313,69 +2130,17 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_PastActiveLoop_OnThePlayableEnd
     .WillByDefault(Return(PlaybackStatus::Running));
     setActiveLoopRegion(40.0, 60.0);
 
-    //! [GIVEN] Playback position reached the playable end (totalTime = 100)
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-
     //! [THEN] Player is stopped and the playhead returns to the cursor
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(cursor, false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 
     //! [THEN] The cursor is preserved
     EXPECT_EQ(m_controller->lastPlaybackSeekTime(), cursor);
-}
-
-/**
- * @brief A run past the loop region is not stopped before the playable end
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_PastActiveLoop_BeforeThePlayableEnd_DoesNotStop)
-{
-    //! [GIVEN] Playback is running past the active loop region {40, 60}
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    setActiveLoopRegion(40.0, 60.0);
-
-    //! [GIVEN] Playback position is between the loop region and the playable end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(80.0)));
-
-    //! [THEN] Player is not stopped and the playhead is not moved
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-    EXPECT_CALL(*m_player, seek(_, _))
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(80.0));
-}
-
-/**
- * @brief A position within the 1 ms tolerance past the loop region end still counts as looping
- * @details Pins the tolerance that keeps a wrap on the loop end from being taken for a run
- *          past it; the loop region {90, 100} ends on the playable end
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_JustPastActiveLoopEnd_WithinTolerance_DoesNotStop)
-{
-    //! [GIVEN] Playback is running with an active loop region {90, 100} ending on the playable end
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    setActiveLoopRegion(90.0, PROJECT_END);
-
-    //! [GIVEN] Playback position is half a millisecond past the loop region end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(100.0005)));
-
-    //! [THEN] Player is not stopped (the loop wraps around)
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(100.0005));
 }
 
 /**
@@ -2405,46 +2170,12 @@ TEST_F(PlaybackControllerTests, TogglePlay_WhenStopped_PastActiveLoop_OnThePlaya
 }
 
 /**
- * @brief SPEC (issue #11477): playback is not stopped on the project end inside an inactive loop region
- * @details The loop region {90, 120} exists but looping is off; the project ends at 100.
- *          A disabled loop region still marks how far playback goes: neither a position
- *          update on the clip end nor one beyond it (the player plays silence up to the
- *          loop region end) may stop the player. Keep this behaviour: it is the expected
- *          one, not a side effect
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_WithInactiveLoopPastProjectEnd_DoesNotStop)
-{
-    //! [GIVEN] An inactive loop region {90, 120} extends past the project end (totalTime = 100)
-    setInactiveLoopRegion(90.0, 120.0);
-
-    //! [GIVEN] Playback is running from the cursor (30) to the loop region end
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-
-    //! [THEN] Player is never stopped and the playhead is not moved
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-    EXPECT_CALL(*m_player, seek(_, _))
-    .Times(0);
-
-    //! [WHEN] Playback position landed exactly on the project end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-    m_playbackPositionChanged.send(PROJECT_END);
-
-    //! [WHEN] Playback position is past the project end, inside the loop region
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(110.0)));
-    m_playbackPositionChanged.send(secs_t(110.0));
-}
-
-/**
  * @brief SPEC (issue #11477): reaching an inactive loop region end past the last clip ends playback at the cursor
  * @details Playback ran from the cursor (30) through the clip end (100) to the end of
  *          the inactive loop region {90, 120}. There is nothing more to play: the player
  *          is stopped and the playhead returns to the cursor, as on the project end
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnInactiveLoopRegionEnd_PastProjectEnd_StopsAndReturnsToLastSeekPosition)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnInactiveLoopRegionEnd_PastProjectEnd_StopsAndReturnsToLastSeekPosition)
 {
     //! [GIVEN] An inactive loop region {90, 120} extends past the project end (totalTime = 100)
     setInactiveLoopRegion(90.0, 120.0);
@@ -2459,50 +2190,17 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnInactiveLoopRegionEnd_PastPro
     ON_CALL(*m_player, playbackStatus())
     .WillByDefault(Return(PlaybackStatus::Running));
 
-    //! [GIVEN] Playback position reached the loop region end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(120.0)));
-
     //! [THEN] Player is stopped and the playhead returns to the cursor
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(cursor, false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(120.0));
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 
     //! [THEN] The cursor is preserved
     EXPECT_EQ(m_controller->lastPlaybackSeekTime(), cursor);
-}
-
-/**
- * @brief SPEC (issue #11477): an inactive loop region inside the project does not cut playback short
- * @details The loop region {40, 60} exists but looping is off, and the project runs on
- *          to 100. A disabled loop region only extends the play range when it lies past
- *          the last clip; it never stops playback on its own end mid-project
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnInactiveLoopRegionEnd_InsideProject_DoesNotStop)
-{
-    //! [GIVEN] An inactive loop region {40, 60} inside the project (totalTime = 100)
-    setInactiveLoopRegion(40.0, 60.0);
-
-    //! [GIVEN] Playback is running from the cursor (30) to the project end
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-
-    //! [GIVEN] Playback position reached the loop region end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(60.0)));
-
-    //! [THEN] Player is not stopped and the playhead is not moved
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-    EXPECT_CALL(*m_player, seek(_, _))
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(60.0));
 }
 
 /**
@@ -2511,7 +2209,7 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnInactiveLoopRegionEnd_InsideP
  *          The player is stopped and the playhead goes back to the cursor, as the
  *          Stop button does (issue #12171)
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_StopsAndReturnsToLastSeekPosition)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnProjectEnd_StopsAndReturnsToLastSeekPosition)
 {
     //! [GIVEN] The cursor is at 30s and the playback region runs to the project end
     ON_CALL(*m_player, playbackStatus())
@@ -2525,48 +2223,17 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnProjectEnd_StopsAndReturnsToL
     ON_CALL(*m_player, isLoopRegionActive())
     .WillByDefault(Return(false));
 
-    //! [GIVEN] Playback position reached the project end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-
     //! [THEN] Player is stopped and the playhead returns to the cursor
     EXPECT_CALL(*m_player, stop())
     .Times(1);
     EXPECT_CALL(*m_player, seek(cursor, false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 
     //! [THEN] The cursor is preserved
     EXPECT_EQ(m_controller->lastPlaybackSeekTime(), cursor);
-}
-
-/**
- * @brief Turning looping off with the playhead inside the loop region runs on to the playable end (issue #13035)
- * @details The player's play region keeps the loop bounds once looping is off; the controller
- *          gives the running playback its own range back, so the loop region end is no end
- */
-TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingInsideTheLoop_RunsOnPastTheLoopEnd)
-{
-    //! [GIVEN] Playback runs from the cursor 30 with an active loop region {40, 60}, the playhead inside it
-    letTheLoopRegionReportItsState();
-    setActiveLoopRegion(40.0, 60.0);
-    ON_CALL(*m_player, playbackStatus())
-    .WillByDefault(Return(PlaybackStatus::Running));
-    m_controller->setLastPlaybackSeekTime(30.0);
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(50.0)));
-
-    //! [WHEN] Looping is turned off
-    toggleLoop();
-
-    //! [THEN] Reaching the loop region end does not stop playback
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(60.0)));
-    m_playbackPositionChanged.send(secs_t(60.0));
 }
 
 /**
@@ -2590,10 +2257,8 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingInsideTheLoop_EndsAtTh
     EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position reached the playable end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-    m_playbackPositionChanged.send(PROJECT_END);
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 }
 
 /**
@@ -2616,9 +2281,8 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingPastTheLoop_KeepsPlayi
     EXPECT_CALL(*m_player, stop())
     .Times(0);
 
-    //! [WHEN] Looping is turned off and the next position update arrives
+    //! [WHEN] Looping is turned off
     toggleLoop();
-    m_playbackPositionChanged.send(secs_t(70.0));
 }
 
 /**
@@ -2641,9 +2305,8 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingASelection_KeepsTheSel
     .Times(1);
     EXPECT_CALL(*m_player, seek(secs_t(20.0), false))
     .Times(1);
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
-    m_playbackPositionChanged.send(secs_t(20.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2681,14 +2344,10 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_StartedWithActiveLoop
  *          keeps the playhead where playback stopped
  *          (see TogglePlay_WhenStopped_OnTheEndOfAPlayedSelection_ContinuesFromThePlayhead)
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnSelectionEnd_StopsAndStaysThere)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnSelectionEnd_StopsAndStaysThere)
 {
     //! [GIVEN] The selection {10, 20} is being played
     startPlayingSelection(10.0, 20.0);
-
-    //! [GIVEN] Playback position reached the selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
 
     //! [THEN] Player is stopped and the playhead seeked to the selection end
     EXPECT_CALL(*m_player, stop())
@@ -2696,8 +2355,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnSelectionEnd_StopsAndStaysThe
     EXPECT_CALL(*m_player, seek(secs_t(20.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(20.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2705,15 +2364,11 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnSelectionEnd_StopsAndStaysThe
  * @details The seek did not end the selection playback: the selection end still ends it, the
  *          playhead stays there and the cursor moves there too
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekInside_StopsAndStaysThere)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnTheSelectionEnd_AfterASeekInside_StopsAndStaysThere)
 {
     //! [GIVEN] The selection {10, 20} is being played, and the user seeked inside it
     startPlayingSelection(10.0, 20.0);
     seek(15.0, true);
-
-    //! [GIVEN] Playback position reached the selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
 
     //! [THEN] Player is stopped and the playhead seeked to the selection end
     EXPECT_CALL(*m_player, stop())
@@ -2721,8 +2376,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekIns
     EXPECT_CALL(*m_player, seek(secs_t(20.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(20.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 
     //! [THEN] The cursor is the selection end
     EXPECT_EQ(m_controller->lastPlaybackSeekTime(), secs_t(20.0));
@@ -2734,16 +2389,12 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekIns
  *          past the end playback runs on to the playable end, back inside it stops at the
  *          selection end again
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekPastItsEndAndBack_StopsAndStaysThere)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnTheSelectionEnd_AfterASeekPastItsEndAndBack_StopsAndStaysThere)
 {
     //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it, then back inside
     startPlayingSelection(10.0, 20.0);
     seek(30.0, true);
     seek(15.0, true);
-
-    //! [GIVEN] Playback position reached the selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(20.0)));
 
     //! [THEN] Player is stopped and the playhead seeked to the selection end
     EXPECT_CALL(*m_player, stop())
@@ -2751,8 +2402,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekPas
     EXPECT_CALL(*m_player, seek(secs_t(20.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(20.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2760,15 +2411,11 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_AfterASeekPas
  * @details The run past the selection ends like any run to the playable end: the playhead
  *          returns to the cursor, which the seek placed past the selection
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_PastThePlayedSelection_OnThePlayableEnd_StopsAndReturnsToTheCursor)
+TEST_F(PlaybackControllerTests, PlaybackEnded_PastThePlayedSelection_OnThePlayableEnd_StopsAndReturnsToTheCursor)
 {
     //! [GIVEN] The selection {10, 20} is being played, and the user seeked past it
     startPlayingSelection(10.0, 20.0);
     seek(30.0, true);
-
-    //! [GIVEN] Playback position reached the playable end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
 
     //! [THEN] Player is stopped and the playhead returns to the cursor
     EXPECT_CALL(*m_player, stop())
@@ -2776,8 +2423,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_PastThePlayedSelection_OnThePla
     EXPECT_CALL(*m_player, seek(secs_t(30.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
+    //! [WHEN] The playback ended at the playable end
+    m_playbackEnded.send(PlaybackEnd::PlayableEnd);
 }
 
 /**
@@ -2801,44 +2448,15 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeyondThePlayableEnd_
 }
 
 /**
- * @brief A played selection reaching past the playable end is not stopped at the playable end
- * @details Play-selection plays the selection to its end even past the last clip (a normal play
- *          still stops at the playable end). The selection {90, 120} reaches past the playable
- *          end (100): reaching 100 does not stop playback
- */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnThePlayableEnd_WhilePlayingASelectionReachingPastIt_DoesNotStop)
-{
-    //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
-    startPlayingSelection(90.0, 120.0);
-
-    //! [GIVEN] Playback position reached the playable end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
-
-    //! [THEN] Playback goes on
-    EXPECT_CALL(*m_player, stop())
-    .Times(0);
-    EXPECT_CALL(*m_player, seek(_, _))
-    .Times(0);
-
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
-}
-
-/**
  * @brief The end of a played selection past the playable end stops playback, the playhead staying there
  * @details The selection {90, 120} reaches past the playable end (100). Its end ends the
  *          playback like any selection end: the playhead stays there, it does not return to
  *          the cursor as it does at the playable end
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_PastThePlayableEnd_StopsAndStaysThere)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnTheSelectionEnd_PastThePlayableEnd_StopsAndStaysThere)
 {
     //! [GIVEN] The selection {90, 120}, reaching past the playable end (100), is being played
     startPlayingSelection(90.0, 120.0);
-
-    //! [GIVEN] Playback position reached the selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(secs_t(120.0)));
 
     //! [THEN] Player is stopped and the playhead seeked to the selection end
     EXPECT_CALL(*m_player, stop())
@@ -2846,8 +2464,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_PastThePlayab
     EXPECT_CALL(*m_player, seek(secs_t(120.0), false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(secs_t(120.0));
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**
@@ -2855,14 +2473,10 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_PastThePlayab
  * @details The selection end wins over the playable end: play-selection ends like any selection,
  *          with the playhead at the selection end, instead of returning to the cursor
  */
-TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_OnThePlayableEnd_StopsAndStaysThere)
+TEST_F(PlaybackControllerTests, PlaybackEnded_OnTheSelectionEnd_OnThePlayableEnd_StopsAndStaysThere)
 {
     //! [GIVEN] The selection {10, 100}, ending on the playable end, is being played
     startPlayingSelection(10.0, PROJECT_END);
-
-    //! [GIVEN] Playback position reached the selection end
-    ON_CALL(*m_player, playbackPosition())
-    .WillByDefault(Return(PROJECT_END));
 
     //! [THEN] Player is stopped and the playhead seeked to the selection end
     EXPECT_CALL(*m_player, stop())
@@ -2870,8 +2484,8 @@ TEST_F(PlaybackControllerTests, PlaybackPosition_OnTheSelectionEnd_OnThePlayable
     EXPECT_CALL(*m_player, seek(PROJECT_END, false))
     .Times(1);
 
-    //! [WHEN] Playback position changed
-    m_playbackPositionChanged.send(PROJECT_END);
+    //! [WHEN] The playback ended at the selection end
+    m_playbackEnded.send(PlaybackEnd::SelectionEnd);
 }
 
 /**

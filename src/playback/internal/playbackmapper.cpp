@@ -39,6 +39,11 @@ bool PlaybackMapper::isSeekPending() const
     return m_set.changes[Input::Seek] != m_appliedSeekRequests.load(std::memory_order_acquire);
 }
 
+bool PlaybackMapper::endsAtTheSelectionEnd() const
+{
+    return m_published.load().endsAtTheSelectionEnd;
+}
+
 void PlaybackMapper::post(size_t input)
 {
     ++m_set.changes[input];
@@ -125,6 +130,7 @@ void PlaybackMapper::resync(int64_t playheadSample, const ChangedInputs& changed
         }
         if (!m_seekedPastTheSelection) {
             mapping.endSample = selectionEnd;
+            mapping.endsAtTheSelectionEnd = true;
         }
     }
     if (m_inputs.loop && (!m_inputs.selection || m_seekedPastTheSelection)) {
