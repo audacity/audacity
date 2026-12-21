@@ -2,29 +2,29 @@
 * Audacity: A Digital Audio Editor
 */
 
-#include "playregionmodel.h"
+#include "loopregionmodel.h"
 
 #include "playback/iplayer.h"
 
 namespace au {
-PlayRegionModel::PlayRegionModel(QObject* parent)
+LoopRegionModel::LoopRegionModel(QObject* parent)
     : QObject{parent}, muse::Contextable(muse::iocCtxForQmlObject(this))
 {
 }
 
-void PlayRegionModel::init()
+void LoopRegionModel::init()
 {
     playbackController()->loopRegionChanged().onNotify(this, [this]() {
         onLoopRegionChanged();
     });
 }
 
-double PlayRegionModel::start() const
+double LoopRegionModel::start() const
 {
     return m_start;
 }
 
-void PlayRegionModel::setStart(double newStart)
+void LoopRegionModel::setStart(double newStart)
 {
     if (muse::is_equal(m_start, newStart)) {
         return;
@@ -33,12 +33,12 @@ void PlayRegionModel::setStart(double newStart)
     emit startChanged();
 }
 
-double PlayRegionModel::end() const
+double LoopRegionModel::end() const
 {
     return m_end;
 }
 
-void PlayRegionModel::setEnd(double newEnd)
+void LoopRegionModel::setEnd(double newEnd)
 {
     if (muse::is_equal(m_end, newEnd)) {
         return;
@@ -47,12 +47,12 @@ void PlayRegionModel::setEnd(double newEnd)
     emit endChanged();
 }
 
-bool PlayRegionModel::active() const
+bool LoopRegionModel::active() const
 {
     return m_active;
 }
 
-void PlayRegionModel::setActive(bool newActive)
+void LoopRegionModel::setActive(bool newActive)
 {
     if (m_active == newActive) {
         return;
@@ -61,7 +61,7 @@ void PlayRegionModel::setActive(bool newActive)
     emit activeChanged();
 }
 
-void PlayRegionModel::onLoopRegionChanged()
+void LoopRegionModel::onLoopRegionChanged()
 {
     const auto region = playbackController()->loopRegion();
     setStart(region.start);

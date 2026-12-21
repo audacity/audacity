@@ -23,7 +23,7 @@
 #include <optional>
 
 struct TransportSequences;
-class PlayRegion;
+class LoopRegion;
 
 namespace au::playback {
 class PlaybackMapper;
@@ -104,7 +104,7 @@ private:
     };
 
     std::weak_ptr<PlaybackMapper> m_playbackMapper;
-    Observer::Subscription m_playRegionSubscription;
+    Observer::Subscription m_loopRegionSubscription;
 
     std::optional<TargetPoint> m_currentTarget;
     unsigned long long m_consumedSamplesSoFar = 0;

@@ -1,7 +1,7 @@
 /*
 * Audacity: A Digital Audio Editor
 */
-#include "playregioncontroller.h"
+#include "loopregioncontroller.h"
 
 #include <cmath>
 
@@ -11,12 +11,12 @@
 #include "framework/global/log.h"
 
 namespace au::projectscene {
-PlayRegionController::PlayRegionController(QObject* parent)
+LoopRegionController::LoopRegionController(QObject* parent)
     : QObject(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
 }
 
-void PlayRegionController::init()
+void LoopRegionController::init()
 {
     globalContext()->currentProjectChanged().onNotify(this, [this]() {
         updateIsActive();
@@ -35,7 +35,7 @@ void PlayRegionController::init()
     updateIsActive();
 }
 
-void PlayRegionController::startInteraction(double pos, bool ctrlPressed)
+void LoopRegionController::startInteraction(double pos, bool ctrlPressed)
 {
     if (!m_isActive) {
         return;
@@ -70,7 +70,7 @@ void PlayRegionController::startInteraction(double pos, bool ctrlPressed)
     }
 }
 
-void PlayRegionController::updatePosition(double pos)
+void LoopRegionController::updatePosition(double pos)
 {
     if (!m_isActive) {
         return;
@@ -122,7 +122,7 @@ void PlayRegionController::updatePosition(double pos)
     m_lastPos = pos;
 }
 
-void au::projectscene::PlayRegionController::handleDrag(double pos)
+void au::projectscene::LoopRegionController::handleDrag(double pos)
 {
     if (!m_isActive) {
         return;
@@ -161,7 +161,7 @@ void au::projectscene::PlayRegionController::handleDrag(double pos)
     playbackController()->setLoopRegion({ ctx->positionToTime(snappedStart), ctx->positionToTime(snappedEnd) });
 }
 
-void PlayRegionController::finishInteraction(double pos)
+void LoopRegionController::finishInteraction(double pos)
 {
     UNUSED(pos);
 
@@ -190,55 +190,55 @@ void PlayRegionController::finishInteraction(double pos)
     m_action = UserInputAction::None;
 }
 
-TimelineContext* PlayRegionController::context() const
+TimelineContext* LoopRegionController::context() const
 {
     return m_context;
 }
 
-double PlayRegionController::startPos() const
+double LoopRegionController::startPos() const
 {
     return context()->timeToPosition(playbackController()->loopRegion().start);
 }
 
-double PlayRegionController::endPos() const
+double LoopRegionController::endPos() const
 {
     return context()->timeToPosition(playbackController()->loopRegion().end);
 }
 
-void PlayRegionController::setStartPos(double pos)
+void LoopRegionController::setStartPos(double pos)
 {
     playbackController()->setLoopRegionStart(context()->positionToTime(pos));
 }
 
-void PlayRegionController::setEndPos(double pos)
+void LoopRegionController::setEndPos(double pos)
 {
     playbackController()->setLoopRegionEnd(context()->positionToTime(pos));
 }
 
-void PlayRegionController::beginPreview()
+void LoopRegionController::beginPreview()
 {
     m_initialRegion = playbackController()->loopRegion();
     m_initialState = playbackController()->isLoopRegionActive();
     playbackController()->setLoopRegionActive(true);
 }
 
-void PlayRegionController::setPreviewStartTime(double time)
+void LoopRegionController::setPreviewStartTime(double time)
 {
     playbackController()->setLoopRegionStart(time);
 }
 
-void PlayRegionController::setPreviewEndTime(double time)
+void LoopRegionController::setPreviewEndTime(double time)
 {
     playbackController()->setLoopRegionEnd(time);
 }
 
-void PlayRegionController::endPreview()
+void LoopRegionController::endPreview()
 {
     playbackController()->setLoopRegion(m_initialRegion);
     playbackController()->setLoopRegionActive(m_initialState);
 }
 
-void PlayRegionController::setContext(TimelineContext* newContext)
+void LoopRegionController::setContext(TimelineContext* newContext)
 {
     m_context = newContext;
     emit contextChanged();
@@ -246,7 +246,7 @@ void PlayRegionController::setContext(TimelineContext* newContext)
     resetSnapGuideline();
 }
 
-void PlayRegionController::updateSnapGuideline(double pos)
+void LoopRegionController::updateSnapGuideline(double pos)
 {
     bool snapEnabled = true;
     double guideline = context()->findGuideline(context()->positionToTime(pos, snapEnabled));
@@ -265,12 +265,12 @@ void PlayRegionController::updateSnapGuideline(double pos)
     }
 }
 
-void PlayRegionController::resetSnapGuideline()
+void LoopRegionController::resetSnapGuideline()
 {
     updateSnapGuideline(-1e9);
 }
 
-double PlayRegionController::calculateSnappedPosition(double pos) const
+double LoopRegionController::calculateSnappedPosition(double pos) const
 {
     bool snapEnabled = true;
     double guideline = context()->findGuideline(context()->positionToTime(pos, snapEnabled));
@@ -281,17 +281,17 @@ double PlayRegionController::calculateSnappedPosition(double pos) const
     return pos;
 }
 
-double PlayRegionController::guidelinePosition() const
+double LoopRegionController::guidelinePosition() const
 {
     return m_snapGuidelinePos;
 }
 
-bool PlayRegionController::guidelineVisible() const
+bool LoopRegionController::guidelineVisible() const
 {
     return muse::RealIsEqualOrMore(m_snapGuidelinePos, 0);
 }
 
-void PlayRegionController::updateIsActive()
+void LoopRegionController::updateIsActive()
 {
     auto currentProject = globalContext()->currentProject();
     m_isActive = currentProject != nullptr;
