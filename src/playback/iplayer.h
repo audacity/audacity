@@ -19,7 +19,7 @@ public:
 
     virtual bool isBusy() const = 0;
 
-    //! `startTime` does not change the current playback region.
+    //! Plays from `startTime`, or from the playback position, to the playable end, or loops the loop region.
     virtual void play(std::optional<muse::secs_t> startTime = std::nullopt) = 0;
     //! Plays `selection` from `startTime`, or from its start. It wins over the loop region, unless playback is seeked past its end.
     virtual void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) = 0;
@@ -36,8 +36,6 @@ public:
     virtual muse::async::Channel<PlaybackStatus> playbackStatusChanged() const = 0;
     virtual muse::ValNt<bool> reachedEnd() const = 0;
 
-    virtual PlaybackRegion playbackRegion() const = 0;
-    virtual void setPlaybackRegion(const PlaybackRegion& region) = 0;
     //! The end of the last clip, or the end of the loop region (active or not) when it lies past it
     virtual muse::secs_t playableEndTime() const = 0;
 
