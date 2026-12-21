@@ -441,30 +441,19 @@ void PlaybackController::doPlay()
         const muse::secs_t position = *m_pausedResumePos;
         m_pausedResumePos.reset();
         if (position < playableEndTime()) {
-            player()->play(position);
+            playFrom(position, m_pausedResumeSelection);
             return;
         }
     }
 
     m_playedSelection.reset();
 
-    //! NOTE: play from the cursor to the playable end
-    const muse::secs_t end = playableEndTime();
-    const muse::secs_t start = lastPlaybackSeekTime();
-    if (end > start) {
-        doChangePlaybackRegion({ start, end });
-    } else {
-        LOGW() << "playback region is not valid";
-    }
-
     if (!isPlaybackStartPositionValid()) {
         return;
     }
 
     if (isStopped()) {
-        //! NOTE: pass the start explicitly: when a loop region is active the play region
-        //! cannot be updated, and playback must still start from the playhead, not from
-        //! the loop region start
+        //! NOTE: play from the cursor to the playable end
         player()->play(lastPlaybackSeekTime());
     } else {
         player()->play();
@@ -662,10 +651,6 @@ void PlaybackController::doChangePlaybackRegion(const PlaybackRegion& region)
 {
     m_pausedResumePos.reset();
 
-    if (isStopped() || m_playedSelection) {
-        player()->setPlaybackRegion(region);
-    }
-
     if (region.isValid()) {
         setLastPlaybackSeekTime(region.start);
     }
@@ -716,6 +701,16 @@ void PlaybackController::stop()
     player()->stop();
 }
 
+void PlaybackController::playFrom(const muse::secs_t position, const std::optional<PlaybackRegion>& selection)
+{
+    m_playedSelection = selection;
+    if (selection) {
+        player()->playSelection(*selection, position);
+    } else {
+        player()->play(position);
+    }
+}
+
 AudioStreamRestorer PlaybackController::suspendForAudioConfiguration(AudioStreamKind streamKind)
 {
     const auto suspendRecording = [this]() -> AudioStreamRestorer {
@@ -734,18 +729,20 @@ AudioStreamRestorer PlaybackController::suspendForAudioConfiguration(AudioStream
     const bool wasPaused = isPaused();
     if (wasPlaying || wasPaused) {
         const muse::secs_t position = player()->playbackPosition();
+        const auto selection = m_playedSelection;
         stop();
         if (!ensurePhysicalStreamStopped()) {
             return {};
         }
         if (wasPaused) {
             m_pausedResumePos = position;
+            m_pausedResumeSelection = selection;
         }
-        return [this, wasPlaying, position]() {
+        return [this, wasPlaying, position, selection]() {
             if (!wasPlaying) {
                 return true;
             }
-            player()->play(position);
+            playFrom(position, selection);
             return isPlaying();
         };
     }
@@ -985,12 +982,6 @@ void PlaybackController::setLoopRegionEnd(const muse::secs_t time)
 void PlaybackController::setLoopRegionActive(const bool active)
 {
     player()->setLoopRegionActive(active);
-
-    if (!active && !isStopped()) {
-        //! NOTE: the play region keeps the loop bounds: give the running playback its range back
-        player()->setPlaybackRegion(m_playedSelection ? m_playedSelection->region
-                                    : PlaybackRegion { lastPlaybackSeekTime(), playableEndTime() });
-    }
 }
 
 void PlaybackController::clearLoopRegion()
@@ -1282,8 +1273,7 @@ muse::secs_t PlaybackController::playbackEndTime() const
         return playableEnd;
     }
 
-    const PlaybackRegion playbackRegion = player()->playbackRegion();
-    return playbackRegion.isValid() ? std::min(playbackRegion.end, playableEnd) : playableEnd;
+    return m_playedSelection ? std::min(m_playedSelection->region.end, playableEnd) : playableEnd;
 }
 
 //! The player's playable end, or the end of the played selection when it reaches past it

@@ -1022,7 +1022,6 @@ muse::Ret EffectExecutionScenario::doPreviewEffect(const EffectId& effectId, Eff
         // makes it clear to the user.
         const auto loopWasActive = player->isLoopRegionActive();
         player->setLoopRegionActive(false);
-        player->setPlaybackRegion({ effect.mT0, newCtx.t1 });
         // The playhead may be left anywhere by a previous (stopped) preview. Move it to the start now, otherwise
         // the position jump after the stream has started may make the playback controller stop playback right away.
         player->seek(effect.mT0, false);
