@@ -143,7 +143,7 @@ void NotifyingSelectedRegion::Notify(bool delayed)
     }
 }
 
-void PlayRegion::SetActive(bool active)
+void LoopRegion::SetActive(bool active)
 {
     if (mActive != active) {
         mActive = active;
@@ -158,7 +158,7 @@ void PlayRegion::SetActive(bool active)
     }
 }
 
-void PlayRegion::SetStart(double start)
+void LoopRegion::SetStart(double start)
 {
     if (mStart != start) {
         if (mActive) {
@@ -169,7 +169,7 @@ void PlayRegion::SetStart(double start)
     }
 }
 
-void PlayRegion::SetEnd(double end)
+void LoopRegion::SetEnd(double end)
 {
     if (mEnd != end) {
         if (mActive) {
@@ -180,7 +180,7 @@ void PlayRegion::SetEnd(double end)
     }
 }
 
-void PlayRegion::SetTimes(double start, double end)
+void LoopRegion::SetTimes(double start, double end)
 {
     if (mStart != start || mEnd != end) {
         if (mActive) {
@@ -191,28 +191,29 @@ void PlayRegion::SetTimes(double start, double end)
     }
 }
 
-void PlayRegion::SetAllTimes(double start, double end)
+void LoopRegion::SetAllTimes(double start, double end)
 {
-    SetTimes(start, end);
+    // Before SetTimes notifies
     mLastActiveStart = start, mLastActiveEnd = end;
+    SetTimes(start, end);
 }
 
-void PlayRegion::Clear()
+void LoopRegion::Clear()
 {
     SetAllTimes(invalidValue, invalidValue);
 }
 
-bool PlayRegion::IsClear() const
+bool LoopRegion::IsClear() const
 {
     return GetStart() == invalidValue && GetEnd() == invalidValue;
 }
 
-bool PlayRegion::IsLastActiveRegionClear() const
+bool LoopRegion::IsLastActiveRegionClear() const
 {
     return GetLastActiveStart() == invalidValue && GetLastActiveEnd() == invalidValue;
 }
 
-void PlayRegion::Order()
+void LoopRegion::Order()
 {
     if (mStart >= 0 && mEnd >= 0 && mStart > mEnd) {
         std::swap(mStart, mEnd);
@@ -223,7 +224,7 @@ void PlayRegion::Order()
     }
 }
 
-void PlayRegion::Notify()
+void LoopRegion::Notify()
 {
     Publish({});
 }

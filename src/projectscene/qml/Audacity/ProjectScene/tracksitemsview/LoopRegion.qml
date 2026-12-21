@@ -11,9 +11,9 @@ Rectangle {
 
     required property TimelineContext context
 
-    property alias start: playRegionModel.start
-    property alias end: playRegionModel.end
-    property alias active: playRegionModel.active
+    property alias start: loopRegionModel.start
+    property alias end: loopRegionModel.end
+    property alias active: loopRegionModel.active
 
     y: 0
     height: parent.height / 2
@@ -31,7 +31,7 @@ Rectangle {
     onEndChanged: updatePosition()
 
     Component.onCompleted: {
-        playRegionModel.init()
+        loopRegionModel.init()
     }
 
     Connections {
@@ -46,8 +46,8 @@ Rectangle {
         }
     }
 
-    PlayRegionModel {
-        id: playRegionModel
+    LoopRegionModel {
+        id: loopRegionModel
     }
 
     MouseArea {

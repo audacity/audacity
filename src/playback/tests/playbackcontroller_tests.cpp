@@ -391,9 +391,8 @@ TEST_F(PlaybackControllerTests, TogglePlay_WhenStopped)
 
 /**
  * @brief Toggle play passes the playhead position to the player
- * @details With an active loop region the play region cannot be updated, so the
- *          explicit start time is what makes playback start from the playhead
- *          instead of the loop region start (issue #11074)
+ * @details With an active loop region, the explicit start time is what makes playback
+ *          start from the playhead instead of the loop region start (issue #11074)
  */
 TEST_F(PlaybackControllerTests, TogglePlay_WhenStopped_PassesPlayheadToPlayer)
 {
@@ -923,7 +922,7 @@ TEST_F(PlaybackControllerTests, TogglePlay_WhenPaused)
 /**
  * @brief Toggle play when paused with an active loop region resumes
  * @details Play after pause must resume from the paused position, not restart,
- *          regardless of the loop region owning the player's play region
+ *          regardless of the loop region
  */
 TEST_F(PlaybackControllerTests, TogglePlay_WhenPaused_WithActiveLoop_Resumes)
 {
@@ -932,7 +931,7 @@ TEST_F(PlaybackControllerTests, TogglePlay_WhenPaused_WithActiveLoop_Resumes)
     .WillByDefault(Return(PlaybackStatus::Stopped));
     changePlaybackRegion(0.0, PROJECT_END);
 
-    //! [GIVEN] A loop region is active; the player's play region is the loop region
+    //! [GIVEN] A loop region is active
     ON_CALL(*m_player, isLoopRegionActive())
     .WillByDefault(Return(true));
 
@@ -1143,8 +1142,8 @@ TEST_F(PlaybackControllerTests, Seek_WithTriggeringPlay_FromTimeThatIsMoreThanTo
 }
 
 /*
- * Seeks with an active loop region, every state: the play region is the loop region, but a
- * seek may leave it in either direction. Within the playable range a seek continues (or
+ * Seeks with an active loop region, every state: a seek may leave the loop region in either
+ * direction. Within the playable range a seek continues (or
  * starts) playback from the seek time; beyond the playable end there is nothing to play.
  * The engine side (where the stream lands, when it loops) is covered by
  * DefaultPlaybackPolicyTests; the loop region {40, 60} lies inside a project ending at 100.
@@ -1743,9 +1742,8 @@ TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_PastTheLoopEnd_P
 
 /**
  * @brief SPEC (PR #12755): a seek inside the loop region while stopped plays from the seek time
- * @details With an active loop region the player's play region is the loop region, so a
- *          play without an explicit start would begin at the loop start, not where the
- *          user clicked
+ * @details With an active loop region, a play without an explicit start would begin at the
+ *          loop start, not where the user clicked
  */
 TEST_F(PlaybackControllerTests, Seek_WhenStopped_WithActiveLoop_InsideTheLoop_PlaysFromTheSeekTime)
 {
@@ -2627,8 +2625,8 @@ TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingPastTheLoop_KeepsPlayi
 
 /**
  * @brief Turning looping off while playing a selection keeps the selection as the playback end
- * @details With looping on, the selection plays as a one-shot range and the play region is the
- *          loop region; once looping is off, the selection must bound the playback, not the loop
+ * @details With looping on, the selection plays as a one-shot range; once looping is off, the
+ *          selection must bound the playback, not the loop
  */
 TEST_F(PlaybackControllerTests, LoopTurnedOff_WhilePlayingASelection_KeepsTheSelectionEnd)
 {
