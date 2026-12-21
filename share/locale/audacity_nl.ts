@@ -347,7 +347,7 @@ Hierdoor worden uw projecten niet verwijderd.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="136"/>
         <source>Elapsed time: %1</source>
-        <translation type="unfinished"/>
+        <translation>Verstreken tijd: %1</translation>
     </message>
 </context>
 <context>
@@ -535,7 +535,7 @@ Hierdoor worden uw projecten niet verwijderd.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
         <source>&amp;Minimize</source>
-        <translation type="unfinished"/>
+        <translation>Minimaliseren</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
@@ -776,7 +776,7 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
         <extracomment>Link to the General page in Preferences in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Voorkeuren &gt; Algemeen</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="40"/>
@@ -806,7 +806,7 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
         <source>Don’t turn on</source>
         <extracomment>This button completes setup without sharing anonymous usage information in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Niet inschakelen</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="90"/>
@@ -1057,7 +1057,7 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
         <source>Turn on</source>
         <extracomment>This button enables sharing of anonymous usage information and completes setup.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Inschakelen</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="153"/>
@@ -1643,7 +1643,7 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/UsageInfoDescription.qml" line="16"/>
         <source>To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This UUID does not contain any personally identifiable information. If you’ve enabled this in an earlier version of Audacity, we’ll use the same ID instead of creating a new one. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <extracomment>UUID means universally unique identifier. %1 is the privacy policy URL. Keep the HTML link around the translated link text.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Om ons inzicht te geven in hoe vaak Audacity wordt gebruikt, genereren we voor elke installatie een willekeurig ID (UUID). Dit UUID bevat geen persoonlijk identificeerbare gegevens. Als u dit in een eerdere versie van Audacity hebt ingeschakeld, gebruiken we hetzelfde ID in plaats van een nieuw ID aan te maken. Wilt u meer weten? Bekijk dan ons &lt;a href=&quot;%1&quot;&gt;privacybeleid&lt;/a&gt;.</translation>
     </message>
 </context>
 <context>
@@ -1739,7 +1739,7 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <translation>Opties afspeelsnelheid</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
@@ -1750,17 +1750,17 @@ Sla na het herstel de projecten op om er zeker van te zijn dat de wijzigingen op
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Afspeelsnelheid</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Afspeelsnelheid verhogen</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Afspeelsnelheid verlagen</translation>
     </message>
 </context>
 <context>
@@ -3089,7 +3089,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1461"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Uploaden annuleren</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="728"/>
@@ -3097,7 +3097,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1468"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Uploaden geannuleerd</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1400"/>
@@ -3300,13 +3300,13 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="53"/>
         <source>Minimize window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Venster minimaliseren</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="63"/>
         <source>Zoom window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Venster zoomen</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="73"/>
@@ -3452,7 +3452,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="28"/>
         <source>View project on audio.com</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Project weergeven in audio.com</translation>
+        <translation>Project weergeven op audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="40"/>
@@ -3657,7 +3657,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fades bewerken</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3705,109 +3705,109 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="216"/>
         <source>Increase track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Trackhoogte verhogen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="228"/>
         <source>Decrease track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Trackhoogte verlagen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="240"/>
         <source>Increase all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes verhogen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="250"/>
         <source>Decrease all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes verlagen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="260"/>
         <source>Collapse tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="272"/>
         <source>Expand tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tracks uitklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="284"/>
         <source>Collapse all tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Alle tracks samenvouwen</translation>
+        <translation>Alle tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="294"/>
         <source>Expand collapsed tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ingeklapte tracks uitklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="304"/>
         <source>Fit tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tracks aanpassen aan hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="316"/>
         <source>Fit all tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle tracks aanpassen aan hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="326"/>
         <source>Reset track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Trackhoogte herstellen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="338"/>
         <source>Reset all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes herstellen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="348"/>
         <source>Increase selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hoogte van geselecteerde tracks verhogen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="358"/>
         <source>Decrease selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hoogte van geselecteerde tracks verlagen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="368"/>
         <source>Collapse selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="378"/>
         <source>Expand selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks uitklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="388"/>
         <source>Fit selected tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks aanpassen aan hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="398"/>
         <source>Reset selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hoogte van geselecteerde tracks herstellen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="408"/>
@@ -3885,13 +3885,13 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="531"/>
         <source>Move playhead to track start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelkop naar begin track verplaatsen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="541"/>
         <source>Move playhead to track end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelkop naar einde track verplaatsen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="551"/>
@@ -4007,7 +4007,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="128"/>
         <source>Change play region</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelgebied wijzigen</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="141"/>
@@ -4127,13 +4127,13 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="341"/>
         <source>Solo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks solo</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="351"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks solo opheffen</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="366"/>
@@ -4157,19 +4157,19 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="396"/>
         <source>Increase playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelsnelheid verhogen</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="406"/>
         <source>Decrease playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelsnelheid verlagen</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="416"/>
         <source>Toggle normal playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Normale afspeelsnelheid aan/uit</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="426"/>
@@ -4199,7 +4199,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="42"/>
         <source>Record (second choice)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. Records the other way than Record: on a new track, or on the current track when &quot;Record on a new track&quot; is turned on</extracomment>
-        <translation type="unfinished"/>
+        <translation>Opnemen (tweede keuze)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="73"/>
@@ -4560,7 +4560,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="616"/>
         <source>Toggle spectral view</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Spectrale selectie aan/uit</translation>
+        <translation>Spectrale weergave aan/uit</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="626"/>
@@ -5499,25 +5499,25 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="218"/>
         <source>Increase track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Trackhoogte verhogen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="230"/>
         <source>Decrease track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Trackhoogte verlagen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="242"/>
         <source>Increase all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes verhogen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="252"/>
         <source>Decrease all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes verlagen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="318"/>
@@ -5529,7 +5529,7 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="340"/>
         <source>Reset all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle trackhoogtes herstellen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="350"/>
@@ -5547,19 +5547,19 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="370"/>
         <source>Collapse the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De geselecteerde tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="380"/>
         <source>Expand the selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De geselecteerde tracks weer uitklappen tot hun oorspronkelijke hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="390"/>
         <source>Fit the selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De geselecteerde tracks aanpassen aan de hoogte van het scherm en de overige inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="400"/>
@@ -5583,31 +5583,31 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="262"/>
         <source>Collapse the focused or selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De geselecteerde of gemarkeerde tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="274"/>
         <source>Expand the focused or selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De gemarkeerde of geselecteerde tracks weer uitklappen tot hun oorspronkelijke hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="286"/>
         <source>Collapse all tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Alle tracks samenvouwen</translation>
+        <translation>Alle tracks inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="296"/>
         <source>Expand all collapsed tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alle ingeklapte sporen weer uitklappen tot hun oorspronkelijke hoogte</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="306"/>
         <source>Fit the focused or selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>De gemarkeerde of geselecteerde tracks aanpassen aan de hoogte van het scherm en de overige inklappen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="328"/>
@@ -5679,13 +5679,13 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="533"/>
         <source>Move playhead to track start</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelkop naar begin track verplaatsen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="543"/>
         <source>Move playhead to track end</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspeelkop naar einde track verplaatsen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="553"/>
@@ -5919,13 +5919,13 @@ Probeer uitgerekte clips te resetten of de tracks te mixen en renderen voordat u
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="343"/>
         <source>Solo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks solo</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="353"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Geselecteerde tracks solo opheffen</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="368"/>
@@ -13016,7 +13016,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="138"/>
         <source>Apply</source>
         <extracomment>Label of the dialog button that applies the effect</extracomment>
-        <translation>Pas toe</translation>
+        <translation>Toepassen</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="752"/>
@@ -18441,7 +18441,7 @@ Ze wordt niet geladen.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeterDbRangeSection.qml" line="27"/>
         <source>dB range</source>
-        <translation>dB-berei</translation>
+        <translation>dB-bereik</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MonoStereoConversionSection.qml" line="11"/>
@@ -20701,7 +20701,7 @@ Probeer het opnieuw en selecteer een originele naam.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
         <source>Browse</source>
-        <translation>Blader</translation>
+        <translation>Bladeren</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
@@ -24358,7 +24358,7 @@ Wilt u doorgaan?</translation>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackspanelcontextmenumodel.cpp" line="28"/>
         <source>Fit tracks to height</source>
-        <translation type="unfinished"/>
+        <translation>Tracks aanpassen aan hoogte</translation>
     </message>
 </context>
 <context>
@@ -24382,7 +24382,7 @@ Wilt u doorgaan?</translation>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="208"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/FilePicker.qml" line="46"/>
         <source>Browse</source>
-        <translation>Blader</translation>
+        <translation>Bladeren</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/FilePicker.qml" line="55"/>
@@ -24795,7 +24795,7 @@ Wilt u doorgaan?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="153"/>
         <source>Apply</source>
-        <translation>Pas toe</translation>
+        <translation>Toepassen</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="154"/>
