@@ -12,7 +12,7 @@
 #include "playback/iplaybackcontroller.h"
 
 namespace au {
-class PlayRegionModel : public QObject, public muse::Contextable, public muse::async::Asyncable
+class LoopRegionModel : public QObject, public muse::Contextable, public muse::async::Asyncable
 {
     Q_OBJECT
 
@@ -23,7 +23,7 @@ class PlayRegionModel : public QObject, public muse::Contextable, public muse::a
     muse::ContextInject<playback::IPlaybackController> playbackController{ this };
 
 public:
-    explicit PlayRegionModel(QObject* parent = nullptr);
+    explicit LoopRegionModel(QObject* parent = nullptr);
 
     Q_INVOKABLE void init();
 

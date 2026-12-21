@@ -55,7 +55,7 @@ public:
         ON_CALL(*m_globalContext, currentTrackeditProject())
         .WillByDefault(Return(m_trackeditProject));
 
-        //! NOTE: a real, headless au3 project provides ViewInfo (play region),
+        //! NOTE: a real, headless au3 project provides ViewInfo (loop region),
         //! the track list and the audio IO token storage
         m_projectAccessor = std::make_shared<au3::Au3ProjectAccessor>(muse::modularity::globalCtx());
 
@@ -108,12 +108,12 @@ public:
         return *reinterpret_cast<au3::Au3Project*>(m_projectAccessor->au3ProjectPtr());
     }
 
-    //! NOTE: the loop region is au3's ViewInfo::playRegion in its active state
+    //! NOTE: the loop region is au3's ViewInfo::loopRegion in its active state
     void setLoopRegion(double start, double end)
     {
-        auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-        playRegion.SetAllTimes(start, end);
-        playRegion.SetActive(true);
+        auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+        loopRegion.SetAllTimes(start, end);
+        loopRegion.SetActive(true);
     }
 
     muse::modularity::ContextPtr m_ctx;
@@ -255,12 +255,40 @@ TEST_F(Au3PlayerTests, PlayedSelectionExtendedWhilePlaying_MovesWhereTheEngineSt
                                       true /*endsPlayback*/ }));
 }
 
-/**
- * @brief Play with an inactive play region streams from the cursor to the track end
- */
-TEST_F(Au3PlayerTests, Play_WithInactivePlayRegion_CoversFromCursorToTrackEnd)
+TEST_F(Au3PlayerTests, LoopRegionClearedWhilePlaying_LetsTheEnginePlayOnToTheTrackEnd)
 {
-    //! [GIVEN] The cursor is at 0.1 secs (an inactive, empty play region)
+    //! [GIVEN] Playing with an active loop region {0.3, 0.8} reaching past the track end
+    auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+    loopRegion.SetAllTimes(0.3, 0.8);
+    loopRegion.SetActive(true);
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
+    m_player->play(muse::secs_t(0.0));
+    ASSERT_TRUE(mapper);
+
+    //! [WHEN] The loop region is cleared
+    m_player->clearLoopRegion();
+    mapper->advanceDeviceClock(0); // As on the engine's next callback
+
+    //! [THEN] The engine plays on to the end of the track
+    const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }),
+              (audio::ProjectPeriod { 0, frames(TRACK_DURATION), true /*endsPlayback*/ }));
+}
+
+/**
+ * @brief Play with an inactive loop region streams from the cursor to the track end
+ */
+TEST_F(Au3PlayerTests, Play_WithInactiveLoopRegion_CoversFromCursorToTrackEnd)
+{
+    //! [GIVEN] The cursor is at 0.1 secs (an inactive, empty loop region)
     m_player->seek(muse::secs_t(0.1));
 
     //! [THEN] The transport runs from the cursor to the track end
@@ -282,9 +310,9 @@ TEST_F(Au3PlayerTests, Play_WithInactivePlayRegion_CoversFromCursorToTrackEnd)
 TEST_F(Au3PlayerTests, Play_WithInactiveLoopRegionPastTrackEnd_RunsToTheLoopEnd)
 {
     //! [GIVEN] An inactive loop region {0.3, 0.8} reaching past the track end (0.5)
-    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-    playRegion.SetAllTimes(0.3, 0.8);
-    playRegion.SetActive(false);
+    auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+    loopRegion.SetAllTimes(0.3, 0.8);
+    loopRegion.SetActive(false);
 
     //! [GIVEN] The cursor is at 0.1 secs
     m_player->seek(muse::secs_t(0.1));
@@ -347,9 +375,9 @@ TEST_F(Au3PlayerTests, PlaySelection_WithActiveLoopRegion_GivesTheEngineAMapperT
 }
 
 /**
- * @brief Seek while a loop region is active does not touch the play region
+ * @brief Seek while a loop region is active does not change it
  */
-TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangePlayRegion)
+TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangeIt)
 {
     //! [GIVEN] An active loop region
     constexpr auto loopStart = 0.1;
@@ -359,27 +387,25 @@ TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangePlayRegion)
     //! [WHEN] Seek outside of it
     m_player->seek(muse::secs_t(0.05));
 
-    //! [THEN] The play region is unchanged, only the position moved
-    const auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
-    EXPECT_NEAR(playRegion.GetEnd(), 0.2, TIME_TOLERANCE);
+    //! [THEN] The loop region is unchanged, only the position moved
+    const auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+    EXPECT_NEAR(loopRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(loopRegion.GetEnd(), 0.2, TIME_TOLERANCE);
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.05, TIME_TOLERANCE);
 }
 
 /**
- * @brief SPEC (PR #12755): an in-stream seek keeps the play region the stream was started on
- * @details The inactive play region is the range of the running stream (a played selection
- *          here). The engine seeks within it, past it to the playable end, or back into it, and
- *          needs the range for that; collapsing the region onto the seek position made the
- *          engine run on to the playable end from any seek
+ * @brief SPEC (PR #12755): an in-stream seek keeps the inactive loop region
+ * @details Collapsing the region onto the seek position used to make the engine run on to the
+ *          playable end from any seek
  */
-TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
+TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsTheLoopRegion)
 {
-    //! [GIVEN] The selection {0.1, 0.3} is being played (an inactive play region)
-    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-    playRegion.SetStart(0.1);
-    playRegion.SetEnd(0.3);
-    playRegion.SetActive(false);
+    //! [GIVEN] An inactive loop region {0.1, 0.3}, and playing
+    auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+    loopRegion.SetStart(0.1);
+    loopRegion.SetEnd(0.3);
+    loopRegion.SetActive(false);
     std::shared_ptr<audio::IPlaybackMapper> mapper;
     EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
     .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
@@ -393,15 +419,15 @@ TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
     ASSERT_TRUE(mapper);
 
-    //! [WHEN] Seek inside the selection, applied to the running stream
+    //! [WHEN] Seek inside the loop region, applied to the running stream
     m_player->seek(muse::secs_t(0.2), true);
 
     //! [THEN] The engine is asked to seek
     EXPECT_TRUE(mapper->hasPendingSeek());
 
-    //! [THEN] The play region still is the selection, the position moved
-    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
-    EXPECT_NEAR(playRegion.GetEnd(), 0.3, TIME_TOLERANCE);
+    //! [THEN] The loop region is unchanged, the position moved
+    EXPECT_NEAR(loopRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(loopRegion.GetEnd(), 0.3, TIME_TOLERANCE);
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
 }
 
@@ -411,10 +437,10 @@ TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
 TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlaybackPositionOnly)
 {
     //! [GIVEN] An inactive loop region {0.1, 0.3}, nothing plays
-    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
-    playRegion.SetStart(0.1);
-    playRegion.SetEnd(0.3);
-    playRegion.SetActive(false);
+    auto& loopRegion = ViewInfo::Get(projectRef()).loopRegion;
+    loopRegion.SetStart(0.1);
+    loopRegion.SetEnd(0.3);
+    loopRegion.SetActive(false);
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
 
     //! [WHEN] Seek
@@ -422,8 +448,8 @@ TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlaybackPositionOnly)
 
     //! [THEN] The playback position moves, the loop region does not
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
-    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
-    EXPECT_NEAR(playRegion.GetEnd(), 0.3, TIME_TOLERANCE);
+    EXPECT_NEAR(loopRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(loopRegion.GetEnd(), 0.3, TIME_TOLERANCE);
 }
 
 /**

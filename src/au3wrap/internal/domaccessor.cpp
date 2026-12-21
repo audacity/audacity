@@ -338,11 +338,11 @@ void DomAccessor::clearAllLabelSelection(Au3Project& prj)
 
 double DomAccessor::playableEndTime(const Au3Project& prj)
 {
-    const auto& playRegion = ViewInfo::Get(prj).playRegion;
+    const auto& loopRegion = ViewInfo::Get(prj).loopRegion;
 
     double end = Au3TrackList::Get(prj).GetEndTime();
-    if (!playRegion.IsLastActiveRegionClear()) {
-        end = std::max(end, playRegion.GetLastActiveEnd());
+    if (!loopRegion.IsLastActiveRegionClear()) {
+        end = std::max(end, loopRegion.GetLastActiveEnd());
     }
 
     return end;
