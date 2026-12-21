@@ -25,8 +25,10 @@ public:
     MOCK_METHOD(muse::async::Channel<PlaybackStatus>, playbackStatusChanged, (), (const, override));
     MOCK_METHOD(muse::ValNt<bool>, reachedEnd, (), (const, override));
 
+    MOCK_METHOD(bool, isPlayingWithDefaultPolicy, (), (const, override));
     MOCK_METHOD(PlaybackRegion, playbackRegion, (), (const, override));
     MOCK_METHOD(void, setPlaybackRegion, (const PlaybackRegion&), (override));
+    MOCK_METHOD(muse::secs_t, playableEndTime, (), (const, override));
 
     MOCK_METHOD(PlaybackRegion, loopRegion, (), (const, override));
     MOCK_METHOD(void, loopEditingBegin, (), (override));

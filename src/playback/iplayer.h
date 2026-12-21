@@ -34,8 +34,12 @@ public:
     virtual muse::async::Channel<PlaybackStatus> playbackStatusChanged() const = 0;
     virtual muse::ValNt<bool> reachedEnd() const = 0;
 
+    virtual bool isPlayingWithDefaultPolicy() const = 0;
+
     virtual PlaybackRegion playbackRegion() const = 0;
     virtual void setPlaybackRegion(const PlaybackRegion& region) = 0;
+    //! The end of the last clip, or the end of the loop region (active or not) when it lies past it
+    virtual muse::secs_t playableEndTime() const = 0;
 
     virtual muse::async::Notification loopRegionChanged() const = 0;
     virtual PlaybackRegion loopRegion() const = 0;
