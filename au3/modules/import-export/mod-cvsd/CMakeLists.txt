@@ -5,14 +5,13 @@ CVSD import/export.
 set( TARGET au3-mod-cvsd )
 
 set( SOURCES
+   CVSD.cpp
+   CVSD.h
    ExportCVSD.cpp
    ExportCVSD.h
    ImportCVSD.cpp
    ImportCVSD.h
 )
-
-# CVSD.cpp is only a DEFINE_MODULE_ENTRIES stub for the AU3 dynamic-module
-# build and is not compiled here, as with mod-wavpack's WavPack.cpp.
 
 set( LIBRARIES
 PUBLIC

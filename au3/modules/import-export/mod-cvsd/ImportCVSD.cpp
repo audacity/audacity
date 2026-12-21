@@ -10,6 +10,7 @@
 #include "au3-import-export/ImportProgressListener.h"
 #include "CVSD.h"
 #include "au3-import-export/ImportUtils.h"
+#include "au3-math/SampleFormat.h"
 #include "au3-tags/Tags.h"
 #include "au3-wave-track/WaveTrack.h"
 
@@ -49,54 +50,6 @@ private:
 static const auto exts = {
   wxT("cvsd"), wxT("cvsdm")
 };
-
-void cvsd_decode(int16_t *voice_frame, const uint8_t *cvsd_in_pack, size_t len, T_CVSD_MAIN_STRUCT& params)
-{
-    int32_t tmp1, tmp2, tmp3;
-    size_t i;
-
-    for (i = 0; i<len; i++)
-    {
-        params.In_current = (cvsd_in_pack[i / 8] >> (7 - i % 8)) & 1; //extract current bit from byte
-
-        params.In_current = 2 * params.In_current - 1;   // 0 --> -1; 1 --> 1
-
-        params.bit_accum = params.In_current + params.prev1 + params.prev2;
-
-        tmp1 = (SYLLABIC_CONST * params.dec_step) >> 15;
-
-        if (std::abs(params.bit_accum) == 3)
-            params.dec_step = tmp1 + DELTA_MAX;
-        else
-            params.dec_step = tmp1 + DELTA_MIN;
-
-        //  Primary reconstruction integration
-        tmp1 = (INTEG_B1 * params.dec_prev1) >> 15;
-        tmp2 = (INTEG_B2 * params.dec_prev2) >> 15;
-
-        tmp3 = (INTEG_G2D * params.dec_step) >> 15;
-        tmp3 = tmp3 * params.In_current;
-
-        tmp1 = tmp1 - tmp2 + tmp3;
-
-        //  Saturation process
-        if (tmp1 >= 32767)        // up overflow
-            params.Out_current = 32767;
-        else if (tmp1 <= -32768)  // down overflow
-            params.Out_current = -32768;
-        else                      // no overflow
-            params.Out_current = tmp1;
-
-        //  Shift
-        params.prev2 = params.prev1;
-        params.prev1 = params.In_current;
-
-        params.dec_prev2 = params.dec_prev1;
-        params.dec_prev1 = params.Out_current;
-
-        voice_frame[i] = params.Out_current;
-    }
-}
 
 CVSDImportPlugin::CVSDImportPlugin()
     :  ImportPlugin(FileExtensions(exts.begin(), exts.end()))
