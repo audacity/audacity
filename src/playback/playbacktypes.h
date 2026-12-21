@@ -29,6 +29,12 @@ enum class PlaybackStatus {
     Running
 };
 
+//! Where a playback ran to, when it ended on its own
+enum class PlaybackEnd {
+    PlayableEnd,
+    SelectionEnd
+};
+
 struct PlaybackRegion
 {
     muse::secs_t start;

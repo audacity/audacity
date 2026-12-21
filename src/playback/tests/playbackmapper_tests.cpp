@@ -67,6 +67,7 @@ TEST_F(PlaybackMapperTests, PlaysToThePlayableEnd)
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
     EXPECT_EQ(engine.deviceToProjectPeriod({ playableEnd - seekTime }), projectPeriod(playableEnd, playableEnd, endsPlayback));
     EXPECT_EQ(engine.deviceToProjectPeriod({ playableEnd }), projectPeriod(playableEnd, playableEnd, endsPlayback));
+    EXPECT_FALSE(player.endsAtTheSelectionEnd());
 }
 
 TEST_F(PlaybackMapperTests, SegmentIsAtMostTheLengthAskedFor)
@@ -214,6 +215,7 @@ TEST_F(PlaybackMapperTests, SelectionBoundsPlaybackEvenPastThePlayableEnd)
 
     //! [THEN] It plays to its end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(selection.startTime, selection.endTime, endsPlayback));
+    EXPECT_TRUE(player.endsAtTheSelectionEnd());
 }
 
 TEST_F(PlaybackMapperTests, SelectionWinsOverTheLoop)
@@ -264,6 +266,7 @@ TEST_F(PlaybackMapperTests, SeekPastTheSelectionEndPlaysToThePlayableEnd)
 
     //! [THEN] It plays to the playable end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
+    EXPECT_FALSE(player.endsAtTheSelectionEnd());
 }
 
 TEST_F(PlaybackMapperTests, SeekPastTheSelectionEndIntoTheLoopLoops)
@@ -322,6 +325,7 @@ TEST_F(PlaybackMapperTests, SeekBackIntoTheSelectionMakesItBoundPlaybackAgain)
 
     //! [THEN] It stops at the selection end again
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, selection.endTime, endsPlayback));
+    EXPECT_TRUE(player.endsAtTheSelectionEnd());
 }
 
 TEST_F(PlaybackMapperTests, SeekedPastTheSelectionPlaybackKeepsGoingOnAnotherChange)
@@ -359,6 +363,7 @@ TEST_F(PlaybackMapperTests, SelectionEndMovedBehindPlaybackEndsIt)
 
     //! [THEN] Playback has ended: only a seek lets it run past the selection end
     EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(2, 2, endsPlayback));
+    EXPECT_TRUE(player.endsAtTheSelectionEnd());
 }
 
 TEST_F(PlaybackMapperTests, SelectionEndMovedPastPlaybackSeekedPastItBoundsPlaybackAgain)
