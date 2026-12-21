@@ -95,6 +95,7 @@ private:
 
     muse::Ret importStartupMedia(const muse::rcommand::Params& params);
     muse::Ret processMediaFiles(const muse::io::paths_t& paths);
+    muse::Ret doImport(const IAudacityProjectPtr& project, const muse::io::paths_t& paths);
     muse::Ret closeProject();
 
     muse::Ret openProject(const muse::io::path_t& path,
