@@ -53,7 +53,7 @@ public:
     bool isRunning() const override;
     PlaybackStatus playbackStatus() const override;
     muse::async::Channel<PlaybackStatus> playbackStatusChanged() const override;
-    muse::ValNt<bool> reachedEnd() const override;
+    muse::async::Channel<PlaybackEnd> playbackEnded() const override;
 
     muse::secs_t playableEndTime() const override;
 
@@ -92,7 +92,7 @@ private:
     muse::async::Notification m_loopRegionChanged;
 
     muse::ValCh<PlaybackStatus> m_playbackStatus;
-    muse::ValNt<bool> m_reachedEnd;
+    muse::async::Channel<PlaybackEnd> m_playbackEnded;
 
     muse::ValCh<muse::secs_t> m_playbackPosition;
 

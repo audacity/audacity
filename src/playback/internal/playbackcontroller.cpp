@@ -128,9 +128,8 @@ void PlaybackController::init()
         m_isPlayingChanged.notify();
     });
 
-    // No need to assert that we're on the main thread here: this is the init method of a controller...
-    player()->playbackPositionChanged().onReceive(this, [this](const muse::secs_t&) {
-        onPlaybackPositionChanged();
+    player()->playbackEnded().onReceive(this, [this](PlaybackEnd end) {
+        onPlaybackEnded(end);
     });
 
     player()->loopRegionChanged().onNotify(this, [this](){
@@ -320,33 +319,19 @@ void PlaybackController::onSelectionChanged()
     const PlaybackRegion selection = selectionPlaybackRegion();
     if (selection.isValid()) {
         doChangePlaybackRegion(selection);
-        m_playedSelection->region = selection;
-        if (!isPlaybackPositionAfter(selection.end)) {
-            m_playedSelection->seekedPastTheEnd = false;
-        }
+        m_playedSelection = selection;
         player()->setPlayedSelection(selection);
     }
 }
 
-void PlaybackController::onPlaybackPositionChanged()
+void PlaybackController::onPlaybackEnded(const PlaybackEnd end)
 {
-    if (!isPlaying()) {
-        //! NOTE: seek() also reports positions while stopped or recording
-        return;
-    }
-
-    if (!hasReachedPlaybackEnd()) {
-        return;
-    }
-
-    if (m_playedSelection && !m_playedSelection->seekedPastTheEnd) {
-        const muse::secs_t selectionEnd = m_playedSelection->region.end;
+    if (end == PlaybackEnd::SelectionEnd && m_playedSelection) {
+        const muse::secs_t selectionEnd = m_playedSelection->end;
         stop();
         doSeek(selectionEnd, false);
-    } else if (isPlaybackPositionAtOrAfter(playableEndTime())) {
-        stopAndSeekToLastSeekTime();
     } else {
-        stop();
+        stopAndSeekToLastSeekTime();
     }
 }
 
@@ -482,7 +467,7 @@ muse::Ret PlaybackController::playSelectionAction()
     doChangePlaybackRegion(selection);
 
     //! NOTE: before the start check: the selection is playable to its end, even past the last clip
-    m_playedSelection = PlayedSelection { selection };
+    m_playedSelection = selection;
 
     if (!isPlaybackStartPositionValid()) {
         m_playedSelection.reset();
@@ -605,9 +590,6 @@ muse::Ret PlaybackController::onSeekAction(const Params& params)
 //! playback runs on to the playable end
 void PlaybackController::seekWhilePlayingSelection(const muse::secs_t secs)
 {
-    //! NOTE: before the seek, as the player reports the new position re-entrantly
-    m_playedSelection->seekedPastTheEnd = secs > m_playedSelection->region.end;
-
     if (isPlaying()) {
         doSeek(secs, true);
         return;
@@ -616,7 +598,7 @@ void PlaybackController::seekWhilePlayingSelection(const muse::secs_t secs)
     //! NOTE: a seek tears a paused stream down: restart from the seek time
     player()->stop();
     doSeek(secs, false);
-    player()->playSelection(m_playedSelection->region, secs);
+    player()->playSelection(*m_playedSelection, secs);
 }
 
 void PlaybackController::doSeek(const muse::secs_t secs, bool applyIfPlaying)
@@ -1255,46 +1237,14 @@ bool PlaybackController::isPlaybackPositionAtOrAfter(const secs_t time) const
     return playbackPosition() >= time - TIME_EPS;
 }
 
-bool PlaybackController::isPlaybackPositionAfter(const secs_t time) const
-{
-    return playbackPosition() > time + TIME_EPS;
-}
-
-//! The end of the current play range, bounded by the playable end
-muse::secs_t PlaybackController::playbackEndTime() const
-{
-    const secs_t playableEnd = playableEndTime();
-    if (isLoopRegionActive()) {
-        //! NOTE: the loop region end is the engine's business: it wraps there, or runs on past it
-        return playableEnd;
-    }
-
-    if (m_playedSelection && m_playedSelection->seekedPastTheEnd) {
-        return playableEnd;
-    }
-
-    return m_playedSelection ? std::min(m_playedSelection->region.end, playableEnd) : playableEnd;
-}
-
 //! The player's playable end, or the end of the played selection when it reaches past it
 muse::secs_t PlaybackController::playableEndTime() const
 {
     const secs_t playableEnd = player()->playableEndTime();
     if (m_playedSelection) {
-        return std::max(playableEnd, m_playedSelection->region.end);
+        return std::max(playableEnd, m_playedSelection->end);
     }
     return playableEnd;
-}
-
-//! Non-looped playback has run to the end of its range. While looping the engine wraps by
-//! itself; past the loop region it runs on to the playable end, which ends like any run
-bool PlaybackController::hasReachedPlaybackEnd() const
-{
-    if (isLoopRegionActive() && !isPlaybackPositionAfter(loopRegion().end)) {
-        return false;
-    }
-
-    return isPlaybackPositionAtOrAfter(playbackEndTime());
 }
 
 bool PlaybackController::isPlaybackStartPositionValid() const

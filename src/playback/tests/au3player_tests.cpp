@@ -31,7 +31,7 @@ constexpr double SAMPLE_RATE = 44100.0;
 constexpr double TRACK_DURATION = 0.5;
 constexpr double TIME_TOLERANCE = 1e-3;
 
-class Au3PlayerTests : public ::testing::Test
+class Au3PlayerTests : public ::testing::Test, public muse::async::Asyncable
 {
 public:
     void SetUp() override
@@ -524,6 +524,63 @@ TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhenStreamInactive_WhileRunning_St
 
     //! [THEN] The player is stopped
     EXPECT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
+}
+
+/**
+ * @brief A stream that ended on its own tells where it ended: the selection end of a played selection
+ */
+TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhenAPlayedSelectionEndedOnItsOwn_TellsItEndedAtTheSelectionEnd)
+{
+    //! [GIVEN] A selection is being played
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        // As the engine does when it starts, keeping the mapper while it plays
+        mapper = options.playbackMapper;
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
+    m_player->playSelection({ muse::secs_t(0.1), muse::secs_t(0.2) });
+    std::optional<PlaybackEnd> end;
+    m_player->playbackEnded().onReceive(this, [&](PlaybackEnd e) { end = e; });
+
+    //! [WHEN] The stream ended on its own
+    ON_CALL(*m_audioEngine, isStreamActive(_))
+    .WillByDefault(Return(false));
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The player stopped, having reached the selection end
+    EXPECT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
+    EXPECT_EQ(end, PlaybackEnd::SelectionEnd);
+}
+
+/**
+ * @brief A stream that ended on its own tells where it ended: the playable end of a plain play
+ */
+TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhenAPlayEndedOnItsOwn_TellsItEndedAtThePlayableEnd)
+{
+    //! [GIVEN] Playback is running
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
+    m_player->play();
+    std::optional<PlaybackEnd> end;
+    m_player->playbackEnded().onReceive(this, [&](PlaybackEnd e) { end = e; });
+
+    //! [WHEN] The stream ended on its own
+    ON_CALL(*m_audioEngine, isStreamActive(_))
+    .WillByDefault(Return(false));
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The player stopped, having reached the playable end
+    EXPECT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
+    EXPECT_EQ(end, PlaybackEnd::PlayableEnd);
 }
 
 /**
