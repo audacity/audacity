@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       scripts: ${{ steps.list.outputs.scripts }}
+      image: ${{ steps.image.outputs.image }}
     steps:
     - name: Clone repository
       uses: actions/checkout@v7
@@ -51,10 +52,18 @@ jobs:
         echo "scripts=$scripts" >> "$GITHUB_OUTPUT"
         echo "Discovered: $scripts"
 
+    - name: Name the runner image
+      id: image
+      env:
+        WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+      run: |
+        owner=${WORKFLOW_REPOSITORY%%/*}
+        echo "image=ghcr.io/${owner,,}/ci-testflow:latest" >> "$GITHUB_OUTPUT"
+
   run:
     needs: discover
     runs-on: ubuntu-24.04
-    container: ${{ matrix.status != 'DISABLED' && 'ghcr.io/audacity/ci-testflow:latest' || '' }}
+    container: ${{ matrix.status != 'DISABLED' && needs.discover.outputs.image || '' }}
     permissions:
       actions: read # to list the artifacts of another run when reusing one
       contents: read
@@ -79,10 +88,9 @@ jobs:
         persist-credentials: false
         sparse-checkout: buildscripts/ci/tools
 
-    - name: Configure the recording device
+    - name: Start PipeWire
       if: matrix.status != 'DISABLED'
-      # PortAudio can use an alias of the ALSA null device on a runner without a sound card.
-      run: echo 'pcm.test_null { type null }' >> ~/.asoundrc
+      run: start-pipewire
 
     - name: Download AppImage artifact
       if: matrix.status != 'DISABLED'
