@@ -904,11 +904,12 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
         // Main thread's initialization of mTime
         mPlaybackSchedule.SetSequenceTime(*pStartTime);
         // The policy may start elsewhere, e.g. at a loop start
-        const auto time = mPlaybackSchedule.GetPolicy().Reposition(mPlaybackSchedule).time;
+        const auto [time, end] = mPlaybackSchedule.GetPolicy().Reposition(mPlaybackSchedule);
 
-        // Reset mixer positions for all playback sequences
+        // Reset mixer bounds and positions for all playback sequences: the policy may start before the stream
+        // start, where the mixers' bounds would clamp it
         for (auto& mixer : mPlaybackMixers) {
-            mixer->Reposition(time);
+            mixer->SetTimes(time, end);
         }
     }
 

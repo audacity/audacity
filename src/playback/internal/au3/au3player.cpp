@@ -139,32 +139,14 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
         return;
     }
 
-    double t0 = playRegion.GetStart();
-    double t1 = playRegion.GetEnd();
     double latestEnd = DomAccessor::playableEndTime(projectRef());
     if (selection) {
         latestEnd = std::max(latestEnd, selection->end.to_double());
     }
 
-    if (t1 == t0) {
-        // move t0 to valid range
-        t0 = std::clamp(t0, tracks.GetStartTime(), latestEnd);
-        t1 = latestEnd;
-    } else {
-        // A play region reaching past the playable end (a played selection) is played to its end
-        latestEnd = std::max(latestEnd, t1);
-        t0 = std::max(0.0, std::min(t0, latestEnd));
-        t1 = std::max(0.0, std::min(t1, latestEnd));
-    }
-
-    if (muse::is_equal(t1, t0)) {
+    const double streamStartTime = std::max(0.0, startTime.value_or(m_playbackPosition.val).to_double());
+    if (streamStartTime >= latestEnd) {
         return;
-    }
-
-    // Starting at/past the region end extends to the project end.
-    const double streamStartTime = startTime.value_or(t0);
-    if (streamStartTime >= t1) {
-        t1 = latestEnd;
     }
 
     const auto mapper = std::make_shared<PlaybackMapper>();
@@ -177,7 +159,7 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
     opts.streamStartTime = streamStartTime;
     opts.mixerEndTime = latestEnd;
 
-    const muse::Ret ret = doPlayTracks(TrackList::Get(project), t0, t1, std::move(opts));
+    const muse::Ret ret = doPlayTracks(TrackList::Get(project), streamStartTime, latestEnd, std::move(opts));
     if (ret) {
         m_playbackMapper = mapper;
         m_playRegionSubscription = ViewInfo::Get(project).playRegion.Subscribe([this](auto&) {
@@ -259,15 +241,7 @@ void Au3Player::seek(const muse::secs_t newPosition, bool applyIfPlaying)
     LOGD() << "newPosition: " << newPosition;
     auto pos = std::max(0.0, newPosition.raw());
 
-    Au3Project& project = projectRef();
-
     const bool inStream = applyIfPlaying && m_playbackStatus.val == PlaybackStatus::Running;
-
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-    if (!playRegion.Active() && !inStream) {
-        playRegion.SetStart(pos);
-        playRegion.SetEnd(pos);
-    }
 
     if (inStream) {
         if (const auto playbackMapper = m_playbackMapper.lock()) {
@@ -361,35 +335,6 @@ muse::async::Channel<PlaybackStatus> Au3Player::playbackStatusChanged() const
 muse::ValNt<bool> Au3Player::reachedEnd() const
 {
     return m_reachedEnd;
-}
-
-PlaybackRegion Au3Player::playbackRegion() const
-{
-    Au3Project& project = projectRef();
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-
-    double start = playRegion.GetStart();
-    double end = playRegion.GetEnd();
-
-    return { std::isinf(start) ? 0 : start, std::isinf(end) ? 0 : end };
-}
-
-void Au3Player::setPlaybackRegion(const PlaybackRegion& region)
-{
-    Au3Project& project = projectRef();
-
-    auto& playRegion = ViewInfo::Get(project).playRegion;
-
-    if (playRegion.Active()) {
-        return;
-    }
-
-    double end = region.end;
-    if (region.start == region.end) {
-        end = playableEndTime();
-    }
-    playRegion.SetStart(region.start);
-    playRegion.SetEnd(end);
 }
 
 muse::secs_t Au3Player::playableEndTime() const
