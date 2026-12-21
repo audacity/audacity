@@ -176,6 +176,24 @@ TEST_F(Project_Audacity4ProjectTests, Load_LegacySchema_UpgradesInPlace)
     EXPECT_EQ(historyAfter, 1);
 }
 
+TEST_F(Project_Audacity4ProjectTests, NewProjectHasNoUnsavedChangesUntilItIsEdited)
+{
+    //! [GIVEN] A project that was just created
+    ASSERT_TRUE(m_currentProject->createNew().success());
+
+    //! [THEN] It is newly created but has nothing to save
+    EXPECT_TRUE(m_currentProject->isNewlyCreated());
+    EXPECT_FALSE(m_currentProject->hasUnsavedChanges());
+
+    //! [WHEN] A recording is ongoing
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(::testing::Return(true));
+
+    //! [THEN] The project has unsaved changes
+    EXPECT_TRUE(m_currentProject->hasUnsavedChanges());
+
+    m_currentProject->close();
+}
+
 TEST_F(Project_Audacity4ProjectTests, OngoingRecordingMarksProjectUnsavedOnlyWhileItLasts)
 {
     //! [GIVEN] A saved project
