@@ -103,12 +103,7 @@ protected:
         m_cloudProjectsProvider = std::make_shared<::testing::NiceMock<au::au3cloud::CloudProjectsProviderMock> >();
         m_globalContext = std::make_shared<::testing::NiceMock<au::context::GlobalContextMock> >();
 
-        m_currentProject = std::make_unique<Audacity4Project>(m_testCtx);
-        m_currentProject->trackeditProjectCreator.set(m_trackeditProjectCreator);
-        m_currentProject->viewStateCreator.set(m_projectViewStateCreator);
-        m_currentProject->clipboard.set(m_clipboard);
-        m_currentProject->cloudProjectsProvider.set(m_cloudProjectsProvider);
-        m_currentProject->globalContext.set(m_globalContext);
+        recreateProject();
     }
 
     void TearDown() override
@@ -142,6 +137,7 @@ protected:
         m_currentProject->viewStateCreator.set(m_projectViewStateCreator);
         m_currentProject->clipboard.set(m_clipboard);
         m_currentProject->cloudProjectsProvider.set(m_cloudProjectsProvider);
+        m_currentProject->globalContext.set(m_globalContext);
     }
 };
 
