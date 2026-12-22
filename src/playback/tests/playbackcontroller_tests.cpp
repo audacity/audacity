@@ -43,7 +43,7 @@ public:
     {
         m_controller = new PlaybackController(muse::modularity::globalCtx());
 
-        m_globalContext = std::make_shared<context::GlobalContextMock>();
+        m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
         m_controller->globalContext.set(m_globalContext);
 
         m_commandDispatcher = std::make_shared<NiceMock<muse::rcommand::CommandDispatcherMock> >();
@@ -58,7 +58,7 @@ public:
         m_interactive = std::make_shared<NiceMock<InteractiveMock> >();
         m_controller->interactive.set(m_interactive);
 
-        m_recordController = std::make_shared<record::RecordControllerMock>();
+        m_recordController = std::make_shared<NiceMock<record::RecordControllerMock> >();
         m_controller->recordController.set(m_recordController);
 
         m_record = std::make_shared<NiceMock<record::RecordMock> >();
@@ -75,17 +75,17 @@ public:
         ON_CALL(*m_playbackConfiguration, playbackSpeed()).WillByDefault(Return(NORMAL_PLAYBACK_SPEED));
         ON_CALL(*m_playbackConfiguration, lastAlteredPlaybackSpeed()).WillByDefault(Return(NORMAL_PLAYBACK_SPEED));
 
-        m_selectionController = std::make_shared<trackedit::SelectionControllerMock>();
+        m_selectionController = std::make_shared<NiceMock<trackedit::SelectionControllerMock> >();
         m_controller->selectionController.set(m_selectionController);
 
-        m_trackeditProject = std::make_shared<trackedit::TrackeditProjectMock>();
+        m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
 
-        m_currentProject = std::make_shared<project::AudacityProjectMock>();
+        m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
 
-        m_playback = std::make_shared<PlaybackMock>();
+        m_playback = std::make_shared<NiceMock<PlaybackMock> >();
         m_controller->playback.set(m_playback);
 
-        m_player = std::make_shared<PlayerMock>();
+        m_player = std::make_shared<NiceMock<PlayerMock> >();
 
         ON_CALL(*m_player, playbackEnded())
         .WillByDefault(Return(m_playbackEnded));
