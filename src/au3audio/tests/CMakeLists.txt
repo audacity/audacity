@@ -14,6 +14,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/heardframes_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/mixer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/playbackqueuedepth_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/resample_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/speedchangers_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/speedchangerswitch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/timequeue_tests.cpp
