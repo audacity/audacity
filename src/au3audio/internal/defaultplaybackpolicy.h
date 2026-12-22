@@ -20,9 +20,10 @@ public:
     BufferTimes SuggestedBufferTimes(PlaybackSchedule& schedule) override;
 
     bool Done(PlaybackSchedule& schedule, unsigned long) override;
+    bool HasPendingSeek(PlaybackSchedule& schedule) override;
 
     void Flush(PlaybackSchedule& schedule) override;
-    Repositioned OffsetSequenceTime(PlaybackSchedule& schedule, double offset) override;
+    Repositioned ApplyPendingSeek(PlaybackSchedule& schedule) override;
 
     PlaybackSlice GetPlaybackSlice(
         PlaybackSchedule& schedule, size_t available) override;
@@ -32,6 +33,8 @@ public:
 
     bool RepositionPlayback(
         PlaybackSchedule& schedule, const Mixers& playbackMixers, size_t frames, size_t available) override;
+
+    Repositioned Reposition(PlaybackSchedule& schedule) override;
 
 private:
     void Restart();

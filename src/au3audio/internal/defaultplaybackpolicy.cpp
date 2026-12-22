@@ -15,6 +15,9 @@ void DefaultPlaybackPolicy::Initialize(
 {
     PlaybackPolicy::Initialize(schedule, rate);
     mMapper->setSampleRate(rate);
+    if (mMapper->hasPendingSeek()) {
+        mMapper->applyPendingSeek();
+    }
     mConsumed = 0;
     mProduced = 0;
     Restart();
@@ -40,15 +43,24 @@ bool DefaultPlaybackPolicy::Done(
     return period.length == 0 && std::llround(schedule.GetSequenceTime() * mRate) >= period.sample;
 }
 
+bool DefaultPlaybackPolicy::HasPendingSeek(PlaybackSchedule&)
+{
+    return mMapper->hasPendingSeek();
+}
+
 void DefaultPlaybackPolicy::Flush(PlaybackSchedule&)
 {
     mProduced = mConsumed;
 }
 
-PlaybackPolicy::Repositioned DefaultPlaybackPolicy::OffsetSequenceTime(
-    PlaybackSchedule& schedule, double offset)
+PlaybackPolicy::Repositioned DefaultPlaybackPolicy::ApplyPendingSeek(PlaybackSchedule& schedule)
 {
-    mMapper->seek(schedule.GetSequenceTime() + offset);
+    mMapper->applyPendingSeek();
+    return Reposition(schedule);
+}
+
+PlaybackPolicy::Repositioned DefaultPlaybackPolicy::Reposition(PlaybackSchedule& schedule)
+{
     Restart();
     const auto time = ToSeconds(mNext.sample);
     schedule.SetSequenceTime(time);
