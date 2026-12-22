@@ -2271,13 +2271,7 @@ bool ProjectFileIO::UpdateSaved(const TrackList* tracks)
     }
 
     // Autosave no longer needed
-    if (!AutoSaveDelete()) {
-        return false;
-    }
-
-    ProjectFileIOExtensionRegistry::OnUpdateSaved(mProject, doc);
-
-    return true;
+    return AutoSaveDelete();
 }
 
 // REVIEW: This function is believed to report an error to the user in all cases
