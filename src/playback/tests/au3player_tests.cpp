@@ -245,13 +245,42 @@ TEST_F(Au3PlayerTests, PlayedSelectionExtendedWhilePlaying_MovesWhereTheEngineSt
 
     //! [WHEN] The selection is extended
     static_assert(newSelectionEnd > selectionEnd);
-    m_player->setPlayedSelection({ muse::secs_t(selectionStart), muse::secs_t(newSelectionEnd) });
+    m_player->setPlayedSelection(PlaybackRegion { muse::secs_t(selectionStart), muse::secs_t(newSelectionEnd) });
     mapper->advanceDeviceClock(0); // As on the engine's next callback
 
     //! [THEN] The engine plays on to there
     const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
     EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }),
               (audio::ProjectPeriod { frames(selectionStart), frames(newSelectionEnd) - frames(selectionStart),
+                                      true /*endsPlayback*/ }));
+}
+
+TEST_F(Au3PlayerTests, PlayedSelectionDropped_LetsTheEnginePlayOnToThePlayableEnd)
+{
+    constexpr double selectionStart = 0.1;
+    constexpr double selectionEnd = 0.2;
+
+    //! [GIVEN] Playing a selection
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
+    m_player->playSelection({ muse::secs_t(selectionStart), muse::secs_t(selectionEnd) });
+    ASSERT_TRUE(mapper);
+
+    //! [WHEN] The selection is dropped
+    m_player->setPlayedSelection(std::nullopt);
+    mapper->advanceDeviceClock(0); // As on the engine's next callback
+
+    //! [THEN] The engine plays on to the end of the track
+    const auto frames = [](double time) { return static_cast<int64_t>(std::llround(time * SAMPLE_RATE)); };
+    EXPECT_EQ(mapper->deviceToProjectPeriod({ 0 }),
+              (audio::ProjectPeriod { frames(selectionStart), frames(TRACK_DURATION) - frames(selectionStart),
                                       true /*endsPlayback*/ }));
 }
 

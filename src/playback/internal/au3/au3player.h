@@ -43,7 +43,7 @@ public:
 
     void play(std::optional<muse::secs_t> startTime = std::nullopt) override;
     void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) override;
-    void setPlayedSelection(const PlaybackRegion& selection) override;
+    void setPlayedSelection(const std::optional<PlaybackRegion>& selection) override;
     void seek(const muse::secs_t newPosition, bool applyIfPlaying = false) override;
     void rewind() override;
     void stop() override;
