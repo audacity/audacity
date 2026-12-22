@@ -233,7 +233,8 @@ jobs:
         C_URL=${SENTRY_URL}; if [ -z "$C_URL" ]; then C_URL="''"; fi
         C_URL_PV=${SENTRY_PLUGIN_VALIDATION_URL}; if [ -z "$C_URL_PV" ]; then C_URL_PV="''"; fi
         source $HOME/build_tools/environment.sh
-        cmake -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/macos/ci_build.cmake
+        DEBUG_INFO=OFF; if [ "$DO_UPLOAD_SYMBOLS" == "true" ]; then DEBUG_INFO=ON; fi
+        cmake -DBUILD_DEBUG_INFO=$DEBUG_INFO -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/macos/ci_build.cmake
 
     - name: Show ccache stats
       run: |
@@ -304,7 +305,8 @@ jobs:
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
       # Not on PRs: a PR's cache is only readable by that PR, and saving it evicts master's cache (10 GB repo limit).
-      if: always() && github.event_name != 'pull_request' && steps.prepare-save-ccache.outcome == 'success'
+      # Not when uploading symbols: those builds have debug info and PR builds don't, so PRs couldn't use that cache.
+      if: always() && github.event_name != 'pull_request' && env.DO_UPLOAD_SYMBOLS != 'true' && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
