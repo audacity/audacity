@@ -17,6 +17,7 @@ const Settings::Key RECORDING_DEVICE("au3audio", "AudioIO/RecordingDevice");
 const Settings::Key INPUT_CHANNELS("au3audio", "AudioIO/RecordChannels");
 const Settings::Key AUTOMATIC_LATENCY_COMPENSATION("au3audio", "AudioIO/AutomaticLatencyCompensation");
 const Settings::Key LATENCY_DURATION("au3audio", "AudioIO/LatencyDuration");
+const Settings::Key SOFTWARE_BUFFER_LENGTH("au3audio", "AudioIO/SoftwareBufferLength");
 const Settings::Key LATENCY_COMPENSATION("au3audio", "AudioIO/LatencyCompensation");
 const Settings::Key DEFAULT_PROJECT_SAMPLE_RATE("au3audio", "SamplingRate/DefaultProjectSampleRate");
 const Settings::Key DEFAULT_PROJECT_SAMPLE_FORMAT("au3audio", "SamplingRate/DefaultProjectSampleFormatChoice");
@@ -57,6 +58,7 @@ void AudioConfiguration::init()
     settings()->setDefaultValue(RECORDING_DEVICE, Val(std::string()));
     settings()->setDefaultValue(INPUT_CHANNELS, Val(1));
     settings()->setDefaultValue(LATENCY_DURATION, Val(100.0));
+    settings()->setDefaultValue(SOFTWARE_BUFFER_LENGTH, Val(50.0));
     settings()->setDefaultValue(AUTOMATIC_LATENCY_COMPENSATION, Val(false));
     settings()->setDefaultValue(LATENCY_COMPENSATION, Val(-130.0));
     settings()->setDefaultValue(ASIO_USE_DEVICE_SAMPLE_RATE, Val(true));
@@ -84,6 +86,7 @@ AudioConfigurationSnapshot AudioConfiguration::fromSettings() const
     result.inputDevice = selectionFromSetting(settings()->value(RECORDING_DEVICE).toString());
     result.inputChannels = settings()->value(INPUT_CHANNELS).toInt();
     result.bufferLength = settings()->value(LATENCY_DURATION).toDouble();
+    result.softwareBufferLength = settings()->value(SOFTWARE_BUFFER_LENGTH).toDouble();
     result.automaticLatencyCompensation = settings()->value(AUTOMATIC_LATENCY_COMPENSATION).toBool();
     result.latencyCompensation = settings()->value(LATENCY_COMPENSATION).toDouble();
     const int defaultSampleRate = settings()->value(DEFAULT_PROJECT_SAMPLE_RATE).toInt();
@@ -96,6 +99,11 @@ AudioConfigurationSnapshot AudioConfiguration::fromSettings() const
 double AudioConfiguration::defaultBufferLength() const
 {
     return settings()->defaultValue(LATENCY_DURATION).toDouble();
+}
+
+double AudioConfiguration::defaultSoftwareBufferLength() const
+{
+    return settings()->defaultValue(SOFTWARE_BUFFER_LENGTH).toDouble();
 }
 
 void AudioConfiguration::write(const AudioConfigurationSnapshot& value, const AudioConfigurationDelta& delta)
@@ -114,6 +122,9 @@ void AudioConfiguration::write(const AudioConfigurationSnapshot& value, const Au
     }
     if (delta.contains(AudioConfigurationField::BufferLength)) {
         settings()->setLocalValue(LATENCY_DURATION, Val(value.bufferLength));
+    }
+    if (delta.contains(AudioConfigurationField::SoftwareBufferLength)) {
+        settings()->setLocalValue(SOFTWARE_BUFFER_LENGTH, Val(value.softwareBufferLength));
     }
     if (delta.contains(AudioConfigurationField::AutomaticLatencyCompensation)) {
         settings()->setLocalValue(AUTOMATIC_LATENCY_COMPENSATION, Val(value.automaticLatencyCompensation));
@@ -163,6 +174,11 @@ int AudioConfiguration::inputChannels() const
 double AudioConfiguration::bufferLength() const
 {
     return m_values.bufferLength;
+}
+
+double AudioConfiguration::softwareBufferLength() const
+{
+    return m_values.softwareBufferLength;
 }
 
 bool AudioConfiguration::automaticLatencyCompensation() const

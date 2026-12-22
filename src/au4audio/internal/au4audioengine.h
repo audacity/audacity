@@ -9,6 +9,7 @@
 
 #include "framework/global/modularity/ioc.h"
 
+#include "audio/iaudioconfiguration.h"
 #include "audio/iaudioengine.h"
 
 #include "au3-utility/LockFreeQueue.h"
@@ -33,6 +34,8 @@ class IoCallback;
 //! opens.
 class Au4AudioEngine final : public audio::IAudioEngine
 {
+    muse::GlobalInject<audio::IAudioConfiguration> configuration;
+
 public:
     explicit Au4AudioEngine(std::shared_ptr<audio::IDeviceOpener> deviceOpener);
     ~Au4AudioEngine() override;

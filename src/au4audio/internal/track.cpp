@@ -3,14 +3,19 @@
 */
 #include "track.h"
 
+#include "au3-clip-processing/sequence-graph/LockFreeQueueNode.h"
 #include "au3-clip-processing/sequence-graph/PlayheadMappingNode.h"
 #include "au3-clip-processing/sequence-graph/ResamplingNode.h"
 #include "au3-mixer/AudioIOSequences.h"
 
+#include "blockcontext.h"
 #include "effectsnode.h"
 #include "endoftracknode.h"
 #include "gainpannode.h"
+#include "ieffectscontext.h"
 #include "mutesolonode.h"
+#include "sequentialmixnode.h"
+#include "stereo.h"
 
 using namespace au::au4audio;
 
@@ -47,6 +52,22 @@ Track au::au4audio::buildTrack(std::shared_ptr<const PlayableSequence> sequence,
     if (const auto group = sequence->FindChannelGroup()) {
         node = std::make_shared<EffectsNode>(std::move(node), numSequenceChannels, group, *settings.effects, settings.maxFrames);
     }
+    std::shared_ptr<LockFreeQueueNode> queue;
+    if (const auto& readAhead = settings.readAhead) {
+        // Mute/solo and volume/pan are after the queue, where the device is: their changes are heard at once
+        if (settings.chainContext) {
+            node = std::make_shared<BlockContextNode>(std::move(node), *settings.chainContext);
+        }
+        // Stereo, as the effects render: they may write the second channel of a mono track. The device waits for the
+        // workers: after a seek, they resume where the device is.
+        constexpr size_t resyncLead = 0;
+        queue = std::make_shared<LockFreeQueueNode>(std::move(node), numChannels, readAhead->chunkSize, readAhead->numChunks,
+                                                    resyncLead);
+        node = queue;
+    }
     node = std::make_shared<MuteSoloNode>(std::move(node), sequence, *settings.muteSolo);
-    return { std::make_shared<GainPanNode>(std::move(node), sequence) };
+    node = std::make_shared<GainPanNode>(std::move(node), sequence);
+    // The master's effects read the tracks ahead by their latency
+    const int64_t queueLead = queue ? settings.masterLatency : 0;
+    return { std::move(node), std::move(queue), queueLead };
 }

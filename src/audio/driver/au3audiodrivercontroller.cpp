@@ -215,6 +215,10 @@ std::optional<AudioConfigurationSnapshot> Au3AudioDriverController::normalizedCo
         result.bufferLength = muse::RealIsEqualOrMore(*change.bufferLength, 0.0)
                               ? *change.bufferLength : m_configuration->defaultBufferLength();
     }
+    if (change.softwareBufferLength) {
+        result.softwareBufferLength = *change.softwareBufferLength > 0.0
+                                      ? *change.softwareBufferLength : m_configuration->defaultSoftwareBufferLength();
+    }
     if (change.automaticLatencyCompensation) {
         result.automaticLatencyCompensation = *change.automaticLatencyCompensation;
     }
@@ -261,6 +265,9 @@ AudioConfigurationDelta Au3AudioDriverController::makeDelta(const AudioConfigura
     if (!muse::RealIsEqual(before.bufferLength, after.bufferLength)) {
         add(AudioConfigurationField::BufferLength);
     }
+    if (!muse::RealIsEqual(before.softwareBufferLength, after.softwareBufferLength)) {
+        add(AudioConfigurationField::SoftwareBufferLength);
+    }
     if (before.automaticLatencyCompensation != after.automaticLatencyCompensation) {
         add(AudioConfigurationField::AutomaticLatencyCompensation);
     }
@@ -291,9 +298,10 @@ bool Au3AudioDriverController::streamNeedsSuspension(
     // Routing and the ASIO flag invalidate the process-wide PortAudio state, so
     // any stream must reopen. A buffer-length change would only take effect on
     // the next stream; reopening even another window's stream is a deliberate
-    // policy so the new value is audible immediately.
+    // policy so the new value is audible immediately. So for the software buffer.
     const bool routing = changesRouting(delta);
     const bool reopenAll = routing || delta.contains(AudioConfigurationField::BufferLength)
+                           || delta.contains(AudioConfigurationField::SoftwareBufferLength)
                            || delta.contains(AudioConfigurationField::AsioUseDeviceSampleRate);
     if (reopenAll) {
         return true;
@@ -591,6 +599,7 @@ ApplyResult Au3AudioDriverController::reload(const muse::modularity::ContextPtr&
     change.inputDevice = fromSettings.inputDevice;
     change.inputChannels = fromSettings.inputChannels;
     change.bufferLength = fromSettings.bufferLength;
+    change.softwareBufferLength = fromSettings.softwareBufferLength;
     change.automaticLatencyCompensation = fromSettings.automaticLatencyCompensation;
     change.latencyCompensation = fromSettings.latencyCompensation;
     change.defaultSampleRate = fromSettings.defaultSampleRate;

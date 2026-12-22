@@ -16,6 +16,7 @@ public:
     MOCK_METHOD(AudioDeviceSelection, inputDevice, (), (const, override));
     MOCK_METHOD(int, inputChannels, (), (const, override));
     MOCK_METHOD(double, bufferLength, (), (const, override));
+    MOCK_METHOD(double, softwareBufferLength, (), (const, override));
     MOCK_METHOD(bool, automaticLatencyCompensation, (), (const, override));
     MOCK_METHOD(double, latencyCompensation, (), (const, override));
     MOCK_METHOD(uint64_t, defaultSampleRate, (), (const, override));
@@ -33,6 +34,7 @@ public:
         ON_CALL(*this, inputDevice()).WillByDefault(Invoke([&values] { return values.inputDevice; }));
         ON_CALL(*this, inputChannels()).WillByDefault(Invoke([&values] { return values.inputChannels; }));
         ON_CALL(*this, bufferLength()).WillByDefault(Invoke([&values] { return values.bufferLength; }));
+        ON_CALL(*this, softwareBufferLength()).WillByDefault(Invoke([&values] { return values.softwareBufferLength; }));
         ON_CALL(*this, automaticLatencyCompensation()).WillByDefault(Invoke([&values] { return values.automaticLatencyCompensation; }));
         ON_CALL(*this, latencyCompensation()).WillByDefault(Invoke([&values] { return values.latencyCompensation; }));
         ON_CALL(*this, defaultSampleRate()).WillByDefault(Invoke([&values] { return values.defaultSampleRate; }));

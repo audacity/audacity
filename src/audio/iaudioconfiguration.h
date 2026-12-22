@@ -24,6 +24,7 @@ public:
     virtual AudioDeviceSelection inputDevice() const = 0;
     virtual int inputChannels() const = 0;
     virtual double bufferLength() const = 0;
+    virtual double softwareBufferLength() const = 0;
     virtual bool automaticLatencyCompensation() const = 0;
     virtual double latencyCompensation() const = 0;
     virtual uint64_t defaultSampleRate() const = 0;

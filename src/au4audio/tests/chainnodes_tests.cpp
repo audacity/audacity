@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "au3-clip-processing/sequence-graph/IPlayheadMapper.h"
+#include "au3-clip-processing/sequence-graph/LockFreeQueueNode.h"
 #include "au3-mixer/AudioIOSequences.h"
 
 #include "../internal/effectscratch.h"
@@ -21,6 +22,7 @@
 #include "../internal/mutesolonode.h"
 #include "../internal/sequentialmixnode.h"
 #include "../internal/stereo.h"
+#include "../internal/track.h"
 
 using namespace au::au4audio;
 
@@ -128,8 +130,14 @@ public:
     explicit TestTrack(size_t numChannels)
         : m_numChannels{numChannels} {}
 
-    bool DoGet(size_t, size_t, const samplePtr[], sampleFormat, sampleCount, size_t, bool, fillFormat, bool,
-               sampleCount*) const override { return true; }
+    bool DoGet(size_t, size_t nBuffers, const samplePtr buffers[], sampleFormat, sampleCount, size_t len, bool, fillFormat, bool,
+               sampleCount*) const override
+    {
+        for (size_t b = 0; b < nBuffers; ++b) {
+            std::fill_n(reinterpret_cast<float*>(buffers[b]), len, level);
+        }
+        return true;
+    }
     size_t NChannels() const override { return m_numChannels; }
     float GetChannelVolume(int channel) const override { return channel == 0 ? leftVolume : rightVolume; }
     float GetVolume() const override { return volume; }
@@ -144,6 +152,7 @@ public:
     bool GetSolo() const override { return solo; }
     bool GetMute() const override { return mute; }
 
+    float level = 0.f;
     bool solo = false;
     bool mute = false;
     float volume = 1.f;
@@ -304,4 +313,27 @@ TEST(EndOfTrackNodeTests, SilencesWhereTheTrackStops)
     const auto audible = static_cast<size_t>(TEST_TRACK_STOP - TEST_PLAYHEAD_START);
     EXPECT_EQ(output.left, rampUntil(TEST_READ_LEN, audible));
     EXPECT_EQ(output.right, rampUntil(TEST_READ_LEN, audible));
+}
+
+TEST(TrackTests, MutesWhatItRenderedAheadAtOnce)
+{
+    constexpr size_t numChunks = 4;
+    const auto track = std::make_shared<TestTrack>(2);
+    track->level = TEST_LEVEL;
+    TestMuteSoloContext context;
+    TrackSettings settings;
+    settings.mapper = std::make_shared<LinearMapper>();
+    settings.muteSolo = &context;
+    settings.sampleRate = track->GetRate();
+    settings.maxFrames = TEST_MAX_FRAMES;
+    settings.readAhead = TrackReadAhead { TEST_MAX_FRAMES, numChunks };
+    const auto built = buildTrack(track, settings);
+    built.queue->Start();
+    built.queue->Prepare(0);
+    EXPECT_EQ(read(*built.output, 0, TEST_MAX_FRAMES).left, std::vector<float>(TEST_MAX_FRAMES, TEST_LEVEL));
+
+    track->mute = true;
+    built.queue->Prepare(TEST_MAX_FRAMES);
+
+    EXPECT_EQ(read(*built.output, TEST_MAX_FRAMES, TEST_MAX_FRAMES).left, std::vector<float>(TEST_MAX_FRAMES, 0.f));
 }

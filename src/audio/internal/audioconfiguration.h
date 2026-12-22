@@ -15,6 +15,7 @@ public:
     AudioConfigurationSnapshot snapshot() const;
     AudioConfigurationSnapshot fromSettings() const;
     double defaultBufferLength() const;
+    double defaultSoftwareBufferLength() const;
 
     void write(const AudioConfigurationSnapshot& value, const AudioConfigurationDelta& delta);
     void notifyChanged(const AudioConfigurationDelta& delta);
@@ -24,6 +25,7 @@ public:
     AudioDeviceSelection inputDevice() const override;
     int inputChannels() const override;
     double bufferLength() const override;
+    double softwareBufferLength() const override;
     bool automaticLatencyCompensation() const override;
     double latencyCompensation() const override;
     uint64_t defaultSampleRate() const override;
