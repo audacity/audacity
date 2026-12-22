@@ -302,7 +302,8 @@ jobs:
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
       # Only the same PR can use its cache, which can displace the shared cache.
-      if: always() && github.event_name != 'pull_request'
+      # Builds that upload symbols use different compiler flags.
+      if: always() && github.event_name != 'pull_request' && env.DO_UPLOAD_SYMBOLS != 'true'
       shell: bash
       run: |
         ccache --recompress 10
