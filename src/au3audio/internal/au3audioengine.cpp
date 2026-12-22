@@ -134,11 +134,6 @@ double Au3AudioEngine::transportTime() const
     return AudioIO::Get()->GetTransportTime();
 }
 
-bool Au3AudioEngine::isSeekPending() const
-{
-    return AudioIO::Get()->IsSeekPending();
-}
-
 bool Au3AudioEngine::isMonitoring() const
 {
     return AudioIO::Get()->IsMonitoring();
@@ -230,11 +225,6 @@ std::shared_ptr<RealtimeEffectState> Au3AudioEngine::replaceRealtimeEffectState(
 void Au3AudioEngine::pauseTransport(const bool pause)
 {
     AudioIO::Get()->SetPaused(pause);
-}
-
-void Au3AudioEngine::seek(double time)
-{
-    AudioIO::Get()->SeekTo(time);
 }
 
 void Au3AudioEngine::startMonitoring(AudacityProject& project)

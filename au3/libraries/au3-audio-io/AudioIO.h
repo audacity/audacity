@@ -187,7 +187,7 @@ public:
     long long NumFramesThroughCallback() const { return mNumFramesThroughCallback; }
 
     // Part of the callback
-    int CallbackDoSeek(double target);
+    int CallbackDoSeek();
 
     // Part of the callback
     void CallbackCheckCompletion(
@@ -211,8 +211,6 @@ public:
         constSamplePtr inputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackFlags statusFlags, float* tempFloats);
     void UpdateTimePosition(
         unsigned long framesPerBuffer);
-    //! Whether a SeekTo() has been requested that the audio callback has not applied yet
-    bool IsSeekPending() const { return !std::isnan(mSeekTime.load(std::memory_order_acquire)); }
     void DoPlaythrough(
         constSamplePtr inputBuffer, float* outputBuffer, unsigned long framesPerBuffer, float* outputMeterFloats);
     void SendVuInputMeterData(const float* inputSamples, unsigned long framesPerBuffer, const TimePoint& dacTime);
@@ -291,10 +289,6 @@ public:
     /*! Read by a worker thread but unchanging during playback */
     bool mbMicroFades;
 
-    //! Absolute seek target requested by the main thread (SeekTo), applied by the audio callback
-    //! (CallbackDoSeek); NoSeek when none is pending. Cleared only once the seek has been applied.
-    static constexpr double NoSeek = std::numeric_limits<double>::quiet_NaN();
-    std::atomic<double> mSeekTime{ NoSeek };
     PlaybackPolicy::Duration mPlaybackRingBufferSecs;
     double mCaptureRingBufferSecs;
 
@@ -522,11 +516,6 @@ public:
      * flushing recording buffers out to RecordableSequences, and applies latency
      * correction to recorded sequences if necessary */
     void StopTransport();
-    /** \brief Move the playback / recording position of the current transport run
-     * by the specified amount from where it is now */
-    //! Move the playback position of the running stream to an absolute time
-    void SeekTo(double time);
-
     using PostRecordingAction = std::function<void ()>;
 
     //! Enqueue action for main thread idle time, not before the end of any recording in progress

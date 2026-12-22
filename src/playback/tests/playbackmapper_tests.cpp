@@ -44,6 +44,13 @@ protected:
 
     //! As on the engine's next callback
     void engineTakesChanges() { engine.advanceDeviceClock(0); }
+
+    //! As when the engine applies the seek right away, having nothing read ahead
+    void seek(double time)
+    {
+        player.seek(time);
+        engine.applyPendingSeek();
+    }
 };
 
 TEST_F(PlaybackMapperTests, PlaysToThePlayableEnd)
@@ -54,7 +61,7 @@ TEST_F(PlaybackMapperTests, PlaysToThePlayableEnd)
     player.setPlayableEnd(playableEnd);
 
     //! [WHEN] Playback starts left of it
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] It plays to the playable end, and stays there
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
@@ -70,7 +77,7 @@ TEST_F(PlaybackMapperTests, SegmentIsAtMostTheLengthAskedFor)
 
     //! [GIVEN] Playback with more to play than will be asked for
     player.setPlayableEnd(playableEnd);
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [WHEN] Less than what is left to play is asked for
     //! [THEN] Only that much is given, and playback goes on after it
@@ -85,14 +92,60 @@ TEST_F(PlaybackMapperTests, ChangesApplyFromWhereTheEngineHasAdvancedTo)
 
     //! [GIVEN] Playback from the start
     player.setPlayableEnd(playableEnd);
-    engine.seek(0);
+    seek(0);
 
     //! [WHEN] The engine has played a second, then playback is seeked
     engine.advanceDeviceClock(played);
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] The engine's next frame is the one seeked to
     EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(seekTime, playableEnd, endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, ARequestedSeekWaitsForTheEngineToApplyIt)
+{
+    constexpr int64_t playableEnd = 5;
+    constexpr int64_t played = 1;
+    constexpr int64_t seekTime = 3;
+
+    //! [GIVEN] Playback from the start
+    player.setPlayableEnd(playableEnd);
+    seek(0);
+
+    //! [WHEN] A seek is requested, and the engine plays on
+    player.seek(seekTime);
+    engine.advanceDeviceClock(played);
+
+    //! [THEN] It is pending, and the engine still reads where it was
+    EXPECT_TRUE(player.isSeekPending());
+    EXPECT_TRUE(engine.hasPendingSeek());
+    EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(played, playableEnd, endsPlayback));
+
+    //! [WHEN] The engine applies it
+    engine.applyPendingSeek();
+
+    //! [THEN] The engine's next frame is the one seeked to
+    EXPECT_FALSE(player.isSeekPending());
+    EXPECT_FALSE(engine.hasPendingSeek());
+    EXPECT_EQ(engine.deviceToProjectPeriod({ played }), projectPeriod(seekTime, playableEnd, endsPlayback));
+}
+
+TEST_F(PlaybackMapperTests, OnlyTheLastRequestedSeekIsApplied)
+{
+    constexpr int64_t playableEnd = 5;
+
+    //! [GIVEN] Two seeks requested before the engine applies any
+    player.setPlayableEnd(playableEnd);
+    seek(0);
+    player.seek(2);
+    player.seek(3);
+
+    //! [WHEN] The engine applies the pending seek
+    engine.applyPendingSeek();
+
+    //! [THEN] It goes to the last one, and none is left pending
+    EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(3, playableEnd, endsPlayback));
+    EXPECT_FALSE(engine.hasPendingSeek());
 }
 
 TEST_F(PlaybackMapperTests, ShrinkingThePlayableEndWhilePlayingMovesTheEnd)
@@ -102,7 +155,7 @@ TEST_F(PlaybackMapperTests, ShrinkingThePlayableEndWhilePlayingMovesTheEnd)
 
     //! [GIVEN] Playback that has played a second
     player.setPlayableEnd(3);
-    engine.seek(0);
+    seek(0);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] The playable end is moved left, as when the last clip is trimmed
@@ -124,7 +177,7 @@ TEST_F(PlaybackMapperTests, MapsInSamplesOfTheEngineRate)
 
     //! [WHEN] The engine's stream runs at another rate, and starts
     engine.setSampleRate(newRate);
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] The times play in samples of that rate
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime * newRate, playableEnd * newRate, endsPlayback));
@@ -138,12 +191,12 @@ TEST_F(PlaybackMapperTests, ANewStreamCountsItsDeviceSamplesFromZero)
 
     //! [GIVEN] A first stream played for a while
     player.setPlayableEnd(playableEnd);
-    engine.seek(0);
+    seek(0);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] A new stream starts
     engine.setSampleRate(sampleRate);
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] Its first device sample plays where it was started
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
@@ -157,7 +210,7 @@ TEST_F(PlaybackMapperTests, SelectionBoundsPlaybackEvenPastThePlayableEnd)
     player.setSelection(selection);
 
     //! [WHEN] It is played
-    engine.seek(selection.startTime);
+    seek(selection.startTime);
 
     //! [THEN] It plays to its end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(selection.startTime, selection.endTime, endsPlayback));
@@ -172,7 +225,7 @@ TEST_F(PlaybackMapperTests, SelectionWinsOverTheLoop)
     player.setSelection(selection);
 
     //! [WHEN] The selection is played
-    engine.seek(selection.startTime);
+    seek(selection.startTime);
 
     //! [THEN] It plays through the loop to the selection end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(selection.startTime, selection.endTime, endsPlayback));
@@ -186,7 +239,7 @@ TEST_F(PlaybackMapperTests, ExtendingTheSelectionWhilePlayingItMovesTheEnd)
     //! [GIVEN] A selection being played
     player.setPlayableEnd(4);
     player.setSelection(Selection { 0, 2 });
-    engine.seek(0);
+    seek(0);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] Its end is extended
@@ -207,7 +260,7 @@ TEST_F(PlaybackMapperTests, SeekPastTheSelectionEndPlaysToThePlayableEnd)
     player.setSelection(Selection { 0, 1 });
 
     //! [WHEN] Playback is seeked past its end
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] It plays to the playable end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
@@ -262,10 +315,10 @@ TEST_F(PlaybackMapperTests, SeekBackIntoTheSelectionMakesItBoundPlaybackAgain)
     //! [GIVEN] Playback seeked past the end of the selection being played
     player.setPlayableEnd(4);
     player.setSelection(selection);
-    engine.seek(3);
+    seek(3);
 
     //! [WHEN] It is seeked back into the selection
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] It stops at the selection end again
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, selection.endTime, endsPlayback));
@@ -279,7 +332,7 @@ TEST_F(PlaybackMapperTests, SeekedPastTheSelectionPlaybackKeepsGoingOnAnotherCha
     //! [GIVEN] Playback seeked past the end of the selection being played
     player.setPlayableEnd(playableEnd);
     player.setSelection(Selection { 0, 1 });
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [WHEN] Something else changes, such as the playable end
     constexpr int64_t newPlayableEnd = 6;
@@ -297,7 +350,7 @@ TEST_F(PlaybackMapperTests, SelectionEndMovedBehindPlaybackEndsIt)
     //! [GIVEN] A selection being played, 3 s in
     player.setPlayableEnd(5);
     player.setSelection(Selection { 0, 4 });
-    engine.seek(0);
+    seek(0);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] Its end is moved behind the playback
@@ -316,7 +369,7 @@ TEST_F(PlaybackMapperTests, SelectionEndMovedPastPlaybackSeekedPastItBoundsPlayb
     //! [GIVEN] Playback seeked past the end of the selection being played
     player.setPlayableEnd(5);
     player.setSelection(Selection { 0, 1 });
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [WHEN] The selection end is moved past the playback
     player.setSelection(extended);
@@ -337,7 +390,7 @@ TEST_F(PlaybackMapperTests, LoopWrapsAtItsEnd)
     player.setLoop(Loop { loopStart, loopEnd });
 
     //! [WHEN] Playback starts inside it
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] It plays to the loop end, then from the loop start, never ending
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, loopEnd, !endsPlayback));
@@ -353,7 +406,7 @@ TEST_F(PlaybackMapperTests, PlaybackLeftOfTheLoopRollsIntoIt)
     player.setLoop(Loop { loopStart, loopEnd });
 
     //! [WHEN] Playback starts left of it
-    engine.seek(0);
+    seek(0);
 
     //! [THEN] It plays into the loop, then loops
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(0, loopEnd, !endsPlayback));
@@ -371,7 +424,7 @@ TEST_F(PlaybackMapperTests, SeekPastTheLoopEndPlaysToThePlayableEnd)
     player.setLoop(Loop { 1, 2 });
 
     //! [WHEN] Playback is seeked past the loop end
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [THEN] It plays to the playable end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(seekTime, playableEnd, endsPlayback));
@@ -385,7 +438,7 @@ TEST_F(PlaybackMapperTests, SeekOntoTheLoopEndWrapsToItsStart)
     player.setLoop(loop);
 
     //! [WHEN] Playback is seeked exactly onto the loop end
-    engine.seek(loop.endTime);
+    seek(loop.endTime);
 
     //! [THEN] It plays from the loop start
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(loop.startTime, loop.endTime, !endsPlayback));
@@ -396,7 +449,7 @@ TEST_F(PlaybackMapperTests, LoopEndMovedLeftOfLoopingPlaybackWithinTheAllowanceW
     //! [GIVEN] Playback looping at 3 s
     player.setPlayableEnd(5);
     player.setLoop(Loop { 1, 4 });
-    engine.seek(3);
+    seek(3);
 
     //! [WHEN] The loop end is moved left of the playback by the allowance, half a second rounded to a sample
     constexpr Loop shortened { 1, 2 };
@@ -415,7 +468,7 @@ TEST_F(PlaybackMapperTests, LoopEndMovedFurtherLeftOfLoopingPlaybackThanTheAllow
     //! [GIVEN] Playback looping at 4 s
     player.setPlayableEnd(playableEnd);
     player.setLoop(Loop { 1, 5 });
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [WHEN] The loop end is moved further left of the playback than the allowance
     player.setLoop(Loop { 1, 2 });
@@ -431,7 +484,7 @@ TEST_F(PlaybackMapperTests, ActivatingTheLoopLeftOfPlaybackDoesNotCaptureIt)
     constexpr int64_t playableEnd = 4;
     constexpr int64_t seekTime = 3;
     player.setPlayableEnd(playableEnd);
-    engine.seek(seekTime);
+    seek(seekTime);
 
     //! [WHEN] A loop ending within the allowance left of it is activated
     player.setLoop(Loop { 1, 2 });
@@ -450,7 +503,7 @@ TEST_F(PlaybackMapperTests, DeactivatingTheLoopPlaysOnToThePlayableEnd)
     //! [GIVEN] Playback looping
     player.setPlayableEnd(playableEnd);
     player.setLoop(Loop { 1, 4 });
-    engine.seek(seekTime);
+    seek(seekTime);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] Looping is turned off
@@ -470,7 +523,7 @@ TEST_F(PlaybackMapperTests, DeactivatingTheLoopAfterItWrappedPlaysOnFromWhereItI
     //! [GIVEN] Playback that has wrapped twice, and is now at 3 s
     player.setPlayableEnd(playableEnd);
     player.setLoop(loop);
-    engine.seek(loop.startTime);
+    seek(loop.startTime);
     engine.advanceDeviceClock(played);
 
     //! [WHEN] Looping is turned off
@@ -489,7 +542,7 @@ TEST_F(PlaybackMapperTests, EmptyLoopIsIgnored)
     player.setLoop(Loop { 1, 1 });
 
     //! [WHEN] Playback starts left of it
-    engine.seek(0);
+    seek(0);
 
     //! [THEN] It plays through it to the playable end
     EXPECT_EQ(engine.deviceToProjectPeriod({ 0 }), projectPeriod(0, playableEnd, endsPlayback));
@@ -517,7 +570,7 @@ TEST_F(PlaybackMapperTests, VersionChangesWithEveryChange)
     player.setSelection(Selection { 0, 1 });
     engineTakesChanges();
     EXPECT_TRUE(changed());
-    engine.seek(1);
+    seek(1);
     EXPECT_TRUE(changed());
     engine.advanceDeviceClock(1);
     EXPECT_FALSE(changed());
