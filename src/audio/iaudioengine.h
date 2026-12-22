@@ -57,7 +57,7 @@ public:
         std::optional<double> streamStartTime;
         bool soundActivatedRecording = false;
         double soundActivationLevelDb = DEFAULT_SOUND_ACTIVATION_LEVEL_DB;
-        //! What the stream plays; the stream's start position is what it maps the first frame to
+        //! Required: what the stream plays; the stream's start position is what it maps the first frame to
         std::shared_ptr<IPlaybackMapper> playbackMapper;
     };
 
