@@ -51,6 +51,9 @@ jobs:
       run: |
         sudo apt-get update && sudo apt-get install -y ccache
         bash ./muse/buildscripts/ci/tools/setup_ccache_config.sh
+        # Debug build with tests: the 1 GB set by setup_ccache_config.sh is too small, the cache evicts itself during the build.
+        # An env variable, since CCACHE_DIR only applies from the next step on; it also overrides ccache.conf.
+        echo "CCACHE_MAXSIZE=3G" >> $GITHUB_ENV
 
     - name: Free up disk space
       run: |
