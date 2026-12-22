@@ -210,7 +210,8 @@ ExportResult ExportCVSDProcessor::Process(ExportProcessorDelegate& delegate)
     }
 
     if (!context.mfile->Close()) {
-        throw ExportErrorException("CVSD: File couldn't be closed");
+
+        return ExportResult::Error;
     }
 
     return exportResult;
