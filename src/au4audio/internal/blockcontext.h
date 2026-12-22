@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <vector>
 
 #include "au3-mixer/AudioIOSequences.h"
 #include "au3-clip-processing/sequence-graph/ISequenceProcessingNode.h"
@@ -22,8 +23,11 @@ class BlockContext final : public IEffectsContext, public IMuteSoloContext
 {
 public:
     //! @param effects where the effects of the sequences and of the master are initialized; must outlive this
+    //! @param groups if given, the only groups whose effects it processes, the master's for a null group: those of the
+    //! others may be processed in other threads meanwhile
     BlockContext(std::weak_ptr<AudacityProject> project, RealtimeEffects::InitializationScope& effects,
-                 ConstPlayableSequences sequences, double sampleRate);
+                 ConstPlayableSequences sequences, double sampleRate,
+                 std::optional<std::vector<const ChannelGroup*> > groups = std::nullopt);
 
     //! The rendering thread, before and after a block
     void begin();
@@ -41,6 +45,7 @@ private:
     RealtimeEffects::InitializationScope& m_effects;
     const ConstPlayableSequences m_sequences;
     const double m_sampleRate;
+    const std::optional<std::vector<const ChannelGroup*> > m_groups;
 
     // Set by begin(), for the block
     std::optional<RealtimeEffects::ProcessingScope> m_scope;
