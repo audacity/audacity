@@ -535,7 +535,7 @@ Hierdoor worden uw projecten niet verwijderd.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
         <source>&amp;Minimize</source>
-        <translation>Minimaliseren</translation>
+        <translation>&amp;Minimaliseren</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
