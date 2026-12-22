@@ -3,6 +3,9 @@
 */
 #pragma once
 
+#include <array>
+#include <atomic>
+#include <bitset>
 #include <cstdint>
 #include <optional>
 
@@ -33,14 +36,24 @@ struct Loop {
 
 // Outside PlaybackMapper, so that its seqlocks can check them
 namespace detail {
+struct PlaybackMapperInput {
+    enum : size_t {
+        Selection,
+        Loop,
+        PlayableEnd,
+        Seek,
+        Count
+    };
+};
+
 //! What the main thread sets
 struct PlaybackMapperInputs {
     std::optional<Selection> selection;
     std::optional<Loop> loop;
     double playableEndTime = 0.0;
-    uint64_t changes = 0;
-    uint64_t loopChanges = 0;
-    uint64_t selectionChanges = 0;
+    double seekTime = 0.0;
+    //! How many times each input was set
+    std::array<uint64_t, PlaybackMapperInput::Count> changes {};
 };
 
 struct PlaybackMapping {
@@ -72,6 +85,10 @@ public:
     void setSelection(std::optional<Selection> selection);
     void setLoop(std::optional<Loop> loop);
     void setPlayableEnd(double time);
+    //! The engine applies it as soon as it has dropped what it read ahead
+    void seek(double time);
+    //! Whether the engine has not applied the last requested seek yet
+    bool isSeekPending() const;
 
 private:
     // For the engines, through IPlaybackMapper only
@@ -79,23 +96,20 @@ private:
     uint64_t version() const override;
     void setSampleRate(double rate) override;
     void advanceDeviceClock(int64_t samples) override;
-    void seek(double time) override;
+    bool hasPendingSeek() const override;
+    void applyPendingSeek() override;
 
+    using Input = detail::PlaybackMapperInput;
     using Inputs = detail::PlaybackMapperInputs;
+    using ChangedInputs = std::bitset<Input::Count>;
     using Mapping = detail::PlaybackMapping;
-
-    enum class ResyncReason {
-        Seek,
-        LoopAdjustment,
-        Other
-    };
 
     int64_t toSamples(double time) const;
     int64_t playheadSample() const;
-    void post();
-    //! Whether the main thread changed something, and what
-    std::optional<ResyncReason> takeInputs();
-    void resync(int64_t projectRefSample, ResyncReason);
+    void post(size_t input);
+    //! What the main thread changed
+    ChangedInputs takeInputs();
+    void resync(int64_t projectRefSample, const ChangedInputs&);
     static audio::ProjectPeriod deviceToProjectPeriod(const audio::DevicePeriod&, const Mapping&);
 
     // Main thread
@@ -106,11 +120,11 @@ private:
     double m_sampleRate = 0.0;
     Inputs m_inputs;
     bool m_seekedPastTheSelection = false;
-    uint64_t m_resyncedSelectionChanges = 0;
     Mapping m_mapping;
     int64_t m_deviceSample = 0;
 
     // Written by the engine thread, read by any
     NonBlockingSeqlock<Mapping> m_published { Mapping {} };
+    std::atomic<uint64_t> m_appliedSeekRequests = 0;
 };
 }

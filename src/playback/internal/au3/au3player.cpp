@@ -170,6 +170,7 @@ void Au3Player::doPlay(std::optional<muse::secs_t> startTime, const std::optiona
     const auto mapper = std::make_shared<PlaybackMapper>();
     updatePlaybackMapper(*mapper, playRegion, playableEndTime());
     mapper->setSelection(toSelection(selection));
+    mapper->seek(streamStartTime);
 
     PlayTracksOptions opts;
     opts.playbackMapper = mapper;
@@ -217,6 +218,7 @@ muse::Ret Au3Player::playTracks(TrackList& trackList, double startTime, double e
     const auto mapper = std::make_shared<PlaybackMapper>();
     mapper->setPlayableEnd(endTime);
     mapper->setSelection(Selection { startTime, endTime });
+    mapper->seek(startTime);
 
     PlayTracksOptions opts = options;
     opts.streamStartTime = startTime;
@@ -268,7 +270,9 @@ void Au3Player::seek(const muse::secs_t newPosition, bool applyIfPlaying)
     }
 
     if (inStream) {
-        audioEngine()->seek(pos);
+        if (const auto playbackMapper = m_playbackMapper.lock()) {
+            playbackMapper->seek(pos);
+        }
     }
 
     m_playbackPosition.set(pos);
@@ -298,6 +302,7 @@ void Au3Player::stop()
 
     m_playbackStatus.set(PlaybackStatus::Stopped);
     m_playRegionSubscription.Reset();
+    m_playbackMapper.reset();
 
     //! NOTE: copied from ProjectAudioManager::Stop
     if (!canStopTransport()) {
@@ -534,7 +539,8 @@ void Au3Player::updatePlaybackState()
 {
     // Until the engine applies a seek in its audio callback, its transport time still runs on
     // from before the seek: keep reporting the seek target (set by seek()) meanwhile
-    if (!audioEngine()->isSeekPending()) {
+    const auto playbackMapper = m_playbackMapper.lock();
+    if (!playbackMapper || !playbackMapper->isSeekPending()) {
         const double time = std::max(0.0, audioEngine()->transportTime());
 
         if (!muse::is_equal(time, m_playbackPosition.val.raw())) {

@@ -113,16 +113,6 @@ void AudioEngineSwitcher::pauseTransport(bool pause)
     engine().pauseTransport(pause);
 }
 
-void AudioEngineSwitcher::seek(double time)
-{
-    engine().seek(time);
-}
-
-bool AudioEngineSwitcher::isSeekPending() const
-{
-    return engine().isSeekPending();
-}
-
 std::shared_ptr<RealtimeEffectState> AudioEngineSwitcher::addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                                  const std::string& effectId)
 {

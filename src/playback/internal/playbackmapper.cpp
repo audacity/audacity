@@ -13,33 +13,48 @@ using namespace au::audio;
 void PlaybackMapper::setSelection(std::optional<Selection> selection)
 {
     m_set.selection = selection;
-    ++m_set.selectionChanges;
-    post();
+    post(Input::Selection);
 }
 
 void PlaybackMapper::setLoop(std::optional<Loop> loop)
 {
     m_set.loop = loop;
-    ++m_set.loopChanges;
-    post();
+    post(Input::Loop);
 }
 
 void PlaybackMapper::setPlayableEnd(double time)
 {
     m_set.playableEndTime = time;
-    post();
-}
-
-void PlaybackMapper::post()
-{
-    ++m_set.changes;
-    m_posted.store(m_set);
+    post(Input::PlayableEnd);
 }
 
 void PlaybackMapper::seek(double time)
 {
-    takeInputs();
-    resync(toSamples(time), ResyncReason::Seek);
+    m_set.seekTime = time;
+    post(Input::Seek);
+}
+
+bool PlaybackMapper::isSeekPending() const
+{
+    return m_set.changes[Input::Seek] != m_appliedSeekRequests.load(std::memory_order_acquire);
+}
+
+void PlaybackMapper::post(size_t input)
+{
+    ++m_set.changes[input];
+    m_posted.store(m_set);
+}
+
+bool PlaybackMapper::hasPendingSeek() const
+{
+    return m_posted.load().changes[Input::Seek] != m_appliedSeekRequests.load(std::memory_order_relaxed);
+}
+
+void PlaybackMapper::applyPendingSeek()
+{
+    const auto changed = takeInputs().set(Input::Seek);
+    resync(toSamples(m_inputs.seekTime), changed);
+    m_appliedSeekRequests.store(m_inputs.changes[Input::Seek], std::memory_order_release);
 }
 
 ProjectPeriod PlaybackMapper::deviceToProjectPeriod(DevicePeriod period) const
@@ -56,16 +71,18 @@ void PlaybackMapper::setSampleRate(double rate)
 {
     m_sampleRate = rate;
     m_deviceSample = 0;
-    takeInputs();
+    const auto changed = takeInputs().reset(Input::Seek);
     // Playback hasn't started yet
-    resync(0, ResyncReason::Other);
+    resync(0, changed);
 }
 
 void PlaybackMapper::advanceDeviceClock(int64_t samples)
 {
     m_deviceSample += samples;
-    if (const auto reason = takeInputs()) {
-        resync(playheadSample(), *reason);
+    // A seek waits for applyPendingSeek
+    const auto changed = takeInputs().reset(Input::Seek);
+    if (changed.any()) {
+        resync(playheadSample(), changed);
     }
 }
 
@@ -79,34 +96,31 @@ int64_t PlaybackMapper::playheadSample() const
     return deviceToProjectPeriod({ m_deviceSample, 1 }, m_mapping).sample;
 }
 
-std::optional<PlaybackMapper::ResyncReason> PlaybackMapper::takeInputs()
+PlaybackMapper::ChangedInputs PlaybackMapper::takeInputs()
 {
     const Inputs posted = m_posted.load();
-    if (posted.changes == m_inputs.changes) {
-        return std::nullopt;
+    ChangedInputs changed;
+    for (size_t i = 0; i < changed.size(); ++i) {
+        changed[i] = posted.changes[i] != m_inputs.changes[i];
     }
-    const bool loopChanged = posted.loopChanges != m_inputs.loopChanges;
     m_inputs = posted;
-    return loopChanged ? ResyncReason::LoopAdjustment : ResyncReason::Other;
+    return changed;
 }
 
-void PlaybackMapper::resync(int64_t playheadSample, ResyncReason reason)
+void PlaybackMapper::resync(int64_t playheadSample, const ChangedInputs& changed)
 {
     const bool wasLooping = m_mapping.looping;
     Mapping mapping;
     mapping.endSample = toSamples(m_inputs.playableEndTime);
-
-    const bool selectionChanged = m_inputs.selectionChanges != m_resyncedSelectionChanges;
-    m_resyncedSelectionChanges = m_inputs.selectionChanges;
 
     // When playing a selection, it takes precedence over the loop. At least that's the current UX spec, may change.
     if (m_inputs.selection) {
         const auto selectionEnd = toSamples(m_inputs.selection->endTime);
         // Only a seek lets the playhead escape the selection: then it plays on as without it, until a seek or a change
         // of the selection brings it back in.
-        if (playheadSample <= selectionEnd && (reason == ResyncReason::Seek || selectionChanged)) {
+        if (playheadSample <= selectionEnd && (changed[Input::Seek] || changed[Input::Selection])) {
             m_seekedPastTheSelection = false;
-        } else if (reason == ResyncReason::Seek) {
+        } else if (changed[Input::Seek]) {
             m_seekedPastTheSelection = true;
         }
         if (!m_seekedPastTheSelection) {
@@ -118,7 +132,7 @@ void PlaybackMapper::resync(int64_t playheadSample, ResyncReason reason)
         const auto loopEndSample = toSamples(m_inputs.loop->endTime);
         //! Behavior already in AU3
         constexpr double loopCaptureAllowance = 0.5;
-        const auto allowance = reason == ResyncReason::LoopAdjustment && wasLooping ? toSamples(loopCaptureAllowance) : 0;
+        const auto allowance = changed[Input::Loop] && wasLooping ? toSamples(loopCaptureAllowance) : 0;
         if (loopStartSample < loopEndSample && playheadSample <= loopEndSample + allowance) {
             mapping.looping = true;
             mapping.loopStartSample = loopStartSample;

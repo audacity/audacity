@@ -217,7 +217,7 @@ TEST_F(Au3PlayerTests, Play_WithActiveLoopRegion_GivesTheEngineAMapperThatLoopsI
         mapper = options.playbackMapper;
         // As the engine does when it starts
         mapper->setSampleRate(options.sampleRate);
-        mapper->seek(options.streamStartTime.value());
+        mapper->applyPendingSeek();
         return 1;
     });
 
@@ -246,7 +246,7 @@ TEST_F(Au3PlayerTests, PlayedSelectionExtendedWhilePlaying_MovesWhereTheEngineSt
         mapper = options.playbackMapper;
         // As the engine does when it starts
         mapper->setSampleRate(options.sampleRate);
-        mapper->seek(options.streamStartTime.value());
+        mapper->applyPendingSeek();
         return 1;
     });
     m_player->playSelection({ muse::secs_t(selectionStart), muse::secs_t(selectionEnd) });
@@ -345,7 +345,7 @@ TEST_F(Au3PlayerTests, PlaySelection_WithActiveLoopRegion_GivesTheEngineAMapperT
         mapper = options.playbackMapper;
         // As the engine does when it starts
         mapper->setSampleRate(options.sampleRate);
-        mapper->seek(options.streamStartTime.value());
+        mapper->applyPendingSeek();
         return 1;
     });
 
@@ -393,15 +393,24 @@ TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
     playRegion.SetStart(0.1);
     playRegion.SetEnd(0.3);
     playRegion.SetActive(false);
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
     m_player->play();
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
-
-    //! [THEN] The engine is repositioned
-    EXPECT_CALL(*m_audioEngine, seek(DoubleNear(0.2, TIME_TOLERANCE)))
-    .Times(1);
+    ASSERT_TRUE(mapper);
 
     //! [WHEN] Seek inside the selection, applied to the running stream
     m_player->seek(muse::secs_t(0.2), true);
+
+    //! [THEN] The engine is asked to seek
+    EXPECT_TRUE(mapper->hasPendingSeek());
 
     //! [THEN] The play region still is the selection, the position moved
     EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
@@ -423,10 +432,6 @@ TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
     playRegion.SetActive(false);
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
 
-    //! [THEN] The engine is not involved
-    EXPECT_CALL(*m_audioEngine, seek(_))
-    .Times(0);
-
     //! [WHEN] Seek
     m_player->seek(muse::secs_t(0.2), true);
 
@@ -446,7 +451,17 @@ TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
 TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhileTheSeekIsPending_KeepsTheSeekPosition)
 {
     //! [GIVEN] Playback is running and the user seeked back to 0.2 while the stream was at 0.4
+    std::shared_ptr<audio::IPlaybackMapper> mapper;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce([&](auto&, double, double, double, auto&, const audio::IAudioEngine::StartTransportOptions& options) {
+        mapper = options.playbackMapper;
+        // As the engine does when it starts
+        mapper->setSampleRate(options.sampleRate);
+        mapper->applyPendingSeek();
+        return 1;
+    });
     m_player->play();
+    ASSERT_TRUE(mapper);
     ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
     ON_CALL(*m_audioEngine, isStreamActive(_))
     .WillByDefault(Return(true));
@@ -454,8 +469,6 @@ TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhileTheSeekIsPending_KeepsTheSeek
     ASSERT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
 
     //! [GIVEN] The engine has not applied the seek yet: its transport time still runs on from 0.4
-    ON_CALL(*m_audioEngine, isSeekPending())
-    .WillByDefault(Return(true));
     ON_CALL(*m_audioEngine, transportTime())
     .WillByDefault(Return(0.42));
 
@@ -466,8 +479,7 @@ TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhileTheSeekIsPending_KeepsTheSeek
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
 
     //! [WHEN] The engine has applied the seek and the timer fires again
-    ON_CALL(*m_audioEngine, isSeekPending())
-    .WillByDefault(Return(false));
+    mapper->applyPendingSeek();
     ON_CALL(*m_audioEngine, transportTime())
     .WillByDefault(Return(0.21));
     m_player->updatePlaybackPosition();

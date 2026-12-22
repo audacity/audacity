@@ -33,8 +33,6 @@ public:
                        const StartTransportOptions& options) override;
     void stopTransport() override;
     void pauseTransport(bool pause) override;
-    void seek(double time) override;
-    bool isSeekPending() const override;
 
     std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                 const std::string& effectId) override;
