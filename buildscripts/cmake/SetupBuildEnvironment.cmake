@@ -29,12 +29,14 @@ elseif(CC_IS_MSVC)
 
     set(CMAKE_CXX_FLAGS                 "/MP /EHsc /utf-8 /bigobj")
     set(CMAKE_C_FLAGS                   "/MP /utf-8")
-    set(CMAKE_CXX_FLAGS_DEBUG           "/MDd /Zi /Ob0 /Od /RTC1")
+    # Debug info format comes from CMAKE_MSVC_DEBUG_INFORMATION_FORMAT (policy CMP0141):
+    # /Zi by default, /Z7 when a compiler cache is used (see SetupCompilerCache).
+    set(CMAKE_CXX_FLAGS_DEBUG           "/MDd /Ob0 /Od /RTC1")
     set(CMAKE_CXX_FLAGS_RELEASE         "/MD /O2 /Ob2")
-    set(CMAKE_CXX_FLAGS_RELWITHDEBINFO  "/MD /Zi /O2 /Ob1")
-    set(CMAKE_C_FLAGS_DEBUG             "/MDd /Zi /Ob0 /Od /RTC1")
+    set(CMAKE_CXX_FLAGS_RELWITHDEBINFO  "/MD /O2 /Ob1")
+    set(CMAKE_C_FLAGS_DEBUG             "/MDd /Ob0 /Od /RTC1")
     set(CMAKE_C_FLAGS_RELEASE           "/MD /O2 /Ob2")
-    set(CMAKE_C_FLAGS_RELWITHDEBINFO    "/MD /Zi /O2 /Ob1")
+    set(CMAKE_C_FLAGS_RELWITHDEBINFO    "/MD /O2 /Ob1")
     # https://learn.microsoft.com/en-us/cpp/build/reference/dynamicbase?view=msvc-170
     # can't be disabled on arm, DM: why is this needed anyway?
     if (NOT CMAKE_CXX_COMPILER_ARCHITECTURE_ID MATCHES "[Aa][Rr][Mm]64")

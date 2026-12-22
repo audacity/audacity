@@ -7,6 +7,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 cmake_policy(SET CMP0091 OLD) # not set MSVC default args
+cmake_policy(SET CMP0141 NEW) # MSVC debug info format from CMAKE_MSVC_DEBUG_INFORMATION_FORMAT, so ccache can use /Z7
 
 project(audacity LANGUAGES C CXX)
 
