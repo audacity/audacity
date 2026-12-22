@@ -488,31 +488,11 @@ void TimelineContext::shiftFrameTime(double shift)
 
     stopAnimation();
 
-    double timeShift = shift;
-    double endTimeShift = shift;
-
-    double minStartTime = 0.0;
-    double maxEndTime = maxFrameEndTime();
-
-    // do not shift to negative time values
-    if (m_frameStartTime + timeShift < minStartTime) {
-        if (muse::is_equal(m_frameStartTime, minStartTime)) {
-            return;
-        }
-        //! NOTE If we haven't reached the limit yet, then it shifts as much as possible
-        else {
-            timeShift = minStartTime - m_frameStartTime;
-        }
-    }
-
-    if (m_frameEndTime + endTimeShift > maxEndTime) {
-        if (muse::is_equal(m_frameEndTime, maxEndTime)) {
-            return;
-        }
-        //! NOTE If we haven't reached the limit yet, then it shifts as much as possible
-        else {
-            timeShift = std::min(timeShift, maxEndTime - m_frameEndTime);
-        }
+    const double minShift = -m_frameStartTime;
+    const double maxShift = std::max(maxFrameEndTime() - m_frameEndTime, 0.0);
+    const double timeShift = std::max(std::min(shift, maxShift), minShift);
+    if (muse::is_zero(timeShift)) {
+        return;
     }
 
     setFrameStartTime(m_frameStartTime + timeShift);

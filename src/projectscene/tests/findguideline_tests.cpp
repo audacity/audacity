@@ -393,4 +393,34 @@ TEST_F(TimelineContextHorizontalScrollTests, ZoomInAfterZoomOutOfAnEmptyProjectD
     EXPECT_DOUBLE_EQ(m_context->frameStartTime(), 0.0);
     EXPECT_DOUBLE_EQ(m_context->horizontalScrollbarSize(), 1.0);
 }
+
+TEST_F(TimelineContextHorizontalScrollTests, ScrollingAViewThatIsLongerThanTheScrollableRangeDoesNotMoveIt)
+{
+    //! [GIVEN] An empty project with a view that shows 100 seconds, more than the scrollable range
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(10.0, 0.0);
+
+    //! [WHEN] Scrolling to the right and to the left
+    m_context->shiftFrameTime(5.0);
+    m_context->shiftFrameTime(-5.0);
+
+    //! [THEN] The view stays at the start of the timeline
+    EXPECT_DOUBLE_EQ(m_context->frameStartTime(), 0.0);
+    EXPECT_DOUBLE_EQ(m_context->frameEndTime(), 100.0);
+}
+
+TEST_F(TimelineContextHorizontalScrollTests, ScrollingBringsAViewBeforeTheStartOfTheTimelineBack)
+{
+    //! [GIVEN] A view that starts before the start of the timeline
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(10.0, 0.0);
+    SnapTestAccess::setFrame(m_context, -5.0, 95.0);
+
+    //! [WHEN] Scrolling to the left
+    m_context->shiftFrameTime(-1.0);
+
+    //! [THEN] The view starts at the start of the timeline
+    EXPECT_DOUBLE_EQ(m_context->frameStartTime(), 0.0);
+    EXPECT_DOUBLE_EQ(m_context->frameEndTime(), 100.0);
+}
 }
