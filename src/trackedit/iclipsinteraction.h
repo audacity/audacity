@@ -39,6 +39,8 @@ public:
     virtual bool changeClipColor(const ClipKey& clipKey, ClipColorIndex colorIndex) = 0;
     virtual bool changeClipFadeIn(const ClipKey& clipKey, secs_t duration) = 0;
     virtual bool changeClipFadeOut(const ClipKey& clipKey, secs_t duration) = 0;
+    virtual bool changeClipFadeInType(const ClipKey& clipKey, FadeType type) = 0;
+    virtual bool changeClipFadeOutType(const ClipKey& clipKey, FadeType type) = 0;
     virtual bool changeClipOptimizeForVoice(const ClipKey& clipKey, bool optimize) = 0;
     virtual bool renderClipPitchAndSpeed(const ClipKey& clipKey) = 0;
 
@@ -56,11 +58,16 @@ public:
     virtual ITrackDataPtr clipSplitCut(const ClipKey& clipKey) = 0;
     virtual bool clipSplitDelete(const ClipKey& clipKey) = 0;
 
-    virtual bool trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) = 0;
-    virtual bool trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) = 0;
+    // Each returns how far the edited edge moved in seconds (new time - old time) for the first changed clip, nullopt if no clip changed
+    virtual std::optional<secs_t> trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                bool completed) = 0;
+    virtual std::optional<secs_t> trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                 bool completed) = 0;
 
-    virtual bool stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) = 0;
-    virtual bool stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) = 0;
+    virtual std::optional<secs_t> stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                   bool completed) = 0;
+    virtual std::optional<secs_t> stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                                    bool completed) = 0;
 
     virtual muse::Ret makeRoomForClip(const trackedit::ClipKey& clipKey) = 0;
     virtual muse::Ret makeRoomForClips(const ClipKeyList& clipKeys) = 0;

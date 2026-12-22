@@ -33,7 +33,6 @@
 #include "internal/projectcommandsregister.h"
 #include "internal/projectcommandsstate.h"
 #include "internal/thumbnailcreator.h"
-#include "internal/projectautosaver.h"
 #include "internal/projectprovider.h"
 #include "internal/au3/au3metadata.h"
 
@@ -92,7 +91,6 @@ void ProjectModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://project/new"), "Audacity/Project/NewProjectDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://project/asklocationtype"), "Audacity/Project/AskLocationTypeDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://project/savetocloud"), "Audacity/Project/SaveToCloudDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://project/cloudprojectsyncing"), "Audacity/Project/CloudProjectSyncDialog.qml");

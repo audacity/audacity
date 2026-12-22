@@ -7,6 +7,7 @@
 #include "projectscene/projectscenecommands.h"
 
 #include "trackediterrors.h"
+#include "trackeditutils.h"
 
 #include "framework/global/containers.h"
 #include "framework/global/defer.h"
@@ -79,11 +80,6 @@ bool TrackeditOperationController::silenceClips(const ClipKeyList& clipKeyList)
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Silenced selected clips"), muse::trc("trackedit", "Silence"));
     }
     return anySilenced;
-}
-
-bool TrackeditOperationController::tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const
-{
-    return tracksInteraction()->tracksDataIsSilent(tracksIds, begin, end);
 }
 
 bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title)
@@ -165,6 +161,30 @@ bool TrackeditOperationController::changeClipFadeOut(const ClipKey& clipKey, sec
     if (completed) {
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Changed fade out"),
                                            muse::trc("trackedit", "Changed fade out"));
+    }
+    return true;
+}
+
+bool TrackeditOperationController::changeClipFadeInType(const ClipKey& clipKey, FadeType type, bool completed)
+{
+    if (!clipsInteraction()->changeClipFadeInType(clipKey, type)) {
+        return false;
+    }
+    if (completed) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Changed fade in type"),
+                                           muse::trc("trackedit", "Changed fade in type"));
+    }
+    return true;
+}
+
+bool TrackeditOperationController::changeClipFadeOutType(const ClipKey& clipKey, FadeType type, bool completed)
+{
+    if (!clipsInteraction()->changeClipFadeOutType(clipKey, type)) {
+        return false;
+    }
+    if (completed) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Changed fade out type"),
+                                           muse::trc("trackedit", "Changed fade out type"));
     }
     return true;
 }
@@ -357,6 +377,35 @@ bool TrackeditOperationController::removeTracksData(const TrackIdList& tracksIds
     return false;
 }
 
+bool TrackeditOperationController::removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans,
+                                                           bool moveClips)
+{
+    if (!doRemoveTracksDataInSpans(tracksIds, spans, moveClips)) {
+        return false;
+    }
+
+    //: Undo history entry name; shown after Undo and Redo in the Edit menu
+    projectHistory()->pushHistoryState(muse::trc("trackedit", "Delete"), muse::trc("trackedit", "Delete and close gap"));
+    return true;
+}
+
+bool TrackeditOperationController::doRemoveTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans,
+                                                             bool moveClips)
+{
+    const std::vector<TimeSpan> merged = utils::mergedTimeSpans(spans);
+    if (merged.empty()) {
+        return false;
+    }
+
+    for (auto span = merged.rbegin(); span != merged.rend(); ++span) {
+        if (!tracksInteraction()->removeTracksData(tracksIds, span->start(), span->end(), moveClips)) {
+            projectHistory()->rollbackState();
+            return false;
+        }
+    }
+    return true;
+}
+
 muse::RetVal<ClipKeyList> TrackeditOperationController::moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset,
                                                                   int trackPositionOffset)
 {
@@ -522,6 +571,7 @@ void TrackeditOperationController::cancelItemDragEdit()
         return;
     }
     labelsInteraction()->resetLabelStretchState();
+    m_boundaryEditChanged = false;
     projectHistory()->rollbackState();
     globalContext()->currentTrackeditProject()->reload();
 }
@@ -648,74 +698,82 @@ bool TrackeditOperationController::splitDeleteSelectedOnTracks(const TrackIdList
     return false;
 }
 
+bool TrackeditOperationController::accumulateBoundaryEdit(bool changed, bool completed)
+{
+    m_boundaryEditChanged = m_boundaryEditChanged || changed;
+    const bool gestureChanged = m_boundaryEditChanged;
+    if (completed) {
+        m_boundaryEditChanged = false;
+    }
+    return gestureChanged;
+}
+
 bool TrackeditOperationController::trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed,
                                                  UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const auto success = clipsInteraction()->trimClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
-    if (!success) {
-        return success;
-    }
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->trimClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    if (hasLabels) {
-        labelsInteraction()->stretchLabelsLeft(labelKeys, deltaSec, completed);
+    if (hasLabels && (changed || completed)) {
+        labelsInteraction()->stretchLabelsLeft(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    if (completed) {
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
+    if (completed && gestureChanged) {
         std::string msg = hasLabels ? muse::trc("trackedit", "Trim items left") : muse::trc("trackedit", "Trim clip left");
         //: Undo history entry name; shown after Undo and Redo in the Edit menu
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Trim"), msg, type);
     }
-    return success;
+    return gestureChanged;
 }
 
 bool TrackeditOperationController::trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed,
                                                   UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const auto success = clipsInteraction()->trimClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
-    if (!success) {
-        return success;
-    }
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->trimClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    if (hasLabels) {
-        labelsInteraction()->stretchLabelsRight(labelKeys, -deltaSec, completed);
+    if (hasLabels && (changed || completed)) {
+        labelsInteraction()->stretchLabelsRight(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
-    if (completed) {
+
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
+    if (completed && gestureChanged) {
         std::string msg = hasLabels ? muse::trc("trackedit", "Trim items right") : muse::trc("trackedit", "Trim clip right");
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Trim"), msg, type);
     }
-    return success;
+    return gestureChanged;
 }
 
 bool TrackeditOperationController::stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed,
                                                     UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const auto success = clipsInteraction()->stretchClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
-    if (!success) {
-        return success;
-    }
+    const std::optional<secs_t> edgeMovementDelta = clipsInteraction()->stretchClipsLeft(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    if (hasLabels) {
-        labelsInteraction()->stretchLabelsLeft(labelKeys, deltaSec, completed);
+    if (hasLabels && (changed || completed)) {
+        labelsInteraction()->stretchLabelsLeft(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    if (completed) {
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
+    if (completed && gestureChanged) {
         auto [longDesc, msg] = stretchHistoryDescriptions(clipKeyList, hasLabels, true);
         projectHistory()->pushHistoryState(longDesc, msg, type);
     }
 
-    return success;
+    return gestureChanged;
 }
 
 bool TrackeditOperationController::stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
@@ -723,24 +781,24 @@ bool TrackeditOperationController::stretchClipsRight(const ClipKeyList& clipKeyL
                                                      UndoPushType type)
 {
     const auto labelKeys = selectedLabels();
-    deltaSec = clampBoundaryDeltaToSelectedItems(deltaSec, minClipDuration, labelKeys);
+    deltaSec = clampShrinkDeltaToLabels(deltaSec, labelKeys);
 
-    const auto success = clipsInteraction()->stretchClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
-    if (!success) {
-        return success;
-    }
+    const std::optional<secs_t> edgeMovementDelta
+        = clipsInteraction()->stretchClipsRight(clipKeyList, deltaSec, minClipDuration, completed);
+    const bool changed = edgeMovementDelta.has_value();
 
     bool hasLabels = isLabelsSelected();
-    if (hasLabels) {
-        labelsInteraction()->stretchLabelsRight(labelKeys, -deltaSec, completed);
+    if (hasLabels && (changed || completed)) {
+        labelsInteraction()->stretchLabelsRight(labelKeys, edgeMovementDelta.value_or(0.0), completed);
     }
 
-    if (completed) {
+    const bool gestureChanged = accumulateBoundaryEdit(changed, completed);
+    if (completed && gestureChanged) {
         auto [longDesc, msg] = stretchHistoryDescriptions(clipKeyList, hasLabels, false);
         projectHistory()->pushHistoryState(longDesc, msg, type);
     }
 
-    return success;
+    return gestureChanged;
 }
 
 std::pair<std::string, std::string> TrackeditOperationController::stretchHistoryDescriptions(
@@ -936,6 +994,16 @@ bool TrackeditOperationController::splitStereoTracksToCenterMono(const TrackIdLi
     return false;
 }
 
+bool TrackeditOperationController::mixStereoTracksDownToMono(const TrackIdList& tracksIds)
+{
+    if (tracksInteraction()->mixStereoTracksDownToMono(tracksIds)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Mixed stereo tracks down to mono"),
+                                           muse::trc("trackedit", "Mix stereo down to mono"));
+        return true;
+    }
+    return false;
+}
+
 bool TrackeditOperationController::makeStereoTrack(const TrackId left, const TrackId right)
 {
     if (tracksInteraction()->makeStereoTrack(left, right)) {
@@ -948,7 +1016,9 @@ bool TrackeditOperationController::makeStereoTrack(const TrackId left, const Tra
 bool TrackeditOperationController::resampleTracks(const TrackIdList& tracksIds, int rate)
 {
     if (tracksInteraction()->resampleTracks(tracksIds, rate)) {
-        projectHistory()->pushHistoryState(muse::trc("trackedit", "Resampled audio track(s)"), muse::trc("trackedit", "Resample track"));
+        const int count = static_cast<int>(tracksIds.size());
+        projectHistory()->pushHistoryState(muse::qtrc("trackedit", "Resampled audio track(s)", nullptr, count).toStdString(),
+                                           muse::trc("trackedit", "Resample track"));
         return true;
     }
     return false;
@@ -974,11 +1044,11 @@ muse::RetVal<TrackId> TrackeditOperationController::mixAndRender(const TrackIdLi
                                            muse::trc("trackedit", "Render"));
     } else {
         const bool stereo = track && track->type == TrackType::Stereo;
+        const int count = static_cast<int>(tracksIds.size());
         const QString longDescription = stereo
-                                        ? muse::qtrc("trackedit", "Mixed and rendered %1 tracks into one new stereo track")
-                                        : muse::qtrc("trackedit", "Mixed and rendered %1 tracks into one new mono track");
-        projectHistory()->pushHistoryState(longDescription.arg(static_cast<int>(tracksIds.size())).toStdString(),
-                                           muse::trc("trackedit", "Mix and render"));
+                                        ? muse::qtrc("trackedit", "Mixed and rendered %n tracks into one new stereo track", nullptr, count)
+                                        : muse::qtrc("trackedit", "Mixed and rendered %n tracks into one new mono track", nullptr, count);
+        projectHistory()->pushHistoryState(longDescription.toStdString(), muse::trc("trackedit", "Mix and render"));
     }
 
     return mix;
@@ -1256,6 +1326,26 @@ bool TrackeditOperationController::cutItems(const ClipKeyList& clipKeys, const L
     return true;
 }
 
+bool TrackeditOperationController::cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys,
+                                                                     const TrackIdList& tracksIds,
+                                                                     const std::vector<TimeSpan>& spans)
+{
+    if (clipKeys.empty() && labelKeys.empty()) {
+        return false;
+    }
+
+    if (!copyItems(clipKeys, labelKeys)) {
+        return false;
+    }
+
+    if (!doRemoveTracksDataInSpans(tracksIds, spans, true)) {
+        return false;
+    }
+
+    projectHistory()->pushHistoryState(muse::trc("trackedit", "Cut to the clipboard"), muse::trc("trackedit", "Cut"));
+    return true;
+}
+
 std::optional<TrackType> TrackeditOperationController::itemTrackType(const TrackItemKey& key) const
 {
     const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
@@ -1392,33 +1482,18 @@ std::optional<secs_t> TrackeditOperationController::shortestLabelDuration(const 
     return shortestDuration;
 }
 
-secs_t TrackeditOperationController::clampBoundaryDeltaToSelectedItems(secs_t deltaSec,
-                                                                       secs_t minClipDuration,
-                                                                       const LabelKeyList& labelKeys) const
+secs_t TrackeditOperationController::clampShrinkDeltaToLabels(secs_t deltaSec, const LabelKeyList& labelKeys) const
 {
-    if (!muse::RealIsEqualOrMore(deltaSec, 0.0) || labelKeys.empty()) {
+    if (!muse::RealIsEqualOrMore(deltaSec, 0.0)) {
         return deltaSec;
     }
 
-    std::optional<secs_t> maxShrinkDelta;
-    for (const auto& clipKey : selectedClips()) {
-        const secs_t duration = clipDuration(clipKey);
-        const secs_t clipShrinkDelta = std::max(0.0, (duration - minClipDuration).to_double());
-        if (!maxShrinkDelta.has_value() || clipShrinkDelta < maxShrinkDelta.value()) {
-            maxShrinkDelta = clipShrinkDelta;
-        }
-    }
-
-    if (const auto labelDuration = shortestLabelDuration(labelKeys); labelDuration.has_value()) {
-        const secs_t labelShrinkDelta = std::max(0.0, labelDuration.value().to_double());
-        maxShrinkDelta = std::min(labelShrinkDelta, maxShrinkDelta.value_or(labelShrinkDelta));
-    }
-
-    if (!maxShrinkDelta.has_value() || muse::RealIsEqualOrLess(deltaSec, maxShrinkDelta.value())) {
+    const std::optional<secs_t> labelDuration = shortestLabelDuration(labelKeys);
+    if (!labelDuration.has_value()) {
         return deltaSec;
     }
 
-    return maxShrinkDelta.value();
+    return std::min(deltaSec.to_double(), std::max(0.0, labelDuration.value().to_double()));
 }
 
 bool TrackeditOperationController::isClipsSelected() const

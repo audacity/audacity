@@ -82,8 +82,8 @@ Item {
 
     function setUpMenu(menu, menuInfo) {
         menu.menuId = menuInfo.id
+        menu.menuInfo = menuInfo
         menu.title = menuInfo.title
-        menu.enabled = menuInfo.enabled
         menu.subitems = menuInfo.subitems
         menu.menuItem.role = PLATFORM.MenuItem.NoRole
 
@@ -105,9 +105,8 @@ Item {
 
     function setUpMenuItem(menuItem, itemInfo) {
         menuItem.itemId = itemInfo.id
+        menuItem.itemInfo = itemInfo
         menuItem.text = itemInfo.title + "\t" + itemInfo.portableShortcuts
-        menuItem.enabled = itemInfo.enabled
-        menuItem.checked = itemInfo.checked
         menuItem.checkable = itemInfo.checkable
         menuItem.separator = !Boolean(itemInfo.title)
         menuItem.role = itemInfo.role
@@ -118,7 +117,10 @@ Item {
 
         PLATFORM.Menu {
             property string menuId: ""
+            property var menuInfo: null
             property var subitems: []
+
+            enabled: menuInfo ? menuInfo.enabled : true
 
             function load() {
                 clear()
@@ -170,6 +172,10 @@ Item {
 
         PLATFORM.MenuItem {
             property string itemId: ""
+            property var itemInfo: null
+
+            enabled: itemInfo ? itemInfo.enabled : true
+            checked: itemInfo ? itemInfo.checked : false
 
             onTriggered: {
                 Qt.callLater(menuModel.handleMenuItem, itemId)

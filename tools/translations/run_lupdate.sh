@@ -43,7 +43,7 @@ SRC_DIRS=(
     muse/framework/audioplugins
     muse/framework/cloud
     muse/framework/diagnostics
-    muse/framework/dockwindow/qml
+    muse/framework/dockwindow
     muse/framework/extensions
     muse/framework/global
     muse/framework/interactive
@@ -51,7 +51,7 @@ SRC_DIRS=(
     muse/framework/learn
     muse/framework/multiwindows
     muse/framework/network
-    muse/framework/shortcuts
+    muse/framework/shortcuts_v2
     muse/framework/testflow
     muse/framework/toast
     muse/framework/ui

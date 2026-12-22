@@ -25,6 +25,8 @@ namespace au::audio {
 struct AudioCallbackInfo {
     std::chrono::steady_clock::time_point dacTime;
     int numSamples = 0;
+    //! Accounts for playback speed
+    std::chrono::nanoseconds duration { 0 };
 };
 
 class IAudioEngine : MODULE_GLOBAL_INTERFACE
@@ -45,6 +47,9 @@ public:
     virtual bool isStreamActive(AudacityProject& project) const = 0;
     //! Playback time of the active stream.
     virtual double transportTime() const = 0;
+    //! Whether a seek() is requested that the stream has not applied yet (transportTime() still runs on from before it)
+    virtual bool isSeekPending() const = 0;
+    virtual bool transportUsesDefaultPolicy() const = 0;
 
     struct StartTransportOptions {
         bool isDefaultPolicy = true;
@@ -75,11 +80,17 @@ public:
 
     virtual void startMonitoring(AudacityProject& project) = 0;
     virtual void stopMonitoring() = 0;
+    //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
+    virtual void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) = 0;
 
     virtual void setInputVolume(float newInputVolume) = 0;
     virtual float getInputVolume() const = 0;
     virtual void setPlaybackVolume(float newPlaybackVolume) = 0;
     virtual float getPlaybackVolume() const = 0;
+
+    //! A stream that records plays back at speed 1, whatever is set here.
+    virtual void setPlaybackSpeed(double speed) = 0;
+    virtual void setPlaybackPreservePitch(bool preserve) = 0;
 
     virtual bool canStopTransport(AudacityProject& project) const = 0;
 
@@ -95,6 +106,5 @@ public:
     virtual muse::async::Notification recordingCommitRequested() const = 0;
     virtual muse::async::Notification recordingFinished() const = 0;
     virtual muse::async::Notification streamStopped() const = 0;
-    virtual muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId> recordingClipChanged() const = 0;
 };
 }

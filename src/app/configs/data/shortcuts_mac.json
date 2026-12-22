@@ -2,7 +2,8 @@
     {
         "scope": "APP",
         "shortcuts": [
-            { "command": "command://app/preferences", "sequences": ["Ctrl+,"] }
+            { "command": "command://app/preferences", "sequences": ["Ctrl+,"] },
+            { "command": "command://app/minimize-window", "sequences": ["Ctrl+M"] }
         ]
     }
 ]

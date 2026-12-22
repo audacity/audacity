@@ -35,6 +35,18 @@ struct SnapTestAccess {
         ctx->playback.set(playback);
     }
 
+    //! The part of the timeline that the view shows
+    static void setFrame(TimelineContext* ctx, double startTime, double endTime)
+    {
+        ctx->m_frameStartTime = startTime;
+        ctx->m_frameEndTime = endTime;
+    }
+
+    static bool isAutoScrolling(const TimelineContext* ctx)
+    {
+        return ctx->m_scrollTimer.isActive();
+    }
+
     static void wireCursor(PlayCursorController* cursor,
                            const std::shared_ptr<context::IGlobalContext>& globalContext,
                            const std::shared_ptr<muse::rcommand::ICommandDispatcher>& commandDispatcher,

@@ -24,7 +24,6 @@ public:
 
     virtual bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) = 0;
     virtual bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) = 0;
-    virtual bool tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const = 0;
     virtual bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) = 0;
 
     virtual bool changeTracksColor(const TrackIdList& trackId, ClipColorIndex colorIndex) = 0;
@@ -62,6 +61,7 @@ public:
     virtual bool swapStereoChannels(const TrackIdList& tracksIds) = 0;
     virtual bool splitStereoTracksToLRMono(const TrackIdList& tracksIds) = 0;
     virtual bool splitStereoTracksToCenterMono(const TrackIdList& tracksIds) = 0;
+    virtual bool mixStereoTracksDownToMono(const TrackIdList& tracksIds) = 0;
     virtual bool makeStereoTrack(const TrackId left, const TrackId right) = 0;
     virtual bool resampleTracks(const TrackIdList& tracksIds, int rate) = 0;
     virtual muse::RetVal<TrackId> mixAndRender(const TrackIdList& tracksIds) = 0;

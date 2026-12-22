@@ -14,6 +14,7 @@
 #include <atomic>
 #include <future>
 #include <iomanip>
+#include <mutex>
 #include <sstream>
 #include <utility>
 
@@ -82,6 +83,16 @@ public:
         });
     }
 
+    ~Workers()
+    {
+        {
+            auto lock = std::lock_guard { mCallbackMutex };
+            mOnComplete = nullptr;
+        }
+
+        mWaiter.wait();
+    }
+
     bool IsReady() const
     {
         return std::all_of(
@@ -133,6 +144,8 @@ public:
 
     void NotifyReady()
     {
+        auto lock = std::lock_guard { mCallbackMutex };
+
         if (mOnComplete) {
             mOnComplete();
         }
@@ -169,6 +182,7 @@ private:
     std::future<void> mWaiter;
 
     std::function<void()> mOnComplete;
+    std::mutex mCallbackMutex;
 };
 
 BlockHasher::BlockHasher()  = default;

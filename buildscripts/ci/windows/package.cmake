@@ -90,6 +90,7 @@ set(_archive_root "${_archive_stage}/${_archive_name}")
 file(REMOVE_RECURSE "${_archive_root}")
 file(MAKE_DIRECTORY "${_archive_root}")
 file(COPY "${INSTALL_DIR}/" DESTINATION "${_archive_root}")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/../../packaging/Windows/Archive/" DESTINATION "${_archive_root}")
 get_filename_component(_archive_path "${ARTIFACTS_DIR}/${ARCHIVE_NAME}" ABSOLUTE)
 execute_process(
   COMMAND "${CMAKE_COMMAND}" -E tar cf "${_archive_path}" --format=7zip "${_archive_name}"
@@ -205,5 +206,8 @@ if(PACK_TYPE STREQUAL "msi")
   message(STATUS "Finished MSI packing")
 endif()
 
-# Package file name, for the later CI steps (checksum, release): the MSI when one is built, else the 7z
-file(WRITE "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARTIFACT_NAME}")
+# Package file names for the later CI steps (checksum, release), one per line.
+file(WRITE "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARCHIVE_NAME}\n")
+if(PACK_TYPE STREQUAL "msi")
+  file(APPEND "${ARTIFACTS_DIR}/env/artifact_name.env" "${ARTIFACT_NAME}\n")
+endif()

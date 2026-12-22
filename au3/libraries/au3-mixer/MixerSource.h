@@ -33,14 +33,14 @@ class WideSampleSequence;
 class MixerSource final : public AudioGraph::Source
 {
 public:
-    using TimesAndSpeed = MixerOptions::TimesAndSpeed;
+    using Times = MixerOptions::Times;
     using ResampleParameters = MixerOptions::ResampleParameters;
 
     /*!
-     @pre `pTimesAndSpeed != nullptr`
+     @pre `pTimes != nullptr`
      */
     MixerSource(const std::shared_ptr<const WideSampleSequence>& seq, size_t bufferSize, double rate, const MixerOptions::Warp& options,
-                bool highQuality, bool mayThrow, std::shared_ptr<TimesAndSpeed> pTimesAndSpeed);
+                bool highQuality, bool mayThrow, std::shared_ptr<Times> pTimes);
     MixerSource(MixerSource&&) noexcept = default;
     ~MixerSource() override;
 
@@ -101,7 +101,7 @@ private:
     const BoundedEnvelope* const mEnvelope; // for time warp which also resamples
     const bool mMayThrow;
 
-    const std::shared_ptr<TimesAndSpeed> mTimesAndSpeed;
+    const std::shared_ptr<Times> mTimes;
 
     //! Fetch position for source
     /*!

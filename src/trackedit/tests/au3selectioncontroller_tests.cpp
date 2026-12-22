@@ -216,6 +216,7 @@ TEST_F(Au3SelectionControllerTests, SetSelectedItemsSelectsTheItemsAndTheirTrack
     //! [THEN] Both items and both their tracks, in project order, are selected
     EXPECT_EQ(m_selectionController->selectedClips(), items.clips);
     EXPECT_EQ(m_selectionController->selectedLabels(), items.labels);
+    EXPECT_EQ(m_selectionController->selectedItems(), items);
     EXPECT_EQ(m_selectionController->selectedTracks(), (TrackIdList { labelTrackId, waveTrackId }));
     EXPECT_EQ(DomAccessor::findSelectedClips(projectRef()), items.clips);
     EXPECT_EQ(DomAccessor::findSelectedLabels(projectRef()), items.labels);
@@ -380,5 +381,32 @@ TEST_F(Au3SelectionControllerTests, DeselectingAllItemsDropsTheRangeAnchor)
     EXPECT_TRUE(m_selectionController->itemsWithinBoxFromAnchorTo(second).empty());
 
     removeTrack(trackId);
+}
+
+TEST_F(Au3SelectionControllerTests, ClipsInRangeSelectionFollowTheSelectedTracks)
+{
+    //! [GIVEN] A time selection over a clip of the selected wave track
+    const TrackId waveTrackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const TrackId labelTrackId = factory.addLabelTrackFromTemplate("Label Track", { { 0.0, 8 * SAMPLE_INTERVAL, "Label" } });
+    m_selectionController->setSelectedTracks({ waveTrackId }, true);
+    m_selectionController->setDataSelectedStartTime(0.0, true);
+    m_selectionController->setDataSelectedEndTime(5 * SAMPLE_INTERVAL, true);
+    ASSERT_EQ(m_selectionController->clipsIntersectingRangeSelection().size(), 1);
+
+    //! [WHEN] Only the label track is selected
+    m_selectionController->setSelectedTracks({ labelTrackId }, true);
+
+    //! [THEN] No clip is in the range selection
+    EXPECT_TRUE(m_selectionController->clipsIntersectingRangeSelection().empty());
+
+    //! [WHEN] The wave track is selected again
+    m_selectionController->setSelectedTracks({ waveTrackId }, true);
+
+    //! [THEN] Its clip is in the range selection again
+    EXPECT_EQ(m_selectionController->clipsIntersectingRangeSelection().size(), 1);
+
+    removeTrack(waveTrackId);
+    removeTrack(labelTrackId);
 }
 }

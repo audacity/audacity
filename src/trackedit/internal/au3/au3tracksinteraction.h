@@ -39,7 +39,6 @@ public:
 
     bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
-    bool tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
     bool changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex) override;
 
@@ -76,6 +75,7 @@ public:
     bool swapStereoChannels(const TrackIdList& tracksIds) override;
     bool splitStereoTracksToLRMono(const TrackIdList& tracksIds) override;
     bool splitStereoTracksToCenterMono(const TrackIdList& tracksIds) override;
+    bool mixStereoTracksDownToMono(const TrackIdList& tracksIds) override;
     bool makeStereoTrack(const TrackId left, const TrackId right) override;
     bool resampleTracks(const TrackIdList& tracksIds, int rate) override;
     muse::RetVal<TrackId> mixAndRender(const TrackIdList& tracksIds) override;

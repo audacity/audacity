@@ -87,8 +87,9 @@ Item {
                 HorizontalVolumePressureMeter {
                     id: leftVolumePressure
 
-                    x: playbackMeterRuler.x + playbackMeterRuler.leftTextMargin
-                    width: playbackMeterRuler.effectiveWidth + leftVolumePressure.overloadTotalSpace
+                    // Whole pixels keep the meter and its outline sharp
+                    x: Math.round(playbackMeterRuler.x + playbackMeterRuler.leftTextMargin)
+                    width: Math.round(playbackMeterRuler.effectiveWidth) + leftVolumePressure.overloadTotalSpace
 
                     meterModel: playbackMeterModel
                     enabled: root.enabled
@@ -97,8 +98,9 @@ Item {
                 HorizontalVolumePressureMeter {
                     id: rightVolumePressure
 
-                    x: playbackMeterRuler.x + playbackMeterRuler.leftTextMargin
-                    width: playbackMeterRuler.effectiveWidth + leftVolumePressure.overloadTotalSpace
+                    // Whole pixels keep the meter and its outline sharp
+                    x: Math.round(playbackMeterRuler.x + playbackMeterRuler.leftTextMargin)
+                    width: Math.round(playbackMeterRuler.effectiveWidth) + leftVolumePressure.overloadTotalSpace
 
                     meterModel: playbackMeterModel
                     enabled: root.enabled
@@ -196,9 +198,8 @@ Item {
 
             property bool isDragging: false
 
-            mouseArea.cursorShape: Qt.OpenHandCursor
+            mouseArea.cursorShape: Qt.SizeHorCursor
             mouseArea.onPressed: function (e) {
-                mouseArea.cursorShape = Qt.ClosedHandCursor
                 resizeGrip.isDragging = true
             }
 
@@ -210,7 +211,6 @@ Item {
             }
 
             mouseArea.onReleased: function (e) {
-                mouseArea.cursorShape = Qt.OpenHandCursor
                 resizeGrip.isDragging = false
             }
 

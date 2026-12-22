@@ -98,6 +98,7 @@ public:
 
     //! Takes volume and pan into account
     float GetChannelVolume(int channel) const override;
+    float GetVolume() const override;
 
     //! This fails if any clip overlapping the range has non-unit stretch ratio!
     bool DoGet(
@@ -291,6 +292,8 @@ private:
      * @return Track::Holder
      */
     Track::Holder Clone(bool backup) const override;
+    Track::Holder DuplicateForHistory() const override;
+    void RestoreFromHistory(const Track& historyCopy) override;
 
     friend class WaveTrackFactory;
     friend struct WaveTrackUtilities::EmptyCopyAccess;
@@ -349,7 +352,7 @@ public:
     void SetRate(double newRate);
 
     // Multiplicative factor.  Only converted to dB for display.
-    float GetVolume() const;
+    float GetVolume() const override;
     void SetVolume(float newVolume);
 
     // -1.0 (left) -> 1.0 (right)
@@ -377,12 +380,14 @@ public:
     void MakeMono();
 
     /*!
-     * @brief Mixes down to mono by averaging. Returns `true` on complete conversion.
+     * @brief Mixes down to mono, by averaging unless weights are given. Returns `true` on complete conversion.
      * @details Converts all clips to mono by mixdown.
+     * Each sample of the result is the left one times `leftWeight` plus the right one times `rightWeight`.
      * No care is taken to restore the initial state if convertion gets interrupted between clips,
      * in which case `false` is returned and the track should be disposed of.
      */
-    bool MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel);
+    bool MixDownToMono(const std::function<void(double)>& progress,
+                       const std::function<bool()>& cancel, float leftWeight = 0.5f, float rightWeight = 0.5f);
 
     /*!
      * @brief If stereo/mono, ensures all clips within it are stereo/mono, converting them if necessary.
@@ -642,6 +647,11 @@ public:
     */
     IntervalHolder RightmostOrNewClip();
 
+    //! While set, Append, Flush and InsertSilence act on this clip only, rather than the rightmost one or all of them:
+    //! the track recorded into may have clips anywhere. The undo history doesn't have it.
+    void SetRecordingClip(const IntervalHolder& clip);
+    IntervalHolder GetRecordingClip() const;
+
     // Get number of clips in this WaveTrack
     int GetNumClips() const;
 
@@ -810,6 +820,8 @@ private:
      * @invariant all are non-null
      */
     WaveClipHolders mClips;
+
+    std::weak_ptr<Interval> mRecordingClip;
 
     mutable int mLegacyRate{ 0 }; //!< used only during deserialization
     sampleFormat mLegacyFormat{ undefinedSample }; //!< used only during deserialization

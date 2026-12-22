@@ -29,6 +29,7 @@
 #include "framework/global/api/iapiregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
+#include "macromanager/imacrostephandlersregister.h"
 
 #include "api/projectapi.h"
 
@@ -39,6 +40,8 @@
 #include "internal/trackeditconfiguration.h"
 #include "internal/trackeditoperationcontroller.h"
 #include "internal/clipboarddata.h"
+#include "internal/selectstephandler.h"
+#include "internal/clipfades.h"
 #include "internal/tracknavigationcontroller.h"
 #include "internal/tracksviewrequestsservice.h"
 #include "internal/trackspectrogramsettingsupdater.h"
@@ -47,6 +50,7 @@
 #include "view/deletebehaviorpanelmodel.h"
 #include "view/pastebehaviorpanelmodel.h"
 #include "view/tracknavigationmodel.h"
+#include "view/selectstepparamsmodel.h"
 
 #include "internal/au3/au3trackeditproject.h"
 #include "internal/au3/au3selectioncontroller.h"
@@ -92,6 +96,7 @@ void TrackeditModule::registerUiTypes()
     qmlRegisterType<DeleteBehaviorPanelModel>("Audacity.TrackEdit", 1, 0, "DeleteBehaviorPanelModel");
     qmlRegisterType<PasteBehaviorPanelModel>("Audacity.TrackEdit", 1, 0, "PasteBehaviorPanelModel");
     qmlRegisterType<TrackNavigationModel>("Audacity.TrackEdit", 1, 0, "TrackNavigationModel");
+    qmlRegisterType<SelectStepParamsModel>("Audacity.TrackEdit", 1, 0, "SelectStepParamsModel");
 }
 
 void TrackeditModule::resolveImports()
@@ -114,6 +119,7 @@ void TrackeditModule::resolveImports()
         ir->registerQmlUri(muse::Uri(
                                "audacity://trackedit/delete_behavior_followup"),
                            "Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml");
+        ir->registerQmlUri(SELECT_STEP_DIALOG_URI, "Audacity/TrackEdit/SelectStepDialog.qml");
     }
 }
 
@@ -145,6 +151,7 @@ void TrackeditContext::registerExports()
     m_trackNavigationController = std::make_shared<TrackNavigationController>(iocContext());
     m_trackSpectrogramSettingsUpdater = std::make_shared<TrackSpectrogramSettingsUpdater>(iocContext());
     m_tracksViewRequestsService = std::make_shared<TracksViewRequestsService>(iocContext());
+    m_clipFades = std::make_shared<ClipFades>(iocContext());
 
     ioc()->registerExport<ITrackeditInteraction>(mname,
                                                  new TrackeditInteraction(iocContext(), std::make_unique<TrackeditOperationController>(
@@ -154,6 +161,7 @@ void TrackeditContext::registerExports()
     ioc()->registerExport<ITrackeditClipboard>(mname, new Au3TrackeditClipboard(iocContext()));
     ioc()->registerExport<ITrackNavigationController>(mname, m_trackNavigationController);
     ioc()->registerExport<ITracksViewRequestsService>(mname, m_tracksViewRequestsService);
+    ioc()->registerExport<IClipFades>(mname, m_clipFades);
 
     ioc()->registerExport<ITracksInteraction>(mname, new Au3TracksInteraction(iocContext()));
     ioc()->registerExport<IClipsInteraction>(mname, new Au3ClipsInteraction(iocContext()));
@@ -166,6 +174,11 @@ void TrackeditContext::resolveImports()
     if (cs) {
         cs->reg(std::make_shared<TrackeditCommandsState>(iocContext()));
     }
+
+    auto sr = ioc()->resolve<macromanager::IMacroStepHandlersRegister>(mname);
+    if (sr) {
+        sr->reg(std::make_shared<SelectStepHandler>(iocContext()));
+    }
 }
 
 void TrackeditContext::onInit(const muse::IApplication::RunMode&)
@@ -174,6 +187,7 @@ void TrackeditContext::onInit(const muse::IApplication::RunMode&)
     m_selectionController->init();
     m_trackNavigationController->init();
     m_trackSpectrogramSettingsUpdater->init();
+    m_clipFades->init();
 }
 
 void TrackeditContext::onDeinit()

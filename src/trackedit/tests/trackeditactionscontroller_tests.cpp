@@ -6,6 +6,7 @@
 #include "global/async/asyncable.h"
 #include "trackedit/internal/trackeditactionscontroller.h"
 #include "trackedit/internal/tracksviewrequestsservice.h"
+#include "trackedit/trackeditcommands.h"
 
 #include "mocks/selectioncontrollermock.h"
 #include "mocks/tracknavigationcontrollermock.h"
@@ -14,6 +15,7 @@
 #include "mocks/trackeditprojectmock.h"
 #include "framework/rcommand/tests/mocks/commanddispatchermock.h"
 #include "context/tests/mocks/globalcontextmock.h"
+#include "context/tests/mocks/playbackstatemock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
 
 using ::testing::NiceMock;
@@ -45,9 +47,11 @@ public:
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
         m_project = std::make_shared<NiceMock<project::AudacityProjectMock> >();
         m_trackeditProject = std::make_shared<NiceMock<TrackeditProjectMock> >();
+        m_playbackState = std::make_shared<NiceMock<context::PlaybackStateMock> >();
         m_controller->globalContext.set(m_globalContext);
         ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_project));
         ON_CALL(*m_globalContext, currentTrackeditProject()).WillByDefault(Return(m_trackeditProject));
+        ON_CALL(*m_globalContext, playbackState()).WillByDefault(Return(m_playbackState));
         ON_CALL(*m_project, trackeditProject()).WillByDefault(Return(m_trackeditProject));
 
         ON_CALL(*m_trackNavigationController, focus())
@@ -103,6 +107,119 @@ public:
         return m_controller->mixAndRender(toNewTrack);
     }
 
+    muse::Ret selectTime(const muse::rcommand::Params& params)
+    {
+        SelectTimeCommand command;
+        const muse::rcommand::ConvertParamsResult res = muse::rcommand::fromInputParams(params, command);
+        return res ? m_controller->selectTime(command) : res.ret;
+    }
+
+    muse::Ret selectTracks(const muse::rcommand::Params& params)
+    {
+        SelectTracksCommand command;
+        const muse::rcommand::ConvertParamsResult res = muse::rcommand::fromInputParams(params, command);
+        return res ? m_controller->selectTracks(command) : res.ret;
+    }
+
+    muse::Ret select(const muse::rcommand::Params& params)
+    {
+        SelectCommand command;
+        const muse::rcommand::ConvertParamsResult res = muse::rcommand::fromInputParams(params, command);
+        return res ? m_controller->select(command) : res.ret;
+    }
+
+    muse::Ret deleteAllTracksRipple()
+    {
+        return m_controller->doGlobalDeleteAllTracksRipple();
+    }
+
+    muse::Ret cutAllTracksRipple()
+    {
+        return m_controller->doGlobalCutAllTracksRipple();
+    }
+
+    //! Two clips apart from each other on one track, and on another a label that starts within the second clip and ends after it
+    const ClipKey m_firstClip { 1, 10 };
+    const ClipKey m_secondClip { 1, 11 };
+    const LabelKey m_labelOverSecondClip { 2, 20 };
+    const TimeSpan m_firstClipSpan { 1.0, 2.0 };
+    const TimeSpan m_secondClipSpan { 5.0, 6.0 };
+    const TimeSpan m_labelOverSecondClipSpan { 5.5, 7.0 };
+    const TrackIdList m_allTracks { 1, 2, 3 };
+
+    void selectItemsThatAreApart()
+    {
+        ON_CALL(*m_selectionController, selectedItems())
+        .WillByDefault(Return(ItemKeys { { m_firstClip, m_secondClip }, { m_labelOverSecondClip } }));
+
+        const auto clipAt = [](const ClipKey& key, const TimeSpan& span) {
+            Clip clip;
+            clip.key = key;
+            clip.startTime = span.start();
+            clip.endTime = span.end();
+            return clip;
+        };
+        ON_CALL(*m_trackeditProject, clip(m_firstClip)).WillByDefault(Return(clipAt(m_firstClip, m_firstClipSpan)));
+        ON_CALL(*m_trackeditProject, clip(m_secondClip)).WillByDefault(Return(clipAt(m_secondClip, m_secondClipSpan)));
+
+        Label label;
+        label.key = m_labelOverSecondClip;
+        label.startTime = m_labelOverSecondClipSpan.start();
+        label.endTime = m_labelOverSecondClipSpan.end();
+        ON_CALL(*m_trackeditProject, label(m_labelOverSecondClip)).WillByDefault(Return(label));
+
+        ON_CALL(*m_trackeditProject, trackIdList()).WillByDefault(Return(m_allTracks));
+    }
+
+    muse::Ret selectNextClip()
+    {
+        return m_controller->selectAdjacentClip(TrackeditActionsController::ItemStep::Next);
+    }
+
+    muse::Ret selectPreviousClip()
+    {
+        return m_controller->selectAdjacentClip(TrackeditActionsController::ItemStep::Previous);
+    }
+
+    void setClips(TrackId trackId, const std::vector<std::tuple<ClipId, double, double> >& clips)
+    {
+        muse::async::NotifyList<Clip> list;
+        for (const auto& [clipId, start, end] : clips) {
+            Clip clip;
+            clip.key = ClipKey { trackId, clipId };
+            clip.startTime = start;
+            clip.endTime = end;
+            list.push_back(clip);
+        }
+        ON_CALL(*m_trackeditProject, clipList(trackId)).WillByDefault(Return(list));
+    }
+
+    void openClipsProject()
+    {
+        openProject({ 1, 2, 3 });
+        setClips(1, { { 11, 0.0, 5.0 }, { 12, 10.0, 15.0 } });
+        setClips(2, {});
+        setClips(3, { { 31, 2.0, 4.0 } });
+    }
+
+    void setSelectedClips(const ClipKeyList& clips)
+    {
+        ON_CALL(*m_selectionController, selectedClips()).WillByDefault(Return(clips));
+    }
+
+    void setTimeSelection(secs_t start, secs_t end)
+    {
+        ON_CALL(*m_selectionController, timeSelectionIsEmpty()).WillByDefault(Return(false));
+        ON_CALL(*m_selectionController, dataSelectedStartTime()).WillByDefault(Return(start));
+        ON_CALL(*m_selectionController, dataSelectedEndTime()).WillByDefault(Return(end));
+    }
+
+    void expectTimeSelection(secs_t start, secs_t end)
+    {
+        EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(start, true));
+        EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(end, true));
+    }
+
     void openProject(const TrackIdList& tracks)
     {
         ON_CALL(*m_globalContext, currentProject())
@@ -146,6 +263,7 @@ public:
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
     std::shared_ptr<project::AudacityProjectMock> m_project;
     std::shared_ptr<TrackeditProjectMock> m_trackeditProject;
+    std::shared_ptr<context::PlaybackStateMock> m_playbackState;
 };
 
 TEST_F(TrackeditActionsControllerTests, MultiClipCopyHandsClipsAndLabelsToOneCopy)
@@ -198,6 +316,38 @@ TEST_F(TrackeditActionsControllerTests, MultiClipCutHandsClipsAndLabelsToOneCut)
 
     //! [WHEN] The multi-item cut runs
     cutMultiItems(false);
+}
+
+TEST_F(TrackeditActionsControllerTests, DeleteAllTracksRippleRemovesTheTimeOfEachSelectedItemOnly)
+{
+    //! [GIVEN] Selected items that are not next to each other
+    selectItemsThatAreApart();
+
+    //! [EXPECT] The time of each item is removed from all the tracks, and not the time between them
+    const std::vector<TimeSpan> itemsSpans { m_firstClipSpan, m_secondClipSpan, m_labelOverSecondClipSpan };
+    EXPECT_CALL(*m_trackeditInteraction, removeTracksDataInSpans(m_allTracks, itemsSpans, true)).WillOnce(Return(true));
+    EXPECT_CALL(*m_trackeditInteraction, removeTracksData(::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);
+
+    //! [WHEN] Deleting and closing the gap on all tracks
+    EXPECT_TRUE(deleteAllTracksRipple());
+}
+
+TEST_F(TrackeditActionsControllerTests, CutAllTracksRippleCutsTheTimeOfEachSelectedItemOnly)
+{
+    //! [GIVEN] Selected items that are not next to each other
+    selectItemsThatAreApart();
+
+    //! [EXPECT] The selected items are cut, and the time of each is removed from all the tracks, not the time between them
+    const std::vector<TimeSpan> itemsSpans { m_firstClipSpan, m_secondClipSpan, m_labelOverSecondClipSpan };
+    EXPECT_CALL(*m_trackeditInteraction,
+                cutItemsRemovingTracksDataInSpans(ClipKeyList { m_firstClip, m_secondClip }, LabelKeyList { m_labelOverSecondClip },
+                                                  m_allTracks, itemsSpans))
+    .WillOnce(Return(true));
+    EXPECT_CALL(*m_trackeditInteraction,
+                cutItemDataIntoClipboard(::testing::_, ::testing::_, ::testing::_, ::testing::_, ::testing::_)).Times(0);
+
+    //! [WHEN] Cutting and closing the gap on all tracks
+    EXPECT_TRUE(cutAllTracksRipple());
 }
 
 TEST_F(TrackeditActionsControllerTests, KeyboardMoveRequestsPreviewInsteadOfEditingItems)
@@ -602,5 +752,328 @@ TEST_F(TrackeditActionsControllerTests, MixAndRenderSkipsEmptyTracks)
 
     //! [WHEN] Mix and render is triggered
     EXPECT_TRUE(mixAndRender(false));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeCountsFromTheProjectStart)
+{
+    setTimeSelection(4.0, 6.0);
+
+    expectTimeSelection(1.0, 2.5);
+
+    EXPECT_TRUE(selectTime({
+            { TRACKEDIT_START_PARAM, muse::Val(1.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(2.5) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectStart") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeCountsBackFromTheProjectEnd)
+{
+    setTimeSelection(4.0, 6.0);
+    ON_CALL(*m_trackeditProject, totalTime()).WillByDefault(Return(secs_t(10.0)));
+
+    expectTimeSelection(7.0, 9.0);
+
+    EXPECT_TRUE(selectTime({
+            { TRACKEDIT_START_PARAM, muse::Val(1.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(3.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectEnd") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeOffsetsBothEdgesOfTheSelection)
+{
+    setTimeSelection(2.0, 5.0);
+
+    expectTimeSelection(1.0, 6.0);
+
+    EXPECT_TRUE(selectTime({
+            { TRACKEDIT_START_PARAM, muse::Val(-1.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(1.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("Selection") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeClampsTimesBeforeTheProjectStart)
+{
+    setTimeSelection(4.0, 6.0);
+
+    expectTimeSelection(0.0, 1.0);
+
+    EXPECT_TRUE(selectTime({
+            { TRACKEDIT_START_PARAM, muse::Val(-2.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(1.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectStart") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeRejectsAnUnknownRelativeTo)
+{
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = selectTime({
+            { TRACKEDIT_START_PARAM, muse::Val(1.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(2.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("Unknown") },
+        });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTimeRejectsAMissingRelativeTo)
+{
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = selectTime({ { TRACKEDIT_START_PARAM, muse::Val(1.0) }, { TRACKEDIT_END_PARAM, muse::Val(2.0) } });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksSetReplacesTheSelection)
+{
+    openProject({ 10, 11, 12, 13 });
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 10 }));
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 11, 12 }, true));
+
+    EXPECT_TRUE(selectTracks({
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(1) },
+            { "trackCount", muse::Val(2) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksAddExtendsTheSelection)
+{
+    openProject({ 10, 11, 12, 13 });
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 10 }));
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 10, 12 }, true));
+
+    EXPECT_TRUE(selectTracks({
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(2) },
+            { "trackCount", muse::Val(1) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Add") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksRemoveReducesTheSelection)
+{
+    openProject({ 10, 11, 12, 13 });
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 10, 11, 12 }));
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 10, 12 }, true));
+
+    EXPECT_TRUE(selectTracks({
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(1) },
+            { "trackCount", muse::Val(1) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Remove") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksStopsAtTheLastTrack)
+{
+    openProject({ 10, 11, 12, 13 });
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 12, 13 }, true));
+
+    EXPECT_TRUE(selectTracks({
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(2) },
+            { "trackCount", muse::Val(10) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksRejectsAnIndexOutOfRange)
+{
+    openProject({ 10, 11, 12, 13 });
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = selectTracks({
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(4) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectTracksRejectsAMissingMode)
+{
+    openProject({ 10, 11, 12, 13 });
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = selectTracks({ { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(1) } });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectSetsTracksAndTime)
+{
+    openProject({ 10, 11, 12, 13 });
+    setTimeSelection(4.0, 6.0);
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(TrackIdList { 11, 12 }, true));
+    expectTimeSelection(0.0, 5.0);
+
+    EXPECT_TRUE(select({
+            { TRACKEDIT_START_PARAM, muse::Val(0.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(5.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectStart") },
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(1) },
+            { "trackCount", muse::Val(2) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        }));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectChangesNothingWhenTheTimePartIsInvalid)
+{
+    openProject({ 10, 11, 12, 13 });
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = select({
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("Unknown") },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectChangesNothingWhenTheTracksPartIsInvalid)
+{
+    openProject({ 10, 11, 12, 13 });
+
+    EXPECT_CALL(*m_selectionController, setSelectedTracks(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(::testing::_, ::testing::_)).Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(::testing::_, ::testing::_)).Times(0);
+
+    const muse::Ret ret = select({
+            { TRACKEDIT_START_PARAM, muse::Val(1.0) },
+            { TRACKEDIT_END_PARAM, muse::Val(2.0) },
+            { std::string(SelectTimeRelativeToContract::key), muse::Val("ProjectStart") },
+            { TRACKEDIT_TRACK_INDEX_PARAM, muse::Val(9) },
+            { std::string(SelectTracksModeContract::key), muse::Val("Set") },
+        });
+
+    EXPECT_EQ(ret.code(), static_cast<int>(muse::Ret::Code::BadArgs));
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSelectsTheClipAtTheCursorWhenNothingIsSelected)
+{
+    openClipsProject();
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 11 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipMovesToTheNextClipInTimeAcrossTracks)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 11 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 3, 31 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSearchesOnlyTheSelectedTracks)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 11 } });
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { 1 }));
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 12 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipStartsFromTheTimeSelectionWhenNoClipIsSelected)
+{
+    openClipsProject();
+    setTimeSelection(3.0, 3.0);
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 12 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipSelectsAllClipsWithTheSameStartAndEnd)
+{
+    openProject({ 1, 2 });
+    setClips(1, { { 11, 0.0, 5.0 } });
+    setClips(2, { { 21, 0.0, 5.0 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 11 }, ClipKey { 2, 21 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipFailsAfterTheLastClip)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 12 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(::testing::_, ::testing::_)).Times(0);
+
+    EXPECT_FALSE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectNextClipMovesPastTheLastSelectedClip)
+{
+    openProject({ 1 });
+    setClips(1, { { 11, 0.0, 5.0 }, { 12, 10.0, 15.0 }, { 13, 20.0, 25.0 } });
+    setSelectedClips({ ClipKey { 1, 11 }, ClipKey { 1, 12 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 13 } }, true));
+
+    EXPECT_TRUE(selectNextClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipMovesBeforeTheFirstSelectedClip)
+{
+    openProject({ 1 });
+    setClips(1, { { 11, 0.0, 5.0 }, { 12, 10.0, 15.0 }, { 13, 20.0, 25.0 } });
+    setSelectedClips({ ClipKey { 1, 12 }, ClipKey { 1, 13 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 11 } }, true));
+
+    EXPECT_TRUE(selectPreviousClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipMovesToThePreviousClipInTimeAcrossTracks)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 12 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 3, 31 } }, true));
+
+    EXPECT_TRUE(selectPreviousClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipSelectsTheLastClipBeforeTheCursor)
+{
+    openClipsProject();
+    setTimeSelection(20.0, 20.0);
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(ClipKeyList { ClipKey { 1, 12 } }, true));
+
+    EXPECT_TRUE(selectPreviousClip());
+}
+
+TEST_F(TrackeditActionsControllerTests, SelectPreviousClipFailsBeforeTheFirstClip)
+{
+    openClipsProject();
+    setSelectedClips({ ClipKey { 1, 11 } });
+
+    EXPECT_CALL(*m_selectionController, setSelectedClips(::testing::_, ::testing::_)).Times(0);
+
+    EXPECT_FALSE(selectPreviousClip());
 }
 }

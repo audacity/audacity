@@ -11,6 +11,7 @@
 
 #include "framework/global/translation.h"
 #include "framework/global/log.h"
+#include "framework/global/containers.h"
 
 #include "au3-audio-io/AudioIO.h"
 #include "au3-audio-io/ProjectAudioIO.h"
@@ -19,10 +20,12 @@
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-track/Track.h"
 #include "au3-track/PendingTracks.h"
+#include "au3-track/UndoTracks.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
 #include "au3-project-file-io/ProjectFileIO.h"
+#include "au3-project-history/UndoManager.h"
 #include "au3-project-rate/ProjectRate.h"
 
 #include "au3wrap/internal/domconverter.h"
@@ -33,6 +36,7 @@
 #include "playback/playbackcommands.h"
 
 #include "au3audioinput.h"
+#include "au3recordingtracks.h"
 #include "../../recorderrors.h"
 
 using namespace muse;
@@ -40,148 +44,19 @@ using namespace muse::async;
 using namespace au::record;
 using namespace au::au3;
 
-constexpr int RATE_NOT_SELECTED = -1;
-using WritableSampleTrackArray = std::vector< std::shared_ptr< WritableSampleTrack > >;
-
 namespace {
-std::shared_ptr<Au3WaveClip> linkedPendingClip(Au3WaveTrack& pendingTrack, Au3WaveClip& origClip)
+bool isInCurrentUndoState(Au3Project& project, const Au3Track& track)
 {
-    for (const auto& clip : pendingTrack.Intervals()) {
-        if (clip->GetSequences() == origClip.GetSequences()) {
-            return clip;
+    auto& undoManager = ::UndoManager::Get(project);
+    const size_t currentState = undoManager.GetCurrentState();
+    bool found = true;
+    undoManager.VisitStates([&](const UndoStackElem& state) {
+        if (const ::TrackList* tracks = UndoTracks::Find(state)) {
+            found = tracks->FindById(track.GetId()) != nullptr;
         }
-    }
-    return nullptr;
+    }, currentState, currentState + 1);
+    return found;
 }
-}
-
-struct PropertiesOfSelected
-{
-    bool allSameRate = false;
-    int rateOfSelected = RATE_NOT_SELECTED;
-    bool anySelected = false;
-};
-
-// GetSelectedProperties collects information about
-// currently selected audio tracks
-PropertiesOfSelected GetPropertiesOfSelected(const Au3Project& proj)
-{
-    double rateOfSelection = RATE_NOT_SELECTED;
-
-    PropertiesOfSelected result;
-    result.allSameRate = true;
-
-    const auto selectedTracks{
-        Au3TrackList::Get(proj).Selected<const Au3WaveTrack>() };
-
-    for (const auto& track : selectedTracks) {
-        if (rateOfSelection != RATE_NOT_SELECTED
-            && track->GetRate() != rateOfSelection) {
-            result.allSameRate = false;
-        } else if (rateOfSelection == RATE_NOT_SELECTED) {
-            rateOfSelection = track->GetRate();
-        }
-    }
-
-    result.anySelected = !selectedTracks.empty();
-    result.rateOfSelected = rateOfSelection;
-
-    return result;
-}
-
-WritableSampleTrackArray ChooseExistingRecordingTracks(Au3Project& proj, const bool selectedOnly, const double targetRate,
-                                                       const int recordingChannels)
-{
-    auto p = &proj;
-    bool strictRules = (recordingChannels <= 2);
-
-    // Iterate over all wave tracks, or over selected wave tracks only.
-    // If target rate was specified, ignore all tracks with other rates.
-    //
-    // In the usual cases of one or two recording channels, seek a first-fit
-    // unbroken sub-sequence for which the total number of channels matches the
-    // required number exactly.  Never drop inputs or fill only some channels
-    // of a track.
-    //
-    // In case of more than two recording channels, choose tracks only among the
-    // selected.  Simply take the earliest wave tracks, until the number of
-    // channels is enough.  If there are fewer channels than inputs, but at least
-    // one channel, then some of the input channels will be dropped.
-    //
-    // Resulting tracks may be non-consecutive within the list of all tracks
-    // (there may be non-wave tracks between, or non-selected tracks when
-    // considering selected tracks only.)
-
-    if (!strictRules && !selectedOnly) {
-        return {};
-    }
-
-    auto& trackList = Au3TrackList::Get(*p);
-    WritableSampleTrackArray candidates;
-    std::vector<int> channelCounts;
-    int totalChannels = 0;
-    const auto range = trackList.Any<Au3WaveTrack>();
-    for (auto candidate : selectedOnly ? range + &Au3Track::IsSelected : range) {
-        if (targetRate != RATE_NOT_SELECTED && candidate->GetRate() != targetRate) {
-            continue;
-        }
-
-        // count channels in this track
-        const int nChannels = static_cast<int>(candidate->NChannels());
-        if (strictRules && nChannels > recordingChannels) {
-            const bool stereoTrackMonoInput
-                =(recordingChannels == 1 && nChannels == 2 && candidates.empty());
-            if (stereoTrackMonoInput) {
-                candidates.clear();
-                channelCounts.clear();
-                candidates.push_back(candidate->SharedPointer<Au3WaveTrack>());
-                channelCounts.push_back(nChannels);
-                totalChannels = nChannels;
-                break;
-            }
-
-            candidates.clear();
-            channelCounts.clear();
-            totalChannels = 0;
-            continue;
-        } else {
-            // Might use this but may have to discard some of the accumulated
-            while (strictRules
-                   && nChannels + totalChannels > recordingChannels) {
-                candidates.erase(candidates.begin());
-                auto nOldChannels = channelCounts[0];
-                assert(nOldChannels > 0);
-                channelCounts.erase(channelCounts.begin());
-                totalChannels -= nOldChannels;
-            }
-            candidates.push_back(candidate->SharedPointer<Au3WaveTrack>());
-            channelCounts.push_back(nChannels);
-            totalChannels += nChannels;
-            if (totalChannels >= recordingChannels) {
-                // Done!
-                return candidates;
-            }
-        }
-    }
-
-    if (strictRules && !candidates.empty()) {
-        const bool allowDownmix
-            =(recordingChannels == 2 && totalChannels == 1 && candidates.size() == 1);
-        const bool allowUpmix
-            =(recordingChannels == 1 && totalChannels == 2 && candidates.size() == 1
-              && !channelCounts.empty() && channelCounts.front() == 2);
-        if (allowDownmix || allowUpmix) {
-            return candidates;
-        }
-    }
-
-    if (!strictRules && !candidates.empty()) {
-        // good enough
-        return candidates;
-    }
-
-    // If the loop didn't exit early, we could not find enough channels
-    return {};
 }
 
 TransportSequences MakeTransportTracks(Au3TrackList& trackList, bool selectedOnly, bool nonWaveToo)
@@ -246,107 +121,25 @@ void Au3Record::init()
     m_audioInput = std::make_shared<Au3AudioInput>(iocContext());
 
     audioEngine()->recordingUpdateRequested().onNotify(this, [this]() {
-        if (m_recordData.empty()) {
+        if (m_recordingClipKeys.empty()) {
             return;
         }
-        auto& pendingTracks = PendingTracks::Get(projectRef());
-        pendingTracks.UpdatePendingTracks();
+        PendingTracks::Get(projectRef()).UpdatePendingTracks();
+        updateRecordingClips();
     });
 
     audioEngine()->recordingNewBlocks().onNotify(this, [this]() {
-        if (m_recordData.empty()) {
+        if (m_recordingClipKeys.empty()) {
             return;
         }
-        // Autosave project during recording to keep the document synchronized with the recorded data
-        ProjectFileIO::Get(projectRef()).AutoSave();
-    });
-
-    audioEngine()->recordingClipChanged().onReceive(this, [this](const au3::Au3TrackId& trackId, const au3::Au3ClipId& clipId) {
-        if (m_recordData.empty()) {
-            return;
+        if (const auto prj = globalContext()->currentProject()) {
+            // Autosave project during recording to keep the document synchronized with the recorded data
+            prj->autoSave();
         }
-
-        // Look up by pendingClipId (stable across deferred creation)
-        auto recordedClip = std::find_if(m_recordData.begin(), m_recordData.end(),
-                                         [&](const RecordData& r){ return r.pendingClipId == clipId; });
-        if (recordedClip == m_recordData.end()) {
-            return;
-        }
-
-        Au3WaveTrack* origWaveTrack = DomAccessor::findWaveTrack(projectRef(), trackId);
-        Au3Track* pendingTrack = PendingTracks::Get(projectRef()).FindPendingTrack(*origWaveTrack);
-        if (!pendingTrack) {
-            return;
-        }
-
-        Au3WaveTrack* pendingWaveTrack = dynamic_cast<Au3WaveTrack*>(pendingTrack);
-        IF_ASSERT_FAILED(pendingWaveTrack) {
-            return;
-        }
-
-        // For lead-in-recording with lead-in time: the clip only exists on the pending track.
-        // Only create it on the original when the engine is actually capturing (after lead-in time).
-        if (recordedClip->deferredClipCreation) {
-            if (!audioEngine()->isCapturing()) {
-                return; // Still in lead-in time — don't create the clip yet
-            }
-
-            std::shared_ptr<Au3WaveClip> pendingClip = DomAccessor::findWaveClip(pendingWaveTrack, clipId);
-            IF_ASSERT_FAILED(pendingClip) {
-                return;
-            }
-
-            // Create a matching clip on the original track at the recording start position
-            auto origClip = origWaveTrack->CreateClip(pendingClip->GetPlayStartTime(), pendingClip->GetName());
-            origClip->SetIsPlaceholder(true);
-            origWaveTrack->InsertInterval(origClip, true);
-            origClip->SetIsPlaceholder(false);
-
-            // Store the original clip key for commit
-            recordedClip->clipKey = trackedit::ClipKey(origWaveTrack->GetId(), origClip->GetId());
-
-            // Link original clip to pending clip's data
-            origClip->LinkToOtherSource(*pendingClip.get());
-            recordedClip->linkedToPendingClip = true;
-            recordedClip->deferredClipCreation = false;
-            rebuildRecordingClipKeys();
-
-            trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-            prj->notifyAboutClipAdded(DomConverter::clip(origWaveTrack, origClip.get()));
-
-            m_recordPosition.set(origClip->GetPlayEndTime());
-            return;
-        }
-
-        // Normal path: clip already exists on original track
-        std::shared_ptr<Au3WaveClip> origClip = DomAccessor::findWaveClip(origWaveTrack, recordedClip->clipKey.itemId);
-        IF_ASSERT_FAILED(origClip) {
-            return;
-        }
-
-        if (!recordedClip->linkedToPendingClip) {
-            std::shared_ptr<Au3WaveClip> pendingClip = DomAccessor::findWaveClip(pendingWaveTrack, size_t(0));
-            IF_ASSERT_FAILED(pendingClip) {
-                return;
-            }
-
-            origClip->LinkToOtherSource(*pendingClip.get());
-            recordedClip->linkedToPendingClip = true;
-        }
-
-        // Invalidate waveform cache on the original clip so new audio data gets painted.
-        // MarkChanged() is only called on the pendingClip by the audio engine; the origClip
-        // shares data via LinkToOtherSource but its WaveformPainter cache is never notified.
-        origClip->MarkChanged();
-
-        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-        prj->notifyAboutClipChanged(DomConverter::clip(origWaveTrack, origClip.get()));
-
-        m_recordPosition.set(origClip->GetPlayEndTime());
     });
 
     audioEngine()->recordingFinished().onNotify(this, [this]() {
-        if (m_recordData.empty()) {
+        if (m_recordingClipKeys.empty()) {
             return;
         }
         m_recordPosition.set(m_recordPosition.val);
@@ -357,52 +150,52 @@ void Au3Record::init()
             { playback::PLAYBACK_SEEK_TRIGGER_PLAY_PARAM, muse::Val(false) },
         });
 
-        m_recordData.clear();
-        rebuildRecordingClipKeys();
+        m_recordingClipKeys.clear();
     });
 
     audioEngine()->recordingCommitRequested().onNotify(this, [this]() {
-        if (m_recordData.empty()) {
+        if (m_recordingClipKeys.empty()) {
             return;
         }
-        for (const RecordData& recordEntry : m_recordData) {
-            // Skip deferred clips that were never created (cancelled during lead-in time)
-            if (recordEntry.deferredClipCreation) {
+
+        const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        std::vector<trackedit::ClipKey> recordedClipKeys;
+        for (const trackedit::ClipKey& clipKey : m_recordingClipKeys) {
+            Au3WaveTrack* track = recordedTrack(clipKey);
+            if (!track) {
                 continue;
             }
-            trackedit::ClipKey clipKey = recordEntry.clipKey;
-            Au3WaveTrack* origWaveTrack = DomAccessor::findWaveTrack(projectRef(), ::TrackId(clipKey.trackId));
-
-            std::shared_ptr<Au3WaveClip> origClip = DomAccessor::findWaveClip(origWaveTrack, clipKey.itemId);
-            IF_ASSERT_FAILED(origClip) {
-                return;
+            track->SetRecordingClip(nullptr);
+            const auto clip = DomAccessor::findWaveClip(track, clipKey.itemId);
+            if (!clip) {
+                continue;
             }
-
-            auto* pendingWaveTrack = dynamic_cast<Au3WaveTrack*>(PendingTracks::Get(projectRef()).FindPendingTrack(*origWaveTrack));
-            if (pendingWaveTrack) {
-                if (const auto pendingClip = linkedPendingClip(*pendingWaveTrack, *origClip)) {
-                    origClip->SetEnvelope(std::make_unique<Envelope>(pendingClip->GetEnvelope()));
-                }
+            // Stopped during the lead-in time
+            if (clip->IsEmpty()) {
+                const trackedit::Clip removed = DomConverter::clip(track, clip.get());
+                track->RemoveInterval(clip);
+                prj->notifyAboutClipRemoved(removed);
+                continue;
             }
-            origClip->MarkChanged();
-
-            trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-
-            prj->notifyAboutClipChanged(DomConverter::clip(origWaveTrack, origClip.get()));
-            m_recordPosition.set(origClip->GetPlayEndTime());
+            recordedClipKeys.push_back(clipKey);
         }
+        PendingTracks::Get(projectRef()).ApplyPendingTracks();
 
-        for (const RecordData& recordEntry : m_recordData) {
-            // Skip deferred clips that were never created (cancelled during lead-in time)
-            if (recordEntry.deferredClipCreation) {
+        for (const trackedit::ClipKey& clipKey : m_recordingClipKeys) {
+            if (!muse::contains(recordedClipKeys, clipKey)) {
                 continue;
             }
-            trackedit::ClipKey clipKey = recordEntry.clipKey;
             trackeditInteraction()->makeRoomForClip(clipKey);
-        }
 
-        auto& pendingTracks = PendingTracks::Get(projectRef());
-        pendingTracks.ClearPendingTracks();
+            Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), ::TrackId(clipKey.trackId));
+            IF_ASSERT_FAILED(track) {
+                continue;
+            }
+            prj->notifyAboutTrackClipListChanged(DomConverter::track(track));
+            if (const auto clip = DomAccessor::findWaveClip(track, clipKey.itemId)) {
+                m_recordPosition.set(clip->GetPlayEndTime());
+            }
+        }
 
         const bool hasDropouts = labelDropouts();
 
@@ -412,6 +205,33 @@ void Au3Record::init()
             showDropoutsWarning();
         }
     });
+}
+
+Au3WaveTrack* Au3Record::recordedTrack(const trackedit::ClipKey& clipKey) const
+{
+    return DomAccessor::findWaveTrack(projectRef(), ::TrackId(clipKey.trackId));
+}
+
+void Au3Record::updateRecordingClips()
+{
+    // Still in lead-in time: the record position tells it's over
+    if (!audioEngine()->isCapturing()) {
+        return;
+    }
+    trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    for (const trackedit::ClipKey& clipKey : m_recordingClipKeys) {
+        Au3WaveTrack* track = recordedTrack(clipKey);
+        if (!track) {
+            continue;
+        }
+        const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, clipKey.itemId);
+        IF_ASSERT_FAILED(clip) {
+            continue;
+        }
+
+        prj->notifyAboutClipChanged(DomConverter::clip(track, clip.get()));
+        m_recordPosition.set(clip->GetPlayEndTime());
+    }
 }
 
 muse::Ret Au3Record::start()
@@ -431,37 +251,39 @@ muse::Ret Au3Record::start()
 
     double projectRate = ProjectRate::Get(project).GetRate();
 
-    WritableSampleTrackArray existingTracks;
-
-    // Checking the selected tracks: counting them and
-    // making sure they all have the same rate
-    const auto selectedTracks{ GetPropertiesOfSelected(project) };
-    const int rateOfSelected{ selectedTracks.rateOfSelected };
-    const bool anySelected{ selectedTracks.anySelected };
-    const bool allSameRate{ selectedTracks.allSameRate };
-
-    if (!allSameRate) {
-        return make_ret(Err::MismatchedSamplingRatesError);
+    const RetVal<WritableSampleTrackArray> chosenTracks = chooseRecordingTracks(project);
+    if (!chosenTracks.ret) {
+        return chosenTracks.ret;
     }
-
-    const int recordingChannels = std::max(0, audioDriverController()->configuration().inputChannels);
-
-    // Try to find wave tracks to record into.  (If any are selected,
-    // try to choose only from them; else if wave tracks exist, may record into any.)
-    existingTracks = ChooseExistingRecordingTracks(project, true, rateOfSelected, recordingChannels);
+    const WritableSampleTrackArray& existingTracks = chosenTracks.val;
     if (!existingTracks.empty()) {
-        projectRate = rateOfSelected;
-    } else {
-        if (anySelected && rateOfSelected != projectRate) {
-            return make_ret(Err::TooFewCompatibleTracksSelected);
-        }
-
-        existingTracks = ChooseExistingRecordingTracks(project, false, projectRate, recordingChannels);
+        projectRate = existingTracks.front()->GetRate();
     }
 
     const TransportSequences transportTracks
         = MakeRecordingTransportTracks(Au3TrackList::Get(project), existingTracks, recordConfiguration()->isOverdubOn(), false);
 
+    if (const Ret ret = stopTransportAndMonitoring(); !ret) {
+        return ret;
+    }
+
+    return doRecord(project, transportTracks, t0, t1, false, projectRate);
+}
+
+RetVal<WritableSampleTrackArray> Au3Record::chooseRecordingTracks(Au3Project& project) const
+{
+    const auto selectedTracks{ GetPropertiesOfSelected(project) };
+    if (!selectedTracks.allSameRate) {
+        return make_ret(Err::MismatchedSamplingRatesError);
+    }
+
+    const int recordingChannels = std::max(0, audioDriverController()->configuration().inputChannels);
+    return RetVal<WritableSampleTrackArray>::make_ok(
+        ChooseRecordingTracks(project, selectedTracks, trackNavigationController()->focusedTrack(), recordingChannels));
+}
+
+Ret Au3Record::stopTransportAndMonitoring()
+{
     if (audioEngine()->isBusy()) {
         if (audioEngine()->isCapturing()) {
             return make_ret(Ret::Code::InternalError, std::string("Another project is recording"));
@@ -470,8 +292,7 @@ muse::Ret Au3Record::start()
     }
 
     audioEngine()->stopMonitoring();
-
-    return doRecord(project, transportTracks, t0, t1, false, projectRate);
+    return make_ok();
 }
 
 muse::Ret Au3Record::pause()
@@ -537,21 +358,16 @@ muse::Ret Au3Record::leadInRecording()
         return make_ret(Err::LeadInRecordingNoValidClipAtCursor);
     }
 
-    // Checking the selected tracks: making sure they all have the same rate
-    const auto selectedTracks{ GetPropertiesOfSelected(project) };
-    const int rateOfSelected{ selectedTracks.rateOfSelected };
-    const bool allSameRate{ selectedTracks.allSameRate };
-
-    if (!allSameRate) {
-        return make_ret(Err::MismatchedSamplingRatesError);
+    // Find tracks to record into: the selected tracks, or the focused one
+    const RetVal<WritableSampleTrackArray> chosenTracks = chooseRecordingTracks(project);
+    if (!chosenTracks.ret) {
+        return chosenTracks.ret;
     }
-
-    // Find tracks to record into (must be selected)
-    const int recordingChannels = std::max(0, audioDriverController()->configuration().inputChannels);
-    auto tracks = ChooseExistingRecordingTracks(project, true, rateOfSelected, recordingChannels);
+    const WritableSampleTrackArray& tracks = chosenTracks.val;
     if (tracks.empty()) {
         return make_ret(Err::LeadInRecordingNoTracksSelected);
     }
+    const double recordingRate = tracks.front()->GetRate();
 
     // Try to extract crossfade data from existing audio at the lead-in point.
     // If the cursor is not inside a clip, skip crossfade — just record from that position.
@@ -629,19 +445,14 @@ muse::Ret Au3Record::leadInRecording()
 
     selectionController()->resetSelectedClips();
 
-    if (audioEngine()->isBusy()) {
-        if (audioEngine()->isCapturing()) {
-            return make_ret(Ret::Code::InternalError, std::string("Another project is recording"));
-        }
-        audioEngine()->stopTransport();
+    if (const Ret ret = stopTransportAndMonitoring(); !ret) {
+        return ret;
     }
-
-    audioEngine()->stopMonitoring();
 
     double leadInTime = std::max(0.0, std::min(t1, recordConfiguration()->leadInTimeDuration()));
 
     auto* pCrossfadeData = crossfadeData.empty() ? nullptr : &crossfadeData;
-    Ret ret = doRecord(project, transportTracks, t1, DBL_MAX, false, rateOfSelected, leadInTime, pCrossfadeData);
+    Ret ret = doRecord(project, transportTracks, t1, DBL_MAX, false, recordingRate, leadInTime, pCrossfadeData);
 
     if (ret) {
         // Initialize recording position to punch point so that cancelling
@@ -675,15 +486,9 @@ const std::vector<au::trackedit::ClipKey>& Au3Record::recordingClipKeys() const
     return m_recordingClipKeys;
 }
 
-void Au3Record::rebuildRecordingClipKeys()
+std::vector<au::trackedit::TrackId> Au3Record::recordingTrackIds() const
 {
-    m_recordingClipKeys.clear();
-    m_recordingClipKeys.reserve(m_recordData.size());
-    for (const auto& rd : m_recordData) {
-        if (!rd.deferredClipCreation) {
-            m_recordingClipKeys.push_back(rd.clipKey);
-        }
-    }
+    return m_recordingTrackIds;
 }
 
 Notification Au3Record::recordingFinished() const
@@ -708,6 +513,7 @@ Ret Au3Record::doRecord(Au3Project& project,
     //! NOTE: copied fromProjectAudioManager::DoRecord
 
     m_recordPosition.set(t0);
+    m_recordingTrackIds.clear();
 
     if (audioEngine()->isBusy()) {
         LOGE() << "Audio IO is busy";
@@ -735,17 +541,14 @@ Ret Au3Record::doRecord(Au3Project& project,
     bool appendRecord = !sequences.captureSequences.empty();
 
     auto insertEmptyInterval
-        =[&](Au3WaveTrack& track, double t0, bool placeholder, const Au3WaveTrack* nameSource = nullptr) {
-        //! NOTE The pending track is an empty copy of the original, so the take
-        //! number must be resolved against the original track's clips
-        const Au3WaveTrack& source = nameSource ? *nameSource : track;
+        =[&](Au3WaveTrack& track, double t0) {
         wxString name;
         for (auto i = 1;; ++i) {
             //: a numerical suffix added to distinguish otherwise like-named clips when new record started
             //: %1 is the track name, %2 is the numerical suffix distinguishing like-named clips
             name = ::au3::qtToWx(::TranslatableString("audacity", "%1 #%2", "clip name template")
-                                 .arg(source.GetName()).arg(i).translated());
-            if (!source.HasClipNamed(name)) {
+                                 .arg(track.GetName()).arg(i).translated());
+            if (!track.HasClipNamed(name)) {
                 break;
             }
         }
@@ -754,24 +557,21 @@ Ret Au3Record::doRecord(Au3Project& project,
         // So that the empty clip is not skipped for insertion:
         clip->SetIsPlaceholder(true);
         track.InsertInterval(clip, true);
-        if (!placeholder) {
-            clip->SetIsPlaceholder(false);
-        }
+        clip->SetIsPlaceholder(false);
         return clip;
     };
 
     auto& pendingTracks = PendingTracks::Get(project);
-    const bool deferClipCreation = (leadInTime > 0.0);
+    trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
 
     if (appendRecord) {
-        // Append recording:
-        // Pad selected/all wave tracks to make them all the same length
         for (const auto& sequence : sequences.captureSequences) {
             Au3WaveTrack* wt{};
             if (!(wt = dynamic_cast<Au3WaveTrack*>(sequence.get()))) {
                 assert(false);
                 continue;
             }
+            m_recordingTrackIds.push_back(wt->GetId());
 
             // If the track was chosen for recording and playback both,
             // its playback stops when recording starts.
@@ -785,66 +585,20 @@ Ret Au3Record::doRecord(Au3Project& project,
                 transportSequences.leadInTimeSequences.push_back(*leadInTimeSequence);
             }
 
-            if (deferClipCreation) {
-                // Lead-in-recording with lead-in time: don't modify the original track yet.
-                // Register pending track first (copy of unmodified original), then
-                // create the clip only on the pending track. The original track stays
-                // clean — the clip will be created on it when recording data arrives.
-                auto clipIdHolder = std::make_shared<au3::Au3ClipId>();
-
-                auto updater = [this, trackId = wt->GetId(), clipIdHolder](Au3Track& d, const Au3Track& s){
-                    assert(d.NChannels() == s.NChannels());
-                    auto& dst = static_cast<Au3WaveTrack&>(d);
-                    auto& src = static_cast<const Au3WaveTrack&>(s);
-                    dst.Init(src);
-
-                    audioEngine()->recordingClipChanged().send(trackId, *clipIdHolder);
-                };
-
-                const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt)
-                    );
-
-                // Insert clip on pending track only
-                auto pendingClip = insertEmptyInterval(*pending, t0, false, wt);
-                *clipIdHolder = pendingClip->GetId();
-
-                transportSequences.captureSequences.push_back(pending->SharedPointer<Au3WaveTrack>());
-
-                m_recordData.push_back(RecordData { trackedit::ClipKey(), pendingClip->GetId(), false, true });
-                rebuildRecordingClipKeys();
-                // Don't notify UI — clip will be created on original when recording starts
+            if (isInCurrentUndoState(project, *wt)) {
+                // The undo history keeps the track without the clip recorded into until the recording stops
+                pendingTracks.RegisterRecordedInto(*wt);
             } else {
-                // Normal recording: create clip on original track immediately
-                Au3WaveTrack::IntervalHolder newClip{};
-                newClip = insertEmptyInterval(*wt, t0, true);
-
-                auto updater = [this, trackId = wt->GetId(), clipId = newClip->GetId()](Au3Track& d, const Au3Track& s){
-                    assert(d.NChannels() == s.NChannels());
-                    auto& dst = static_cast<Au3WaveTrack&>(d);
-                    auto& src = static_cast<const Au3WaveTrack&>(s);
-                    dst.Init(src);
-
-                    audioEngine()->recordingClipChanged().send(trackId, clipId);
-                };
-
-                const auto pending = static_cast<Au3WaveTrack*>(
-                    pendingTracks.RegisterPendingChangedTrack(updater, wt)
-                    );
-
-                if (newClip) {
-                    newClip->SetIsPlaceholder(false);
-                }
-                insertEmptyInterval(*pending, t0, false, wt);
-                transportSequences.captureSequences.push_back(pending->SharedPointer<Au3WaveTrack>());
-
-                m_recordData.push_back(RecordData { trackedit::ClipKey(wt->GetId(), newClip->GetId()), newClip->GetId(), false, false });
-                rebuildRecordingClipKeys();
-
-                trackedit::Clip _newClip = DomConverter::clip(pending, newClip.get());
-                trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-                prj->notifyAboutClipAdded(_newClip);
+                // As the track added to record on a new track: it comes to be with the recording
+                pendingTracks.RegisterAddedForRecording(*wt);
             }
+
+            const auto newClip = insertEmptyInterval(*wt, t0);
+            wt->SetRecordingClip(newClip);
+            transportSequences.captureSequences.push_back(wt->SharedPointer<Au3WaveTrack>());
+
+            m_recordingClipKeys.emplace_back(wt->GetId(), newClip->GetId());
+            prj->notifyAboutClipAdded(DomConverter::clip(wt, newClip.get()));
         }
         pendingTracks.UpdatePendingTracks();
     }
@@ -916,7 +670,7 @@ Ret Au3Record::doRecord(Au3Project& project,
             }
 
             //create a new clip with a proper name before recording is started
-            auto newClip = insertEmptyInterval(*newTrack, t0, false);
+            auto newClip = insertEmptyInterval(*newTrack, t0);
 
             newTrackHolders.push_back({ newTrack, newClip });
         }
@@ -928,34 +682,15 @@ Ret Au3Record::doRecord(Au3Project& project,
         pendingTracks.RegisterPendingNewTracks(*list);
 
         for (auto& [newTrack, newClip] : newTrackHolders) {
-            auto updater = [this, trackId = newTrack->GetId(), clipId = newClip->GetId()](Au3Track& d, const Au3Track& s){
-                assert(d.NChannels() == s.NChannels());
-                auto& dst = static_cast<Au3WaveTrack&>(d);
-                auto& src = static_cast<const Au3WaveTrack&>(s);
-                dst.Init(src);
+            newTrack->SetRecordingClip(newClip);
+            transportSequences.captureSequences.push_back(newTrack);
+            m_recordingTrackIds.push_back(newTrack->GetId());
 
-                audioEngine()->recordingClipChanged().send(trackId, clipId);
-            };
+            m_recordingClipKeys.emplace_back(newTrack->GetId(), newClip->GetId());
 
-            const auto pending = static_cast<Au3WaveTrack*>(
-                pendingTracks.RegisterPendingChangedTrack(updater, newTrack.get())
-                );
-            // Source clip was marked as placeholder so that it would not be
-            // skipped in clip copying.  Un-mark it now
-            if (newClip) {
-                newClip->SetIsPlaceholder(false);
-            }
-            insertEmptyInterval(*pending, t0, false, newTrack.get());
-            transportSequences.captureSequences.push_back(pending->SharedPointer<Au3WaveTrack>());
-
-            m_recordData.push_back(RecordData { trackedit::ClipKey(newTrack->GetId(), newClip->GetId()), newClip->GetId(), false, false });
-            rebuildRecordingClipKeys();
-
-            trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
             prj->notifyAboutTrackAdded(DomConverter::track(newTrack.get()));
             prj->notifyAboutClipAdded(DomConverter::clip(newTrack.get(), newClip.get()));
         }
-        pendingTracks.UpdatePendingTracks();
     }
 
     au::audio::IAudioEngine::StartTransportOptions options;
@@ -987,7 +722,37 @@ Ret Au3Record::doRecord(Au3Project& project,
 void Au3Record::cancelRecording()
 {
     Au3Project& project = projectRef();
-    PendingTracks::Get(project).ClearPendingTracks();
+    auto& pendingTracks = PendingTracks::Get(project);
+    // Not by `m_recordingClipKeys`: a failed start notifies the end of the recording, which clears them
+    for (const trackedit::TrackId& trackId : m_recordingTrackIds) {
+        Au3WaveTrack* track = DomAccessor::findWaveTrack(project, ::TrackId(trackId));
+        if (!track) {
+            continue;
+        }
+        if (const auto clip = track->GetRecordingClip(); clip && pendingTracks.IsRecordedInto(*track)) {
+            track->RemoveInterval(clip);
+        }
+        track->SetRecordingClip(nullptr);
+    }
+    std::vector<trackedit::Track> added;
+    std::vector<trackedit::Track> changed;
+    for (const trackedit::TrackId& trackId : m_recordingTrackIds) {
+        if (const Au3WaveTrack* track = DomAccessor::findWaveTrack(project, ::TrackId(trackId))) {
+            (pendingTracks.IsAddedForRecording(*track) ? added : changed).push_back(DomConverter::track(track));
+        }
+    }
+
+    pendingTracks.ClearPendingTracks();
+
+    trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    for (const trackedit::Track& track : added) {
+        prj->notifyAboutTrackRemoved(track);
+    }
+    for (const trackedit::Track& track : changed) {
+        prj->notifyAboutTrackClipListChanged(track);
+    }
+    m_recordingClipKeys.clear();
+    m_recordingTrackIds.clear();
 }
 
 bool Au3Record::labelDropouts()

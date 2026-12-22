@@ -20,7 +20,8 @@ StyledListView {
     QtObject {
         id: prv
 
-        readonly property int rowHeight: 32
+        readonly property int rowHeight: 44
+        readonly property real subtitleOpacity: 0.7
         readonly property int sideMargin: 8
         readonly property int addIconSize: 24
         readonly property int titleButtonSpacing: 10
@@ -61,6 +62,8 @@ StyledListView {
         required property int index
         required property string code
         required property string title
+        required property string highlightedTitle
+        required property string subtitle
         required property bool isMacro
 
         property bool wasSelectedOnPress: false
@@ -73,7 +76,7 @@ StyledListView {
 
         navigation.panel: root.navigation
         navigation.row: item.index
-        navigation.accessible.name: item.title
+        navigation.accessible.name: item.subtitle.length > 0 ? item.title + ", " + item.subtitle : item.title
 
         navigation.onActiveChanged: {
             if (item.navigation.active) {
@@ -83,6 +86,7 @@ StyledListView {
         }
 
         mouseArea.drag.target: dragTarget
+        mouseArea.z: 1000
 
         Drag.dragType: Drag.Automatic
         Drag.supportedActions: Qt.CopyAction
@@ -137,13 +141,30 @@ StyledListView {
                 iconCode: IconCode.ACCOUNT
             }
 
-            StyledTextLabel {
+            ColumnLayout {
                 Layout.fillWidth: true
-                Layout.fillHeight: true
+                Layout.alignment: Qt.AlignVCenter
 
-                text: item.title
-                horizontalAlignment: Qt.AlignLeft
-                elide: Text.ElideRight
+                spacing: 0
+
+                StyledTextLabel {
+                    Layout.fillWidth: true
+
+                    text: item.highlightedTitle
+                    textFormat: Text.StyledText
+                    horizontalAlignment: Qt.AlignLeft
+                    elide: Text.ElideRight
+                }
+
+                StyledTextLabel {
+                    Layout.fillWidth: true
+
+                    visible: item.subtitle.length > 0
+                    text: item.subtitle
+                    opacity: prv.subtitleOpacity
+                    horizontalAlignment: Qt.AlignLeft
+                    elide: Text.ElideRight
+                }
             }
 
             StyledIconLabel {

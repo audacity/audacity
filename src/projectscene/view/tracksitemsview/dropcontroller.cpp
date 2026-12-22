@@ -12,6 +12,11 @@ DropController::DropController(QObject* parent)
     : QObject(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {}
 
+bool DropController::canImport() const
+{
+    return !recordController()->isRecording();
+}
+
 void DropController::probeAudioFiles(const QStringList& fileUrls)
 {
     m_lastDraggedUrls.clear();
@@ -307,6 +312,13 @@ void DropController::removeDragAddedTracks(int currentTrackId, int draggedFilesC
 
 void DropController::handleDroppedFiles(const std::vector<trackedit::TrackId>& trackIds, double startTime)
 {
+    if (!canImport()) {
+        return;
+    }
+
+    //! NOTE As for the other edits of the tracks: what plays must not change under the playback
+    playbackController()->stop();
+
     std::vector<muse::io::path_t> localPaths;
 
     // NOTE: importer only needs the first trackId (out of many) for multichannel files

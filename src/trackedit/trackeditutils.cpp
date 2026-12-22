@@ -16,11 +16,37 @@ std::vector<const au::trackedit::Clip*> au::trackedit::utils::clipSetDifference(
     return result;
 }
 
-bool au::trackedit::utils::hasStereoTrack(const au::trackedit::TrackList& tracks)
+bool au::trackedit::utils::hasStereoOrPannedTrack(const au::trackedit::TrackList& tracks)
 {
     return std::any_of(tracks.begin(), tracks.end(), [](const au::trackedit::Track& track) {
-        return track.type == au::trackedit::TrackType::Stereo;
+        return track.type == au::trackedit::TrackType::Stereo || !muse::is_zero(track.pan);
     });
+}
+
+std::vector<au::trackedit::TimeSpan> au::trackedit::utils::mergedTimeSpans(const std::vector<TimeSpan>& spans)
+{
+    std::vector<std::pair<secs_t, secs_t> > sorted;
+    sorted.reserve(spans.size());
+    for (const TimeSpan& span : spans) {
+        sorted.emplace_back(span.start(), span.end());
+    }
+    std::sort(sorted.begin(), sorted.end());
+
+    std::vector<std::pair<secs_t, secs_t> > merged;
+    for (const auto& [start, end] : sorted) {
+        if (!merged.empty() && start <= merged.back().second) {
+            merged.back().second = std::max(merged.back().second, end);
+        } else {
+            merged.emplace_back(start, end);
+        }
+    }
+
+    std::vector<TimeSpan> result;
+    result.reserve(merged.size());
+    for (const auto& [start, end] : merged) {
+        result.emplace_back(start, end);
+    }
+    return result;
 }
 
 au::trackedit::TrackIdList au::trackedit::utils::itemTrackIds(const ItemKeys& items)

@@ -77,7 +77,7 @@ BuiltinEffectBase {
                 Layout.preferredWidth: leftColumn.implicitWidth + 2 * prv.horizontalLeftColumnPadding
                 Layout.preferredHeight: leftColumn.implicitHeight + 2 * prv.verticalPadding
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
 
                 border.color: ui.theme.strokeColor
                 border.width: 1
@@ -134,7 +134,7 @@ BuiltinEffectBase {
                 Layout.preferredWidth: rightColumn.implicitWidth + 2 * prv.horizontalRightColumnPadding
                 Layout.preferredHeight: leftColumn.implicitHeight + 2 * prv.verticalPadding
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
 
                 border.color: ui.theme.strokeColor
                 border.width: 1

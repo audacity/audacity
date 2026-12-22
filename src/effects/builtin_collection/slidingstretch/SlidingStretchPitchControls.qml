@@ -26,6 +26,7 @@ Column {
             Layout.alignment: Qt.AlignLeft
             Layout.fillWidth: true
 
+            //: Label of the Sliding stretch effect field that sets the pitch shift in semitones. %1 and %2 are the lowest and highest values allowed.
             text: qsTrc("effects/slidingstretch", "Semitones (%1 → %2)").arg(pitchSemitones.min).arg(pitchSemitones.max)
             horizontalAlignment: Text.AlignLeft
         }
@@ -58,6 +59,7 @@ Column {
         spacing: 4
 
         StyledTextLabel {
+            //: Label of the Sliding stretch effect slider that sets the pitch shift as a percentage
             text: qsTrc("effects/slidingstretch", "Percentage change")
         }
 

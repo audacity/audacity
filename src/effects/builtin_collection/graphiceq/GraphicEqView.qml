@@ -41,7 +41,7 @@ BuiltinEffectBase {
         anchors.centerIn: parent
 
         radius: 8
-        color: ui.theme.backgroundSecondaryColor
+        color: ui.theme.backgroundTertiaryColor
         border.color: ui.theme.strokeColor
 
         Column {

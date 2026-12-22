@@ -6,6 +6,8 @@ qt_add_qml_module(uicomponents_qml
     SOURCES
         bpmmodel.cpp
         bpmmodel.h
+        playbackspeedmodel.cpp
+        playbackspeedmodel.h
         frequencymodel.cpp
         frequencymodel.h
         timecodemodel.cpp
@@ -29,20 +31,24 @@ qt_add_qml_module(uicomponents_qml
         components/ArrowMenuButton.qml
         components/BPM.qml
         components/BaseSection.qml
+        components/Callout.qml
         components/DropdownWithTitle.qml
         components/Frequency.qml
         components/GridPlot.qml
+        components/IndeterminateProgressBar.qml
         components/MarqueeSelection.qml
+        components/PlaybackSpeed.qml
         components/RadioOptionsGroup.qml
+        components/StepIndicator.qml
         components/TimeSignature.qml
         components/Timecode.qml
         components/TimecodeStartEnd.qml
-        components/ValueTooltip.qml
         components/internal/CornerHandle.qml
         components/internal/DualFocusBorder.qml
         components/internal/EdgeHandle.qml
         components/internal/NumericField.qml
         components/internal/NumericView.qml
+        components/internal/PlaybackSpeedPopup.qml
         components/internal/TimeSignaturePopup.qml
     IMPORTS
         TARGET muse_ui_qml

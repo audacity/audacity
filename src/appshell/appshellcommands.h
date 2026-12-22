@@ -11,6 +11,8 @@
 
 namespace au::appshell {
 inline static const muse::rcommand::Command APP_TOGGLE_FULLSCREEN_COMMAND("command://app/toggle-fullscreen");
+inline static const muse::rcommand::Command APP_MINIMIZE_WINDOW_COMMAND("command://app/minimize-window");
+inline static const muse::rcommand::Command APP_ZOOM_WINDOW_COMMAND("command://app/zoom-window");
 inline static const muse::rcommand::Command APP_ABOUT_COMMAND("command://app/about");
 inline static const muse::rcommand::Command APP_ABOUT_QT_COMMAND("command://app/about-qt");
 inline static const muse::rcommand::Command APP_ONLINE_HANDBOOK_COMMAND("command://app/online-handbook");

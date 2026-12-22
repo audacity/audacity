@@ -38,6 +38,7 @@ Item {
     property real sideMargin: 46
     property string placeholder: ""
     property Component indicatorButton: null
+    property bool isLoadingMore: false
 
     property alias view: view
 
@@ -45,7 +46,7 @@ Item {
 
     signal createNewProjectRequested
     signal openProjectRequested(var projectPath, var displayName)
-    signal openCloudProjectRequested(var projectId)
+    signal openCloudProjectRequested(var projectId, var projectPath)
 
     clip: true
 
@@ -138,6 +139,8 @@ Item {
 
         model: itemTypeFilterModel
 
+        footer: root.isLoadingMore ? busyIndicatorComp : null
+
         delegate: Item {
             width: view.cellWidth
             height: view.cellHeight
@@ -174,12 +177,30 @@ Item {
                         root.createNewProjectRequested()
                     } else if (!isNoResultsFound) {
                         if (item.isCloud) {
-                            root.openCloudProjectRequested(item.itemId)
+                            root.openCloudProjectRequested(item.itemId, item.path)
                         } else {
                             root.openProjectRequested(item.path, item.name)
                         }
                     }
                 }
+            }
+        }
+    }
+
+    Component {
+        id: busyIndicatorComp
+
+        Item {
+            width: view.width
+            height: indicator.height + view.spacingBetweenRows
+
+            StyledBusyIndicator {
+                id: indicator
+
+                anchors.centerIn: parent
+                width: 40
+                height: 40
+                running: true
             }
         }
     }

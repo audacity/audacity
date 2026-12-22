@@ -19,5 +19,7 @@ public:
 
     virtual void cursorToSelectionStart() = 0;
     virtual void cursorToSelectionEnd() = 0;
+    virtual void cursorToTrackStart() = 0;
+    virtual void cursorToTrackEnd() = 0;
 };
 }

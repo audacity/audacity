@@ -24,6 +24,8 @@
 #include <QByteArray>
 #include <QBuffer>
 #include <QImage>
+#include <QQuickItem>
+#include <QQuickWindow>
 
 #include "modularity/ioc.h"
 #include "translation.h"
@@ -53,11 +55,19 @@ void ProjectPropertiesModel::init()
     load();
 }
 
-void ProjectPropertiesModel::onThumbnailCreated(const QVariant& image)
+void ProjectPropertiesModel::grabThumbnail(QQuickItem* item)
 {
-    const auto qimage = qvariant_cast<QImage>(image);
-    if (qimage.isNull()) {
-        LOGE() << "onThumbnailCreated: received null image";
+    QImage image;
+    QQuickWindow* window = item ? item->window() : nullptr;
+    if (window) {
+        const QImage frame = window->grabWindow();
+        const qreal ratio = window->width() > 0 ? static_cast<qreal>(frame.width()) / window->width() : 1.0;
+        const QRectF rect = item->mapRectToScene(QRectF(0.0, 0.0, item->width(), item->height()));
+        image = frame.copy(QRectF(rect.topLeft() * ratio, rect.size() * ratio).toRect());
+    }
+
+    if (image.isNull()) {
+        LOGE() << "grabThumbnail: no image";
         thumbnailCreator()->onThumbnailCreated({});
         return;
     }
@@ -65,7 +75,7 @@ void ProjectPropertiesModel::onThumbnailCreated(const QVariant& image)
     QByteArray bytes;
     QBuffer buffer(&bytes);
     buffer.open(QIODevice::WriteOnly);
-    qimage.save(&buffer, "PNG");
+    image.save(&buffer, "PNG");
     buffer.close();
 
     thumbnailCreator()->onThumbnailCreated(std::vector<uint8_t>(bytes.begin(), bytes.end()));

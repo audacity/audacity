@@ -356,7 +356,14 @@ std::string FastStringConvert(const void* bytes, int bytesCount)
         return std::string(begin, end);
     }
 
-    return std::wstring_convert<std::codecvt_utf8<BaseCharType>, BaseCharType>()
+    // The charSize depends on the OS where the project was saved last time: 2 on windows, 4 on mac and linux
+    // When loading 2 byte string on 4 byte OS, codecvt_utf8 fails on surrogate pairs (certain emojis or 𝓯𝓪𝓷𝓬𝔂 scripts)
+    // codecvt_utf8_utf16 converts UTF-16 correctly.
+    using Codecvt = std::conditional_t<charSize == 2,
+                                       std::codecvt_utf8_utf16<BaseCharType>,
+                                       std::codecvt_utf8<BaseCharType> >;
+
+    return std::wstring_convert<Codecvt, BaseCharType>()
            .to_bytes(begin, end);
 }
 } // namespace

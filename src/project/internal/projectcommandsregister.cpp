@@ -19,23 +19,27 @@ const std::vector<CommandInfo> commandInfos = {
         PROJECT_NEW_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&New…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "New…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "New project"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PROJECT_OPEN_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Open…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Open project or file"),
         InputSchema({
-                { PROJECT_URL_PARAM, Arg(DataType::String, u"URL of the project or media file to open; asks for a file when omitted") },
-                { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, u"Display name override for the opened project") },
+                { PROJECT_URL_PARAM, Arg(DataType::String, "URL of the project or media file to open; asks for a file when omitted",
+                                         Presence::Optional) },
+                { PROJECT_DISPLAY_NAME_PARAM, Arg(DataType::String, "Display name override for the opened project", Presence::Optional) },
             }),
-        Decoration()
+        Decoration(),
+        Availability::UI | Availability::MCP
     },
+    makeCommandInfo<OpenFileCommand>(),
     CommandInfo{
         PROJECT_OPEN_CLOUD_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
@@ -56,19 +60,23 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Clear recent files"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_IMPORT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Import…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Import…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Import files"),
         InputSchema({
-                { PROJECT_FILES_PARAM, Arg(DataType::List, u"Paths of the media files to import; asks for files when omitted") },
+                { PROJECT_FILES_PARAM,
+                  Arg(DataType::List, "Paths of the media files to import; asks for files when omitted", Presence::Optional) },
             }),
-        Decoration()
+        Decoration(),
+        Availability::UI | Availability::MCP
     },
+    makeCommandInfo<ImportFileCommand>(),
     CommandInfo{
         PROJECT_IMPORT_STARTUP_MEDIA_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
@@ -89,23 +97,25 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Save"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PROJECT_SAVE_AS_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Save &as…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Save as…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Save project as"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_SAVE_TO_CLOUD_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Save to clo&ud…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Save to cloud…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Save project to cloud"),
         InputSchema(),
         Decoration(IconCode::Code::CLOUD_FILE),
         Availability::UI
@@ -117,7 +127,8 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Close project"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PROJECT_SHARE_AUDIO_COMMAND,
@@ -148,7 +159,8 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Update cloud audio preview"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_UPDATE_CLOUD_AUDIO_PREVIEW_FOR_PROJECT_COMMAND,
@@ -166,10 +178,11 @@ const std::vector<CommandInfo> commandInfos = {
         PROJECT_EXPORT_AUDIO_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Export audio…"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Export audio…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Export audio"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_EXPORT_LABELS_COMMAND,
@@ -180,7 +193,8 @@ const std::vector<CommandInfo> commandInfos = {
         InputSchema({
                 { PROJECT_TRACK_ID_PARAM, Arg(DataType::Int, u"Label track id; exports all label tracks when omitted") },
             }),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_EXPORT_MIDI_COMMAND,
@@ -189,7 +203,8 @@ const std::vector<CommandInfo> commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Export MIDI"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         PROJECT_OPEN_METADATA_DIALOG_COMMAND,

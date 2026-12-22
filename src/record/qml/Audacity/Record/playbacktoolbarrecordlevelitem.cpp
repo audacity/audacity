@@ -7,6 +7,8 @@
 
 #include <QVariantMap>
 
+#include <algorithm>
+
 using namespace au::record;
 using namespace au::audio;
 using namespace au::playback;
@@ -94,10 +96,37 @@ void PlaybackToolBarRecordLevelItem::setAudioChannelVolumePressure(const audio::
     }
 }
 
+void PlaybackToolBarRecordLevelItem::setAudioChannelRMS(const audio::audioch_t chNum, const float newValue)
+{
+    float& rms = chNum == 0 ? m_leftChannelRMS : m_rightChannelRMS;
+    if (qFuzzyCompare(rms, newValue)) {
+        return;
+    }
+
+    rms = newValue;
+    if (chNum == 0) {
+        emit leftChannelRMSChanged();
+    } else {
+        emit rightChannelRMSChanged();
+    }
+}
+
 void PlaybackToolBarRecordLevelItem::resetAudioChannelsVolumePressure()
 {
     setLeftChannelPressure(MIN_DISPLAYED_DBFS);
     setRightChannelPressure(MIN_DISPLAYED_DBFS);
+    setAudioChannelRMS(0, MIN_DISPLAYED_DBFS);
+    setAudioChannelRMS(1, MIN_DISPLAYED_DBFS);
+}
+
+float PlaybackToolBarRecordLevelItem::leftChannelRMS() const
+{
+    return m_leftChannelRMS;
+}
+
+float PlaybackToolBarRecordLevelItem::rightChannelRMS() const
+{
+    return m_rightChannelRMS;
 }
 
 float PlaybackToolBarRecordLevelItem::leftRecentPeak() const
@@ -204,6 +233,7 @@ void PlaybackToolBarRecordLevelItem::listenMainAudioInput(const bool listen)
             } else {
                 setAudioChannelVolumePressure(audioChNum, meterSignal.peak.pressure);
             }
+            setAudioChannelRMS(audioChNum, std::clamp(meterSignal.rms.pressure, MIN_DISPLAYED_DBFS, MAX_DISPLAYED_DBFS));
         });
     } else {
         record()->audioInput()->recordSignalChanges().disconnect(this);

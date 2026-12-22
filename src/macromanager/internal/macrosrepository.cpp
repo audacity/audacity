@@ -24,7 +24,7 @@ const std::string MACRO_FILE_SUFFIX(".aumacro");
 
 bool references(const Macro& macro, const std::string& name)
 {
-    return std::ranges::any_of(macro.steps, [&name](const MacroItem& item) {
+    return std::ranges::any_of(macro.steps, [&name](const MacroStep& item) {
         const MacroReference* reference = std::get_if<MacroReference>(&item);
         return reference && reference->name == name;
     });
@@ -113,7 +113,7 @@ Ret MacrosRepository::validateReferences(const Macro& macro) const
 
 Ret MacrosRepository::visitReferences(const Macro& macro, std::vector<std::string>& path) const
 {
-    for (const MacroItem& item : macro.steps) {
+    for (const MacroStep& item : macro.steps) {
         const MacroReference* reference = std::get_if<MacroReference>(&item);
         if (!reference) {
             continue;
@@ -156,7 +156,8 @@ Ret MacrosRepository::save(const Macro& macro)
         return valid;
     }
 
-    const io::path_t path = userMacroFilePath(macro.name).value_or(newUserMacroFilePath(macro.name));
+    const std::optional<io::path_t> existingPath = userMacroFilePath(macro.name);
+    const io::path_t path = existingPath.value_or(newUserMacroFilePath(macro.name));
     const Ret ret = writeMacroFile(edited(macro), path);
     if (!ret) {
         LOGE() << "failed to save macro " << macro.name << ": " << ret.toString();
@@ -164,6 +165,9 @@ Ret MacrosRepository::save(const Macro& macro)
     }
 
     reload();
+    if (!existingPath) {
+        m_macroListChanged.notify();
+    }
     m_macrosChanged.notify();
 
     return make_ok();
@@ -186,7 +190,7 @@ Ret MacrosRepository::remove(const std::string& name)
         }
 
         Macro updated = *macro(referencingName);
-        std::erase_if(updated.steps, [&name](const MacroItem& item) {
+        std::erase_if(updated.steps, [&name](const MacroStep& item) {
             const MacroReference* reference = std::get_if<MacroReference>(&item);
             return reference && reference->name == name;
         });
@@ -195,6 +199,7 @@ Ret MacrosRepository::remove(const std::string& name)
     }
 
     reload();
+    m_macroListChanged.notify();
     m_macrosChanged.notify();
 
     return ret;
@@ -230,7 +235,7 @@ Ret MacrosRepository::rename(const std::string& oldName, const std::string& newN
         }
 
         Macro updated = dependent;
-        for (MacroItem& item : updated.steps) {
+        for (MacroStep& item : updated.steps) {
             MacroReference* reference = std::get_if<MacroReference>(&item);
             if (reference && reference->name == oldName) {
                 reference->name = newName;
@@ -241,6 +246,7 @@ Ret MacrosRepository::rename(const std::string& oldName, const std::string& newN
     }
 
     reload();
+    m_macroListChanged.notify();
     m_macrosChanged.notify();
 
     return ret;
@@ -249,6 +255,11 @@ Ret MacrosRepository::rename(const std::string& oldName, const std::string& newN
 async::Notification MacrosRepository::macrosChanged() const
 {
     return m_macrosChanged;
+}
+
+async::Notification MacrosRepository::macroListChanged() const
+{
+    return m_macroListChanged;
 }
 
 Macro MacrosRepository::edited(Macro macro) const

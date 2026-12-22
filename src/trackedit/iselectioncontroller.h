@@ -71,6 +71,7 @@ public:
     virtual std::optional<secs_t> rightMostSelectedLabelEndTime() const = 0;
 
     // item selection
+    virtual ItemKeys selectedItems() const = 0;
     virtual void setSelectedItems(const ItemKeys& items, bool complete = true) = 0;
     // used for range/marquee-like selection
     virtual ItemKeys itemsWithinBoxFromAnchorTo(const TrackItemKey& target) const = 0;

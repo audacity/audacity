@@ -574,7 +574,8 @@ void WaveClip::MakeStereo()
     MakeStereo(WaveClip(*this, GetFactory(), true, CreateToken {}), mustAlign);
 }
 
-bool WaveClip::MakeMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel)
+bool WaveClip::MakeMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel, float leftWeight,
+                        float rightWeight)
 {
     if (NChannels() == 1) {
         return true;
@@ -594,11 +595,13 @@ bool WaveClip::MakeMono(const std::function<void(double)>& progress, const std::
         leftView.emplace(mSequences[0]->GetFloatSampleView(n, len, true));
         rightView.emplace(mSequences[1]->GetFloatSampleView(n, len, true));
         std::array<float, blockSize> buffer;
+        std::array<float, blockSize> right;
         buffer.fill(0);
+        right.fill(0);
         leftView->AddTo(buffer.data(), len);
-        rightView->AddTo(buffer.data(), len);
+        rightView->AddTo(right.data(), len);
         for (size_t i = 0; i < len; ++i) {
-            buffer[i] /= 2;
+            buffer[i] = buffer[i] * leftWeight + right[i] * rightWeight;
         }
         mix->Append(
             reinterpret_cast<constSamplePtr>(buffer.data()), floatSample, len, 1,

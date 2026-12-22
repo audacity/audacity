@@ -20,6 +20,8 @@
 
 #include "trackedit/iclipsinteraction.h"
 
+class ClipFades;
+
 namespace au::trackedit {
 class Au3TrackData;
 using Au3TrackDataPtr = std::shared_ptr<Au3TrackData>;
@@ -53,6 +55,8 @@ public:
     bool changeClipColor(const ClipKey& clipKey, ClipColorIndex colorIndex) override;
     bool changeClipFadeIn(const ClipKey& clipKey, secs_t duration) override;
     bool changeClipFadeOut(const ClipKey& clipKey, secs_t duration) override;
+    bool changeClipFadeInType(const ClipKey& clipKey, FadeType type) override;
+    bool changeClipFadeOutType(const ClipKey& clipKey, FadeType type) override;
     bool changeClipOptimizeForVoice(const ClipKey& clipKey, bool optimize) override;
     bool renderClipPitchAndSpeed(const ClipKey& clipKey) override;
 
@@ -70,11 +74,13 @@ public:
     ITrackDataPtr clipSplitCut(const ClipKey& clipKey) override;
     bool clipSplitDelete(const ClipKey& clipKey) override;
 
-    bool trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
-    bool trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> trimClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> trimClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
 
-    bool stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
-    bool stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration, bool completed) override;
+    std::optional<secs_t> stretchClipsLeft(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                           bool completed) override;
+    std::optional<secs_t> stretchClipsRight(const ClipKeyList& clipKeyList, secs_t deltaSec, secs_t minClipDuration,
+                                            bool completed) override;
 
     muse::Ret makeRoomForClip(const trackedit::ClipKey& clipKey) override;
     muse::Ret makeRoomForClips(const ClipKeyList& clipKeys) override;
@@ -105,18 +111,17 @@ private:
 
     std::optional<secs_t> shortestClipDuration(const ClipKeyList& clipKeys) const;
     std::optional<secs_t> leftmostClipStartTime(const ClipKeyList& clipKeys) const;
-    bool anyLeftFullyUntrimmed(const ClipKeyList& clipKeys) const;
-    bool anyRightFullyUntrimmed(const ClipKeyList& clipKeys) const;
+    double smallestTrim(const ClipKeyList& clipKeys, bool left) const;
     ClipKeyList determineClipsForInteraction(const ClipKey& clipKey) const;
     secs_t clampLeftTrimDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
     secs_t clampRightTrimDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
     secs_t clampLeftStretchDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
     secs_t clampRightStretchDelta(const ClipKeyList& clipKeys, secs_t deltaSec, secs_t minClipDuration) const;
-    bool trimClipsLeft(const ClipKeyList& clipKeys, secs_t deltaSec, bool completed);
-    bool trimClipsRight(const ClipKeyList& clipKeys, secs_t deltaSec, bool completed);
 
-    //! Returns the @p edit result for the last clip.
-    bool applyClipEdit(const ClipKeyList& clipKeys, bool completed, const std::function<bool(au3::Au3WaveClip&)>& edit);
+    // edit returns how far the clip edge moved in seconds, nullopt if the clip did not change. Returns the first such value
+    std::optional<secs_t> applyClipEdit(const ClipKeyList& clipKeys, bool completed,
+                                        const std::function<std::optional<secs_t>(au3::Au3WaveClip&)>& edit);
+    bool changeClipFades(const ClipKey& clipKey, const std::function<void(ClipFades&)>& change);
 
     bool doChangeClipSpeed(const ClipKey& clipKey, double speed);
 

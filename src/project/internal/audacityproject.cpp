@@ -1,5 +1,6 @@
 #include "audacityproject.h"
 
+#include "framework/global/defer.h"
 #include "framework/global/log.h"
 #include "framework/global/io/fileinfo.h"
 #include "framework/global/io/ioretcodes.h"
@@ -186,6 +187,10 @@ void Audacity4Project::setupProjectNotifications()
         m_displayNameChanged.notify();
         setNeedSave(true);
     }, muse::async::Asyncable::Mode::SetReplace);
+
+    globalContext()->isRecordingChanged().onNotify(this, [this]() {
+        m_needSaveNotification.notify();
+    }, muse::async::Asyncable::Mode::SetReplace);
 }
 
 Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMode) const
@@ -220,6 +225,8 @@ Ret Audacity4Project::doImportIntoTrack(const muse::io::path_t& path, trackedit:
 
 void Audacity4Project::close()
 {
+    m_isSavingOrClosing = true;
+
     m_aboutCloseBegin.notify();
     clipboard()->clearTrackData();
     m_au3Project->close();
@@ -318,6 +325,10 @@ ValNt<bool> Audacity4Project::needSave() const
         if (m_isNewlyCreated) {
             needSave.val = true;
         }
+
+        if (globalContext()->isRecording()) {
+            needSave.val = true;
+        }
     } else {
         needSave.val = false;
     }
@@ -363,6 +374,15 @@ Ret Audacity4Project::save(const muse::io::path_t& path, SaveMode saveMode)
 {
     TRACEFUNC;
 
+    if (m_isSavingOrClosing) {
+        return make_ret(Ret::Code::Busy);
+    }
+
+    m_isSavingOrClosing = true;
+    DEFER {
+        m_isSavingOrClosing = false;
+    };
+
     switch (saveMode) {
     case SaveMode::Save:
     case SaveMode::SaveAs:
@@ -385,13 +405,22 @@ Ret Audacity4Project::save(const muse::io::path_t& path, SaveMode saveMode)
 
         return ret;
     }
-    case SaveMode::AutoSave:
-        return saveProject(path, false /*generateBackup*/, true /*createThumbnail*/);
     case SaveMode::SaveSelection:
         return make_ret(Err::UnknownError);
     }
 
     return make_ret(Err::UnknownError);
+}
+
+Ret Audacity4Project::autoSave()
+{
+    TRACEFUNC;
+
+    if (!m_au3Project) {
+        return make_ret(Ret::Code::UnknownError);
+    }
+
+    return m_au3Project->autoSave();
 }
 
 Ret Audacity4Project::saveProject(const muse::io::path_t& path, bool generateBackup, bool createThumbnail)

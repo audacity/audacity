@@ -16,6 +16,8 @@ class Au3ProjectHistory : public IProjectHistory, public muse::Contextable
 {
     muse::ContextInject<context::IGlobalContext> globalContext { this };
 
+    friend class Au3ClipsInteractionTests;
+
 public:
     Au3ProjectHistory(const muse::modularity::ContextPtr& ctx)
         : muse::Contextable(ctx) {}
@@ -34,6 +36,7 @@ public:
     void modifyState(bool autoSave) override;
     void modifyState(const std::type_index& undoStateExtensionTypeIndex) override;
     void markUnsaved() override;
+    void stopConsolidating() override;
 
     void startUserInteraction() override;
     void endUserInteraction(bool modifyState) override;

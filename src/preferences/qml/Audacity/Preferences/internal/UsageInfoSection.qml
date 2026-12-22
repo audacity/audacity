@@ -6,11 +6,13 @@ import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents
 
+import Audacity.AppShell
 import Audacity.UiComponents 1.0
 
 BaseSection {
     id: root
 
+    //: Heading for anonymous usage information in Preferences > General.
     title: qsTrc("appshell/preferences", "Usage info")
 
     property alias sendAnonymousUsageInfo: sendUsageInfoCheckBox.checked
@@ -22,6 +24,7 @@ BaseSection {
         id: sendUsageInfoCheckBox
         width: parent.width
 
+        //: This checkbox controls whether Audacity sends anonymous usage information.
         text: qsTrc("appshell/preferences", "Send anonymous usage info")
 
         navigation.name: "SendUsageInfoCheckBox"
@@ -33,13 +36,8 @@ BaseSection {
         }
     }
 
-    StyledTextLabel {
+    UsageInfoDescription {
         width: parent.width
-
-        text: qsTrc("appshell/preferences", "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This ID does not contain any personally identifiable information. Want to know more? Check out our <a href=\"%1\">privacy policy</a>.").arg(root.privacyPolicyUrl).replace("\n", "<br>")
-
-        horizontalAlignment: Qt.AlignLeft
-        wrapMode: Text.WordWrap
-        maximumLineCount: 3
+        privacyPolicyUrl: root.privacyPolicyUrl
     }
 }

@@ -30,7 +30,6 @@ using namespace au::project;
 
 static const muse::Uri PROJECT_PAGE_URI("audacity://project");
 static const muse::Uri HOME_PAGE_URI("audacity://home");
-static const muse::Uri NEW_PROJECT_URI("audacity://project/new");
 
 static const muse::Uri SAVE_TO_CLOUD_URI("audacity://project/savetocloud");
 static const muse::Uri EXPORT_URI("audacity://project/export");
@@ -39,11 +38,14 @@ static const muse::Uri CUSTOM_FFMPEG_OPTIONS("audacity://project/export/ffmpeg")
 static const muse::Uri METADATA_DIALOG_URI("audacity://project/export/metadata");
 static const muse::Uri EXPORT_LABELS_URI("audacity://project/export/labels");
 static const muse::Uri CUSTOM_MAPPING("audacity://project/export/mapping");
+static const muse::Uri PROJECT_RECOVERY_URI("audacity://project/recovery");
 
 static const QString AUDACITY_URL_SCHEME("audacity");
 static const QString OPEN_PROJECT_URL_HOSTNAME("open-project");
 
 namespace {
+constexpr std::chrono::seconds UPLOAD_CANCELLED_TOAST_TIMEOUT(5);
+
 QString cloudProjectOpenUrl(const muse::String& projectId, const muse::String& snapshotId)
 {
     muse::UriQuery cloudUri(AUDACITY_URL_SCHEME.toStdString() + "://open");
@@ -68,6 +70,24 @@ au::au3cloud::UploadMode toUploadMode(CloudSaveMode mode)
 
     return au::au3cloud::UploadMode::NormalUpdate;
 }
+
+std::string extensionPatterns(const std::vector<std::string>& extensions)
+{
+    std::string patterns;
+    for (const std::string& ext : extensions) {
+        if (ext.empty()) {
+            continue;
+        }
+
+        if (!patterns.empty()) {
+            patterns += " ";
+        }
+
+        patterns += "*." + ext;
+    }
+
+    return patterns;
+}
 }
 
 ProjectActionsController::ProjectActionsController(muse::modularity::ContextPtr ctx)
@@ -81,9 +101,11 @@ void ProjectActionsController::init()
 
     cd->onRequest(this, PROJECT_NEW_COMMAND, [this]() { return newProject(); });
     cd->onRequest(this, PROJECT_OPEN_COMMAND, [this](const Params& params) { return open(params); });
+    cd->onRequest<OpenFileCommand>(this, [this](const OpenFileCommand& command) { return openFile(command); });
     cd->onRequest(this, PROJECT_OPEN_CLOUD_COMMAND, [this](const Params& params) { return openCloudProject(params); });
     cd->onRequest(this, PROJECT_CLEAR_RECENT_COMMAND, [this]() { return clearRecentProjects(); });
     cd->onRequest(this, PROJECT_IMPORT_COMMAND, [this](const Params& params) { return importFiles(params); });
+    cd->onRequest<ImportFileCommand>(this, [this](const ImportFileCommand& command) { return importFile(command); });
     cd->onRequest(this, PROJECT_IMPORT_STARTUP_MEDIA_COMMAND, [this](const Params& params) { return importStartupMedia(params); });
 
     cd->onRequest(this, PROJECT_SAVE_COMMAND, [this]() { return Ret(saveProject(SaveMode::Save)); });
@@ -258,6 +280,11 @@ muse::Ret ProjectActionsController::open(const Params& params)
     return ret;
 }
 
+muse::Ret ProjectActionsController::openFile(const OpenFileCommand& command)
+{
+    return open({ { PROJECT_URL_PARAM, Val(QUrl::fromLocalFile(QString::fromStdString(command.file)).toString()) } });
+}
+
 muse::Ret ProjectActionsController::openCloudProject(const Params& params)
 {
     const QString cloudProjectId = params.at(PROJECT_ID_PARAM).toQString();
@@ -303,7 +330,10 @@ muse::Ret ProjectActionsController::openCloudProject(const QString& cloudProject
         return make_ok();
     }
 
-    Ret ret = openCloudProject(localPath.value_or(io::path_t {}), cloudProjectId, snapshotId);
+    const std::optional<std::string> requestedSnapshotId
+        = snapshotId.isEmpty() ? std::nullopt : std::optional<std::string>(snapshotId.toStdString());
+
+    Ret ret = openCloudProject(localPath.value_or(io::path_t {}), cloudProjectId.toStdString(), requestedSnapshotId);
     if (!ret) {
         openPageIfNeed(HOME_PAGE_URI);
     }
@@ -342,6 +372,11 @@ muse::Ret ProjectActionsController::importFiles(const Params& params)
     }
 
     return project->import(filePaths);
+}
+
+muse::Ret ProjectActionsController::importFile(const ImportFileCommand& command)
+{
+    return importFiles({ { PROJECT_FILES_PARAM, Val(ValList { Val(command.file) }) } });
 }
 
 muse::Ret ProjectActionsController::importStartupMedia(const Params& params)
@@ -459,12 +494,28 @@ muse::Ret ProjectActionsController::closeProject()
 
 bool ProjectActionsController::closeOpenedProject(const bool quitApp)
 {
-    return doCloseOpenedProject(quitApp, false);
+    if (m_isProjectSaving) {
+        return false;
+    }
+
+    const IAudacityProjectPtr project = globalContext()->currentProject();
+    if (!project) {
+        return true;
+    }
+
+    // In case the user pressed Ctrl+W while dragging something ...
+    trackeditInteraction()->notifyAboutCancelDragEdit();
+
+    if (!confirmCloseWithUnsavedChanges(project)) {
+        return false;
+    }
+
+    return doCloseOpenedProject(quitApp);
 }
 
 bool ProjectActionsController::quitDiscardingUnsavedChanges()
 {
-    if (!doCloseOpenedProject(false, true)) {
+    if (!doCloseOpenedProject(false)) {
         return false;
     }
 
@@ -472,9 +523,42 @@ bool ProjectActionsController::quitDiscardingUnsavedChanges()
     return true;
 }
 
-bool ProjectActionsController::doCloseOpenedProject(const bool quitApp, const bool discardUnsavedChanges)
+bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project)
 {
-    if (m_isProjectClosing) {
+    if (!project->hasUnsavedChanges()) {
+        return true;
+    }
+
+    const IInteractive::Button btn = askAboutSavingProject(project);
+
+    if (btn == IInteractive::Button::Cancel) {
+        return false;
+    }
+
+    if (!stopOngoingRecording()) {
+        return false;
+    }
+
+    if (btn == IInteractive::Button::Save && !saveProject()) {
+        return false;
+    }
+
+    return true;
+}
+
+//! NOTE Before saving, or the recording is not saved; before closing anyway, or the project is closed under it
+bool ProjectActionsController::stopOngoingRecording()
+{
+    if (globalContext()->isRecording() && !record()->stop()) {
+        LOGE() << "Couldn't stop an ongoing recording. Aborting project close.";
+        return false;
+    }
+    return true;
+}
+
+bool ProjectActionsController::doCloseOpenedProject(const bool quitApp)
+{
+    if (m_isProjectClosing || m_isProjectSaving) {
         return false;
     }
 
@@ -488,23 +572,8 @@ bool ProjectActionsController::doCloseOpenedProject(const bool quitApp, const bo
         return true;
     }
 
-    if (!discardUnsavedChanges && project->hasUnsavedChanges()) {
-        const IInteractive::Button btn = askAboutSavingProject(project);
-
-        if (btn == IInteractive::Button::Cancel) {
-            return false;
-        }
-
-        if (btn == IInteractive::Button::Save) {
-            if (!saveProject()) {
-                return false;
-            }
-
-            if (audioComService()->syncingInProgressChanged().val) {
-                return false;
-            }
-        }
-    }
+    // In case the user pressed Ctrl+W while dragging something ...
+    trackeditInteraction()->notifyAboutCancelDragEdit();
 
     if (project->isCloudProject() && !askAboutStoppingCloudSync()) {
         return false;
@@ -539,7 +608,7 @@ bool ProjectActionsController::askAboutStoppingCloudSync()
 
     static const Uri CLOUD_PROJECT_SYNC_URI("audacity://project/cloudprojectsyncing");
 
-    RetVal<Val> rv = interactive()->openSync(CLOUD_PROJECT_SYNC_URI);
+    RetVal<Val> rv = interactive()->openSync(UriQuery(CLOUD_PROJECT_SYNC_URI));
     std::string status = rv.val.toString();
     return status == "stopped" || status == "synced";
 }
@@ -582,20 +651,30 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
                                                                     au::project::AUP4);
     }
 
-    auto [uploadRet, progress] = audioComService()->uploadProject(project, cloudInfo.name.toStdString(), [this, projectFilePath]() {
-        return doSaveProjectLocally(projectFilePath, SaveMode::Save);
-    }, toUploadMode(cloudSaveMode));
-
-    if (!uploadRet) {
-        handleCloudSaveError(uploadRet);
-        return uploadRet;
+    const bool localChanged = project->needSave().val || project->path() != projectFilePath;
+    if (localChanged && !doSaveProjectLocally(projectFilePath, SaveMode::Save)) {
+        const Ret ret = au3cloud::make_ret(au3cloud::Err::ProjectNotSaved);
+        handleCloudSaveError(ret);
+        return ret;
     }
 
-    if (!progress) {
+    auto [uploadRet, progress] = audioComService()->uploadProject(project, cloudInfo.name.toStdString(),
+                                                                  localChanged ? au3cloud::LocalState::AheadOfCloud
+                                                                  : au3cloud::LocalState::Unchanged,
+                                                                  toUploadMode(cloudSaveMode));
+
+    const bool nothingToUpload = uploadRet.code() == static_cast<int>(au3cloud::Err::ProjectUpToDate)
+                                 || uploadRet.code() == static_cast<int>(au3cloud::Err::SyncAlreadyInProgress);
+    if (nothingToUpload) {
         if (onSuccess) {
             onSuccess();
         }
         return make_ok();
+    }
+
+    if (!uploadRet) {
+        handleCloudSaveError(uploadRet);
+        return uploadRet;
     }
 
     progress->finished().onReceive(this, [this, projectFilePath, onSuccess](const ProgressResult& result) {
@@ -636,13 +715,17 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
         dismissible,
     {
         { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
-        { trc("global", "Stop"), muse::toast::ToastActionCode::Custom }
+        //: Label of the button that cancels an upload to audio.com
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
     },
         showProgressInfo
         ).onResolve(this, [this, progress = progress](const muse::toast::ToastResult& toastResult) {
         if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
             audioComService()->stopProjectSync();
             progress->cancel();
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::CLOUD);
         }
     });
 
@@ -675,6 +758,12 @@ bool ProjectActionsController::doSaveProjectLocally(const muse::io::path_t& file
         return false;
     }
 
+    // If filename changes, it means that the project was saved to a new file
+    // stop the sync in that case
+    if (project->path() != filePath) {
+        audioComService()->stopProjectSync();
+    }
+
     Ret ret = project->save(filePath, saveMode);
     if (!ret) {
         LOGE() << ret.toString();
@@ -697,20 +786,7 @@ async::Notification ProjectActionsController::projectBeingDownloadedChanged() co
 
 muse::io::paths_t ProjectActionsController::selectOpeningFiles()
 {
-    std::vector<std::string> supportedExtensions = importer()->supportedExtensions();
-
-    std::string mediaExt;
-    for (const std::string& ext : supportedExtensions) {
-        if (ext.empty()) {
-            continue;
-        }
-
-        if (!mediaExt.empty()) {
-            mediaExt += " ";
-        }
-
-        mediaExt += "*." + ext;
-    }
+    const std::string mediaExt = extensionPatterns(importer()->supportedExtensions());
 
     const std::string projectExt = "*.aup3 *.aup4";
     const std::string allExt = mediaExt.empty() ? projectExt : projectExt + " " + mediaExt;
@@ -748,9 +824,11 @@ muse::io::paths_t ProjectActionsController::selectOpeningFiles()
 muse::io::paths_t ProjectActionsController::selectImportFiles()
 {
     std::string audioFileExt
-        = "*.aac *.ac3 *.mp2 *.mp3 *.wma *.wav *.flac *.ogg *.opus *.aif *.aiff *.amr *.ape *.au *.dts *.mpc *.tta *.wv *.shn *.voc *.mmf";
+        = "*.aac *.ac3 *.mp2 *.mp3 *.m4a *.m4b *.m4r *.wma *.wav *.flac *.ogg *.mogg *.opus *.aif *.aiff *.amr *.ape *.au "
+          "*.dts *.dtshd *.mpc *.tta *.wv *.shn *.voc *.mmf *.dsf *.dsd *.dff";
     std::string videoFileExt
-        = "*.avi *.mp4 *.mkv *.mov *.flv *.wmv *.asf *.webm *.mpg *.mpeg *.m4v *.ts *.gxf *.mxf *.nut *.dv *.3gp *.3g2 *.mj2";
+        = "*.avi *.mp4 *.mkv *.mov *.flv *.wmv *.asf *.webm *.mpg *.mpeg *.m4v *.ts *.m2t *.m2ts *.mts "
+          "*.gxf *.mxf *.nut *.dv *.3gp *.3g2 *.mj2";
     std::string gameMediaFileExt
         =
             "*.roq *.bethsoftvid *.c93 *.dsicin *.dxa *.ea *.cdata *.film_cpk *.idcin *.ipmovie *.psxstr *.rl2 *.siff *.smk *.thp *.tiertexseq *.vmd *.wc3movie *.wsaud *.wsvqa *.txd";
@@ -759,10 +837,8 @@ muse::io::paths_t ProjectActionsController::selectImportFiles()
     std::string rawFileExt
         =
             "*.al *.ul *.s16be *.u16be *.s8 *.u8 *.ub *.uw *.4xm *.MTV *.afc *.aifc *.apc *.apl *.mac *.avs *.302 *.daud *.ffm *.cgi *.mm *.mpegtsraw *.mpegvideo *.nuv *.sw *.sb *.son *.sol *.vfwcap";
-    std::string textFileExt = "*.txt *.srt *.vtt";
 
-    std::string allExt = audioFileExt + " " + videoFileExt + " " + gameMediaFileExt + " " + streamingFileExt + " "
-                         + animationAndImageFileExt + " " + rawFileExt + " " + textFileExt;
+    const std::string allExt = extensionPatterns(importer()->supportedExtensions());
 
     std::vector<std::string> filter {
         trc("project", "All supported files") + " (*.mp3,*.aac, ...) (" + allExt + ")",
@@ -771,7 +847,8 @@ muse::io::paths_t ProjectActionsController::selectImportFiles()
         trc("project", "Game media files") + " (*.roq,*.ea, ...) (" + gameMediaFileExt + ")",
         trc("project", "Streaming files") + " (*.rtsp,*.sdp, ...) (" + streamingFileExt + ")",
         trc("project", "Animation and image files") + " (*.gif, ...) (" + animationAndImageFileExt + ")",
-        trc("project", "Raw files") + " (*.al,*.ul, ...) (" + rawFileExt + ")"
+        trc("project", "Raw files") + " (*.al,*.ul, ...) (" + rawFileExt + ")",
+        trc("global", "All files") + " (*)"
     };
 
     io::path_t defaultDir = configuration()->lastOpenedProjectsPath();
@@ -808,11 +885,11 @@ IInteractive::Button ProjectActionsController::askAboutSavingProject(IAudacityPr
 
     std::string body = muse::trc("project", "Your changes will be lost if you don’t save them.");
 
-    IInteractive::Result result = interactive()->warningSync(title, body, {
+    IInteractive::Result result = interactive()->warningSync(title, body, interactive()->buttonDataList({
         IInteractive::Button::DontSave,
         IInteractive::Button::Cancel,
         IInteractive::Button::Save
-    }, IInteractive::Button::Save, { IInteractive::Option::WithIcon },
+    }), int(IInteractive::Button::Save), { IInteractive::Option::WithIcon },
                                                              muse::trc("project", "Unsaved changes"));
 
     return result.standardButton();
@@ -841,6 +918,9 @@ bool ProjectActionsController::saveProject(SaveMode saveMode, SaveLocationType s
     };
 
     IAudacityProjectPtr project = currentProject();
+    if (!project) {
+        return false;
+    }
 
     if (saveMode == SaveMode::Save && !project->isNewlyCreated() && saveLocationType == SaveLocationType::Undefined) {
         if (project->isCloudProject()) {
@@ -939,7 +1019,7 @@ muse::Ret ProjectActionsController::openProject(const muse::io::path_t& path, co
 
     //! Step 5. Check, if the project is a known cloud project, then open it through the cloud flow
     if (const auto record = cloudProjectsProvider()->projectRecordForPath(actualPath)) {
-        return openCloudProject(actualPath, muse::String::fromStdString(record->projectId));
+        return openCloudProject(actualPath, record->projectId);
     }
 
     //! Step 6. Open project in the current window
@@ -1007,17 +1087,21 @@ void ProjectActionsController::showTemporaryDirError() const
                          .arg(io::toNativeSeparators(configuration()->temporaryDir()).toString()).toStdString());
 }
 
-Ret ProjectActionsController::openCloudProject(const io::path_t& localPath, const String& projectId,
-                                               const String& snapshotId, bool forceOverwrite)
+Ret ProjectActionsController::openCloudProject(const io::path_t& localPath, const std::optional<std::string>& projectId,
+                                               const std::optional<std::string>& snapshotId, bool forceOverwrite)
 {
     if (!audioComService()->enabled()) {
         LOGE() << "Cloud support is not available";
         return make_ret(Ret::Code::NotSupported);
     }
 
+    const std::string cloudProjectIdStr = projectId.value_or("");
+    const std::string snapshotIdStr = snapshotId.value_or("");
+
     if (std::holds_alternative<au::au3cloud::Authorizing>(authorization()->authState().val)) {
         commandDispatcher()->dispatch(au3cloud::CLOUD_OPEN_URL_COMMAND, {
-            { au3cloud::CLOUD_OPEN_URL_URL_PARAM, Val(cloudProjectOpenUrl(projectId, snapshotId)) },
+            { au3cloud::CLOUD_OPEN_URL_URL_PARAM,
+              Val(cloudProjectOpenUrl(String::fromStdString(cloudProjectIdStr), String::fromStdString(snapshotIdStr))) },
         });
         return muse::make_ok();
     }
@@ -1026,8 +1110,6 @@ Ret ProjectActionsController::openCloudProject(const io::path_t& localPath, cons
         return make_ret(Ret::Code::Cancel);
     }
 
-    const std::string cloudProjectIdStr = projectId.toStdString();
-    const std::string snapshotIdStr = snapshotId.toStdString();
     auto [openRet, progress] = audioComService()->openCloudProject(localPath, cloudProjectIdStr, snapshotIdStr, forceOverwrite);
     if (!openRet) {
         handleCloudOpenError(openRet, localPath, cloudProjectIdStr);
@@ -1047,67 +1129,76 @@ Ret ProjectActionsController::openCloudProject(const io::path_t& localPath, cons
         const io::path_t projectPath = !result.val.isNull() ? result.val.toPath() : localPath;
         doOpenProject(projectPath);
 
-        auto project = globalContext()->currentProject();
-        if (!project) {
-            return;
-        }
-
-        if (!ensureAuthorization()) {
-            return;
-        }
-
-        auto [syncRet, syncProgress] = audioComService()->resumeProjectSync(project);
-        if (!syncRet || !syncProgress || syncProgress->isCanceled()) {
-            return;
-        }
-
-        syncProgress->finished().onReceive(this, [this](const ProgressResult& result) {
-            if (!result.ret.success()) {
-                handleCloudSaveError(result.ret);
-                return;
-            }
-
-            const bool dismissable = false;
-            toastService()->show(trc("global", "Success"),
-                                 trc("project",
-                                     "All saved changes will now update to the cloud.\nYou can manage this file from your updated projects page on audio.com"),
-                                 muse::ui::IconCode::Code::TICK,
-                                 dismissable,
-            {
-                { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
-                { trc("cloud", "View on audio.com"), muse::toast::ToastActionCode::Custom }
-            }
-                                 ).onResolve(this, [this, url = result.val.toQString()](const muse::toast::ToastResult& toastResult) {
-                if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
-                    platformInteractive()->openUrl(url);
-                }
-            });
-        });
-
-        const bool dismissible = false;
-        const bool showProgressInfo = true;
-        toastService()->showWithProgress(
-            trc("project", "Resuming sync to audio.com…"),
-            {},
-            syncProgress,
-            muse::ui::IconCode::Code::CLOUD,
-            dismissible,
-        {
-            { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
-            { trc("global", "Stop"), muse::toast::ToastActionCode::Custom }
-        },
-            showProgressInfo
-            ).onResolve(this, [this, progress = syncProgress](const muse::toast::ToastResult& toastResult) {
-            if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
-                audioComService()->stopProjectSync();
-                progress->cancel();
-            }
-        });
+        resumeCloudSyncOfCurrentProject();
     });
 
     interactive()->showProgress(trc("project", "Syncing project from cloud…"), *progress);
 
     return make_ret(Ret::Code::Ok);
+}
+
+void ProjectActionsController::resumeCloudSyncOfCurrentProject()
+{
+    auto project = globalContext()->currentProject();
+    if (!project) {
+        return;
+    }
+
+    if (!ensureAuthorization()) {
+        return;
+    }
+
+    auto [syncRet, syncProgress] = audioComService()->resumeProjectSync(project);
+    if (!syncRet || !syncProgress || syncProgress->isCanceled()) {
+        return;
+    }
+
+    syncProgress->finished().onReceive(this, [this](const ProgressResult& result) {
+        if (!result.ret.success()) {
+            handleCloudSaveError(result.ret);
+            return;
+        }
+
+        const bool dismissable = false;
+        toastService()->show(trc("global", "Success"),
+                             trc("project",
+                                 "All saved changes will now update to the cloud.\nYou can manage this file from your updated projects page on audio.com"),
+                             muse::ui::IconCode::Code::TICK,
+                             dismissable,
+        {
+            { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+            { trc("cloud", "View on audio.com"), muse::toast::ToastActionCode::Custom }
+        }
+                             ).onResolve(this, [this, url = result.val.toQString()](const muse::toast::ToastResult& toastResult) {
+            if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
+                platformInteractive()->openUrl(url);
+            }
+        });
+    });
+
+    const bool dismissible = false;
+    const bool showProgressInfo = true;
+    toastService()->showWithProgress(
+        trc("project", "Resuming sync to audio.com…"),
+        {},
+        syncProgress,
+        muse::ui::IconCode::Code::CLOUD,
+        dismissible,
+    {
+        { trc("project", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        //: Label of the button that cancels an upload to audio.com
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
+    },
+        showProgressInfo
+        ).onResolve(this, [this, progress = syncProgress](const muse::toast::ToastResult& toastResult) {
+        if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
+            audioComService()->stopProjectSync();
+            progress->cancel();
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::CLOUD);
+        }
+    });
 }
 
 Ret ProjectActionsController::doOpenProject(const io::path_t& filePath)
@@ -1274,7 +1365,27 @@ void ProjectActionsController::warnProjectCannotBeOpened(const Ret& ret, const m
     const std::string body
         = ret.data<std::string>("body", !ret.text().empty() ? ret.text() : muse::trc("project",
                                                                                      "An error occurred while reading this file."));
-    interactive()->error(title, body);
+
+    // AudacityExceptionError during loading, usually means the project is corrupted, suggest running the recovery tool instead
+    if (static_cast<Err>(ret.code()) != Err::AudacityExceptionError) {
+        interactive()->error(title, body);
+        return;
+    }
+
+    const int recoverBtn = static_cast<int>(IInteractive::Button::CustomButton);
+    const IInteractive::ButtonDatas buttons {
+        IInteractive::ButtonData(IInteractive::Button::Close, muse::trc("global", "Close")),
+        IInteractive::ButtonData(recoverBtn, muse::trc("project", "Recover…"), true, false, IInteractive::ButtonRole::ApplyRole),
+    };
+    const std::string text = body + "\n\n"
+                             + muse::trc("project",
+                                         "Open the project recovery tool");
+    const IInteractive::Result result = interactive()->errorSync(title, text, buttons, recoverBtn);
+    if (result.isButton(recoverBtn)) {
+        UriQuery query(PROJECT_RECOVERY_URI);
+        query.addParam("projectPath", Val(filepath.toStdString()));
+        interactive()->open(query);
+    }
 }
 
 muse::Ret ProjectActionsController::shareAudio()
@@ -1308,7 +1419,13 @@ muse::Ret ProjectActionsController::shareAudio()
         return make_ok();
     }
 
-    progress->finished().onReceive(this, [this](const ProgressResult& result) {
+    const std::weak_ptr<muse::Progress> weakProgress = progress;
+    progress->finished().onReceive(this, [this, weakProgress](const ProgressResult& result) {
+        const muse::ProgressPtr sharing = weakProgress.lock();
+        if (sharing && sharing->isCanceled()) {
+            return;
+        }
+
         if (result.ret.success()) {
             const bool dismissable = false;
             toastService()->show(trc("global", "Success"),
@@ -1337,9 +1454,20 @@ muse::Ret ProjectActionsController::shareAudio()
         progress,
         muse::ui::IconCode::Code::SHARE_AUDIO,
         dismissable,
-        {},
+    {
+        { trc("global", "Dismiss"), muse::toast::ToastActionCode::Dismiss },
+        //: Label of the button that cancels an upload to audio.com
+        { trc("cloud", "Cancel upload"), muse::toast::ToastActionCode::Custom }
+    },
         showProgressInfo
-        );
+        ).onResolve(this, [this, progress = progress](const muse::toast::ToastResult& toastResult) {
+        if (toastResult.isCode(muse::toast::ToastActionCode::Custom)) {
+            progress->cancel();
+            //: Notification shown after the user cancelled an upload to audio.com
+            toastService()->showWithTimeout(trc("cloud", "Upload cancelled"), {}, UPLOAD_CANCELLED_TOAST_TIMEOUT,
+                                            muse::ui::IconCode::Code::SHARE_AUDIO);
+        }
+    });
 
     return make_ok();
 }
@@ -1435,8 +1563,8 @@ muse::Ret ProjectActionsController::updateCloudAudioPreview(const Params& params
         const IInteractive::Result result = interactive()->warningSync(
             trc("cloud", "The project must be saved before updating the audio preview"),
             trc("cloud", "Save your changes to continue, or cancel the update."),
-            { IInteractive::Button::Cancel, IInteractive::Button::Save },
-            IInteractive::Button::Save,
+            interactive()->buttonDataList({ IInteractive::Button::Cancel, IInteractive::Button::Save }),
+            int(IInteractive::Button::Save),
             { IInteractive::Option::WithIcon },
             trc("cloud", "Unsaved changes"));
 
@@ -1738,7 +1866,7 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
         retryRet = openCloudProject(localPath, {}, {}, true);
         break;
     case IOpenSaveProjectScenario::RET_CODE_LOAD_LATEST_SYNCED:
-        retryRet = openCloudProject(localPath, muse::String::fromStdString(cloudProjectId), {}, true);
+        retryRet = openCloudProject(localPath, cloudProjectId, {}, true);
         break;
     case IOpenSaveProjectScenario::RET_CODE_OPEN_ON_AUDIOCOM:
         if (!cloudProjectId.empty()) {
@@ -1830,8 +1958,9 @@ void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)
     }
     case IOpenSaveProjectScenario::RET_CODE_CLOSE_AND_OPEN_CLOUD_FORCE: {
         const io::path_t localPath = project->path();
-        closeOpenedProject(false);
-        openCloudProject(localPath, {}, {}, true);
+        if (doCloseOpenedProject(false)) {
+            openCloudProject(localPath, {}, {}, true);
+        }
         break;
     }
     default:

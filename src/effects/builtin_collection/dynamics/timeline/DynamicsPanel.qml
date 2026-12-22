@@ -123,17 +123,14 @@ Item {
             Repeater {
                 model: [
                     {
-                        text: qsTrc("effects/compressor", "Input"),
                         property: "showInputDb",
                         settingModel: showInputDbModel
                     },
                     {
-                        text: qsTrc("effects/compressor", "Output"),
                         property: "showOutputDb",
                         settingModel: showOutputDbModel
                     },
                     {
-                        text: qsTrc("effects/compressor", "Compression"),
                         property: "showCompressionDb",
                         settingModel: showCompressionDbModel
                     }
@@ -148,7 +145,7 @@ Item {
                     navigation.panel: root.navigationPanel
                     navigation.order: root.navigationOrderStart + index
 
-                    text: modelData.text
+                    text: modelData.settingModel.title
                     checked: modelData.settingModel.value === 1
                     onClicked: {
                         modelData.settingModel.value = modelData.settingModel.value === 1 ? 0 : 1

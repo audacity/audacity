@@ -16,23 +16,13 @@
 #include "Envelope.h"
 
 MixerOptions::Warp::Warp(const AudacityProject* pProject)
-    : envelope(DefaultWarp::Call(pProject)), minSpeed(0.0), maxSpeed(0.0)
+    : envelope(DefaultWarp::Call(pProject))
 {
 }
 
 MixerOptions::Warp::Warp(const BoundedEnvelope* e)
-    : envelope(e), minSpeed(0.0), maxSpeed(0.0)
+    : envelope(e)
 {}
-
-MixerOptions::Warp::Warp(double min, double max, double initial)
-    : minSpeed{std::max(0.0, std::min(min, max))}
-    , maxSpeed{std::max(0.0, std::max(min, max))}
-    , initialSpeed{initial}
-{
-    assert(min >= 0);
-    assert(max >= 0);
-    assert(min <= max);
-}
 
 MixerOptions::ResampleParameters::ResampleParameters(bool highQuality,
                                                      double inRate, double outRate, const Warp& options)
@@ -44,11 +34,6 @@ MixerOptions::ResampleParameters::ResampleParameters(bool highQuality,
         mVariableRates = true;
         mMinFactor = factor / envelope->GetRangeUpper();
         mMaxFactor = factor / envelope->GetRangeLower();
-    } else if (options.minSpeed > 0.0 && options.maxSpeed > 0.0) {
-        // variable rate resampling
-        mVariableRates = true;
-        mMinFactor = factor / options.maxSpeed;
-        mMaxFactor = factor / options.minSpeed;
     } else {
         // constant rate resampling
         mVariableRates = false;

@@ -111,11 +111,3 @@ void ProjectAudioIO::SetCaptureMeter(
         gAudioIO->SetCaptureMeter(project.shared_from_this(), mCaptureMeter);
     }
 }
-
-void ProjectAudioIO::SetPlaySpeed(double value)
-{
-    if (auto oldValue = GetPlaySpeed(); value != oldValue) {
-        mPlaySpeed.store(value, std::memory_order_relaxed);
-        Publish({});
-    }
-}

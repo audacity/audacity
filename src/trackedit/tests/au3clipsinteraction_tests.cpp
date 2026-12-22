@@ -7,6 +7,7 @@
 #include <cmath>
 
 #include "../internal/au3/au3clipsinteraction.h"
+#include "../internal/au3/au3projecthistory.h"
 #include "../internal/au3/au3trackdata.h"
 
 #include "au3-project-file-io/ProjectFileIO.h"
@@ -15,7 +16,10 @@
 #include "au3-project-history/UndoManager.h"
 #include "au3-project-history/ProjectHistory.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-clip-processing/TempoChange.h"
+#include "au3-clip-processing/ClipFades.h"
+#include "trackedit/internal/clipfadedrag.h"
 #include "au3-realtime-effects/RealtimeEffectState.h"
 #include "au3-xml/XMLFileReader.h"
 
@@ -26,6 +30,7 @@
 #include "mocks/selectioncontrollermock.h"
 #include "mocks/trackeditconfigurationmock.h"
 #include "mocks/projecthistorymock.h"
+#include "mocks/trackeditinteractionmock.h"
 #include "automation/tests/mocks/clipgaininteractionmock.h"
 
 #include "interactive/tests/mocks/interactivemock.h"
@@ -70,6 +75,15 @@ public:
         .WillByDefault(Return(m_trackEditProject));
 
         initTestProject();
+    }
+
+    //! A real one, for tests that need what it does, e.g. rolling back
+    std::unique_ptr<Au3ProjectHistory> makeProjectHistory() const
+    {
+        auto history = std::make_unique<Au3ProjectHistory>(muse::modularity::globalCtx());
+        history->globalContext.set(m_globalContext);
+        history->init();
+        return history;
     }
 
     std::shared_ptr<Au3ClipsInteraction> m_clipsInteraction;
@@ -1074,6 +1088,140 @@ TEST_F(Au3ClipsInteractionTests, TrimSingleClipRight)
     removeTrack(trackId);
 }
 
+TEST_F(Au3ClipsInteractionTests, RepeatedSubSampleTrimsDoNotAccumulate)
+{
+    //! [GIVEN] There is a project with a track and a single clip
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const WaveTrack::IntervalConstHolder clip = track->GetSortedClipByIndex(0);
+    const double startBefore = clip->GetPlayStartTime();
+    const double endBefore = clip->GetPlayEndTime();
+
+    //! [WHEN] Both edges are trimmed three times by less than half a sample, each step measured from the shown edge
+    const secs_t deltaSec = 0.4 * SAMPLE_INTERVAL;
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    for (int i = 0; i < 3; ++i) {
+        m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, deltaSec, minClipDuration, false);
+        m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, deltaSec, minClipDuration, false);
+    }
+
+    //! [THEN] The edges stay on their samples instead of drifting by the summed steps
+    EXPECT_DOUBLE_EQ(clip->GetPlayStartTime(), startBefore);
+    EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), endBefore);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, ExpandingATrimBackToItsAudioStartsNoEarlier)
+{
+    //! [GIVEN] A clip whose audio starts a quarter sample past a track sample, trimmed at its start
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    clip->ShiftBy(0.25 * SAMPLE_INTERVAL);
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 3 * SAMPLE_INTERVAL, minClipDuration, false);
+
+    //! [WHEN] The trim is expanded back to the audio's start
+    m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, -3 * SAMPLE_INTERVAL, minClipDuration, false);
+
+    //! [THEN] The clip doesn't start before its audio
+    EXPECT_GE(clip->GetTrimLeft(), 0.0);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, TrimReturnsHowFarTheEdgeMoved)
+{
+    //! [GIVEN] A clip
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    const double startBefore = clip->GetPlayStartTime();
+    const double endBefore = clip->GetPlayEndTime();
+
+    //! [WHEN] Its edges are trimmed by a delta that is not a whole number of samples
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    const std::optional<secs_t> leftDelta = m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 3.4 * SAMPLE_INTERVAL,
+                                                                              minClipDuration, false);
+    const std::optional<secs_t> rightDelta = m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, 3.4 * SAMPLE_INTERVAL,
+                                                                                minClipDuration, false);
+
+    //! [THEN] Each returns how far its edge has moved, which is whole samples
+    ASSERT_TRUE(leftDelta.has_value());
+    ASSERT_TRUE(rightDelta.has_value());
+    EXPECT_DOUBLE_EQ(leftDelta->to_double(), clip->GetPlayStartTime() - startBefore);
+    EXPECT_DOUBLE_EQ(rightDelta->to_double(), clip->GetPlayEndTime() - endBefore);
+    EXPECT_NEAR(leftDelta->to_double(), 3 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(rightDelta->to_double(), -3 * SAMPLE_INTERVAL, 1e-9);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, TrimEditsThatDoNotMoveTheEdgeKeepTheTrim)
+{
+    //! [GIVEN] A clip with trims that are fractions of a sample
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    clip->SetTrimLeft(2.6 * SAMPLE_INTERVAL);
+    clip->SetTrimRight(2.6 * SAMPLE_INTERVAL);
+    const double trimLeftBefore = clip->GetTrimLeft();
+    const double trimRightBefore = clip->GetTrimRight();
+
+    //! [WHEN] Both edges get an edit that doesn't move them
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    const bool leftChanged = m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false).has_value();
+    const bool rightChanged = m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, 0.0, minClipDuration, false).has_value();
+
+    //! [THEN] The trims are kept, and no change is reported
+    EXPECT_DOUBLE_EQ(clip->GetTrimLeft(), trimLeftBefore);
+    EXPECT_DOUBLE_EQ(clip->GetTrimRight(), trimRightBefore);
+    EXPECT_FALSE(leftChanged);
+    EXPECT_FALSE(rightChanged);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, TrimmingAStretchedClipKeepsItsMinimumDuration)
+{
+    //! [GIVEN] A clip stretched so that each of its samples spans eight track samples
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    clip->StretchBy(8.0);
+
+    //! [WHEN] Each edge is trimmed to just above the minimum duration, which lies between the clip's samples
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    const double duration = clip->GetPlayEndTime() - clip->GetPlayStartTime();
+    m_clipsInteraction->trimClipsLeft({ { trackId, clip->GetId() } }, duration - minClipDuration.to_double(), minClipDuration, false);
+    const double leftTrimmedDuration = clip->GetPlayEndTime() - clip->GetPlayStartTime();
+    clip->SetTrimLeft(0.0);
+    m_clipsInteraction->trimClipsRight({ { trackId, clip->GetId() } }, duration - minClipDuration.to_double(), minClipDuration, false);
+    const double rightTrimmedDuration = clip->GetPlayEndTime() - clip->GetPlayStartTime();
+
+    //! [THEN] The clip keeps at least the minimum duration instead of collapsing to nothing
+    EXPECT_GE(leftTrimmedDuration, minClipDuration.to_double());
+    EXPECT_GE(rightTrimmedDuration, minClipDuration.to_double());
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
 TEST_F(Au3ClipsInteractionTests, TrimTwoClipsLeftShouldConsiderMinClipDuration)
 {
     //! [GIVEN] There is a project with a track and two clips
@@ -1109,6 +1257,38 @@ TEST_F(Au3ClipsInteractionTests, TrimTwoClipsLeftShouldConsiderMinClipDuration)
     const WaveTrack::IntervalConstHolder trimmedSecondClip = track->GetSortedClipByIndex(1);
     ValidateClipProperties(trimmedSecondClip, TRACK_TWO_CLIPS_CLIP2_START, TRACK_TWO_CLIPS_CLIP2_END,
                            TRACK_TWO_CLIPS_CLIP2_END - minClipDuration, TRACK_TWO_CLIPS_CLIP2_END);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, UntrimOfTwoClipsStopsWhereTheFirstOneIsFullyUntrimmed)
+{
+    //! [GIVEN] Two clips of 10 samples, the first with 3 hidden samples at each edge and the second with 1
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const std::shared_ptr<Au3WaveClip> firstClip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(0)->GetId());
+    const std::shared_ptr<Au3WaveClip> secondClip = DomAccessor::findWaveClip(track, track->GetSortedClipByIndex(1)->GetId());
+    for (const auto& clip : { firstClip, secondClip }) {
+        const double trim = (clip == firstClip ? 3 : 1) * SAMPLE_INTERVAL;
+        clip->SetTrimLeft(trim);
+        clip->SetTrimRight(trim);
+    }
+    const ClipKeyList clips { ClipKey { trackId, firstClip->GetId() }, ClipKey { trackId, secondClip->GetId() } };
+    ON_CALL(*m_selectionController, selectedClips()).WillByDefault(Return(clips));
+
+    //! [WHEN] Each edge is un-trimmed by 2 samples in one step
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    m_clipsInteraction->trimClipsLeft(clips, -2 * SAMPLE_INTERVAL, minClipDuration, false);
+    m_clipsInteraction->trimClipsRight(clips, -2 * SAMPLE_INTERVAL, minClipDuration, false);
+
+    //! [THEN] Both clips are un-trimmed by the 1 sample that the second clip has
+    EXPECT_NEAR(firstClip->GetTrimLeft(), 2 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(firstClip->GetTrimRight(), 2 * SAMPLE_INTERVAL, 1e-9);
+    EXPECT_NEAR(secondClip->GetTrimLeft(), 0.0, 1e-9);
+    EXPECT_NEAR(secondClip->GetTrimRight(), 0.0, 1e-9);
 
     // Cleanup
     removeTrack(trackId);
@@ -1201,6 +1381,33 @@ TEST_F(Au3ClipsInteractionTests, StretchSingleClipRight)
     //! [THEN] The clip is stretched
     const WaveTrack::IntervalConstHolder stretchedClip = track->GetSortedClipByIndex(0);
     ValidateClipProperties(stretchedClip, TRACK_SILENCE_AT_END_CLIP_START, TRACK_SILENCE_AT_END_CLIP_END - deltaSec);
+
+    // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, RepeatedSubSampleStretchesDoNotAccumulate)
+{
+    //! [GIVEN] There is a project with a track and a single clip
+    const TrackId trackId = createTrack(TestTrackID::TRACK_SILENCE_AT_END);
+    ASSERT_NE(trackId, INVALID_TRACK) << "Failed to create track";
+
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const WaveTrack::IntervalConstHolder clip = track->GetSortedClipByIndex(0);
+    const double startBefore = clip->GetPlayStartTime();
+    const double endBefore = clip->GetPlayEndTime();
+
+    //! [WHEN] Both edges are stretched three times by less than half a sample, each step measured from the shown edge
+    const secs_t deltaSec = 0.4 * SAMPLE_INTERVAL;
+    const secs_t minClipDuration = 2 * SAMPLE_INTERVAL;
+    for (int i = 0; i < 3; ++i) {
+        m_clipsInteraction->stretchClipsLeft({ { trackId, clip->GetId() } }, deltaSec, minClipDuration, false);
+        m_clipsInteraction->stretchClipsRight({ { trackId, clip->GetId() } }, deltaSec, minClipDuration, false);
+    }
+
+    //! [THEN] The edges stay on their samples instead of drifting by the summed steps
+    EXPECT_DOUBLE_EQ(clip->GetPlayStartTime(), startBefore);
+    EXPECT_DOUBLE_EQ(clip->GetPlayEndTime(), endBefore);
 
     // Cleanup
     removeTrack(trackId);
@@ -1414,6 +1621,189 @@ TEST_F(Au3ClipsInteractionTests, MoveClipOfAnotherRateOntoNeighbourStartTrimsPas
 
     removeTrack(destinationId);
     removeTrack(sourceId);
+}
+
+TEST_F(Au3ClipsInteractionTests, ClipLandingWithinAFadeInLeavesNoFadeInAfterIt)
+{
+    //! [GIVEN] A clip with a fade-in and a fade-out, and after it, a short clip
+    constexpr double clipDuration = 2.0;
+    constexpr double fadeIn = 1.0;
+    constexpr double fadeOut = 0.5;
+    constexpr double shortClipStart = 3.0;
+    constexpr double shortClipDuration = 0.1;
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", {
+            { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } },
+            { shortClipStart, { { shortClipDuration, TrackTemplateFactory::createNoise } } } });
+    ClipFades& fades = ClipFades::Get(*track->GetClip(0));
+    fades.setFadeIn(fadeIn);
+    fades.setFadeOut(fadeOut);
+    const TrackId trackId = factory.addTrackToProject(track);
+    const ClipKey shortClipKey { trackId, track->GetClip(1)->GetId() };
+
+    //! [WHEN] The short clip is moved within the fade-in, as when recording there (https://github.com/audacity/audacity/issues/12783)
+    constexpr double landingStart = fadeIn / 2;
+    static_assert(landingStart + shortClipDuration < fadeIn);
+    ASSERT_TRUE(m_clipsInteraction->changeClipStartTime(shortClipKey, landingStart, true));
+
+    //! [THEN] The clip is cut in two: the left part keeps the fade-in but not the fade-out,
+    //! and the right part, after the short clip, keeps the fade-out but has no fade-in
+    const Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    ASSERT_EQ(projectTrack->NIntervals(), 3);
+    const ClipFades& leftFades = ClipFades::Get(*projectTrack->GetSortedClipByIndex(0));
+    const ClipFades& rightFades = ClipFades::Get(*projectTrack->GetSortedClipByIndex(2));
+    EXPECT_GT(leftFades.fadeIn(), 0.0);
+    EXPECT_EQ(leftFades.fadeOut(), 0.0);
+    EXPECT_EQ(rightFades.fadeIn(), 0.0);
+    EXPECT_DOUBLE_EQ(rightFades.fadeOut(), fadeOut);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, ClipLandingRightAfterAnotherPreservesFadeOut)
+{
+    //! [GIVEN] clip A with a fade-out, and after it, clip B, with some space between the two
+    constexpr double clipDuration = 2.0;
+    constexpr double clipAStart = 0.0;
+    constexpr double clipAFadeOut = 0.5;
+    constexpr double clipBStart = clipAStart + clipDuration + 1;
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", {
+            { clipAStart, { { clipDuration, TrackTemplateFactory::createNoise } } },
+            { clipBStart, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+    ClipFades::Get(*track->GetClip(0)).setFadeOut(clipAFadeOut);
+    const TrackId trackId = factory.addTrackToProject(track);
+    const ClipKey clipB { trackId, track->GetClip(1)->GetId() };
+
+    //! [WHEN] The short clip is moved to start where the clip ends, touching it without overlapping
+    ASSERT_TRUE(m_clipsInteraction->changeClipStartTime(clipB, clipAStart + clipDuration, true));
+
+    //! [THEN] The clip, which lost no edge, keeps its fade-out
+    const Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    ASSERT_EQ(projectTrack->NIntervals(), 2);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*projectTrack->GetSortedClipByIndex(0)).fadeOut(), clipAFadeOut);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, ClipLandingRightBeforeAnotherPreservesFadeIn)
+{
+    //! [GIVEN] A clip clip, and after it, a clip with a fade-in
+    constexpr double clipDuration = 2.0;
+    constexpr double clipAStart = 1.0;
+    constexpr double clipBStart = 10.0;
+    constexpr double clipBFadeIn = 0.5;
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", {
+            { clipAStart, { { clipDuration, TrackTemplateFactory::createNoise } } },
+            { clipBStart, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+    ClipFades::Get(*track->GetClip(1)).setFadeIn(clipBFadeIn);
+    const TrackId trackId = factory.addTrackToProject(track);
+    const ClipKey clipA { trackId, track->GetClip(0)->GetId() };
+
+    //! [WHEN] The short clip is moved to end where the clip starts, touching it without overlapping
+    ASSERT_TRUE(m_clipsInteraction->changeClipStartTime(clipA, clipBStart - clipDuration, true));
+
+    //! [THEN] The clip, which lost no edge, keeps its fade-in
+    const Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    ASSERT_EQ(projectTrack->NIntervals(), 2);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*projectTrack->GetSortedClipByIndex(1)).fadeIn(), clipBFadeIn);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, CanceledFadeDragKeepsTheFadeStoredBeyondATrimmedClip)
+{
+    //! [GIVEN] A clip with a fade-in, trimmed shorter than the fade: the fade is stored whole but takes effect only
+    //! up to the clip's end
+    constexpr double clipDuration = 10.0;
+    constexpr double fadeIn = 8.0;
+    constexpr double trimmedDuration = 5.0;
+    static_assert(trimmedDuration < fadeIn);
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    const auto clip = DomAccessor::findWaveClip(projectTrack, track->GetClip(0)->GetId());
+    ASSERT_NE(clip, nullptr);
+    ClipFades::Get(*clip).setFadeIn(fadeIn);
+    clip->SetTrimRight(clipDuration - trimmedDuration);
+
+    //! [WHEN] Its fade-in is dragged, and the drag is canceled (reset before commit)
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    NiceMock<TrackeditInteractionMock> interaction;
+    ON_CALL(interaction, changeClipFadeIn(_, _, _)).WillByDefault([this](const ClipKey& key, secs_t duration, bool) {
+        return m_clipsInteraction->changeClipFadeIn(key, duration);
+    });
+    std::unique_ptr<ClipFadeDrag> drag = ClipFadeDrag::start(interaction, *history, m_trackEditProject,
+                                                             Clips { DomConverter::clip(projectTrack, clip.get()) },
+                                                             ClipKey { trackId, clip->GetId() }, ClipSide::Left);
+    ASSERT_NE(drag, nullptr);
+    drag->changeFade(trimmedDuration / 2);
+    drag.reset();
+
+    //! [THEN] Once the clip is untrimmed, the fade-in is whole again, as if there had been no drag. The clip is looked up
+    //! again: rolling back restores the clips as new objects
+    const auto restoredClip = DomAccessor::findWaveClip(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), clip->GetId());
+    ASSERT_NE(restoredClip, nullptr);
+    restoredClip->SetTrimRight(0.0);
+    EXPECT_DOUBLE_EQ(ClipFades::Get(*restoredClip).fadeIn(), fadeIn);
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, NoUndoOrRedoWhileAFadeIsDragged)
+{
+    //! [GIVEN] A clip whose fade-in was changed and undone, so that there is both something to undo and to redo
+    constexpr double clipDuration = 10.0;
+    constexpr double firstFadeIn = 1.0;
+    constexpr double secondFadeIn = 2.0;
+    constexpr double draggedFadeIn = 3.0;
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    Au3WaveTrack* projectTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    ASSERT_NE(projectTrack, nullptr);
+    const auto clipId = track->GetClip(0)->GetId();
+    const ClipKey clipKey { trackId, clipId };
+
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, firstFadeIn));
+    history->pushHistoryState("first", "first");
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, secondFadeIn));
+    history->pushHistoryState("second", "second");
+    history->undo();
+    ASSERT_TRUE(history->undoAvailable());
+    ASSERT_TRUE(history->redoAvailable());
+
+    //! [WHEN] Its fade-in is being dragged
+    NiceMock<TrackeditInteractionMock> interaction;
+    ON_CALL(interaction, changeClipFadeIn(_, _, _)).WillByDefault([this](const ClipKey& key, secs_t duration, bool) {
+        return m_clipsInteraction->changeClipFadeIn(key, duration);
+    });
+    const auto clip = DomAccessor::findWaveClip(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), clipId);
+    ASSERT_NE(clip, nullptr);
+    std::unique_ptr<ClipFadeDrag> drag = ClipFadeDrag::start(interaction, *history, m_trackEditProject,
+                                                             Clips { DomConverter::clip(projectTrack, clip.get()) }, clipKey,
+                                                             ClipSide::Left);
+    ASSERT_NE(drag, nullptr);
+    drag->changeFade(draggedFadeIn);
+
+    //! [THEN] Neither undo nor redo is available: the drag would otherwise go on from the restored state, and its
+    //! release make an undo step of it
+    EXPECT_FALSE(history->undoAvailable());
+    EXPECT_FALSE(history->redoAvailable());
+
+    //! [THEN] Both are available again once the drag is over
+    drag.reset();
+    EXPECT_TRUE(history->undoAvailable());
+    EXPECT_TRUE(history->redoAvailable());
+
+    removeTrack(trackId);
 }
 
 TEST_F(Au3ClipsInteractionTests, MoveClipOntoNeighbourAtExactSampleBoundaryLeavesNoGap)
@@ -1714,6 +2104,145 @@ TEST_F(Au3ClipsInteractionTests, ClipGroupIdOfAMissingClipIsNone)
     EXPECT_EQ(m_clipsInteraction->clipGroupId(ClipKey { trackId + 1000, clip->GetId() }), -1);
 
     // Cleanup
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, APushWithNothingToUndoTakesTheCurrentStateInsteadAndKeepsWhatThereIsToRedo)
+{
+    //! [GIVEN] A renamed clip, the renaming undone
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    history->pushHistoryState("track", "track");
+    const auto clipId = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId))->GetClip(0)->GetId();
+    DomAccessor::findWaveClip(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), clipId)->SetName("renamed");
+    history->pushHistoryState("rename", "rename");
+    history->undo();
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] The track and the clip get selected, which modifies the state, and a state is pushed
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    track->SetSelected(true);
+    DomAccessor::findWaveClip(track, clipId)->SetSelected(true);
+    history->modifyState(false);
+    history->pushHistoryState("selection", "selection");
+
+    //! [THEN] No state is pushed, the renaming can still be redone, and undoing it later restores the selection
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount);
+    EXPECT_TRUE(history->redoAvailable());
+    history->redo();
+    history->undo();
+    track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    EXPECT_TRUE(track->GetSelected());
+    EXPECT_TRUE(DomAccessor::findWaveClip(track, clipId)->GetSelected());
+
+    removeTrack(trackId);
+}
+
+namespace {
+//! As a recording does it: a clip of the track's own that the undo history doesn't have until the recording stops
+std::shared_ptr<Au3WaveClip> startRecordingInto(Au3Project& project, Au3WaveTrack& track, double start)
+{
+    PendingTracks::Get(project).RegisterRecordedInto(track);
+    const auto clip = track.CreateClip(start, "recording");
+    track.InsertInterval(clip, true, true);
+    track.SetRecordingClip(clip);
+    return clip;
+}
+
+void stopRecordingInto(Au3Project& project, Au3WaveTrack& track)
+{
+    track.SetRecordingClip(nullptr);
+    PendingTracks::Get(project).ApplyPendingTracks();
+}
+}
+
+TEST_F(Au3ClipsInteractionTests, AddingAMasterEffectPushesAState)
+{
+    //! [GIVEN] A project with a track
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    history->pushHistoryState("track", "track");
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] A master effect is added, and a state is pushed
+    const project::DummyEffectInstanceFactory factory;
+    RealtimeEffectState::EffectFactory::Scope factoryScope {
+        [&](const PluginID&) -> const EffectInstanceFactory* { return &factory; }
+    };
+    auto& masterEffects = RealtimeEffectList::Get(projectRef());
+    const auto effect = RealtimeEffectState::make_shared("au-test:master");
+    ASSERT_TRUE(masterEffects.AddState(effect));
+    const muse::Defer cleanup([&] {
+        masterEffects.RemoveState(effect);
+        removeTrack(trackId);
+    });
+    history->pushHistoryState("effect", "effect");
+
+    //! [THEN] A state is pushed
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount + 1);
+}
+
+TEST_F(Au3ClipsInteractionTests, WhileATrackIsRecordedIntoOnlyChangesToItsOtherClipsPushStates)
+{
+    //! [GIVEN] A track with two clips, recorded into
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    history->pushHistoryState("track", "track");
+    const auto recordingClip = startRecordingInto(projectRef(), *track, 100.0);
+    const size_t stateCount = history->undoRedoActionCount();
+
+    //! [WHEN] The clip recorded into is renamed, and a state is pushed
+    recordingClip->SetName("renamed");
+    history->pushHistoryState("recording clip edit", "recording clip edit");
+
+    //! [THEN] No state is pushed for it
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount);
+
+    //! [WHEN] One of its other clips is renamed, and a state is pushed
+    track->GetClip(0)->SetName("renamed");
+    history->pushHistoryState("edit", "edit");
+
+    //! [THEN] A state is pushed, and undo isn't available until the recording stops
+    EXPECT_EQ(history->undoRedoActionCount(), stateCount + 1);
+    EXPECT_FALSE(history->undoAvailable());
+    stopRecordingInto(projectRef(), *track);
+    EXPECT_TRUE(history->undoAvailable());
+
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, RollingBackWhileATrackIsRecordedIntoKeepsWhatTheRecordingHas)
+{
+    //! [GIVEN] A track with clips, recorded into, a new track recorded into, and a state taken meanwhile
+    const auto history = makeProjectHistory();
+    const TrackId trackId = createTrack(TestTrackID::TRACK_TWO_CLIPS);
+    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const auto clipId = track->GetClip(0)->GetId();
+    history->pushHistoryState("track", "track");
+    const auto recordingClip = startRecordingInto(projectRef(), *track, 100.0);
+    auto& tracks = Au3TrackList::Get(projectRef());
+    const auto newTracks = Au3TrackList::Create(&projectRef());
+    auto* newTrack = newTracks->Add(WaveTrackFactory::Get(projectRef()).Create(1));
+    PendingTracks::Get(projectRef()).RegisterPendingNewTracks(*newTracks);
+    const auto newTrackId = newTrack->GetId();
+    history->pushHistoryState("state", "state");
+
+    //! [WHEN] A clip that the track had is renamed, and the state is rolled back, as when a drag is cancelled
+    DomAccessor::findWaveClip(track, clipId)->SetName("renamed");
+    history->rollbackState();
+
+    //! [THEN] The track is the same object, with the clip as it was and the clip recorded into, still recorded
+    //! into, and the new track is still there
+    ASSERT_EQ(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), track);
+    EXPECT_NE(DomAccessor::findWaveClip(track, clipId)->GetName(), wxString("renamed"));
+    EXPECT_EQ(DomAccessor::findWaveClip(track, recordingClip->GetId()), recordingClip);
+    EXPECT_EQ(track->GetRecordingClip(), recordingClip);
+    EXPECT_EQ(track->NIntervals(), 3u);
+    EXPECT_NE(tracks.FindById(newTrackId), nullptr);
+
+    PendingTracks::Get(projectRef()).ClearPendingTracks();
+    track->SetRecordingClip(nullptr);
     removeTrack(trackId);
 }
 }

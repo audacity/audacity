@@ -69,6 +69,7 @@ public:
     std::optional<secs_t> rightMostSelectedLabelEndTime() const override;
 
     // item selection
+    ItemKeys selectedItems() const override;
     void setSelectedItems(const ItemKeys& items, bool complete = true) override;
     ItemKeys itemsWithinBoxFromAnchorTo(const TrackItemKey& target) const override;
     void setItemSelectionAnchor(secs_t time, const TrackItemKey& itemKey) override;

@@ -48,6 +48,7 @@ public:
     MOCK_METHOD(std::optional<secs_t>, leftMostSelectedLabelStartTime, (), (const, override));
     MOCK_METHOD(std::optional<secs_t>, rightMostSelectedLabelEndTime, (), (const, override));
 
+    MOCK_METHOD(ItemKeys, selectedItems, (), (const, override));
     MOCK_METHOD(void, setSelectedItems, (const ItemKeys&, bool), (override));
     MOCK_METHOD(ItemKeys, itemsWithinBoxFromAnchorTo, (const TrackItemKey&), (const, override));
     MOCK_METHOD(void, setItemSelectionAnchor, (secs_t, const TrackItemKey&), (override));

@@ -39,7 +39,9 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-project/Project.h"
 #include "ProjectFileIOExtension.h"
 #include "au3-project-history/ProjectHistory.h"
+#include "au3-project-history/UndoManager.h"
 #include "ProjectSerializer.h"
+#include "au3-track/PendingTracks.h"
 #include "au3-files/FileNames.h"
 #include "au3-wave-track/SampleBlock.h"
 #include "au3-files/TempDirectory.h"
@@ -50,6 +52,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-basic-ui/BasicUI.h"
 #include "au3-files/wxFileNameWrapper.h"
 #include "au3-xml/XMLFileReader.h"
+#include "au3-xml/XMLWriter.h"
 #include "au3-sentry-reporting/SentryHelper.h"
 #include "au3-utility/MemoryX.h"
 #include "au3-realtime-effects/SavedMasterEffectList.h"
@@ -61,6 +64,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-string-utils/FromChars.h"
 
 #include "au3-sqlite-helpers/sqlite/SQLiteUtils.h"
+#include "au3-project-history/HistoryPushTest.h"
 
 // Identifies the XML format version embedded in the project blob.
 // Update this only when making irrevocable changes to the XML schema.
@@ -459,7 +463,9 @@ ProjectFileIO::ProjectFileIO(AudacityProject& project)
             BasicUI::ShowErrorDialog({},
                                      TranslatableString("project-file-io", "Warning"),
                                      //: %1 is the drive or volume name
-                                     TranslatableString("project-file-io", "There is very little free disk space left on %1\nPlease select a bigger temporary directory location in\nDirectories Preferences.").arg(volume),
+                                     TranslatableString("project-file-io",
+                                                        "There is very little free disk space left on %1\nPlease select a bigger temporary directory location in\nDirectories Preferences.").arg(
+                                         volume),
                                      "Error:_Disk_full_or_not_writable"
                                      );
         }
@@ -770,7 +776,8 @@ bool ProjectFileIO::CheckVersion()
         if (GetLastErrorCode() == SQLITE_CANTOPEN) {
             SetError(
                 /*: An error message. */
-                TranslatableString("project-file-io", "Project is in a read only directory\n(Unable to create the required temporary files)"),
+                TranslatableString("project-file-io",
+                                   "Project is in a read only directory\n(Unable to create the required temporary files)"),
                 GetLibraryError()
                 );
         }
@@ -807,7 +814,8 @@ bool ProjectFileIO::CheckVersion()
     // process it since we can't trust anything about it.
     if (ProjectSchemaVersion < version) {
         SetError(
-            TranslatableString("project-file-io", "This project was created with a newer version of Audacity.\n\nYou will need to upgrade to open it.")
+            TranslatableString("project-file-io",
+                               "This project was created with a newer version of Audacity.\n\nYou will need to upgrade to open it.")
             );
         return false;
     }
@@ -845,107 +853,6 @@ bool ProjectFileIO::InstallSchema(sqlite3* db, const char* schema /* = "main" */
             TranslatableString("project-file-io", "Unable to initialize the project file")
             );
         return false;
-    }
-
-    return true;
-}
-
-// The orphan block handling should be removed once autosave and related
-// blocks become part of the same transaction.
-
-// An SQLite function that takes a blockid and looks it up in a set of
-// blockids captured during project load.  If the blockid isn't found
-// in the set, it will be deleted.
-namespace {
-struct ContextData final
-{
-    const AudacityProject& project;
-    const BlockIDs& blockids;
-};
-}
-
-void ProjectFileIO::InSet(sqlite3_context* context, int argc, sqlite3_value** argv)
-{
-    auto contextData = reinterpret_cast<ContextData*>(sqlite3_user_data(context));
-    SampleBlockID blockid = sqlite3_value_int64(argv[0]);
-
-    sqlite3_result_int(
-        context,
-        contextData->blockids.find(blockid) != contextData->blockids.end()
-        || ProjectFileIOExtensionRegistry::IsBlockLocked(
-            contextData->project, blockid));
-}
-
-bool ProjectFileIO::DeleteBlocks(const BlockIDs& blockids, bool complement)
-{
-    auto db = DB();
-    int rc;
-
-    ContextData contextData{ mProject, blockids };
-
-    auto cleanup = finally([&]
-    {
-        // Remove our function, whether it was successfully defined or not.
-        sqlite3_create_function(db, "inset", 1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, nullptr, nullptr, nullptr, nullptr);
-    });
-
-    // Add the function used to verify each row's blockid against the set of active blockids
-    rc = sqlite3_create_function(db, "inset", 1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, &contextData, InSet, nullptr, nullptr);
-    if (rc != SQLITE_OK) {
-        ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
-        ADD_EXCEPTION_CONTEXT("sqlite3.context", "ProjectGileIO::DeleteBlocks::create_function");
-
-        /*: An error message.  Don't translate inset or blockids.*/
-        SetDBError(TranslatableString("project-file-io", "Unable to add ‘inset’ function (can’t verify blockids)"));
-        return false;
-    }
-
-    // Delete all rows in the set, or not in it
-    // This is the first command that writes to the database, and so we
-    // do more informative error reporting than usual, if it fails.
-    auto sql = wxString::Format(
-        "DELETE FROM sampleblocks WHERE %sinset(blockid);",
-        complement ? "NOT " : "");
-    rc = sqlite3_exec(db, sql, nullptr, nullptr, nullptr);
-    if (rc != SQLITE_OK) {
-        ADD_EXCEPTION_CONTEXT("sqlite3.query", sql.ToStdString());
-        ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
-        ADD_EXCEPTION_CONTEXT("sqlite3.context", "ProjectGileIO::GetBlob");
-
-        if (rc == SQLITE_READONLY) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Project is read only\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_LOCKED) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Project is locked\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_BUSY) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Project is busy\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_CORRUPT) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Project is corrupt\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_PERM) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Some permissions issue\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_IOERR) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "A disk I/O error\n(Unable to work with the blockfiles)"));
-        } else if (rc == SQLITE_AUTH) {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Not authorized\n(Unable to work with the blockfiles)"));
-        } else {
-            /*: An error message.  Don't translate blockfiles.*/
-            SetDBError(TranslatableString("project-file-io", "Unable to work with the blockfiles"));
-        }
-
-        return false;
-    }
-
-    // Mark the project recovered if we deleted any rows
-    int changes = sqlite3_changes(db);
-    if (changes > 0) {
-        wxLogInfo("Total orphan blocks deleted %d", changes);
-        mRecovered = true;
     }
 
     return true;
@@ -1206,7 +1113,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
 
                 SetDBError(
                     //: %1 is the SQL command that failed
-                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(sql)
+                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(
+                        sql)
                     );
                 return false;
             }
@@ -1251,7 +1159,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
             sql = "INSERT INTO outbound.project (id, dict, doc) SELECT id, dict, doc FROM main.project;";
             if (sqlite3_exec(db, sql, nullptr, nullptr, nullptr) != SQLITE_OK) {
                 SetDBError(
-                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(sql)
+                    TranslatableString("project-file-io", "Failed to update the project file.\nThe following command failed:\n\n%1").arg(
+                        sql)
                     );
                 return false;
             }
@@ -1313,9 +1222,6 @@ bool ProjectFileIO::ShouldCompact(const std::vector<const TrackList*>& tracks)
         // Shouldn't compact since we don't have the full picture
         return false;
     }
-
-    // Remember if we had unused blocks in the project file
-    mHadUnused = (blockcount > active.size());
 
     // Let's make a percentage...should be plenty of head room
     current *= 100;
@@ -1394,7 +1300,8 @@ bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
     // Provides a progress dialog with indeterminate mode
     using namespace BasicUI;
     auto pd = MakeGenericProgress(*ProjectFramePlacement(&mProject),
-                                  TranslatableString("project-file-io", "Copying Project"), TranslatableString("project-file-io", "This may take several seconds"));
+                                  TranslatableString("project-file-io", "Copying Project"),
+                                  TranslatableString("project-file-io", "This may take several seconds"));
     wxASSERT(pd);
 
     // Wait for the checkpoints to end
@@ -1410,7 +1317,8 @@ bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
         ShowError(*ProjectFramePlacement(&mProject),
                   TranslatableString("project-file-io", "Error Writing to File"),
                   //: %1 is the file path
-                  TranslatableString("project-file-io", "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+                  TranslatableString("project-file-io",
+                                     "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
                   .Format(dst),
                   "Error:_Disk_full_or_not_writable"
                   );
@@ -1609,10 +1517,6 @@ void ProjectFileIO::Compact(
     // Haven't compacted yet
     mWasCompacted = false;
 
-    // Assume we have unused blocks until we find out otherwise. That way cleanup
-    // at project close time will still occur.
-    mHadUnused = true;
-
     // If forcing compaction, bypass inspection.
     if (!force) {
         // Don't compact if this is a temporary project or if it's determined there are not
@@ -1725,11 +1629,6 @@ bool ProjectFileIO::WasCompacted()
     return mWasCompacted;
 }
 
-bool ProjectFileIO::HadUnused()
-{
-    return mHadUnused;
-}
-
 void ProjectFileIO::UpdatePrefs()
 {
     SetProjectTitle();
@@ -1748,7 +1647,8 @@ void ProjectFileIO::SetProjectTitle(int number)
             =/*: %1 is the project number, %2 is the project name.*/
               TranslatableString("project-file-io", "[Project %1] Audacity “%2”")
               .Format(number + 1,
-                      name.empty() ? TranslatableString("project-file-io", "<untitled>") : TranslatableString::untranslatable((const char*)name))
+                      name.empty() ? TranslatableString("project-file-io",
+                                                        "<untitled>") : TranslatableString::untranslatable((const char*)name))
               .Translation();
     }
     // If we are not showing numbers, then <untitled> shows as 'Audacity'.
@@ -1859,7 +1759,8 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
 
     if (codeVer < fileVer) {
         /*: %1 is the Audacity version that saved the file, %2 is the running version.*/
-        auto msg = TranslatableString("project-file-io", "This file was saved using Audacity %1.\nYou are using Audacity %2. You may need to upgrade to a newer version to open this file.")
+        auto msg = TranslatableString("project-file-io",
+                                      "This file was saved using Audacity %1.\nYou are using Audacity %2. You may need to upgrade to a newer version to open this file.")
                    .Format(audacityVersion, AUDACITY_VERSION_STRING);
 
         ShowError(*ProjectFramePlacement(&project),
@@ -1927,17 +1828,19 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
 
     ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
+    const auto& pendingTracks = PendingTracks::Get(proj);
     tracklist.Any().Visit([&](const Track& t) {
-        if (t.GetId() == TrackId {}) {
-            // This is a track added during a non-appending recording that is
-            // not yet in the undo history.  The UndoManager skips backing it up
-            // when pushing.  Don't auto-save it.
+        if (pendingTracks.IsAddedForRecording(t) && xmlFile.WritesFor<HistoryPushTest>()) {
+            // Modifications on pending items that recording start created (whether new track, like here, or just new clip)
+            // are nothing undoable because a single undo after they are committed will make them disappear from the project,
+            // and we don't want the history to have items that refer to something that's not there anymore.
             return;
         }
         t.WriteXML(xmlFile);
     });
 
-    SavedMasterEffectList::Get(proj).List().WriteXML(xmlFile);
+    // Like its name suggests, the `SavedMasterEffectList` only gets updated on save ...
+    (xmlFile.WritesFor<HistoryPushTest>() ? RealtimeEffectList::Get(proj) : SavedMasterEffectList::Get(proj).List()).WriteXML(xmlFile);
 
     xmlFile.EndTag(wxT("project"));
 
@@ -1956,6 +1859,14 @@ bool ProjectFileIO::AutoSave()
     }
 
     return false;
+}
+
+uint64_t ProjectFileIO::HistoryStateHash()
+{
+    XMLHashWriter hash;
+    hash.WriteFor<HistoryPushTest>();
+    WriteXML(hash);
+    return hash.GetHash();
 }
 
 bool ProjectFileIO::AutoSaveDelete(sqlite3* db /* = nullptr */)
@@ -1978,6 +1889,65 @@ bool ProjectFileIO::AutoSaveDelete(sqlite3* db /* = nullptr */)
     }
 
     mModified = false;
+
+    return true;
+}
+
+bool ProjectFileIO::ReadDoc(const char* table,
+                            std::vector<uint8_t>& dict,
+                            std::vector<uint8_t>& doc,
+                            const char* schema /* = "main" */)
+{
+    auto db = DB();
+    std::lock_guard<std::mutex> lock(CurrConn()->TransactionMutex());
+
+    char sql[256];
+    sqlite3_snprintf(
+        sizeof(sql), sql,
+        "SELECT dict, doc FROM %s.%s WHERE id = 1;",
+        schema, table);
+
+    sqlite3_stmt* stmt = nullptr;
+    auto cleanup = finally([&]
+    {
+        if (stmt) {
+            sqlite3_finalize(stmt);
+        }
+    });
+
+    int rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);
+    if (rc != SQLITE_OK) {
+        ADD_EXCEPTION_CONTEXT("sqlite3.query", sql);
+        ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
+        ADD_EXCEPTION_CONTEXT("sqlite3.context", "ProjectFileIO::ReadDoc::prepare");
+
+        SetDBError(
+            //: %1 is the SQL command that could not be prepared
+            TranslatableString("project-file-io", "Unable to prepare project file command:\n\n%1").arg(sql)
+            );
+        return false;
+    }
+
+    rc = sqlite3_step(stmt);
+    if (rc != SQLITE_ROW) {
+        ADD_EXCEPTION_CONTEXT("sqlite3.query", sql);
+        ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
+        ADD_EXCEPTION_CONTEXT("sqlite3.context", "ProjectFileIO::ReadDoc::step");
+
+        SetDBError(
+            //: %1 is the SQL command that failed
+            TranslatableString("project-file-io", "Failed to read the project file.\nThe following command failed:\n\n%1").Format(sql));
+        return false;
+    }
+
+    const auto readBlob = [stmt](int column, std::vector<uint8_t>& out) {
+        const auto* bytes = static_cast<const uint8_t*>(sqlite3_column_blob(stmt, column));
+        const int size = sqlite3_column_bytes(stmt, column);
+        out.assign(bytes, bytes + std::max(size, 0));
+    };
+
+    readBlob(0, dict);
+    readBlob(1, doc);
 
     return true;
 }
@@ -2348,7 +2318,8 @@ bool ProjectFileIO::SaveProject(
                 BasicUI::CallAfter([this]{
                     ShowError({},
                               TranslatableString("project-file-io", "Warning"),
-                              TranslatableString("project-file-io", "The project’s database failed to reopen, possibly because of limited space on the storage device."),
+                              TranslatableString("project-file-io",
+                                                 "The project’s database failed to reopen, possibly because of limited space on the storage device."),
                               "Error:_Disk_full_or_not_writable"
                               );
                     Publish(ProjectFileIOMessage::ReconnectionFailure);
@@ -2405,7 +2376,8 @@ bool ProjectFileIO::SaveProject(
             // Provides a progress dialog with indeterminate mode
             using namespace BasicUI;
             auto pd = MakeGenericProgress({},
-                                          TranslatableString("project-file-io", "Syncing"), TranslatableString("project-file-io", "This may take several seconds"));
+                                          TranslatableString("project-file-io", "Syncing"),
+                                          TranslatableString("project-file-io", "This may take several seconds"));
             wxASSERT(pd);
 
             // Wait for the checkpoints to end
@@ -2422,7 +2394,9 @@ bool ProjectFileIO::SaveProject(
                 ShowError({},
                           TranslatableString("project-file-io", "Error Saving Project"),
                           //: %1 is the underlying error message
-                          TranslatableString("project-file-io", "The project failed to open, possibly due to limited space\non the storage device.\n\n%1").arg(GetLastError()),
+                          TranslatableString("project-file-io",
+                                             "The project failed to open, possibly due to limited space\non the storage device.\n\n%1").arg(
+                              GetLastError()),
                           "Error:_Disk_full_or_not_writable");
 
                 newConn = nullptr;
@@ -2442,7 +2416,9 @@ bool ProjectFileIO::SaveProject(
             ShowError({},
                       TranslatableString("project-file-io", "Error Saving Project"),
                       //: %1 is the underlying error message
-                      TranslatableString("project-file-io", "Unable to remove autosave information, possibly due to limited space\non the storage device.\n\n%1").arg(GetLastError()),
+                      TranslatableString("project-file-io",
+                                         "Unable to remove autosave information, possibly due to limited space\non the storage device.\n\n%1").arg(
+                          GetLastError()),
                       "Error:_Disk_full_or_not_writable");
 
             newConn = nullptr;
@@ -2558,6 +2534,19 @@ bool ProjectFileIO::IsRecovered() const
     return mRecovered;
 }
 
+bool ProjectFileIO::HasDocument()
+{
+    int64_t count = 0;
+    return (GetValue("SELECT COUNT(1) FROM main.autosave WHERE id = 1;", count, true) && count > 0)
+           || (GetValue("SELECT COUNT(1) FROM main.project;", count, true) && count > 0);
+}
+
+bool ProjectFileIO::HasSampleBlocks()
+{
+    int64_t exists = 0;
+    return GetValue("SELECT EXISTS(SELECT 1 FROM main.sampleblocks);", exists, true) && exists != 0;
+}
+
 void ProjectFileIO::MarkTemporary()
 {
     mTemporary = true;
@@ -2647,32 +2636,8 @@ void ProjectFileIO::SetBypass()
         return;
     }
 
-    // Determine if we can bypass sample block deletes during shutdown.
-    //
-    // IMPORTANT:
-    // If the project was compacted, then we MUST bypass further
-    // deletions since the new file doesn't have the blocks that the
-    // Sequences expect to be there.
-
+    // Unused blocks stay in the file until a compaction drops them
     currConn->SetBypass(true);
-
-    // Only permanent project files need cleaning at shutdown
-    if (!IsTemporary() && !WasCompacted()) {
-        // If we still have unused blocks, then we must not bypass deletions
-        // during shutdown.  Otherwise, we would have orphaned blocks the next time
-        // the project is opened.
-        //
-        // An example of when dead blocks will exist is when a user opens a permanent
-        // project, adds a track (with samples) to it, and chooses not to save the
-        // changes.
-        // Delete them by the stored doc, so its blocks stay even when no track holds them; else one by one.
-        BlockIDs savedBlockids;
-        if (HadUnused() && !(ReadSavedDocBlockIDs(savedBlockids) && DeleteBlocks(savedBlockids, true))) {
-            currConn->SetBypass(false);
-        }
-    }
-
-    return;
 }
 
 int64_t ProjectFileIO::GetBlockUsage(SampleBlockID blockid)
@@ -2809,6 +2774,11 @@ InvisibleTemporaryProject::~InvisibleTemporaryProject()
         BasicUI::Yield();
     } catch (...) {}
 }
+
+static UndoManager::StateHash::Scope stateHashScope {
+    [](AudacityProject& project) -> std::optional<uint64_t> {
+        return ProjectFileIO::Get(project).HistoryStateHash();
+    } };
 
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {

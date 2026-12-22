@@ -3,6 +3,7 @@
 #include "au3-xml/XMLAttributeValueView.h"
 #include "au3-xml/XMLWriter.h"
 #include "au3-preferences/Prefs.h"
+#include "au3-project-history/HistoryPushTest.h"
 #include "au3-project-history/UndoManager.h"
 
 using namespace au::au3;
@@ -66,6 +67,9 @@ void ViewInfo::setHPos(double pos)
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
     [](const AudacityProject& project, XMLWriter& xmlFile){
+        if (xmlFile.WritesFor<HistoryPushTest>()) {
+            return;
+        }
         auto& viewInfo = ViewInfo::Get(project);
         xmlFile.WriteAttr(wxT("viewstate_zoom"), viewInfo.zoom());
         xmlFile.WriteAttr(wxT("viewstate_vpos"), viewInfo.vPos());

@@ -23,6 +23,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/common/generatoreffectmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/common/generatoreffectmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/common/measureunits.h
+    ${CMAKE_CURRENT_LIST_DIR}/common/settingaccess.h
+    ${CMAKE_CURRENT_LIST_DIR}/common/settingspecmodel.h
 
     ${CMAKE_CURRENT_LIST_DIR}/common/valuewarper/valuewarper.cpp
     ${CMAKE_CURRENT_LIST_DIR}/common/valuewarper/valuewarper.h
@@ -55,14 +57,14 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressoreffect.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorviewmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/compressor/compressorsettingspecs.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limiterviewmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitereffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitereffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/dynamics/limiter/limitersettingspecs.h
     ${CMAKE_CURRENT_LIST_DIR}/dynamics/dynamicseffectsmacros.h
 
     ${CMAKE_CURRENT_LIST_DIR}/normalize/normalizeeffect.cpp
@@ -103,13 +105,42 @@ set(MODULE_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbeffect.h
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbviewmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/reverb/reverbsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleeffect.h
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/basstreble/basstrebleviewmodel.h
+
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echoeffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echoeffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/echo/echosettingspecs.h
+
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasereffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/phaser/phasersettingspecs.h
+
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwaheffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/wahwah/wahwahsettingspecs.h
+
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressoreffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressoreffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorsettingspecs.h
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorviewmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/legacycompressor/legacycompressorviewmodel.h
+
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortioneffect.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortioneffect.h
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionsettingspecs.h
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionviewmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/distortion/distortionviewmodel.h
 
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.cpp
     ${CMAKE_CURRENT_LIST_DIR}/paulstretch/paulstretcheffect.h
@@ -131,8 +162,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretcheffect.h
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchviewmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchviewmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingspecs.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/slidingstretch/slidingstretchsettingspecs.h
 
     ${CMAKE_CURRENT_LIST_DIR}/noisegen/noisegenerator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/noisegen/noisegenerator.h
@@ -212,3 +243,7 @@ set(MODULE_LINK_PUBLIC au3-effects au3-builtin-effects)
 set(MODULE_USE_UNITY OFF)
 
 setup_module()
+
+if (AU_BUILD_EFFECTS_TESTS)
+    add_subdirectory(tests)
+endif()

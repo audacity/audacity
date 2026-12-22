@@ -68,11 +68,11 @@ double ComputeWarpFactor(const Envelope& env, double t0, double t1)
 size_t MixerSource::MixVariableRates(
     unsigned nChannels, const size_t maxOut, float* floatBuffers[])
 {
-    const auto&[mT0, mT1, mSpeed, _] = *mTimesAndSpeed;
+    const auto&[mT0, mT1, _] = *mTimes;
     const bool backwards = (mT1 < mT0);
 
     const double sequenceRate = mpSeq->GetRate();
-    const double initialWarp = mRate / mSpeed / sequenceRate;
+    const double initialWarp = mRate / sequenceRate;
     const double tstep = 1.0 / sequenceRate;
     const auto sampleSize = SAMPLE_SIZE(floatSample);
     // Find the last sample
@@ -222,7 +222,7 @@ size_t MixerSource::MixVariableRates(
 size_t MixerSource::MixSameRate(unsigned nChannels, const size_t maxOut,
                                 float* floatBuffers[])
 {
-    const auto&[mT0, mT1, _, __] = *mTimesAndSpeed;
+    const auto&[mT0, mT1, _] = *mTimes;
     const bool backwards = (mT1 < mT0);
     const auto sequenceRate = mpSeq->GetRate();
     const double tEnd = [mpSeq = mpSeq, mT1 = mT1, backwards]{
@@ -294,13 +294,13 @@ void MixerSource::ZeroFill(
 MixerSource::MixerSource(
     const std::shared_ptr<const WideSampleSequence>& seq, size_t bufferSize,
     double rate, const MixerOptions::Warp& options, bool highQuality,
-    bool mayThrow, std::shared_ptr<TimesAndSpeed> pTimesAndSpeed)
+    bool mayThrow, std::shared_ptr<Times> pTimes)
     : mpSeq{seq}
     , mnChannels{mpSeq->NChannels()}
     , mRate{rate}
     , mEnvelope{options.envelope}
     , mMayThrow{mayThrow}
-    , mTimesAndSpeed{move(pTimesAndSpeed)}
+    , mTimes{move(pTimes)}
     , mSampleQueue{initVector<float>(mnChannels, sQueueMaxLen)}
     , mQueueStart{0}
     , mQueueLen{0}
@@ -308,8 +308,8 @@ MixerSource::MixerSource(
     , mResample(mnChannels)
     , mEnvValues(std::max(sQueueMaxLen, bufferSize))
 {
-    assert(mTimesAndSpeed);
-    auto t0 = mTimesAndSpeed->mT0;
+    assert(mTimes);
+    auto t0 = mTimes->mT0;
     mSamplePos = GetSequence().TimeToLongSamples(t0);
     MakeResamplers();
 }
@@ -340,7 +340,7 @@ std::optional<size_t> MixerSource::Acquire(Buffers& data, size_t bound)
     assert(bound <= data.BlockSize());
     assert(data.BlockSize() <= data.Remaining());
 
-    auto&[mT0, mT1, _, mTime] = *mTimesAndSpeed;
+    auto&[mT0, mT1, mTime] = *mTimes;
     bool hasEndTime = mT1 < std::numeric_limits<decltype(mT1)>::max();
 
     const sampleCount requested = sampleCount { bound };

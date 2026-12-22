@@ -48,6 +48,26 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        APP_MINIMIZE_WINDOW_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Minimize window"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Minimize the window"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        APP_ZOOM_WINDOW_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Zoom window"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Make the window fill the screen, or restore its size"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         APP_ABOUT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&About Audacity…"),
@@ -91,8 +111,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         APP_PREFERENCES_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "&Preferences"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Preferences…"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Open preferences"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -194,7 +214,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Show/hide macro manager"),
         InputSchema(),
-        Decoration(rcommand::Checkable::Yes)
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         APP_TOGGLE_STATUSBAR_COMMAND,

@@ -24,6 +24,8 @@
 
 #include <Cocoa/Cocoa.h>
 
+#include <QRegularExpression>
+
 @interface AUMenuAutoFillFilter : NSObject <NSMenuDelegate>
 @property (nonatomic, assign) id<NSMenuDelegate> chainedDelegate;
 - (void)stripAutoFillFrom:(NSMenu*)menu;
@@ -89,8 +91,70 @@ static NSMutableArray* s_filters = nil;
 
 using namespace au::appshell;
 
-void MacOSAppMenuModelHook::onAppMenuInited()
+//! NOTE As Qt shows it: without the mnemonic, also when it is appended in parentheses
+static NSString* nativeMenuTitle(const QString& title)
 {
+    static const QRegularExpression appendedMnemonic(QStringLiteral("\\s*\\(&[^&)]\\)"));
+
+    QString result = title;
+    result.remove(appendedMnemonic);
+    result.remove(QLatin1Char('&'));
+    return result.toNSString();
+}
+
+static NSString* s_windowMenuTitle = nil;
+
+//! NOTE Each main window has its own menu bar, and only the Window menu of the one shown has the items of the system
+static void registerWindowMenu()
+{
+    if (!s_windowMenuTitle) {
+        return;
+    }
+    for (NSMenuItem* topItem in [NSApp mainMenu].itemArray) {
+        NSMenu* sub = topItem.submenu;
+        if (!sub || ![topItem.title isEqualToString:s_windowMenuTitle]) {
+            continue;
+        }
+        if (NSApp.windowsMenu != sub) {
+            NSApp.windowsMenu = sub;
+        }
+        return;
+    }
+}
+
+//! NOTE Qt shows the menu bar of a window in reaction to the same notification
+static void registerWindowMenuLater()
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        registerWindowMenu();
+    });
+}
+
+static void followShownMenuBar()
+{
+    static bool following = false;
+    if (following) {
+        return;
+    }
+    following = true;
+
+    void (^ onWindowShown)(NSNotification*) = ^(NSNotification*) {
+        registerWindowMenuLater();
+    };
+    NSNotificationCenter* center = [NSNotificationCenter defaultCenter];
+    for (NSNotificationName name in @[NSWindowDidBecomeMainNotification, NSWindowDidBecomeKeyNotification]) {
+        [center addObserverForName:name object:nil queue:[NSOperationQueue mainQueue] usingBlock:onWindowShown];
+    }
+}
+
+void MacOSAppMenuModelHook::onAppMenuInited(const QString& windowMenuTitle)
+{
+    if (!windowMenuTitle.isEmpty()) {
+        [s_windowMenuTitle release];
+        s_windowMenuTitle = [nativeMenuTitle(windowMenuTitle) copy];
+        followShownMenuBar();
+    }
+
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"NSDisabledDictationMenuItem"];
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"NSDisabledCharacterPaletteMenuItem"];
 
@@ -104,7 +168,14 @@ void MacOSAppMenuModelHook::onAppMenuInited()
         }
         for (NSMenuItem* topItem in [NSApp mainMenu].itemArray) {
             NSMenu* sub = topItem.submenu;
-            if (!sub || [sub.delegate isKindOfClass:[AUMenuAutoFillFilter class]]) {
+            if (!sub) {
+                continue;
+            }
+            //! NOTE The system adds its own items to the Window menu, with submenus the filter would strip
+            if (s_windowMenuTitle && [topItem.title isEqualToString:s_windowMenuTitle]) {
+                continue;
+            }
+            if ([sub.delegate isKindOfClass:[AUMenuAutoFillFilter class]]) {
                 continue;
             }
             AUMenuAutoFillFilter* f = [[AUMenuAutoFillFilter alloc] init];
@@ -113,5 +184,6 @@ void MacOSAppMenuModelHook::onAppMenuInited()
             [s_filters addObject:f];
             [f release];
         }
+        registerWindowMenu();
     });
 }

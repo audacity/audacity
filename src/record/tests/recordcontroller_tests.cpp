@@ -12,6 +12,8 @@
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "interactive/tests/mocks/interactivemock.h"
 #include "trackedit/tests/mocks/tracksinteractionmock.h"
+#include "trackedit/tests/mocks/trackeditinteractionmock.h"
+#include "trackedit/tests/mocks/trackeditprojectmock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 
@@ -40,6 +42,8 @@ public:
         m_configuration = std::make_shared<NiceMock<RecordConfigurationMock> >();
         m_tracksInteraction = std::make_shared<NiceMock<trackedit::TracksInteractionMock> >();
         m_trackNavigationController = std::make_shared<NiceMock<trackedit::TrackNavigationControllerMock> >();
+        m_trackeditInteraction = std::make_shared<NiceMock<trackedit::TrackeditInteractionMock> >();
+        m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
 
         m_controller->globalContext.set(m_globalContext);
@@ -50,6 +54,7 @@ public:
         m_controller->configuration.set(m_configuration);
         m_controller->tracksInteraction.set(m_tracksInteraction);
         m_controller->trackNavigationController.set(m_trackNavigationController);
+        m_controller->trackeditInteraction.set(m_trackeditInteraction);
         m_controller->audioDriverController.set(m_audioDriverController);
 
         audio::AudioConfiguration audioConfiguration;
@@ -59,6 +64,14 @@ public:
 
         ON_CALL(*m_globalContext, playbackState())
         .WillByDefault(Return(m_playbackState));
+        ON_CALL(*m_globalContext, currentTrackeditProject())
+        .WillByDefault(Return(m_trackeditProject));
+        ON_CALL(*m_interactive, error(_, _, _, _, _, _))
+        .WillByDefault([](auto&&...) {
+            return muse::async::make_promise<muse::IInteractive::Result>(
+                [](const auto& resolve) { return resolve(muse::IInteractive::Result {}); },
+                muse::async::PromiseType::AsyncByBody);
+        });
 
         ON_CALL(*m_record, start())
         .WillByDefault(Return(muse::make_ok()));
@@ -104,6 +117,8 @@ public:
     std::shared_ptr<RecordConfigurationMock> m_configuration;
     std::shared_ptr<trackedit::TracksInteractionMock> m_tracksInteraction;
     std::shared_ptr<trackedit::TrackNavigationControllerMock> m_trackNavigationController;
+    std::shared_ptr<trackedit::TrackeditInteractionMock> m_trackeditInteraction;
+    std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
 };
 
@@ -121,6 +136,23 @@ TEST_F(RecordControllerTests, LeadInRecordingStartsFromPlayheadNotSelectionStart
 
     //! [THEN] The recording start position is the current playhead position
     EXPECT_DOUBLE_EQ(m_controller->leadInRecordingStartTime().to_double(), 8.0);
+}
+
+TEST_F(RecordControllerTests, LeadInRecordingIndicatorShowsTheTracksRecordedInto)
+{
+    //! [GIVEN] A label track is selected, so the recording goes into another track
+    const trackedit::TrackId labelTrackId = 1;
+    const trackedit::TrackId recordedTrackId = 2;
+    ON_CALL(*m_selectionController, selectedTracks())
+    .WillByDefault(Return(trackedit::TrackIdList { labelTrackId }));
+    ON_CALL(*m_record, recordingTrackIds())
+    .WillByDefault(Return(std::vector<trackedit::TrackId> { recordedTrackId }));
+
+    //! [WHEN] Lead-in recording is initiated
+    leadInRecording();
+
+    //! [THEN] The indicator is shown on the track being recorded into
+    EXPECT_EQ(m_controller->leadInRecordingTrackIds(), std::vector<trackedit::TrackId> { recordedTrackId });
 }
 
 TEST_F(RecordControllerTests, LeadInRecordingFromPausedPlaybackStopsPlaybackFirst)
@@ -262,5 +294,47 @@ TEST_F(RecordControllerTests, SecondChoiceDoesTheOppositeOfRecord)
 
     //! [WHEN] The second choice (Shift+R or Shift+click) is triggered
     toggleRecordSecondChoice();
+}
+
+TEST_F(RecordControllerTests, RecordOnANewTrackThatFailsToStartRemovesTheTrack)
+{
+    //! [GIVEN] "Record on a new track" is on
+    ON_CALL(*m_configuration, recordOnNewTrack())
+    .WillByDefault(Return(true));
+    const trackedit::TrackId newTrack = 1;
+    ON_CALL(*m_tracksInteraction, addWaveTrack(_))
+    .WillByDefault(Return(newTrack));
+    ON_CALL(*m_trackeditProject, track(newTrack))
+    .WillByDefault(Return(trackedit::Track {}));
+
+    //! [THEN] The track is removed
+    EXPECT_CALL(*m_trackeditInteraction, deleteTracks(trackedit::TrackIdList { newTrack }))
+    .Times(1);
+
+    //! [WHEN] Recording fails to start
+    ON_CALL(*m_record, start())
+    .WillByDefault(Return(muse::make_ret(muse::Ret::Code::UnknownError)));
+    toggleRecord();
+}
+
+TEST_F(RecordControllerTests, RecordOnANewTrackThatFailsToStartLeavesAloneATrackTheRecordingRemoved)
+{
+    //! [GIVEN] "Record on a new track" is on
+    ON_CALL(*m_configuration, recordOnNewTrack())
+    .WillByDefault(Return(true));
+    const trackedit::TrackId newTrack = 1;
+    ON_CALL(*m_tracksInteraction, addWaveTrack(_))
+    .WillByDefault(Return(newTrack));
+
+    //! [THEN] The track isn't removed again
+    EXPECT_CALL(*m_trackeditInteraction, deleteTracks(_))
+    .Times(0);
+
+    //! [WHEN] Recording fails to start, and the recording removed the track
+    ON_CALL(*m_trackeditProject, track(newTrack))
+    .WillByDefault(Return(std::nullopt));
+    ON_CALL(*m_record, start())
+    .WillByDefault(Return(muse::make_ret(muse::Ret::Code::UnknownError)));
+    toggleRecord();
 }
 }

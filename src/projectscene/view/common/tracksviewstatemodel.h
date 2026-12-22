@@ -43,6 +43,7 @@ public:
     bool keyboardMoveActive() const;
 
     Q_INVOKABLE void changeTracksVerticalOffset(int deltaY);
+    Q_INVOKABLE void setTracksViewportHeight(int height);
     Q_INVOKABLE void setMouseY(double y);
 
     Q_INVOKABLE void ensureVerticallyVisible(int viewContentY, int viewHeight, int itemY, int itemHeight);
@@ -56,6 +57,8 @@ public:
 
     Q_INVOKABLE int trackHeight(trackedit::TrackId trackId) const;
     Q_INVOKABLE int trackVerticalPosition(trackedit::TrackId trackId) const;
+    Q_INVOKABLE int tracksHeightAbove(int trackIndex) const;
+    Q_INVOKABLE int trackIndexAtHeight(int height) const;
 
 signals:
     void tracksVerticalOffsetChanged();

@@ -154,7 +154,17 @@ Ret RecordController::startWithNewTrack()
 
     Ret ret = record()->start();
     if (!ret) {
-        trackeditInteraction()->deleteTracks(newTracks);
+        // The recording removes them itself if it failed after taking them on
+        const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        trackedit::TrackIdList remainingTracks;
+        for (const trackedit::TrackId& trackId : newTracks) {
+            if (prj && prj->track(trackId)) {
+                remainingTracks.push_back(trackId);
+            }
+        }
+        if (!remainingTracks.empty()) {
+            trackeditInteraction()->deleteTracks(remainingTracks);
+        }
         interactive()->error(muse::trc("record", "Recording error"), ret.text());
         return ret;
     }
@@ -223,18 +233,17 @@ Ret RecordController::leadInRecording()
 
     stopPlaybackIfPaused();
 
-    // Store the recording start position and selected tracks before starting;
+    // Store the recording start position before starting;
     // recording always starts from the current playhead position
     m_leadInRecordingStartTime = globalContext()->playbackState()->playbackPosition();
-    m_leadInRecordingTrackIds = selectionController()->selectedTracks();
 
     Ret ret = record()->leadInRecording();
     if (!ret) {
-        m_leadInRecordingTrackIds.clear();
         interactive()->error(muse::trc("record", "Lead-in Recording error"), ret.text());
         return ret;
     }
 
+    m_leadInRecordingTrackIds = record()->recordingTrackIds();
     setCurrentRecordStatus(RecordStatus::LeadIn);
     return make_ok();
 }

@@ -3,6 +3,7 @@
 */
 #pragma once
 
+#include <map>
 #include <optional>
 #include <string>
 #include <utility>
@@ -10,6 +11,8 @@
 #include <vector>
 
 #include "framework/global/types/datetime.h"
+#include "framework/global/types/translatablestring.h"
+#include "framework/global/types/val.h"
 #include "framework/rcommand/commandtypes.h"
 
 namespace au::macromanager {
@@ -27,7 +30,7 @@ private:
     std::string m_value;
 };
 
-struct MacroStep {
+struct CommandStep {
     muse::rcommand::Command command;
     muse::rcommand::Params params;
 };
@@ -36,7 +39,12 @@ struct MacroReference {
     std::string name;
 };
 
-using MacroItem = std::variant<MacroStep, MacroReference>;
+struct CustomStep {
+    std::string handlerId;
+    muse::Val data;
+};
+
+using MacroStep = std::variant<CommandStep, MacroReference, CustomStep>;
 
 struct MacroMetadata {
     muse::DateTime created;
@@ -46,9 +54,39 @@ struct MacroMetadata {
 
 struct Macro {
     std::string name;
-    std::vector<MacroItem> steps;
+    std::vector<MacroStep> steps;
     std::optional<MacroMetadata> metadata = std::nullopt;
 };
 
 using MacroList = std::vector<Macro>;
+
+struct TimeWidget {};
+
+struct FileWidget {};
+
+struct Choice {
+    muse::Val value;
+    muse::TranslatableString label;
+};
+
+struct ChoiceWidget {
+    std::vector<Choice> choices;
+};
+
+using ArgWidget = std::variant<TimeWidget, FileWidget, ChoiceWidget>;
+
+enum class ArgWidth {
+    Full,
+    Half
+};
+
+struct ArgUi {
+    std::optional<ArgWidget> widget;
+    ArgWidth width = ArgWidth::Full;
+    std::optional<int> decimals;
+};
+
+struct CommandUi {
+    std::map<std::string, ArgUi> args;
+};
 }

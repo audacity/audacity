@@ -26,6 +26,8 @@
 #include "trackedit/internal/itracknavigationcontroller.h"
 #include "trackedit/iselectioncontroller.h"
 
+#include "../playbackcommands.h"
+
 namespace au::playback {
 class PlaybackController : public IPlaybackController, public audio::IAudioStreamSuspender, public muse::rcommand::Commandable,
     public muse::async::Asyncable, public muse::Contextable
@@ -130,10 +132,12 @@ private:
     void doPlay();
     muse::Ret stopAction();
     muse::Ret playTracksAction(const muse::rcommand::Params& params);
+    muse::Ret playFromStartAction();
     muse::Ret rewindToStartAction();
     muse::Ret rewindToEndAction();
     muse::Ret onSeekAction(const muse::rcommand::Params& params);
     void doSeek(const muse::secs_t secs, bool applyIfPlaying);
+    void seekWhilePlayingSelection(const muse::secs_t secs);
     muse::Ret onChangePlaybackRegionAction(const muse::rcommand::Params& params);
     void doChangePlaybackRegion(const PlaybackRegion& region);
     muse::Ret pauseAction();
@@ -149,11 +153,20 @@ private:
     muse::Ret unmuteAllTracks();
     muse::Ret muteSelectedTracks();
     muse::Ret unmuteSelectedTracks();
+    muse::Ret soloSelectedTracks();
+    muse::Ret unsoloSelectedTracks();
+    muse::Ret setSelectedTracksVolume(const SetSelectedTracksVolumeCommand& command);
+    muse::Ret setSelectedTracksPan(const SetSelectedTracksPanCommand& command);
+    trackedit::TrackIdList tracksForInteraction() const;
+    trackedit::TrackIdList audioTracksForInteraction() const;
 
     muse::Ret setLoopRegionToSelection();
     muse::Ret setSelectionToLoop();
     muse::Ret setLoopRegionInOut();
     muse::Ret setSelectionFollowsLoopRegion();
+
+    muse::Ret stepPlaybackSpeed(bool faster);
+    muse::Ret toggleNormalPlaybackSpeed();
 
     void openPlaybackSetupDialog();
 
@@ -173,9 +186,11 @@ private:
     void updateSoloMuteStates();
     void updateAuxMuteStates();
 
-    bool isEqualToPlaybackPosition(muse::secs_t position) const;
-    bool isPlaybackPositionOnTheEndOfProject() const;
-    bool isPlaybackPositionAtOrAfterPlaybackRegionEnd() const;
+    bool isPlaybackPositionAtOrAfter(muse::secs_t time) const;
+    bool isPlaybackPositionAfter(muse::secs_t time) const;
+    muse::secs_t playbackEndTime() const;
+    muse::secs_t playableEndTime() const;
+    bool hasReachedPlaybackEnd() const;
     bool isPlaybackStartPositionValid() const;
     bool isSeekPositionValid(const muse::secs_t& seekTime) const;
     muse::secs_t playbackPosition() const;
@@ -195,7 +210,15 @@ private:
     muse::async::Notification m_currentSequenceIdChanged;
     muse::secs_t m_lastPlaybackSeekTime = 0.0;
     bool m_pauseShouldStopPlayback = false;
-    bool m_isPlayingSelection = false;
+
+    //! The selection a "play selection" playback was started on: it bounds that playback until
+    //! it stops, wherever the playhead is seeked meanwhile, except past its end
+    struct PlayedSelection {
+        PlaybackRegion region;
+        bool seekedPastTheEnd = false;
+    };
+    std::optional<PlayedSelection> m_playedSelection;
+
     std::optional<muse::secs_t> m_pausedResumePos;
 
     muse::async::Channel<playback::TrackId> m_trackAdded;

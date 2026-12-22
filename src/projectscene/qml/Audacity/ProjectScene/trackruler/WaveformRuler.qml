@@ -130,7 +130,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
 
                     text: rulerModel.sampleToText(modelData.value)
-                    color: ui.theme.extra["waveform_ruler_label_color"]
+                    color: ui.theme.extra["waveform_ruler_label_color"] ?? ui.theme.fontPrimaryColor
                     font.pixelSize: 11
 
                     font.bold: modelData.bold

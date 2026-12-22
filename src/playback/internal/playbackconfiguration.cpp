@@ -2,6 +2,9 @@
 * Audacity: A Digital Audio Editor
 */
 
+#include <algorithm>
+
+#include "framework/global/realfn.h"
 #include "framework/global/settings.h"
 
 #include "playbackconfiguration.h"
@@ -22,6 +25,9 @@ static const muse::Settings::Key DITHERING("au3wrap", "Quality/DitherAlgorithmCh
 static const muse::Settings::Key SEEK_SHORT_PERIOD(moduleName, "playback/seekShortPeriod");
 static const muse::Settings::Key SEEK_LONG_PERIOD(moduleName, "playback/seekLongPeriod");
 static const muse::Settings::Key SELECTION_FOLLOWS_LOOP_REGION(moduleName, "playback/selectionFollowsLoopRegion");
+static const muse::Settings::Key PLAYBACK_SPEED(moduleName, "playback/speed");
+static const muse::Settings::Key LAST_ALTERED_PLAYBACK_SPEED(moduleName, "playback/lastAlteredSpeed");
+static const muse::Settings::Key PRESERVE_PITCH_AT_SPEED(moduleName, "playback/preservePitchAtSpeed");
 
 // quality/dithering settings are stored as string in audacity.cfg
 // we need to convert these when reading/writing
@@ -168,6 +174,18 @@ void PlaybackConfiguration::init()
     muse::settings()->valueChanged(SELECTION_FOLLOWS_LOOP_REGION).onReceive(nullptr, [this](const muse::Val&) {
         m_selectionFollowsLoopRegionChanged.notify();
     });
+
+    muse::settings()->setDefaultValue(PLAYBACK_SPEED, muse::Val(NORMAL_PLAYBACK_SPEED));
+    muse::settings()->valueChanged(PLAYBACK_SPEED).onReceive(nullptr, [this](const muse::Val&) {
+        m_playbackSpeedChanged.notify();
+    });
+
+    muse::settings()->setDefaultValue(LAST_ALTERED_PLAYBACK_SPEED, muse::Val(NORMAL_PLAYBACK_SPEED));
+
+    muse::settings()->setDefaultValue(PRESERVE_PITCH_AT_SPEED, muse::Val(true));
+    muse::settings()->valueChanged(PRESERVE_PITCH_AT_SPEED).onReceive(nullptr, [this](const muse::Val&) {
+        m_preservePitchAtSpeedChanged.notify();
+    });
 }
 
 std::vector<au::playback::PlaybackQualityPrefs::PlaybackQuality> PlaybackConfiguration::playbackQualityList() const
@@ -269,4 +287,43 @@ void PlaybackConfiguration::setSelectionFollowsLoopRegion(bool follows)
 async::Notification PlaybackConfiguration::selectionFollowsLoopRegionChanged() const
 {
     return m_selectionFollowsLoopRegionChanged;
+}
+
+double PlaybackConfiguration::playbackSpeed() const
+{
+    return std::clamp(muse::settings()->value(PLAYBACK_SPEED).toDouble(), MIN_PLAYBACK_SPEED, MAX_PLAYBACK_SPEED);
+}
+
+void PlaybackConfiguration::setPlaybackSpeed(double speed)
+{
+    speed = std::clamp(speed, MIN_PLAYBACK_SPEED, MAX_PLAYBACK_SPEED);
+    if (!muse::is_equal(speed, NORMAL_PLAYBACK_SPEED)) {
+        muse::settings()->setSharedValue(LAST_ALTERED_PLAYBACK_SPEED, muse::Val(speed));
+    }
+    muse::settings()->setSharedValue(PLAYBACK_SPEED, muse::Val(speed));
+}
+
+async::Notification PlaybackConfiguration::playbackSpeedChanged() const
+{
+    return m_playbackSpeedChanged;
+}
+
+double PlaybackConfiguration::lastAlteredPlaybackSpeed() const
+{
+    return std::clamp(muse::settings()->value(LAST_ALTERED_PLAYBACK_SPEED).toDouble(), MIN_PLAYBACK_SPEED, MAX_PLAYBACK_SPEED);
+}
+
+bool PlaybackConfiguration::preservePitchAtSpeed() const
+{
+    return muse::settings()->value(PRESERVE_PITCH_AT_SPEED).toBool();
+}
+
+void PlaybackConfiguration::setPreservePitchAtSpeed(bool preserve)
+{
+    muse::settings()->setSharedValue(PRESERVE_PITCH_AT_SPEED, muse::Val(preserve));
+}
+
+async::Notification PlaybackConfiguration::preservePitchAtSpeedChanged() const
+{
+    return m_preservePitchAtSpeedChanged;
 }

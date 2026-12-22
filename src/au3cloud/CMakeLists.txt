@@ -48,6 +48,8 @@ set(MODULE_SRC
 
 if (OS_IS_WIN)
     list(APPEND MODULE_SRC ${CMAKE_CURRENT_LIST_DIR}/internal/platform/win/customschemeregistrar.cpp)
+elseif (OS_IS_LIN)
+    list(APPEND MODULE_SRC ${CMAKE_CURRENT_LIST_DIR}/internal/platform/linux/customschemeregistrar.cpp)
 else()
     list(APPEND MODULE_SRC ${CMAKE_CURRENT_LIST_DIR}/internal/customschemeregistrar.cpp)
 endif()
@@ -69,3 +71,7 @@ set(MODULE_LINK
 )
 
 setup_module()
+
+if (AU_BUILD_AU3CLOUD_TESTS)
+    add_subdirectory(tests)
+endif()

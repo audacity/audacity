@@ -158,6 +158,7 @@ add_to_link_if_exists(macromanager)
 add_to_link_if_exists(playback)
 add_to_link_if_exists(preferences)
 add_to_link_if_exists(project)
+add_to_link_if_exists(projectrecovery)
 add_to_link_if_exists(projectscene)
 add_to_link_if_exists(record)
 add_to_link_if_exists(spectrogram)
@@ -278,6 +279,15 @@ if (OS_IS_MAC)
         SKIP_UNITY_BUILD_INCLUSION ON
         SKIP_PRECOMPILE_HEADERS ON
     )
+
+    if (TARGET museupdater)
+        set_property(TARGET audacity APPEND PROPERTY LINK_DEPENDS "$<TARGET_FILE:museupdater>")
+        add_custom_command(TARGET audacity POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:museupdater>" "$<TARGET_FILE_DIR:audacity>/museupdater"
+            COMMAND codesign --force --sign - "$<TARGET_FILE_DIR:audacity>/museupdater"
+            VERBATIM
+        )
+    endif()
 
     add_custom_command(TARGET audacity POST_BUILD
         COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:audacity>"

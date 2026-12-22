@@ -39,6 +39,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectscenecommandsregister.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectscenecommandsstate.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/projectscenecommandsstate.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/trackheightcontroller.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/trackheightcontroller.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/tapholdshortcut.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/tapholdshortcut.h
@@ -75,6 +77,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/labeltrackitem.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/trackcontextmenumodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/trackcontextmenumodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/trackspanelcontextmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/trackspanelcontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistitemmenumodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistitemmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistmodel.cpp
@@ -114,9 +118,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/audiosetupcontextmenumodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/audiosetupcontextmenumodel.h
 
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/isamplespainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/samplespainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/samplespainter.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/samplespainterutils.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/samplespainterutils.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/clipfadecurveitem.h
@@ -124,11 +125,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/iminmaxrmspainter.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/minmaxrmspainter.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/minmaxrmspainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/iconnectingdotspainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/connectingdotspainter.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/connectingdotspainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/iau3wavepainter.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/sampledata.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/WaveformSettings.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/WaveformSettings.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/au3/WaveformPainter.cpp
@@ -161,15 +157,24 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/labelcontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/viewtrackslistmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/viewtrackslistmodel.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavepainterproxy.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavepainterproxy.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/waveview.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/waveview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/trackclipsview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/trackclipsview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/waveviewnotifier.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/waveviewnotifier.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavescenegraph.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavescenegraph.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/iwavepainter.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavecolumn.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/wavedisplaybounds.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/selectionviewcontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/selectionviewcontroller.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/pitchandspeedchangemodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/pitchandspeedchangemodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/clipfadeseditmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/clipfadeseditmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/fadetypeconversion.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/selectioncontextmenumodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/selectioncontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/canvascontextmenumodel.cpp

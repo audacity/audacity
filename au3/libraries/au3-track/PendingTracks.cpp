@@ -52,7 +52,30 @@ PendingTracks::~PendingTracks() = default;
 
 void PendingTracks::RegisterPendingNewTracks(TrackList& list)
 {
-    mTracks.Append(std::move(list), false);
+    std::vector<Track*> added { list.begin(), list.end() };
+    mTracks.Append(std::move(list));
+    for (const auto pTrack : added) {
+        RegisterAddedForRecording(*pTrack);
+    }
+}
+
+void PendingTracks::RegisterAddedForRecording(const Track& track)
+{
+    if (!IsAddedForRecording(track)) {
+        mAddedForRecording.push_back(track.GetId());
+    }
+}
+
+void PendingTracks::RegisterRecordedInto(const Track& track)
+{
+    if (!IsRecordedInto(track)) {
+        mRecordedInto.push_back(track.GetId());
+    }
+}
+
+bool PendingTracks::IsRecordedInto(const Track& track) const
+{
+    return std::find(mRecordedInto.begin(), mRecordedInto.end(), track.GetId()) != mRecordedInto.end();
 }
 
 Track* PendingTracks::FindPendingTrack(const Track& track) const
@@ -64,6 +87,12 @@ Track* PendingTracks::FindPendingTrack(const Track& track) const
 
     auto it = std::find_if(mPendingUpdates->begin(), mPendingUpdates->end(), pred);
     return it != mPendingUpdates->end() ? *it : nullptr;
+}
+
+bool PendingTracks::IsAddedForRecording(const Track& track) const
+{
+    return std::find(mAddedForRecording.begin(), mAddedForRecording.end(), track.GetId())
+           != mAddedForRecording.end();
 }
 
 std::pair<Track*, Channel*>
@@ -207,35 +236,17 @@ void PendingTracks::UpdatePendingTracks()
 }
 
 /*! @excsafety{No-fail} */
-void PendingTracks::ClearPendingTracks(
-    std::vector<std::shared_ptr<Track> >* pAdded)
+void PendingTracks::ClearPendingTracks()
 {
     mUpdaters.clear();
     mPendingUpdates->Clear();
+    mRecordedInto.clear();
 
-    if (pAdded) {
-        pAdded->clear();
-    }
-
-    auto [it, end] = mTracks.Any();
-    while (it != end) {
-        const auto pTrack = *it;
-        ++it;
-        if (pTrack->GetId() == TrackId{}) {
-            if (pAdded) {
-                pAdded->emplace_back(mTracks.Remove(*pTrack));
-            }
-        } else {
-            if (pAdded) {
-                pAdded->push_back(nullptr);
-            }
-        }
-    }
-
-    if (pAdded) {
-        // Remove trailing nulls
-        while (!pAdded->empty() && !pAdded->back()) {
-            pAdded->pop_back();
+    const auto added = std::move(mAddedForRecording);
+    mAddedForRecording.clear();
+    for (const auto& id : added) {
+        if (const auto pTrack = mTracks.FindById(id)) {
+            mTracks.Remove(*pTrack);
         }
     }
 }
@@ -243,18 +254,19 @@ void PendingTracks::ClearPendingTracks(
 /*! @excsafety{Strong} */
 bool PendingTracks::ApplyPendingTracks()
 {
-    std::vector<std::shared_ptr<Track> > additions;
+    bool result = !mAddedForRecording.empty() || !mRecordedInto.empty();
     auto updated = TrackList::Temporary(mTracks.GetOwner());
     {
         // Always clear, even if one of the update functions throws
-        Finally Do{ [&]{ ClearPendingTracks(&additions); } };
+        Finally Do{ [&]{
+                mAddedForRecording.clear();
+                ClearPendingTracks();
+            } };
         UpdatePendingTracks();
         // Clear updaters before any more track list events are processed
         mUpdaters.clear();
         updated.swap(mPendingUpdates);
     }
-
-    bool result = false;
 
     // Remaining steps must be No-fail-guarantee so that this function
     // gives Strong-guarantee
@@ -288,31 +300,10 @@ bool PendingTracks::ApplyPendingTracks()
         }
     }
 
-    // Put the pending added tracks back into the list, preserving their
-    // positions and assigning ids.
-    auto iter = mTracks.begin();
-    for (auto& pendingTrack : additions) {
-        auto next = iter;
-        ++next;
-        if (pendingTrack) {
-            // This emits appropriate track list events
-            mTracks.Insert(*iter, pendingTrack, true);
-        } else {
-            assert(iter != mTracks.end()); // Deduce that from ClearPendingTrack
-        }
-        iter = next;
-    }
-
     return result;
 }
 
 bool PendingTracks::HasPendingTracks() const
 {
-    if (!mPendingUpdates->empty()) {
-        return true;
-    }
-    const auto end = mTracks.end();
-    return end != std::find_if(mTracks.begin(), end, [](const Track* t){
-        return t->GetId() == TrackId {};
-    });
+    return !mPendingUpdates->empty() || !mAddedForRecording.empty() || !mRecordedInto.empty();
 }

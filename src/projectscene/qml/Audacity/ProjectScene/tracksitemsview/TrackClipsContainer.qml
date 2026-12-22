@@ -4,6 +4,7 @@ import Muse.Ui
 import Muse.UiComponents
 
 import Audacity.ProjectScene
+import Audacity.Playback
 import Audacity.Spectrogram
 
 TrackItemsContainer {
@@ -16,6 +17,8 @@ TrackItemsContainer {
     property bool rightTrimContainsMouse: false
     property bool leftTrimPressedButtons: false
     property bool rightTrimPressedButtons: false
+    //! While a fade is dragged, the guideline follows the end of the fade rather than the cursor
+    property bool fadeEditActive: false
     property real dbRange: -60.0
     property color trackColor
     required property int headerHeight
@@ -34,17 +37,40 @@ TrackItemsContainer {
     signal clearPreviewClip
     signal trackMousePositionChanged(real x, real y)
 
+    //! Where a clip nobody interacts with can show as a light view instead of a full ClipItem
+    readonly property bool lightViewPossible: root.isWaveformViewVisible && !root.isSpectrogramViewVisible && !root.isAutomationEnabled
+
     QtObject {
         id: prv
         readonly property bool isMultiView: root.isSpectrogramViewVisible && root.isWaveformViewVisible
         readonly property real viewHeight: (root.height - root.headerHeight) / (prv.isMultiView ? 2 : 1)
     }
 
+    Rectangle {
+        id: clipHeaderArea
+
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: (root.canvas && root.canvas.anchors && root.canvas.anchors.leftMargin) ? -root.canvas.anchors.leftMargin : 0
+        height: root.headerHeight
+
+        color: ui.theme.extra["black_color"]
+        opacity: 0.1
+    }
+
+    PlaybackStateModel {
+        id: playbackState
+    }
+
+    Component.onCompleted: playbackState.init()
+
     TrackClipsListModel {
         id: clipsModel
         moveController: root.moveController
         trackId: root.trackId
         context: root.context
+        navigationPanelActive: Boolean(root.navigationPanel) && root.navigationPanel.active
     }
 
     onInitRequired: function () {
@@ -106,6 +132,23 @@ TrackItemsContainer {
 
                 property bool multiSampleEdit: false
                 property int currentChannel: 0
+
+                //! NOTE A ClipItem that goes away doesn't tell that it is
+                //! no longer hovered or near a sample
+                function refreshClipStates(headerWasHovered) {
+                    root.isNearSample = checkIfAnyClip(clipItem => clipItem.isNearSample)
+                    root.hover = checkIfAnyClip(clipItem => clipItem.hover)
+                    root.isBrush = checkIfAnyClip(clipItem => clipItem.isBrush)
+                    root.leftTrimContainsMouse = checkIfAnyClip(clipItem => clipItem.leftTrimContainsMouse)
+                    root.rightTrimContainsMouse = checkIfAnyClip(clipItem => clipItem.rightTrimContainsMouse)
+                    root.leftTrimPressedButtons = checkIfAnyClip(clipItem => clipItem.leftTrimPressedButtons)
+                    root.rightTrimPressedButtons = checkIfAnyClip(clipItem => clipItem.rightTrimPressedButtons)
+                    //! NOTE Whether a header is hovered is told for all the tracks together: a clip that goes away
+                    //! in this track must not take it back for a header hovered in another one
+                    if (headerWasHovered) {
+                        root.itemHeaderHoveredChanged(checkIfAnyClip(clipItem => clipItem.headerHovered))
+                    }
+                }
 
                 function mapToAllClips(e, f) {
                     const controller = {
@@ -208,6 +251,17 @@ TrackItemsContainer {
                     // presses fall through to the main area (selection, seek, etc.)
                     // while still receiving hover moves to drive the snap guideline.
                     onPressed: function (e) {
+                        // Try sending the click to select the clip if its ClipItem is not yet created
+                        if (root.lightViewPossible && e.button === Qt.LeftButton && !root.splitToolActive && !root.trackViewState.isTrackCollapsed && e.y < root.headerHeight) {
+                            const press = clipsModel.pressHeaderWithoutClipItem(e.x, root.isDataSelected)
+                            if (press.key !== undefined) {
+                                if (press.selected) {
+                                    root.itemSelectedRequested()
+                                }
+                                root.setHoveredItemKey(press.key)
+                                root.itemHeaderHoveredChanged(true)
+                            }
+                        }
                         e.accepted = root.isNearSample || root.isBrush || root.altPressed
                     }
 
@@ -259,6 +313,10 @@ TrackItemsContainer {
                             })
                         }
 
+                        if (root.lightViewPossible) {
+                            clipsModel.requestDelegateAt(e.x)
+                        }
+
                         // Show the snap guideline while hovering the empty track body
                         // (the area between/around clips that no ClipItem covers).
                         let time = root.context.findGuideline(root.context.positionToTime(e.x, true))
@@ -270,6 +328,10 @@ TrackItemsContainer {
 
                         function onFrameTimeChanged() {
                             if (clipsContainerMouseArea.containsMouse && !root.moveActive && !root.selectionInProgress) {
+                                if (root.lightViewPossible) {
+                                    clipsModel.requestDelegateAt(clipsContainerMouseArea.mouseX)
+                                }
+
                                 let time = root.context.findGuideline(root.context.positionToTime(clipsContainerMouseArea.mouseX, true))
                                 root.updateItemGuideline(time)
                             }
@@ -286,12 +348,42 @@ TrackItemsContainer {
                             })
                         }
 
+                        if (!containsMouse) {
+                            clipsModel.releaseHoverDelegates()
+                        }
+
                         if (!containsMouse && !root.moveActive) {
                             clearGuidelineTimer.restart()
                         } else {
                             clearGuidelineTimer.stop()
                         }
                     }
+                }
+
+                // Draws inactive clips that don't use special features, such as stretching, fades or automation
+                TrackClipsView {
+                    id: clipsView
+
+                    anchors.fill: parent
+                    visible: root.lightViewPossible
+                    audible: root.isTrackAudible
+
+                    model: clipsModel
+                    context: root.context
+                    headerHeight: root.trackViewState.isTrackCollapsed ? 0 : root.headerHeight
+                    showChannelSplitter: clipsModel.isStereo
+                    channelHeightRatio: clipsModel.isStereo ? root.trackViewState.channelHeightRatio : 1
+                    isLinear: root.trackViewState.isLinear
+                    dbRange: root.dbRange
+                    displayBounds: root.trackViewState.displayBounds
+                    isDataSelected: root.isDataSelected
+                    classicHeaderColor: ui.theme.extra["classic_clip_header_color"]
+                    titleColor: ui.theme.extra["black_color"]
+                    titleFont: ui.theme.bodyFont
+                    menuIconFont: ui.theme.iconsFont
+                    menuIconColor: ui.theme.extra["black_color"]
+                    defaultButtonSize: ui.theme.defaultButtonSize
+                    moveActive: root.moveActive
                 }
 
                 Repeater {
@@ -309,42 +401,70 @@ TrackItemsContainer {
                         width: Math.max(3, itemData.width)
                         x: itemData.x
 
-                        visible: !itemData.dragged
-                        enabled: !itemData.dragged && !itemData.isDragGhost
+                        //! NOTE: The scene graph doesn't skip items outside the window: clips
+                        //! outside the view are hidden, so that each frame only syncs and draws
+                        //! the visible ones. A focused clip stays visible to keep its focus.
+                        visible: !itemData.dragged && (inView || itemData.focused) && !(itemData.isBeingRecorded && root.isLeadInRecordingTrack)
+                        enabled: !itemData.dragged && !itemData.isDragGhost && !itemData.isBeingRecorded
 
-                        asynchronous: false
+                        //! NOTE A clip too narrow for a border is drawn by the view of the track also when it has
+                        //! a ClipItem, so that it looks the same in both cases: the ClipItem only takes the input.
+                        //! Its ClipItem shows while it has the keyboard focus, as the focus border is a part of it.
+                        opacity: root.lightViewPossible && itemData.width < 5 && !itemData.isBeingRecorded && !(clipsModel.keyboardNavigation && itemData.focused) ? 0 : 1
 
-                        sourceComponent: {
-                            if (!itemData.focused) {
-                                if ((itemData.x + itemData.width) < (0 - clipsModel.cacheBufferPx)) {
-                                    return null
-                                }
+                        readonly property bool clipSelected: itemData.selected
+                        onClipSelectedChanged: clipsView.scheduleUpdate()
 
-                                if (itemData.x > (clipsContainer.width + clipsModel.cacheBufferPx)) {
-                                    return null
-                                }
+                        readonly property bool inView: itemData.inView
+
+                        //! NOTE: Only the clips interacted with get a ClipItem, the view of the track draws the others
+                        readonly property bool fullViewWanted: !root.lightViewPossible || itemData.clipItemWanted
+
+                        //! NOTE: Not switched while the view is being loaded. A ClipItem destroyed half created
+                        //! crashes: what is in it then looks for its context, which is gone by that time.
+                        property bool fullView: fullViewWanted
+
+                        function updateFullView() {
+                            if (status !== Loader.Loading) {
+                                fullView = fullViewWanted
                             }
-
-                            //! NOTE This optimization is disabled, it is probably not needed,
-                            // and if it needs to be enabled, it should be modified, add handlers
-
-                            // if (itemData.width < 24) {
-                            //     return clipSmallComp
-                            // }
-
-                            return clipComp
                         }
 
-                        Component {
-                            id: clipSmallComp
+                        onFullViewWantedChanged: updateFullView()
+                        onStatusChanged: Qt.callLater(updateFullView)
+                        Component.onCompleted: {
+                            fullView = fullViewWanted
+                            itemData.fullViewShown = fullViewShown
+                        }
 
-                            ClipItemSmall {
-                                property var itemData: loader.itemData
-                                property int index: loader.index
+                        active: fullView
+                        asynchronous: !inView
+                        sourceComponent: clipComp
 
-                                clipColor: itemData.color
-                                clipSelectedColor: itemData.selectedColor
-                                collapsed: root.trackViewState.isTrackCollapsed
+                        //! NOTE Until its ClipItem is ready, the clip is drawn by the view of the track
+                        readonly property bool fullViewShown: fullView && status === Loader.Ready
+                        onFullViewShownChanged: {
+                            itemData.fullViewShown = fullViewShown
+                            clipsView.scheduleUpdate()
+                        }
+
+                        //! NOTE The clip being recorded stays above the clips it overlaps until the recording stops and makes room for it
+                        z: itemData.isBeingRecorded ? 2 : (item && item.raised ? 1 : 0)
+
+                        property bool hadFullClipItem: false
+                        property bool itemHeaderHovered: false
+                        onItemChanged: {
+                            const wasFull = hadFullClipItem
+                            hadFullClipItem = Boolean(item)
+                            if (!wasFull && hadFullClipItem) {
+                                //! NOTE Created for the mouse being over the clip
+                                if (itemData.delegateRequested) {
+                                    item.assumeHovered()
+                                }
+                            }
+                            if (wasFull && !hadFullClipItem) {
+                                clipsContainer.refreshClipStates(itemHeaderHovered)
+                                itemHeaderHovered = false
                             }
                         }
 
@@ -382,12 +502,14 @@ TrackItemsContainer {
 
                                 context: root.context
                                 canvas: root.canvas
+                                narrow: root.lightViewPossible && width < 5
 
                                 title: itemData.title
                                 clipColor: itemData.color
                                 clipSelectedColor: itemData.selectedColor
                                 clipTimeSelectionColor: clipsModel.timeSelectionColor(itemData.color)
                                 isGrouped: itemData.isGrouped
+                                isDragGhost: itemData.isDragGhost
                                 clipKey: itemData.key
                                 clipTime: itemData.time
                                 pitch: itemData.pitch
@@ -413,6 +535,7 @@ TrackItemsContainer {
                                 isLinear: root.trackViewState.isLinear
                                 displayBounds: root.trackViewState.displayBounds
                                 isAutomationEnabled: root.isAutomationEnabled
+                                isPlaying: playbackState.isPlaying
                                 isWaveformViewVisible: root.isWaveformViewVisible
                                 isSpectrogramViewVisible: root.isSpectrogramViewVisible
                                 multiSampleEdit: clipsContainer.multiSampleEdit
@@ -422,9 +545,8 @@ TrackItemsContainer {
                                 verticalSelectionEditInProgress: root.verticalSelectionEditInProgress
                                 asymmetricStereoHeightsPossible: clipsModel.asymmetricStereoHeightsPossible
 
-                                //! NOTE: use the same integer rounding as in WaveBitmapCache
-                                selectionStart: root.context.selectionStartPosition < itemData.x ? 0 : Math.floor(root.context.selectionStartPosition - itemData.x + 0.5)
-                                selectionWidth: root.context.selectionStartPosition < itemData.x ? Math.round(root.context.selectionEndPosition - itemData.x) : Math.floor(root.context.selectionEndPosition - itemData.x + 0.5) - Math.floor(root.context.selectionStartPosition - itemData.x + 0.5)
+                                selectionStart: itemData.selectionStart
+                                selectionWidth: itemData.selectionWidth
 
                                 selectionStartFrequency: root.selectionStartFrequency
                                 selectionEndFrequency: root.selectionEndFrequency
@@ -438,30 +560,28 @@ TrackItemsContainer {
                                 channelHeightRatio: root.trackViewState.channelHeightRatio
                                 showChannelSplitter: clipsModel.isStereo
 
-                                navigation.name: Boolean(itemData) ? itemData.key.itemId() : ""
-                                navigation.panel: root.navigationPanel
-                                navigation.column: itemData ? Math.floor(itemData.x) : 0
-                                navigation.onActiveChanged: {
-                                    if (navigation.highlight) {
+                                interactive: root.lightViewPossible || loader.inView || itemData.focused || itemData.selected
+
+                                onInUseChanged: {
+                                    if (inUse) {
+                                        clipsModel.holdDelegate(itemData.key)
+                                    } else {
+                                        clipsModel.releaseDelegate(itemData.key)
+                                    }
+                                }
+
+                                navigationName: Boolean(itemData) ? itemData.key.itemId() : ""
+                                navigationPanel: root.navigationPanel
+                                navigationColumn: itemData ? Math.floor(itemData.x) : 0
+                                onNavigationActiveChanged: {
+                                    if (navigation && navigation.highlight) {
                                         root.context.animatedInsureVisible(itemData.time.startTime)
                                         root.ensureVerticallyVisible()
                                     }
                                 }
 
-                                distanceToLeftNeighbor: {
-                                    let leftNeighbor = clipsModel.prev(itemData.key)
-                                    if (!leftNeighbor) {
-                                        return -1
-                                    }
-                                    return itemData.x - (leftNeighbor.x + leftNeighbor.width)
-                                }
-                                distanceToRightNeighbor: {
-                                    let rightNeighbor = clipsModel.next(itemData.key)
-                                    if (!rightNeighbor) {
-                                        return -1
-                                    }
-                                    return rightNeighbor.x - (itemData.x + itemData.width)
-                                }
+                                distanceToLeftNeighbor: itemData.distanceToLeftNeighbor
+                                distanceToRightNeighbor: itemData.distanceToRightNeighbor
 
                                 onIsNearSampleChanged: function () {
                                     root.isNearSample = clipsContainer.checkIfAnyClip(function (clipItem) {
@@ -509,6 +629,12 @@ TrackItemsContainer {
                                 }
 
                                 onHeaderHoveredChanged: function () {
+                                    //! NOTE The mouse can come to be over the header without moving, when the clip
+                                    //! is created under it, so the hovered clip isn't only told on mouse moves
+                                    loader.itemHeaderHovered = headerHovered
+                                    if (headerHovered) {
+                                        root.setHoveredItemKey(itemData.key)
+                                    }
                                     root.itemHeaderHoveredChanged(headerHovered)
                                 }
 
@@ -565,11 +691,11 @@ TrackItemsContainer {
 
                                     trackItemMousePositionChanged(xWithinTrack, yWithinTrack, itemData.key)
 
-                                    // While a clip is being moved or a trim/stretch handle is held the
-                                    // guideline follows the dragged clip edge (driven by handleClipGuideline),
-                                    // not the cursor — so only snap the guideline to the cursor when no such
-                                    // edit is in progress.
-                                    const editInProgress = root.moveActive || root.leftTrimPressedButtons || root.rightTrimPressedButtons
+                                    // While a clip is being moved, a trim/stretch handle is held, or a fade is dragged, the
+                                    // guideline follows the dragged clip edge or fade end (driven by handleClipGuideline
+                                    // and handleFadeGuideline), not the cursor — so only snap the guideline to the cursor
+                                    // when no such edit is in progress.
+                                    const editInProgress = root.moveActive || root.leftTrimPressedButtons || root.rightTrimPressedButtons || root.fadeEditActive
                                     if (!editInProgress) {
                                         let time = root.context.findGuideline(root.context.positionToTime(xWithinTrack, true))
                                         root.updateItemGuideline(time)
@@ -603,20 +729,44 @@ TrackItemsContainer {
                                     clipsContainer.resetTargetHeightRatio()
                                 }
 
-                                onFadeEditStarted: {
-                                    clipsModel.startClipFadeEdit(itemData.key)
+                                onFadeEditStarted: function (side) {
+                                    clipsModel.startClipFadeEdit(itemData.key, side)
+                                    root.fadeEditActive = true
+                                    root.clearItemGuideline()
                                 }
 
-                                onFadeInDurationChangeRequested: function (duration, completed) {
-                                    clipsModel.changeClipFadeIn(itemData.key, duration, completed)
-                                }
-
-                                onFadeOutDurationChangeRequested: function (duration, completed) {
-                                    clipsModel.changeClipFadeOut(itemData.key, duration, completed)
+                                onFadeDurationChangeRequested: function (duration, completed) {
+                                    clipsModel.changeClipFade(itemData.key, duration, completed)
+                                    root.handleFadeGuideline(itemData.key, completed)
                                 }
 
                                 onFadeEditCanceled: {
                                     clipsModel.cancelClipFadeEdit()
+                                    root.handleFadeGuideline(itemData.key, true)
+                                }
+
+                                onFadeInTypeChangeRequested: function (type) {
+                                    clipsModel.changeClipFadeInType(itemData.key, type)
+                                }
+
+                                onFadeOutTypeChangeRequested: function (type) {
+                                    clipsModel.changeClipFadeOutType(itemData.key, type)
+                                }
+
+                                onFadeInLengthEditRequested: {
+                                    Qt.callLater(clipsModel.openClipFadeInLengthEdit, itemData.key)
+                                }
+
+                                onFadeOutLengthEditRequested: {
+                                    Qt.callLater(clipsModel.openClipFadeOutLengthEdit, itemData.key)
+                                }
+
+                                onFadeInRemoveRequested: {
+                                    clipsModel.removeClipFadeIn(itemData.key)
+                                }
+
+                                onFadeOutRemoveRequested: {
+                                    clipsModel.removeClipFadeOut(itemData.key)
                                 }
 
                                 onPitchChangeRequested: {
@@ -819,6 +969,15 @@ TrackItemsContainer {
 
         function onStopAutoScroll() {
             root.context.stopAutoScroll()
+        }
+    }
+
+    function handleFadeGuideline(clipKey, completed) {
+        if (completed) {
+            root.fadeEditActive = false
+            root.clearItemGuideline()
+        } else {
+            updateItemGuideline(clipsModel.findFadeGuideline(clipKey))
         }
     }
 

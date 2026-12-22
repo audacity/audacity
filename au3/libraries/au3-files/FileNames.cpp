@@ -297,34 +297,16 @@ FilePath GetUserTargetDir(DirTarget target, bool allowRoaming)
 {
     auto& dir = gTargetDirs[size_t(target)];
     if (dir.empty()) {
-        // If there is a directory "Portable Settings" relative to the
-        // executable's EXE file, the prefs are stored in there, otherwise
-        // the prefs are stored in the user data dir provided by the OS.
-        wxFileName exePath(PlatformCompatibility::GetExecutablePath());
-#if defined(__WXMAC__)
-        // Path ends for example in "Audacity.app/Contents/MacOSX"
-        //exePath.RemoveLastDir();
-        //exePath.RemoveLastDir();
-        // just remove the MacOSX part.
-        exePath.RemoveLastDir();
-#endif
-        wxFileName portablePrefsPath(exePath.GetPath(), wxT("Portable Settings"));
-
-        if (::wxDirExists(portablePrefsPath.GetFullPath())) {
-            // Use "Portable Settings" folder
-            dir = portablePrefsPath.GetFullPath();
-        } else {
 #if defined(__WXGTK__)
-            // Use XDG Base Directory compliant folders
-            wxString newDir(GetXDGTargetDir(target));
+        // Use XDG Base Directory compliant folders
+        wxString newDir(GetXDGTargetDir(target));
 #else
-            // Use OS-provided user data dir folder
-            wxString newDir(FileNames::LowerCaseAppNameInPath(
-                                allowRoaming ? PlatformCompatibility::GetUserDataDir()
-                                : PlatformCompatibility::GetUserLocalDataDir()));
+        // Use OS-provided user data dir folder
+        wxString newDir(FileNames::LowerCaseAppNameInPath(
+                            allowRoaming ? PlatformCompatibility::GetUserDataDir()
+                            : PlatformCompatibility::GetUserLocalDataDir()));
 #endif
-            dir = FileNames::MkDir(newDir);
-        }
+        dir = FileNames::MkDir(newDir);
     }
     return dir;
 }
@@ -334,6 +316,13 @@ FilePath FileNames::CacheDir() { return GetUserTargetDir(DirTarget::Cache, false
 FilePath FileNames::ConfigDir() { return GetUserTargetDir(DirTarget::Config, true); }
 FilePath FileNames::DataDir() { return GetUserTargetDir(DirTarget::Data, true); }
 FilePath FileNames::StateDir() { return GetUserTargetDir(DirTarget::State, false); }
+
+void FileNames::OverrideUserDirs(const FilePath& dir)
+{
+    for (auto& targetDir : gTargetDirs) {
+        targetDir = dir;
+    }
+}
 
 FilePath FileNames::ResourcesDir()
 {

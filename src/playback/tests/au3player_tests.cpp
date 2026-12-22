@@ -173,6 +173,30 @@ TEST_F(Au3PlayerTests, Play_WithExplicitStartTime_ForwardsStreamStartTime)
 }
 
 /**
+ * @brief Play with an explicit start time past the loop region end runs to the track end
+ * @details The stream bounds are the loop region, but a start at or past its end extends
+ *          the end to the playable end: the loop region is behind the playhead and playback
+ *          runs on without looping (see DefaultPlaybackPolicyTests)
+ */
+TEST_F(Au3PlayerTests, Play_WithExplicitStartTimePastTheLoopEnd_RunsToTheTrackEnd)
+{
+    //! [GIVEN] An active loop region inside the track
+    setLoopRegion(0.1, 0.2);
+
+    //! [THEN] The transport starts at the requested time and runs to the track end
+    EXPECT_CALL(*m_audioEngine, startTransport(_,
+                                               DoubleNear(0.1, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
+                                               DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _,
+                                               testing::Field(&audio::IAudioEngine::StartTransportOptions::streamStartTime,
+                                                              testing::Optional(DoubleNear(0.3, TIME_TOLERANCE)))))
+    .WillOnce(Return(1));
+
+    //! [WHEN] Play from 0.3 secs, after the loop region
+    m_player->play(muse::secs_t(0.3));
+}
+
+/**
  * @brief Play with an inactive play region streams from the cursor to the track end
  */
 TEST_F(Au3PlayerTests, Play_WithInactivePlayRegion_CoversFromCursorToTrackEnd)
@@ -185,6 +209,54 @@ TEST_F(Au3PlayerTests, Play_WithInactivePlayRegion_CoversFromCursorToTrackEnd)
                                                DoubleNear(0.1, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE),
                                                DoubleNear(TRACK_DURATION, TIME_TOLERANCE), _, _))
+    .WillOnce(Return(1));
+
+    //! [WHEN] Play
+    m_player->play();
+}
+
+/**
+ * @brief Play with an inactive loop region past the track end streams up to the loop region end
+ * @details SPEC (issue #11477): a loop region marks the play range even when looping is off,
+ *          so both the stream end and the mixer end are the loop region end, not the track end
+ */
+TEST_F(Au3PlayerTests, Play_WithInactiveLoopRegionPastTrackEnd_RunsToTheLoopEnd)
+{
+    //! [GIVEN] An inactive loop region {0.3, 0.8} reaching past the track end (0.5)
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetAllTimes(0.3, 0.8);
+    playRegion.SetActive(false);
+
+    //! [GIVEN] The cursor is at 0.1 secs
+    m_player->seek(muse::secs_t(0.1));
+
+    //! [THEN] The transport runs from the cursor to the loop region end
+    EXPECT_CALL(*m_audioEngine, startTransport(_,
+                                               DoubleNear(0.1, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE), _, _))
+    .WillOnce(Return(1));
+
+    //! [WHEN] Play
+    m_player->play();
+}
+
+/**
+ * @brief Play with a play region reaching past the track end streams to the region end
+ * @details Play-selection sets the selection as the play region; the selection {0.3, 0.8}
+ *          reaches past the track end (0.5) and there is no loop region. Both the stream end
+ *          and the mixer end are the selection end, not the track end
+ */
+TEST_F(Au3PlayerTests, Play_WithPlayRegionPastTheTrackEnd_RunsToTheRegionEnd)
+{
+    //! [GIVEN] The play region is the selection {0.3, 0.8}, reaching past the track end
+    m_player->setPlaybackRegion({ muse::secs_t(0.3), muse::secs_t(0.8) });
+
+    //! [THEN] The transport runs from the region start to the region end
+    EXPECT_CALL(*m_audioEngine, startTransport(_,
+                                               DoubleNear(0.3, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE),
+                                               DoubleNear(0.8, TIME_TOLERANCE), _, _))
     .WillOnce(Return(1));
 
     //! [WHEN] Play
@@ -235,6 +307,103 @@ TEST_F(Au3PlayerTests, Seek_WhileLoopRegionActive_DoesNotChangePlayRegion)
     EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
     EXPECT_NEAR(playRegion.GetEnd(), 0.2, TIME_TOLERANCE);
     EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.05, TIME_TOLERANCE);
+}
+
+/**
+ * @brief SPEC (PR #12755): an in-stream seek keeps the play region the stream was started on
+ * @details The inactive play region is the range of the running stream (a played selection
+ *          here). The engine seeks within it, past it to the playable end, or back into it, and
+ *          needs the range for that; collapsing the region onto the seek position made the
+ *          engine run on to the playable end from any seek
+ */
+TEST_F(Au3PlayerTests, Seek_WhilePlaying_KeepsThePlayRegion)
+{
+    //! [GIVEN] The selection {0.1, 0.3} is being played (an inactive play region)
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetStart(0.1);
+    playRegion.SetEnd(0.3);
+    playRegion.SetActive(false);
+    m_player->play();
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
+
+    //! [THEN] The engine is repositioned
+    EXPECT_CALL(*m_audioEngine, seek(DoubleNear(0.2, TIME_TOLERANCE)))
+    .Times(1);
+
+    //! [WHEN] Seek inside the selection, applied to the running stream
+    m_player->seek(muse::secs_t(0.2), true);
+
+    //! [THEN] The play region still is the selection, the position moved
+    EXPECT_NEAR(playRegion.GetStart(), 0.1, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetEnd(), 0.3, TIME_TOLERANCE);
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+}
+
+/**
+ * @brief A seek while stopped moves the play region onto the seek time
+ * @details Pins the cursor semantics between streams: the next play() starts there and, the
+ *          region being collapsed, runs to the playable end
+ */
+TEST_F(Au3PlayerTests, Seek_WhileStopped_MovesThePlayRegionOntoTheSeekTime)
+{
+    //! [GIVEN] The inactive play region is the former selection {0.1, 0.3}, nothing plays
+    auto& playRegion = ViewInfo::Get(projectRef()).playRegion;
+    playRegion.SetStart(0.1);
+    playRegion.SetEnd(0.3);
+    playRegion.SetActive(false);
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Stopped);
+
+    //! [THEN] The engine is not involved
+    EXPECT_CALL(*m_audioEngine, seek(_))
+    .Times(0);
+
+    //! [WHEN] Seek
+    m_player->seek(muse::secs_t(0.2), true);
+
+    //! [THEN] The play region is collapsed onto the seek time
+    EXPECT_NEAR(playRegion.GetStart(), 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(playRegion.GetEnd(), 0.2, TIME_TOLERANCE);
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+}
+
+/**
+ * @brief SPEC (PR #12755): the position stays on the seek target until the engine applies the seek
+ * @details The engine applies a seek in its audio callback; until then its transport time still
+ *          advances from the position before the seek. Reporting that stale time moves the
+ *          playhead back where it came from for a moment, and makes the controller take a
+ *          position past a played selection end (seeked back into) for its end
+ */
+TEST_F(Au3PlayerTests, UpdatePlaybackPosition_WhileTheSeekIsPending_KeepsTheSeekPosition)
+{
+    //! [GIVEN] Playback is running and the user seeked back to 0.2 while the stream was at 0.4
+    m_player->play();
+    ASSERT_EQ(m_player->playbackStatus(), PlaybackStatus::Running);
+    ON_CALL(*m_audioEngine, isStreamActive(_))
+    .WillByDefault(Return(true));
+    m_player->seek(muse::secs_t(0.2), true);
+    ASSERT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+
+    //! [GIVEN] The engine has not applied the seek yet: its transport time still runs on from 0.4
+    ON_CALL(*m_audioEngine, isSeekPending())
+    .WillByDefault(Return(true));
+    ON_CALL(*m_audioEngine, transportTime())
+    .WillByDefault(Return(0.42));
+
+    //! [WHEN] The position timer fires
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The reported position stays on the seek target
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.2, TIME_TOLERANCE);
+
+    //! [WHEN] The engine has applied the seek and the timer fires again
+    ON_CALL(*m_audioEngine, isSeekPending())
+    .WillByDefault(Return(false));
+    ON_CALL(*m_audioEngine, transportTime())
+    .WillByDefault(Return(0.21));
+    m_player->updatePlaybackPosition();
+
+    //! [THEN] The reported position follows the engine again
+    EXPECT_NEAR(m_player->playbackPosition().to_double(), 0.21, TIME_TOLERANCE);
 }
 
 /**

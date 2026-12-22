@@ -61,12 +61,12 @@ class ApplicationActionController : public QObject, public IApplicationActionCon
     muse::GlobalInject<muse::IPlatformInteractive> platformInteractive;
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
     muse::GlobalInject<muse::IApplicationEventController> applicationEventController;
+    muse::GlobalInject<muse::update::IAppUpdateService> appUpdateService;
 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow { this };
     muse::ContextInject<muse::ui::INavigationController> navigationController { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
-    muse::ContextInject<muse::update::IAppUpdateService> appUpdateService { this };
     muse::ContextInject<appshell::IStartupScenario> startupScenario { this };
     muse::ContextInject<project::IProjectFilesController> projectFilesController { this };
     muse::ContextInject<record::IRecordController> recordController { this };
@@ -104,6 +104,8 @@ private:
     muse::Ret restart();
 
     muse::Ret toggleFullScreen();
+    muse::Ret minimizeWindow();
+    muse::Ret zoomWindow();
     muse::Ret openAboutDialog();
     muse::Ret openAboutQtDialog();
 
