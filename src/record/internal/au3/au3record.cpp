@@ -35,6 +35,7 @@
 
 #include "au3audioinput.h"
 #include "au3recordingtracks.h"
+#include "../recordingplaybackmapper.h"
 #include "../../recorderrors.h"
 
 using namespace muse;
@@ -690,6 +691,7 @@ Ret Au3Record::doRecord(Au3Project& project,
     options.soundActivationLevelDb = std::max(recordConfiguration()->soundActivationLevel(),
                                               playback::meterLowerBoundDb(playbackConfiguration()->playbackMeterType(),
                                                                           playbackConfiguration()->playbackMeterDbRange()));
+    options.playbackMapper = std::make_shared<RecordingPlaybackMapper>(t0 - leadInTime);
 
     int token = audioEngine()->startTransport(transportSequences, t0, t1, t1, project, options);
 

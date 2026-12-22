@@ -180,11 +180,10 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     if (options.streamStartTime.has_value()) {
         au3Options.pStartTime = *options.streamStartTime;
     }
-    if (options.playbackMapper) {
-        au3Options.policyFactory = [mapper = options.playbackMapper](const AudioIOStartTransportOptions&) {
-            return std::make_unique<DefaultPlaybackPolicy>(mapper);
-        };
-    }
+    assert(options.playbackMapper);
+    au3Options.policyFactory = [mapper = options.playbackMapper](const AudioIOStartTransportOptions&) {
+        return std::make_unique<DefaultPlaybackPolicy>(mapper);
+    };
 
     setUpVarispeedDevice(au3Options, sequences.captureSequences.empty() /*streamOnlyPlays=*/);
 

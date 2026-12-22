@@ -312,6 +312,46 @@ TEST_F(Au3RecordTests, LeadInRecordingAtZeroPlayheadFails)
     EXPECT_FALSE(ret);
 }
 
+TEST_F(Au3RecordTests, RecordingPlaysFromThePlayhead)
+{
+    //! [GIVEN] A selected track and the playhead at 3s
+    addSelectedMonoTrack();
+    ON_CALL(*m_playbackState, playbackPosition())
+    .WillByDefault(Return(muse::secs_t(3.0)));
+
+    audio::IAudioEngine::StartTransportOptions transportOptions;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce(DoAll(SaveArg<5>(&transportOptions), Return(1)));
+
+    //! [WHEN] Recording is initiated, and the stream starts at a sample a second
+    EXPECT_TRUE(m_record->start());
+    ASSERT_TRUE(transportOptions.playbackMapper);
+    transportOptions.playbackMapper->setSampleRate(1.0);
+
+    //! [THEN] The other tracks play from the playhead
+    EXPECT_EQ(transportOptions.playbackMapper->deviceToProjectPeriod({ 0 }).sample, 3);
+}
+
+TEST_F(Au3RecordTests, LeadInRecordingPlaysFromTheStartOfTheLeadIn)
+{
+    //! [GIVEN] A selected track, the playhead at 8s and a lead-in of 2s
+    addSelectedMonoTrack();
+    ON_CALL(*m_playbackState, playbackPosition())
+    .WillByDefault(Return(muse::secs_t(8.0)));
+
+    audio::IAudioEngine::StartTransportOptions transportOptions;
+    EXPECT_CALL(*m_audioEngine, startTransport(_, _, _, _, _, _))
+    .WillOnce(DoAll(SaveArg<5>(&transportOptions), Return(1)));
+
+    //! [WHEN] Lead-in recording is initiated, and the stream starts at a sample a second
+    EXPECT_TRUE(m_record->leadInRecording());
+    ASSERT_TRUE(transportOptions.playbackMapper);
+    transportOptions.playbackMapper->setSampleRate(1.0);
+
+    //! [THEN] The other tracks play from the start of the lead-in
+    EXPECT_EQ(transportOptions.playbackMapper->deviceToProjectPeriod({ 0 }).sample, 6);
+}
+
 TEST_F(Au3RecordTests, RecordingToNewTrackUsesConfiguredTrackName)
 {
     //! [GIVEN] No recordable track exists and a custom recording track name
