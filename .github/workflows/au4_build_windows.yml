@@ -307,7 +307,8 @@ jobs:
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
-      if: always()
+      # Not on PRs: a PR's cache is only readable by that PR, and saving it evicts master's cache (10 GB repo limit).
+      if: always() && github.event_name != 'pull_request' && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
