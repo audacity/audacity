@@ -29,6 +29,8 @@ target_sources(record PRIVATE
     internal/recordcontroller.h
     internal/recordmetercontroller.cpp
     internal/recordmetercontroller.h
+    internal/recordingplaybackmapper.cpp
+    internal/recordingplaybackmapper.h
     internal/timedrecordingscenario.cpp
     internal/timedrecordingscenario.h
     internal/timedrecordingformatter.cpp
