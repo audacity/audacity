@@ -42,6 +42,12 @@ struct SnapTestAccess {
         ctx->m_frameEndTime = endTime;
     }
 
+    static void setSelection(TimelineContext* ctx, double startTime, double endTime)
+    {
+        ctx->setSelectionStartTime(startTime);
+        ctx->setSelectionEndTime(endTime);
+    }
+
     static bool isAutoScrolling(const TimelineContext* ctx)
     {
         return ctx->m_scrollTimer.isActive();

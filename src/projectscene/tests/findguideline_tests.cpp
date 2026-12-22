@@ -315,4 +315,82 @@ TEST_F(TrackItemsFindGuidelineTests, FindGuideline_Auto_PrefersStartThenEnd)
     useGridSnapOff({ 20.0 });
     EXPECT_DOUBLE_EQ(m_model->findGuideline(TrackItemKey({ 1, 100 }), DirectionType::Direction::Auto), 20.0);
 }
+
+class TimelineContextHorizontalScrollTests : public SnapTestBase
+{
+protected:
+    void SetUp() override
+    {
+        SnapTestBase::SetUp();
+
+        ON_CALL(*m_project, trackeditProject())
+        .WillByDefault(Return(m_trackeditProject));
+        ON_CALL(*m_project, viewState())
+        .WillByDefault(Return(nullptr));
+        ON_CALL(*m_trackeditProject, totalTime())
+        .WillByDefault(Return(trackedit::secs_t(0.0)));
+    }
+};
+
+TEST_F(TimelineContextHorizontalScrollTests, ZoomInAtTheStartOfAnEmptyProjectKeepsTheScrollbar)
+{
+    //! [GIVEN] An empty project, zoomed in at the start so that the view shows 10 seconds
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(100.0, 0.0);
+
+    //! [THEN] The scrollbar covers the view's share of the minimum scrollable duration of 30 seconds
+    ASSERT_DOUBLE_EQ(m_context->startHorizontalScrollPosition(), 0.0);
+    ASSERT_DOUBLE_EQ(m_context->horizontalScrollbarSize(), 1.0 / 3.0);
+
+    //! [WHEN] Zooming in again at the start, so that the view shows 5 seconds
+    m_context->setZoom(200.0, 0.0);
+
+    //! [THEN] The scrollable duration stays the same, so the scrollbar is still shown and gets shorter
+    EXPECT_DOUBLE_EQ(m_context->startHorizontalScrollPosition(), 0.0);
+    EXPECT_DOUBLE_EQ(m_context->horizontalScrollbarSize(), 1.0 / 6.0);
+}
+
+TEST_F(TimelineContextHorizontalScrollTests, SelectionBeyondTheAudioDoesNotExtendTheScrollableRange)
+{
+    //! [GIVEN] An empty project with a view that shows 10 seconds
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(100.0, 0.0);
+
+    //! [WHEN] The selection ends beyond the scrollable range
+    SnapTestAccess::setSelection(m_context, 5.0, 60.0);
+
+    //! [THEN] The scrollable range is not extended, so that auto-scroll stops at its end
+    EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context), 30.0);
+}
+
+TEST_F(TimelineContextHorizontalScrollTests, ZoomInKeepsASelectionBeyondTheScrollableRangeInView)
+{
+    //! [GIVEN] An empty project with a view of 38 to 48 seconds and a selection of 40 to 45 seconds
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(100.0, 0.0);
+    SnapTestAccess::setFrame(m_context, 38.0, 48.0);
+    SnapTestAccess::setSelection(m_context, 40.0, 45.0);
+
+    //! [WHEN] Zooming in around the middle of the view, so that the view shows 5 seconds
+    m_context->setZoom(200.0, 500.0);
+
+    //! [THEN] The view is not moved back into the scrollable range, it ends at the end of the selection
+    EXPECT_DOUBLE_EQ(m_context->frameStartTime(), 40.0);
+    EXPECT_DOUBLE_EQ(m_context->frameEndTime(), 45.0);
+}
+
+TEST_F(TimelineContextHorizontalScrollTests, ZoomInAfterZoomOutOfAnEmptyProjectDoesNotShowTheScrollbar)
+{
+    //! [GIVEN] An empty project, zoomed out so that the view shows 100 seconds
+    m_context->onResizeFrameWidth(1000.0);
+    m_context->setZoom(10.0, 0.0);
+    ASSERT_DOUBLE_EQ(m_context->horizontalScrollbarSize(), 1.0);
+
+    //! [WHEN] Zooming in around the middle of the view, so that the view shows 50 seconds
+    m_context->setZoom(20.0, 500.0);
+
+    //! [THEN] The view stays at the start, as there is nothing to scroll to, and the scrollbar is not shown
+    EXPECT_DOUBLE_EQ(m_context->frameStartTime(), 0.0);
+    EXPECT_DOUBLE_EQ(m_context->horizontalScrollbarSize(), 1.0);
+}
 }
