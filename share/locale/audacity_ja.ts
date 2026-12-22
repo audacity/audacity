@@ -417,7 +417,7 @@ This action will not delete any of your projects.</source>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="675"/>
         <source>Add track effects</source>
-        <translation>トラックエフェクトを追加する</translation>
+        <translation>トラックエフェクトを追加</translation>
     </message>
 </context>
 <context>
@@ -768,7 +768,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="42"/>
         <source>Audacity notifies you in-app when a new version is available to download.</source>
         <extracomment>This message describes an update notification inside Audacity in the Getting Started dialog.</extracomment>
-        <translation>Audacityの新しいバージョンがダウンロード可能になれば、アプリ内で通知します。</translation>
+        <translation>Audacityの新しいバージョンがダウンロード可能になれば通知します。</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="44"/>
@@ -993,7 +993,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="27"/>
         <source>Each track gets a new color</source>
-        <translation>トラックごとに新しいカラーを使用</translation>
+        <translation>トラックごとに新規カラーを使用</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="34"/>
@@ -1536,7 +1536,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="247"/>
         <source>Zoom to Selection</source>
-        <translation>選択範囲を画面にあわせる</translation>
+        <translation>選択範囲を画面に合わせる</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="248"/>
@@ -1648,7 +1648,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/UsageInfoDescription.qml" line="16"/>
         <source>To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This UUID does not contain any personally identifiable information. If you’ve enabled this in an earlier version of Audacity, we’ll use the same ID instead of creating a new one. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <extracomment>UUID means universally unique identifier. %1 is the privacy policy URL. Keep the HTML link around the translated link text.</extracomment>
-        <translation>Audacityの使用状況を把握するため、インストールごとにランダムなID（UUID）を生成します。このUUIDには個人を特定できる情報は一切含まれません。以前のバージョンのAudacityでこれを有効にしていた場合は、新しいIDは作成せずに同じIDを使用します。さらに詳しく知りたい場合は、&lt;a href=&quot;%1&quot;&gt;プライバシーポリシー&lt;/a&gt;を参照してください。</translation>
+        <translation>Audacityの使用状況を把握するため、インストールごとにランダムなID（UUID）を生成します。このUUIDには個人を特定できる情報は一切含まれません。以前のバージョンのAudacityでこれを有効にしていた場合は、新規IDは作成せずに同じIDを使用します。さらに詳しく知りたい場合は、&lt;a href=&quot;%1&quot;&gt;プライバシーポリシー&lt;/a&gt;を参照してください。</translation>
     </message>
 </context>
 <context>
@@ -2838,7 +2838,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/WahWahBase.cpp" line="32"/>
         <source>Wahwah</source>
-        <translation>ワウ（Wahwah）</translation>
+        <translation>ワウワウ</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/WahWahBase.cpp" line="57"/>
@@ -3758,13 +3758,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="304"/>
         <source>Fit tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>トラックを画面の高さに合わせる</translation>
+        <translation>トラックの高さを画面に合わせる</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="316"/>
         <source>Fit all tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>すべてのトラックを画面の高さに合わせる</translation>
+        <translation>すべてのトラックの高さを画面に合わせる</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="326"/>
@@ -3806,7 +3806,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="388"/>
         <source>Fit selected tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択トラックを画面の高さに合わせる</translation>
+        <translation>選択トラックの高さを画面に合わせる</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="398"/>
@@ -4084,7 +4084,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="261"/>
         <source>Set loop region in out</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>ループ領域にイン/アウトを設定</translation>
+        <translation>ループ領域をイン/アウトに設定</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="271"/>
@@ -4481,13 +4481,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="441"/>
         <source>Left of playback position</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生位置の左</translation>
+        <translation>再生位置の左側</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="451"/>
         <source>Right of playback position</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生位置の右</translation>
+        <translation>再生位置の右側</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="461"/>
@@ -4499,13 +4499,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="471"/>
         <source>Cursor to track end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>トラック末尾へカーソルを移動</translation>
+        <translation>カーソルからトラック末尾まで</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="481"/>
         <source>Track start to end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>トラック先頭から末尾</translation>
+        <translation>トラック先頭から末尾まで</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="491"/>
@@ -5612,7 +5612,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="306"/>
         <source>Fit the focused or selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>フォーカスまたは選択したトラックを画面の高さに合わせ、ほかのトラックは折りたたむ</translation>
+        <translation>フォーカスまたは選択したトラックの高さを画面に合わせ、ほかのトラックは折りたたむ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="328"/>
@@ -8673,42 +8673,42 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="36"/>
         <source>Fade Up</source>
-        <translation>フェードイン</translation>
+        <translation>フェードアップ</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="37"/>
         <source>Fade Down</source>
-        <translation>フェードアウト</translation>
+        <translation>フェードダウン</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="38"/>
         <source>S-Curve Up</source>
-        <translation>S字曲線フェードイン</translation>
+        <translation>S字カーブ上昇</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="39"/>
         <source>S-Curve Down</source>
-        <translation>S字曲線フェードアウト</translation>
+        <translation>S字カーブ下降</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="40"/>
         <source>Mid-fade Adjust (%)</source>
-        <translation>フェード曲線調整（%）</translation>
+        <translation>中間フェード調整（%）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="41"/>
         <source>Start/End as</source>
-        <translation>開始/終了値の単位</translation>
+        <translation>開始/終了の単位</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="42"/>
         <source>% of Original</source>
-        <translation>原音の割合（%）</translation>
+        <translation>元に対する%</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="43"/>
         <source>dB Gain</source>
-        <translation>ゲイン（dB）</translation>
+        <translation>dBゲイン</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="44"/>
@@ -8723,72 +8723,72 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="46"/>
         <source>Handy Presets (override controls)</source>
-        <translation>お手軽プリセット（優先制御）</translation>
+        <translation>簡易プリセット（設定を上書き）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="47"/>
         <source>None Selected</source>
-        <translation>選択していません</translation>
+        <translation>選択なし</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="48"/>
         <source>Linear In</source>
-        <translation>リニアイン</translation>
+        <translation>リニア（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="49"/>
         <source>Linear Out</source>
-        <translation>リニアアウト</translation>
+        <translation>リニア（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="50"/>
         <source>Exponential In</source>
-        <translation>エキスポネンシャルイン</translation>
+        <translation>指数（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="51"/>
         <source>Exponential Out</source>
-        <translation>エキスポネンシャルアウト</translation>
+        <translation>指数（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="52"/>
         <source>Logarithmic In</source>
-        <translation>ロガリズミックイン</translation>
+        <translation>対数（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="53"/>
         <source>Logarithmic Out</source>
-        <translation>ロガリズミックアウト</translation>
+        <translation>対数（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="54"/>
         <source>Rounded In</source>
-        <translation>ラウンドイン</translation>
+        <translation>ラウンド（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="55"/>
         <source>Rounded Out</source>
-        <translation>ラウンドアウト</translation>
+        <translation>ラウンド（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="56"/>
         <source>Cosine In</source>
-        <translation>コサインイン</translation>
+        <translation>コサイン（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="57"/>
         <source>Cosine Out</source>
-        <translation>コサインアウト</translation>
+        <translation>コサイン（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="58"/>
         <source>S-Curve In</source>
-        <translation>S字カーブイン</translation>
+        <translation>S字カーブ（イン）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="59"/>
         <source>S-Curve Out</source>
-        <translation>S字カーブアウト</translation>
+        <translation>S字カーブ（アウト）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="60"/>
@@ -8817,7 +8817,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="64"/>
         <source>Beat finder</source>
-        <translation>ビートを検出</translation>
+        <translation>ビート検出</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="66"/>
@@ -8892,12 +8892,12 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="80"/>
         <source>Custom Curve</source>
-        <translation>カスタム曲線</translation>
+        <translation>カスタムカーブ</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="81"/>
         <source>Custom curve</source>
-        <translation>カスタム曲線</translation>
+        <translation>カスタムカーブ</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="82"/>
@@ -9022,22 +9022,22 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="106"/>
         <source>Number of Labels</source>
-        <translation>ラベルの数</translation>
+        <translation>ラベル数</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="107"/>
         <source>Label Interval</source>
-        <translation>ラベルの間隔</translation>
+        <translation>ラベル間隔</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="108"/>
         <source>Number of labels</source>
-        <translation>ラベルの数</translation>
+        <translation>ラベル数</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="109"/>
         <source>Label interval (seconds)</source>
-        <translation>ラベルの間隔（秒）</translation>
+        <translation>ラベル間隔（秒）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="110"/>
@@ -9047,12 +9047,12 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="111"/>
         <source>Adjust label interval to fit length</source>
-        <translation>長さに合わせてラベルの間隔を調整</translation>
+        <translation>長さに合わせてラベル間隔を調整</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="112"/>
         <source>Label text</source>
-        <translation>ラベル文字</translation>
+        <translation>ラベルの文字</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="113"/>
@@ -9261,7 +9261,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="153"/>
         <source>Region around sounds</source>
-        <translation>サウンド継続領域</translation>
+        <translation>サウンド周囲の領域</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="154"/>
@@ -10357,12 +10357,12 @@ Daulton</source>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="103"/>
         <source>Paulstretch is only for an extreme time-stretch or “stasis” effect</source>
-        <translation>Paulstretchは極端なタイムストレッチあるいは“停滞的”エフェクト用です</translation>
+        <translation>Paulstretchは、極端なタイムストレッチや“静止”（ステイシス）効果専用です</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="187"/>
         <source>Requested value exceeds memory capacity.</source>
-        <translation>指定された値はメモリの許容範囲外です。</translation>
+        <translation>指定された値はメモリ容量を超えています。</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="224"/>
@@ -10371,10 +10371,10 @@ Daulton</source>
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>選択したオーディオが短すぎてプレビューできません。
+        <translation>オーディオ選択範囲が短すぎるためプレビューできません。
 
-オーディオの選択時間を少なくとも%1秒以上に延ばすか、
-‘時間分解能’を%2秒未満に減らしてください。</translation>
+オーディオ選択時間を%1秒以上にするか、
+“時間解像度”を%2秒未満にしてください。</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="234"/>
@@ -10385,8 +10385,8 @@ For the current audio selection, the maximum
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
         <translation>プレビューできません。
 
-現在のオーディオ選択では
-‘時間分解能’の最大値は%1秒です。</translation>
+現在のオーディオ選択範囲では
+“時間解像度”の最大値は%1秒です。</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="243"/>
@@ -10395,10 +10395,10 @@ For the current audio selection, the maximum
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>‘時間分解能’が選択範囲に対して長すぎます。
+        <translation>選択範囲に対して“時間解像度”が長すぎます。
 
-オーディオ選択を少なくとも%1秒以上に延ばすか、
-‘時間分解能’を%2秒未満に減らしてください。</translation>
+オーディオ選択範囲を%1秒以上にするか、
+“時間解像度”を%2秒未満にしてください。</translation>
     </message>
 </context>
 <context>
@@ -11150,7 +11150,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqView.qml" line="96"/>
         <source>Invert</source>
-        <translation>インバート（位相反転）</translation>
+        <translation>位相反転</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="205"/>
@@ -11438,7 +11438,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="87"/>
         <source>Time resolution</source>
-        <translation>時間分解能</translation>
+        <translation>時間解像度</translation>
     </message>
 </context>
 <context>
@@ -13201,7 +13201,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="112"/>
         <source>s</source>
         <extracomment>Abbreviation of &quot;seconds&quot;, used as a unit suffix</extracomment>
-        <translation>s</translation>
+        <translation>秒</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="75"/>
@@ -17640,13 +17640,13 @@ It will not be loaded.</source>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/BeatsNumericConverterFormatter.cpp" line="393"/>
         <source>bar:beat</source>
         <extracomment>&quot;bar&quot; and &quot;beat&quot; are musical notation elements.</extracomment>
-        <translation>小節: ビート</translation>
+        <translation>小節:ビート</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/BeatsNumericConverterFormatter.cpp" line="398"/>
         <source>bar:beat:tick</source>
         <extracomment>&quot;bar&quot; and &quot;beat&quot; are musical notation elements. &quot;tick&quot; corresponds to a 16th note.</extracomment>
-        <translation>小節: ビート: ティック</translation>
+        <translation>小節:ビート:ティック</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="688"/>
@@ -18953,7 +18953,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="111"/>
         <source>Add new location</source>
-        <translation>新しい場所を追加</translation>
+        <translation>新規場所を追加</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="52"/>
@@ -20441,7 +20441,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="514"/>
         <source>Your saved changes will be publicly visible. We will also need to generate a new MP3 for public playback.</source>
-        <translation>保存した変更内容は公開されます。一般公開用に新しいMP3ファイルを生成する必要があります。</translation>
+        <translation>保存した変更内容は公開されます。一般公開用に新規にMP3ファイルを生成する必要があります。</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="525"/>
@@ -20490,7 +20490,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="192"/>
         <source>Publish as new online score</source>
-        <translation>新しいオンラインスコアとして公開</translation>
+        <translation>新規オンラインスコアとして公開</translation>
     </message>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="199"/>
@@ -20506,7 +20506,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="206"/>
         <source>Upload as new audio file</source>
-        <translation>新しいオーディオファイルとしてアップロード</translation>
+        <translation>新規オーディオファイルとしてアップロード</translation>
     </message>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="209"/>
@@ -20897,7 +20897,7 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
         <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
-        <translation>復旧により新しいファイルが作成されます。元のファイルはそのまま残るため、別の方法も安全に試すことができます。</translation>
+        <translation>復旧によりファイルが新しく作成されます。元のファイルはそのまま残るため、別の方法も安全に試すことができます。</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
@@ -21214,7 +21214,7 @@ Please try again and select an original name.</source>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="121"/>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="149"/>
         <source>Add track</source>
-        <translation>トラックを追加</translation>
+        <translation>トラック追加</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="129"/>
@@ -22264,7 +22264,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/EditShortcutDialogContent.qml" line="109"/>
         <source>New shortcut:</source>
-        <translation>新しいショートカット:</translation>
+        <translation>新規ショートカット:</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/EditShortcutDialogContent.qml" line="122"/>
@@ -22398,7 +22398,7 @@ Do you want to overwrite them?</source>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="40"/>
         <source>Track view</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work only while a track or a track item has the keyboard focus</extracomment>
-        <translation>トラックビュー</translation>
+        <translation>トラック表示</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="44"/>
@@ -24245,7 +24245,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="61"/>
         <source>There are also a variety of new shortcuts that let you quickly access different delete behaviors. Go to %2 to learn more.</source>
-        <translation>削除時の異なる動作にすばやくアクセスできる新しいショートカットも多数用意されています。詳しくは、%2を参照してください。</translation>
+        <translation>削除時の異なる動作にすばやくアクセスできるショートカットも新たに多数用意されています。詳しくは、%2を参照してください。</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorPanel.qml" line="15"/>
@@ -24546,7 +24546,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityBox.qml" line="65"/>
         <source>Visible</source>
-        <translation>可視</translation>
+        <translation>表示</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityBox.qml" line="65"/>
@@ -25247,12 +25247,12 @@ Template for clip name generation on inserting new empty clip</extracomment>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/internal/WorkspacesTopPanel.qml" line="80"/>
         <source>Save layout as new workspace</source>
-        <translation>レイアウトを新しいワークスペースとして保存</translation>
+        <translation>レイアウトを新規ワークスペースとして保存</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/internal/WorkspacesTopPanel.qml" line="117"/>
         <source>Workspaces allow you to choose different configurations of the %1 interface. You can also save your own unique configurations as new workspaces.</source>
-        <translation>ワークスペースを使用すると、%1インターフェースの異なる構成を選択できます。独自の構成を新しいワークスペースとして保存することも可能です。</translation>
+        <translation>ワークスペースを使用すると、%1インターフェースの異なる構成を選択できます。独自の構成を新規ワークスペースとして保存することも可能です。</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/internal/WorkspacesView.qml" line="170"/>
@@ -25349,7 +25349,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
         <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="54"/>
         <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="55"/>
         <source>Create new workspace</source>
-        <translation>新しいワークスペースを作成</translation>
+        <translation>新規ワークスペースを作成</translation>
     </message>
 </context>
 <context>
