@@ -181,12 +181,8 @@ void Au3Player::playSelection(const PlaybackRegion& selection, std::optional<mus
     doPlay(startTime.value_or(selection.start), selection);
 }
 
-void Au3Player::setPlayedSelection(const PlaybackRegion& selection)
+void Au3Player::setPlayedSelection(const std::optional<PlaybackRegion>& selection)
 {
-    if (!selection.isValid()) {
-        return;
-    }
-
     if (const auto playbackMapper = m_playbackMapper.lock()) {
         playbackMapper->setSelection(toSelection(selection));
     }
