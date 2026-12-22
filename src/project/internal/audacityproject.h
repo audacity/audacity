@@ -95,6 +95,7 @@ public:
     bool hasUnsavedChanges() override;
 
     muse::Ret save(const muse::io::path_t& path = muse::io::path_t(), SaveMode saveMode = SaveMode::Save) override;
+    muse::Ret autoSave() override;
 
     const au::trackedit::ITrackeditProjectPtr trackeditProject() const override;
 
@@ -133,6 +134,7 @@ private:
     bool m_isImported = false;
     bool m_isCloudProject = false;
     bool m_needAutoSave = false;
+    bool m_isSavingOrClosing = false;
 
     std::shared_ptr<au::au3::IAu3Project> m_au3Project;
 

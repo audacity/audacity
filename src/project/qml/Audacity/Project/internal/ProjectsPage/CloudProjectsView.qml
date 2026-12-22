@@ -130,7 +130,11 @@ ProjectsView {
         case CloudProjectsModel.Error:
             return errorComp
         case CloudProjectsModel.Loading:
-            return loadingComp
+            // Show the spinner only when the first page is loading
+            if (cloudProjectsModel.rowCount == 0) {
+                return loadingComp
+            }
+            break
         case CloudProjectsModel.Fine:
             break
         }
@@ -156,6 +160,7 @@ ProjectsView {
             sideMargin: root.sideMargin
 
             cloudIndicatorAlwaysVisible: true
+            isLoadingMore: cloudProjectsModel.state === CloudProjectsModel.Loading
 
             navigationSection: root.navigationSection
             navigationOrder: root.navigationOrder
@@ -163,8 +168,8 @@ ProjectsView {
             gridAccessibleName: qsTrc("project", "Cloud projects grid")
             listAccessibleName: qsTrc("project", "Cloud projects list")
 
-            onOpenCloudProjectRequested: function (projectId) {
-                root.openCloudProjectRequested(projectId)
+            onOpenCloudProjectRequested: function (projectId, projectPath) {
+                root.openCloudProjectRequested(projectId, projectPath)
             }
         }
     }

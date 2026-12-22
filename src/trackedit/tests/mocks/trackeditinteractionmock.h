@@ -20,7 +20,6 @@ public:
     MOCK_METHOD(bool, trimTracksData, (const std::vector<trackedit::TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceTracksData, (const std::vector<trackedit::TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceClips, (const ClipKeyList&), (override));
-    MOCK_METHOD(bool, tracksDataIsSilent, (const std::vector<trackedit::TrackId>&, secs_t, secs_t), (const, override));
     MOCK_METHOD(bool, changeTrackTitle, (const trackedit::TrackId, const muse::String&), (override));
 
     MOCK_METHOD(bool, changeClipTitle, (const ClipKey&, const muse::String&), (override));
@@ -31,6 +30,8 @@ public:
     MOCK_METHOD(bool, changeClipColor, (const ClipKey&, ClipColorIndex), (override));
     MOCK_METHOD(bool, changeClipFadeIn, (const ClipKey&, secs_t, bool), (override));
     MOCK_METHOD(bool, changeClipFadeOut, (const ClipKey&, secs_t, bool), (override));
+    MOCK_METHOD(bool, changeClipFadeInType, (const ClipKey&, FadeType, bool), (override));
+    MOCK_METHOD(bool, changeClipFadeOutType, (const ClipKey&, FadeType, bool), (override));
     MOCK_METHOD(bool, changeTracksColor, (const TrackIdList&, ClipColorIndex), (override));
     MOCK_METHOD(bool, changeClipOptimizeForVoice, (const ClipKey&, bool), (override));
     MOCK_METHOD(bool, renderClipPitchAndSpeed, (const ClipKey&), (override));
@@ -45,6 +46,7 @@ public:
     MOCK_METHOD(bool, removeClip, (const ClipKey&), (override));
     MOCK_METHOD(bool, removeClips, (const ClipKeyList&, bool), (override));
     MOCK_METHOD(bool, removeTracksData, (const TrackIdList&, secs_t, secs_t, bool), (override));
+    MOCK_METHOD(bool, removeTracksDataInSpans, (const TrackIdList&, const std::vector<TimeSpan>&, bool), (override));
     MOCK_METHOD(muse::RetVal<ClipKeyList>, moveClips, (const ClipKeyList&, secs_t, int), (override));
     MOCK_METHOD(bool, moveRangeSelection, (secs_t, bool), (override));
     MOCK_METHOD(void, cancelItemDragEdit, (), (override));
@@ -100,6 +102,7 @@ public:
     MOCK_METHOD(bool, swapStereoChannels, (const TrackIdList&), (override));
     MOCK_METHOD(bool, splitStereoTracksToLRMono, (const TrackIdList&), (override));
     MOCK_METHOD(bool, splitStereoTracksToCenterMono, (const TrackIdList&), (override));
+    MOCK_METHOD(bool, mixStereoTracksDownToMono, (const TrackIdList&), (override));
     MOCK_METHOD(bool, makeStereoTrack, (const TrackId, const TrackId), (override));
     MOCK_METHOD(bool, resampleTracks, (const TrackIdList&, int), (override));
     MOCK_METHOD(muse::RetVal<TrackId>, mixAndRender, (const TrackIdList&, bool), (override));
@@ -130,10 +133,13 @@ public:
 
     MOCK_METHOD(bool, copyItems, (const ClipKeyList&, const LabelKeyList&), (override));
     MOCK_METHOD(bool, cutItems, (const ClipKeyList&, const LabelKeyList&, bool), (override));
+    MOCK_METHOD(bool, cutItemsRemovingTracksDataInSpans,
+                (const ClipKeyList&, const LabelKeyList&, const TrackIdList&, const std::vector<TimeSpan>&), (override));
     MOCK_METHOD(int64_t, itemGroupId, (const TrackItemKey&), (const, override));
     MOCK_METHOD(void, groupItems, (const TrackItemKeyList&), (override));
     MOCK_METHOD(void, ungroupItems, (const TrackItemKeyList&), (override));
     MOCK_METHOD(ItemKeys, itemsInGroup, (int64_t), (const, override));
+    MOCK_METHOD(ItemKeys, rangeSelectionMoveItems, (), (const, override));
 
     MOCK_METHOD(muse::Progress, progress, (), (const, override));
 };

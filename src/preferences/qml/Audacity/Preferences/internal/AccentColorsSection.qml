@@ -37,7 +37,7 @@ Row {
     property NavigationPanel navigation: NavigationPanel {
         name: titleLabel.text
         enabled: root.enabled && root.visible
-        direction: NavigationPanel.Horizontal
+        direction: NavigationPanel.Both
         accessible.name: titleLabel.text
 
         onActiveChanged: function (active) {

@@ -16,6 +16,9 @@ set( SOURCES
    AudioIOExt.h
    AudioIOListener.cpp
    AudioIOListener.h
+   CaptureRouting.cpp
+   CaptureRouting.h
+   PlaybackQueueDepth.h
    PlaybackSchedule.cpp
    PlaybackSchedule.h
    ProjectAudioIO.cpp

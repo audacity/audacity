@@ -34,6 +34,7 @@
 #include "effects/effects_base/effectscommands.h"
 #include "playback/playbackcommands.h"
 #include "project/projectcommands.h"
+#include "projectrecovery/projectrecoverycommands.h"
 #include "projectscene/projectscenecommands.h"
 #include "record/recordcommands.h"
 #include "trackedit/trackeditcommands.h"
@@ -65,6 +66,8 @@ static QString makeId(const Command& command, int itemIndex)
 static const QString RENAME_CLIP_ITEM_ID("rename-clip-item");
 static const QString RENAME_LABEL_ITEM_ID("rename-label-item");
 
+static const TranslatableString WINDOW_MENU_TITLE("appshell-menu-window", "&Window");
+
 AppMenuModel::AppMenuModel(QObject* parent)
     : AbstractMenuModel(parent)
 {
@@ -94,6 +97,9 @@ void AppMenuModel::load()
         makeEffectMenu(),
         makeAnalyzeMenu(),
         makeToolsMenu(),
+#ifdef Q_OS_MAC
+        makeWindowMenu(),
+#endif
         makeHelpMenu()
     };
 
@@ -108,7 +114,11 @@ void AppMenuModel::load()
 
     //! NOTE: removes some undesired platform-specific items
     //! (such as "Start Dictation" and "Special Characters" on macOS)
-    appMenuModelHook()->onAppMenuInited();
+#ifdef Q_OS_MAC
+    appMenuModelHook()->onAppMenuInited(WINDOW_MENU_TITLE.qTranslated());
+#else
+    appMenuModelHook()->onAppMenuInited(QString());
+#endif
 }
 
 bool AppMenuModel::isGlobalMenuAvailable()
@@ -362,8 +372,9 @@ MenuItem* AppMenuModel::makeRecordMenu()
         makeMenuItem(record::RECORD_ON_NEW_TRACK_COMMAND),
         makeMenuItem(record::RECORD_LEAD_IN_RECORDING_COMMAND),
         makeMenuItem(record::RECORD_TIMED_RECORDING_COMMAND),
-        //! makeMenuItem("toggle-sound-activated-recording"),
-        //! makeMenuItem("set-sound-activation-level"),
+        makeSeparator(),
+        makeMenuItem(record::RECORD_TOGGLE_SOUND_ACTIVATED_RECORDING_COMMAND),
+        makeMenuItem(record::RECORD_SET_SOUND_ACTIVATION_LEVEL_COMMAND),
     };
 
     return makeMenu(TranslatableString("appshell-menu-record", "&Record"), recordItems, "menu-record");
@@ -436,6 +447,16 @@ MenuItemList AppMenuModel::makeExtensionItems()
     return items;
 }
 
+MenuItem* AppMenuModel::makeWindowMenu()
+{
+    const MenuItemList windowItems {
+        makeMenuItem(APP_MINIMIZE_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Minimize")),
+        makeMenuItem(APP_ZOOM_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Zoom"))
+    };
+
+    return makeMenu(WINDOW_MENU_TITLE, windowItems, "menu-window");
+}
+
 MenuItem* AppMenuModel::makeHelpMenu()
 {
     MenuItemList helpItems {
@@ -492,7 +513,7 @@ muse::uicomponents::MenuItem* AppMenuModel::makeDiagnosticMenu()
         items << makeMenu(TranslatableString("appshell-menu-diagnostics", "A&ctions"), actionsItems, "menu-actions")
               << makeMenu(TranslatableString("appshell-menu-diagnostics", "&Accessibility"), accessibilityItems, "menu-accessibility")
               << makeMenu(TranslatableString("appshell-menu-diagnostics", "E&xtensions"), extensionsItems, "menu-extensions")
-              << makeMenu(TranslatableString("appshell-menu-diagnostics", "Test&flow"), testflowItems, "menu-testflow");
+              << makeMenu(TranslatableString::untranslatable("Test&flow"), testflowItems, "menu-testflow");
         //! TODO AU4
         // << makeMenuItem("multiwindows-dev-show-info");
     }
@@ -609,8 +630,11 @@ MenuItemList AppMenuModel::makeZoomItems()
         makeMenuItem(projectscene::PROJECTSCENE_ZOOM_TOGGLE_COMMAND),
         makeSeparator(),
         makeMenuItem(projectscene::PROJECTSCENE_ZOOM_TO_FIT_PROJECT_COMMAND),
-        // makeMenuItem("collapse-all-tracks"),
-        // makeMenuItem("expand-all-tracks")
+        makeSeparator(),
+        makeMenuItem(projectscene::PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND),
+        makeMenuItem(projectscene::PROJECTSCENE_COLLAPSE_ALL_TRACKS_COMMAND),
+        makeMenuItem(projectscene::PROJECTSCENE_EXPAND_ALL_TRACKS_COMMAND),
+        makeMenuItem(projectscene::PROJECTSCENE_RESET_ALL_TRACK_HEIGHTS_COMMAND),
     };
 
     return items;
@@ -628,6 +652,7 @@ MenuItemList AppMenuModel::makeMixItems()
     };
 
     return MenuItemList {
+        makeMenuItem(trackedit::TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND),
         makeMixItem(false, {}),
         makeMixItem(true, TranslatableString("appshell-menu-mix", "Mix and render to new track")),
     };
@@ -683,6 +708,8 @@ MenuItemList AppMenuModel::makeToolItems()
         makeMenuItem(effects::EFFECTS_PLUGIN_MANAGER_COMMAND),
         makeSeparator(),
         makeMenuItem(APP_TOGGLE_MACRO_MANAGER_PANEL_COMMAND),
+        makeSeparator(),
+        makeMenuItem(projectrecovery::PROJECT_RECOVERY_COMMAND),
         makeSeparator(),
         // makeMenuItem("manage-macros"),
     };

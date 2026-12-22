@@ -38,6 +38,7 @@ class VolumePressureMeterItemBase : public QQuickPaintedItem
     Q_PROPERTY(QColor gradientColorRed READ gradientColorRed WRITE setGradientColorRed NOTIFY gradientColorRedChanged)
     Q_PROPERTY(QColor meterBackgroundColor READ meterBackgroundColor WRITE setMeterBackgroundColor NOTIFY meterBackgroundColorChanged)
     Q_PROPERTY(QColor meterStrokeColor READ meterStrokeColor WRITE setMeterStrokeColor NOTIFY meterStrokeColorChanged)
+    Q_PROPERTY(qreal meterStrokeWidth READ meterStrokeWidth WRITE setMeterStrokeWidth NOTIFY meterStrokeWidthChanged)
     Q_PROPERTY(QColor maxPeakMarkerColor READ maxPeakMarkerColor WRITE setMaxPeakMarkerColor NOTIFY maxPeakMarkerColorChanged)
 
 public:
@@ -96,6 +97,9 @@ public:
     QColor meterStrokeColor() const { return m_meterStrokeColor; }
     void setMeterStrokeColor(const QColor& c);
 
+    qreal meterStrokeWidth() const { return m_meterStrokeWidth; }
+    void setMeterStrokeWidth(qreal v);
+
     QColor maxPeakMarkerColor() const { return m_maxPeakMarkerColor; }
     void setMaxPeakMarkerColor(const QColor& c);
 
@@ -116,6 +120,7 @@ signals:
     void gradientColorRedChanged();
     void meterBackgroundColorChanged();
     void meterStrokeColorChanged();
+    void meterStrokeWidthChanged();
     void maxPeakMarkerColorChanged();
 
 protected:
@@ -124,6 +129,7 @@ protected:
     qreal recentPeak() const { return m_recentPeak; }
     bool clipped() const { return m_clipped; }
     QColor recentPeakMarkerColor() const;
+    qreal outlineWidthFor(qreal smallestSide) const;
 
     virtual bool isClipping() const = 0;
     virtual qreal recentPeakFloor() const = 0;
@@ -161,6 +167,7 @@ private:
     QColor m_gradientColorRed;
     QColor m_meterBackgroundColor;
     QColor m_meterStrokeColor;
+    qreal m_meterStrokeWidth = 0.0;
     QColor m_maxPeakMarkerColor;
 };
 }

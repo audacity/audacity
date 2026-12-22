@@ -41,11 +41,6 @@ bool TrackeditInteraction::silenceClips(const ClipKeyList& clipKeyList)
     return withPlaybackStop(&ITrackeditInteraction::silenceClips, clipKeyList);
 }
 
-bool TrackeditInteraction::tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const
-{
-    return m_interaction->tracksDataIsSilent(tracksIds, begin, end);
-}
-
 bool TrackeditInteraction::changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title)
 {
     return m_interaction->changeTrackTitle(trackId, title);
@@ -89,6 +84,16 @@ bool TrackeditInteraction::changeClipFadeIn(const ClipKey& clipKey, secs_t durat
 bool TrackeditInteraction::changeClipFadeOut(const ClipKey& clipKey, secs_t duration, bool completed)
 {
     return m_interaction->changeClipFadeOut(clipKey, duration, completed);
+}
+
+bool TrackeditInteraction::changeClipFadeInType(const ClipKey& clipKey, FadeType type, bool completed)
+{
+    return m_interaction->changeClipFadeInType(clipKey, type, completed);
+}
+
+bool TrackeditInteraction::changeClipFadeOutType(const ClipKey& clipKey, FadeType type, bool completed)
+{
+    return m_interaction->changeClipFadeOutType(clipKey, type, completed);
 }
 
 bool TrackeditInteraction::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
@@ -160,6 +165,11 @@ bool TrackeditInteraction::removeClips(const ClipKeyList& clipKeyList, bool move
 bool TrackeditInteraction::removeTracksData(const TrackIdList& tracksIds, secs_t begin, secs_t end, bool moveClips)
 {
     return withPlaybackStop(&ITrackeditInteraction::removeTracksData, tracksIds, begin, end, moveClips);
+}
+
+bool TrackeditInteraction::removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips)
+{
+    return withPlaybackStop(&ITrackeditInteraction::removeTracksDataInSpans, tracksIds, spans, moveClips);
 }
 
 muse::RetVal<ClipKeyList> TrackeditInteraction::moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset,
@@ -412,6 +422,11 @@ bool TrackeditInteraction::splitStereoTracksToCenterMono(const TrackIdList& trac
     return withPlaybackStop(&ITrackeditInteraction::splitStereoTracksToCenterMono, tracksIds);
 }
 
+bool TrackeditInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksIds)
+{
+    return withPlaybackStop(&ITrackeditInteraction::mixStereoTracksDownToMono, tracksIds);
+}
+
 bool TrackeditInteraction::makeStereoTrack(const TrackId left, const TrackId right)
 {
     return withPlaybackStop(&ITrackeditInteraction::makeStereoTrack, left, right);
@@ -520,6 +535,12 @@ bool TrackeditInteraction::cutItems(const ClipKeyList& clipKeys, const LabelKeyL
     return withPlaybackStop(&ITrackeditInteraction::cutItems, clipKeys, labelKeys, moveClips);
 }
 
+bool TrackeditInteraction::cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys,
+                                                             const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans)
+{
+    return withPlaybackStop(&ITrackeditInteraction::cutItemsRemovingTracksDataInSpans, clipKeys, labelKeys, tracksIds, spans);
+}
+
 int64_t TrackeditInteraction::itemGroupId(const TrackItemKey& key) const
 {
     return m_interaction->itemGroupId(key);
@@ -538,6 +559,11 @@ void TrackeditInteraction::ungroupItems(const TrackItemKeyList& keys)
 ItemKeys TrackeditInteraction::itemsInGroup(int64_t id) const
 {
     return m_interaction->itemsInGroup(id);
+}
+
+ItemKeys TrackeditInteraction::rangeSelectionMoveItems() const
+{
+    return m_interaction->rangeSelectionMoveItems();
 }
 
 muse::Progress TrackeditInteraction::progress() const

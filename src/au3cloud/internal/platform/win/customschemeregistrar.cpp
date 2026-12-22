@@ -8,7 +8,9 @@
 #include <stdexcept>
 #include <string>
 
+#include "framework/global/iglobalconfiguration.h"
 #include "framework/global/log.h"
+#include "framework/global/modularity/ioc.h"
 
 //! Windows scheme registration writes these HKCU keys:
 //!
@@ -18,7 +20,7 @@
 //!     CurVer\(Default) = "<scheme>.Url.Audacity.4"
 //!   HKCU\Software\Classes\<scheme>.Url.Audacity.4
 //!     DefaultIcon\(Default)       = "<audacity.exe>,1"
-//!     shell\open\command\(Default) = "<audacity.exe> -u "%1""
+//!     shell\open\command\(Default) = "<audacity.exe>" [--user-data-dir "<dir>"] -u "%1"
 //!
 //! Rewritten on every launch so that whichever Audacity installation (both AU3 and AU4) started
 //! last owns the handler.
@@ -113,10 +115,18 @@ bool registerCustomScheme(const QString& scheme)
         RegistryKey icon(handler, L"DefaultIcon");
         icon.setValue(L"", filename + L",1");
 
+        muse::GlobalInject<muse::IGlobalConfiguration> globalConfiguration;
+        const muse::io::path_t userDataDir = globalConfiguration()->userDataDir();
+        std::wstring commandLine = L"\"" + filename + L"\"";
+        if (!userDataDir.empty()) {
+            commandLine += L" --user-data-dir \"" + userDataDir.toStdWString() + L"\"";
+        }
+        commandLine += L" -u \"%1\"";
+
         RegistryKey shell(handler, L"shell");
         RegistryKey open(shell, L"open");
         RegistryKey command(open, L"command");
-        command.setValue(L"", L"\"" + filename + L"\" -u \"%1\"");
+        command.setValue(L"", commandLine);
     } catch (const std::exception& e) {
         LOGE() << "registerCustomScheme failed: " << e.what();
         return false;

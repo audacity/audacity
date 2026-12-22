@@ -73,6 +73,11 @@ DropArea {
     }
 
     function handleOnEntered(drop, externalDrop) {
+        if (!dropController.canImport()) {
+            drop.accepted = false
+            return
+        }
+
         clearPreviewClipsTimer.stop()
 
         let urls = drop.urls
@@ -108,6 +113,11 @@ DropArea {
     }
 
     function handleOnDropped(drop, externalDrop) {
+        if (!dropController.canImport()) {
+            drop.accepted = false
+            return
+        }
+
         let dropX = 0
         let dropY = drop.y
         if (!externalDrop) {

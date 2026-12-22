@@ -64,6 +64,7 @@ from the project that will own the track.
 #include "au3-exceptions/InconsistencyException.h"
 
 #include <cmath>
+#include "au3-project-history/HistoryPushTest.h"
 
 using std::max;
 
@@ -632,10 +633,10 @@ bool WaveTrack::LinkConsistencyFix(const bool doFix)
         if (next == nullptr) {
             //next track is absent or not a wave track, fix and report error
             if (doFix) {
-                wxLogWarning(L"Right track %s is expected to be a WaveTrack."
+                wxLogWarning(L"Right track is expected to be a WaveTrack."
                              "\n Removing link from left wave track %s.",
-                             next->GetName(), GetName());
-                SetLinkType(LinkType::None);
+                             GetName());
+                SetLinkType(linkType = LinkType::None);
             }
             err = true;
         } else if (doFix) {
@@ -790,6 +791,36 @@ const WaveClipHolders& WaveTrack::NarrowClips() const
     return mClips;
 }
 
+Track::Holder WaveTrack::DuplicateForHistory() const
+{
+    const auto recordingClip = mRecordingClip.lock();
+    if (!recordingClip) {
+        return Track::DuplicateForHistory();
+    }
+    // Not even copied: the recording appends to it meanwhile
+    WaveClipHolders clips;
+    std::copy_if(mClips.begin(), mClips.end(), std::back_inserter(clips), [&](const auto& clip) { return clip != recordingClip; });
+    auto newTrack = EmptyCopy(NChannels());
+    newTrack->mLegacyFormat = mLegacyFormat;
+    newTrack->mLegacyRate = mLegacyRate;
+    newTrack->CopyClips(newTrack->mClips, newTrack->mpFactory, clips, true);
+    Track::CopyAttachments(*newTrack, *this, true);
+    return newTrack;
+}
+
+void WaveTrack::RestoreFromHistory(const Track& historyCopy)
+{
+    Track::RestoreFromHistory(historyCopy);
+    const auto& copy = static_cast<const WaveTrack&>(historyCopy);
+    assert(copy.NChannels() == NChannels());
+    WaveClipHolders clips;
+    CopyClips(clips, mpFactory, copy.mClips, true);
+    if (const auto recordingClip = mRecordingClip.lock()) {
+        clips.push_back(recordingClip);
+    }
+    mClips.swap(clips);
+}
+
 Track::Holder WaveTrack::Clone(bool backup) const
 {
     auto newTrack = EmptyCopy(NChannels());
@@ -899,6 +930,11 @@ void WaveTrack::SetPan(float newPan)
 float WaveChannel::GetChannelVolume(int channel) const
 {
     return GetTrack().GetChannelVolume(channel);
+}
+
+float WaveChannel::GetVolume() const
+{
+    return GetTrack().GetVolume();
 }
 
 float WaveTrack::GetChannelVolume(int channel) const
@@ -1084,7 +1120,8 @@ void WaveTrack::MakeMono()
     EraseChannelAttachments(1);
 }
 
-bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel)
+bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel, float leftWeight,
+                              float rightWeight)
 {
     WaveClipHolders stereoClips;
     std::copy_if(mClips.begin(), mClips.end(), std::back_inserter(stereoClips),
@@ -1098,7 +1135,7 @@ bool WaveTrack::MixDownToMono(const std::function<void(double)>& progress, const
     const auto clipProgress = [&](double p)
     { progress((p + i) / stereoClips.size()); };
     for (; i < stereoClips.size(); ++i) {
-        if (!stereoClips[i]->MakeMono(clipProgress, cancel)) {
+        if (!stereoClips[i]->MakeMono(clipProgress, cancel, leftWeight, rightWeight)) {
             return false;
         }
     }
@@ -1417,7 +1454,6 @@ void WaveTrack::ClearAndPasteAtSameTempo(
     const auto srcStartTime = SnapToSample(src.GetStartTime());
     const auto srcEndTime = SnapToSample(src.GetEndTime());
     const double dur = std::min(t1 - t0, srcEndTime);
-    const auto joinEnds = merge && std::abs((srcEndTime - srcStartTime) - dur) < LongSamplesToTime(1);
 
     // If duration is 0, then it's just a plain paste
     if (dur == 0.0) {
@@ -1489,6 +1525,9 @@ void WaveTrack::ClearAndPasteAtSameTempo(
         }
     }
 
+    const auto mergeLeft = merge && std::all_of(splits.begin(), splits.end(), [t0](const auto& split) { return split.time != t0; });
+    const auto mergeRight = merge && std::all_of(splits.begin(), splits.end(), [t1](const auto& split) { return split.time != t1; });
+
     const auto tolerance = 2.0 / track.GetRate();
 
     // Removes the fades from the track until the end
@@ -1513,12 +1552,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
     // And paste in the new data
     track.PasteWaveTrackAtSameTempo(t0, src, merge, moveClips);
 
-    // First, merge the new clip(s) in with the existing clips
-    if (merge && splits.size() > 0) {
-        {
-            // Now t1 represents the absolute end of the pasted data.
-            t1 = t0 + srcEndTime;
+    const auto warpedT1 = t0 + srcEndTime;
 
+    // First, merge the new clip(s) in with the existing clips
+    // Splits that were there before the operation are not ours to merge.
+    if (merge && splits.size() > 0) {
+        if (mergeRight) {
             // Get a sorted array of the clips
             auto clips = track.SortedIntervalArray();
 
@@ -1528,10 +1567,9 @@ void WaveTrack::ClearAndPasteAtSameTempo(
             for (const auto clip : clips) {
                 // Merge this clip and the previous clip if the end time
                 // falls within it and this isn't the first clip in the track.
-                if (fabs(t1 - clip->GetPlayStartTime()) < tolerance) {
+                if (fabs(warpedT1 - clip->GetPlayStartTime()) < tolerance) {
                     if (prev && clip->HasEqualPitchAndSpeed(*prev)) {
-                        track.MergeClips(
-                            track.GetClipIndex(*prev), track.GetClipIndex(*clip));
+                        track.MergeClips(track.GetClipIndex(*prev), track.GetClipIndex(*clip));
                     }
                     break;
                 }
@@ -1539,7 +1577,7 @@ void WaveTrack::ClearAndPasteAtSameTempo(
             }
         }
 
-        {
+        if (mergeLeft) {
             // Refill the array since clips have changed.
             auto clips = track.SortedIntervalArray();
 
@@ -1552,8 +1590,7 @@ void WaveTrack::ClearAndPasteAtSameTempo(
                     // prev ends.
                     // use Weak-guarantee
                     if (clip->HasEqualPitchAndSpeed(*prev)) {
-                        track.MergeClips(
-                            track.GetClipIndex(*prev), track.GetClipIndex(*clip));
+                        track.MergeClips(track.GetClipIndex(*prev), track.GetClipIndex(*clip));
                     }
                     break;
                 }
@@ -1640,14 +1677,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
                     // the clip leftwards. We don't want this in this case.
                     clip->ShiftBy(trim);
                     attachLeft(*clip, *split.right);
-                    break;
                 } else if (clip->GetPlayEndSample()
                            == track.TimeToLongSamples(at) && split.left) {
                     // Satisfy the precondition of attachRight first!
                     clip->Clear(
                         clip->GetPlayEndTime(), clip->GetSequenceEndTime());
                     attachRight(*clip, *split.left);
-                    break;
                 }
             }
         }
@@ -1665,10 +1700,12 @@ void WaveTrack::ClearAndPasteAtSameTempo(
         }
     }
 
-    if (joinEnds) {
-        const auto delta = LongSamplesToTime(1);
+    const auto delta = LongSamplesToTime(1);
+    if (mergeLeft) {
         track.Join(t0 - delta, t0 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
-        track.Join(t1 - delta, t1 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
+    }
+    if (mergeRight) {
+        track.Join(warpedT1 - delta, warpedT1 + delta, {}, false /* evenIfPitchOrSpeedMismatch */);
     }
 
     edgeFades.Restore(track, newTime);
@@ -2121,7 +2158,11 @@ void WaveTrack::InsertSilence(double t, double len)
         THROW_INCONSISTENCY_EXCEPTION;
     }
 
-    auto&& clips = Intervals();
+    WaveClipHolders recordingClips;
+    if (const auto pClip = mRecordingClip.lock()) {
+        recordingClips.push_back(pClip);
+    }
+    const WaveClipHolders& clips = recordingClips.empty() ? mClips : recordingClips;
     if (clips.empty()) {
         // Special case if there is no clip yet
         auto clip = CreateClip(0);
@@ -2141,7 +2182,7 @@ void WaveTrack::InsertSilence(double t, double len)
         }
 
         // use No-fail-guarantee
-        for (const auto&& clip : clips) {
+        for (const auto& clip : clips) {
             if (clip->BeforePlayRegion(t)) {
                 clip->ShiftBy(len);
             }
@@ -2568,7 +2609,11 @@ bool WaveTrack::Append(size_t iChannel,
     assert(iChannel < NChannels());
     auto pTrack = this;
     constSamplePtr buffers[]{ buffer };
-    auto pClip = RightmostOrNewClip();
+    // The recording clip isn't necessarily the rightmost anymore
+    auto pClip = mRecordingClip.lock();
+    if (!pClip) {
+        pClip = RightmostOrNewClip();
+    }
     return pClip->Append(iChannel, 1,
                          buffers, format, len, stride, effectiveFormat);
 }
@@ -2628,6 +2673,10 @@ size_t WaveTrack::GetIdealBlockSize()
 clip gets appended; no previously saved contents are lost. */
 void WaveTrack::Flush()
 {
+    if (const auto pClip = mRecordingClip.lock()) {
+        pClip->Flush();
+        return;
+    }
     if (NIntervals() == 0) {
         return;
     }
@@ -2794,6 +2843,35 @@ void WaveTrack::WriteXML(XMLWriter& xmlFile) const
     }
 }
 
+namespace {
+std::optional<std::vector<std::shared_ptr<WaveClip> > > WithRoomForRecording(const WaveClip& clip, const WaveClip& recordingClip,
+                                                                             const SampleBlockFactoryPtr& factory)
+{
+    const double begin = recordingClip.GetPlayStartTime();
+    // `GetSequenceEndTime` rather than `GetPlayEndTime` because we only want to account for the audio that was flushed.
+    const double end = recordingClip.GetSequenceEndTime();
+    if (end <= begin || end <= clip.GetPlayStartTime() || begin >= clip.GetPlayEndTime()) {
+        return std::nullopt;
+    }
+    constexpr auto copyGroupId = true;
+    constexpr auto backup = true;
+    std::vector<std::shared_ptr<WaveClip> > result;
+    if (begin > clip.GetPlayStartTime()) {
+        const auto left = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        left->TrimRightTo(begin);
+        left->OnSplit(ClipSide::Right);
+        result.push_back(left);
+    }
+    if (end < clip.GetPlayEndTime()) {
+        const auto right = WaveClip::NewSharedFrom(clip, factory, copyGroupId, backup);
+        right->TrimLeftTo(end);
+        right->OnSplit(ClipSide::Left);
+        result.push_back(right);
+    }
+    return result;
+}
+}
+
 void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
                             size_t iChannel, size_t nChannels)
 // may throw
@@ -2852,7 +2930,25 @@ void WaveTrack::WriteOneXML(const WaveChannel& channel, XMLWriter& xmlFile,
         WaveTrackIORegistry::Get().CallWriters(track, xmlFile);
     }
 
+    const auto recordingClip = track.mRecordingClip.lock();
+    // The history must be free of pending, recording clips.
+    const bool forHistoryPushTest = xmlFile.WritesFor<HistoryPushTest>();
     for (const auto& clip : channel.Intervals()) {
+        if (recordingClip && &clip->GetClip() == recordingClip.get()) {
+            if (!forHistoryPushTest) {
+                // The recording clip is always written as-is. It's the other clips that need to make room.
+                clip->WriteXML(xmlFile);
+            }
+            continue;
+        }
+        if (recordingClip && !forHistoryPushTest) {
+            if (const auto pieces = WithRoomForRecording(clip->GetClip(), *recordingClip, track.mpFactory)) {
+                for (const auto& piece : *pieces) {
+                    piece->WriteXML(iChannel, xmlFile);
+                }
+                continue;
+            }
+        }
         clip->WriteXML(xmlFile);
     }
 
@@ -3343,6 +3439,16 @@ auto WaveTrack::NewestOrNewClip() -> IntervalHolder
     } else {
         return mClips.back();
     }
+}
+
+void WaveTrack::SetRecordingClip(const IntervalHolder& clip)
+{
+    mRecordingClip = clip;
+}
+
+auto WaveTrack::GetRecordingClip() const -> IntervalHolder
+{
+    return mRecordingClip.lock();
 }
 
 /*! @excsafety{No-fail} */

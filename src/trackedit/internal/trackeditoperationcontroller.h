@@ -48,7 +48,6 @@ public:
     bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceClips(const ClipKeyList& clipKeyList) override;
-    bool tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
 
     bool changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle) override;
@@ -59,6 +58,8 @@ public:
     bool changeClipColor(const ClipKey& clipKey, ClipColorIndex colorIndex) override;
     bool changeClipFadeIn(const ClipKey& clipKey, secs_t duration, bool completed) override;
     bool changeClipFadeOut(const ClipKey& clipKey, secs_t duration, bool completed) override;
+    bool changeClipFadeInType(const ClipKey& clipKey, FadeType type, bool completed) override;
+    bool changeClipFadeOutType(const ClipKey& clipKey, FadeType type, bool completed) override;
     bool changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex) override;
     bool changeClipOptimizeForVoice(const ClipKey& clipKey, bool optimize) override;
     bool renderClipPitchAndSpeed(const ClipKey& clipKey) override;
@@ -73,6 +74,7 @@ public:
     bool removeClip(const ClipKey& clipKey) override;
     bool removeClips(const ClipKeyList& clipKeyList, bool moveClips) override;
     bool removeTracksData(const TrackIdList& tracksIds, secs_t begin, secs_t end, bool moveClips) override;
+    bool removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips) override;
     muse::RetVal<ClipKeyList> moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset, int trackPositionOffset) override;
     bool moveRangeSelection(secs_t timePositionOffset, bool completed) override;
     void cancelItemDragEdit() override;
@@ -131,6 +133,7 @@ public:
     bool swapStereoChannels(const TrackIdList& tracksIds) override;
     bool splitStereoTracksToLRMono(const TrackIdList& tracksIds) override;
     bool splitStereoTracksToCenterMono(const TrackIdList& tracksIds) override;
+    bool mixStereoTracksDownToMono(const TrackIdList& tracksIds) override;
     bool makeStereoTrack(const TrackId left, const TrackId right) override;
     bool resampleTracks(const TrackIdList& tracksIds, int rate) override;
     muse::RetVal<TrackId> mixAndRender(const TrackIdList& tracksIds, bool toNewTrack) override;
@@ -161,25 +164,32 @@ public:
 
     bool copyItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys) override;
     bool cutItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, bool moveClips) override;
+    bool cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, const TrackIdList& tracksIds,
+                                           const std::vector<TimeSpan>& spans) override;
     int64_t itemGroupId(const TrackItemKey& key) const override;
     void groupItems(const TrackItemKeyList& keys) override;
     void ungroupItems(const TrackItemKeyList& keys) override;
     ItemKeys itemsInGroup(int64_t id) const override;
+    ItemKeys rangeSelectionMoveItems() const override;
 
     muse::Progress progress() const override;
 
 private:
+    bool doRemoveTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips);
+
     std::optional<TrackType> itemTrackType(const TrackItemKey& key) const;
     void setItemGroupId(const TrackItemKey& key, int64_t id);
 
     muse::RetVal<ItemKeys> moveItems(const ClipKeyList& clips, const LabelKeyList& labels, secs_t timeOffset, int trackOffset);
+    ItemKeys withWholeGroups(const ItemKeys& items) const;
+    secs_t clampRangeMoveOffset(const ItemKeys& items, secs_t offset) const;
 
     void pushProjectHistoryJoinState(secs_t start, secs_t duration);
     void pushProjectHistoryDuplicateState();
     void pushProjectHistorySplitDeleteState();
     void pushProjectHistoryDeleteState(secs_t start, secs_t duration);
     std::optional<secs_t> shortestLabelDuration(const LabelKeyList& labelKeys) const;
-    secs_t clampBoundaryDeltaToSelectedItems(secs_t deltaSec, secs_t minClipDuration, const LabelKeyList& labelKeys) const;
+    secs_t clampShrinkDeltaToLabels(secs_t deltaSec, const LabelKeyList& labelKeys) const;
 
     bool isClipsSelected() const;
     ClipKeyList selectedClips() const;
@@ -188,9 +198,13 @@ private:
     LabelKeyList selectedLabels() const;
 
     std::pair<std::string, std::string> stretchHistoryDescriptions(const ClipKeyList& clipKeyList, bool hasLabels, bool isLeft) const;
+    //! A boundary drag reports each step; the step that completes it is often unchanged
+    //! (released where the last move left it), so what counts is whether the whole drag changed anything
+    bool accumulateBoundaryEdit(bool changed, bool completed);
 
     const std::unique_ptr<IUndoManager> m_undoManager;
     bool m_movingItems = false;
+    bool m_boundaryEditChanged = false;
     muse::async::Notification m_cancelDragEditRequested;
 };
 }

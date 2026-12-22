@@ -37,7 +37,8 @@ Item {
     required property bool selectionEditInProgress
     required property bool verticalSelectionEditInProgress
 
-    property alias bottomSeparatorHeight: sep.height
+    //! Space reserved under the track content, between this track and the next
+    readonly property int bottomSeparatorHeight: 2
 
     property alias contentItem: contentLoader.item
 
@@ -47,6 +48,7 @@ Item {
     signal setHoveredItemKey(var itemKey)
 
     signal itemHeaderHoveredChanged(bool val)
+    signal itemHeaderPressed(var itemKey)
 
     signal itemSelectedRequested
     signal selectionResetRequested
@@ -102,7 +104,7 @@ Item {
 
         anchors.top: root.top
         anchors.bottom: root.bottom
-        anchors.bottomMargin: sep.thickness
+        anchors.bottomMargin: root.bottomSeparatorHeight
 
         width: 2
         color: ui.theme.extra["record_color"]
@@ -140,7 +142,7 @@ Item {
 
         anchors.top: root.top
         anchors.bottom: root.bottom
-        anchors.bottomMargin: sep.thickness
+        anchors.bottomMargin: root.bottomSeparatorHeight
 
         visible: root.isDataSelected
         color: ui.theme.extra["selection_highlight_color"]
@@ -151,7 +153,7 @@ Item {
         id: selectedTrackHighlight
 
         anchors.fill: parent
-        anchors.bottomMargin: sep.thickness
+        anchors.bottomMargin: root.bottomSeparatorHeight
         anchors.leftMargin: (canvas && canvas.anchors && canvas.anchors.leftMargin) ? -canvas.anchors.leftMargin : 0
 
         color: ui.theme.extra["white_color"]
@@ -164,7 +166,7 @@ Item {
         id: defaultTrackHighlight
 
         anchors.fill: parent
-        anchors.bottomMargin: sep.thickness
+        anchors.bottomMargin: root.bottomSeparatorHeight
         anchors.leftMargin: (canvas && canvas.anchors && canvas.anchors.leftMargin) ? -canvas.anchors.leftMargin : 0
 
         color: ui.theme.extra["white_color"]
@@ -223,12 +225,31 @@ Item {
         border.width: 2
     }
 
+    //! Track outline, visible in the high-contrast themes only.
+    //! The lines sit just inside the focus outline, above the track content.
+    SeparatorLine {
+        id: sepTop
+
+        z: 1
+
+        color: ui.theme.extra["track_separator_color"] ?? "transparent"
+        anchors.top: parent.top
+        anchors.leftMargin: trackFocusState.border.width
+        anchors.rightMargin: trackFocusState.border.width
+        thickness: 1
+    }
+
     SeparatorLine {
         id: sep
 
-        color: "transparent"
+        z: 1
+
+        color: ui.theme.extra["track_separator_color"] ?? "transparent"
         anchors.bottom: parent.bottom
-        thickness: 2
+        anchors.bottomMargin: trackFocusState.border.width
+        anchors.leftMargin: trackFocusState.border.width
+        anchors.rightMargin: trackFocusState.border.width
+        thickness: 1
     }
 
     Connections {

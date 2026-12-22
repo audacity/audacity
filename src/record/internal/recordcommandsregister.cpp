@@ -18,11 +18,12 @@ const std::vector<CommandInfo> s_commandInfos = {
     CommandInfo{
         RECORD_START_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
-        TranslatableString("command", "Record on current track"),
+        TranslatableString("command", "Record"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Record on current track"),
+        TranslatableString("command_description", "Record"),
         InputSchema(),
-        Decoration(IconCode::Code::RECORD_FILL)
+        Decoration(IconCode::Code::RECORD_FILL),
+        Availability::All
     },
     CommandInfo{
         RECORD_ON_NEW_TRACK_COMMAND,
@@ -31,16 +32,30 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Record on new track"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
+    },
+    CommandInfo{
+        RECORD_SECOND_CHOICE_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short.
+        //: Records the other way than Record: on a new track, or on the current track when "Record on a new track" is turned on
+        TranslatableString("command", "Record (second choice)"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description",
+                           "Record on a new track, or on the current track when “Record on a new track” is turned on in Preferences"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
     },
     CommandInfo{
         RECORD_PAUSE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Pause"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Pause"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Pause recording"),
         InputSchema(),
-        Decoration(IconCode::Code::PAUSE_FILL)
+        Decoration(IconCode::Code::PAUSE_FILL),
+        Availability::All
     },
     CommandInfo{
         RECORD_STOP_COMMAND,
@@ -49,7 +64,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Stop record"),
         InputSchema(),
-        Decoration(IconCode::Code::STOP_FILL)
+        Decoration(IconCode::Code::STOP_FILL),
+        Availability::All
     },
     CommandInfo{
         RECORD_LEVEL_COMMAND,
@@ -68,7 +84,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Show mic metering"),
         InputSchema(),
-        Decoration(rcommand::Checkable::Yes)
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         RECORD_TOGGLE_INPUT_MONITORING_COMMAND,
@@ -77,7 +94,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Turn on input monitoring"),
         InputSchema(),
-        Decoration(rcommand::Checkable::Yes)
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         RECORD_LEAD_IN_RECORDING_COMMAND,
@@ -86,7 +104,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Start lead-in recording"),
         InputSchema(),
-        Decoration(IconCode::Code::RECORD_FILL)
+        Decoration(IconCode::Code::RECORD_FILL),
+        Availability::UI
     },
     CommandInfo{
         RECORD_TIMED_RECORDING_COMMAND,
@@ -94,6 +113,26 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command", "Timed recording"),
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Set up a timed recording"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        RECORD_TOGGLE_SOUND_ACTIVATED_RECORDING_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Turn on sound activated recording"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Turn on sound activated recording"),
+        InputSchema(),
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
+    },
+    CommandInfo{
+        RECORD_SET_SOUND_ACTIVATION_LEVEL_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Set sound activation level…"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Set sound activation level"),
         InputSchema(),
         Decoration(),
         Availability::UI

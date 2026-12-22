@@ -59,6 +59,7 @@ time warp info and AudioIOListener and whether the playback is looped.
 
 *//*******************************************************************/
 #include "AudioIO.h"
+#include "PlaybackQueueDepth.h"
 
 #include "AudioIOExt.h"
 #include "AudioIOListener.h"
@@ -656,6 +657,10 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
         }
     }
 
+    if (options.onStreamOpening) {
+        options.onStreamOpening(mRate, numPlaybackChannels, numCaptureChannels);
+    }
+
     StartMeters();
 
 #ifdef USE_PORTMIXER
@@ -691,7 +696,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
                                      usePlayback ? &playbackParameters : NULL,
                                      mRate, paFramesPerBufferUnspecified,
                                      paNoFlag,
-                                     audacityAudioCallback, lpUserData);
+                                     options.deviceCallback ? options.deviceCallback : audacityAudioCallback, lpUserData);
         if (mLastPaError == paNoError) {
             const auto stream = Pa_GetStreamInfo(mPortStreamV19);
             // Use the reported latency as a hint about the hardware buffer size
@@ -850,30 +855,17 @@ void AudioIO::ConfigureCaptureRouting(size_t inputChannelsCount)
         return;
     }
 
-    const auto captureChannelsCount = mCaptureChannelLayout.size();
+    CaptureRouting routing = MakeCaptureRouting(inputChannelsCount, mCaptureChannelLayout.size());
+    mTrackChannelSourceMap = std::move(routing.trackChannels);
+    mCaptureNeedsMixdown = routing.needsMixdown;
+}
 
-    mTrackChannelSourceMap.resize(captureChannelsCount);
-
-    // Only allow up/down mixing for mono<->stereo cases
-    const bool canMix = (inputChannelsCount <= 2 && captureChannelsCount <= 2);
-
-    if (canMix && inputChannelsCount == 2 && captureChannelsCount == 1) {
-        // Stereo input -> Mono track: mix both input channels to mono
-        mCaptureNeedsMixdown = true;
-        mTrackChannelSourceMap[0].push_back(0);
-        mTrackChannelSourceMap[0].push_back(1);
-    } else if (canMix && inputChannelsCount == 1 && captureChannelsCount == 2) {
-        // Mono input -> Stereo track: duplicate mono to both channels
-        mCaptureNeedsMixdown = false;
-        mTrackChannelSourceMap[0].push_back(0);
-        mTrackChannelSourceMap[1].push_back(0);
-    } else {
-        // 1 to 1 mapping
-        mCaptureNeedsMixdown = false;
-        for (size_t t = 0; t < std::min(captureChannelsCount, inputChannelsCount); ++t) {
-            mTrackChannelSourceMap[t].push_back(t);
-        }
-    }
+void AudioIO::SetMonitoredTracks(const std::vector<MonitoredTrack>& tracks)
+{
+    MonitoredTracks monitored;
+    monitored.count = std::min(tracks.size(), MaxMonitoredTracks);
+    std::copy_n(tracks.begin(), monitored.count, monitored.tracks.begin());
+    mMonitoredTracks.Write(monitored);
 }
 
 void AudioIO::StartMonitoring(const AudioIOStartTransportOptions& options)
@@ -982,6 +974,7 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     t1 = std::min(t1, mixerLimit);
 
     mLostSamples = 0;
+    mCapturedFrames = 0;
     mLostCaptureIntervals.clear();
     mDetectDropouts
         =gPrefs->Read(WarningDialogKey(wxT("DropoutDetected")), true) != 0;
@@ -1010,27 +1003,13 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     //       captureFormat == mCaptureFormat) {
 
     mSoftwarePlaythrough = options.inputMonitoring;
-    mPauseRec = SoundActivatedRecord.Read();
+    mPauseRec = options.soundActivatedRecording && !sequences.captureSequences.empty();
     gPrefs->Read(wxT("/AudioIO/Microfades"), &mbMicroFades, false);
-    int silenceLevelDB;
-    gPrefs->Read(wxT("/AudioIO/SilenceLevel"), &silenceLevelDB, -50);
-    int dBRange = DecibelScaleCutoff.Read();
-    if (silenceLevelDB < -dBRange) {
-        silenceLevelDB = -dBRange + 3;
-        // meter range was made smaller than SilenceLevel
-        // so set SilenceLevel reasonable
-
-        // PRL:  update prefs, or correct it only in-session?
-        // The behavior (as of 2.3.1) was the latter, the code suggested that
-        // the intent was the former;  I preserve the behavior, but uncomment
-        // this if you disagree.
-        // gPrefs->Write(wxT("/AudioIO/SilenceLevel"), silenceLevelDB);
-        // gPrefs->Flush();
-    }
-    mSilenceLevel = DB_TO_LINEAR(silenceLevelDB); // meter goes -dBRange dB -> 0dB
+    mSilenceLevel = DB_TO_LINEAR(options.soundActivationLevelDb);
 
     // Clamp lead-in time so we don't play before time 0
     const auto leadInTime = std::max(0.0, std::min(t0, options.leadInTime));
+    mSoundActivationSuspended.store(mPauseRec && leadInTime <= 0.0, std::memory_order_relaxed);
     mRecordingSchedule = {};
     mRecordingSchedule.mLeadInTime = leadInTime;
     mRecordingSchedule.mLatencyCompensation = AudioIOLatencyCompensation.Read() / 1000.0;
@@ -1042,12 +1021,9 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     mListener = options.listener;
     mRate    = options.rate;
 
-    // Discard callback info left unconsumed by the previous stream: the
-    // consumer stops reading before the callbacks stop pushing, and a stale
-    // backlog would be misattributed to this stream's timeline.
-    mAudioCallbackInfoQueue.Clear();
+    mNumFramesThroughCallback = 0;
 
-    mSeek    = 0;
+    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     mLastRecordingOffset = 0;
     mCaptureSequences = sequences.captureSequences;
     mPlaybackSequences = sequences.playbackSequences;
@@ -1138,7 +1114,7 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     mPlaybackSchedule.GetPolicy().Initialize(mPlaybackSchedule, mRate);
 
     mCaptureClockDiscardFrames = static_cast<unsigned long long>(
-        std::max(0.0, -mRecordingSchedule.TotalCorrection()) * mRate);
+        std::max(0.0, -mRecordingSchedule.mLatencyCompensation) * mRate);
 
     auto range = Extensions();
     successAudio = successAudio
@@ -1374,6 +1350,9 @@ bool AudioIO::AllocateBuffers(
     mMinCaptureSecsToCopy
         =0.2;
 
+    // Whole, for the buffer sizes to stay multiples of mPlaybackSamplesToCopy
+    const auto maxDeviceClockRatio = static_cast<size_t>(std::ceil(std::max(1.0, options.maxDeviceClockRatio)));
+
     bool bDone;
     do{
         bDone = true; // assume success
@@ -1391,6 +1370,12 @@ bool AudioIO::AllocateBuffers(
 
                 // Adjust mPlaybackRingBufferSecs correspondingly
                 mPlaybackRingBufferSecs = PlaybackPolicy::Duration { playbackBufferSize / mRate };
+
+                // A device callback that asks for more frames than the device plays empties the buffers as many
+                // times faster. Room is made for that, but FillPlayBuffers only uses as much as the ratio then is.
+                mPlaybackQueueNominalSize = playbackBufferSize;
+                mDeviceClockRatio = options.deviceClockRatio;
+                playbackBufferSize *= maxDeviceClockRatio;
 
                 mPlaybackBuffers.resize(0);
                 mProcessingBuffers.resize(0);
@@ -1461,7 +1446,7 @@ bool AudioIO::AllocateBuffers(
                     assert(pSequence->FindChannelGroup());
                     // use sequence time for the end time, not real time!
                     double startTime, endTime;
-                    if (!sequences.leadInTimeSequences.empty()) {
+                    if (mRecordingSchedule.mLeadInTime > 0.0) {
                         startTime = mPlaybackSchedule.mT0;
                     } else {
                         startTime = t0;
@@ -1501,8 +1486,9 @@ bool AudioIO::AllocateBuffers(
                 mPlaybackSchedule.mTimeQueue.Init(timeQueueSize);
             }
 
-            const size_t playbackBufferSize = std::max((size_t)lrint(
-                                                           mRate * mPlaybackRingBufferSecs.count()), mHardwarePlaybackLatencyFrames * 2);
+            const size_t playbackBufferSize = maxDeviceClockRatio * std::max((size_t)lrint(
+                                                                                 mRate * mPlaybackRingBufferSecs.count()),
+                                                                             mHardwarePlaybackLatencyFrames * 2);
             for (auto& track : mPlaybackTracks) {
                 for (auto& buffer : track.mBuffers) {
                     buffer.reset();
@@ -1603,6 +1589,7 @@ void AudioIO::StopTransport()
         return;
     }
 
+    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     StopMeters();
     ResetMeters();
 
@@ -1698,6 +1685,8 @@ void AudioIO::StopTransport()
     const auto wasPlaying = mNumPlaybackChannels > 0;
     const auto wasRecording = mNumCaptureChannels > 0;
     mNumCaptureChannels = mNumPlaybackChannels = 0;
+    mPauseRec = false;
+    mSoundActivationSuspended.store(false, std::memory_order_relaxed);
 
     // No longer need effects processing. This must be done after the stream is stopped
     // to prevent the callback from being invoked after the effects are finalized.
@@ -1824,9 +1813,9 @@ void AudioIO::StopTransport()
     mPlaybackSchedule.ResetMode();
 }
 
-void AudioIO::Seek(double seconds)
+void AudioIO::SeekTo(double time)
 {
-    mSeek = seconds;
+    mSeekTime.store(time, std::memory_order_release);
 }
 
 void AudioIO::SetPaused(bool state, bool publish)
@@ -2021,7 +2010,16 @@ void AudioIO::FillPlayBuffers()
 
     // To keep things simple, we write no more data than is vacant in
     // ALL buffers, and advance the global time by that much.
-    auto nAvailable = GetCommonlyFreePlayback();
+    // Nor more than what the device clock ratio takes, where there is one: see GetPlaybackQueueDepth
+    const PlaybackQueueDepth depth = mDeviceClockRatio
+                                     ? GetPlaybackQueueDepth(mPlaybackQueueNominalSize, mPlaybackQueueMinimum,
+                                                             mPlaybackSamplesToCopy, mDeviceClockRatio())
+                                     : PlaybackQueueDepth { std::numeric_limits<size_t>::max(), mPlaybackQueueMinimum };
+    const auto GetAvailable = [&]() -> size_t {
+        const auto nWritten = GetCommonlyWrittenForPlayback();
+        return std::min(GetCommonlyFreePlayback(), depth.target - std::min(depth.target, nWritten));
+    };
+    auto nAvailable = GetAvailable();
 
     // Don't fill the buffers at all unless we can do
     // at least mPlaybackSamplesToCopy. This improves performance
@@ -2040,7 +2038,7 @@ void AudioIO::FillPlayBuffers()
         // Note that reader might concurrently consume between loop passes below
         // So this might not be nondecreasing
         auto nReady = GetCommonlyWrittenForPlayback();
-        return mPlaybackQueueMinimum - std::min(mPlaybackQueueMinimum, nReady);
+        return depth.minimum - std::min(depth.minimum, nReady);
     };
     auto nNeeded = GetNeeded();
 
@@ -2068,8 +2066,10 @@ void AudioIO::FillPlayBuffers()
 
     while (true) {
         // Limit maximum buffer size (increases performance)
+        // No more at a time than the mixers have room for, which is for mPlaybackQueueMinimum: the minimum that a
+        // device clock ratio takes may be more, and is then reached in several passes of this loop
         auto available = std::min(nAvailable,
-                                  std::max(nNeeded, mPlaybackSamplesToCopy));
+                                  std::max(std::min(nNeeded, mPlaybackQueueMinimum), mPlaybackSamplesToCopy));
 
         // After each loop pass or after break
         Finally Do{ Flush };
@@ -2088,7 +2088,7 @@ void AudioIO::FillPlayBuffers()
         }
 
         // Might increase because the reader consumed some
-        nAvailable = GetCommonlyFreePlayback();
+        nAvailable = GetAvailable();
     }
 }
 
@@ -2299,11 +2299,7 @@ bool AudioIO::ProcessPlaybackSlices(
                         samplesAvailable, 0);
                 }
             } else if (numChannels == 1) {
-                float maxVolume = 0.0f;
-
-                for (unsigned n = 0; n < mNumPlaybackChannels; ++n) {
-                    maxVolume = std::max(maxVolume, seq->GetChannelVolume(n));
-                }
+                const float trackVolume = seq->GetVolume();
 
                 // Mix mono source is duplicated into every output channel
                 // accounting for panning
@@ -2315,7 +2311,7 @@ bool AudioIO::ProcessPlaybackSlices(
                 }
 
                 for (unsigned i = 0; i < samplesAvailable; ++i) {
-                    mProcessingBuffers[bufferIndex][i] *= maxVolume;
+                    mProcessingBuffers[bufferIndex][i] *= trackVolume;
                 }
 
                 for (unsigned n = 0; n < mNumPlaybackChannels; ++n) {
@@ -2550,7 +2546,7 @@ void AudioIO::DrainRecordBuffers()
                     break;
                 }
 
-                const auto& sources = mTrackChannelSourceMap[trackChannelIndex];
+                const auto sources = mTrackChannelSourceMap[trackChannelIndex].inputChannels();
                 if (sources.empty()) {
                     ++trackChannelIndex;
                     continue;
@@ -2734,19 +2730,17 @@ int audacityAudioCallback(const void* inputBuffer, void* outputBuffer,
         timeInfo, statusFlags, userData);
 }
 
-// Stop recording if 'silence' is detected
-// Start recording if sound detected.
-//
-//   By using CallAfter(), we can schedule the call to the toolbar
-//   to run in the main GUI thread after the next event loop iteration.
-//   That's important, because Pause() updates GUI, such as status bar,
-//   and that should NOT happen in this audio non-gui thread.
+// Suspend recording while the input stays below the activation level
 void AudioIoCallback::CheckSoundActivatedRecordingLevel(
     float* inputSamples,
     unsigned long framesPerBuffer)
 {
     // Quick returns if next to nothing to do.
     if (!mPauseRec) {
+        return;
+    }
+
+    if (mPlaybackSchedule.GetSequenceTime() < mPlaybackSchedule.mT0 + mRecordingSchedule.mLeadInTime) {
         return;
     }
 
@@ -2758,13 +2752,7 @@ void AudioIoCallback::CheckSoundActivatedRecordingLevel(
         }
     }
 
-    bool bShouldBePaused = maxPeak < mSilenceLevel;
-    if (bShouldBePaused != IsPaused()) {
-        auto pListener = GetListener();
-        if (pListener) {
-            pListener->OnSoundActivationThreshold();
-        }
-    }
+    mSoundActivationSuspended.store(maxPeak < mSilenceLevel, std::memory_order_relaxed);
 }
 
 // Limit values to -1.0..+1.0
@@ -2800,13 +2788,14 @@ bool AudioIoCallback::FillOutputBuffers(
         return false;
     }
 
-    if (mSeek && !mPlaybackSchedule.GetPolicy().AllowSeek(mPlaybackSchedule)) {
-        mSeek = 0.0;
-    }
-
-    if (mSeek) {
-        mCallbackReturn = CallbackDoSeek();
-        return true;
+    if (double seekTime = mSeekTime.load(std::memory_order_acquire); !std::isnan(seekTime)) {
+        if (!mPlaybackSchedule.GetPolicy().AllowSeek(mPlaybackSchedule)) {
+            // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
+            mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_relaxed);
+        } else {
+            mCallbackReturn = CallbackDoSeek(seekTime);
+            return true;
+        }
     }
 
     // Choose a common size to take from all ring buffers
@@ -2845,7 +2834,7 @@ bool AudioIoCallback::FillOutputBuffers(
     // ------ End of MEMORY ALLOCATION ---------------
 
     auto playbackVolume = GetMixerOutputVol();
-    if (mForceFadeOut.load(std::memory_order_relaxed) || IsPaused()) {
+    if (mForceFadeOut.load(std::memory_order_relaxed) || IsHalted()) {
         playbackVolume = 0.0;
     }
 
@@ -2888,10 +2877,7 @@ bool AudioIoCallback::FillOutputBuffers(
         // output channels.
         if (numberOfRetrievedFrames > 0) {
             if (n == 0) {
-                using namespace std::chrono;
-                const auto now = steady_clock::now();
-                const auto adcTime = now + milliseconds(static_cast<int>(mHardwarePlaybackLatencyMs));
-                mAudioCallbackInfoQueue.Put({ adcTime, static_cast<int>(numberOfRetrievedFrames) });
+                mNumFramesThroughCallback += numberOfRetrievedFrames;
             }
 
             // Output volume emulation: possibly copy meter samples, then
@@ -3036,19 +3022,23 @@ unsigned long AudioIoCallback::DrainInputBuffers(
             || len < framesPerBuffer)) {
         // Assume that any good partial buffer should be written leftmost
         // and zeroes will be padded after; label the zeroes.
-        auto start = mPlaybackSchedule.GetSequenceTime()
-                     + len / mRate + mRecordingSchedule.mLatencyCompensation;
-        auto duration = (framesPerBuffer - len) / mRate;
+        const auto recordingStart = mPlaybackSchedule.mT0 + mRecordingSchedule.mLeadInTime;
+        const auto start = std::max(recordingStart,
+                                    mPlaybackSchedule.mT0 + (mCapturedFrames + len) / mRate
+                                    + mRecordingSchedule.mLatencyCompensation);
+        const auto duration = (framesPerBuffer - len) / mRate;
         auto pLast = mLostCaptureIntervals.empty()
                      ? nullptr : &mLostCaptureIntervals.back();
         if (pLast
-            && fabs(pLast->first + pLast->second - start) < 0.5 / mRate) {
+            && start <= pLast->first + pLast->second + 0.5 / mRate) {
             // Make one bigger interval, not two butting intervals
-            pLast->second = start + duration - pLast->first;
+            pLast->second += duration;
         } else {
             mLostCaptureIntervals.emplace_back(start, duration);
         }
     }
+
+    mCapturedFrames += framesPerBuffer;
 
     if (len < framesPerBuffer) {
         mLostSamples += (framesPerBuffer - len);
@@ -3224,35 +3214,49 @@ void AudioIoCallback::PushInputMeterValues(const IMeterSenderPtr& sender, const 
         return;
     }
 
-    // Update meter tracks
-    auto sptr = values;
-    for (const auto& sequence : mCaptureSequences) {
-        auto nChannels = sequence->NChannels();
-        const int64_t id = sequence->GetRecordableSequenceId();
-        for (size_t ch = 0; ch < nChannels; ch++) {
-            // Map track channel to input channel, wrapping if track has more channels than input
-            size_t inputCh = ch % mNumCaptureChannels;
-            sender->push(ch, { sptr + inputCh, frames, mNumCaptureChannels, dacTime }, IMeterSender::TrackId { id });
+    if (mCaptureSequences.empty()) {
+        // Monitoring: the tracks that would be recorded into show the input as it would be recorded
+        const MonitoredTracks monitored = mMonitoredTracks.Read();
+        size_t trackChannels = 0;
+        for (size_t i = 0; i < monitored.count; ++i) {
+            trackChannels += monitored.tracks[i].channels;
+        }
+        size_t trackChannel = 0;
+        for (size_t i = 0; i < monitored.count; ++i) {
+            const MonitoredTrack& track = monitored.tracks[i];
+            for (size_t channel = 0; channel < track.channels; ++channel, ++trackChannel) {
+                const CaptureChannelSources sources = GetCaptureChannelSources(mNumCaptureChannels, trackChannels, trackChannel);
+                PushRoutedInputValues(sender, values, frames, dacTime, channel, sources.inputChannels(), track.trackId);
+            }
         }
     }
 
+    // Update meter tracks: each track channel shows the input channels routed to it (see ConfigureCaptureRouting)
+    const size_t routedChannels = std::min(mCaptureChannelLayout.size(), mTrackChannelSourceMap.size());
+    for (size_t i = 0; i < routedChannels; ++i) {
+        const auto& info = mCaptureChannelLayout[i];
+        if (info.sequenceIndex >= mCaptureSequences.size()) {
+            continue;
+        }
+        PushRoutedInputValues(sender, values, frames, dacTime, info.channelIndex, mTrackChannelSourceMap[i].inputChannels(),
+                              mCaptureSequences[info.sequenceIndex]->GetRecordableSequenceId());
+    }
+
     // Update main meter
-    // If the input source has more than 2 channels it will be splitted on multiple mono sequences
+    // With more than two input channels, odd and even input channels are folded into the two meter channels by their peak
     if (mNumCaptureChannels <= 2) {
         for (size_t ch = 0; ch < mNumCaptureChannels; ++ch) {
-            sender->push(ch, { sptr + ch, frames, mNumCaptureChannels, dacTime });
+            sender->push(ch, { values + ch, frames, mNumCaptureChannels, dacTime });
         }
     } else {
         constexpr size_t maxMainTrackChannels = 2;
         const auto mainTrackInput = stackAllocate(float, frames * maxMainTrackChannels);
         std::memset(mainTrackInput, 0, frames * maxMainTrackChannels * sizeof(float));
 
-        for (size_t i = 0; i < frames; ++i) {
-            for (size_t seqNum = 0; seqNum < mCaptureSequences.size(); seqNum++) {
-                const auto channel = seqNum % maxMainTrackChannels;
-                mainTrackInput[channel * frames + i] = std::max(
-                    mainTrackInput[channel * frames + i], *sptr);
-                sptr++;
+        for (size_t frame = 0; frame < frames; ++frame) {
+            for (size_t inputCh = 0; inputCh < mNumCaptureChannels; ++inputCh) {
+                float& folded = mainTrackInput[(inputCh % maxMainTrackChannels) * frames + frame];
+                folded = std::max(folded, std::fabs(values[frame * mNumCaptureChannels + inputCh]));
             }
         }
 
@@ -3260,6 +3264,32 @@ void AudioIoCallback::PushInputMeterValues(const IMeterSenderPtr& sender, const 
             sender->push(ch, { mainTrackInput + ch * frames, frames, 1, dacTime });
         }
     }
+}
+
+void AudioIoCallback::PushRoutedInputValues(const IMeterSenderPtr& sender, const float* values, unsigned long frames,
+                                            const TimePoint& dacTime, size_t channelIndex, std::span<const size_t> sources,
+                                            int64_t trackId)
+{
+    if (sources.empty()) {
+        return;
+    }
+
+    if (sources.size() == 1) {
+        sender->push(channelIndex, { values + sources.front(), frames, mNumCaptureChannels, dacTime }, IMeterSender::TrackId { trackId });
+        return;
+    }
+
+    // Several input channels mixed into one track channel: show their average, as recorded
+    const auto mixed = stackAllocate(float, frames);
+    const float gain = 1.0f / static_cast<float>(sources.size());
+    for (size_t frame = 0; frame < frames; ++frame) {
+        float sum = 0.0f;
+        for (const auto source : sources) {
+            sum += values[frame * mNumCaptureChannels + source];
+        }
+        mixed[frame] = sum * gain;
+    }
+    sender->push(channelIndex, { mixed, frames, 1, dacTime }, IMeterSender::TrackId { trackId });
 }
 
 void AudioIoCallback::PushMasterOutputMeterValues(const IMeterSenderPtr& sender, const float* values, uint8_t channels,
@@ -3352,7 +3382,7 @@ int AudioIoCallback::AudioCallback(
     mbHasSoloSequences = CountSoloingSequences() > 0;
     mCallbackReturn = paContinue;
 
-    if (IsPaused()
+    if (IsHalted()
         // PRL:  Why was this added?  Was it only because of the mysterious
         // initial leading zeroes, now solved by setting mStreamToken early?
         // JKC: I think it's used for the MIDI time cursor.  See comments
@@ -3363,11 +3393,11 @@ int AudioIoCallback::AudioCallback(
     }
 
     for ( auto& ext : Extensions()) {
-        ext.ComputeOtherTimings(mRate, IsPaused(),
+        ext.ComputeOtherTimings(mRate, IsHalted(),
                                 timeInfo,
                                 framesPerBuffer);
         ext.FillOtherBuffers(
-            mRate, mNumPauseFrames, IsPaused(), mbHasSoloSequences);
+            mRate, mNumPauseFrames, IsHalted(), mbHasSoloSequences);
     }
 
     // ------ MEMORY ALLOCATIONS -----------------------------------------------
@@ -3412,13 +3442,6 @@ int AudioIoCallback::AudioCallback(
 
         SendVuInputMeterData(inputSamples, framesPerBuffer, callbackTime);
 
-        // This function may queue up a pause or resume.
-        // TODO this is a bit dodgy as it toggles the Pause, and
-        // relies on an idle event to have handled that, so could
-        // queue up multiple toggle requests and so do nothing.
-        // Eventually it will sort itself out by random luck, but
-        // the net effect is a delay in starting/stopping sound activated
-        // recording.
         CheckSoundActivatedRecordingLevel(
             inputSamples,
             framesPerBuffer);
@@ -3435,7 +3458,7 @@ int AudioIoCallback::AudioCallback(
 
     // Test for no sequence audio to play (because we are paused and have faded
     // out)
-    if (IsPaused() && ((!mbMicroFades) || mOldPlaybackVolume == 0.0f)) {
+    if (IsHalted() && ((!mbMicroFades) || mOldPlaybackVolume == 0.0f)) {
         return mCallbackReturn;
     }
 
@@ -3472,11 +3495,7 @@ int AudioIoCallback::AudioCallback(
             keptFrames -= static_cast<unsigned long>(skip);
         }
         if (keptFrames > 0) {
-            // The "dacTime" here is really the capture-completion time; the
-            // consumer adds the payload duration on top, so the UI clock
-            // deliberately trails the input by one buffer.
-            mAudioCallbackInfoQueue.Put(
-                { std::chrono::steady_clock::now(), static_cast<int>(keptFrames) });
+            mNumFramesThroughCallback += keptFrames;
         }
     }
 
@@ -3486,7 +3505,7 @@ int AudioIoCallback::AudioCallback(
     return mCallbackReturn;
 }
 
-int AudioIoCallback::CallbackDoSeek()
+int AudioIoCallback::CallbackDoSeek(double seekTime)
 {
     const int token = mStreamToken;
     wxMutexLocker locker(mSuspendAudioThread);
@@ -3516,16 +3535,19 @@ int AudioIoCallback::CallbackDoSeek()
         std::this_thread::sleep_for(50ms);
     }
 
-    // Calculate the NEW time position, in the PortAudio callback
+    // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
+    // the sequence time now, as the main thread may have advanced it since SeekTo()
+    const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
     const auto time
-        =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, mSeek);
+        =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
 
     mPlaybackSchedule.SetSequenceTime(time);
-    mSeek = 0.0;
 
-    // Reset mixer positions and flush buffers for all sequences
+    // Reset mixer bounds and positions, and flush buffers, for all sequences.
+    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
+    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
     for (auto& mixer : mPlaybackMixers) {
-        mixer->Reposition(time, true);
+        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
     }
     for (auto& buffer : mPlaybackBuffers) {
         const auto toDiscard = buffer->AvailForGet();
@@ -3543,6 +3565,9 @@ int AudioIoCallback::CallbackDoSeek()
 
     mPlaybackSchedule.mTimeQueue.Prime(time);
 
+    // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
+    mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_release);
+
     // Reload the ring buffers
     ProcessOnceAndWait();
 
@@ -3556,7 +3581,7 @@ int AudioIoCallback::CallbackDoSeek()
 void AudioIoCallback::CallbackCheckCompletion(
     int& callbackReturn, unsigned long len)
 {
-    if (IsPaused()) {
+    if (IsHalted()) {
         return;
     }
 

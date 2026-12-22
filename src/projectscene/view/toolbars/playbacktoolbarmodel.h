@@ -46,6 +46,7 @@ public:
         RECORD_LEVEL,
         PLAYBACK_TIME,
         PLAYBACK_BPM,
+        PLAYBACK_SPEED,
         PLAYBACK_TIME_SIGNATURE,
         PLAYBACK_CONTROL,
         PROJECT_CONTROL,

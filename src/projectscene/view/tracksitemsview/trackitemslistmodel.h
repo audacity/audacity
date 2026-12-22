@@ -63,6 +63,9 @@ public:
 
     static int cacheBufferPx();
 
+    const QList<ViewTrackItem*>& items() const { return m_items; }
+    const QList<ViewTrackItem*>& dragGhostItems() const { return m_dragGhostItems; }
+
     Q_INVOKABLE void init();
     Q_INVOKABLE void reload();
 
@@ -103,7 +106,9 @@ protected:
     };
 
     void updateItemsMetrics();
+    virtual void onMoveActiveChanged() {}
     virtual void updateItemMetrics(ViewTrackItem* item) = 0;
+    virtual void onItemsMetricsUpdated() {}
 
     void setSelectedItems(const QList<ViewTrackItem*>& items);
     void addSelectedItem(ViewTrackItem* item);
@@ -120,7 +125,7 @@ protected:
     void onSelectedItem(const trackedit::TrackItemKey& k);
     void onSelectedItems(const trackedit::TrackItemKeyList& keyList);
 
-    void handleAutoScroll(bool ok, bool completed, const std::function<void()>& onAutoScrollFrame);
+    void handleAutoScroll(double edgeTime, bool completed, const std::function<void()>& onAutoScrollFrame);
     void disconnectAutoScroll();
 
     QVariant neighbor(const TrackItemKey& key, int offset) const;
@@ -139,10 +144,13 @@ protected:
     friend class TrackClipsSelectionTests;
     friend class TrackLabelsSelectionTests;
     friend class TrackItemsFindGuidelineTests;
+    friend class TrackClipsFadeEditTests;
+    friend class TrackClipsBoundaryEditTests;
 
     TimelineContext* m_context = nullptr;
     trackedit::TrackId m_trackId = -1;
     QList<ViewTrackItem*> m_items;
+    QPointer<ViewTrackItem> m_focusedItem;
     QList<ViewTrackItem*> m_selectedItems;
     QMetaObject::Connection m_autoScrollConnection;
 

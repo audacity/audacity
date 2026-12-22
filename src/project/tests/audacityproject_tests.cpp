@@ -37,6 +37,7 @@
 #include "project/tests/mocks/projectviewstatecreatormock.h"
 #include "project/tests/mocks/cloudprojectsprovidermock.h"
 #include "trackedit/tests/mocks/clipboardmock.h"
+#include "context/tests/mocks/globalcontextmock.h"
 
 #include "testtools.h"
 #include "testing/testcontext.h"
@@ -91,6 +92,7 @@ protected:
     std::shared_ptr<au::projectscene::ProjectViewStateCreatorMock> m_projectViewStateCreator;
     std::shared_ptr<au::trackedit::ClipboardMock> m_clipboard;
     std::shared_ptr<au::au3cloud::CloudProjectsProviderMock> m_cloudProjectsProvider;
+    std::shared_ptr<au::context::GlobalContextMock> m_globalContext;
 
     void SetUp() override
     {
@@ -99,12 +101,14 @@ protected:
         m_clipboard = std::make_shared<::testing::NiceMock<au::trackedit::ClipboardMock> >();
 
         m_cloudProjectsProvider = std::make_shared<::testing::NiceMock<au::au3cloud::CloudProjectsProviderMock> >();
+        m_globalContext = std::make_shared<::testing::NiceMock<au::context::GlobalContextMock> >();
 
         m_currentProject = std::make_unique<Audacity4Project>(m_testCtx);
         m_currentProject->trackeditProjectCreator.set(m_trackeditProjectCreator);
         m_currentProject->viewStateCreator.set(m_projectViewStateCreator);
         m_currentProject->clipboard.set(m_clipboard);
         m_currentProject->cloudProjectsProvider.set(m_cloudProjectsProvider);
+        m_currentProject->globalContext.set(m_globalContext);
     }
 
     void TearDown() override
@@ -197,6 +201,28 @@ TEST_F(Project_Audacity4ProjectTests, Load_LegacySchema_UpgradesInPlace)
     const auto [versionAfter, historyAfter] = readSchemaState();
     EXPECT_GT(versionAfter, versionBefore);
     EXPECT_EQ(historyAfter, 1);
+}
+
+TEST_F(Project_Audacity4ProjectTests, OngoingRecordingMarksProjectUnsavedOnlyWhileItLasts)
+{
+    //! [GIVEN] A saved project
+    const muse::io::path_t testPath = muse::String::fromUtf8(au_project_tests_DATA_ROOT) + "/data/empty.aup4";
+    ASSERT_TRUE(m_currentProject->load(testPath, false, "").success());
+    ASSERT_FALSE(m_currentProject->hasUnsavedChanges());
+
+    //! [WHEN] A recording is ongoing
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(::testing::Return(true));
+
+    //! [THEN] The project has unsaved changes
+    EXPECT_TRUE(m_currentProject->hasUnsavedChanges());
+
+    //! [WHEN] The recording stops without the history having been changed (e.g. it was undone)
+    ON_CALL(*m_globalContext, isRecording()).WillByDefault(::testing::Return(false));
+
+    //! [THEN] The project is back to saved
+    EXPECT_FALSE(m_currentProject->hasUnsavedChanges());
+
+    m_currentProject->close();
 }
 
 TEST_F(Project_Audacity4ProjectTests, Load_FileDoesNotExist_ReturnsProjectFileNotFound)

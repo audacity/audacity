@@ -144,7 +144,10 @@ void TrackNavigationController::setFocus(const TrackFocus& requested, bool highl
     //! item that has moved away; such a request focuses the item's track instead
     const TrackFocus focus = itemExists(requested) ? requested : TrackFocus::track(requested.trackId);
 
+    //! NOTE A mouse press in the tracks area can set the same focus again. Send it anyway, so that
+    //! the navigation goes back to the focused track when it is in another section.
     if (m_focus == focus) {
+        m_focusChanged.send(m_focus, highlight);
         return;
     }
 

@@ -82,6 +82,7 @@ Rectangle {
         id: prv
 
         property bool playRegionActivated: false
+        property bool itemHeaderPressed: false
         readonly property int headerHeight: 20
 
         function cancelItemDragEdit() {
@@ -131,9 +132,10 @@ Rectangle {
             let totalContentHeight = tracksModel.totalTracksHeight + tracksViewState.tracksVerticalScrollPadding
             timeline.context.onResizeFrameContentHeight(totalContentHeight)
 
-            let maxContentY = Math.max(totalContentHeight - tracksItemsView.height, 0)
-            if (tracksItemsView.contentY > maxContentY) {
-                tracksItemsView.contentY = maxContentY
+            const maxOffset = Math.max(totalContentHeight - tracksItemsView.height, 0) + tracksItemsView.listHeaderHeight
+            const offset = tracksItemsView.verticalOffset()
+            if (offset > maxOffset) {
+                tracksItemsView.contentY -= offset - maxOffset
             }
         }
 
@@ -148,10 +150,8 @@ Rectangle {
         onCaptureThumbnail: function captureThumbnail() {
             // hide playCursor for the time grabbing image
             playCursor.visible = false
-            content.grabToImage(function (result) {
-                playCursor.visible = true
-                project.onThumbnailCreated(result.image)
-            })
+            project.grabThumbnail(content)
+            playCursor.visible = true
         }
     }
 
@@ -243,7 +243,7 @@ Rectangle {
 
         //! NOTE setting verticalY has to be done after tracks are loaded,
         // otherwise project always starts at the very top
-        Qt.callLater(() => tracksItemsView.contentY = tracksViewState.tracksVerticalOffset - tracksItemsView.listHeaderHeight)
+        Qt.callLater(tracksItemsView.applyTracksVerticalOffset)
     }
 
     Rectangle {
@@ -516,8 +516,8 @@ Rectangle {
         readonly property string rightStretchShape: ":/images/customCursorShapes/ClipStretchRight.png"
 
         active: {
-            // Don't show custom cursor during playback for sample editing
-            if ((content.isNearSample || content.isIsolationMode) && playbackState.isPlaying) {
+            // Don't show custom cursor during playback or recording for sample editing
+            if ((content.isNearSample || content.isIsolationMode) && (playbackState.isPlaying || playbackState.isRecording)) {
                 return false
             }
 
@@ -604,7 +604,7 @@ Rectangle {
                 }
 
                 if (e.button === Qt.LeftButton) {
-                    if (root.itemHeaderHovered && !(splitToolController.active && splitToolController.hoveredTrackSplittable)) {
+                    if ((root.itemHeaderHovered || prv.itemHeaderPressed) && !(splitToolController.active && splitToolController.hoveredTrackSplittable)) {
                         itemsMoveController.start(hoveredItemKey)
                         lastItemClickKey = root.hoveredItemKey
                     } else {
@@ -706,10 +706,9 @@ Rectangle {
                         let releaseTime = timeline.context.positionToTime(e.x)
                         selectionViewController.onReleased(releaseTime, e.y)
 
-                        // Deferred from the press. Only a plain click repositions the playhead
-                        // and the next playback start; a drag selection leaves both alone —
-                        // playback derives its region from the selection when it starts.
-                        if (playCursorController.endSeekGesture()) {
+                        // Deferred from the press. A plain click repositions the playhead and the
+                        // next playback start; a drag selection moves them to its start when stopped.
+                        if (playCursorController.endSeekGesture(timeline.context.selectionStartTime)) {
                             playCursorController.setPlaybackRegionByTime(timeline.context.selectionStartTime, timeline.context.selectionEndTime)
                         }
                     } else {
@@ -886,7 +885,7 @@ Rectangle {
 
                 onContentYChanged: {
                     if (!verticalScrollLocked) {
-                        timeline.context.startVerticalScrollPosition = tracksItemsView.contentY
+                        timeline.context.startVerticalScrollPosition = tracksItemsView.verticalOffset() - tracksItemsView.listHeaderHeight
                         if (tracksItemsView.mouseMoveActive) {
                             itemsMoveController.update()
                         }
@@ -895,29 +894,23 @@ Rectangle {
 
                 onHeightChanged: {
                     timeline.context.onResizeFrameHeight(tracksItemsView.height)
+                    tracksViewState.setTracksViewportHeight(tracksItemsView.height - tracksItemsView.listHeaderHeight)
                 }
 
                 Connections {
                     target: timeline.context
 
                     function onViewContentYChangeRequested(delta) {
-                        let totalContentHeight = tracksModel.totalTracksHeight + tracksViewState.tracksVerticalScrollPadding
-                        let canMove = totalContentHeight > tracksItemsView.height
-                        if (!canMove) {
-                            return
-                        }
-
-                        let contentYOffset = tracksItemsView.contentY + delta
-
-                        let maxContentY = totalContentHeight - tracksItemsView.height
-                        maxContentY = Math.max(maxContentY, tracksItemsView.contentY)
-                        contentYOffset = Math.max(Math.min(contentYOffset, maxContentY), -prv.headerHeight)
-
-                        tracksItemsView.contentY = contentYOffset
+                        tracksItemsView.scrollVerticallyBy(delta)
                     }
                 }
 
                 interactive: false
+
+                // Keeps tracks just outside the viewport alive, so scrolling
+                // vertically does not destroy and recreate their clips
+                // (matches the track headers in TracksPanel)
+                cacheBuffer: 3000
 
                 model: tracksModel
 
@@ -1193,6 +1186,13 @@ Rectangle {
 
                             onItemHeaderHoveredChanged: function (val) {
                                 root.itemHeaderHovered = val
+                            }
+
+                            //! NOTE Whether a header is hovered can be out of date at the press: a label tells that it took the press
+                            onItemHeaderPressed: function (itemKey) {
+                                root.hoveredItemKey = itemKey
+                                prv.itemHeaderPressed = true
+                                Qt.callLater(() => prv.itemHeaderPressed = false)
                             }
 
                             onInteractionStarted: {

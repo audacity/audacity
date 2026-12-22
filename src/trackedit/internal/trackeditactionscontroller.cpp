@@ -6,7 +6,12 @@
 #include "global/containers.h"
 
 #include <algorithm>
+#include <functional>
+#include <iterator>
 #include <limits>
+#include <optional>
+#include <ranges>
+#include <tuple>
 #include <type_traits>
 
 #include "framework/global/translation.h"
@@ -201,6 +206,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_TRACK_SWAP_CHANNELS_COMMAND, [this]() { return swapStereoChannels(); });
     cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_STEREO_TO_LR_COMMAND, [this]() { return splitStereoToLR(); });
     cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_STEREO_TO_CENTER_COMMAND, [this]() { return splitStereoToCenter(); });
+    cd->onRequest(this, TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND, [this]() { return mixStereoDownToMono(); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND, [this]() { return setCustomTrackRate(); });
     cd->onRequest(this, TRACKEDIT_TRACK_MAKE_STEREO_COMMAND, [this]() { return makeStereoTrack(); });
     cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_COMMAND, [this]() { return resampleTracks(); });
@@ -224,6 +230,22 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_SELECT_TRACK_START_TO_END_COMMAND, [this]() { return selectTrackStartToEnd(); });
     cd->onRequest(this, TRACKEDIT_SET_SELECTION_COMMAND, [this](const Params& params) { return setSelection(params); });
     cd->onRequest(this, TRACKEDIT_SELECT_TRACK_COMMAND, [this](const Params& params) { return selectTrackByIndex(params); });
+    cd->onRequest<SelectTimeCommand>(this, [this](const SelectTimeCommand& command) { return selectTime(command); });
+    cd->onRequest<SelectTracksCommand>(this, [this](const SelectTracksCommand& command) { return selectTracks(command); });
+    cd->onRequest<SelectCommand>(this, [this](const SelectCommand& command) { return select(command); });
+    cd->onRequest<SelectNextClipCommand>(this, [this]() { return selectAdjacentClip(ItemStep::Next); });
+    cd->onRequest<SelectPreviousClipCommand>(this, [this]() { return selectAdjacentClip(ItemStep::Previous); });
+    cd->onRequest<SelectNextLabelCommand>(this, [this]() { return selectAdjacentLabel(ItemStep::Next); });
+    cd->onRequest<SelectPreviousLabelCommand>(this, [this]() { return selectAdjacentLabel(ItemStep::Previous); });
+    cd->onRequest<RenameSelectedTracksCommand>(this, [this](const RenameSelectedTracksCommand& command) {
+        return renameSelectedTracks(command);
+    });
+    cd->onRequest<RenameSelectedLabelsCommand>(this, [this](const RenameSelectedLabelsCommand& command) {
+        return renameSelectedLabels(command);
+    });
+    cd->onRequest<AddLabelWithTextCommand>(this, [this](const AddLabelWithTextCommand& command) {
+        return addLabelWithText(command);
+    });
     cd->onRequest(this, TRACKEDIT_ZERO_CROSS_COMMAND, [this]() { return moveCursorToClosestZeroCrossing(); });
 
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND, [this](const Params& params) {
@@ -235,6 +257,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, [this](const Params& params) { return setTrackColor(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, [this](const Params& params) { return setTrackFormat(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_COMMAND, [this](const Params& params) { return setTrackRate(params); });
+    cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND, [this](const Params& params) { return resampleTracksToRate(params); });
 
     cd->onRequest(this, TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, [this]() { return toggleGlobalSpectrogramView(); });
     cd->onRequest(this, TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND, applyToTrack([this](const TrackId& trackId) {
@@ -301,6 +324,21 @@ TrackItemKeyList TrackeditActionsController::itemsForInteraction() const
     TrackItemKeyList result = clipsForInteraction();
     muse::join(result, labelsForInteraction());
     return result;
+}
+
+TrackIdList TrackeditActionsController::tracksForInteraction() const
+{
+    const TrackIdList selected = selectionController()->selectedTracks();
+    if (!selected.empty()) {
+        return selected;
+    }
+
+    const TrackId focused = trackNavigationController()->focusedTrack();
+    if (focused == INVALID_TRACK) {
+        return {};
+    }
+
+    return { focused };
 }
 
 LabelKeyList TrackeditActionsController::labelsForInteraction() const
@@ -481,16 +519,14 @@ muse::Ret TrackeditActionsController::doGlobalCutAllTracksRipple()
         return make_ok();
     }
 
-    auto selectedStartTime = selectionController()->leftMostSelectedItemStartTime();
-    auto selectedEndTime = selectionController()->rightMostSelectedItemEndTime();
-
-    if (!selectedStartTime.has_value() || !selectedEndTime.has_value()) {
+    const std::vector<TimeSpan> spans = selectedItemsSpans();
+    if (spans.empty()) {
         return make_ret(Ret::Code::NotSupported);
     }
 
     trackeditInteraction()->clearClipboard();
-    const bool cut = trackeditInteraction()->cutItemDataIntoClipboard(tracks, selectedStartTime.value(), selectedEndTime.value(), true,
-                                                                      false /*isRangeSelection*/);
+    const ItemKeys items = selectionController()->selectedItems();
+    const bool cut = trackeditInteraction()->cutItemsRemovingTracksDataInSpans(items.clips, items.labels, tracks, spans);
     if (!cut) {
         return Ret(false);
     }
@@ -682,6 +718,32 @@ TrackId TrackeditActionsController::currentFocusedOrSelectedTrack() const
     return INVALID_TRACK;
 }
 
+std::vector<TimeSpan> TrackeditActionsController::selectedItemsSpans() const
+{
+    std::vector<TimeSpan> spans;
+
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return spans;
+    }
+
+    const ItemKeys items = selectionController()->selectedItems();
+    for (const ClipKey& key : items.clips) {
+        const Clip clip = prj->clip(key);
+        if (clip.isValid()) {
+            spans.emplace_back(clip.startTime, clip.endTime);
+        }
+    }
+    for (const LabelKey& key : items.labels) {
+        const Label label = prj->label(key);
+        if (label.isValid()) {
+            spans.emplace_back(label.startTime, label.endTime);
+        }
+    }
+
+    return spans;
+}
+
 muse::Ret TrackeditActionsController::doGlobalDeleteLeaveGap()
 {
     if (!selectionController()->timeSelectionIsEmpty()) {
@@ -771,11 +833,9 @@ muse::Ret TrackeditActionsController::doGlobalDeleteAllTracksRipple()
         return make_ok();
     }
 
-    auto selectedStartTime = selectionController()->leftMostSelectedItemStartTime();
-    auto selectedEndTime = selectionController()->rightMostSelectedItemEndTime();
-
-    if (selectedStartTime.has_value() && selectedEndTime.has_value()) {
-        const bool removed = trackeditInteraction()->removeTracksData(tracks, selectedStartTime.value(), selectedEndTime.value(), true);
+    const std::vector<TimeSpan> spans = selectedItemsSpans();
+    if (!spans.empty()) {
+        const bool removed = trackeditInteraction()->removeTracksDataInSpans(tracks, spans, true);
         if (!removed) {
             return Ret(false);
         }
@@ -1317,6 +1377,16 @@ muse::Ret TrackeditActionsController::swapStereoChannels()
     return Ret(trackeditInteraction()->swapStereoChannels(trackIds));
 }
 
+muse::Ret TrackeditActionsController::mixStereoDownToMono()
+{
+    const TrackIdList trackIds = selectionController()->selectedTracks();
+    if (trackIds.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    return Ret(trackeditInteraction()->mixStereoTracksDownToMono(trackIds));
+}
+
 muse::Ret TrackeditActionsController::splitStereoToLR()
 {
     const auto project = globalContext()->currentProject();
@@ -1419,7 +1489,7 @@ muse::Ret TrackeditActionsController::silenceAudioSelection()
 
     std::vector<TrackId> tracksIdsToSilence;
     for (const auto& track : tracks) {
-        if (std::find(selectedTracks.begin(), selectedTracks.end(), track.id) == selectedTracks.end()) {
+        if (track.type == TrackType::Label || std::find(selectedTracks.begin(), selectedTracks.end(), track.id) == selectedTracks.end()) {
             continue;
         }
 
@@ -1580,8 +1650,7 @@ muse::Ret TrackeditActionsController::setSelection(const Params& params)
         return make_ret(Ret::Code::BadArgs);
     }
 
-    selectionController()->setDataSelectedStartTime(startTime, true);
-    selectionController()->setDataSelectedEndTime(endTime, true);
+    applyTimeSelection({ startTime, endTime });
     return make_ok();
 }
 
@@ -1603,8 +1672,284 @@ muse::Ret TrackeditActionsController::selectTrackByIndex(const Params& params)
         return make_ret(Ret::Code::BadArgs);
     }
 
-    selectionController()->setSelectedTracks({ ids[trackIndex] }, true);
+    applyTrackSelection({ ids[trackIndex] }, SelectTracksMode::Set);
     return make_ok();
+}
+
+muse::RetVal<TrackeditActionsController::TimeRange> TrackeditActionsController::resolveTimeSelection(double start, double end,
+                                                                                                     SelectTimeRelativeTo relativeTo) const
+{
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return RetVal<TimeRange>::make_ret(Ret::Code::NotSupported);
+    }
+
+    const double projectEnd = prj->totalTime().to_double();
+    const auto [selectionStart, selectionEnd] = selectedRegion();
+
+    double first = start;
+    double second = end;
+    switch (relativeTo) {
+    case SelectTimeRelativeTo::ProjectStart:
+        break;
+    case SelectTimeRelativeTo::Project:
+        second = projectEnd + end;
+        break;
+    case SelectTimeRelativeTo::ProjectEnd:
+        first = projectEnd - start;
+        second = projectEnd - end;
+        break;
+    case SelectTimeRelativeTo::SelectionStart:
+        first = selectionStart + start;
+        second = selectionStart + end;
+        break;
+    case SelectTimeRelativeTo::Selection:
+        first = selectionStart + start;
+        second = selectionEnd + end;
+        break;
+    case SelectTimeRelativeTo::SelectionEnd:
+        first = selectionEnd - start;
+        second = selectionEnd - end;
+        break;
+    }
+
+    const auto [startTime, endTime] = std::minmax({ std::max(first, 0.0), std::max(second, 0.0) });
+    return RetVal<TimeRange>::make_ok({ startTime, endTime });
+}
+
+muse::RetVal<TrackIdList> TrackeditActionsController::resolveTrackSelection(int first, int count, SelectTracksMode mode) const
+{
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return RetVal<TrackIdList>::make_ret(Ret::Code::NotSupported);
+    }
+
+    const TrackIdList ids = prj->trackIdList();
+    if (first < 0 || count < 0 || first >= static_cast<int>(ids.size())) {
+        LOGE() << "invalid track range, first: " << first << ", count: " << count << ", tracks: " << ids.size();
+        return RetVal<TrackIdList>::make_ret(Ret::Code::BadArgs);
+    }
+
+    const size_t end = std::min(static_cast<size_t>(first) + static_cast<size_t>(count), ids.size());
+    const TrackIdList inRange(ids.begin() + first, ids.begin() + end);
+    const TrackIdList current = selectionController()->selectedTracks();
+    const auto isInRange = [&inRange](const TrackId& id) { return muse::contains(inRange, id); };
+    const auto isCurrent = [&current](const TrackId& id) { return muse::contains(current, id); };
+
+    TrackIdList selected;
+    switch (mode) {
+    case SelectTracksMode::Set:
+        selected = inRange;
+        break;
+    case SelectTracksMode::Add:
+        std::ranges::copy_if(ids, std::back_inserter(selected), [&](const TrackId& id) { return isInRange(id) || isCurrent(id); });
+        break;
+    case SelectTracksMode::Remove:
+        std::ranges::copy_if(current, std::back_inserter(selected), std::not_fn(isInRange));
+        break;
+    }
+
+    return RetVal<TrackIdList>::make_ok(selected);
+}
+
+void TrackeditActionsController::applyTrackSelection(const TrackIdList& tracks, SelectTracksMode mode)
+{
+    if (mode == SelectTracksMode::Set) {
+        selectionController()->resetSelectedClips();
+        selectionController()->resetSelectedLabels();
+    }
+
+    selectionController()->setSelectedTracks(tracks, true);
+}
+
+void TrackeditActionsController::applyTimeSelection(const TimeRange& range)
+{
+    selectionController()->resetSelectedClips();
+    selectionController()->resetSelectedLabels();
+    selectionController()->setDataSelectedStartTime(range.first, true);
+    selectionController()->setDataSelectedEndTime(range.second, true);
+}
+
+muse::Ret TrackeditActionsController::selectTime(const SelectTimeCommand& command)
+{
+    const RetVal<TimeRange> range = resolveTimeSelection(command.start, command.end, command.relativeTo);
+    if (!range.ret) {
+        return range.ret;
+    }
+
+    applyTimeSelection(range.val);
+    return make_ok();
+}
+
+muse::Ret TrackeditActionsController::selectTracks(const SelectTracksCommand& command)
+{
+    const RetVal<TrackIdList> tracks = resolveTrackSelection(command.trackIndex, command.trackCount, command.mode);
+    if (!tracks.ret) {
+        return tracks.ret;
+    }
+
+    applyTrackSelection(tracks.val, command.mode);
+    return make_ok();
+}
+
+muse::Ret TrackeditActionsController::select(const SelectCommand& command)
+{
+    const RetVal<TrackIdList> tracks = resolveTrackSelection(command.trackIndex, command.trackCount, command.mode);
+    if (!tracks.ret) {
+        return tracks.ret;
+    }
+
+    const RetVal<TimeRange> range = resolveTimeSelection(command.start, command.end, command.relativeTo);
+    if (!range.ret) {
+        return range.ret;
+    }
+
+    applyTrackSelection(tracks.val, command.mode);
+    applyTimeSelection(range.val);
+    return make_ok();
+}
+
+template<typename Item>
+std::vector<Item> TrackeditActionsController::adjacentItems(const std::vector<Item>& searchedItems, const std::vector<Item>& selectedItems,
+                                                            const TimeBounds& timeSelection, ItemStep step)
+{
+    const auto bounds = [](const Item& item) { return TimeBounds { item.startTime, item.endTime }; };
+    const bool next = step == ItemStep::Next;
+
+    const auto selectedBounds = selectedItems | std::views::transform(bounds);
+    const TimeBounds anchor = selectedItems.empty() ? timeSelection
+                              : next ? std::ranges::max(selectedBounds) : std::ranges::min(selectedBounds);
+
+    auto beyondAnchor = searchedItems | std::views::transform(bounds) | std::views::filter([next, &anchor](const TimeBounds& itemBounds) {
+        return next ? itemBounds > anchor : itemBounds < anchor;
+    });
+    if (std::ranges::empty(beyondAnchor)) {
+        return {};
+    }
+
+    const TimeBounds target = next ? std::ranges::min(beyondAnchor) : std::ranges::max(beyondAnchor);
+
+    std::vector<Item> result;
+    std::ranges::copy_if(searchedItems, std::back_inserter(result), [&bounds, &target](const Item& item) {
+        return bounds(item) == target;
+    });
+    return result;
+}
+
+TrackeditActionsController::TimeBounds TrackeditActionsController::selectedRegion() const
+{
+    if (selectionController()->timeSelectionIsEmpty()) {
+        const double playhead = playbackState()->playbackPosition().to_double();
+        return { playhead, playhead };
+    }
+
+    return { selectionController()->dataSelectedStartTime().to_double(), selectionController()->dataSelectedEndTime().to_double() };
+}
+
+muse::Ret TrackeditActionsController::selectAdjacentClip(ItemStep step)
+{
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const TrackIdList selectedTracks = selectionController()->selectedTracks();
+    const ClipKeyList selectedKeys = selectionController()->selectedClips();
+
+    Clips selectedClips;
+    Clips searchedClips;
+    for (const TrackId& trackId : prj->trackIdList()) {
+        const muse::async::NotifyList<Clip> clips = prj->clipList(trackId);
+        std::ranges::copy_if(clips, std::back_inserter(selectedClips), [&selectedKeys](const Clip& clip) {
+            return muse::contains(selectedKeys, clip.key);
+        });
+        if (selectedTracks.empty() || muse::contains(selectedTracks, trackId)) {
+            std::ranges::copy(clips, std::back_inserter(searchedClips));
+        }
+    }
+
+    const Clips targets = adjacentItems(searchedClips, selectedClips, selectedRegion(), step);
+    if (targets.empty()) {
+        LOGE() << "no " << (step == ItemStep::Next ? "next" : "previous") << " clip to select";
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    ClipKeyList targetKeys;
+    std::ranges::transform(targets, std::back_inserter(targetKeys), &Clip::key);
+
+    selectionController()->resetDataSelection();
+    selectionController()->resetSelectedLabels();
+    selectionController()->setSelectedClips(targetKeys, true);
+    trackNavigationController()->setFocus(TrackFocus::item(targetKeys.front()), false /*highlight*/);
+    return make_ok();
+}
+
+muse::Ret TrackeditActionsController::selectAdjacentLabel(ItemStep step)
+{
+    const ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const TrackIdList selectedTracks = selectionController()->selectedTracks();
+    const LabelKeyList selectedKeys = selectionController()->selectedLabels();
+
+    Labels selectedLabels;
+    Labels searchedLabels;
+    for (const TrackId& trackId : prj->trackIdList()) {
+        const muse::async::NotifyList<Label> labels = prj->labelList(trackId);
+        std::ranges::copy_if(labels, std::back_inserter(selectedLabels), [&selectedKeys](const Label& label) {
+            return muse::contains(selectedKeys, label.key);
+        });
+        if (selectedTracks.empty() || muse::contains(selectedTracks, trackId)) {
+            std::ranges::copy(labels, std::back_inserter(searchedLabels));
+        }
+    }
+
+    const Labels targets = adjacentItems(searchedLabels, selectedLabels, selectedRegion(), step);
+    if (targets.empty()) {
+        LOGE() << "no " << (step == ItemStep::Next ? "next" : "previous") << " label to select";
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    LabelKeyList targetKeys;
+    std::ranges::transform(targets, std::back_inserter(targetKeys), &Label::key);
+
+    selectionController()->resetDataSelection();
+    selectionController()->resetSelectedClips();
+    selectionController()->setSelectedLabels(targetKeys, true);
+    trackNavigationController()->setFocus(TrackFocus::item(targetKeys.front()), false);
+    return make_ok();
+}
+
+muse::Ret TrackeditActionsController::renameSelectedTracks(const RenameSelectedTracksCommand& command)
+{
+    const TrackIdList tracks = tracksForInteraction();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const muse::String title = muse::String::fromStdString(command.name);
+    bool renamed = true;
+    for (const TrackId trackId : tracks) {
+        renamed = trackeditInteraction()->changeTrackTitle(trackId, title) && renamed;
+    }
+    return renamed ? make_ok() : Ret(false);
+}
+
+muse::Ret TrackeditActionsController::renameSelectedLabels(const RenameSelectedLabelsCommand& command)
+{
+    const LabelKeyList labels = labelsForInteraction();
+    if (labels.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    const muse::String title = muse::String::fromStdString(command.name);
+    bool renamed = true;
+    for (const LabelKey& labelKey : labels) {
+        renamed = trackeditInteraction()->changeLabelTitle(labelKey, title) && renamed;
+    }
+    return renamed ? make_ok() : Ret(false);
 }
 
 muse::Ret TrackeditActionsController::moveCursorToClosestZeroCrossing()
@@ -1719,6 +2064,15 @@ muse::Ret TrackeditActionsController::setTrackRate(const Params& params)
     return Ret(changed);
 }
 
+muse::Ret TrackeditActionsController::resampleTracksToRate(const Params& params)
+{
+    if (!params.contains(TRACKEDIT_RATE_PARAM)) {
+        return make_ret(Ret::Code::BadArgs);
+    }
+
+    return resampleSelectedTracks(params.at(TRACKEDIT_RATE_PARAM).toInt());
+}
+
 muse::Ret TrackeditActionsController::toggleGlobalSpectrogramView()
 {
     const auto project = globalContext()->currentProject();
@@ -1759,6 +2113,17 @@ muse::Ret TrackeditActionsController::addLabel()
 
     tracksViewRequestsService()->requestLabelTitleEdit(newLabel.val);
     return make_ok();
+}
+
+muse::Ret TrackeditActionsController::addLabelWithText(const AddLabelWithTextCommand& command)
+{
+    const muse::RetVal<LabelKey> newLabel = trackeditInteraction()->addLabelToSelection();
+    if (!newLabel.ret) {
+        return newLabel.ret;
+    }
+
+    const muse::String title = muse::String::fromStdString(command.text);
+    return trackeditInteraction()->changeLabelTitle(newLabel.val, title) ? make_ok() : Ret(false);
 }
 
 muse::Ret TrackeditActionsController::renameSelectedItem()
@@ -1848,12 +2213,21 @@ muse::Ret TrackeditActionsController::resampleTracks()
         return rv.ret;
     }
 
-    const int customRate = rv.val.toInt();
-    if (customRate <= 0) {
+    return resampleSelectedTracks(rv.val.toInt());
+}
+
+muse::Ret TrackeditActionsController::resampleSelectedTracks(int rate)
+{
+    const TrackIdList tracks = selectionController()->selectedTracks();
+    if (tracks.empty()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    if (rate <= 0) {
         return make_ret(Ret::Code::BadArgs);
     }
 
-    return Ret(trackeditInteraction()->resampleTracks(selectedTracks, customRate));
+    return Ret(trackeditInteraction()->resampleTracks(tracks, rate));
 }
 
 muse::Ret TrackeditActionsController::mixAndRender(bool toNewTrack)

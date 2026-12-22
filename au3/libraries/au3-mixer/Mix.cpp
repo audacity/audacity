@@ -100,9 +100,7 @@ Mixer::Mixer(
     , mFormat{outFormat}
     , mOutRate{outRate}
     , mInterleaved{outInterleaved}
-    , mTimesAndSpeed{std::make_shared<TimesAndSpeed>(TimesAndSpeed {
-        startTime, stopTime, warpOptions.initialSpeed, startTime })}
-
+    , mTimes{std::make_shared<Times>(Times { startTime, stopTime, startTime })}
     // non-interleaved
     , mTemp{mNumChannels, mBufferSize, 1, 1}
     , mBuffer{initVector<SampleBuffer>(
@@ -161,7 +159,7 @@ Mixer::Mixer(
         }
 
         auto& source = mSources.emplace_back(sequence, BufferSize(), outRate,
-                                             warpOptions, highQuality, mayThrow, mTimesAndSpeed);
+                                             warpOptions, highQuality, mayThrow, mTimes);
         AudioGraph::Source* pDownstream = &source;
         for (const auto& stage : input.stages) {
             if (
@@ -246,8 +244,7 @@ Mixer::NeedsDither(bool needsDither, double rate) const
             needsDither = true;
         } else if (mApplyVolume != ApplyVolume::Discard) {
             /// TODO: more-than-two-channels
-            for (auto c : { 0, 1 }) {
-                const auto volume = sequence.GetChannelVolume(c);
+            for (const auto volume : { sequence.GetChannelVolume(0), sequence.GetChannelVolume(1), sequence.GetVolume() }) {
                 if (!(volume == 0.0 || volume == 1.0)) {
                     // Fractional volume may be applied even in MixSameRate
                     needsDither = true;
@@ -298,7 +295,7 @@ size_t Mixer::Process(const size_t maxToProcess)
     //if (mT >= mT1)
     //   return 0;
 
-    auto&[mT0, mT1, _, mTime] = *mTimesAndSpeed;
+    auto&[mT0, mT1, mTime] = *mTimes;
     auto oldTime = mTime;
     // backwards (as possibly in scrubbing)
     const auto backwards = (mT0 > mT1);
@@ -362,13 +359,13 @@ sampleFormat Mixer::EffectiveFormat() const
 
 double Mixer::MixGetCurrentTime()
 {
-    return mTimesAndSpeed->mTime;
+    return mTimes->mTime;
 }
 
 void Mixer::Reposition(double t, bool bSkipping)
 {
-    const auto&[mT0, mT1, _, __] = *mTimesAndSpeed;
-    auto& mTime = mTimesAndSpeed->mTime;
+    const auto&[mT0, mT1, _] = *mTimes;
+    auto& mTime = mTimes->mTime;
     mTime = t;
     const bool backwards = (mT1 < mT0);
     if (backwards) {
@@ -382,38 +379,12 @@ void Mixer::Reposition(double t, bool bSkipping)
     }
 }
 
-void Mixer::SetTimesAndSpeed(double t0, double t1, double speed, bool bSkipping)
+void Mixer::SetTimes(double t0, double t1, bool bSkipping)
 {
-    wxASSERT(std::isfinite(speed));
-    auto&[mT0, mT1, mSpeed, _] = *mTimesAndSpeed;
+    auto&[mT0, mT1, _] = *mTimes;
     mT0 = t0;
     mT1 = t1;
-    mSpeed = fabs(speed);
     Reposition(t0, bSkipping);
-}
-
-void Mixer::SetSpeedForKeyboardScrubbing(double speed, double startTime)
-{
-    wxASSERT(std::isfinite(speed));
-    auto&[mT0, mT1, mSpeed, _] = *mTimesAndSpeed;
-
-    // Check if the direction has changed
-    if ((speed > 0.0 && mT1 < mT0) || (speed < 0.0 && mT1 > mT0)) {
-        // It's safe to use 0 and std::numeric_limits<double>::max(),
-        // because Mixer::MixVariableRates() doesn't sample past the start
-        // or end of the audio in a track.
-        if (speed > 0.0 && mT1 < mT0) {
-            mT0 = 0;
-            mT1 = std::numeric_limits<double>::max();
-        } else {
-            mT0 = std::numeric_limits<double>::max();
-            mT1 = 0;
-        }
-
-        Reposition(startTime, true);
-    }
-
-    mSpeed = fabs(speed);
 }
 
 std::unique_ptr<EffectStage>& Mixer::RegisterEffectStage(

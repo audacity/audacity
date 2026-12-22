@@ -10,7 +10,6 @@
 **********************************************************************/
 #pragma once
 
-#include <cstdint>
 #include <functional>
 #include <string>
 
@@ -68,9 +67,6 @@ public:
     //! This hook is called after the project blob is saved
     virtual void OnUpdateSaved(
         AudacityProject& project, const ProjectSerializer& serializer) = 0;
-    //! This hook is called to check if a block is locked
-    virtual bool
-    IsBlockLocked(const AudacityProject& project, int64_t blockId) const = 0;
 };
 
 //! Extension registry for project file I/O extensions
@@ -89,5 +85,4 @@ struct PROJECT_FILE_IO_API ProjectFileIOExtensionRegistry final
     static OnCloseAction OnClose(AudacityProject& project);
     static void
     OnUpdateSaved(AudacityProject& project, const ProjectSerializer& serializer);
-    static bool IsBlockLocked(const AudacityProject& project, int64_t blockId);
 };

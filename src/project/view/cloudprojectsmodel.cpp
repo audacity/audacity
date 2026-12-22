@@ -126,11 +126,18 @@ void CloudProjectsModel::loadItemsIfNecessary()
                 for (const au::au3cloud::ProjectList::Item& item : projectList.items) {
                     QVariantMap obj;
 
+                    // Be careful, the project name is not always the file name
+                    // - A project might be renamed in the cloud
+                    // - Multiple projects could have the same name, their files will have a numbered suffix
+                    const auto record = cloudProjectsProvider()->projectRecordForId(item.id);
+                    const muse::io::path_t localPath = record && !record->localPath.empty()
+                                                       ? record->localPath
+                                                       : configuration()->cloudProjectsPath()
+                                                       .appendingComponent(item.name)
+                                                       .appendingSuffix(au::project::AUP4);
+
                     obj[NAME_KEY] = QString::fromStdString(item.name);
-                    obj[PATH_KEY] = configuration()->cloudProjectsPath()
-                                    .appendingComponent(item.name)
-                                    .appendingSuffix(au::project::AUP4)
-                                    .toQString();
+                    obj[PATH_KEY] = localPath.toQString();
                     obj[THUMBNAIL_URL_KEY] = obj[PATH_KEY];
                     obj[IS_CLOUD_KEY] = true;
                     obj[CLOUD_ITEM_ID_KEY] = QString::fromStdString(item.id);
@@ -143,7 +150,6 @@ void CloudProjectsModel::loadItemsIfNecessary()
                     obj[SHOW_INDICATOR_KEY] = true;
 
                     const auto id = obj[CLOUD_ITEM_ID_KEY].toString();
-                    const auto record = cloudProjectsProvider()->projectRecordForId(item.id);
                     obj[CONTEXT_MENU_MODEL_KEY] = QVariant::fromValue(
                         new CloudProjectContextMenuModel(id, record ? record->localPath : muse::io::path_t(), this));
 

@@ -113,6 +113,20 @@ void Au3TrackPlaybackControl::setSolo(long trackId, bool solo, bool exclusive)
     }
 }
 
+void Au3TrackPlaybackControl::setSolo(const trackedit::TrackIdList& trackIds, bool solo)
+{
+    bool changed = false;
+    for (const trackedit::TrackId trackId : trackIds) {
+        if (setMuteOrSolo(trackId, solo, MuteOrSolo::Solo, false)) {
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        onMuteOrSoloChanged();
+    }
+}
+
 bool Au3TrackPlaybackControl::solo(long trackId) const
 {
     Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));

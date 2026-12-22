@@ -10,7 +10,7 @@
 #include "trackedit/itrackeditproject.h"
 
 namespace au::trackedit::utils {
-bool hasStereoTrack(const TrackList& tracks);
+bool hasStereoOrPannedTrack(const TrackList& tracks);
 
 TrackIdList itemTrackIds(const ItemKeys& items);
 
@@ -19,6 +19,8 @@ std::optional<TrackItemKey> firstItemOnTrack(const ItemKeys& timeSortedItems, co
 std::vector<const Clip*> clipSetDifference(const Clips& set1, const Clips& set2);
 
 TrackIdList audibleAudioTracks(const ITrackeditProject& project, const TrackIdList& trackIds);
+
+std::vector<TimeSpan> mergedTimeSpans(const std::vector<TimeSpan>& spans);
 
 template<typename Fn>
 void executeAndNotifyAboutChangedClips(ITrackeditProjectPtr prj, TrackId trackId, Fn&& fn)

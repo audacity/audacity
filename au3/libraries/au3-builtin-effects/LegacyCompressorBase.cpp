@@ -43,8 +43,6 @@ const ComponentInterfaceSymbol LegacyCompressorBase::Symbol { TranslatableString
 
 LegacyCompressorBase::LegacyCompressorBase()
 {
-    Parameters().Reset(*this);
-
     mThreshold = 0.25;
     mNoiseFloor = 0.01;
     mCompression = 0.5;
@@ -81,20 +79,28 @@ EffectType LegacyCompressorBase::GetType() const
     return EffectTypeProcess;
 }
 
+// Effect implementation
+
+bool LegacyCompressorBase::Process(EffectInstance& instance, EffectSettings& settings)
+{
+    mSettings = GetSettings(settings);
+    return EffectTwoPassSimpleMono::Process(instance, settings);
+}
+
 // EffectTwoPassSimpleMono implementation
 
 bool LegacyCompressorBase::NewTrackPass1()
 {
-    mThreshold = DB_TO_LINEAR(mThresholdDB);
-    mNoiseFloor = DB_TO_LINEAR(mNoiseFloorDB);
+    mThreshold = DB_TO_LINEAR(mSettings.thresholdDb);
+    mNoiseFloor = DB_TO_LINEAR(mSettings.noiseFloorDb);
     mNoiseCounter = 100;
 
-    mAttackInverseFactor = exp(log(mThreshold) / (mCurRate * mAttackTime + 0.5));
+    mAttackInverseFactor = exp(log(mThreshold) / (mCurRate * mSettings.attackTime + 0.5));
     mAttackFactor = 1.0 / mAttackInverseFactor;
-    mDecayFactor = exp(log(mThreshold) / (mCurRate * mDecayTime + 0.5));
+    mDecayFactor = exp(log(mThreshold) / (mCurRate * mSettings.releaseTime + 0.5));
 
-    if (mRatio > 1) {
-        mCompression = 1.0 - 1.0 / mRatio;
+    if (mSettings.ratio > 1) {
+        mCompression = 1.0 - 1.0 / mSettings.ratio;
     } else {
         mCompression = 0.0;
     }
@@ -112,7 +118,7 @@ bool LegacyCompressorBase::NewTrackPass1()
 bool LegacyCompressorBase::InitPass1()
 {
     mMax = 0.0;
-    if (!mNormalize) {
+    if (!mSettings.normalize) {
         DisableSecondPass();
     }
 
@@ -134,8 +140,8 @@ bool LegacyCompressorBase::InitPass1()
 bool LegacyCompressorBase::InitPass2()
 {
     // Actually, this should not even be called, because we call
-    // DisableSecondPass() before, if mNormalize is false.
-    return mNormalize;
+    // DisableSecondPass() before, if mSettings.normalize is false.
+    return mSettings.normalize;
 }
 
 // Process the input with 2 buffers available at a time
@@ -261,7 +267,7 @@ void LegacyCompressorBase::Follow(
     */
     double level, last;
 
-    if (!mUsePeak) {
+    if (!mSettings.usePeak) {
         // Update RMS sum directly from the circle buffer
         // to avoid accumulation of rounding errors
         FreshenCircle();
@@ -269,7 +275,7 @@ void LegacyCompressorBase::Follow(
     // First apply a peak detect with the requested decay rate
     last = mLastLevel;
     for (size_t i = 0; i < len; i++) {
-        if (mUsePeak) {
+        if (mSettings.usePeak) {
             level = fabs(buffer[i]);
         } else { // use RMS
             level = AvgCircle(buffer[i]);
@@ -350,7 +356,7 @@ void LegacyCompressorBase::Follow(
 float LegacyCompressorBase::DoCompression(float value, double env)
 {
     float out;
-    if (mUsePeak) {
+    if (mSettings.usePeak) {
         // Peak values map 1.0 to 1.0 - 'upward' compression
         out = value * pow(1.0 / env, mCompression);
     } else {

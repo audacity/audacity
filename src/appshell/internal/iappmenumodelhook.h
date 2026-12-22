@@ -22,6 +22,8 @@
 #ifndef AU_APPSHELL_IAPPMENUMODELHOOK_H
 #define AU_APPSHELL_IAPPMENUMODELHOOK_H
 
+#include <QString>
+
 #include "modularity/imoduleinterface.h"
 
 namespace au::appshell {
@@ -32,13 +34,13 @@ class IAppMenuModelHook : MODULE_GLOBAL_INTERFACE
 public:
     virtual ~IAppMenuModelHook() = default;
 
-    virtual void onAppMenuInited() = 0;
+    virtual void onAppMenuInited(const QString& windowMenuTitle) = 0;
 };
 
 class AppMenuModelHookStub : public IAppMenuModelHook
 {
 public:
-    void onAppMenuInited() override {}
+    void onAppMenuInited(const QString&) override {}
 };
 }
 

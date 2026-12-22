@@ -94,7 +94,7 @@ BuiltinEffectBase {
             Layout.fillWidth: true
             Layout.preferredHeight: frequencyGroup.height + prv.spacing * 2
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1
@@ -218,7 +218,7 @@ BuiltinEffectBase {
             Layout.fillWidth: true
             Layout.preferredHeight: amplitudeGroup.height + prv.padding
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
 
             border.color: ui.theme.strokeColor
             border.width: 1

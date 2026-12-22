@@ -67,6 +67,7 @@ struct Track {
     uint64_t rate = 0;
     bool solo = false;
     bool mute = false;
+    pan_t pan = 0.0f;
 };
 
 using TrackList = std::vector<Track>;

@@ -11,13 +11,13 @@ import Muse.UiComponents
 
 import Audacity.MacroManager
 
+import "internal"
+
 StyledDialogView {
     id: root
 
     property string command: ""
     property var params: ({})
-
-    title: paramsModel.title
 
     contentWidth: prv.contentWidth
     margins: prv.margins
@@ -25,11 +25,13 @@ StyledDialogView {
     QtObject {
         id: prv
 
-        readonly property int contentWidth: 360
+        readonly property int contentWidth: 358
         readonly property int margins: 16
         readonly property int rowsSpacing: 12
-        readonly property int labelFieldSpacing: 4
-        readonly property int buttonsTopMargin: 16
+        readonly property int columnsSpacing: 16
+        readonly property int halfWidth: (contentWidth - columnsSpacing) / 2
+        readonly property int itemSpacing: 8
+        readonly property int buttonsTopMargin: 32
         readonly property int buttonWidth: 64
         readonly property int buttonHeight: 28
         readonly property int buttonsNavigationOrder: 1000
@@ -58,15 +60,17 @@ StyledDialogView {
 
         spacing: 0
 
-        ColumnLayout {
+        GridLayout {
             Layout.fillWidth: true
 
-            spacing: prv.rowsSpacing
+            columns: 2
+            columnSpacing: prv.columnsSpacing
+            rowSpacing: prv.rowsSpacing
 
             Repeater {
                 model: paramsModel
 
-                delegate: ColumnLayout {
+                delegate: RowLayout {
                     id: row
 
                     required property int index
@@ -76,6 +80,11 @@ StyledDialogView {
                     required property var min
                     required property var max
                     required property var value
+                    required property var options
+                    required property bool optional
+                    required property bool included
+                    required property bool halfWidth
+                    required property int decimals
 
                     property NavigationPanel navigationPanel: NavigationPanel {
                         name: "CommandParam" + row.index
@@ -85,79 +94,47 @@ StyledDialogView {
                         accessible.name: row.description.length > 0 ? row.description : row.key
                     }
 
-                    Layout.fillWidth: true
+                    Layout.columnSpan: row.halfWidth ? 1 : 2
+                    Layout.preferredWidth: row.halfWidth ? prv.halfWidth : prv.contentWidth
 
-                    spacing: prv.labelFieldSpacing
+                    spacing: prv.itemSpacing
 
-                    StyledTextLabel {
+                    CheckBox {
+                        id: includedCheckBox
+
+                        Layout.alignment: Qt.AlignTop
+
+                        visible: row.optional
+                        checked: row.included
+
+                        navigation.panel: row.navigationPanel
+                        navigation.order: 0
+                        navigation.enabled: visible
+                        navigation.accessible.name: row.description.length > 0 ? row.description : row.key
+
+                        onClicked: {
+                            paramsModel.setIncluded(row.index, !checked)
+                        }
+                    }
+
+                    CommandParamControl {
                         Layout.fillWidth: true
 
-                        text: row.description.length > 0 ? row.description : row.key
-                        horizontalAlignment: Qt.AlignLeft
-                    }
+                        enabled: row.included
 
-                    Loader {
-                        Layout.fillWidth: true
+                        type: row.type
+                        label: row.description.length > 0 ? row.description : row.key
+                        value: row.value
+                        minValue: row.min
+                        maxValue: row.max
+                        options: row.options
+                        decimals: row.decimals
 
-                        sourceComponent: {
-                            switch (row.type) {
-                            case CommandParamsModel.Integer:
-                            case CommandParamsModel.Float:
-                                return numberField
-                            case CommandParamsModel.Boolean:
-                                return booleanField
-                            default:
-                                return textField
-                            }
-                        }
-                    }
+                        navigationPanel: row.navigationPanel
+                        navigationOrderStart: includedCheckBox.navigation.order + 1
 
-                    Component {
-                        id: textField
-
-                        TextInputField {
-                            currentText: row.value
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: 0
-
-                            onTextChanged: function (newTextValue) {
-                                paramsModel.setValue(row.index, newTextValue)
-                            }
-                        }
-                    }
-
-                    Component {
-                        id: numberField
-
-                        IncrementalPropertyControl {
-                            currentValue: row.value
-                            minValue: row.min !== undefined && row.min !== null ? row.min : -Number.MAX_VALUE
-                            maxValue: row.max !== undefined && row.max !== null ? row.max : Number.MAX_VALUE
-                            decimals: row.type === CommandParamsModel.Float ? 2 : 0
-                            step: 1
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: 0
-
-                            onValueEdited: function (newValue) {
-                                paramsModel.setValue(row.index, newValue)
-                            }
-                        }
-                    }
-
-                    Component {
-                        id: booleanField
-
-                        CheckBox {
-                            checked: row.value
-
-                            navigation.panel: row.navigationPanel
-                            navigation.order: 0
-
-                            onClicked: {
-                                paramsModel.setValue(row.index, !checked)
-                            }
+                        onValueEdited: function (newValue) {
+                            paramsModel.setValue(row.index, newValue)
                         }
                     }
                 }

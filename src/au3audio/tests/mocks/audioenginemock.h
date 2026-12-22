@@ -7,9 +7,6 @@
 
 #include "audio/iaudioengine.h"
 
-// gmock needs the complete TrackId type used by recordingClipChanged().
-#include "au3-track/Track.h"
-
 namespace au::audio {
 class AudioEngineMock : public IAudioEngine
 {
@@ -20,6 +17,8 @@ public:
     MOCK_METHOD(std::optional<AudioStreamDescriptor>, currentStream, (), (const, override));
     MOCK_METHOD(bool, isStreamActive, (AudacityProject &), (const, override));
     MOCK_METHOD(double, transportTime, (), (const, override));
+    MOCK_METHOD(bool, isSeekPending, (), (const, override));
+    MOCK_METHOD(bool, transportUsesDefaultPolicy, (), (const, override));
 
     MOCK_METHOD(int, startTransport, (const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime,
                                       AudacityProject & project, const StartTransportOptions& options), (override));
@@ -36,10 +35,13 @@ public:
 
     MOCK_METHOD(void, startMonitoring, (AudacityProject & project), (override));
     MOCK_METHOD(void, stopMonitoring, (), (override));
+    MOCK_METHOD(void, setMonitoredTracks, (const std::vector<MonitoredTrack>& tracks), (override));
     MOCK_METHOD(void, setInputVolume, (float newInputVolume), (override));
     MOCK_METHOD(float, getInputVolume, (), (const, override));
     MOCK_METHOD(void, setPlaybackVolume, (float newPlaybackVolume), (override));
     MOCK_METHOD(float, getPlaybackVolume, (), (const, override));
+    MOCK_METHOD(void, setPlaybackSpeed, (double speed), (override));
+    MOCK_METHOD(void, setPlaybackPreservePitch, (bool preserve), (override));
 
     MOCK_METHOD(bool, canStopTransport, (AudacityProject & project), (const, override));
 
@@ -55,6 +57,5 @@ public:
     MOCK_METHOD(muse::async::Notification, recordingCommitRequested, (), (const, override));
     MOCK_METHOD(muse::async::Notification, recordingFinished, (), (const, override));
     MOCK_METHOD(muse::async::Notification, streamStopped, (), (const, override));
-    MOCK_METHOD((muse::async::Channel<au3::Au3TrackId, au3::Au3ClipId>), recordingClipChanged, (), (const, override));
 };
 }

@@ -513,6 +513,8 @@ public:
     /*! @excsafety{No-fail} */
     void ShiftBy(double delta) noexcept;
 
+    double SnapToTrackSample(double time) const noexcept;
+
     //! The play region is an open-closed interval, [...), where "[ =
     //! GetPlayStartTime()", and ") = GetPlayEndTime()."
 
@@ -895,8 +897,10 @@ public:
 
     /*!
      * @brief Returns true if the clip is already mono or if it was successfully made mono.
+     * @details Each sample of the result is the left one times `leftWeight` plus the right one times `rightWeight`.
      */
-    bool MakeMono(const std::function<void(double)>& progress, const std::function<bool()>& cancel);
+    bool MakeMono(const std::function<void(double)>& progress,
+                  const std::function<bool()>& cancel, float leftWeight = 0.5f, float rightWeight = 0.5f);
 
     // These return a nonnegative number of samples meant to size a memory buffer
     size_t GetBestBlockSize(sampleCount t) const;
@@ -937,7 +941,6 @@ private:
     const SampleBlockFactoryPtr& GetFactory() const;
 
     std::vector<std::shared_ptr<Sequence> > GetEmptySequenceCopies() const;
-    double SnapToTrackSample(double time) const noexcept;
 
     //! Fix consistency of envelope after deleting from Sequences
     /*!

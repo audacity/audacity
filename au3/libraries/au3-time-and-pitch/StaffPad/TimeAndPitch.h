@@ -78,6 +78,12 @@ public:
     int getLatencySamplesForStretchRatio(float timeStretch) const;
 
     /**
+      How many more output samples are to be retrieved before the last input sample
+      fed comes out, at the present stretch.
+    */
+    double getNumOutputSamplesHeld() const;
+
+    /**
       Resets the internal state, discards any buffered input
     */
     void reset();

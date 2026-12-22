@@ -5,10 +5,12 @@
 #include <QQmlEngine>
 #include <QtQml>
 
+#include "framework/global/api/iapiregister.h"
 #include "framework/interactive/iinteractiveuriregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
 
+#include "api/playbackapi.h"
 #include "internal/playbackcommandsregister.h"
 #include "internal/playbackcommandsstate.h"
 #include "internal/playbackconfiguration.h"
@@ -19,6 +21,7 @@
 #include "internal/au3/au3trackplaybackcontrol.h"
 
 #include "view/common/playbackstatemodel.h"
+#include "view/common/playbackstatusmodel.h"
 #include "view/common/playbackmetermodel.h"
 #include "view/common/metermodel.h"
 #include "view/common/horizontalvolumepressuremeteritem.h"
@@ -59,6 +62,7 @@ void PlaybackModule::registerResources()
 void PlaybackModule::registerUiTypes()
 {
     qmlRegisterType<PlaybackStateModel>("Audacity.Playback", 1, 0, "PlaybackStateModel");
+    qmlRegisterType<PlaybackStatusModel>("Audacity.Playback", 1, 0, "PlaybackStatusModel");
     qmlRegisterType<PlaybackMeterPanelModel>("Audacity.Playback", 1, 0, "PlaybackMeterPanelModel");
     qmlRegisterType<PlaybackMeterModel>("Audacity.Playback", 1, 0, "PlaybackMeterModel");
     qmlRegisterType<MeterModel>("Audacity.Playback", 1, 0, "MeterModel");
@@ -81,6 +85,11 @@ void PlaybackModule::resolveImports()
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);
     if (cr) {
         cr->reg(std::make_shared<PlaybackCommandsRegister>());
+    }
+
+    auto ar = globalIoc()->resolve<muse::api::IApiRegister>(mname);
+    if (ar) {
+        ar->regApiCreator(mname, "Audacity.Playback", new muse::api::ApiCreator<api::PlaybackApi>());
     }
 }
 

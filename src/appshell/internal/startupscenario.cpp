@@ -39,8 +39,7 @@ using namespace au::project;
 
 static const muse::Settings::Key LAST_UPDATE_CHECK_DAY_KEY("appshell", "application/lastUpdateCheckRequestDay");
 
-static const muse::UriQuery FIRST_LAUNCH_SETUP_URI("audacity://firstLaunchSetup?floating=true");
-static const muse::Uri ALPHA_WELCOME_POPUP("audacity://alphaWelcomePopup");
+static const muse::UriQuery FIRST_LAUNCH_SETUP_URI("audacity://firstLaunchSetup");
 static const muse::UriQuery WELCOME_DIALOG_URI("audacity://welcomedialog");
 static const muse::Uri HOME_URI("audacity://home");
 static const muse::Uri PROJECT_URI("audacity://project");
@@ -126,6 +125,12 @@ void StartupScenario::setStartupUrl(const QString& url)
 
 muse::async::Promise<muse::Ret> StartupScenario::runOnSplashScreen()
 {
+    //! NOTE Before the first window and the dialogs of the startup are shown, which come before the first launch setup
+    if (multiwindowsProvider()->isFirstWindow() && !configuration()->hasCompletedFirstLaunchSetup()
+        && uiConfiguration()->isFollowSystemThemeAvailable()) {
+        uiConfiguration()->setFollowSystemTheme(true);
+    }
+
     return muse::async::make_promise<muse::Ret>([this](auto resolve, auto) {
         if (multiwindowsProvider()->isFirstWindow()) {
             tryCheckForUpdate();
@@ -277,7 +282,8 @@ void StartupScenario::showStartupDialogsIfNeed(StartupModeType)
         };
 
         if (!configuration()->hasCompletedFirstLaunchSetup()) {
-            interactive()->open(FIRST_LAUNCH_SETUP_URI).then(this, [](const muse::Val&, auto resolve) {
+            interactive()->open(FIRST_LAUNCH_SETUP_URI).then(this, [this](const muse::Val&, auto resolve) {
+                tryCheckForUpdate();
                 return resolve();
             });
         } else {
@@ -325,6 +331,12 @@ void StartupScenario::restoreLastSession()
 void StartupScenario::tryCheckForUpdate()
 {
     if (!appUpdateScenario() || !appUpdateScenario()->needCheckForUpdate()) {
+        return;
+    }
+
+    // Before the first launch setup is finished the user not yet allowed update checks
+    // so postpone the check
+    if (!configuration()->hasCompletedFirstLaunchSetup()) {
         return;
     }
 

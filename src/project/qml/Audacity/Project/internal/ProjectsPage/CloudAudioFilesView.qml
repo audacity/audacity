@@ -134,7 +134,11 @@ ProjectsView {
         case CloudAudioFilesModel.Error:
             return errorComp
         case CloudAudioFilesModel.Loading:
-            return loadingComp
+            // Show the spinner only when the first page is loading
+            if (cloudAudioFilesModel.rowCount == 0) {
+                return loadingComp
+            }
+            break
         case CloudAudioFilesModel.Fine:
             break
         }
@@ -160,6 +164,7 @@ ProjectsView {
             backgroundColor: root.backgroundColor
             sideMargin: root.sideMargin
             placeholder: prv.placeholderFile
+            isLoadingMore: cloudAudioFilesModel.state === CloudAudioFilesModel.Loading
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrder
@@ -195,6 +200,7 @@ ProjectsView {
 
             backgroundColor: root.backgroundColor
             sideMargin: root.sideMargin
+            isLoadingMore: cloudAudioFilesModel.state === CloudAudioFilesModel.Loading
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrder

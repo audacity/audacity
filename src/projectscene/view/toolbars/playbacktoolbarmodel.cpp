@@ -10,8 +10,10 @@
 #include "playback/view/toolbars/playbacktoolbarcontrolitem.h"
 #include "playback/view/toolbars/playbacktoolbartimeitem.h"
 #include "playback/view/toolbars/playbacktoolbarbpmitem.h"
+#include "playback/view/toolbars/playbacktoolbarspeeditem.h"
 #include "playback/view/toolbars/playbacktoolbartimesignatureitem.h"
 #include "record/qml/Audacity/Record/playbacktoolbarrecordlevelitem.h"
+#include "record/recordcommands.h"
 #include "projectscene/view/toolbars/snaptoolbaritem.h"
 
 #include "playbacktoolbarconfig.h"
@@ -30,6 +32,7 @@ static PlaybackToolBarModel::ItemType itemType(const Command& command)
         { PLAYBACK_LEVEL_COMMAND, PlaybackToolBarModel::PLAYBACK_LEVEL },
         { PLAYBACK_TIME_COMMAND, PlaybackToolBarModel::PLAYBACK_TIME },
         { PLAYBACK_BPM_COMMAND, PlaybackToolBarModel::PLAYBACK_BPM },
+        { PLAYBACK_SPEED_COMMAND, PlaybackToolBarModel::PLAYBACK_SPEED },
         { PLAYBACK_TIME_SIGNATURE_COMMAND, PlaybackToolBarModel::PLAYBACK_TIME_SIGNATURE },
         { au::record::RECORD_LEVEL_COMMAND, PlaybackToolBarModel::RECORD_LEVEL },
         { PLAYBACK_TOGGLE_PLAY_PAUSE_COMMAND, PlaybackToolBarModel::PLAYBACK_CONTROL },
@@ -209,6 +212,8 @@ void PlaybackToolBarModel::updateRecordState()
 
     item->setIconColor(iconColor);
     item->setBackgroundColor(backgroundColor);
+
+    item->setCommand(record::RECORD_SECOND_CHOICE_COMMAND, Qt::ShiftModifier);
 }
 
 void PlaybackToolBarModel::updateLoopState()
@@ -295,7 +300,9 @@ void PlaybackToolBarModel::updateActions()
         }
 
         if (citem.isSeparator()) {
-            items << AbstractToolBarModel::makeSeparator();
+            if (!items.isEmpty() && items.last()->type() != ToolBarItemType::SEPARATOR) {
+                items << AbstractToolBarModel::makeSeparator();
+            }
             continue;
         }
 
@@ -345,6 +352,9 @@ ToolBarItem* PlaybackToolBarModel::makeLocalItem(const Command& command)
         break;
     case PlaybackToolBarModel::PLAYBACK_BPM:
         result = new PlaybackToolBarBPMItem(info, static_cast<ToolBarItemType::Type>(type), this);
+        break;
+    case PlaybackToolBarModel::PLAYBACK_SPEED:
+        result = new PlaybackToolBarSpeedItem(info, static_cast<ToolBarItemType::Type>(type), this);
         break;
     case PlaybackToolBarModel::PLAYBACK_TIME_SIGNATURE:
         result = new PlaybackToolBarTimeSignatureItem(info, static_cast<ToolBarItemType::Type>(type), this);

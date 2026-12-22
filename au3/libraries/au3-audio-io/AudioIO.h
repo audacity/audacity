@@ -17,14 +17,19 @@
 #include "au3-mixer/AudioIOSequences.h"
 #include "PlaybackSchedule.h" // member variable
 #include "RingBuffer.h"
+#include "CaptureRouting.h" // member variable
 #include "au3-utility/LockFreeQueue.h"
 
 #include <functional>
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <type_traits>
 #include <utility>
 #include <array>
+#include <span>
+#include <cmath>
+#include <limits>
 #include <wx/atomic.h> // member variable
 #include <wx/thread.h>
 
@@ -175,16 +180,14 @@ public:
     { return mListener.lock(); }
     void SetListener(const std::shared_ptr< AudioIOListener >& listener);
 
-    struct AudioCallbackInfo {
-        TimePoint dacTime;
-        int numSamples = 0;
-    };
-    using AudioCallbackInfoQueue = LockFreeQueue<AudioCallbackInfo>;
-
-    AudioCallbackInfoQueue& GetAudioCallbackInfoQueue() { return mAudioCallbackInfoQueue; }
+    /**
+     * @brief How many frames the callback gave to play, or kept of what was recorded if nothing plays, since the
+     * stream opened. Padding isn't counted. For the device thread only.
+     */
+    long long NumFramesThroughCallback() const { return mNumFramesThroughCallback; }
 
     // Part of the callback
-    int CallbackDoSeek();
+    int CallbackDoSeek(double target);
 
     // Part of the callback
     void CallbackCheckCompletion(
@@ -208,6 +211,8 @@ public:
         constSamplePtr inputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackFlags statusFlags, float* tempFloats);
     void UpdateTimePosition(
         unsigned long framesPerBuffer);
+    //! Whether a SeekTo() has been requested that the audio callback has not applied yet
+    bool IsSeekPending() const { return !std::isnan(mSeekTime.load(std::memory_order_acquire)); }
     void DoPlaythrough(
         constSamplePtr inputBuffer, float* outputBuffer, unsigned long framesPerBuffer, float* outputMeterFloats);
     void SendVuInputMeterData(const float* inputSamples, unsigned long framesPerBuffer, const TimePoint& dacTime);
@@ -216,6 +221,8 @@ public:
                                      const TimePoint& dacTime);
     void PushTrackMeterValues(const IMeterSenderPtr& sender, unsigned long frames, const TimePoint& dacTime);
     void PushInputMeterValues(const IMeterSenderPtr& sender, const float* values, unsigned long frames, const TimePoint& dacTime);
+    void PushRoutedInputValues(const IMeterSenderPtr& sender, const float* values, unsigned long frames, const TimePoint& dacTime,
+                               size_t channelIndex, std::span<const size_t> sources, int64_t trackId);
 
     /** \brief Get the number of audio samples ready in all of the playback
     * buffers.
@@ -242,8 +249,21 @@ public:
         size_t channelIndex{};
     };
     std::vector<TrackChannelInfo> mCaptureChannelLayout;
-    std::vector<std::vector<size_t> > mTrackChannelSourceMap;
+    std::vector<CaptureChannelSources> mTrackChannelSourceMap;
     bool mCaptureNeedsMixdown{ false };
+    struct MonitoredTrack {
+        int64_t trackId{};
+        size_t channels{};
+    };
+    static constexpr size_t MaxMonitoredTracks = 64;
+    //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
+    struct MonitoredTracks {
+        std::array<MonitoredTrack, MaxMonitoredTracks> tracks{};
+        size_t count{ 0 };
+    };
+    static_assert(std::is_trivially_copyable_v<MonitoredTracks>, "MessageBuffer::Read moves from its slot");
+    //! Written by the main thread, read by the audio callback, which routes the input to these tracks itself
+    MessageBuffer<MonitoredTracks> mMonitoredTracks;
     //!Buffers that hold outcome of transformations applied to each individual sample source.
     //!Number of buffers equals to the sum of number all source channels.
     std::vector<std::vector<float> > mProcessingBuffers;
@@ -271,7 +291,10 @@ public:
     /*! Read by a worker thread but unchanging during playback */
     bool mbMicroFades;
 
-    double mSeek;
+    //! Absolute seek target requested by the main thread (SeekTo), applied by the audio callback
+    //! (CallbackDoSeek); NoSeek when none is pending. Cleared only once the seek has been applied.
+    static constexpr double NoSeek = std::numeric_limits<double>::quiet_NaN();
+    std::atomic<double> mSeekTime{ NoSeek };
     PlaybackPolicy::Duration mPlaybackRingBufferSecs;
     double mCaptureRingBufferSecs;
 
@@ -283,6 +306,10 @@ public:
     double mHardwareCaptureLatencyMs{ 0 };
     /// Occupancy of the queue we try to maintain, with bigger batches if needed
     size_t mPlaybackQueueMinimum;
+    /// Capacity of the playback RingBuffer, were the device clock ratio always 1
+    size_t mPlaybackQueueNominalSize { 0u };
+    /// See AudioIOStartTransportOptions::deviceClockRatio
+    std::function<double()> mDeviceClockRatio;
 
     double mMinCaptureSecsToCopy;
     /*! Read by a worker thread but unchanging during playback */
@@ -298,6 +325,7 @@ public:
     sampleFormat mCaptureFormat;
     double mCaptureRate{};
     unsigned long long mLostSamples{ 0 };
+    unsigned long long mCapturedFrames{ 0 };
     std::atomic<bool> mAudioThreadShouldCallSequenceBufferExchangeOnce;
     std::atomic<bool> mAudioThreadSequenceBufferExchangeLoopRunning;
     std::atomic<bool> mAudioThreadSequenceBufferExchangeLoopActive;
@@ -408,11 +436,7 @@ protected:
     std::unique_ptr<TransportState> mpTransportState;
 
     // In a jitter-free world, the size of this queue only has to be `ceil(producerRate / consumerRate)`.
-    // If we assume a minimum of 30fps for the consumer (this is supposed to be read by a entity occupied with
-    // smooth rendering of the playback cursor), and a callback pushing maybe as little as 10 samples per
-    // callback (I've just seen 14 samples per callback, on MacOS with a requested buffer size of 10ms),
-    // we get ceil(96000 / 10 / 30) = 360. The rounding to the next power of two should accommodate jitter.
-    AudioCallbackInfoQueue mAudioCallbackInfoQueue { 512 };
+    long long mNumFramesThroughCallback = 0;
 
     //! Captured frames the audio callback must skip before feeding the queue
     //! above for recording-only streams; mirrors the leading frames that
@@ -469,6 +493,10 @@ public:
     /** \brief Stop monitoring */
     void StopMonitoring() override;
 
+    //! The tracks whose meters show the input while monitoring, in the order they would be recorded into.
+    //! Only the first MaxMonitoredTracks are kept.
+    void SetMonitoredTracks(const std::vector<MonitoredTrack>& tracks);
+
     /** \brief Wait for busy state to end */
     void WaitWhileBusy() const;
 
@@ -496,7 +524,8 @@ public:
     void StopTransport();
     /** \brief Move the playback / recording position of the current transport run
      * by the specified amount from where it is now */
-    void Seek(double seconds);
+    //! Move the playback position of the running stream to an absolute time
+    void SeekTo(double time);
 
     using PostRecordingAction = std::function<void ()>;
 

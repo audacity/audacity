@@ -23,6 +23,7 @@
 #include "../iselectioncontroller.h"
 #include "../itrackeditconfiguration.h"
 #include "../itrackeditinteraction.h"
+#include "../trackeditcommands.h"
 #include "itracknavigationcontroller.h"
 
 #include "deletebehavioronboardingscenario.h"
@@ -68,6 +69,7 @@ private:
     bool isFocusedItemLabel() const;
     LabelKeyList labelsForInteraction() const;
     TrackItemKeyList itemsForInteraction() const;
+    TrackIdList tracksForInteraction() const;
 
     TrackId currentFocusedOrSelectedTrack() const;
     void focusTrack(const TrackId& trackId);
@@ -98,6 +100,8 @@ private:
     muse::Ret doGlobalDeletePerClipRipple();
     muse::Ret doGlobalDeletePerTrackRipple();
     muse::Ret doGlobalDeleteAllTracksRipple();
+
+    std::vector<TimeSpan> selectedItemsSpans() const;
 
     muse::Ret multiClipCut(bool moveClips);
     muse::Ret rangeSelectionCut(bool moveClips);
@@ -137,9 +141,11 @@ private:
     muse::Ret swapStereoChannels();
     muse::Ret splitStereoToLR();
     muse::Ret splitStereoToCenter();
+    muse::Ret mixStereoDownToMono();
     muse::Ret setCustomTrackRate();
     muse::Ret makeStereoTrack();
     muse::Ret resampleTracks();
+    muse::Ret resampleSelectedTracks(int rate);
     muse::Ret mixAndRender(bool toNewTrack);
 
     muse::Ret groupItems();
@@ -154,17 +160,42 @@ private:
     muse::Ret selectTrackStartToEnd();
     muse::Ret setSelection(const muse::rcommand::Params& params);
     muse::Ret selectTrackByIndex(const muse::rcommand::Params& params);
+    muse::Ret selectTime(const SelectTimeCommand& command);
+    muse::Ret selectTracks(const SelectTracksCommand& command);
+    muse::Ret select(const SelectCommand& command);
+
+    enum class ItemStep {
+        Next,
+        Previous
+    };
+    using TimeBounds = std::pair<double, double>;
+    template<typename Item>
+    static std::vector<Item> adjacentItems(const std::vector<Item>& searchedItems, const std::vector<Item>& selectedItems,
+                                           const TimeBounds& timeSelection, ItemStep step);
+    TimeBounds selectedRegion() const;
+    muse::Ret selectAdjacentClip(ItemStep step);
+    muse::Ret selectAdjacentLabel(ItemStep step);
+    muse::Ret renameSelectedTracks(const RenameSelectedTracksCommand& command);
+    muse::Ret renameSelectedLabels(const RenameSelectedLabelsCommand& command);
+
+    using TimeRange = std::pair<secs_t, secs_t>;
+    muse::RetVal<TimeRange> resolveTimeSelection(double start, double end, SelectTimeRelativeTo relativeTo) const;
+    muse::RetVal<TrackIdList> resolveTrackSelection(int first, int count, SelectTracksMode mode) const;
+    void applyTrackSelection(const TrackIdList& tracks, SelectTracksMode mode);
+    void applyTimeSelection(const TimeRange& range);
     muse::Ret moveCursorToClosestZeroCrossing();
 
     muse::Ret setClipColor(const muse::rcommand::Params& params);
     muse::Ret setTrackColor(const muse::rcommand::Params& params);
     muse::Ret setTrackFormat(const muse::rcommand::Params& params);
     muse::Ret setTrackRate(const muse::rcommand::Params& params);
+    muse::Ret resampleTracksToRate(const muse::rcommand::Params& params);
 
     muse::Ret toggleGlobalSpectrogramView();
     muse::Ret changeTrackView(const TrackId& trackId, TrackViewType trackView);
 
     muse::Ret addLabel();
+    muse::Ret addLabelWithText(const AddLabelWithTextCommand& command);
     muse::Ret renameSelectedItem();
 
     muse::Ret labelDeleteMulti(bool moveLabels);

@@ -7,6 +7,7 @@ import Muse.UiComponents
 
 import Audacity.AppShell
 import Audacity.Playback
+import Audacity.Record
 
 PreferencesPage {
     id: root
@@ -72,6 +73,21 @@ PreferencesPage {
 
         SeparatorLine {}
 
+        PlayAtSpeedSection {
+            playbackPreferencesModel: playbackPreferencesModel
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 3
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        SeparatorLine {}
+
         RecordingBehaviorSection {
             id: recordingBehaviorSection
 
@@ -80,7 +96,7 @@ PreferencesPage {
             enabled: !(playbackState.isPaused || playbackState.isPlaying)
 
             navigation.section: root.navigationSection
-            navigation.order: root.navigationOrderStart + 3
+            navigation.order: root.navigationOrderStart + 4
 
             onFocusChanged: {
                 if (activeFocus) {
@@ -97,7 +113,24 @@ PreferencesPage {
             enabled: !(playbackState.isPaused || playbackState.isPlaying)
 
             navigation.section: root.navigationSection
-            navigation.order: root.navigationOrderStart + 4
+            navigation.order: root.navigationOrderStart + 5
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        SeparatorLine {}
+
+        SoundActivatedRecordingSection {
+            recordingPreferencesModel: recordingPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying || playbackState.isRecording)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 6
 
             onFocusChanged: {
                 if (activeFocus) {

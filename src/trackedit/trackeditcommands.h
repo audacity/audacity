@@ -3,7 +3,13 @@
 */
 #pragma once
 
+#include <limits>
+#include <tuple>
+
+#include "framework/global/translation.h"
 #include "framework/rcommand/commandtypes.h"
+#include "framework/rcommand/enumcontract.h"
+#include "framework/rcommand/typedcommand.h"
 
 namespace au::trackedit {
 inline static const muse::rcommand::Command TRACKEDIT_UNDO_COMMAND("command://trackedit/undo");
@@ -41,6 +47,8 @@ inline static const muse::rcommand::Command TRACKEDIT_TRACK_SWAP_CHANNELS_COMMAN
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_SPLIT_STEREO_TO_LR_COMMAND("command://trackedit/track-split-stereo-to-lr");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_SPLIT_STEREO_TO_CENTER_COMMAND(
     "command://trackedit/track-split-stereo-to-center");
+inline static const muse::rcommand::Command TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND(
+    "command://trackedit/track-mix-stereo-down-to-mono");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_RATE_CUSTOM_COMMAND("command://trackedit/track-change-rate-custom");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_MAKE_STEREO_COMMAND("command://trackedit/track-make-stereo");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_RESAMPLE_COMMAND("command://trackedit/track-resample");
@@ -76,6 +84,7 @@ inline static const muse::rcommand::Command TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND(
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND("command://trackedit/track/change-color");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND("command://trackedit/track/change-format");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_CHANGE_RATE_COMMAND("command://trackedit/track/change-rate");
+inline static const muse::rcommand::Command TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND("command://trackedit/track/resample");
 
 inline static const muse::rcommand::Command TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND("command://trackedit/global-view-spectrogram");
 inline static const muse::rcommand::Command TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND("command://trackedit/track-view-waveform");
@@ -134,6 +143,7 @@ inline static const std::string TRACKEDIT_TRACK_INDEX_PARAM("trackIndex");
 inline static const std::string TRACKEDIT_COLOR_INDEX_PARAM("colorindex");
 inline static const std::string TRACKEDIT_FORMAT_PARAM("format");
 inline static const std::string TRACKEDIT_RATE_PARAM("rate");
+inline static const std::string TRACKEDIT_TITLE_PARAM("title");
 
 // Track navigation: keyboard focus and selection within the track view, handled by TrackNavigationController
 inline static const muse::rcommand::Command TRACK_NAVIGATION_NEXT_PANEL_COMMAND("command://track-navigation/next-panel");
@@ -156,4 +166,242 @@ inline static const muse::rcommand::Command TRACK_NAVIGATION_ITEM_CONTEXT_MENU_C
     "command://track-navigation/item-context-menu");
 inline static const muse::rcommand::Command TRACK_NAVIGATION_RULER_CONTEXT_MENU_COMMAND(
     "command://track-navigation/ruler-context-menu");
+
+enum class SelectTimeRelativeTo {
+    ProjectStart,
+    Project,
+    ProjectEnd,
+    SelectionStart,
+    Selection,
+    SelectionEnd
+};
+
+struct SelectTimeRelativeToContract {
+    static constexpr std::string_view key = "relativeTo";
+    static constexpr SelectTimeRelativeTo def = SelectTimeRelativeTo::ProjectStart;
+    static constexpr muse::rcommand::EnumTable<SelectTimeRelativeTo, 6> table = { {
+        { "ProjectStart", SelectTimeRelativeTo::ProjectStart, "Project start" },
+        { "Project", SelectTimeRelativeTo::Project, "Project start and project end" },
+        { "ProjectEnd", SelectTimeRelativeTo::ProjectEnd, "Project end" },
+        { "SelectionStart", SelectTimeRelativeTo::SelectionStart, "Selection start" },
+        { "Selection", SelectTimeRelativeTo::Selection, "Selection start and selection end" },
+        { "SelectionEnd", SelectTimeRelativeTo::SelectionEnd, "Selection end" },
+    } };
+};
+
+enum class SelectTracksMode {
+    Set,
+    Add,
+    Remove
+};
+
+struct SelectTracksModeContract {
+    static constexpr std::string_view key = "mode";
+    static constexpr SelectTracksMode def = SelectTracksMode::Set;
+    static constexpr muse::rcommand::EnumTable<SelectTracksMode, 3> table = { {
+        { "Set", SelectTracksMode::Set, QT_TRANSLATE_NOOP("trackedit", "Set") },
+        { "Add", SelectTracksMode::Add, QT_TRANSLATE_NOOP("trackedit", "Add") },
+        { "Remove", SelectTracksMode::Remove, QT_TRANSLATE_NOOP("trackedit", "Remove") },
+    } };
+};
+}
+
+namespace muse::rcommand {
+DECLARE_ENUM_CONTRACT(au::trackedit::SelectTimeRelativeToContract)
+DECLARE_ENUM_CONTRACT(au::trackedit::SelectTracksModeContract)
+}
+
+namespace au::trackedit {
+struct SelectTimeCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-time");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select time"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select a time range");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    double start = 0.0;
+    double end = 0.0;
+    SelectTimeRelativeTo relativeTo = SelectTimeRelativeToContract::def;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_START_PARAM, &SelectTimeCommand::start,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Start (seconds)"),
+                               muse::TranslatableString::untranslatable("Start offset in seconds") },
+        muse::rcommand::Field{ TRACKEDIT_END_PARAM, &SelectTimeCommand::end,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "End (seconds)"),
+                               muse::TranslatableString::untranslatable("End offset in seconds") },
+        muse::rcommand::Field{ SelectTimeRelativeToContract::key, &SelectTimeCommand::relativeTo,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Relative to"),
+                               muse::TranslatableString::untranslatable("Reference point of the start and end offsets") },
+    };
+};
+
+struct SelectTracksCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-tracks");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select tracks"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select tracks by index");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    int trackIndex = 0;
+    int trackCount = 1;
+    SelectTracksMode mode = SelectTracksModeContract::def;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_TRACK_INDEX_PARAM, &SelectTracksCommand::trackIndex,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "First track"),
+                               muse::TranslatableString::untranslatable("Index of the first track, from 0"),
+                               0, std::numeric_limits<int>::max() },
+        muse::rcommand::Field{ "trackCount", &SelectTracksCommand::trackCount,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Track count"),
+                               muse::TranslatableString::untranslatable("Number of tracks from the first track"),
+                               0, std::numeric_limits<int>::max() },
+        muse::rcommand::Field{ SelectTracksModeContract::key, &SelectTracksCommand::mode,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Mode"),
+                               muse::TranslatableString::untranslatable("Replace, extend or reduce the track selection") },
+    };
+};
+
+struct SelectCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select"));
+    //: Command description: shown as a tooltip; can be a full sentence
+    cprop_decl description = muse::TranslatableString("command_description", "Select a time range and tracks in one step");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;
+
+    double start = 0.0;
+    double end = 0.0;
+    SelectTimeRelativeTo relativeTo = SelectTimeRelativeToContract::def;
+    int trackIndex = 0;
+    int trackCount = 1;
+    SelectTracksMode mode = SelectTracksModeContract::def;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_START_PARAM, &SelectCommand::start,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Start (seconds)"),
+                               muse::TranslatableString::untranslatable("Start offset in seconds"), muse::rcommand::Presence::Optional },
+        muse::rcommand::Field{ TRACKEDIT_END_PARAM, &SelectCommand::end,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "End (seconds)"),
+                               muse::TranslatableString::untranslatable("End offset in seconds"), muse::rcommand::Presence::Optional },
+        muse::rcommand::Field{ SelectTimeRelativeToContract::key, &SelectCommand::relativeTo,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Relative to"),
+                               muse::TranslatableString::untranslatable("Reference point of the start and end offsets") },
+        muse::rcommand::Field{ TRACKEDIT_TRACK_INDEX_PARAM, &SelectCommand::trackIndex,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "First track"),
+                               muse::TranslatableString::untranslatable("Index of the first track, from 0"),
+                               0, std::numeric_limits<int>::max(), muse::rcommand::Presence::Optional },
+        muse::rcommand::Field{ "trackCount", &SelectCommand::trackCount,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Track count"),
+                               muse::TranslatableString::untranslatable("Number of tracks from the first track"),
+                               0, std::numeric_limits<int>::max(), muse::rcommand::Presence::Optional },
+        muse::rcommand::Field{ SelectTracksModeContract::key, &SelectCommand::mode,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Mode"),
+                               muse::TranslatableString::untranslatable("Replace, extend or reduce the track selection") },
+    };
+};
+
+struct SelectNextClipCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-next-clip");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next clip"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select next clip");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+};
+
+struct SelectPreviousClipCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-previous-clip");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous clip"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select previous clip");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+};
+
+struct SelectNextLabelCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-next-label");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next label"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select next label");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+};
+
+struct SelectPreviousLabelCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/select-previous-label");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous label"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Select previous label");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+};
+
+struct RenameSelectedTracksCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/rename-selected-tracks");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Rename tracks"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Rename selected tracks");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    std::string name;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_TITLE_PARAM, &RenameSelectedTracksCommand::name,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Name"),
+                               muse::TranslatableString::untranslatable("New name of the tracks") },
+    };
+};
+
+struct RenameSelectedLabelsCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/rename-selected-labels");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Rename labels"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Rename selected labels");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    std::string name;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_TITLE_PARAM, &RenameSelectedLabelsCommand::name,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Text"),
+                               muse::TranslatableString::untranslatable("New text of the labels") },
+    };
+};
+
+struct AddLabelWithTextCommand {
+    cprop_decl id = muse::rcommand::Command("command://trackedit/label-add-with-text");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Add label with text"));
+    //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+    cprop_decl description = muse::TranslatableString("command_description", "Add label with text");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
+
+    std::string text;
+
+    cprop_decl input = std::tuple {
+        muse::rcommand::Field{ TRACKEDIT_TITLE_PARAM, &AddLabelWithTextCommand::text,
+                               //: Command param label: shown next to the field in the command params dialog
+                               muse::TranslatableString("command_param", "Text"),
+                               muse::TranslatableString::untranslatable("Text of the new label") },
+    };
+};
 }

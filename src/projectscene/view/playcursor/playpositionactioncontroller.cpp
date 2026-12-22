@@ -22,6 +22,9 @@
 
 #include "playpositionactioncontroller.h"
 
+#include <algorithm>
+#include <optional>
+
 #include "global/realfn.h"
 
 #include "playback/playbackcommands.h"
@@ -122,6 +125,22 @@ void PlayPositionActionController::cursorToSelectionEnd()
     const muse::secs_t secs = selectionController()->dataSelectedEndTime();
     if (muse::RealIsEqualOrMore(secs, 0.0)) {
         movePlayPositionTo(secs);
+    }
+}
+
+void PlayPositionActionController::cursorToTrackStart()
+{
+    const std::optional<muse::secs_t> secs = selectionController()->selectedTracksStartTime();
+    if (secs) {
+        movePlayPositionTo(std::max(*secs, muse::secs_t(0.0)));
+    }
+}
+
+void PlayPositionActionController::cursorToTrackEnd()
+{
+    const std::optional<muse::secs_t> secs = selectionController()->selectedTracksEndTime();
+    if (secs) {
+        movePlayPositionTo(std::max(*secs, muse::secs_t(0.0)));
     }
 }
 

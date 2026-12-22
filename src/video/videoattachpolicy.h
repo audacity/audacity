@@ -23,7 +23,8 @@ inline const std::vector<std::string>& videoFileExtensions()
 {
     static const std::vector<std::string> extensions {
         "avi", "mp4", "mkv", "mov", "flv", "wmv", "asf", "webm", "mpg",
-        "mpeg", "m4v", "ts", "gxf", "mxf", "nut", "dv", "3gp", "3g2", "mj2"
+        "mpeg", "m4v", "ts", "m2t", "m2ts", "mts", "gxf", "mxf", "nut", "dv", "3gp", "3g2",
+        "mj2"
     };
     return extensions;
 }

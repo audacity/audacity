@@ -92,6 +92,7 @@ void TrackItemsListModel::setMoveController(TrackItemsMoveController* controller
     m_moveController = controller;
     if (m_moveController) {
         connect(m_moveController, &TrackItemsMoveController::previewChanged, this, &TrackItemsListModel::onItemsMoveChanged);
+        connect(m_moveController, &TrackItemsMoveController::activeChanged, this, &TrackItemsListModel::onMoveActiveChanged);
     }
     emit moveControllerChanged();
     onItemsMoveChanged();
@@ -103,6 +104,7 @@ void TrackItemsListModel::updateItemsMetrics()
         updateItemMetrics(m_items[i]);
     }
     updateDragGhostsMetrics();
+    onItemsMetricsUpdated();
 }
 
 void TrackItemsListModel::setSelectedItems(const QList<ViewTrackItem*>& items)
@@ -301,7 +303,7 @@ QVariant TrackItemsListModel::data(const QModelIndex& index, int role) const
     return QVariant();
 }
 
-void TrackItemsListModel::handleAutoScroll(bool ok, bool completed, const std::function<void()>& onAutoScrollFrame)
+void TrackItemsListModel::handleAutoScroll(double edgeTime, bool completed, const std::function<void()>& onAutoScrollFrame)
 {
     auto vs = globalContext()->currentProject()->viewState();
     if (!vs) {
@@ -313,16 +315,14 @@ void TrackItemsListModel::handleAutoScroll(bool ok, bool completed, const std::f
         return;
     }
 
-    // handle auto-scroll over the edge
-    if (!ok || completed) {
+    if (completed) {
         m_context->stopAutoScroll();
-    } else {
-        m_context->startAutoScroll(m_context->mousePositionTime());
+        disconnectAutoScroll();
+        return;
     }
 
-    if ((completed && m_autoScrollConnection) || !ok) {
-        disconnectAutoScroll();
-    } else if (!m_autoScrollConnection && !completed) {
+    m_context->startAutoScroll(edgeTime);
+    if (!m_autoScrollConnection) {
         m_autoScrollConnection = connect(m_context, &TimelineContext::frameTimeChanged, onAutoScrollFrame);
     }
 }
@@ -442,14 +442,14 @@ void TrackItemsListModel::init()
     });
 
     trackNavigationController()->focusChanged().onReceive(this, [this](const TrackFocus& focus, bool /*highlight*/) {
-        if (focus.trackId != m_trackId || !focus.isItem()) {
-            return;
+        ViewTrackItem* item = focus.trackId == m_trackId && focus.isItem() ? itemByKey(*focus.itemKey()) : nullptr;
+        if (m_focusedItem && m_focusedItem != item) {
+            m_focusedItem->setFocused(false);
         }
-
-        ViewTrackItem* item = itemByKey(*focus.itemKey());
         if (item) {
             item->setFocused(true);
         }
+        m_focusedItem = item;
     });
 
     trackNavigationController()->openContextMenuRequested().onReceive(this, [this](const TrackItemKey& key){
@@ -629,6 +629,11 @@ void TrackItemsListModel::onItemsMoveChanged()
     }
 
     updateDragGhostsMetrics();
+
+    //! NOTE What is drawn of the items changes with their ghosts
+    if (!sameItems || !m_dragGhostItems.isEmpty()) {
+        onItemsMetricsUpdated();
+    }
 }
 
 double TrackItemsListModel::moveTimeOffset() const

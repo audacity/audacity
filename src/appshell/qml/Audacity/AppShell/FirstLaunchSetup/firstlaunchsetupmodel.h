@@ -93,6 +93,8 @@ private:
 
     QList<Page> m_pages;
     int m_currentPageIndex = -1;
+    int m_signInPageIndex = -1;
+    int m_usageInfoPageIndex = -1;
     bool m_loaded = false;
 };
 }

@@ -18,6 +18,7 @@
 #include "internal/projectsceneconfiguration.h"
 #include "internal/projectviewstatecreator.h"
 #include "internal/realtimeeffectpaneltrackselection.h"
+#include "internal/trackheightcontroller.h"
 
 #include "view/common/tracksviewstatemodel.h"
 #include "view/common/trackviewstatemodel.h"
@@ -36,11 +37,13 @@
 #include "view/trackspanel/realtimeeffectrowactionscontroller.h"
 #include "view/trackspanel/realtimeeffectsectionmodel.h"
 #include "view/trackspanel/trackcontextmenumodel.h"
+#include "view/trackspanel/trackspanelcontextmenumodel.h"
 #include "view/trackspanel/trackitem.h"
 #include "view/trackspanel/volumepressuremeteritem.h"
 
 #include "view/tracksitemsview/viewtrackslistmodel.h"
 #include "view/tracksitemsview/trackclipslistmodel.h"
+#include "view/tracksitemsview/trackclipsview.h"
 #include "view/tracksitemsview/trackitemsmovecontroller.h"
 #include "view/tracksitemsview/trackclipitem.h"
 #include "view/tracksitemsview/tracklabelslistmodel.h"
@@ -55,10 +58,8 @@
 #include "view/tracksitemsview/selectionviewcontroller.h"
 #include "view/tracksitemsview/splittoolcontroller.h"
 #include "view/tracksitemsview/pitchandspeedchangemodel.h"
-#include "view/tracksitemsview/wavepainterproxy.h"
-#include "view/tracksitemsview/au3/connectingdotspainter.h"
+#include "view/tracksitemsview/clipfadeseditmodel.h"
 #include "view/tracksitemsview/au3/minmaxrmspainter.h"
-#include "view/tracksitemsview/au3/samplespainter.h"
 #include "view/tracksitemsview/mousehelper.h"
 #include "view/tracksitemsview/dropcontroller.h"
 #include "view/tracksitemsview/labeleditor/labelstableviewmodel.h"
@@ -120,8 +121,8 @@ void ProjectSceneModule::resolveImports()
     if (ir) {
         ir->registerQmlUri(muse::Uri("audacity://projectscene/editpitchandspeed"),
                            "Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/insertsilence"),
-                           "Audacity/ProjectScene/common/InsertSilence.qml");
+        ir->registerQmlUri(muse::Uri("audacity://projectscene/editclipfades"),
+                           "Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/openlabeleditor"),
                            "Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/addnewlabeltrack"),
@@ -141,6 +142,7 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterUncreatableType<ClipKey>("Audacity.ProjectScene", 1, 0, "ClipKey", "Not creatable from QML");
     qmlRegisterUncreatableType<ClipStyles>("Audacity.ProjectScene", 1, 0, "ClipStyle", "Not creatable from QML");
     qmlRegisterUncreatableType<FadeTypes>("Audacity.ProjectScene", 1, 0, "FadeType", "Not creatable from QML");
+    qmlRegisterUncreatableType<ClipSides>("Audacity.ProjectScene", 1, 0, "ClipSide", "Not creatable from QML");
     qmlRegisterUncreatableType<StereoHeightsPref>("Audacity.ProjectScene", 1, 0, "AsymmetricStereoHeights", "Not creatable from QML");
     qmlRegisterUncreatableType<ClipBoundary>("Audacity.ProjectScene", 1, 0, "ClipBoundaryAction", "Not creatable from QML");
     qmlRegisterUncreatableType<DirectionType>("Audacity.ProjectScene", 1, 0, "Direction", "Not creatable from QML");
@@ -174,6 +176,7 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<RealtimeEffectRowActionsController>("Audacity.ProjectScene", 1, 0, "RealtimeEffectRowActionsController");
     qmlRegisterType<RealtimeEffectSectionModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectSectionModel");
     qmlRegisterType<TrackContextMenuModel>("Audacity.ProjectScene", 1, 0, "TrackContextMenuModel");
+    qmlRegisterType<TracksPanelContextMenuModel>("Audacity.ProjectScene", 1, 0, "TracksPanelContextMenuModel");
     qmlRegisterType<VolumePressureMeterItem>("Audacity.ProjectScene", 1, 0, "VolumePressureMeterItem");
 
     // clips view
@@ -186,6 +189,7 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<TrackLabelsLayoutManager>("Audacity.ProjectScene", 1, 0, "TrackLabelsLayoutManager");
     qmlRegisterUncreatableType<TrackLabelItem>("Audacity.ProjectScene", 1, 0, "TrackLabelItem", "Not creatable from QML");
     qmlRegisterType<WaveView>("Audacity.ProjectScene", 1, 0, "WaveView");
+    qmlRegisterType<TrackClipsView>("Audacity.ProjectScene", 1, 0, "TrackClipsView");
     qmlRegisterType<ClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "ClipContextMenuModel");
     qmlRegisterType<MultiClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "MultiClipContextMenuModel");
     qmlRegisterType<LabelContextMenuModel>("Audacity.ProjectScene", 1, 0, "LabelContextMenuModel");
@@ -193,6 +197,7 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<CanvasContextMenuModel>("Audacity.ProjectScene", 1, 0, "CanvasContextMenuModel");
     qmlRegisterType<SelectionViewController>("Audacity.ProjectScene", 1, 0, "SelectionViewController");
     qmlRegisterType<PitchAndSpeedChangeModel>("Audacity.ProjectScene", 1, 0, "PitchAndSpeedChangeModel");
+    qmlRegisterType<ClipFadesEditModel>("Audacity.ProjectScene", 1, 0, "ClipFadesEditModel");
     qmlRegisterType<SplitToolController>("Audacity.ProjectScene", 1, 0, "SplitToolController");
     qmlRegisterType<DropController>("Audacity.ProjectScene", 1, 0, "DropController");
     qmlRegisterType<LabelsTableViewModel>("Audacity.ProjectScene", 1, 0, "LabelsTableViewModel");
@@ -242,14 +247,12 @@ void ProjectSceneContext::registerExports()
     m_projectSceneActionsController = std::make_shared<ProjectSceneActionsController>(iocContext());
     m_realtimeEffectPanelTrackSelection = std::make_shared<RealtimeEffectPanelTrackSelection>(iocContext());
     m_uiState = std::make_shared<ProjectSceneUiState>(iocContext());
+    m_trackHeightController = std::make_shared<TrackHeightController>(iocContext());
 
     ioc()->registerExport<IProjectSceneActionsController>(mname, m_projectSceneActionsController);
     ioc()->registerExport<IProjectSceneUiState>(mname, m_uiState);
     ioc()->registerExport<IRealtimeEffectPanelTrackSelection>(mname, m_realtimeEffectPanelTrackSelection);
-    ioc()->registerExport<IWavePainter>(mname, std::make_shared<WavePainterProxy>(iocContext()));
-    ioc()->registerExport<IConnectingDotsPainter>(mname, std::make_shared<ConnectingDotsPainter>(iocContext()));
     ioc()->registerExport<IMinMaxRMSPainter>(mname, std::make_shared<MinMaxRMSPainter>(iocContext()));
-    ioc()->registerExport<ISamplesPainter>(mname, std::make_shared<SamplesPainter>(iocContext()));
 }
 
 void ProjectSceneContext::resolveImports()
@@ -269,6 +272,7 @@ void ProjectSceneContext::onInit(const muse::IApplication::RunMode& mode)
     m_projectSceneActionsController->init();
     m_realtimeEffectPanelTrackSelection->init();
     m_uiState->init();
+    m_trackHeightController->init();
 }
 
 void ProjectSceneContext::onDeinit()

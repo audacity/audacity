@@ -101,11 +101,7 @@ std::optional<size_t> DownmixStage::Acquire(Buffers& data, size_t maxToProcess)
             const auto pFloat = (const float*)mFloatBuffers.GetReadPosition(j);
             if (mApplyVolume != ApplyVolume::Discard) {
                 for (size_t c = 0; c < mNumChannels; ++c) {
-                    if (mNumChannels > 1) {
-                        volumes[c] = downmixSource->GetChannelGain(c);
-                    } else {
-                        volumes[c] = downmixSource->GetChannelGain(j);
-                    }
+                    volumes[c] = downmixSource->GetChannelVolume(mNumChannels, j, c);
                 }
                 if (mApplyVolume == ApplyVolume::Mixdown
                     && mNumChannels == 1

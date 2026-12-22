@@ -33,7 +33,6 @@ public:
     virtual bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) = 0;
     virtual bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) = 0;
     virtual bool silenceClips(const ClipKeyList& clipKeyList) = 0;
-    virtual bool tracksDataIsSilent(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) const = 0;
     virtual bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) = 0;
 
     virtual bool changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle) = 0;
@@ -44,6 +43,8 @@ public:
     virtual bool changeClipColor(const ClipKey& clipKey, ClipColorIndex colorIndex) = 0;
     virtual bool changeClipFadeIn(const ClipKey& clipKey, secs_t duration, bool completed) = 0;
     virtual bool changeClipFadeOut(const ClipKey& clipKey, secs_t duration, bool completed) = 0;
+    virtual bool changeClipFadeInType(const ClipKey& clipKey, FadeType type, bool completed) = 0;
+    virtual bool changeClipFadeOutType(const ClipKey& clipKey, FadeType type, bool completed) = 0;
     virtual bool changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex) = 0;
     virtual bool changeClipOptimizeForVoice(const ClipKey& clipKey, bool optimize) = 0;
     virtual bool renderClipPitchAndSpeed(const ClipKey& clipKey) = 0;
@@ -59,6 +60,7 @@ public:
     virtual bool removeClip(const ClipKey& clipKey) = 0;
     virtual bool removeClips(const ClipKeyList& clipKeyList, bool moveClips) = 0;
     virtual bool removeTracksData(const TrackIdList& tracksIds, secs_t begin, secs_t end, bool moveClips) = 0;
+    virtual bool removeTracksDataInSpans(const TrackIdList& tracksIds, const std::vector<TimeSpan>& spans, bool moveClips) = 0;
     virtual muse::RetVal<ClipKeyList> moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset, int trackPositionOffset) = 0;
     virtual bool moveRangeSelection(secs_t timePositionOffset, bool completed) = 0;
     virtual void cancelItemDragEdit() = 0;
@@ -118,6 +120,7 @@ public:
     virtual bool swapStereoChannels(const TrackIdList& tracksIds) = 0;
     virtual bool splitStereoTracksToLRMono(const TrackIdList& tracksIds) = 0;
     virtual bool splitStereoTracksToCenterMono(const TrackIdList& tracksIds) = 0;
+    virtual bool mixStereoTracksDownToMono(const TrackIdList& tracksIds) = 0;
     virtual bool makeStereoTrack(const TrackId left, const TrackId right) = 0;
     virtual bool resampleTracks(const TrackIdList& tracksIds, int rate) = 0;
     virtual muse::RetVal<TrackId> mixAndRender(const TrackIdList& tracksIds, bool toNewTrack) = 0;
@@ -148,10 +151,13 @@ public:
 
     virtual bool copyItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys) = 0;
     virtual bool cutItems(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, bool moveClips) = 0;
+    virtual bool cutItemsRemovingTracksDataInSpans(const ClipKeyList& clipKeys, const LabelKeyList& labelKeys, const TrackIdList& tracksIds,
+                                                   const std::vector<TimeSpan>& spans) = 0;
     virtual int64_t itemGroupId(const TrackItemKey& key) const = 0;
     virtual void groupItems(const TrackItemKeyList& keys) = 0;
     virtual void ungroupItems(const TrackItemKeyList& keys) = 0;
     virtual ItemKeys itemsInGroup(int64_t id) const = 0;
+    virtual ItemKeys rangeSelectionMoveItems() const = 0;
 
     virtual muse::Progress progress() const = 0;
 };

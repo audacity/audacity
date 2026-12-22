@@ -91,7 +91,7 @@ BuiltinEffectBase {
                 width: parent.width
                 height: pitchRow.height + prv.spaceXL * 2
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
                 border.color: ui.theme.strokeColor
@@ -218,7 +218,7 @@ BuiltinEffectBase {
                 width: parent.width
                 height: semitonesRow.height + prv.spaceXL * 2
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
                 border.color: ui.theme.strokeColor
@@ -303,7 +303,7 @@ BuiltinEffectBase {
                 width: parent.width
                 height: frequencyColumn.height + prv.spaceXL * 2
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
                 border.color: ui.theme.strokeColor

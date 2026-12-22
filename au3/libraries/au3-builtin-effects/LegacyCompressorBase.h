@@ -16,15 +16,28 @@
 using Floats = ArrayOf<float>;
 using Doubles = ArrayOf<double>;
 
-class BUILTIN_EFFECTS_API LegacyCompressorBase : public EffectTwoPassSimpleMono
+struct LegacyCompressorSettings
+{
+    static constexpr double thresholdDbDefault = -12.0;
+    static constexpr double noiseFloorDbDefault = -40.0;
+    static constexpr double ratioDefault = 2.0;
+    static constexpr double attackTimeDefault = 0.2;
+    static constexpr double releaseTimeDefault = 1.0;
+    static constexpr bool normalizeDefault = true;
+    static constexpr bool usePeakDefault = false;
+
+    double thresholdDb { thresholdDbDefault };
+    double noiseFloorDb { noiseFloorDbDefault };
+    double ratio { ratioDefault };
+    double attackTime { attackTimeDefault };
+    double releaseTime { releaseTimeDefault };
+    bool normalize { normalizeDefault };
+    bool usePeak { usePeakDefault };
+};
+
+class BUILTIN_EFFECTS_API LegacyCompressorBase : public EffectWithSettings<LegacyCompressorSettings, EffectTwoPassSimpleMono>
 {
 public:
-    static inline LegacyCompressorBase*
-    FetchParameters(LegacyCompressorBase& e, EffectSettings&)
-    {
-        return &e;
-    }
-
     static const ComponentInterfaceSymbol Symbol;
 
     LegacyCompressorBase();
@@ -39,6 +52,10 @@ public:
     // EffectDefinitionInterface implementation
 
     EffectType GetType() const override;
+
+    // Effect implementation
+
+    bool Process(EffectInstance& instance, EffectSettings& settings) override;
 
 protected:
     // EffectTwoPassSimpleMono implementation
@@ -65,14 +82,8 @@ protected:
     size_t mCirclePos;
     Doubles mCircle;
 
-    double mAttackTime;
-    double mThresholdDB;
-    double mNoiseFloorDB;
-    double mRatio;
-    bool mNormalize; // MJS
-    bool mUsePeak;
+    LegacyCompressorSettings mSettings;
 
-    double mDecayTime; // The "Release" time.
     double mAttackFactor;
     double mAttackInverseFactor;
     double mDecayFactor;
@@ -90,29 +101,29 @@ protected:
     const EffectParameterMethods& Parameters() const override;
 
     static constexpr EffectParameter Threshold {
-        &LegacyCompressorBase::mThresholdDB, L"Threshold", -12.0, -60.0, -1.0, 1
+        &LegacyCompressorSettings::thresholdDb, L"Threshold", LegacyCompressorSettings::thresholdDbDefault, -60.0, -1.0, 1
     };
     static constexpr EffectParameter NoiseFloor {
-        &LegacyCompressorBase::mNoiseFloorDB,
+        &LegacyCompressorSettings::noiseFloorDb,
         L"NoiseFloor",
-        -40.0,
+        LegacyCompressorSettings::noiseFloorDbDefault,
         -80.0,
         -20.0,
-        0.2
+        1
     };
     static constexpr EffectParameter Ratio {
-        &LegacyCompressorBase::mRatio, L"Ratio", 2.0, 1.1, 10.0, 10
+        &LegacyCompressorSettings::ratio, L"Ratio", LegacyCompressorSettings::ratioDefault, 1.1, 10.0, 0.1, 1
     };
     static constexpr EffectParameter AttackTime {
-        &LegacyCompressorBase::mAttackTime, L"AttackTime", 0.2, 0.1, 5.0, 100
+        &LegacyCompressorSettings::attackTime, L"AttackTime", LegacyCompressorSettings::attackTimeDefault, 0.1, 5.0, 0.01, 2
     };
     static constexpr EffectParameter ReleaseTime {
-        &LegacyCompressorBase::mDecayTime, L"ReleaseTime", 1.0, 1.0, 30.0, 10
+        &LegacyCompressorSettings::releaseTime, L"ReleaseTime", LegacyCompressorSettings::releaseTimeDefault, 1.0, 30.0, 0.1, 1
     };
     static constexpr EffectParameter Normalize {
-        &LegacyCompressorBase::mNormalize, L"Normalize", true, false, true, 1
+        &LegacyCompressorSettings::normalize, L"Normalize", LegacyCompressorSettings::normalizeDefault, false, true, 1
     };
     static constexpr EffectParameter UsePeak {
-        &LegacyCompressorBase::mUsePeak, L"UsePeak", false, false, true, 1
+        &LegacyCompressorSettings::usePeak, L"UsePeak", LegacyCompressorSettings::usePeakDefault, false, true, 1
     };
 };

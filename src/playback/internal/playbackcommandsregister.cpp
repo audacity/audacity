@@ -22,7 +22,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play/Pause"),
         InputSchema(),
-        Decoration(IconCode::Code::PLAY_FILL)
+        Decoration(IconCode::Code::PLAY_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_TOGGLE_PLAY_STOP_COMMAND,
@@ -31,7 +32,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play/Stop"),
         InputSchema(),
-        Decoration(IconCode::Code::PLAY_FILL)
+        Decoration(IconCode::Code::PLAY_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND,
@@ -40,7 +42,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play/Stop and set cursor"),
         InputSchema(),
-        Decoration(IconCode::Code::PLAY_FILL)
+        Decoration(IconCode::Code::PLAY_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_PLAY_SELECTION_COMMAND,
@@ -49,7 +52,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play selection"),
         InputSchema(),
-        Decoration(IconCode::Code::PLAY_FILL)
+        Decoration(IconCode::Code::PLAY_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_PLAY_TRACKS_COMMAND,
@@ -58,16 +62,18 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play the given tracks"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_PAUSE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Pause"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Pause"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Pause playback"),
         InputSchema(),
-        Decoration(IconCode::Code::PAUSE_FILL)
+        Decoration(IconCode::Code::PAUSE_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_STOP_COMMAND,
@@ -76,8 +82,10 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Stop playback"),
         InputSchema(),
-        Decoration(IconCode::Code::STOP_FILL)
+        Decoration(IconCode::Code::STOP_FILL),
+        Availability::All
     },
+    makeCommandInfo<PlayFromStartCommand>(),
     CommandInfo{
         PLAYBACK_REWIND_START_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
@@ -85,7 +93,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Rewind to start"),
         InputSchema(),
-        Decoration(IconCode::Code::REWIND_START_FILL)
+        Decoration(IconCode::Code::REWIND_START_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_REWIND_END_COMMAND,
@@ -94,16 +103,20 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Rewind to end"),
         InputSchema(),
-        Decoration(IconCode::Code::REWIND_END_FILL)
+        Decoration(IconCode::Code::REWIND_END_FILL),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_SEEK_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Seek"),
-        //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Move the playhead to the given time"),
+        //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
+        TranslatableString("command_description", "Seek to a given time"),
         InputSchema({
-                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float, u"Time in seconds") },
+                { PLAYBACK_SEEK_TIME_PARAM, Arg(DataType::Float,
+                                                //: Command param label: shown next to the field in the command params dialog
+                                                TranslatableString("command_param", "Time"),
+                                                TranslatableString::untranslatable("Time in seconds")) },
                 { PLAYBACK_SEEK_TRIGGER_PLAY_PARAM, Arg(DataType::Bool, u"Start playback from the new position") },
             }),
         Decoration(),
@@ -120,7 +133,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAY_REGION_END_PARAM, Arg(DataType::Float, u"Region end in seconds") },
             }),
         Decoration(),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_AUDIO_API_COMMAND,
@@ -132,7 +145,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_AUDIO_API_INDEX_PARAM, Arg(DataType::Int, u"Index in the list of available audio hosts") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_PLAYBACK_DEVICE_COMMAND,
@@ -145,7 +158,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_PLAYBACK_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_RECORDING_DEVICE_COMMAND,
@@ -158,7 +171,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PLAYBACK_CHANGE_RECORDING_DEVICE_IS_DEFAULT_PARAM, Arg(DataType::Bool, u"Use the system default device") },
             }),
         Decoration(rcommand::Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::Internal | Availability::MCP
     },
     CommandInfo{
         PLAYBACK_CHANGE_INPUT_CHANNELS_COMMAND,
@@ -179,7 +192,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Rescan audio devices"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_TOGGLE_PLAY_REPEATS_COMMAND,
@@ -188,7 +202,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Play repeats"),
         InputSchema(),
-        Decoration(IconCode::Code::PLAY_REPEATS, rcommand::Checkable::Yes)
+        Decoration(IconCode::Code::PLAY_REPEATS, rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         PLAYBACK_TOGGLE_AUTOMATIC_PAN_COMMAND,
@@ -197,7 +212,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Pan automatically during playback"),
         InputSchema(),
-        Decoration(IconCode::Code::PAN_SCORE, rcommand::Checkable::Yes)
+        Decoration(IconCode::Code::PAN_SCORE, rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         PLAYBACK_TOGGLE_LOOP_REGION_COMMAND,
@@ -206,7 +222,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Toggle ‘Loop playback’"),
         InputSchema(),
-        Decoration(IconCode::Code::LOOP, rcommand::Checkable::Yes)
+        Decoration(IconCode::Code::LOOP, rcommand::Checkable::Yes),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_CLEAR_LOOP_REGION_COMMAND,
@@ -215,7 +232,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Clear loop region"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_SET_LOOP_REGION_TO_SELECTION_COMMAND,
@@ -224,7 +242,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Set loop region to selection"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_SET_SELECTION_TO_LOOP_COMMAND,
@@ -233,7 +252,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Set selection to loop"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_SET_LOOP_REGION_IN_OUT_COMMAND,
@@ -242,7 +262,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Set loop region in out"),
         InputSchema(),
-        Decoration()
+        Decoration(),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND,
@@ -251,7 +272,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Creating a loop also selects audio"),
         InputSchema(),
-        Decoration(rcommand::Checkable::Yes)
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
     },
     CommandInfo{
         PLAYBACK_TOGGLE_MUTE_FOCUSED_TRACK_COMMAND,
@@ -280,7 +302,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Mute all tracks"),
         InputSchema(),
-        Decoration(IconCode::Code::MUTE)
+        Decoration(IconCode::Code::MUTE),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_UNMUTE_ALL_TRACKS_COMMAND,
@@ -289,7 +312,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Unmute all tracks"),
         InputSchema(),
-        Decoration(IconCode::Code::MUTE)
+        Decoration(IconCode::Code::MUTE),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_MUTE_SELECTED_TRACKS_COMMAND,
@@ -298,7 +322,8 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Mute selected tracks"),
         InputSchema(),
-        Decoration(IconCode::Code::MUTE)
+        Decoration(IconCode::Code::MUTE),
+        Availability::All
     },
     CommandInfo{
         PLAYBACK_UNMUTE_SELECTED_TRACKS_COMMAND,
@@ -307,8 +332,34 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Unmute selected tracks"),
         InputSchema(),
-        Decoration(IconCode::Code::MUTE)
+        Decoration(IconCode::Code::MUTE),
+        Availability::All
     },
+    CommandInfo{
+        PLAYBACK_SOLO_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Solo selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Solo selected tracks"),
+        InputSchema(),
+        Decoration(IconCode::Code::SOLO),
+        Availability::All
+    },
+    CommandInfo{
+        PLAYBACK_UNSOLO_SELECTED_TRACKS_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Unsolo selected tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Unsolo selected tracks"),
+        InputSchema(),
+        Decoration(IconCode::Code::SOLO),
+        Availability::All
+    },
+    makeCommandInfo<SetSelectedTracksVolumeCommand>(),
+    makeCommandInfo<SetSelectedTracksPanCommand>(),
+    makeCommandInfo<PanSelectedTracksLeftCommand>(),
+    makeCommandInfo<PanSelectedTracksCenterCommand>(),
+    makeCommandInfo<PanSelectedTracksRightCommand>(),
     CommandInfo{
         PLAYBACK_LEVEL_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
@@ -340,6 +391,36 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::Internal
     },
     CommandInfo{
+        PLAYBACK_INCREASE_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Increase playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Play at the next faster speed"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PLAYBACK_DECREASE_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Decrease playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Play at the next slower speed"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Toggle normal playback speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Switch between the normal speed and the last speed that was set"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         PLAYBACK_BPM_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Tempo"),
@@ -347,6 +428,16 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Set playback tempo"),
         InputSchema(),
         Decoration(IconCode::Code::BPM),
+        Availability::Internal
+    },
+    CommandInfo{
+        PLAYBACK_SPEED_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Speed"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Set playback speed"),
+        InputSchema(),
+        Decoration(),
         Availability::Internal
     },
     CommandInfo{

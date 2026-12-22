@@ -87,19 +87,40 @@ bool trackMute(const Au3Track* track)
 
     return playableTrack->GetMute();
 }
+
+float trackPan(const Au3Track* track)
+{
+    const auto* waveTrack = dynamic_cast<const WaveTrack*>(track);
+    if (waveTrack == nullptr) {
+        return 0.0f;
+    }
+
+    return waveTrack->GetPan();
+}
 }
 
 namespace {
-au::trackedit::FadeType fadeType(::FadeType type)
+constexpr au::trackedit::FadeType fadeType(::FadeType type)
 {
     switch (type) {
+    case ::FadeType::Exponential:
+        return au::trackedit::FadeType::Exponential;
     case ::FadeType::Logarithmic:
         return au::trackedit::FadeType::Logarithmic;
+    case ::FadeType::SquareRoot:
+        return au::trackedit::FadeType::SquareRoot;
+    case ::FadeType::EqualPower:
+        return au::trackedit::FadeType::EqualPower;
+    case ::FadeType::SCurve:
+        return au::trackedit::FadeType::SCurve;
     case ::FadeType::Linear:
     default:
         return au::trackedit::FadeType::Linear;
     }
 }
+
+static_assert(fadeType(ClipFades::defaultFadeType) == au::trackedit::defaultFadeType,
+              "The trackedit default fade type must mirror the au3 one");
 }
 
 au::trackedit::Clip DomConverter::clip(const Au3WaveTrack* waveTrack, const Au3WaveClip* au3clip)
@@ -150,6 +171,7 @@ au::trackedit::Track DomConverter::track(const Au3Track* track)
     au4t.rate = trackRate(track);
     au4t.solo = trackSolo(track);
     au4t.mute = trackMute(track);
+    au4t.pan = trackPan(track);
     return au4t;
 }
 

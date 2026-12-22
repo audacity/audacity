@@ -162,7 +162,7 @@ BuiltinEffectBase {
                 width: prv.panelWidth
                 height: parent.height
 
-                color: ui.theme.backgroundSecondaryColor
+                color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
                 radius: 4
@@ -357,7 +357,7 @@ BuiltinEffectBase {
 
             visible: !autoDuck.hasControlTrack
 
-            color: ui.theme.backgroundSecondaryColor
+            color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
             border.width: 1
             radius: 4

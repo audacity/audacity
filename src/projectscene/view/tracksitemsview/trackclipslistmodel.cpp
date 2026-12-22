@@ -3,6 +3,10 @@
 */
 #include "trackclipslistmodel.h"
 
+#include <algorithm>
+#include <iterator>
+
+#include "fadetypeconversion.h"
 #include "global/realfn.h"
 #include "global/async/async.h"
 
@@ -18,10 +22,39 @@ using namespace au::trackedit;
 constexpr double MIN_CLIP_WIDTH = 3.0;
 
 static const muse::Uri EDIT_PITCH_AND_SPEED_URI("audacity://projectscene/editpitchandspeed");
+static const muse::Uri EDIT_CLIP_FADES_URI("audacity://projectscene/editclipfades");
 
 TrackClipsListModel::TrackClipsListModel(QObject* parent)
     : TrackItemsListModel(parent)
 {
+    connect(this, &TrackItemsListModel::timelineContextChanged, this, [this]() {
+        if (!m_context) {
+            return;
+        }
+        connect(m_context, &TimelineContext::selectionStartTimeChanged, this, &TrackClipsListModel::onSelectionTimeChanged);
+        connect(m_context, &TimelineContext::selectionEndTimeChanged, this, &TrackClipsListModel::onSelectionTimeChanged);
+        onSelectionTimeChanged();
+    });
+
+    m_delegateReleaseTimer.setSingleShot(true);
+    m_delegateReleaseTimer.setInterval(500);
+    connect(&m_delegateReleaseTimer, &QTimer::timeout, this, &TrackClipsListModel::releaseUnusedDelegates);
+
+    m_hoverRestTimer.setSingleShot(true);
+    m_hoverRestTimer.setInterval(80);
+    connect(&m_hoverRestTimer, &QTimer::timeout, this, &TrackClipsListModel::requestDelegateForHoveredClip);
+}
+
+void TrackClipsListModel::onSelectionTimeChanged()
+{
+    //! NOTE The context also notifies these on every scroll step, which updates the items anyway
+    if (muse::RealIsEqual(m_selectionStartTime, m_context->selectionStartTime())
+        && muse::RealIsEqual(m_selectionEndTime, m_context->selectionEndTime())) {
+        return;
+    }
+    m_selectionStartTime = m_context->selectionStartTime();
+    m_selectionEndTime = m_context->selectionEndTime();
+    updateItemsMetrics();
 }
 
 void TrackClipsListModel::onInit()
@@ -34,10 +67,17 @@ void TrackClipsListModel::onInit()
         });
     }
 
-    // Escape
-    trackeditInteraction()->cancelDragEditRequested().onNotify(this, [this] {
-        cancelClipFadeEdit();
-    });
+    const auto updateKeyboardNavigation = [this] {
+        const bool highlight = navigationController()->isHighlight();
+        if (m_keyboardNavigation == highlight) {
+            return;
+        }
+        m_keyboardNavigation = highlight;
+        updateReachableByKeyboard();
+        emit keyboardNavigationChanged();
+    };
+    updateKeyboardNavigation();
+    navigationController()->highlightChanged().onNotify(this, updateKeyboardNavigation);
 
     selectionController()->clipsSelected().onReceive(this, [this](const ClipKeyList& keyList) {
         if (keyList.empty()) {
@@ -106,6 +146,7 @@ void TrackClipsListModel::onReload()
                 updateItemMetrics(item);
             }
         }
+        updateNeighborDistances();
     }, muse::async::Asyncable::Mode::SetReplace);
 
     // When recording ends, the playhead pin disengages: recompute so the clip
@@ -167,6 +208,141 @@ void TrackClipsListModel::onReload()
     update();
 }
 
+bool TrackClipsListModel::keyboardNavigation() const
+{
+    return m_keyboardNavigation;
+}
+
+bool TrackClipsListModel::navigationPanelActive() const
+{
+    return m_navigationPanelActive;
+}
+
+void TrackClipsListModel::setNavigationPanelActive(bool active)
+{
+    if (m_navigationPanelActive == active) {
+        return;
+    }
+    m_navigationPanelActive = active;
+    updateReachableByKeyboard();
+    emit navigationPanelActiveChanged();
+}
+
+void TrackClipsListModel::requestDelegateAt(double x)
+{
+    //! NOTE The trim and fade handles reach a little beyond the clip
+    constexpr double edgeMargin = 5.0;
+    // We do not want to create ClipItems instantly for narrow clips, usually it means that there are hundreds of them in the view
+    // and a simple mouse sweep could trigger a lot of unnecessary work.
+    // Clips smaller than narrowClipWidth need mouse to rest on them for m_hoverRestTimer interval before the ClipItem is created
+    constexpr double narrowClipWidth = 24.0;
+
+    const trackedit::ClipId previousHoveredClip = m_hoveredClip;
+    m_hoveredClip = -1;
+    m_hoverRestTimer.stop();
+    // Closest clip to the pointer
+    TrackClipItem* clipItem = nullptr;
+    double nearest = edgeMargin;
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        const double distance = std::max({ item->x() - x, x - item->x() - item->width(), 0.0 });
+        if (item->width() > 0.0 && distance <= nearest) {
+            clipItem = static_cast<TrackClipItem*>(item);
+            nearest = distance;
+        }
+    }
+    if (clipItem) {
+        m_hoveredClip = clipItem->key().key.itemId;
+        if (clipItem->width() >= narrowClipWidth || clipItem->delegateRequested()) {
+            clipItem->setDelegateRequested(true);
+        } else {
+            m_hoverRestTimer.start();
+        }
+    }
+    startDelegateRelease(m_hoveredClip != previousHoveredClip);
+}
+
+QVariantMap TrackClipsListModel::pressHeaderWithoutClipItem(double x, bool isDataSelected)
+{
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        auto* clipItem = static_cast<TrackClipItem*>(item);
+        if (item->width() <= 0.0 || x < item->x() || x > item->x() + item->width()) {
+            continue;
+        }
+        if (clipItem->fullViewShown()) {
+            return {};
+        }
+
+        m_hoverRestTimer.stop();
+        m_hoveredClip = clipItem->key().key.itemId;
+        clipItem->setDelegateRequested(true);
+
+        // preserve selected data
+        const double xInClip = x - item->x();
+        const double selectionEnd = clipItem->selectionStart() + std::min(clipItem->selectionWidth(), item->width());
+        const bool inSelectedData = isDataSelected && xInClip >= clipItem->selectionStart() && xInClip <= selectionEnd;
+        if (!inSelectedData) {
+            selectClip(clipItem->key());
+        }
+        return { { "key", QVariant::fromValue(clipItem->key()) }, { "selected", !inSelectedData } };
+    }
+    return {};
+}
+
+void TrackClipsListModel::requestDelegateForHoveredClip()
+{
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        auto* clipItem = static_cast<TrackClipItem*>(item);
+        if (clipItem->key().key.itemId == m_hoveredClip) {
+            clipItem->setDelegateRequested(true);
+            break;
+        }
+    }
+}
+
+void TrackClipsListModel::startDelegateRelease(bool restart)
+{
+    //! NOTE Restarted when the clip under the mouse or a clip in use changed, not on every move
+    //! of the mouse, which would put the release off for as long as the mouse moves
+    if (restart || !m_delegateReleaseTimer.isActive()) {
+        m_delegateReleaseTimer.start();
+    }
+}
+
+void TrackClipsListModel::releaseHoverDelegates()
+{
+    m_hoveredClip = -1;
+    m_hoverRestTimer.stop();
+    startDelegateRelease(true);
+}
+
+void TrackClipsListModel::holdDelegate(const ClipKey& key)
+{
+    m_heldDelegates.insert(key.key.itemId);
+    if (TrackClipItem* item = clipItemByKey(key.key)) {
+        item->setDelegateRequested(true);
+    }
+}
+
+void TrackClipsListModel::releaseDelegate(const ClipKey& key)
+{
+    m_heldDelegates.erase(key.key.itemId);
+    if (m_hoveredClip == key.key.itemId) {
+        m_hoveredClip = -1;
+    }
+    startDelegateRelease(true);
+}
+
+void TrackClipsListModel::releaseUnusedDelegates()
+{
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        auto* clipItem = static_cast<TrackClipItem*>(item);
+        const ClipId id = clipItem->key().key.itemId;
+        if (clipItem->delegateRequested() && id != m_hoveredClip && !muse::contains(m_heldDelegates, id)) {
+            clipItem->setDelegateRequested(false);
+        }
+    }
+}
+
 TrackClipItem* TrackClipsListModel::clipItemByKey(const trackedit::ClipKey& k) const
 {
     return static_cast<TrackClipItem*>(itemByKey(k));
@@ -190,7 +366,8 @@ void TrackClipsListModel::update()
         auto it = oldItems.find(c.key.itemId);
         TrackClipItem* item = nullptr;
 
-        if (it != oldItems.end()) {
+        const bool isNew = it == oldItems.end();
+        if (!isNew) {
             item = it->second;
             oldItems.erase(it);
         } else {
@@ -198,6 +375,10 @@ void TrackClipsListModel::update()
         }
 
         item->setClip(c);
+        // The delegate decides how to load the clip from its position when it is created
+        if (isNew) {
+            updateItemMetrics(item);
+        }
         newList.append(item);
     }
 
@@ -212,6 +393,8 @@ void TrackClipsListModel::update()
             endRemoveRows();
         }
         cleanupList.append(item);
+        // Also removing clips that were destroyed while in use
+        m_heldDelegates.erase(id);
     }
 
     // Sorting clips with a notification for each moved clip
@@ -276,58 +459,157 @@ void TrackClipsListModel::titleEditRequestHandled(const ClipKey& key)
     tracksViewRequestsService()->clipTitleEditRequestHandled(key.key);
 }
 
+void TrackClipsListModel::onMoveActiveChanged()
+{
+    // Performance: the clips moving with a time selection don't change during a move,
+    // so they are collected once when it starts instead of on every metrics update
+    m_clipsMovingWithSelection.clear();
+    if (moveController() && moveController()->rangeSelectionActive()) {
+        m_clipsMovingWithSelection = trackeditInteraction()->rangeSelectionMoveItems().clips;
+    }
+
+    for (ViewTrackItem* item : std::as_const(m_items)) {
+        item->setMovesWithSelection(muse::contains(m_clipsMovingWithSelection, item->key().key));
+    }
+    emit clipsChanged();
+}
+
 void TrackClipsListModel::updateItemMetrics(ViewTrackItem* viewItem)
 {
     TrackClipItem* item = static_cast<TrackClipItem*>(viewItem);
 
-    ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-    if (!prj) {
-        return;
-    }
-
-    trackedit::Clip clip = prj->clip(item->key().key);
-    if (!clip.isValid()) {
-        return;
-    }
+    double clipStartTime = item->clipStartTime();
+    double clipEndTime = item->clipEndTime();
 
     if (item->isDragGhost()) {
-        clip.startTime += moveTimeOffset();
-        clip.endTime += moveTimeOffset();
+        clipStartTime += moveTimeOffset();
+        clipEndTime += moveTimeOffset();
     }
 
     // Pin the recording clip's visual boundary to the smooth playhead: data is
     // committed in chunks, so following the committed end would make the edge
     // jump. Data ahead of the playhead is revealed as the playhead reaches it.
+    bool isBeingRecorded = false;
     if (globalContext()->isRecording()) {
         for (const auto& rk : recordController()->recordingClipKeys()) {
             if (rk == item->key().key) {
                 double projectedEnd = globalContext()->playbackState()->playbackPosition().to_double();
-                clip.endTime = std::max(clip.startTime, projectedEnd);
+                clipEndTime = std::max(clipStartTime, projectedEnd);
+                isBeingRecorded = true;
                 break;
             }
         }
     }
+    item->setIsBeingRecorded(isBeingRecorded);
+
+    //! NOTE The view of the track shows neither the recording clip nor the fades
+    item->setNeedsFullView(isBeingRecorded || item->fadeInDuration() > 0.0 || item->fadeOutDuration() > 0.0);
 
     //! NOTE The first step is to calculate the position and width
     const double cacheTime = cacheBufferPx() / m_context->zoom();
+    const double cacheStartTime = m_context->frameStartTime() - cacheTime;
+    const double cacheEndTime = m_context->frameEndTime() + cacheTime;
 
     ClipTime time;
-    time.startTime = clip.startTime;
-    time.endTime = clip.endTime;
-    time.itemStartTime = std::max(clip.startTime, (m_context->frameStartTime() - cacheTime));
-    time.itemEndTime = std::min(clip.endTime, (m_context->frameEndTime() + cacheTime));
+    time.startTime = clipStartTime;
+    time.endTime = clipEndTime;
+    time.itemStartTime = std::max(clipStartTime, cacheStartTime);
+    time.itemEndTime = std::min(clipEndTime, cacheEndTime);
 
     if (selectionController()->isDataSelectedOnTrack(m_trackId)) {
         time.selectionStartTime = selectionController()->dataSelectedStartTime();
         time.selectionEndTime = selectionController()->dataSelectedEndTime();
     }
-    item->setIntersectsSelection(muse::contains(selectionController()->clipsIntersectingRangeSelection(), item->key().key));
+    item->setMovesWithSelection(muse::contains(m_clipsMovingWithSelection, item->key().key));
 
+    //! NOTE A clip outside the view and its buffer gets values that don't follow the view, so that
+    //! scrolling, e.g. with the pinned playhead, doesn't update every clip of the track on each step
+    const bool beforeView = clipEndTime <= cacheStartTime;
+    if (beforeView || clipStartTime >= cacheEndTime) {
+        time.itemStartTime = time.itemEndTime = beforeView ? clipEndTime : clipStartTime;
+        item->setTime(time);
+
+        const double viewWidth = std::round(m_context->timeToPosition(m_context->frameEndTime()));
+        item->setX(beforeView ? -cacheBufferPx() - 1 : viewWidth + cacheBufferPx() + 1);
+        item->setWidth(0);
+        item->setLeftVisibleMargin(0);
+        item->setRightVisibleMargin(0);
+        item->setSelectionPixels(0.0, 0.0);
+        item->setInView(false);
+        return;
+    }
+
+    item->setInView(true);
     item->setTime(time);
-    item->setX(m_context->timeToPosition(time.itemStartTime));
-    item->setWidth((time.itemEndTime - time.itemStartTime) * m_context->zoom());
+    // The edges lie on device pixels, so that they stay sharp. WaveView compensates for what is left
+    // to the exact position. Both edges are snapped, so that trimming one does not move the other, and
+    // on a grid that scrolls as a whole, so that the clip keeps its width while scrolling.
+    const double left = m_context->timeToSnappedPosition(time.itemStartTime);
+    const double right = m_context->timeToSnappedPosition(time.itemEndTime);
+    item->setX(left);
+    item->setWidth(right - left);
+
+    //! NOTE Uses the same integer rounding as WaveBitmapCache. Computed here rather than in QML,
+    //! where it depended on the selection's position in the view and so changed on every scroll step.
+    const double selectionStart = m_context->timeToPosition(m_context->selectionStartTime()) - left;
+    const double selectionEnd = m_context->timeToPosition(m_context->selectionEndTime()) - left;
+    //! NOTE Kept within the clip: nothing cuts off what a clip draws beside itself
+    const double itemWidth = right - left;
+    const double start = std::clamp(std::floor(selectionStart + 0.5), 0.0, itemWidth);
+    const double end = std::clamp(std::floor(selectionEnd + 0.5), start, itemWidth);
+    item->setSelectionPixels(start, end - start);
     item->setLeftVisibleMargin(std::max(m_context->frameStartTime() - time.itemStartTime, 0.0) * m_context->zoom());
     item->setRightVisibleMargin(std::max(time.itemEndTime - m_context->frameEndTime(), 0.0) * m_context->zoom());
+}
+
+void TrackClipsListModel::onItemsMetricsUpdated()
+{
+    updateNeighborDistances();
+    updateNavigationEntries();
+    updateReachableByKeyboard();
+    emit clipsChanged();
+}
+
+void TrackClipsListModel::updateNeighborDistances()
+{
+    for (int i = 0; i < m_items.size(); ++i) {
+        auto* item = static_cast<TrackClipItem*>(m_items[i]);
+        const ViewTrackItem* left = i > 0 ? m_items[i - 1] : nullptr;
+        const ViewTrackItem* right = i + 1 < m_items.size() ? m_items[i + 1] : nullptr;
+        item->setNeighborDistances(left ? item->x() - (left->x() + left->width()) : -1.0,
+                                   right ? right->x() - (item->x() + item->width()) : -1.0);
+    }
+}
+
+void TrackClipsListModel::updateNavigationEntries()
+{
+    const TrackClipItem* first = nullptr;
+    const TrackClipItem* last = nullptr;
+    for (const ViewTrackItem* viewItem : m_items) {
+        const auto* item = static_cast<const TrackClipItem*>(viewItem);
+        if (!item->inView()) {
+            continue;
+        }
+        if (!first || item->x() < first->x()) {
+            first = item;
+        }
+        if (!last || item->x() > last->x()) {
+            last = item;
+        }
+    }
+    for (ViewTrackItem* viewItem : m_items) {
+        auto* item = static_cast<TrackClipItem*>(viewItem);
+        item->setNavigationEntry(item == first || item == last);
+    }
+}
+
+//! NOTE Keyboard navigation enters a track through its first or last clip in view, and then moves between the clips in view
+void TrackClipsListModel::updateReachableByKeyboard()
+{
+    for (ViewTrackItem* viewItem : m_items) {
+        auto* item = static_cast<TrackClipItem*>(viewItem);
+        item->setReachableByKeyboard(m_keyboardNavigation && item->inView() && (item->navigationEntry() || m_navigationPanelActive));
+    }
 }
 
 ViewTrackItem* TrackClipsListModel::createDragGhost(const trackedit::TrackItemKey& key)
@@ -342,69 +624,136 @@ bool TrackClipsListModel::changeClipTitle(const ClipKey& key, const QString& new
     return trackeditInteraction()->changeClipTitle(key.key, newTitle);
 }
 
-void TrackClipsListModel::startClipFadeEdit(const ClipKey& key)
+void TrackClipsListModel::startClipFadeEdit(const ClipKey& key, ClipSides::Side side)
 {
-    trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
-    if (!prj) {
-        return;
-    }
-    trackedit::Clip clip = prj->clip(key.key);
-    if (!clip.isValid()) {
-        return;
-    }
-    // So that nothing writes the ongoing edit into the undo state it should leave as it was
-    projectHistory()->startUserInteraction();
-    m_fadeEditedClip = std::move(clip);
+    clipFades()->startFadeDrag(clipsForFadeEdit(key), key.key, toTrackeditClipSide(side));
 }
 
-bool TrackClipsListModel::changeClipFade(const ClipKey& key, bool completed, const std::function<bool()>& change)
+std::optional<au::trackedit::IClipFades::DraggedFade> TrackClipsListModel::fadeDragOf(const ClipKey& key) const
 {
-    // E.g., the rest of a canceled drag
-    if (!m_fadeEditedClip || m_fadeEditedClip->key != key.key) {
+    const std::optional<trackedit::IClipFades::DraggedFade> drag = clipFades()->draggedFade();
+    return drag && drag->leadClip == key.key ? drag : std::nullopt;
+}
+
+bool TrackClipsListModel::changeClipFade(const ClipKey& key, double duration, bool completed)
+{
+    const std::optional<trackedit::IClipFades::DraggedFade> drag = fadeDragOf(key);
+    if (!drag) {
         return false;
     }
-    const bool changed = change();
-    if (completed) {
-        m_fadeEditedClip.reset();
-        // In case the change failed and so pushed no state
-        projectHistory()->endUserInteraction();
-    }
-    return changed;
-}
-
-bool TrackClipsListModel::changeClipFadeIn(const ClipKey& key, double duration, bool completed)
-{
-    return changeClipFade(key, completed, [&] {
-        if (const TrackClipItem* item = clipItemByKey(key.key)) {
+    if (const TrackClipItem* item = clipItemByKey(key.key)) {
+        if (drag->side == ClipSide::Left) {
             const double start = item->time().startTime;
             duration = m_context->applyDetectedSnap(start + duration) - start;
-        }
-        return trackeditInteraction()->changeClipFadeIn(key.key, duration, completed);
-    });
-}
-
-bool TrackClipsListModel::changeClipFadeOut(const ClipKey& key, double duration, bool completed)
-{
-    return changeClipFade(key, completed, [&] {
-        if (const TrackClipItem* item = clipItemByKey(key.key)) {
+        } else {
             const double end = item->time().endTime;
             duration = end - m_context->applyDetectedSnap(end - duration);
         }
-        return trackeditInteraction()->changeClipFadeOut(key.key, duration, completed);
-    });
+    }
+    const bool changed = clipFades()->changeFade(duration);
+    if (!completed) {
+        return changed;
+    }
+    return clipFades()->commitFadeDrag();
 }
 
 void TrackClipsListModel::cancelClipFadeEdit()
 {
-    if (!m_fadeEditedClip) {
+    clipFades()->cancelFadeDrag();
+}
+
+double TrackClipsListModel::findFadeGuideline(const ClipKey& key) const
+{
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    const std::optional<trackedit::IClipFades::DraggedFade> drag = fadeDragOf(key);
+    if (!drag || !prj) {
+        return TimelineContext::INVALID_GUIDELINE_TIME;
+    }
+    const trackedit::Clip clip = prj->clip(key.key);
+    if (!clip.isValid()) {
+        return TimelineContext::INVALID_GUIDELINE_TIME;
+    }
+    const double fadeEnd = drag->side == ClipSide::Left ? clip.startTime + clip.fadeInDuration
+                           : clip.endTime - clip.fadeOutDuration;
+    const double guidelineTime = m_context->findGuideline(fadeEnd);
+    return m_context->isGuidelineValid(guidelineTime) ? guidelineTime : TimelineContext::INVALID_GUIDELINE_TIME;
+}
+
+bool TrackClipsListModel::changeClipFadeInType(const ClipKey& key, FadeTypes::Type type)
+{
+    const trackedit::FadeType fadeType = toTrackeditFadeType(type);
+    return changeClipsForFadeEdit(key, [this, fadeType](const trackedit::ClipKey& clipKey, bool completed) {
+        return trackeditInteraction()->changeClipFadeInType(clipKey, fadeType, completed);
+    }, [fadeType](const trackedit::Clip& clip) { return clip.fadeInType != fadeType; });
+}
+
+bool TrackClipsListModel::changeClipFadeOutType(const ClipKey& key, FadeTypes::Type type)
+{
+    const trackedit::FadeType fadeType = toTrackeditFadeType(type);
+    return changeClipsForFadeEdit(key, [this, fadeType](const trackedit::ClipKey& clipKey, bool completed) {
+        return trackeditInteraction()->changeClipFadeOutType(clipKey, fadeType, completed);
+    }, [fadeType](const trackedit::Clip& clip) { return clip.fadeOutType != fadeType; });
+}
+
+void TrackClipsListModel::openClipFadeInLengthEdit(const ClipKey& key)
+{
+    openClipFadesEdit(key, ClipSides::Side::Left);
+}
+
+void TrackClipsListModel::openClipFadeOutLengthEdit(const ClipKey& key)
+{
+    openClipFadesEdit(key, ClipSides::Side::Right);
+}
+
+bool TrackClipsListModel::removeClipFadeIn(const ClipKey& key)
+{
+    return removeClipFades(key, ClipSide::Left);
+}
+
+bool TrackClipsListModel::removeClipFadeOut(const ClipKey& key)
+{
+    return removeClipFades(key, ClipSide::Right);
+}
+
+bool TrackClipsListModel::removeClipFades(const ClipKey& key, ClipSide side)
+{
+    return changeClipsForFadeEdit(key, [this, side](const trackedit::ClipKey& clipKey, bool completed) {
+        return side == ClipSide::Left ? trackeditInteraction()->changeClipFadeIn(clipKey, 0.0, completed)
+               : trackeditInteraction()->changeClipFadeOut(clipKey, 0.0, completed);
+    });
+}
+
+bool TrackClipsListModel::changeClipsForFadeEdit(const ClipKey& key,
+                                                 const std::function<bool(const trackedit::ClipKey&, bool completed)>& change,
+                                                 const std::function<bool(const trackedit::Clip&)>& needsChange)
+{
+    ClipKeyList keys = clipsForFadeEdit(key);
+    if (needsChange) {
+        const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        if (!prj) {
+            return false;
+        }
+        std::erase_if(keys, [&](const trackedit::ClipKey& clipKey) { return !needsChange(prj->clip(clipKey)); });
+    }
+    bool changed = false;
+    for (const trackedit::ClipKey& clipKey : keys) {
+        changed |= change(clipKey, &clipKey == &keys.back());
+    }
+    return changed;
+}
+
+void TrackClipsListModel::openClipFadesEdit(const ClipKey& key, ClipSides::Side focusedFade)
+{
+    selectClip(key);
+
+    if (interactive()->isOpened(EDIT_CLIP_FADES_URI).val) {
         return;
     }
 
-    constexpr auto completed = false;
-    trackeditInteraction()->changeClipFadeIn(m_fadeEditedClip->key, m_fadeEditedClip->fadeInDuration, completed);
-    trackeditInteraction()->changeClipFadeOut(m_fadeEditedClip->key, m_fadeEditedClip->fadeOutDuration, completed);
-    m_fadeEditedClip.reset();
-    projectHistory()->endUserInteraction();
+    muse::UriQuery query(EDIT_CLIP_FADES_URI);
+    query.addParam("focusedFade", muse::Val(static_cast<int>(focusedFade)));
+
+    interactive()->open(query);
 }
 
 bool TrackClipsListModel::isKeyboardTriggered() const
@@ -481,6 +830,11 @@ bool TrackClipsListModel::isContrastFocusBorderEnabled() const
     return !uiConfiguration()->isDarkMode();
 }
 
+ClipKeyList TrackClipsListModel::clipsForFadeEdit(const ClipKey& key) const
+{
+    return keyboardModifiers().testFlag(Qt::ControlModifier) ? ClipKeyList { key.key } : clipsForInteraction(key);
+}
+
 ClipKeyList TrackClipsListModel::clipsForInteraction(const ClipKey& key) const
 {
     const auto selectedClips = selectionController()->selectedClips();
@@ -491,12 +845,33 @@ ClipKeyList TrackClipsListModel::clipsForInteraction(const ClipKey& key) const
     return selectedClips;
 }
 
+std::optional<au::trackedit::Clip> TrackClipsListModel::currentClip(const trackedit::ClipKey& key) const
+{
+    //! NOTE The item is updated by the clip change notification, which can arrive after the next mouse move,
+    //! so boundary edits read the clip from the project
+    const auto prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return std::nullopt;
+    }
+    trackedit::Clip clip = prj->clip(key);
+    if (!clip.isValid()) {
+        return std::nullopt;
+    }
+    return clip;
+}
+
 bool TrackClipsListModel::trimLeftClip(const ClipKey& key, bool completed, ClipBoundary::Action action)
 {
     TrackClipItem* item = clipItemByKey(key.key);
     IF_ASSERT_FAILED(item) {
         return false;
     }
+
+    const std::optional<trackedit::Clip> currentClipData = currentClip(key.key);
+    IF_ASSERT_FAILED(currentClipData) {
+        return false;
+    }
+    const trackedit::Clip& clip = *currentClipData;
 
     auto project = globalContext()->currentProject();
     IF_ASSERT_FAILED(project) {
@@ -517,7 +892,7 @@ bool TrackClipsListModel::trimLeftClip(const ClipKey& key, bool completed, ClipB
             offset = -offset;
         }
 
-        newStartTime = item->time().startTime + offset;
+        newStartTime = clip.startTime + offset;
 
         Direction direction = Direction::Left;
         if (action == ClipBoundary::Action::Shrink) {
@@ -541,15 +916,15 @@ bool TrackClipsListModel::trimLeftClip(const ClipKey& key, bool completed, ClipB
     }
 
     double minClipTime = MIN_CLIP_WIDTH / m_context->zoom();
-    double newClipTime = item->time().endTime - newStartTime;
+    double newClipTime = clip.endTime - newStartTime;
     if (newClipTime < minClipTime) {
-        newStartTime = item->time().endTime - minClipTime;
+        newStartTime = clip.endTime - minClipTime;
     }
 
     newStartTime = std::max(newStartTime, 0.0);
 
     const bool ok = trackeditInteraction()->trimClipsLeft(clipsForInteraction(key),
-                                                          newStartTime - item->time().startTime,
+                                                          newStartTime - clip.startTime,
                                                           minClipTime,
                                                           completed,
                                                           undoType);
@@ -558,7 +933,8 @@ bool TrackClipsListModel::trimLeftClip(const ClipKey& key, bool completed, ClipB
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->startTime : newStartTime, completed, [this, key]() {
         trimLeftClip(key, false);
     });
 
@@ -572,7 +948,18 @@ bool TrackClipsListModel::trimRightClip(const ClipKey& key, bool completed, Clip
         return false;
     }
 
-    auto vs = globalContext()->currentProject()->viewState();
+    const std::optional<trackedit::Clip> currentClipData = currentClip(key.key);
+    IF_ASSERT_FAILED(currentClipData) {
+        return false;
+    }
+    const trackedit::Clip& clip = *currentClipData;
+
+    auto project = globalContext()->currentProject();
+    IF_ASSERT_FAILED(project) {
+        return false;
+    }
+
+    auto vs = project->viewState();
     if (!vs) {
         return false;
     }
@@ -586,7 +973,7 @@ bool TrackClipsListModel::trimRightClip(const ClipKey& key, bool completed, Clip
             offset = -offset;
         }
 
-        newEndTime = item->time().endTime - offset;
+        newEndTime = clip.endTime - offset;
 
         Direction direction = Direction::Left;
         if (action == ClipBoundary::Action::Expand) {
@@ -610,13 +997,13 @@ bool TrackClipsListModel::trimRightClip(const ClipKey& key, bool completed, Clip
     }
 
     double minClipTime = MIN_CLIP_WIDTH / m_context->zoom();
-    double newClipTime = newEndTime - item->time().startTime;
+    double newClipTime = newEndTime - clip.startTime;
     if (newClipTime < minClipTime) {
-        newEndTime = item->time().startTime + minClipTime;
+        newEndTime = clip.startTime + minClipTime;
     }
 
     bool ok = trackeditInteraction()->trimClipsRight(clipsForInteraction(key),
-                                                     item->time().endTime - newEndTime,
+                                                     clip.endTime - newEndTime,
                                                      minClipTime,
                                                      completed,
                                                      undoType);
@@ -625,7 +1012,8 @@ bool TrackClipsListModel::trimRightClip(const ClipKey& key, bool completed, Clip
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->endTime : newEndTime, completed, [this, key]() {
         trimRightClip(key, false);
     });
 
@@ -639,7 +1027,18 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
         return false;
     }
 
-    auto vs = globalContext()->currentProject()->viewState();
+    const std::optional<trackedit::Clip> currentClipData = currentClip(key.key);
+    IF_ASSERT_FAILED(currentClipData) {
+        return false;
+    }
+    const trackedit::Clip& clip = *currentClipData;
+
+    auto project = globalContext()->currentProject();
+    IF_ASSERT_FAILED(project) {
+        return false;
+    }
+
+    auto vs = project->viewState();
     if (!vs) {
         return false;
     }
@@ -653,7 +1052,7 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
             offset = -offset;
         }
 
-        newStartTime = item->time().startTime + offset;
+        newStartTime = clip.startTime + offset;
 
         Direction direction = Direction::Left;
         if (action == ClipBoundary::Action::Shrink) {
@@ -675,8 +1074,8 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
             newStartTime = m_context->applySnapToItem(newStartTime);
         }
 
-        const double naturalDuration = (item->time().endTime - item->time().startTime) / item->speed();
-        const double originalStartTime = item->time().endTime - naturalDuration;
+        const double naturalDuration = (clip.endTime - clip.startTime) / clip.speed;
+        const double originalStartTime = clip.endTime - naturalDuration;
         const double snapThreshold = 8.0 / m_context->zoom();
         if (std::abs(newStartTime - originalStartTime) < snapThreshold) {
             newStartTime = originalStartTime;
@@ -684,15 +1083,15 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
     }
 
     double minClipTime = MIN_CLIP_WIDTH / m_context->zoom();
-    double newClipTime = item->time().endTime - newStartTime;
+    double newClipTime = clip.endTime - newStartTime;
     if (newClipTime < minClipTime) {
-        newStartTime = item->time().endTime - minClipTime;
+        newStartTime = clip.endTime - minClipTime;
     }
 
     newStartTime = std::max(newStartTime, 0.0);
 
     bool ok = trackeditInteraction()->stretchClipsLeft(clipsForInteraction(key),
-                                                       newStartTime - item->time().startTime,
+                                                       newStartTime - clip.startTime,
                                                        minClipTime,
                                                        completed,
                                                        undoType);
@@ -701,7 +1100,8 @@ bool TrackClipsListModel::stretchLeftClip(const ClipKey& key, bool completed, Cl
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->startTime : newStartTime, completed, [this, key]() {
         stretchLeftClip(key, false);
     });
 
@@ -715,7 +1115,18 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
         return false;
     }
 
-    auto vs = globalContext()->currentProject()->viewState();
+    const std::optional<trackedit::Clip> currentClipData = currentClip(key.key);
+    IF_ASSERT_FAILED(currentClipData) {
+        return false;
+    }
+    const trackedit::Clip& clip = *currentClipData;
+
+    auto project = globalContext()->currentProject();
+    IF_ASSERT_FAILED(project) {
+        return false;
+    }
+
+    auto vs = project->viewState();
     if (!vs) {
         return false;
     }
@@ -729,7 +1140,7 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
             offset = -offset;
         }
 
-        newEndTime = item->time().endTime - offset;
+        newEndTime = clip.endTime - offset;
 
         Direction direction = Direction::Left;
         if (action == ClipBoundary::Action::Expand) {
@@ -751,8 +1162,8 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
             newEndTime = m_context->applySnapToItem(newEndTime);
         }
 
-        const double naturalDuration = (item->time().endTime - item->time().startTime) / item->speed();
-        const double originalEndTime = item->time().startTime + naturalDuration;
+        const double naturalDuration = (clip.endTime - clip.startTime) / clip.speed;
+        const double originalEndTime = clip.startTime + naturalDuration;
         const double snapThreshold = 8.0 / m_context->zoom();
         if (std::abs(newEndTime - originalEndTime) < snapThreshold) {
             newEndTime = originalEndTime;
@@ -760,13 +1171,13 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
     }
 
     double minClipTime = MIN_CLIP_WIDTH / m_context->zoom();
-    double newClipTime = newEndTime - item->time().startTime;
+    double newClipTime = newEndTime - clip.startTime;
     if (newClipTime < minClipTime) {
-        newEndTime = item->time().startTime + minClipTime;
+        newEndTime = clip.startTime + minClipTime;
     }
 
     bool ok = trackeditInteraction()->stretchClipsRight(clipsForInteraction(key),
-                                                        item->time().endTime - newEndTime,
+                                                        clip.endTime - newEndTime,
                                                         minClipTime,
                                                         completed,
                                                         undoType);
@@ -775,7 +1186,8 @@ bool TrackClipsListModel::stretchRightClip(const ClipKey& key, bool completed, C
         vs->setLastEditedClip(key.key);
     }
 
-    handleAutoScroll(ok, completed, [this, key]() {
+    const std::optional<trackedit::Clip> editedClip = currentClip(key.key);
+    handleAutoScroll(editedClip ? editedClip->endTime : newEndTime, completed, [this, key]() {
         stretchRightClip(key, false);
     });
 

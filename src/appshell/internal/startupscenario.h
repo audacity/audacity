@@ -31,6 +31,7 @@
 #include "framework/interactive/iinteractive.h"
 #include "framework/rcommand/icommanddispatcher.h"
 #include "framework/multiwindows/imultiwindowsprovider.h"
+#include "framework/ui/iuiconfiguration.h"
 #include "update/iappupdatescenario.h"
 #include "record/irecordcontroller.h"
 #include "playback/iplaybackcontroller.h"
@@ -45,6 +46,7 @@ class StartupScenario : public au::appshell::IStartupScenario, public muse::asyn
 protected:
     muse::GlobalInject<IAppShellConfiguration> configuration;
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
+    muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
 
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };

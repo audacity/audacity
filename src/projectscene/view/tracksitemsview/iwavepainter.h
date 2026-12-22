@@ -1,21 +1,14 @@
 #pragma once
 
-#include <QColor>
-#include <QPainter>
-#include <QRect>
+#include <utility>
 
-#include "modularity/imoduleinterface.h"
-#include "trackedit/trackedittypes.h"
+#include <QColor>
 
 namespace au::projectscene {
-class IWavePainter : MODULE_EXPORT_INTERFACE
+class IWavePainter
 {
-    INTERFACE_ID(IWavePainter)
 public:
-    virtual ~IWavePainter() = default;
-
     struct Style {
-        QColor blankBrush;
         QColor normalBackground;
         QColor selectedBackground;
         QColor samplePen;
@@ -24,14 +17,10 @@ public:
         QColor rmsPen;
         QColor rmsSelectedPen;
         QColor clippedPen;
-        QColor highlight;
         QColor centerLine;
         QColor sampleHead;
         QColor sampleStalk;
         QColor sampleHeadSelection;
-        QColor sampleStalkSelection;
-        QColor envelopeBackground;
-        QColor selectedEnvelopeBackground;
     };
 
     struct Geometry {
@@ -62,8 +51,5 @@ public:
         ConnectingDots,
         Stem
     };
-
-    virtual void paint(QPainter& painter, const trackedit::ClipKey& clipKey, const Params& params,
-                       std::optional<PlotType> plotType = std::nullopt) = 0;
 };
 }

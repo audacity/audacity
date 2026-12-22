@@ -65,21 +65,12 @@ Rectangle {
 
             navigationPanel: navPanel
 
-            menuModel: [
-                {
-                    id: "import",
-                    title: qsTrc("macromanager", "Import macro…")
-                }
-            ]
-
             onNewMacroRequested: {
                 macroManagerModel.newMacro()
             }
 
-            onHandleMenuItemRequested: function (itemId) {
-                if (itemId === "import") {
-                    macroManagerModel.importMacro()
-                }
+            onImportMacroRequested: {
+                macroManagerModel.importMacro()
             }
         }
 
@@ -95,7 +86,7 @@ Rectangle {
 
             wrapMode: Text.WordWrap
 
-            text: qsTrc("macromanager", "You don't have any macros yet")
+            text: qsTrc("macromanager", "You don’t have any macros yet")
         }
 
         StyledListView {

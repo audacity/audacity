@@ -4,8 +4,11 @@
 #include "macroactions.h"
 
 #include "framework/global/io/path.h"
+#include "framework/global/log.h"
 #include "framework/global/stringutils.h"
 #include "framework/global/translation.h"
+
+#include "macromanager/macromanagercommands.h"
 
 using namespace au::macromanager;
 using namespace muse;
@@ -31,9 +34,44 @@ void MacroActions::rename(const std::string& name) const
         return;
     }
 
+    const muse::shortcuts::Shortcut shortcut = commandShortcutsRegister()->shortcut(makeMacroRunCommand(name));
+
     const Ret ret = repository()->rename(name, *newName);
     if (!ret) {
         interactive()->error(trc("macromanager", "The macro could not be renamed"), ret.text());
+        return;
+    }
+
+    moveShortcut(shortcut, *newName);
+}
+
+void MacroActions::moveShortcut(muse::shortcuts::Shortcut shortcut, const std::string& newName) const
+{
+    if (shortcut.sequences.empty()) {
+        return;
+    }
+
+    muse::shortcuts::Shortcut moved = shortcut;
+    moved.command = makeMacroRunCommand(newName);
+    shortcut.clear();
+
+    const Ret ret = commandShortcutsRegister()->updateShortcuts({ shortcut, moved });
+    if (!ret) {
+        LOGE() << "failed to move the shortcut of the renamed macro " << newName << ": " << ret.toString();
+    }
+}
+
+void MacroActions::clearShortcut(muse::shortcuts::Shortcut shortcut) const
+{
+    if (shortcut.sequences.empty()) {
+        return;
+    }
+
+    shortcut.clear();
+
+    const Ret ret = commandShortcutsRegister()->updateShortcuts({ shortcut });
+    if (!ret) {
+        LOGE() << "failed to clear the shortcut of the deleted macro " << shortcut.command.toString() << ": " << ret.toString();
     }
 }
 
@@ -42,8 +80,8 @@ void MacroActions::remove(const std::string& name) const
     const std::vector<std::string> dependents = repository()->referencingMacros(name);
     const QString macroName = QString::fromStdString(name);
     const std::string text = dependents.empty()
-                             ? qtrc("macromanager", "\"%1\" will be deleted").arg(macroName).toStdString()
-                             : qtrc("macromanager", "\"%1\" is used by other macros. Deleting it will also remove it from: %2")
+                             ? qtrc("macromanager", "“%1” will be deleted").arg(macroName).toStdString()
+                             : qtrc("macromanager", "“%1” is used by other macros. Deleting it will also remove it from: %2")
                              .arg(macroName, QString::fromStdString(strings::join(dependents, ", "))).toStdString();
 
     const IInteractive::Result result = interactive()->warningSync(
@@ -59,10 +97,15 @@ void MacroActions::remove(const std::string& name) const
         return;
     }
 
+    const muse::shortcuts::Shortcut shortcut = commandShortcutsRegister()->shortcut(makeMacroRunCommand(name));
+
     const Ret ret = repository()->remove(name);
     if (!ret) {
         interactive()->error(trc("macromanager", "The macro could not be deleted"), ret.text());
+        return;
     }
+
+    clearShortcut(shortcut);
 }
 
 void MacroActions::exportMacro(const Macro& macro) const

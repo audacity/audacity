@@ -18,6 +18,7 @@
 #include "iopensaveprojectscenario.h"
 #include "framework/toast/itoastservice.h"
 #include "trackedit/iprojecthistory.h"
+#include "trackedit/itrackeditinteraction.h"
 #include "importexport/export/internal/exportconfiguration.h"
 #include "importexport/import/iimporter.h"
 #include "video/ivideoservice.h"
@@ -25,10 +26,12 @@
 #include "au3cloud/iauthorization.h"
 #include "au3cloud/icloudprojectsprovider.h"
 #include "effects/effects_base/imissingeffectchecker.h"
+#include "record/irecord.h"
 
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectfilescontroller.h"
 #include "project/iaudacityproject.h"
+#include "project/projectcommands.h"
 #include "multiwindows/imultiwindowsprovider.h"
 
 namespace au::project {
@@ -52,6 +55,7 @@ class ProjectActionsController : public IProjectFilesController, public muse::rc
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<IOpenSaveProjectScenario> openSaveProjectScenario { this };
     muse::ContextInject<trackedit::IProjectHistory> projectHistory { this };
+    muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction { this };
     muse::ContextInject<importexport::IImporter> importer { this };
 
     //! Optional: the video module can be compiled out, so this is always
@@ -59,6 +63,9 @@ class ProjectActionsController : public IProjectFilesController, public muse::rc
     muse::ContextInject<video::IVideoService> videoService { this };
     muse::ContextInject<au3cloud::IAu3AudioComService> audioComService { this };
     muse::ContextInject<effects::IMissingEffectChecker> missingEffectChecker { this };
+    muse::ContextInject<record::IRecord> record { this };
+
+    friend class ProjectActionsControllerTests;
 
 public:
     ProjectActionsController(muse::modularity::ContextPtr ctx = nullptr);
@@ -81,14 +88,15 @@ public:
     bool isProjectOpened(const muse::io::path_t& projectPath) const;
 
 private:
-    bool doCloseOpenedProject(bool quitApp, bool discardUnsavedChanges);
     project::IAudacityProjectPtr currentProject() const;
 
     muse::Ret newProject();
     muse::Ret open(const muse::rcommand::Params& params);
+    muse::Ret openFile(const OpenFileCommand& command);
     muse::Ret openCloudProject(const muse::rcommand::Params& params);
     muse::Ret openCloudProject(const QString& cloudProjectId, const QString& snapshotId);
     muse::Ret importFiles(const muse::rcommand::Params& params);
+    muse::Ret importFile(const ImportFileCommand& command);
 
     muse::Ret importStartupMedia(const muse::rcommand::Params& params);
 
@@ -102,9 +110,12 @@ private:
                           const muse::String& displayNameOverride = muse::String(), const muse::String& projectId = muse::String());
     muse::Ret loadWithFallback(const IAudacityProjectPtr& project, const muse::io::path_t& loadPath, const std::string& format);
     muse::Ret doOpenProject(const muse::io::path_t& filePath);
+    void resumeCloudSyncOfCurrentProject();
     IAudacityProjectPtr createProjectInCurrentWindow();
-    muse::Ret openCloudProject(const muse::io::path_t& localPath, const muse::String& projectId,
-                               const muse::String& snapshotId = muse::String(), bool forceOverwrite = false);
+    muse::RetVal<muse::io::path_t> askFallbackTemporaryDir() const;
+    void showTemporaryDirError() const;
+    muse::Ret openCloudProject(const muse::io::path_t& localPath, const std::optional<std::string>& projectId,
+                               const std::optional<std::string>& snapshotId = std::nullopt, bool forceOverwrite = false);
     //! TODO AU4
     // muse::Ret openAudacityUrl(const QUrl& url);
     muse::RetVal<IAudacityProjectPtr> loadProject(const muse::io::path_t& filePath);
@@ -115,6 +126,9 @@ private:
     void warnProjectCannotBeOpened(const muse::Ret& ret, const muse::io::path_t& filepath) const;
 
     muse::IInteractive::Button askAboutSavingProject(IAudacityProjectPtr project);
+    bool confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project);
+    bool stopOngoingRecording();
+    bool doCloseOpenedProject(bool quitApp);
 
     muse::Ret canSaveProject() const;
     bool saveProject(SaveMode saveMode, SaveLocationType saveLocationType = SaveLocationType::Undefined, bool force = false);

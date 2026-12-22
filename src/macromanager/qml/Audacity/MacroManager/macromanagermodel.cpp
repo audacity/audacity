@@ -163,10 +163,14 @@ bool MacroManagerModel::isRowValid(int row) const
 std::vector<std::string> MacroManagerModel::unknownCommands(const Macro& macro) const
 {
     std::vector<std::string> unknown;
-    for (const MacroItem& item : macro.steps) {
-        if (const MacroStep* step = std::get_if<MacroStep>(&item)) {
+    for (const MacroStep& item : macro.steps) {
+        if (const CommandStep* step = std::get_if<CommandStep>(&item)) {
             if (!commandsRegister()->commandInfo(step->command).isValid()) {
                 unknown.push_back(step->command.toString());
+            }
+        } else if (const CustomStep* custom = std::get_if<CustomStep>(&item)) {
+            if (!stepHandlersRegister()->handler(custom->handlerId)) {
+                unknown.push_back(custom->handlerId);
             }
         } else if (const std::string& name = std::get<MacroReference>(item).name; !repository()->macro(name)) {
             unknown.push_back(name);
@@ -190,7 +194,8 @@ bool MacroManagerModel::confirmUnknownCommands(const std::vector<std::string>& c
     const IInteractive::Result result = interactive()->warningSync(
         trc("macromanager", "Some commands of this macro are not available"),
         trc("macromanager", "The macro can be imported, but it will fail at these steps:") + list,
-        { IInteractive::Button::Cancel, IInteractive::Button::Continue }, IInteractive::Button::Continue);
+        interactive()->buttonDataList({ IInteractive::Button::Cancel, IInteractive::Button::Continue }),
+        int(IInteractive::Button::Continue));
 
     return result.standardButton() == IInteractive::Button::Continue;
 }
@@ -199,9 +204,10 @@ bool MacroManagerModel::confirmReplace(const std::string& name) const
 {
     const IInteractive::Result result = interactive()->questionSync(
         trc("macromanager", "Replace macro?"),
-        qtrc("macromanager", "A macro named \"%1\" already exists. Do you want to replace it?").arg(QString::fromStdString(
-                                                                                                        name)).toStdString(),
-        { IInteractive::Button::No, IInteractive::Button::Yes }, IInteractive::Button::Yes);
+        qtrc("macromanager", "A macro named “%1” already exists. Do you want to replace it?").arg(QString::fromStdString(
+                                                                                                      name)).toStdString(),
+        interactive()->buttonDataList({ IInteractive::Button::No, IInteractive::Button::Yes }),
+        int(IInteractive::Button::Yes));
 
     return result.standardButton() == IInteractive::Button::Yes;
 }

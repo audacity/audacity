@@ -8,6 +8,10 @@ qt_add_qml_module(macromanager_qml
         availablecommandsmodel.h
         commandparamsmodel.cpp
         commandparamsmodel.h
+        commanddisplay.cpp
+        commanddisplay.h
+        commandsearch.cpp
+        commandsearch.h
         macroactions.cpp
         macroactions.h
         macrocommandsmodel.cpp
@@ -33,9 +37,14 @@ qt_add_qml_module(macromanager_qml
         internal/MacroCommandItem.qml
         internal/RunOnFilesTable.qml
         internal/RunOnFilesItem.qml
+        internal/CommandParamControl.qml
     IMPORTS
         TARGET muse_ui_qml
         TARGET muse_uicomponents_qml
 )
 
 fixup_qml_module_dependencies(macromanager_qml)
+
+if (AU_BUILD_MACROMANAGER_TESTS)
+    add_subdirectory(tests)
+endif()

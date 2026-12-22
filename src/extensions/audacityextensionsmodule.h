@@ -8,6 +8,8 @@
 #include "framework/extensions/iextensionsprovider.h"
 #include "framework/global/async/asyncable.h"
 #include "framework/global/modularity/imodulesetup.h"
+#include "framework/global/modularity/ioc.h"
+#include "framework/shortcuts_v2/icommandshortcutsregister.h"
 
 namespace au::extensions {
 class AudacityExtensionsModule final : public muse::modularity::IModuleSetup
@@ -28,6 +30,9 @@ public:
 private:
     void enableExtensionsByDefault() const;
     void registerPreferenceDefaults() const;
+    void setShortcutScopes() const;
+
+    muse::GlobalInject<muse::shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
 
     std::shared_ptr<muse::extensions::IExtensionsProvider> m_extensions;
 };

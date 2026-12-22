@@ -20,10 +20,15 @@ set( SOURCES
    DeviceManager.cpp
    DeviceManager.h
    IMeterSender.h
+   InterleavedSpeedChanger.cpp
+   InterleavedSpeedChanger.h
+   VarispeedDevice.cpp
+   VarispeedDevice.h
 )
 set( LIBRARIES
 PUBLIC
    au3-preferences
+   au3-time-and-pitch
    au3-utility
    # Keep public: AudioIOBase.h tests USE_PORTMIXER.
    # Client libraries who include this header otherwise will get a different

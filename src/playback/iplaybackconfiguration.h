@@ -60,5 +60,16 @@ public:
     virtual bool selectionFollowsLoopRegion() const = 0;
     virtual void setSelectionFollowsLoopRegion(bool follows) = 0;
     virtual muse::async::Notification selectionFollowsLoopRegionChanged() const = 0;
+
+    virtual double playbackSpeed() const = 0;
+    virtual void setPlaybackSpeed(double speed) = 0;
+    virtual muse::async::Notification playbackSpeedChanged() const = 0;
+
+    //! The last speed set that was not the normal one, the normal one if there was none
+    virtual double lastAlteredPlaybackSpeed() const = 0;
+
+    virtual bool preservePitchAtSpeed() const = 0;
+    virtual void setPreservePitchAtSpeed(bool preserve) = 0;
+    virtual muse::async::Notification preservePitchAtSpeedChanged() const = 0;
 };
 }

@@ -102,13 +102,23 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
 
     const bool isRecording = recordController()->isRecording();
 
-    if (command == PLAYBACK_TOGGLE_PLAY_STOP_COMMAND
-        || command == PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND) {
+    if (command == PLAYBACK_TOGGLE_PLAY_STOP_COMMAND) {
+        return CommandState(true, false);
+    }
+
+    if (command == PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND) {
         return CommandState(!isRecording, false);
     }
 
     if (command == PLAYBACK_PLAY_SELECTION_COMMAND) {
         return CommandState(!isRecording && (!controller()->isStopped() || !selectionController()->timeSelectionIsEmpty()), false);
+    }
+
+    if (command == PLAYBACK_INCREASE_SPEED_COMMAND
+        || command == PLAYBACK_DECREASE_SPEED_COMMAND
+        || command == PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND
+        || command == PLAYBACK_SPEED_COMMAND) {
+        return CommandState(!isRecording, false);
     }
 
     if (command == PLAYBACK_REWIND_START_COMMAND || command == PLAYBACK_REWIND_END_COMMAND) {

@@ -54,6 +54,8 @@ public:
 
     void cursorToSelectionStart() override;
     void cursorToSelectionEnd() override;
+    void cursorToTrackStart() override;
+    void cursorToTrackEnd() override;
 
 private:
     void onProjectChanged();

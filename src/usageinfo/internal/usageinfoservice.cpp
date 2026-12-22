@@ -3,10 +3,17 @@
 */
 #include "usageinfoservice.h"
 
+#include <sstream>
+#include <string_view>
+#include <utility>
+
 #include <QBuffer>
+#include <QDir>
 #include <QUuid>
 
+#include "framework/global/io/file.h"
 #include "framework/global/settings.h"
+#include "framework/global/stringutils.h"
 #include "framework/global/log.h"
 
 using namespace muse;
@@ -91,14 +98,70 @@ std::vector<std::pair<std::string, std::string> > UsageInfoService::updateReques
     return params;
 }
 
+static std::string readAudacity3InstanceId()
+{
+    constexpr auto configFile = "/audacity/audacity.cfg";
+#if defined(Q_OS_WIN)
+    const std::string configDir = qEnvironmentVariable("APPDATA").toStdString();
+#elif defined(Q_OS_MACOS)
+    const std::string configDir = QDir::homePath().toStdString() + "/Library/Application Support";
+#else
+    std::string configDir = qEnvironmentVariable("XDG_CONFIG_HOME").toStdString();
+    if (!configDir.starts_with('/')) {
+        configDir = QDir::homePath().toStdString() + "/.config";
+    }
+#endif
+
+    ByteArray data;
+    if (configDir.empty() || !io::File::readFile(configDir + configFile, data)) {
+        return {};
+    }
+
+    std::string contents(data.constChar(), data.size());
+    constexpr std::string_view utf8Bom = "\xEF\xBB\xBF";
+    if (contents.starts_with(utf8Bom)) {
+        contents.erase(0, utf8Bom.size());
+    }
+
+    std::istringstream config(std::move(contents));
+    constexpr std::string_view idPrefix = "InstanceId=";
+    std::string id;
+    bool enabled = false;
+    for (std::string line; std::getline(config, line);) {
+        strings::trim(line);
+        if (line.starts_with('[')) {
+            break;
+        }
+        if (line.starts_with("SendAnonymousUsageInfo=")) {
+            if (line != "SendAnonymousUsageInfo=1") {
+                return {};
+            }
+            enabled = true;
+        } else if (line.starts_with(idPrefix)) {
+            id = strings::toLower(line.substr(idPrefix.size()));
+        }
+    }
+
+    if (!enabled || id.size() != 32 || id.find_first_not_of("0123456789abcdef") != std::string::npos
+        || id == "00000000000000000000000000000000") {
+        return {};
+    }
+
+    return id;
+}
+
 void UsageInfoService::ensureInstanceIdCreated()
 {
     if (!instanceId().empty()) {
         return;
     }
 
-    const QByteArray uuid = QUuid::createUuid().toByteArray(QUuid::Id128);
-    settings()->setSharedValue(INSTANCE_ID_KEY, Val(uuid.toStdString()));
+    std::string uuid = readAudacity3InstanceId();
+    if (uuid.empty()) {
+        uuid = QUuid::createUuid().toByteArray(QUuid::Id128).toStdString();
+    }
+
+    settings()->setSharedValue(INSTANCE_ID_KEY, Val(uuid));
 }
 
 void UsageInfoService::sendOptOutRequest()

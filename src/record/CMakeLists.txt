@@ -39,13 +39,17 @@ target_sources(record PRIVATE
     internal/au3/au3audioinput.h
     internal/au3/au3record.cpp
     internal/au3/au3record.h
+    internal/au3/au3recordingtracks.cpp
+    internal/au3/au3recordingtracks.h
 )
 
 target_link_libraries(record PRIVATE
         au3wrap
         au3-audio-devices
         au3-audio-io
+        au3-label-track
         au3-project-file-io
+        au3-project-history
         au3-project-rate
         au3-clip-processing
         au3-strings

@@ -127,6 +127,7 @@ void AppearancePreferencesModel::setNewColor(const QColor& newColor, ColorType c
         break;
     case TextAndIconsColor:
         uiConfiguration()->setCurrentThemeStyleValue(ThemeStyleKey::FONT_PRIMARY_COLOR, muse::Val(newColor));
+        uiConfiguration()->setCurrentThemeStyleValue(ThemeStyleKey::FONT_SECONDARY_COLOR, muse::Val(newColor));
         break;
     case DisabledColor:
         NOT_IMPLEMENTED;

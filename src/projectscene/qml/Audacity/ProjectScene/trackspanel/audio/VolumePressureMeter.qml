@@ -25,5 +25,6 @@ VolumePressureMeterItem {
     gradientColorRed: MeterStyle.gradientColorRed
     meterBackgroundColor: MeterStyle.meterBackgroundColor
     meterStrokeColor: MeterStyle.meterStrokeColor
+    meterStrokeWidth: MeterStyle.meterStrokeWidth
     maxPeakMarkerColor: MeterStyle.maxPeakMarkerColor
 }
