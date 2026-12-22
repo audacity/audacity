@@ -202,8 +202,9 @@ jobs:
       uses: actions/cache/restore@v6
       with:
         path: ${{ github.workspace }}/.ccache
-        key: ${{runner.os}}-${{runner.arch}}-ccache-
-        restore-keys: ${{runner.os}}-${{runner.arch}}-ccache-
+        # All arches build on the same runner, so the target arch must be in the key.
+        key: ${{runner.os}}-${{runner.arch}}-${{matrix.arch}}-ccache-
+        restore-keys: ${{runner.os}}-${{runner.arch}}-${{matrix.arch}}-ccache-
     - name: Setup ccache
       run: |
         brew install ccache
