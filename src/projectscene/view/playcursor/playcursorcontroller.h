@@ -70,6 +70,10 @@ public:
     //! is stopped, without scrolling the view. Item drags cancel the gesture
     //! and never move the playhead.
     Q_INVOKABLE void beginSeekGesture(double time, double x, double y);
+    //! NOTE A Shift+press extends the time selection rather than placing the cursor, so its
+    //! release is handled like the end of a drag selection: the playhead moves to the
+    //! selection start when stopped, as it does for a selection dragged in either direction
+    Q_INVOKABLE void beginSelectionExtendGesture();
     Q_INVOKABLE void updateSeekGesture(double x, double y);
     Q_INVOKABLE bool endSeekGesture(double selectionStartTime);
     Q_INVOKABLE void cancelSeekGesture();

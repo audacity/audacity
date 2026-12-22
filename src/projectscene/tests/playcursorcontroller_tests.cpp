@@ -480,6 +480,78 @@ TEST_F(PlayCursorControllerTests, SeekGesture_Cancel_DoesNotSeek)
     EXPECT_FALSE(m_controller->endSeekGesture(20.0));
 }
 
+TEST_F(PlayCursorControllerTests, SelectionExtendGesture_WhenStopped_SeeksToSelectionStartOnRelease)
+{
+    //! CASE Shift+clicking to the left of the playhead extends the selection leftwards:
+    //! the playhead moves to the new selection start, as for a drag selection, so
+    //! pressing play plays the selection
+    useGridSnapOff({});
+
+    muse::rcommand::Request captured;
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .WillOnce(DoAll(SaveArg<0>(&captured), Invoke(&PlayCursorControllerTests::okResponse)));
+
+    m_controller->beginSelectionExtendGesture();
+    EXPECT_TRUE(m_controller->endSeekGesture(20.0));
+
+    EXPECT_DOUBLE_EQ(captured.params.at(playback::PLAYBACK_SEEK_TIME_PARAM).toDouble(), 20.0);
+    EXPECT_FALSE(captured.params.at(playback::PLAYBACK_SEEK_TRIGGER_PLAY_PARAM).toBool());
+}
+
+TEST_F(PlayCursorControllerTests, SelectionExtendGesture_Press_DoesNotDispatchSeek)
+{
+    //! CASE The Shift+press alone does not move the playhead
+    useGridSnapOff({});
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .Times(0);
+
+    m_controller->beginSelectionExtendGesture();
+}
+
+TEST_F(PlayCursorControllerTests, SelectionExtendGesture_WhilePlaying_DoesNotSeek)
+{
+    //! CASE As for a drag selection, Shift+click during playback keeps the playhead
+    //! and leaves the position playback returns to alone
+    useGridSnapOff({});
+    ON_CALL(*m_playbackState, isPlaying())
+    .WillByDefault(Return(true));
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .Times(0);
+    EXPECT_CALL(*m_playbackController, setLastPlaybackSeekTime(_))
+    .Times(0);
+
+    m_controller->beginSelectionExtendGesture();
+    EXPECT_FALSE(m_controller->endSeekGesture(20.0));
+}
+
+TEST_F(PlayCursorControllerTests, SelectionExtendGesture_WhilePaused_DoesNotSeek)
+{
+    //! CASE Paused counts as not stopped
+    useGridSnapOff({});
+    ON_CALL(*m_playbackState, playbackStatus())
+    .WillByDefault(Return(playback::PlaybackStatus::Paused));
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .Times(0);
+
+    m_controller->beginSelectionExtendGesture();
+    EXPECT_FALSE(m_controller->endSeekGesture(20.0));
+}
+
+TEST_F(PlayCursorControllerTests, SelectionExtendGesture_Cancel_DoesNotSeek)
+{
+    useGridSnapOff({});
+
+    EXPECT_CALL(*m_commandDispatcher, dispatch(_, _))
+    .Times(0);
+
+    m_controller->beginSelectionExtendGesture();
+    m_controller->cancelSeekGesture();
+    EXPECT_FALSE(m_controller->endSeekGesture(20.0));
+}
+
 TEST_F(PlayCursorControllerTests, SeekGesture_EndWithoutBegin_IsNoop)
 {
     //! CASE Releases without a matching press (item drags never begin a
