@@ -39,7 +39,6 @@ public:
     bool isCapturing() const override;
     bool isStreamActive(AudacityProject& project) const override;
     double transportTime() const override;
-    bool isSeekPending() const override;
     bool isMonitoring() const override;
     std::optional<audio::AudioStreamDescriptor> currentStream() const override;
 
@@ -48,7 +47,6 @@ public:
 
     void stopTransport() override;
     void pauseTransport(bool pause) override;
-    void seek(double time) override;
 
     std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                 const std::string& effectId) override;

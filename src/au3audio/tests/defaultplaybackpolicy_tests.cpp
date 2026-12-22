@@ -43,10 +43,12 @@ struct FakePlaybackMapper final : audio::IPlaybackMapper
     uint64_t version() const override { return changes; }
     void setSampleRate(double rate) override { sampleRate = rate; }
     void advanceDeviceClock(int64_t samples) override { advanced += samples; }
-    void seek(double time) override
+    bool hasPendingSeek() const override { return pendingSeek.has_value(); }
+    void applyPendingSeek() override
     {
-        offset = std::llround(time * sampleRate) - advanced;
+        offset = std::llround(*pendingSeek * sampleRate) - advanced;
         ++changes;
+        pendingSeek.reset();
     }
 
     int64_t offset = 0;
@@ -55,6 +57,7 @@ struct FakePlaybackMapper final : audio::IPlaybackMapper
     uint64_t changes = 0;
     double sampleRate = 0.0;
     int64_t advanced = 0;
+    std::optional<double> pendingSeek;
 };
 }
 
@@ -78,9 +81,11 @@ protected:
         };
         m_schedule.Init(0.0, 10.0, options, nullptr);
         m_schedule.mTimeQueue.Init(1000);
+        // As the player, which asks for playback to start there
+        m_mapper->pendingSeek = startTime;
         policy().Initialize(m_schedule, SAMPLE_RATE);
         m_schedule.SetSequenceTime(startTime);
-        const double start = policy().OffsetSequenceTime(m_schedule, 0.0).time;
+        const double start = policy().Reposition(m_schedule).time;
         m_schedule.mTimeQueue.Prime(start);
     }
 
@@ -242,11 +247,18 @@ TEST_F(DefaultPlaybackPolicyTests, SeekRestartsProductionFromWhereTheCallbackIs)
     produce(600);
     consume(200);
 
-    //! [WHEN] AudioIO flushes and seeks to 1500
+    //! [WHEN] A seek to 1500 is requested
+    m_mapper->pendingSeek = 1500;
+
+    //! [THEN] AudioIO is told
+    EXPECT_TRUE(policy().HasPendingSeek(m_schedule));
+
+    //! [WHEN] AudioIO flushes and applies it
     policy().Flush(m_schedule);
-    const auto landed = policy().OffsetSequenceTime(m_schedule, 1500 - m_schedule.GetSequenceTime());
+    const auto landed = policy().ApplyPendingSeek(m_schedule);
 
     //! [THEN] Production restarts there, the mixers bounded by the end of the run
+    EXPECT_FALSE(policy().HasPendingSeek(m_schedule));
     EXPECT_EQ(landed.time, 1500);
     EXPECT_EQ(m_schedule.GetSequenceTime(), 1500);
     EXPECT_EQ(landed.end, 2000);

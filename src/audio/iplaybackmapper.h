@@ -30,13 +30,16 @@ public:
     //! Changes with every change of the mapping, so that what was read ahead can be dropped
     virtual uint64_t version() const = 0;
 
-    //! Call first, before the engine starts a stream: restarts the device clock at 0. Follow with `seek(start)`
+    //! Call first, before the engine starts a stream: restarts the device clock at 0. Then apply the pending seek, if any, for where the stream starts
     virtual void setSampleRate(double rate) = 0;
 
     //! Engine thread
     virtual void advanceDeviceClock(int64_t samples) = 0;
 
-    //! Engine thread, or before the engine starts: the current device sample now plays `time`, in seconds
-    virtual void seek(double time) = 0;
+    //! Engine thread: whether a seek was requested that applyPendingSeek() has not applied yet
+    virtual bool hasPendingSeek() const = 0;
+
+    //! Engine thread, once what was read ahead was dropped: the current device sample now plays the last requested seek time
+    virtual void applyPendingSeek() = 0;
 };
 }
