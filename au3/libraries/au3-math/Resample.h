@@ -85,6 +85,7 @@ protected:
     int mMethod;  // resampler-specific enum for resampling method
     soxrHandle mHandle; // constant-rate or variable-rate resampler (XOR per instance)
     bool mbWantConstRateResampling;
+    bool mFlushed = false; // soxr was given its last input
 };
 
 #endif // __AUDACITY_RESAMPLE_H__
