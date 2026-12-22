@@ -9,6 +9,7 @@
 #include "framework/global/containers.h"
 #include "framework/global/log.h"
 
+#include "au3-preferences/Prefs.h"
 #include "au3-project/Project.h"
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-realtime-effects/RealtimeEffectManager.h"
@@ -19,6 +20,7 @@
 #include "audio/idevice.h"
 #include "iocallback.h"
 #include "monitoringcallback.h"
+#include "recordingcapture.h"
 
 using namespace au::au4audio;
 
@@ -41,7 +43,8 @@ bool Au4AudioEngine::isBusy() const
 
 bool Au4AudioEngine::isCapturing() const
 {
-    return false;
+    // As AudioIO, once past the lead-in
+    return m_stream && !m_stream->isFinished() && m_stream->capture() && m_stream->capture()->isCapturing(m_stream->position());
 }
 
 bool Au4AudioEngine::isMonitoring() const
@@ -57,7 +60,8 @@ std::optional<au::audio::AudioStreamDescriptor> Au4AudioEngine::currentStream() 
     if (!m_stream) {
         return std::nullopt;
     }
-    return audio::AudioStreamDescriptor { audio::AudioStreamKind::Playback, &m_stream->project, m_stream->sampleRate() };
+    const auto kind = m_stream->capture() ? audio::AudioStreamKind::Recording : audio::AudioStreamKind::Playback;
+    return audio::AudioStreamDescriptor { kind, &m_stream->project, m_stream->sampleRate() };
 }
 
 bool Au4AudioEngine::isStreamActive(AudacityProject& project) const
@@ -80,11 +84,9 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     if (m_stream) {
         return 0;
     }
-    if (!sequences.captureSequences.empty()) {
-        m_lastError = u"Recording with this audio engine is not implemented yet";
-        return 0;
-    }
-    if (sequences.playbackSequences.empty()) {
+    m_lostCaptureIntervals.clear();
+    const bool recording = !sequences.captureSequences.empty();
+    if (sequences.playbackSequences.empty() && !recording) {
         m_lastError = u"Nothing to play";
         return 0;
     }
@@ -93,16 +95,55 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     }
     // As AudioIO, playing stops monitoring
     stopMonitoring();
-    auto device = openDevice(0, numChannels, options.sampleRate);
+    const auto configuration = m_driverController->configuration();
+    auto device = openDevice(recording ? configuration.inputChannels : 0, numChannels, options.sampleRate);
     if (!device) {
         return 0;
+    }
+
+    std::optional<RecordingCapture::Settings> capture;
+    if (recording) {
+        RecordingCapture::Settings settings;
+        settings.sequences = sequences.captureSequences;
+        settings.startTime = startTime;
+        settings.endTime = endTime;
+        settings.leadInTime = std::max(0.0, std::min(startTime, options.leadInTime));
+        const auto rate = device->sampleRate();
+        settings.latencyCompensation = configuration.automaticLatencyCompensation
+                                       ? -(device->inputLatency() + device->outputLatency())
+                                       : configuration.latencyCompensation / 1000.0;
+        settings.crossfadeData = options.crossfadeData;
+        settings.detectDropouts = gPrefs->Read(WarningDialogKey(wxT("DropoutDetected")), true) != 0;
+        settings.numInputChannels = device->numInputChannels();
+        settings.deviceRate = rate;
+        settings.maxFrames = device->blockSize();
+        if (settings.numInputChannels == 0) {
+            m_lastError = u"The input device has no channels";
+            return 0;
+        }
+        capture = std::move(settings);
     }
 
     // In ms in the settings
     const double softwareBufferLength = m_driverController->configuration().softwareBufferLength / 1000.0;
     auto stream = std::make_unique<IoCallback>(project, m_nextStreamToken, std::move(device), options.playbackMapper,
                                                m_callbackInfoQueue, m_playedRanges, m_playbackVolume, softwareBufferLength);
-    stream->build(sequences, muse::value(m_playbackMeters, &project));
+    std::optional<IoCallback::RecordingRange> recordingRange;
+    if (recording) {
+        recordingRange = IoCallback::RecordingRange { startTime, endTime };
+    }
+    stream->build(sequences, muse::value(m_playbackMeters, &project), recordingRange);
+    if (capture) {
+        auto recordingCapture = std::make_unique<RecordingCapture>(project, std::move(*capture), m_listener,
+                                                                   muse::value(m_captureMeters, &project), m_inputVolume,
+                                                                   recordConfiguration()->isInputMonitoringOn(),
+                                                                   [this] { stopTransport(); });
+        if (!recordingCapture->start()) {
+            m_lastError = u"Cannot allocate the recording buffers";
+            return 0;
+        }
+        stream->setCapture(std::move(recordingCapture));
+    }
 
     stream->prepareToPlay();
 
@@ -116,7 +157,7 @@ int Au4AudioEngine::startTransport(const TransportSequences& sequences, double s
     m_stream = std::move(stream);
     m_stream->start();
 
-    LOGI() << m_deviceOpener->name() << " engine playing at " << m_lastSampleRate << " Hz";
+    LOGI() << m_deviceOpener->name() << " engine " << (recording ? "recording" : "playing") << " at " << m_lastSampleRate << " Hz";
     return m_nextStreamToken++;
 }
 
@@ -126,6 +167,9 @@ void Au4AudioEngine::stopTransport()
         return;
     }
     m_stream->stop();
+    if (const auto capture = m_stream->capture()) {
+        m_lostCaptureIntervals = capture->lostCaptureIntervals();
+    }
     m_stream.reset();
     m_streamStopped.notify();
 }
@@ -268,7 +312,7 @@ muse::String Au4AudioEngine::lastErrorString() const
 
 std::vector<std::pair<double, double> > Au4AudioEngine::lostCaptureIntervals() const
 {
-    return {};
+    return m_lostCaptureIntervals;
 }
 
 double Au4AudioEngine::getPlaybackSampleRate() const
