@@ -24,7 +24,7 @@ typedef struct
     int16_t dec_step;    // adapted step size (magnitude, always positive)
     int16_t dec_prev1;    // previous reconstructed sample
     int16_t dec_prev2;   // reconstruction before dec_prev1
-} T_CVSD_MAIN_STRUCT;
+} CVSD_STRUCT;
 
 // Holds the partially filled byte while packing decision bits (MSB first).
 struct CVSD_BITPACKER {
@@ -33,11 +33,11 @@ struct CVSD_BITPACKER {
 };
 
 
-int16_t cvsd_reconstruct_sample(T_CVSD_MAIN_STRUCT& params, int16_t decision);
+int16_t cvsd_reconstruct_sample(CVSD_STRUCT& params, int16_t decision);
 
-void cvsd_decode(int16_t* pcmSamples, const uint8_t* cvsd_in_pack, size_t len, T_CVSD_MAIN_STRUCT& params);
+void cvsd_decode(int16_t* pcmSamples, const uint8_t* cvsd_in_pack, size_t len, CVSD_STRUCT& params);
 
-void cvsd_encode(const int16_t* pcmSamples, size_t len, T_CVSD_MAIN_STRUCT& params,
+void cvsd_encode(const int16_t* pcmSamples, size_t len, CVSD_STRUCT& params,
                  CVSD_BITPACKER& packer, std::vector<uint8_t>& cvsd_out);
 
 void cvsd_encode_flush(CVSD_BITPACKER& packer, std::vector<uint8_t>& cvsd_out);

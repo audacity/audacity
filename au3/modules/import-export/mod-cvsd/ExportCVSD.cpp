@@ -31,7 +31,7 @@ private:
 class ExportCVSDProcessor final : public ExportProcessor
 {
 private:
-    T_CVSD_MAIN_STRUCT mEncoderParams {};
+    CVSD_STRUCT mEncoderParams {};
     CVSD_BITPACKER mBitPacker {};
     struct {
         std::unique_ptr<FileIO> mfile;

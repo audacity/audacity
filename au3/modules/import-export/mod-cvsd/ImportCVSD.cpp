@@ -40,7 +40,7 @@ private:
     int64_t mNumSamples;
     // Fixed-point decoder state. Zero-initialised once per file and carried across
     // Import()'s block reads, so the integrator does not restart at every block boundary.
-    T_CVSD_MAIN_STRUCT mDecoderParams {};
+    CVSD_STRUCT mDecoderParams {};
     sampleFormat mFormat;
     std::unique_ptr<wxFFile> wxCVSDFile;
 };

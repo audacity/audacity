@@ -12,7 +12,7 @@ https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/ou
 
 #include <cstdlib>
 
-int16_t cvsd_reconstruct_sample(T_CVSD_MAIN_STRUCT& params, int16_t decision)
+int16_t cvsd_reconstruct_sample(CVSD_STRUCT& params, int16_t decision)
 {
     int32_t tmp1, tmp2, tmp3;
 
@@ -56,7 +56,7 @@ int16_t cvsd_reconstruct_sample(T_CVSD_MAIN_STRUCT& params, int16_t decision)
     return params.Out_current;
 }
 
-void cvsd_decode(int16_t* pcmSamples, const uint8_t* cvsd_in_pack, size_t len, T_CVSD_MAIN_STRUCT& params)
+void cvsd_decode(int16_t* pcmSamples, const uint8_t* cvsd_in_pack, size_t len, CVSD_STRUCT& params)
 {
     for (size_t i = 0; i < len; i++)
     {
@@ -65,7 +65,7 @@ void cvsd_decode(int16_t* pcmSamples, const uint8_t* cvsd_in_pack, size_t len, T
     }
 }
 
-void cvsd_encode(const int16_t* pcmSamples, size_t len, T_CVSD_MAIN_STRUCT& params,
+void cvsd_encode(const int16_t* pcmSamples, size_t len, CVSD_STRUCT& params,
                  CVSD_BITPACKER& packer, std::vector<uint8_t>& cvsd_out)
 {
     for (size_t i = 0; i < len; i++)
