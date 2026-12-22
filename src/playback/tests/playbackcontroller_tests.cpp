@@ -1415,7 +1415,7 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_InsideTheSelection_Se
     seek(15.0, true);
 
     //! [THEN] The selection is still being played: dragging its end re-bounds playback
-    EXPECT_CALL(*m_player, setPlayedSelection(PlaybackRegion { secs_t(10.0), secs_t(25.0) }))
+    EXPECT_CALL(*m_player, setPlayedSelection(std::optional { PlaybackRegion { secs_t(10.0), secs_t(25.0) } }))
     .Times(1);
 
     //! [WHEN] User drags the selection end to 25
@@ -1443,7 +1443,7 @@ TEST_F(PlaybackControllerTests, Seek_WhilePlayingSelection_BeforeTheSelectionSta
     seek(5.0, true);
 
     //! [THEN] The selection is still being played: dragging its end re-bounds playback
-    EXPECT_CALL(*m_player, setPlayedSelection(PlaybackRegion { secs_t(10.0), secs_t(25.0) }))
+    EXPECT_CALL(*m_player, setPlayedSelection(std::optional { PlaybackRegion { secs_t(10.0), secs_t(25.0) } }))
     .Times(1);
 
     //! [WHEN] User drags the selection end to 25
@@ -1995,6 +1995,26 @@ TEST_F(PlaybackControllerTests, SelectionStartChange_WhilePlayingSelection_Moves
 }
 
 /**
+ * @brief Deselecting while a selection plays drops it, so that playback no longer stops at its end (#9737)
+ */
+TEST_F(PlaybackControllerTests, Deselect_WhilePlayingSelection_DropsThePlayedSelection)
+{
+    //! [GIVEN] The selection {10, 20} is being played
+    startPlayingSelection(10.0, 20.0);
+
+    //! [THEN] The player drops the selection, and playback goes on
+    EXPECT_CALL(*m_player, setPlayedSelection(std::optional<PlaybackRegion> {}))
+    .Times(1);
+    EXPECT_CALL(*m_player, stop())
+    .Times(0);
+
+    //! [WHEN] The user clicks inside the selection, which deselects it
+    ON_CALL(*m_selectionController, timeSelectionIsEmpty())
+    .WillByDefault(Return(true));
+    m_selectionStartTimeChanged.send(secs_t(15.0));
+}
+
+/**
  * @brief Selection changes while stopped do not touch the playback region
  * @details The playback region is derived from the selection when playback starts;
  *          only an active playback follows selection changes live
@@ -2037,7 +2057,7 @@ TEST_F(PlaybackControllerTests, SelectionShrunkBehindPlayhead_WhilePlayingSelect
     .WillByDefault(Return(secs_t(50.0)));
 
     //! [THEN] The shrunken selection reaches the player
-    EXPECT_CALL(*m_player, setPlayedSelection(PlaybackRegion { secs_t(10.0), secs_t(20.0) }))
+    EXPECT_CALL(*m_player, setPlayedSelection(std::optional { PlaybackRegion { secs_t(10.0), secs_t(20.0) } }))
     .Times(1);
 
     //! [WHEN] User drags the selection end to 20, behind the playhead

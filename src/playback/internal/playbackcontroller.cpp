@@ -321,6 +321,9 @@ void PlaybackController::onSelectionChanged()
         doChangePlaybackRegion(selection);
         m_playedSelection = selection;
         player()->setPlayedSelection(selection);
+    } else {
+        m_playedSelection.reset();
+        player()->setPlayedSelection(std::nullopt);
     }
 }
 
