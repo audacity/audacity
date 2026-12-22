@@ -166,3 +166,41 @@ TEST_F(MacroManager_CommandParamsModelTests, ParamUsesTheLabelWhenSet)
     EXPECT_EQ(roleValue(0, "description").toString(), "Start (seconds)");
     EXPECT_EQ(roleValue(1, "description").toString(), "End offset in seconds");
 }
+
+TEST_F(MacroManager_CommandParamsModelTests, FloatParamHasTwoDecimalsByDefault)
+{
+    //! [GIVEN] A command with a float and an integer parameter, without decimals registered
+    m_info.inputSchema = InputSchema({
+        { "amount", Arg(DataType::Float, u"Amount") },
+        { "count", Arg(DataType::Int, u"Count") },
+    });
+
+    //! [WHEN] The parameters are loaded
+    load({});
+
+    //! [THEN] The float parameter shows two decimals and the integer none
+    EXPECT_EQ(roleValue(0, "decimals").toInt(), 2);
+    EXPECT_EQ(roleValue(1, "decimals").toInt(), 0);
+}
+
+TEST_F(MacroManager_CommandParamsModelTests, FloatParamUsesTheRegisteredDecimals)
+{
+    //! [GIVEN] A command with two float parameters, six decimals registered for the first one
+    m_info.inputSchema = InputSchema({
+        { "start", Arg(DataType::Float, u"Start") },
+        { "end", Arg(DataType::Float, u"End") },
+    });
+    modularity::ioc(m_context)->resolve<IMacroArgUiRegister>(MODULE)->reg(ENUM_COMMAND, CommandUi {
+        .args = {
+            { "start", { .decimals = 6 } },
+        }
+    });
+
+    //! [WHEN] The parameters are loaded with a value that needs more than two decimals
+    load({ { "start", 0.00136 } });
+
+    //! [THEN] The first parameter shows six decimals and keeps its value, the second keeps the default
+    EXPECT_EQ(roleValue(0, "decimals").toInt(), 6);
+    EXPECT_DOUBLE_EQ(roleValue(0, "value").toDouble(), 0.00136);
+    EXPECT_EQ(roleValue(1, "decimals").toInt(), 2);
+}

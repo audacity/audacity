@@ -84,6 +84,7 @@ StyledDialogView {
                     required property bool optional
                     required property bool included
                     required property bool halfWidth
+                    required property int decimals
 
                     property NavigationPanel navigationPanel: NavigationPanel {
                         name: "CommandParam" + row.index
@@ -127,6 +128,7 @@ StyledDialogView {
                         minValue: row.min
                         maxValue: row.max
                         options: row.options
+                        decimals: row.decimals
 
                         navigationPanel: row.navigationPanel
                         navigationOrderStart: includedCheckBox.navigation.order + 1

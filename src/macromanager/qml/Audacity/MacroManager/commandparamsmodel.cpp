@@ -14,6 +14,8 @@ using namespace muse;
 using namespace muse::rcommand;
 
 namespace {
+constexpr int DEFAULT_FLOAT_DECIMALS = 2;
+
 template<class ... Ts>
 struct Overloaded : Ts ... {
     using Ts::operator() ...;
@@ -139,6 +141,7 @@ QVariant CommandParamsModel::data(const QModelIndex& index, int role) const
     case OptionalRole: return item.optional;
     case IncludedRole: return item.included;
     case HalfWidthRole: return item.halfWidth;
+    case DecimalsRole: return item.decimals;
     default: return QVariant();
     }
 }
@@ -160,7 +163,8 @@ QHash<int, QByteArray> CommandParamsModel::roleNames() const
         { OptionsRole, "options" },
         { OptionalRole, "optional" },
         { IncludedRole, "included" },
-        { HalfWidthRole, "halfWidth" }
+        { HalfWidthRole, "halfWidth" },
+        { DecimalsRole, "decimals" }
     };
 
     return roles;
@@ -187,6 +191,9 @@ void CommandParamsModel::load(const QString& command, const QVariantMap& params)
         const std::optional<ArgUi> ui = argUiRegister()->argUi(cmd, key);
         item.type = ui && ui->widget ? toParamType(*ui->widget) : toParamType(arg.dataType);
         item.halfWidth = ui && ui->width == ArgWidth::Half;
+        if (item.type == ParamType::Float) {
+            item.decimals = ui && ui->decimals ? *ui->decimals : DEFAULT_FLOAT_DECIMALS;
+        }
 
         item.min = minBound(item.type, arg.min);
         item.max = maxBound(item.type, arg.max);

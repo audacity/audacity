@@ -19,6 +19,7 @@ Item {
     property var minValue: null
     property var maxValue: null
     property var options: []
+    property int decimals: 0
 
     property NavigationPanel navigationPanel: null
     property int navigationOrderStart: 0
@@ -132,7 +133,7 @@ Item {
             currentValue: root.value
             minValue: root.minValue
             maxValue: root.maxValue
-            decimals: root.type === CommandParamsModel.Float ? 2 : 0
+            decimals: root.decimals
             step: 1
 
             onValueEdited: function (newValue) {

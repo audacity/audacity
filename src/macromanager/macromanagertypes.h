@@ -83,6 +83,7 @@ enum class ArgWidth {
 struct ArgUi {
     std::optional<ArgWidget> widget;
     ArgWidth width = ArgWidth::Full;
+    std::optional<int> decimals;
 };
 
 struct CommandUi {
