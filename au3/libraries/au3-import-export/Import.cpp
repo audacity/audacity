@@ -845,14 +845,15 @@ bool Importer::Import(
         for (const auto& importPlugin : sImportPluginList()) {
             auto message = importPlugin->FailureHint();
             if (!message.empty()) {
+                extraMessages += TranslatableString::untranslatable(extraMessages.empty() ? "\n\n" : "\n");
                 extraMessages += message;
-                extraMessages += TranslatableString::untranslatable("\n");
             }
         }
 
         /*: %s will be the filename */
-        errorMessage = TranslatableString("import-export", "Audacity did not recognize the type of the file “%1”.\n\n%2For uncompressed files, also try File > Import > Raw Data.")
+        errorMessage = TranslatableString("import-export", "Audacity did not recognize the type of the file “%1”.%2")
                        .Format(fName, extraMessages);
+        // TODO: also suggest File > Import > Raw Data once Audacity 4 has it: https://github.com/audacity/audacity/issues/11592
     } else {
         // We DO have a plugin for this file, but import failed.
         TranslatableString pluglist;

@@ -33,6 +33,19 @@ using Au3TrackDataPtr = std::shared_ptr<Au3TrackData>;
 
 using namespace au::au3;
 
+namespace {
+muse::Ret importResult(bool success, const TranslatableString& errorMessage)
+{
+    if (success) {
+        return muse::make_ok();
+    }
+
+    const bool cancelledByUser = errorMessage.empty();
+    return cancelledByUser ? muse::make_ret(muse::Ret::Code::Cancel)
+           : muse::make_ret(muse::Ret::Code::UnknownError, wxToStdString(errorMessage.Translation()));
+}
+}
+
 class ImportProgress final : public ImportProgressListener
 {
 public:
@@ -129,12 +142,12 @@ au::importexport::FileInfo au::importexport::Au3Importer::fileInfo(const muse::i
     return FileInfo{};
 }
 
-bool au::importexport::Au3Importer::import(const muse::io::path_t& filePath)
+muse::Ret au::importexport::Au3Importer::import(const muse::io::path_t& filePath)
 {
     const std::string ext = suffix(filePath);
     for (const std::string& labelExt : labelsImporter()->supportedExtensions()) {
         if (labelExt == ext) {
-            return labelsImporter()->importData(filePath).success();
+            return labelsImporter()->importData(filePath);
         }
     }
 
@@ -165,8 +178,9 @@ bool au::importexport::Au3Importer::import(const muse::io::path_t& filePath)
             *project, wxFromPath(filePath), &importProgress, &WaveTrackFactory::Get(*project),
             newTracks, newTags.get(), acidTags, errorMessage);
 
-        if (!success) {
-            return false;
+        const muse::Ret ret = importResult(success, errorMessage);
+        if (!ret) {
+            return ret;
         }
     } // ImportProgress (and its dialog) destroyed here, before tempo detection
 
@@ -188,16 +202,16 @@ bool au::importexport::Au3Importer::import(const muse::io::path_t& filePath)
 
     m_tempoDetection->onFilesImported({ filePath }, importedWaveTracks, dstTrackIds, acidTags, projectWasEmpty);
 
-    return true;
+    return muse::make_ok();
 }
 
-bool au::importexport::Au3Importer::importLegacyAup(const muse::io::path_t& filePath)
+muse::Ret au::importexport::Au3Importer::importLegacyAup(const muse::io::path_t& filePath)
 {
     LegacyAupImporter legacyImporter;
     LegacyAupImporter::Result legacyProject = legacyImporter.resolve(filePath);
     if (!legacyProject.success) {
         LOGE() << "Failed to import legacy .aup project: " << filePath << ", error: " << legacyProject.error;
-        return false;
+        return muse::make_ret(muse::Ret::Code::UnknownError, legacyProject.error);
     }
 
     for (const std::string& warning : legacyProject.warnings) {
@@ -207,7 +221,7 @@ bool au::importexport::Au3Importer::importLegacyAup(const muse::io::path_t& file
     for (const LegacyAupImporter::Track& track : legacyProject.tracks) {
         const trackedit::TrackId trackId = tracksInteraction()->addWaveTrack(track.channels);
         if (trackId < 0) {
-            return false;
+            return muse::make_ret(muse::Ret::Code::UnknownError);
         }
 
         if (!track.title.empty()) {
@@ -215,8 +229,9 @@ bool au::importexport::Au3Importer::importLegacyAup(const muse::io::path_t& file
         }
 
         for (const LegacyAupImporter::Clip& clip : track.clips) {
-            if (!importIntoTrackInternal(clip.filePath, trackId, clip.startTime, false, false)) {
-                return false;
+            const muse::Ret ret = importIntoTrackInternal(clip.filePath, trackId, clip.startTime, false, false);
+            if (!ret) {
+                return ret;
             }
         }
     }
@@ -246,21 +261,21 @@ bool au::importexport::Au3Importer::importLegacyAup(const muse::io::path_t& file
     }
 
     applyImportedProjectTitleIfNeeded(filePath);
-    return true;
+    return muse::make_ok();
 }
 
 bool au::importexport::Au3Importer::importIntoTrack(const muse::io::path_t& filePath,
                                                     trackedit::TrackId dstTrackId,
                                                     muse::secs_t startTime)
 {
-    return importIntoTrackInternal(filePath, dstTrackId, startTime, true, true);
+    return importIntoTrackInternal(filePath, dstTrackId, startTime, true, true).success();
 }
 
-bool au::importexport::Au3Importer::importIntoTrackInternal(const muse::io::path_t& filePath,
-                                                            trackedit::TrackId dstTrackId,
-                                                            muse::secs_t startTime,
-                                                            bool applyProjectTitle,
-                                                            bool runTempoDetection)
+muse::Ret au::importexport::Au3Importer::importIntoTrackInternal(const muse::io::path_t& filePath,
+                                                                 trackedit::TrackId dstTrackId,
+                                                                 muse::secs_t startTime,
+                                                                 bool applyProjectTitle,
+                                                                 bool runTempoDetection)
 {
     const bool projectWasEmpty = isProjectEmpty();
 
@@ -293,8 +308,13 @@ bool au::importexport::Au3Importer::importIntoTrackInternal(const muse::io::path
             errorMessage
             );
 
-        if (!ok || tmpTracks.empty()) {
-            return false;
+        const muse::Ret ret = importResult(ok, errorMessage);
+        if (!ret) {
+            return ret;
+        }
+
+        if (tmpTracks.empty()) {
+            return muse::make_ret(muse::Ret::Code::UnknownError);
         }
     } // ImportProgress (and its dialog) destroyed here, before tempo detection
 
@@ -318,7 +338,7 @@ bool au::importexport::Au3Importer::importIntoTrackInternal(const muse::io::path
     muse::Ret pasteRet = tracksInteraction()->paste(importedData, 0.0, false /* moveClips */, false /* moveAllTracks */,
                                                     true /* isMultiSelectionCopy */, modifiedState);
     if (!pasteRet) {
-        return false;
+        return pasteRet;
     }
 
     // no more errors, commit
@@ -333,7 +353,7 @@ bool au::importexport::Au3Importer::importIntoTrackInternal(const muse::io::path
         m_tempoDetection->onFilesImported({ filePath }, importedWaveTracks, dstTrackIds, acidTags, projectWasEmpty);
     }
 
-    return true;
+    return muse::make_ok();
 }
 
 bool au::importexport::Au3Importer::importFromSystemClipboard(
