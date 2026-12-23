@@ -291,7 +291,7 @@ muse::Ret TrackNavigationController::navigateToNextPanel()
 
     MYLOG() << "no next item on the track, go to the next panel";
 
-    commandDispatcher()->dispatch(muse::ui::NEXT_PANEL_COMMAND);
+    commandDispatcher()->dispatch(muse::ui::NextPanelCommand {});
     return make_ok();
 }
 
@@ -305,7 +305,7 @@ muse::Ret TrackNavigationController::navigateToPrevPanel()
 
     MYLOG() << "no prev item on the track, go to the prev panel";
 
-    commandDispatcher()->dispatch(muse::ui::PREV_PANEL_COMMAND);
+    commandDispatcher()->dispatch(muse::ui::PrevPanelCommand {});
     return make_ok();
 }
 

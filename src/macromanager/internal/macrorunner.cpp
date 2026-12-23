@@ -308,7 +308,7 @@ async::Promise<Ret> MacroRunner::runItem(const MacroStep& item)
 bool MacroRunner::canRunWithoutProject(const MacroStep& item) const
 {
     const CommandStep* step = std::get_if<CommandStep>(&item);
-    return step && commandsState()->commandState(step->command).enabled;
+    return step && commandsState()->commandState(step->command).enabled();
 }
 
 async::Promise<Ret> MacroRunner::runCommand(const CommandStep& step)
