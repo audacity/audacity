@@ -68,7 +68,7 @@ public:
     const std::vector<trackedit::ClipKey>& recordingClipKeys() const override;
     std::vector<trackedit::TrackId> recordingTrackIds() const override;
 
-    muse::async::Notification recordingFinished() const override;
+    muse::async::Channel<bool> recordingFinished() const override;
 
 private:
     au3::Au3Project& projectRef() const;
@@ -101,7 +101,7 @@ private:
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 
     muse::ValCh<muse::secs_t> m_recordPosition;
-    muse::async::Notification m_recordingFinished;
+    muse::async::Channel<bool> m_recordingFinished;
 
     context::IPlaybackStatePtr playbackState() const;
 };

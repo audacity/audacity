@@ -55,10 +55,12 @@ void TimedRecordingScenario::init()
         }
     });
 
-    record()->recordingFinished().onNotify(this, [this]() {
+    record()->recordingFinished().onReceive(this, [this](bool succeeded) {
         if (m_completionActionsPending) {
             m_completionActionsPending = false;
-            scheduleCompletionActions();
+            if (succeeded) {
+                scheduleCompletionActions();
+            }
         }
     });
 
@@ -186,6 +188,7 @@ void TimedRecordingScenario::onTick()
     if (m_state == State::Waiting && tickedAt >= m_startTime) {
         startRecording();
     } else if (m_state == State::Recording && tickedAt >= m_endTime) {
+        m_endTime = tickedAt;
         stopRecording(Outcome::Completed);
     } else if (m_state == State::Quitting && tickedAt >= m_quitTime) {
         quitAudacity();
@@ -274,26 +277,13 @@ void TimedRecordingScenario::finish(Outcome outcome)
     }
 
     const bool wasRecording = m_state == State::Recording;
-    const auto recorded
-        = wasRecording ? std::chrono::duration_cast<std::chrono::seconds>(now() - m_startTime) : std::chrono::seconds::zero();
-
     m_ticker.stop();
     setState(State::Idle);
 
     interactive()->close(PROGRESS_DIALOG_URI);
 
-    switch (outcome) {
-    case Outcome::Completed:
-        toastService()->show(muse::trc("record", "Timed recording complete"),
-                             //: %1 is how long the timed recording lasted, e.g. "1h 30m"
-                             muse::mtrc("record", "Recorded for %1").arg(TimedRecordingFormatter::duration(recorded)).toStdString(),
-                             ui::IconCode::Code::TICK);
-        break;
-    case Outcome::Stopped:
+    if (outcome == Outcome::Stopped) {
         toastService()->show(muse::trc("record", "Timed recording stopped"), "", ui::IconCode::Code::TICK);
-        break;
-    case Outcome::Failed:
-        break;
     }
 
     if (!wasRecording || outcome != Outcome::Completed) {
@@ -310,6 +300,12 @@ void TimedRecordingScenario::finish(Outcome outcome)
 
 void TimedRecordingScenario::scheduleCompletionActions()
 {
+    const auto recorded = std::chrono::duration_cast<std::chrono::seconds>(m_endTime - m_startTime);
+    toastService()->show(muse::trc("record", "Timed recording complete"),
+                         //: %1 is how long the timed recording lasted, e.g. "1h 30m"
+                         muse::mtrc("record", "Recorded for %1").arg(TimedRecordingFormatter::duration(recorded)).toStdString(),
+                         ui::IconCode::Code::TICK);
+
     async::Async::call(this, [this, project = m_project, actions = m_completionActions]() {
         runCompletionActions(project.lock(), actions);
     });

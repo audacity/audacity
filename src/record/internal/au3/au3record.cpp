@@ -148,7 +148,7 @@ void Au3Record::init()
             return;
         }
         m_recordPosition.set(m_recordPosition.val);
-        m_recordingFinished.notify();
+        m_recordingFinished.send(!recordingFailed());
 
         commandDispatcher()->dispatch(playback::PLAYBACK_SEEK_COMMAND, {
             { playback::PLAYBACK_SEEK_TIME_PARAM, muse::Val(m_recordPosition.val) },
@@ -497,7 +497,7 @@ std::vector<au::trackedit::TrackId> Au3Record::recordingTrackIds() const
     return m_recordingTrackIds;
 }
 
-Notification Au3Record::recordingFinished() const
+muse::async::Channel<bool> Au3Record::recordingFinished() const
 {
     return m_recordingFinished;
 }

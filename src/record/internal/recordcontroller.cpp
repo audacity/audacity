@@ -37,7 +37,7 @@ void RecordController::init()
         }
     });
 
-    record()->recordingFinished().onNotify(this, [this]() {
+    record()->recordingFinished().onReceive(this, [this](bool) {
         if (isRecording()) {
             setCurrentRecordStatus(RecordStatus::Stopped);
         }
