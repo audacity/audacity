@@ -493,6 +493,31 @@ DockPage {
                 navigationSection: historyPanel.navigationSection
                 navigationOrderStart: historyPanel.contentNavigationPanelOrderStart
             }
+        },
+        DockPanel {
+            id: pianoRollPanel
+
+            objectName: root.pageModel.pianoRollPanelName()
+            title: qsTrc("appshell", "Piano roll")
+
+            navigationSection: root.navigationPanelSec(pianoRollPanel.location)
+
+            height: 400
+            minimumHeight: 240
+            maximumHeight: 900
+
+            floatable: false
+            closable: true
+
+            location: Location.Bottom
+
+            //! NOTE: hidden by default; opened from MIDI track Piano roll button, context menu or View menu
+            visible: false
+
+            PianoRollPanel {
+                navigationSection: pianoRollPanel.navigationSection
+                navigationOrderStart: pianoRollPanel.contentNavigationPanelOrderStart
+            }
         }
     ]
 

@@ -20,7 +20,7 @@ public:
     PianoRollView* pianoRoll() const { return m_pianoRoll; }
     void setPianoRoll(PianoRollView* view);
 
-    void load() override;
+    Q_INVOKABLE void load() override;
     Q_INVOKABLE void handleMenuItem(const QString& itemId) override;
 
 signals:

@@ -1,3 +1,6 @@
+/*
+ * Audacity: A Digital Audio Editor
+ */
 import QtQuick
 import QtQuick.Layouts
 
@@ -6,21 +9,38 @@ import Muse.UiComponents
 
 import Audacity.ProjectScene
 
-StyledDialogView {
+Item {
     id: root
 
-    property var trackId: -1
+    property alias navigationSection: navPanel.section
+    property alias navigationOrderStart: navPanel.order
 
-    title: qsTrc("projectscene", "Piano roll")
-
-    contentWidth: 1160
-    contentHeight: 680
-    modal: true
-    resizable: true
-    closeOnEscape: true
-
+    property int toolMode: 0
+    property bool snapEnabled: true
     property real viewStartTime: 0
     property real viewPixelsPerSecond: 100
+
+    NavigationPanel {
+        id: navPanel
+        name: "PianoRollPanel"
+        direction: NavigationPanel.Horizontal
+        enabled: root.enabled && root.visible
+    }
+
+    PianoRollPanelModel {
+        id: panelModel
+
+        onRevealTimeRequested: function (time) {
+            const span = rollView.width / Math.max(1.0, root.viewPixelsPerSecond)
+            if (time < rollView.startTime + span * 0.1 || time > rollView.startTime + span * 0.85) {
+                root.viewStartTime = Math.max(0.0, time - span * 0.2)
+            }
+        }
+
+        onFitNotesRequested: {
+            Qt.callLater(rollView.fitToNotes)
+        }
+    }
 
     QtObject {
         id: prv
@@ -44,54 +64,56 @@ StyledDialogView {
 
     function fitHorizontal(startT, endT) {
         const span = Math.max(0.1, endT - startT)
-        root.viewPixelsPerSecond = Math.max(1.0, Math.min(100000.0, rollView.width / span))
+        root.viewPixelsPerSecond = Math.max(5.0, Math.min(50000.0, rollView.width / span))
         root.viewStartTime = Math.max(0.0, startT)
-    }
-
-    onOpened: {
-        Qt.callLater(function () {
-            rollView.forceActiveFocus()
-        })
     }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 8
-        spacing: 6
+        anchors.margins: 6
+        spacing: 4
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 6
 
+            StyledTextLabel {
+                Layout.preferredWidth: 150
+                elide: Text.ElideRight
+                text: panelModel.trackTitle.length > 0 ? qsTrc("projectscene", "Track: %1").arg(panelModel.trackTitle) : qsTrc("projectscene", "No MIDI track")
+            }
+
             FlatButton {
                 text: qsTrc("projectscene", "Draw")
-                accentButton: rollView.toolMode === 0
-                Layout.preferredHeight: 28
-                onClicked: rollView.toolMode = 0
+                minWidth: 24
+                accentButton: root.toolMode === 0
+                Layout.preferredHeight: 26
+                onClicked: root.toolMode = 0
             }
 
             FlatButton {
                 text: qsTrc("projectscene", "Select")
-                accentButton: rollView.toolMode === 1
-                Layout.preferredHeight: 28
-                onClicked: rollView.toolMode = 1
+                minWidth: 24
+                accentButton: root.toolMode === 1
+                Layout.preferredHeight: 26
+                onClicked: root.toolMode = 1
             }
 
             FlatButton {
                 text: qsTrc("projectscene", "Snap")
-                accentButton: rollView.snapEnabled
-                Layout.preferredHeight: 28
-                onClicked: rollView.snapEnabled = !rollView.snapEnabled
+                minWidth: 24
+                accentButton: root.snapEnabled
+                Layout.preferredHeight: 26
+                onClicked: root.snapEnabled = !root.snapEnabled
             }
 
-            Text {
+            StyledTextLabel {
                 text: qsTrc("projectscene", "Grid:")
-                color: ui.theme.fontPrimaryColor
             }
 
             StyledDropdown {
-                Layout.preferredWidth: 86
-                Layout.preferredHeight: 28
+                Layout.preferredWidth: 84
+                Layout.preferredHeight: 26
                 model: prv.snapOptions
                 currentIndex: prv.snapIndex
 
@@ -102,101 +124,116 @@ StyledDialogView {
                 }
             }
 
-            Text {
-                text: Math.round(rollView.tempo) + " BPM"
+            StyledTextLabel {
                 color: ui.theme.fontSecondaryColor
+                text: Math.round(rollView.tempo) + " BPM"
             }
 
             Item { Layout.fillWidth: true }
 
             FlatButton {
                 text: qsTrc("projectscene", "Fit notes")
-                Layout.preferredHeight: 28
+                minWidth: 24
+                Layout.preferredHeight: 26
                 onClicked: rollView.fitToNotes()
             }
 
             FlatButton {
                 text: qsTrc("projectscene", "Import…")
-                Layout.preferredHeight: 28
+                minWidth: 24
+                Layout.preferredHeight: 26
                 onClicked: rollView.importMidi()
             }
 
             FlatButton {
                 text: qsTrc("projectscene", "Export…")
-                Layout.preferredHeight: 28
+                minWidth: 24
+                Layout.preferredHeight: 26
                 onClicked: rollView.exportMidi()
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 6
+            spacing: 5
 
             FlatButton {
                 text: qsTrc("projectscene", "Quantize")
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.quantizeSelectedNotes()
             }
 
             FlatButton {
                 text: "-1 st"
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.transposeSelectedNotes(-1)
             }
 
             FlatButton {
                 text: "+1 st"
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.transposeSelectedNotes(1)
             }
 
             FlatButton {
                 text: "-Oct"
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.transposeSelectedNotes(-12)
             }
 
             FlatButton {
                 text: "+Oct"
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.transposeSelectedNotes(12)
             }
 
-            Text {
+            StyledTextLabel {
                 text: qsTrc("projectscene", "Velocity:")
-                color: ui.theme.fontPrimaryColor
             }
 
             StyledSlider {
                 from: 1
                 to: 127
-                Layout.preferredWidth: 100
-                value: { rollView.selectedCount; return rollView.selectedVelocity() }
+                Layout.preferredWidth: 90
+                value: rollView.selectedCount > 0 ? rollView.selectedVelocity() : rollView.defaultVelocity
                 onMoved: rollView.setSelectedNotesVelocity(value)
             }
 
-            Text {
-                text: Math.round(rollView.selectedVelocity())
+            StyledTextLabel {
                 color: ui.theme.fontSecondaryColor
+                text: Math.round(rollView.selectedVelocity())
             }
 
             Item { Layout.fillWidth: true }
 
+            StyledTextLabel {
+                color: ui.theme.fontSecondaryColor
+                font.pixelSize: 10
+                text: qsTrc("projectscene", "Space: play · Ctrl+Z: undo")
+            }
+
             FlatButton {
                 text: qsTrc("projectscene", "Select all")
-                Layout.preferredHeight: 26
+                minWidth: 24
+                Layout.preferredHeight: 24
                 onClicked: rollView.selectAllNotes()
             }
 
             FlatButton {
                 text: qsTrc("projectscene", "Delete")
+                minWidth: 24
                 enabled: rollView.hasSelection
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 24
                 onClicked: rollView.deleteSelectedNotes()
             }
         }
@@ -232,9 +269,12 @@ StyledDialogView {
                 width: Math.max(0, parent.width - 64)
                 height: parent.height
 
-                trackId: Number(root.trackId)
+                trackId: panelModel.trackId
                 selectedNoteColor: ui.theme.accentColor
-                velocityLaneHeight: 72
+                velocityLaneHeight: 48
+
+                snapEnabled: root.snapEnabled
+                toolMode: root.toolMode
 
                 startTime: root.viewStartTime
                 pixelsPerSecond: root.viewPixelsPerSecond
@@ -267,12 +307,6 @@ StyledDialogView {
                     const p = rollView.mapToItem(pianoMenuLoader.parent, localX, localY)
                     pianoMenuLoader.show(Qt.point(p.x, p.y), pianoMenuModel.items)
                 }
-
-                Component.onCompleted: {
-                    init()
-                    root.applyGridSnap()
-                    fitToNotes()
-                }
             }
 
             Connections {
@@ -294,43 +328,20 @@ StyledDialogView {
                     pianoMenuModel.handleMenuItem(itemId)
                 }
             }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 6
-
-            FlatButton {
-                text: qsTrc("projectscene", "Pan -")
-                Layout.preferredHeight: 22
-                onClicked: root.viewStartTime = Math.max(0.0, root.viewStartTime - rollView.width / root.viewPixelsPerSecond * 0.5)
-            }
-
-            FlatButton {
-                text: qsTrc("projectscene", "Pan +")
-                Layout.preferredHeight: 22
-                onClicked: root.viewStartTime += rollView.width / root.viewPixelsPerSecond * 0.5
-            }
-
-            FlatButton {
-                text: qsTrc("projectscene", "Zoom -")
-                Layout.preferredHeight: 22
-                onClicked: root.viewPixelsPerSecond = Math.max(5.0, root.viewPixelsPerSecond / 1.25)
-            }
-
-            FlatButton {
-                text: qsTrc("projectscene", "Zoom +")
-                Layout.preferredHeight: 22
-                onClicked: root.viewPixelsPerSecond = Math.min(50000.0, root.viewPixelsPerSecond * 1.25)
-            }
 
             Text {
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                font.pixelSize: 10
+                anchors.centerIn: parent
+                visible: panelModel.trackId < 0
                 color: ui.theme.fontSecondaryColor
-                text: qsTrc("projectscene", "Velocity lane below: drag bars to edit · Arrows: transpose/nudge · Del: delete · Ctrl+C/V: copy/paste · Ctrl+Z: undo · Double-click note: delete")
+                text: qsTrc("projectscene", "Click a MIDI track to edit its notes, or create one with Tracks → New MIDI track")
             }
         }
+    }
+
+    Component.onCompleted: {
+        rollView.init()
+        panelModel.init()
+        root.applyGridSnap()
+        Qt.callLater(rollView.fitToNotes)
     }
 }

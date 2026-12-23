@@ -131,6 +131,22 @@ bool Au3TracksInteraction::changeTrackTitle(const TrackId trackId, const muse::S
     return true;
 }
 
+bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, int instrumentId)
+{
+    Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
+    if (!track) {
+        return false;
+    }
+
+    track->SetInstrument(instrumentId);
+
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (prj) {
+        prj->notifyAboutTrackChanged(DomConverter::track(track));
+    }
+    return true;
+}
+
 bool Au3TracksInteraction::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
 {
     for (const TrackId& trackId : tracksIds) {

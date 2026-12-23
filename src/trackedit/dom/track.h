@@ -69,6 +69,7 @@ struct Track {
     bool solo = false;
     bool mute = false;
     pan_t pan = 0.0f;
+    int instrumentId = 0; //!< software instrument preset for MIDI tracks
 };
 
 using TrackList = std::vector<Track>;

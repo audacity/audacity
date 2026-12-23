@@ -8,6 +8,9 @@
 #include "../projectscenecommands.h"
 
 #include "framework/global/types/uri.h"
+#include "framework/dockwindow/dockcommands.h"
+
+#include "../view/midi/pianorollpanelmodel.h"
 
 using namespace muse;
 using namespace au::projectscene;
@@ -95,6 +98,7 @@ void ProjectSceneActionsController::init()
     cd->onRequest(this, PROJECTSCENE_CLIP_EDIT_FADES_COMMAND, [this]() { return openClipFadesEdit(); });
     cd->onRequest(this, PROJECTSCENE_OPEN_LABEL_EDITOR_COMMAND, [this]() { return openLabelEditor(); });
     cd->onRequest(this, PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND, [this](const Params& params) { return openMidiPianoRoll(params); });
+    cd->onRequest(this, PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND, [this]() { return toggleMidiPianoRoll(); });
 }
 
 void ProjectSceneActionsController::setTimelineViewController(ITimelineViewController* controller)
@@ -315,19 +319,36 @@ muse::Ret ProjectSceneActionsController::openMidiPianoRoll(const Params& params)
         }
     }
 
-    if (trackId == trackedit::INVALID_TRACK) {
-        return make_ok();
+    const PianoRollOpenRequest req { trackId == trackedit::INVALID_TRACK ? -1 : trackId, -1.0, true };
+    lastPianoRollOpenRequest() = req;
+    pianoRollOpenRequests().send(req);
+
+    commandDispatcher()->dispatch(muse::dock::DOCK_SET_OPEN_COMMAND, {
+        { "dock_name", Val(PROJECTSCENE_PIANO_ROLL_DOCK_NAME) },
+        { "open", Val(true) }
+    });
+    return make_ok();
+}
+
+muse::Ret ProjectSceneActionsController::toggleMidiPianoRoll()
+{
+    // Keep the pending target track fresh so reopening from View menu follows the focused track.
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    if (prj) {
+        PianoRollOpenRequest req = lastPianoRollOpenRequest();
+        const trackedit::TrackId focused = trackNavigationController()->focusedTrack();
+        if (focused != trackedit::INVALID_TRACK) {
+            const auto t = prj->track(focused);
+            if (t.has_value() && t->type == trackedit::TrackType::Midi) {
+                req.trackId = focused;
+            }
+        }
+        lastPianoRollOpenRequest() = req;
     }
 
-    const muse::Uri editorUri("audacity://projectscene/openmidipianoroll");
-    if (interactive()->isOpened(editorUri).val) {
-        // Do not stack multiple modal piano roll dialogs on the same window.
-        return make_ok();
-    }
-
-    muse::UriQuery query(editorUri);
-    query.addParam("trackId", Val(static_cast<int64_t>(trackId)));
-    interactive()->open(query);
+    commandDispatcher()->dispatch(muse::dock::DOCK_TOGGLE_COMMAND, {
+        { "dock_name", Val(PROJECTSCENE_PIANO_ROLL_DOCK_NAME) }
+    });
     return make_ok();
 }
 

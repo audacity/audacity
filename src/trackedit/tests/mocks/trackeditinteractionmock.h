@@ -21,6 +21,7 @@ public:
     MOCK_METHOD(bool, silenceTracksData, (const std::vector<trackedit::TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceClips, (const ClipKeyList&), (override));
     MOCK_METHOD(bool, changeTrackTitle, (const trackedit::TrackId, const muse::String&), (override));
+    MOCK_METHOD(bool, setTrackInstrument, (const TrackId, int), (override));
 
     MOCK_METHOD(bool, changeClipTitle, (const ClipKey&, const muse::String&), (override));
     MOCK_METHOD(bool, changeClipPitch, (const ClipKey&, int), (override));

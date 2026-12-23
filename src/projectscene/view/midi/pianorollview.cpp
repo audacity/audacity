@@ -19,7 +19,6 @@
 #include "framework/global/types/uri.h"
 #include "framework/global/types/val.h"
 #include "project/projectcommands.h"
-#include "projectscenecommands.h"
 
 #include "pianokeyboardview.h"
 
@@ -99,6 +98,7 @@ void PianoRollView::setTrackId(qint64 trackId)
     }
     m_trackId = trackId;
     m_selectedIds.clear();
+    m_initialPitchFitDone = false;
     emit trackIdChanged();
     notifyDataAndSelectionChanged();
     if (m_initialized) {
@@ -593,17 +593,6 @@ void PianoRollView::zoomPitch(qreal factor)
 void PianoRollView::scrollPitch(int semitones)
 {
     setBottomPitch(m_bottomPitch + semitones);
-}
-
-void PianoRollView::openEditor()
-{
-    if (!commandDispatcher() || m_trackId < 0) {
-        return;
-    }
-    muse::rcommand::Params params {
-        { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM, muse::Val(static_cast<int64_t>(m_trackId)) }
-    };
-    commandDispatcher()->dispatch(PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND, params);
 }
 
 void PianoRollView::importMidi()

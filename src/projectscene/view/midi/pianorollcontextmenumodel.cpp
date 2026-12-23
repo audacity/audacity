@@ -47,8 +47,6 @@ void PianoRollContextMenuModel::load()
     };
 
     MenuItemList items {
-        makeActionItem("piano-open-editor", muse::TranslatableString("pianoroll", "Open piano roll editor…")),
-        makeSeparator(),
         makeActionItem("note-paste", muse::TranslatableString("pianoroll", "Paste notes")),
         makeActionItem("note-quantize", muse::TranslatableString("pianoroll", "Quantize selected notes"), hasSel),
         makeMenu(muse::TranslatableString("pianoroll", "Transpose"), transposeItems, "piano-transpose", hasSel),
@@ -73,9 +71,7 @@ void PianoRollContextMenuModel::handleMenuItem(const QString& itemId)
     }
 
     const QByteArray id = itemId.toUtf8();
-    if (id == "piano-open-editor") {
-        m_pianoRoll->openEditor();
-    } else if (id == "note-paste") {
+    if (id == "note-paste") {
         m_pianoRoll->pasteClipboard();
     } else if (id == "note-quantize") {
         m_pianoRoll->quantizeSelectedNotes();

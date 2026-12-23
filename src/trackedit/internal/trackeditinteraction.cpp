@@ -46,6 +46,11 @@ bool TrackeditInteraction::changeTrackTitle(const trackedit::TrackId trackId, co
     return m_interaction->changeTrackTitle(trackId, title);
 }
 
+bool TrackeditInteraction::setTrackInstrument(const trackedit::TrackId trackId, int instrumentId)
+{
+    return m_interaction->setTrackInstrument(trackId, instrumentId);
+}
+
 bool TrackeditInteraction::changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle)
 {
     return m_interaction->changeClipTitle(clipKey, newTitle);

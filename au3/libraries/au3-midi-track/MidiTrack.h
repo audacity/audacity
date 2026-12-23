@@ -31,7 +31,13 @@ public:
     static constexpr double MIN_NOTE_DURATION = 0.01;
     static constexpr double DEFAULT_RATE = 44100.0;
 
+    static constexpr int NUM_INSTRUMENTS = 12;
+
     static wxString GetDefaultName();
+
+    static int ClampInstrument(int instrument);
+    static int GmProgramForInstrument(int instrument);
+    static int InstrumentForGmProgram(int gmProgram);
 
     //! Construct and attach registered track attachments (for XML project loading)
     static MidiTrack* New(AudacityProject& project);
@@ -78,10 +84,14 @@ public:
     bool ImportMIDI(const wxString& fileName);
     bool ExportMIDI(const wxString& fileName, double tempoBpm) const;
 
-    // Volume and pan
+    // Volume, pan and software instrument
     void SetVolume(float volume);
     void SetPan(float pan);
     float GetPan() const { return m_pan; }
+
+    //! Built-in software instrument preset index (0..NUM_INSTRUMENTS-1)
+    int GetInstrument() const { return m_instrument.load(std::memory_order_relaxed); }
+    void SetInstrument(int instrument);
 
     // PlayableSequence / WideSampleSequence
     const ChannelGroup* FindChannelGroup() const override { return this; }
@@ -131,6 +141,7 @@ private:
     float m_volume{ 1.0f };
     float m_pan{ 0.0f };
     double m_rate{ DEFAULT_RATE };
+    std::atomic<int> m_instrument{ 0 };
 
     //! Immutable note snapshot read by the audio thread without locking.
     //! Updated on the main thread after every modification.

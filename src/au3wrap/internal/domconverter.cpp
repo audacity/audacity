@@ -179,6 +179,9 @@ au::trackedit::Track DomConverter::track(const Au3Track* track)
     au4t.solo = trackSolo(track);
     au4t.mute = trackMute(track);
     au4t.pan = trackPan(track);
+    if (const auto* midiTrack = dynamic_cast<const MidiTrack*>(track)) {
+        au4t.instrumentId = midiTrack->GetInstrument();
+    }
     return au4t;
 }
 

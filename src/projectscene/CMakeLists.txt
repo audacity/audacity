@@ -202,6 +202,12 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianokeyboardview.h
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackpreview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackpreview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollpanelmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollpanelmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/instrumentmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/instrumentmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.h
 

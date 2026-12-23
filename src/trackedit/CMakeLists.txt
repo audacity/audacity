@@ -37,6 +37,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/dom/clip.h
     ${CMAKE_CURRENT_LIST_DIR}/dom/label.h
     ${CMAKE_CURRENT_LIST_DIR}/dom/note.h
+    ${CMAKE_CURRENT_LIST_DIR}/dom/instrument.h
     ${CMAKE_CURRENT_LIST_DIR}/dom/wave.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dom/wave.h
 

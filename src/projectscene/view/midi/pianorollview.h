@@ -118,7 +118,6 @@ public:
     Q_INVOKABLE void fitToNotes();
     Q_INVOKABLE void zoomPitch(qreal factor);
     Q_INVOKABLE void scrollPitch(int semitones);
-    Q_INVOKABLE void openEditor();
     Q_INVOKABLE void importMidi();
     Q_INVOKABLE void exportMidi();
     Q_INVOKABLE void pasteClipboard();

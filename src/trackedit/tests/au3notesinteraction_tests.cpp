@@ -272,6 +272,26 @@ TEST_F(Au3NotesInteractionTests, TrackAndNoteEditsUndoRedoEndToEnd)
     realPrj.reset();
 }
 
+TEST_F(Au3NotesInteractionTests, SetTrackInstrumentClampsNotifiesAndRejectsNonMidi)
+{
+    MidiTrack* track = createMidiTrack();
+    ASSERT_NE(track, nullptr);
+
+    EXPECT_CALL(*m_trackEditProject, notifyAboutTrackChanged(_)).Times(2);
+
+    auto ctx = std::make_shared<muse::modularity::Context>(3003);
+    muse::modularity::ioc(ctx)->registerExport<context::IGlobalContext>("utests", m_globalContext);
+    Au3TracksInteraction scopedTracks(ctx);
+
+    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), 5));
+    EXPECT_EQ(track->GetInstrument(), 5);
+
+    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), 999));
+    EXPECT_EQ(track->GetInstrument(), MidiTrack::NUM_INSTRUMENTS - 1);
+
+    EXPECT_FALSE(scopedTracks.setTrackInstrument(999999, 2));
+}
+
 TEST_F(Au3NotesInteractionTests, ImportAndExportMidiFileThroughTracksInteraction)
 {
     QTemporaryDir dir;

@@ -91,6 +91,15 @@ bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId tra
     return false;
 }
 
+bool TrackeditOperationController::setTrackInstrument(const trackedit::TrackId trackId, int instrumentId)
+{
+    if (tracksInteraction()->setTrackInstrument(trackId, instrumentId)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Instrument"), muse::trc("trackedit", "Changed instrument"));
+        return true;
+    }
+    return false;
+}
+
 bool TrackeditOperationController::changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle)
 {
     if (clipsInteraction()->changeClipTitle(clipKey, newTitle)) {

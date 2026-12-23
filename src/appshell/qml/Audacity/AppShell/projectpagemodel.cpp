@@ -8,6 +8,7 @@
 #include "framework/dockwindow/dockcommands.h"
 
 #include "playback/playbackcommands.h"
+#include "projectscene/projectscenecommands.h"
 #include "projectscene/view/toolbars/playbacktoolbarconfig.h"
 
 using namespace au::appshell;
@@ -100,6 +101,11 @@ QString ProjectPageModel::playbackMeterPanelName() const
 QString ProjectPageModel::macroManagerPanelName() const
 {
     return MACRO_MANAGER_PANEL_NAME;
+}
+
+QString ProjectPageModel::pianoRollPanelName() const
+{
+    return QString::fromStdString(projectscene::PROJECTSCENE_PIANO_ROLL_DOCK_NAME);
 }
 
 QString ProjectPageModel::statusBarName() const

@@ -327,6 +327,99 @@ TEST_F(MidiTrackTests, ImportMidiTempoDefaultsAndExplicitTempoAreHonored)
     EXPECT_FALSE(corruptTrack->ImportMIDI(wxString::FromUTF8(corruptPath.c_str())));
 }
 
+TEST_F(MidiTrackTests, InstrumentsClampClonePersistAndRoundTripGmProgram)
+{
+    EXPECT_EQ(MidiTrack::NUM_INSTRUMENTS, 12);
+
+    auto track = std::make_shared<MidiTrack>();
+    EXPECT_EQ(track->GetInstrument(), 0); // Grand Piano default
+
+    track->SetInstrument(99);
+    EXPECT_EQ(track->GetInstrument(), MidiTrack::NUM_INSTRUMENTS - 1);
+    track->SetInstrument(-5);
+    EXPECT_EQ(track->GetInstrument(), 0);
+
+    track->SetInstrument(4); // Strings
+    track->AddNote(makeMidiNote(60, 0.0, 0.5, 100));
+
+    auto dup = std::dynamic_pointer_cast<MidiTrack>(track->Duplicate());
+    ASSERT_NE(dup, nullptr);
+    EXPECT_EQ(dup->GetInstrument(), 4);
+
+    // MIDI file export/import round-trips instrument via GM program change
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const std::string midiPath = (dir.path() + "/instrument_roundtrip.mid").toStdString();
+    ASSERT_TRUE(track->ExportMIDI(wxString::FromUTF8(midiPath.c_str()), 120.0));
+
+    auto imported = std::make_shared<MidiTrack>();
+    ASSERT_TRUE(imported->ImportMIDI(wxString::FromUTF8(midiPath.c_str())));
+    EXPECT_EQ(imported->GetInstrument(), 4);
+    ASSERT_EQ(imported->GetNotes().size(), 1u);
+
+    // GM family mapping picks a sensible instrument for arbitrary GM programs
+    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(48), 4);
+    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(25), 9); // Guitar family
+    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(33), 8); // Bass exact
+}
+
+TEST_F(MidiTrackTests, SoftwareInstrumentsProduceDistinctBoundedAudio)
+{
+    auto render = [](int instrument) {
+        auto track = std::make_shared<MidiTrack>();
+        track->SetInstrument(instrument);
+        track->AddNote(makeMidiNote(60, 0.0, 0.4, 100));
+        std::vector<float> buf(22050, 0.0f);
+        const samplePtr ptrs[1] = { reinterpret_cast<samplePtr>(buf.data()) };
+        sampleCount within(0);
+        track->DoGet(0, 1, ptrs, floatSample, sampleCount(0), 22050, false, FillFormat::fillZero, true, &within);
+        return buf;
+    };
+
+    const auto piano = render(0);
+    const auto strings = render(4);
+    const auto organ = render(3);
+
+    double maxDiffPianoStrings = 0.0;
+    double maxAbs = 0.0;
+    for (size_t i = 0; i < piano.size(); ++i) {
+        maxDiffPianoStrings = std::max(maxDiffPianoStrings, std::abs(static_cast<double>(piano[i] - strings[i])));
+        maxAbs = std::max(maxAbs, std::abs(static_cast<double>(organ[i])));
+        EXPECT_LE(std::abs(piano[i]), 0.95f);
+        EXPECT_LE(std::abs(strings[i]), 0.95f);
+    }
+    EXPECT_GT(maxDiffPianoStrings, 0.02);
+    EXPECT_GT(maxAbs, 0.01);
+}
+
+TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesInstrument)
+{
+    testtools::removeProjectIfExists(m_savedPath);
+    auto& tracks = Au3TrackList::Get(projectRef());
+    MidiTrack* track = ::MidiTrack::Create(tracks, wxT("Brass Section"));
+    track->SetInstrument(7);
+    track->AddNote(makeMidiNote(64, 0.5, 0.5, 105));
+
+    ASSERT_TRUE(m_au3ProjectAccessor->save(muse::io::path_t(m_savedPath)));
+
+    auto loadedAccessor = std::make_shared<au::au3::Au3ProjectAccessor>(muse::modularity::globalCtx());
+    ASSERT_TRUE(loadedAccessor->load(muse::io::path_t(m_savedPath), false).success());
+    auto& loadedPrj = *reinterpret_cast<Au3Project*>(loadedAccessor->au3ProjectPtr());
+
+    const MidiTrack* loadedMidi = nullptr;
+    for (auto* t : Au3TrackList::Get(loadedPrj)) {
+        if (auto* mt = dynamic_cast<MidiTrack*>(t)) {
+            loadedMidi = mt;
+            break;
+        }
+    }
+    ASSERT_NE(loadedMidi, nullptr);
+    EXPECT_EQ(loadedMidi->GetInstrument(), 7);
+
+    loadedAccessor->close();
+    testtools::removeProjectIfExists(m_savedPath);
+}
+
 TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesMidiTracksAndNotes)
 {
     testtools::removeProjectIfExists(m_savedPath);

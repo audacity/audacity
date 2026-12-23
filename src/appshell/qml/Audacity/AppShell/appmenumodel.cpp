@@ -345,6 +345,7 @@ MenuItem* AppMenuModel::makeViewMenu()
 
     viewItems << makeSeparator()
               << makeMenuItem(projectscene::PROJECTSCENE_OPEN_LABEL_EDITOR_COMMAND)
+              << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND)
               << makeMenuItem(PROJECT_OPEN_METADATA_DIALOG_COMMAND)
               << makeMenuItem(APP_TOGGLE_HISTORY_PANEL_COMMAND)
               << makeSeparator()
