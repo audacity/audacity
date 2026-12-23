@@ -36,10 +36,12 @@ private:
     std::shared_ptr<muse::CmdOptions> makeContextOptions(const muse::StringList& args) const override;
     QString mainWindowQmlPath(const QString& platform) const override;
     void showContextSplash(const muse::modularity::ContextPtr& ctxId) override;
+    void closeSplash() override;
     void doSetup(const std::shared_ptr<muse::CmdOptions>& options) override;
     void doStartupScenario(const muse::modularity::ContextPtr& ctxId) override;
     void applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& options) override;
 
+    void showMainWindow(const muse::modularity::ContextPtr& ctxId);
     void onSecondInstanceArgs(const QStringList& args);
 
     appshell::SplashScreen* m_splashScreen = nullptr;

@@ -4,6 +4,9 @@
 #include "guiapp.h"
 
 #include <QCoreApplication>
+#include <QQuickWindow>
+#include <QTimer>
+#include <cstdlib>
 #include <optional>
 
 #include "framework/global/async/async.h"
@@ -70,6 +73,15 @@ void GuiApp::showContextSplash(const muse::modularity::ContextPtr& ctxId)
     m_splashScreen->show();
 }
 
+void GuiApp::closeSplash()
+{
+    if (m_splashScreen) {
+        m_splashScreen->close();
+        m_splashScreen->deleteLater();
+        m_splashScreen = nullptr;
+    }
+}
+
 void GuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxId)
 {
     const std::shared_ptr<AudacityCmdOptions> options
@@ -106,17 +118,60 @@ void GuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxId)
     startupScenario->runOnSplashScreen();
 
     QMetaObject::invokeMethod(qApp, [this, ctxId, startupScenario, options]() {
-        if (m_splashScreen) {
-            m_splashScreen->close();
-            delete m_splashScreen;
-            m_splashScreen = nullptr;
-        }
-        startupScenario->runAfterSplashScreen();
+        // The startup dialogs need a visible parent.
+        startupScenario->startupPageOpened().onNotify(this, [this, ctxId]() {
+            showMainWindow(ctxId);
+        });
+
+        auto startup = startupScenario->runAfterSplashScreen();
+        startup.onReject(this, [this, ctxId](int code, const std::string& message) {
+            LOGE() << "Failed to open the startup page (" << code << ") " << message;
+            if (m_splashScreen && m_splashScreen->iocContext() == ctxId) {
+                closeSplash();
+            }
+            QMetaObject::invokeMethod(qApp, [this, ctxId]() {
+                if (!m_windows.contains(ctxId->id)) {
+                    return;
+                }
+                if (contextCount() == 1) {
+                    QCoreApplication::exit(EXIT_FAILURE);
+                } else {
+                    multiwindowsProvider()->quitWindow(ctxId);
+                }
+            }, Qt::QueuedConnection);
+        });
 
 #ifdef MUSE_MODULE_TESTFLOW
         TestflowRunner::runIfRequested(ctxId, options->testflow);
 #endif
     }, Qt::QueuedConnection);
+}
+
+void GuiApp::showMainWindow(const muse::modularity::ContextPtr& ctxId)
+{
+    const bool hasSplash = m_splashScreen && m_splashScreen->iocContext() == ctxId;
+    auto it = m_windows.find(ctxId->id);
+    QQuickWindow* window = it != m_windows.end() ? it->second : nullptr;
+    if (!window) {
+        if (hasSplash) {
+            closeSplash();
+        }
+        return;
+    }
+
+    if (hasSplash) {
+        QObject::connect(window, &QQuickWindow::frameSwapped, m_splashScreen, [this]() {
+            closeSplash();
+        }, Qt::ConnectionType(Qt::QueuedConnection | Qt::SingleShotConnection));
+
+        static constexpr int SPLASH_CLOSE_TIMEOUT_MS = 10000;
+        QTimer::singleShot(SPLASH_CLOSE_TIMEOUT_MS, m_splashScreen, [this]() {
+            LOGW() << "The main window did not render its first frame in time";
+            closeSplash();
+        });
+    }
+
+    window->setVisible(true);
 }
 
 void GuiApp::applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& opt)

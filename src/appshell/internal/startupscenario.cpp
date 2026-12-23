@@ -142,12 +142,14 @@ muse::async::Promise<muse::Ret> StartupScenario::runOnSplashScreen()
     });
 }
 
-void StartupScenario::runAfterSplashScreen()
+muse::async::Promise<muse::Ret> StartupScenario::runAfterSplashScreen()
 {
     TRACEFUNC;
 
     if (m_startupCompleted) {
-        return;
+        return async::make_promise<Ret>([](auto resolve, auto) {
+            return resolve(make_ok());
+        });
     }
 
     m_startupCompleted = true;
@@ -162,12 +164,17 @@ void StartupScenario::runAfterSplashScreen()
 
     const muse::Uri startupUri = startupPageUri(modeType);
 
-    auto promise = interactive()->open(startupUri);
-    promise.onResolve(this, [this, modeType](const muse::Val&) {
+    return interactive()->open(startupUri).then<Ret>(this, [this, modeType](const Val&, auto resolve) {
+        m_startupPageOpened.notify();
         effectsProviderInitializer()->callAfterSplashScreen();
-
         onStartupPageOpened(modeType);
+        return resolve(make_ok());
     });
+}
+
+muse::async::Notification StartupScenario::startupPageOpened() const
+{
+    return m_startupPageOpened;
 }
 
 bool StartupScenario::startupCompleted() const
