@@ -4,6 +4,8 @@
 #include "framework/global/log.h"
 #include "framework/global/io/fileinfo.h"
 #include "framework/global/io/ioretcodes.h"
+#include "framework/global/io/path.h"
+#include "framework/global/stringutils.h"
 
 #include "project/projecterrors.h"
 
@@ -122,13 +124,19 @@ Ret Audacity4Project::import(const muse::io::path_t& path, const bool forceMode)
 
 Ret Audacity4Project::import(const std::vector<muse::io::path_t>& paths, bool forceMode)
 {
-    muse::Ret ret = muse::make_ret(Ret::Code::Ok);
+    std::vector<muse::io::path_t> failedPaths;
+    std::string failureText;
+    bool cancelled = false;
     bool anyImported = false;
     for (const auto& path: paths) {
-        if (doImport(path, forceMode)) {
+        const Ret ret = doImport(path, forceMode);
+        if (ret) {
             anyImported = true;
+        } else if (ret.code() == static_cast<int>(Ret::Code::Cancel)) {
+            cancelled = true;
         } else {
-            ret = muse::make_ret(Ret::Code::InternalError);
+            failedPaths.push_back(path);
+            failureText = ret.text().empty() ? path.toStdString() : ret.text();
         }
     }
 
@@ -136,7 +144,19 @@ Ret Audacity4Project::import(const std::vector<muse::io::path_t>& paths, bool fo
         projectHistory()->pushHistoryState(muse::trc("project", "Imported multiple files"), muse::trc("project", "Import"));
     }
 
-    return ret;
+    if (failedPaths.size() > 1) {
+        std::vector<std::string> names;
+        for (const auto& path : failedPaths) {
+            names.push_back(io::filename(path).toStdString());
+        }
+        failureText = muse::strings::join(names, "\n");
+    }
+
+    if (!failedPaths.empty()) {
+        return muse::make_ret(Ret::Code::InternalError, failureText);
+    }
+
+    return cancelled ? muse::make_ret(Ret::Code::Cancel) : muse::make_ret(Ret::Code::Ok);
 }
 
 muse::Ret Audacity4Project::doLoad(const io::path_t& path, const bool forceMode, const std::string& format)
@@ -203,10 +223,10 @@ Ret Audacity4Project::doImport(const muse::io::path_t& path, const bool forceMod
         return muse::make_ret(muse::Ret::Code::InternalError);
     }
 
-    const bool ok = importer()->import(path);
+    const Ret ret = importer()->import(path);
     m_trackeditProject->reload();
 
-    return ok ? muse::make_ret(Ret::Code::Ok) : muse::make_ret(Ret::Code::InternalError);
+    return ret;
 }
 
 Ret Audacity4Project::doImportIntoTrack(const muse::io::path_t& path, trackedit::TrackId dstTrackId, muse::secs_t startTime)
