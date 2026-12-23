@@ -17,7 +17,7 @@ using namespace muse;
 
 namespace {
 const UriQuery SETUP_DIALOG_URI("audacity://record/timedrecording");
-const UriQuery PROGRESS_DIALOG_URI("audacity://record/timedrecording/progress");
+const UriQuery PROGRESS_DIALOG_URI("audacity://record/timedrecording/progress?floating=true");
 
 constexpr int TICK_INTERVAL_MS = 100;
 constexpr std::chrono::seconds QUIT_COUNTDOWN(60);
