@@ -174,6 +174,7 @@ void PreferencesModel::resetFactorySettings()
     static constexpr bool KEEP_DEFAULT_SETTINGS = true;
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
     QCoreApplication::processEvents();
+    commandShortcutsRegister()->resetShortcuts();
     configuration()->revertToFactorySettings(KEEP_DEFAULT_SETTINGS);
     const auto result = audioDriverController()->reload(m_context);
     if (!result.succeeded() && interactive()) {

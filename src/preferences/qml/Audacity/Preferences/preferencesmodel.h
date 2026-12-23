@@ -30,6 +30,7 @@
 #include "modularity/ioc.h"
 #include "ui/view/iconcodes.h"
 #include "framework/interactive/iinteractive.h"
+#include "shortcuts_v2/icommandshortcutsregister.h"
 #include "preferencepageitem.h"
 
 namespace au::appshell {
@@ -42,6 +43,7 @@ class PreferencesModel : public QAbstractListModel, public muse::Contextable
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
     muse::ContextInject<muse::IInteractive> interactive { this };
+    muse::GlobalInject<muse::shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
 
     Q_PROPERTY(QString currentPageId READ currentPageId WRITE setCurrentPageId NOTIFY currentPageIdChanged)
 
