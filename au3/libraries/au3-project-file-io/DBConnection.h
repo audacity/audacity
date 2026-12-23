@@ -53,6 +53,7 @@ public:
     int Open(const FilePath fileName);
     bool Close();
     bool RetryFailedCheckpoint();
+    bool CheckpointFailed() const { return mCheckpointFailed; }
 
     //! throw and show appropriate message box
     [[noreturn]] void ThrowException(

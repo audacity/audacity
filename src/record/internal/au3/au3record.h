@@ -82,6 +82,8 @@ private:
     muse::RetVal<WritableSampleTrackArray> chooseRecordingTracks(au3::Au3Project& project) const;
     muse::Ret stopTransportAndMonitoring();
     void cancelRecording();
+    bool recordingFailed() const;
+    bool autoSaveRecording();
     void commitRecording();
     bool labelDropouts();
     void showDropoutsWarning();
@@ -94,6 +96,7 @@ private:
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 
     IAudioInputPtr m_audioInput;
+    bool m_recordingWriteFailed = false;
     std::vector<trackedit::ClipKey> m_recordingClipKeys;
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 
