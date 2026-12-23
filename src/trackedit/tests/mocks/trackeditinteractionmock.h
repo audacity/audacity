@@ -76,6 +76,12 @@ public:
     MOCK_METHOD(bool, newMonoTrack, (), (override));
     MOCK_METHOD(bool, newStereoTrack, (), (override));
     MOCK_METHOD(muse::RetVal<TrackId>, newLabelTrack, (const muse::String&), (override));
+    MOCK_METHOD(muse::RetVal<TrackId>, newMidiTrack, (const muse::String&), (override));
+    MOCK_METHOD(muse::RetVal<TrackId>, importMidiTrack, (const std::string&), (override));
+    MOCK_METHOD(muse::Ret, exportMidiTrack, (TrackId, const std::string&), (override));
+    MOCK_METHOD(muse::RetVal<NoteKeyList>, addNotes, (TrackId, const Notes&), (override));
+    MOCK_METHOD(bool, setNotes, (const Notes&, bool), (override));
+    MOCK_METHOD(bool, removeNotes, (const NoteKeyList&), (override));
 
     MOCK_METHOD(bool, deleteTracks, (const TrackIdList&), (override));
     MOCK_METHOD(bool, duplicateTracks, (const TrackIdList&), (override));

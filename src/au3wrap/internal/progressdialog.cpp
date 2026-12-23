@@ -42,7 +42,16 @@ void ProgressDialog::start()
     if (m_progress.isStarted()) {
         return;
     }
-    interactive()->showProgress(m_progressTitle, m_progress);
+
+    // In headless/unit-test runs (or before any window context exists), there may be
+    // no valid context or IInteractive service to mount a progress dialog on. Keep
+    // driving m_progress so Poll() still reports progress and cancellation normally.
+    const auto& ctx = iocContext();
+    if (ctx && ctx->id > 0) {
+        if (const auto& i = interactive(); i) {
+            i->showProgress(m_progressTitle, m_progress);
+        }
+    }
 
     if (!m_canceledHooked) {
         m_progress.canceled().onNotify(this, [this]() {

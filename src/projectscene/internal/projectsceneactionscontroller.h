@@ -18,6 +18,7 @@
 #include "../itimelineviewcontroller.h"
 #include "../iprojectsceneconfiguration.h"
 #include "../iprojectsceneuistate.h"
+#include "trackedit/internal/itracknavigationcontroller.h"
 
 namespace au::projectscene {
 class ProjectSceneActionsController : public IProjectSceneActionsController, public muse::rcommand::Commandable,
@@ -30,6 +31,7 @@ class ProjectSceneActionsController : public IProjectSceneActionsController, pub
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<muse::ui::INavigationController> navigationController { this };
+    muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController { this };
 
 public:
     ProjectSceneActionsController(const muse::modularity::ContextPtr& ctx)
@@ -73,6 +75,7 @@ private:
 
     muse::Ret openClipFadesEdit();
     muse::Ret openLabelEditor();
+    muse::Ret openMidiPianoRoll(const muse::rcommand::Params& params);
 
     muse::Ret toggleEffectsPanel();
     muse::Ret requestAudioSetupContextMenu();

@@ -17,6 +17,7 @@ void TracksPanelContextMenuModel::load()
         makeMenuItem(trackedit::TRACKEDIT_NEW_MONO_TRACK_COMMAND, muse::TranslatableString("trackspanelcontextmenu", "Mono")),
         makeMenuItem(trackedit::TRACKEDIT_NEW_STEREO_TRACK_COMMAND, muse::TranslatableString("trackspanelcontextmenu", "Stereo")),
         makeMenuItem(trackedit::TRACKEDIT_NEW_LABEL_TRACK_COMMAND, muse::TranslatableString("trackspanelcontextmenu", "Label")),
+        makeMenuItem(trackedit::TRACKEDIT_NEW_MIDI_TRACK_COMMAND, muse::TranslatableString("trackspanelcontextmenu", "MIDI")),
     };
 
     setItems({

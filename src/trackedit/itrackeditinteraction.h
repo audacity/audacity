@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dom/track.h"
+#include "dom/note.h"
 
 #include "global/modularity/imoduleinterface.h"
 #include "global/types/string.h"
@@ -94,6 +95,14 @@ public:
     virtual bool newMonoTrack() = 0;
     virtual bool newStereoTrack() = 0;
     virtual muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) = 0;
+    virtual muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) = 0;
+
+    virtual muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) = 0;
+    virtual muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) = 0;
+
+    virtual muse::RetVal<NoteKeyList> addNotes(TrackId trackId, const Notes& notes) = 0;
+    virtual bool setNotes(const Notes& notes, bool consolidate = false) = 0;
+    virtual bool removeNotes(const NoteKeyList& noteKeys) = 0;
 
     virtual bool deleteTracks(const TrackIdList& trackIds) = 0;
     virtual bool duplicateTracks(const TrackIdList& trackIds) = 0;

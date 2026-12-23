@@ -20,8 +20,10 @@ public:
 
     MOCK_METHOD(Clip, clip, (const ClipKey& key), (const, override));
     MOCK_METHOD(Label, label, (const LabelKey& key), (const, override));
+    MOCK_METHOD(Note, note, (const NoteKey& key), (const, override));
     MOCK_METHOD(muse::async::NotifyList<Clip>, clipList, (const TrackId& trackId), (const, override));
     MOCK_METHOD(muse::async::NotifyList<Label>, labelList, (const TrackId& trackId), (const, override));
+    MOCK_METHOD(muse::async::NotifyList<Note>, noteList, (const TrackId& trackId), (const, override));
     MOCK_METHOD(ItemTimeSpanList, itemTimeSpansSorted, (const TrackId& trackId), (const, override));
     MOCK_METHOD(std::optional<TimeSpan>, itemTimeSpan, (const TrackItemKey& key), (const, override));
     MOCK_METHOD(std::set<int64_t>, groupsIdsList, (), (const, override));
@@ -44,6 +46,10 @@ public:
     MOCK_METHOD(void, notifyAboutLabelChanged, (const Label& label), (override));
     MOCK_METHOD(void, notifyAboutLabelAdded, (const Label& label), (override));
     MOCK_METHOD(void, notifyAboutLabelRemoved, (const Label& label), (override));
+
+    MOCK_METHOD(void, notifyAboutNoteChanged, (const Note& note), (override));
+    MOCK_METHOD(void, notifyAboutNoteAdded, (const Note& note), (override));
+    MOCK_METHOD(void, notifyAboutNoteRemoved, (const Note& note), (override));
 
     MOCK_METHOD(TimeSignature, timeSignature, (), (const, override));
     MOCK_METHOD(void, setTimeSignature, (const TimeSignature& timeSignature, bool noStretch), (override));

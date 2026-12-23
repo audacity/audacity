@@ -72,6 +72,9 @@
 #include "view/timeline/playregionmodel.h"
 
 #include "view/timeline/gridlines.h"
+#include "view/midi/pianorollview.h"
+#include "view/midi/pianokeyboardview.h"
+#include "view/midi/pianorollcontextmenumodel.h"
 
 #include "view/playcursor/playcursorcontroller.h"
 
@@ -125,6 +128,8 @@ void ProjectSceneModule::resolveImports()
                            "Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/openlabeleditor"),
                            "Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
+        ir->registerQmlUri(muse::Uri("audacity://projectscene/openmidipianoroll"),
+                           "Audacity/ProjectScene/tracksitemsview/PianoRollDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/addnewlabeltrack"),
                            "Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml");
     }
@@ -189,6 +194,9 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<TrackLabelsLayoutManager>("Audacity.ProjectScene", 1, 0, "TrackLabelsLayoutManager");
     qmlRegisterUncreatableType<TrackLabelItem>("Audacity.ProjectScene", 1, 0, "TrackLabelItem", "Not creatable from QML");
     qmlRegisterType<WaveView>("Audacity.ProjectScene", 1, 0, "WaveView");
+    qmlRegisterType<PianoRollView>("Audacity.ProjectScene", 1, 0, "PianoRollView");
+    qmlRegisterType<PianoKeyboardView>("Audacity.ProjectScene", 1, 0, "PianoKeyboardView");
+    qmlRegisterType<PianoRollContextMenuModel>("Audacity.ProjectScene", 1, 0, "PianoRollContextMenuModel");
     qmlRegisterType<TrackClipsView>("Audacity.ProjectScene", 1, 0, "TrackClipsView");
     qmlRegisterType<ClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "ClipContextMenuModel");
     qmlRegisterType<MultiClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "MultiClipContextMenuModel");

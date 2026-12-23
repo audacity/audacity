@@ -18,6 +18,7 @@
 #include "iopensaveprojectscenario.h"
 #include "framework/toast/itoastservice.h"
 #include "trackedit/iprojecthistory.h"
+#include "trackedit/iselectioncontroller.h"
 #include "trackedit/itrackeditinteraction.h"
 #include "importexport/export/internal/exportconfiguration.h"
 #include "importexport/import/iimporter.h"
@@ -55,6 +56,7 @@ class ProjectActionsController : public IProjectFilesController, public muse::rc
     muse::ContextInject<IOpenSaveProjectScenario> openSaveProjectScenario { this };
     muse::ContextInject<trackedit::IProjectHistory> projectHistory { this };
     muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction { this };
+    muse::ContextInject<trackedit::ISelectionController> selectionController { this };
     muse::ContextInject<importexport::IImporter> importer { this };
     muse::ContextInject<au3cloud::IAu3AudioComService> audioComService { this };
     muse::ContextInject<effects::IMissingEffectChecker> missingEffectChecker { this };
@@ -131,7 +133,10 @@ private:
 
     muse::Ret exportAudio();
     muse::Ret exportLabels(const muse::rcommand::Params& params);
-    muse::Ret exportMIDI();
+    muse::Ret exportMIDI(const muse::rcommand::Params& params = {});
+    muse::Ret importMIDI(const muse::rcommand::Params& params = {});
+    trackedit::TrackId findTargetMidiTrack(const muse::rcommand::Params& params) const;
+    void importMidiFilePaths(const muse::io::paths_t& filePaths);
 
     void undo();
     void redo();

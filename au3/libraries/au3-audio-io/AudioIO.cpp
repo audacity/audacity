@@ -148,8 +148,8 @@ AudioIoCallback::Track::~Track() = default;
 
 int64_t AudioIoCallback::Track::trackId() const
 {
-    const auto* waveTrack = dynamic_cast<const WaveTrack*>(mSequence->FindChannelGroup());
-    return waveTrack ? waveTrack->GetId() : -1;
+    const auto* track = dynamic_cast<const ::Track*>(mSequence->FindChannelGroup());
+    return track ? track->GetId() : -1;
 }
 
 struct AudioIoCallback::TransportState {

@@ -60,6 +60,7 @@ protected:
         structure.tracks.emplace_back();
         structure.clips.emplace_back();
         structure.labels.emplace_back();
+        structure.notes.emplace_back();
         structure.tracks.back().id = id;
 
         // None of the below should cause a change trigger:
@@ -873,4 +874,101 @@ TEST_F(ChangeDetectionTests, TestLabelNotificationAddingTwoAndRemovingTwo)
 
     changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
 }
+
+namespace {
+Note makeTestNote(int trackId, int64_t itemId, int pitch = 60, double start = 0.5, double dur = 0.25, int velocity = 100)
+{
+    Note n;
+    n.key = NoteKey { trackId, itemId };
+    n.pitch = pitch;
+    n.startTime = start;
+    n.duration = dur;
+    n.velocity = velocity;
+    return n;
+}
+}
+
+TEST_F(ChangeDetectionTests, NoteAddedTriggersNoteAddedNotificationWithoutReload)
+{
+    TracksAndItems before = buildTracksAndClips();
+    TracksAndItems after = buildTracksAndClips();
+
+    const Note note = makeTestNote(1, 1001, 64, 1.0, 0.5, 110);
+    after.notes[1].push_back(note);
+
+    EXPECT_CALL(*m_trackEditProject, reload()).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteAdded(_)).Times(1);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteRemoved(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteChanged(_)).Times(0);
+
+    changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
+}
+
+TEST_F(ChangeDetectionTests, NoteRemovedTriggersNoteRemovedNotificationWithoutReload)
+{
+    TracksAndItems before = buildTracksAndClips();
+    TracksAndItems after = buildTracksAndClips();
+
+    before.notes[2].push_back(makeTestNote(2, 2002));
+    before.notes[2].push_back(makeTestNote(2, 2003, 62));
+    after.notes[2].push_back(makeTestNote(2, 2002));
+
+    EXPECT_CALL(*m_trackEditProject, reload()).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteAdded(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteRemoved(_)).Times(1);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteChanged(_)).Times(0);
+
+    changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
+}
+
+TEST_F(ChangeDetectionTests, NoteFieldChangeTriggersNoteChangedNotification)
+{
+    TracksAndItems before = buildTracksAndClips();
+    TracksAndItems after = buildTracksAndClips();
+
+    before.notes[0].push_back(makeTestNote(0, 3003, 60, 0.5, 0.25, 100));
+    after.notes[0].push_back(makeTestNote(0, 3003, 60, 0.75, 0.5, 80)); // moved & velocity changed
+
+    EXPECT_CALL(*m_trackEditProject, reload()).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteAdded(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteRemoved(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteChanged(_)).Times(1);
+
+    changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
+}
+
+TEST_F(ChangeDetectionTests, UnchangedNotesDoNotTriggerNoteNotifications)
+{
+    TracksAndItems before = buildTracksAndClips();
+    TracksAndItems after = buildTracksAndClips();
+
+    before.notes[1].push_back(makeTestNote(1, 4004, 61, 1.5, 0.25, 95));
+    after.notes[1].push_back(makeTestNote(1, 4004, 61, 1.5, 0.25, 95));
+
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteAdded(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteRemoved(_)).Times(0);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteChanged(_)).Times(0);
+    // No item changes detected triggers a full UI reload (same as existing unchanged tests)
+    EXPECT_CALL(*m_trackEditProject, reload()).Times(1);
+
+    changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
+}
+
+TEST_F(ChangeDetectionTests, AddedMidiTrackAlsoNotifiesItsInitialNotes)
+{
+    TracksAndItems before = buildTracksAndClips();
+    TracksAndItems after = buildTracksAndClips();
+
+    const int newIndex = static_cast<int>(after.tracks.size());
+    addOneTrack(after, newIndex);
+    after.notes[newIndex].push_back(makeTestNote(newIndex, 5001, 60));
+    after.notes[newIndex].push_back(makeTestNote(newIndex, 5002, 64, 1.0));
+
+    EXPECT_CALL(*m_trackEditProject, trackInserted()).Times(1);
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteAdded(_)).Times(2);
+    EXPECT_CALL(*m_trackEditProject, reload()).Times(0);
+
+    changeDetection::notifyOfUndoRedo(before, after, m_trackEditProject);
+}
+
 }

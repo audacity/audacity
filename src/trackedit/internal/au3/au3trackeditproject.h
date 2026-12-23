@@ -31,8 +31,10 @@ public:
     std::optional<Track> track(TrackId trackId) const override;
     Clip clip(const ClipKey& key) const override;
     Label label(const LabelKey& key) const override;
+    Note note(const NoteKey& key) const override;
     muse::async::NotifyList<Clip> clipList(const TrackId& trackId) const override;
     muse::async::NotifyList<Label> labelList(const TrackId& trackId) const override;
+    muse::async::NotifyList<Note> noteList(const TrackId& trackId) const override;
     ItemTimeSpanList itemTimeSpansSorted(const TrackId& trackId) const override;
     std::optional<TimeSpan> itemTimeSpan(const TrackItemKey& key) const override;
     std::set<int64_t> groupsIdsList() const override;
@@ -55,6 +57,10 @@ public:
     void notifyAboutLabelChanged(const Label& label) override;
     void notifyAboutLabelAdded(const Label& label) override;
     void notifyAboutLabelRemoved(const Label& label) override;
+
+    void notifyAboutNoteChanged(const Note& note) override;
+    void notifyAboutNoteAdded(const Note& note) override;
+    void notifyAboutNoteRemoved(const Note& note) override;
 
     TimeSignature timeSignature() const override;
     void setTimeSignature(const TimeSignature& timeSignature, bool noStretch) override;
@@ -81,6 +87,7 @@ private:
 
     au::trackedit::Clips getClips(const TrackId& trackId) const;
     au::trackedit::Labels getLabels(const TrackId& trackId) const;
+    au::trackedit::Notes getNotes(const TrackId& trackId) const;
     void updateHasAudioContent();
     void setHasAudioContent(bool has);
     void updateHasLabels();
@@ -91,6 +98,7 @@ private:
 
     mutable std::map<TrackId, muse::async::ChangedNotifier<Clip> > m_clipsChanged;
     mutable std::map<TrackId, muse::async::ChangedNotifier<Label> > m_labelsChanged;
+    mutable std::map<TrackId, muse::async::ChangedNotifier<Note> > m_notesChanged;
     mutable muse::async::Channel<au::trackedit::TimeSignature> m_timeSignatureChanged;
 
     mutable muse::async::Channel<trackedit::TrackList> m_tracksChanged;

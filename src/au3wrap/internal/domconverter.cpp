@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "au3-label-track/LabelTrack.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "au3-clip-processing/ClipFades.h"
 #include "au3-time-track/TimeTrack.h"
 #include "au3-track/Track.h"
@@ -22,6 +23,10 @@ au::trackedit::TrackType trackType(const Au3Track* track)
 {
     if (dynamic_cast<const LabelTrack*>(track)) {
         return au::trackedit::TrackType::Label;
+    }
+
+    if (dynamic_cast<const MidiTrack*>(track)) {
+        return au::trackedit::TrackType::Midi;
     }
 
     if (dynamic_cast<const TimeTrack*>(track)) {
@@ -90,12 +95,14 @@ bool trackMute(const Au3Track* track)
 
 float trackPan(const Au3Track* track)
 {
-    const auto* waveTrack = dynamic_cast<const WaveTrack*>(track);
-    if (waveTrack == nullptr) {
-        return 0.0f;
+    if (const auto* waveTrack = dynamic_cast<const WaveTrack*>(track)) {
+        return waveTrack->GetPan();
+    }
+    if (const auto* midiTrack = dynamic_cast<const MidiTrack*>(track)) {
+        return midiTrack->GetPan();
     }
 
-    return waveTrack->GetPan();
+    return 0.0f;
 }
 }
 
@@ -196,4 +203,18 @@ au::trackedit::Label DomConverter::label(const Au3LabelTrack* labelTrack, const 
     label.colorIndex = TrackColor::Get(labelTrack).GetColorIndex();
 
     return label;
+}
+
+au::trackedit::Note DomConverter::note(const Au3MidiTrack* midiTrack, const Au3MidiNote* midiNote)
+{
+    au::trackedit::Note note;
+    note.key.trackId = midiTrack->GetId();
+    note.key.itemId = midiNote->id;
+    note.pitch = midiNote->pitch;
+    note.velocity = midiNote->velocity;
+    note.startTime = midiNote->startTime;
+    note.duration = midiNote->duration;
+    note.channel = midiNote->channel;
+
+    return note;
 }

@@ -4,6 +4,8 @@
 #include "au3wrap/internal/domaccessor.h"
 
 #include "au3-wave-track/WaveTrack.h"
+#include "au3-midi-track/MidiTrack.h"
+#include "au3-playable-track/PlayableTrack.h"
 
 #include "au3trackplaybackcontrol.h"
 
@@ -16,24 +18,46 @@ Au3Project& Au3TrackPlaybackControl::projectRef() const
     return *project;
 }
 
+namespace {
+template<typename Fn>
+bool withVolumePanTrack(Au3Project& project, long trackId, Fn&& fn)
+{
+    Au3Track* track = DomAccessor::findTrack(project, Au3TrackId(trackId));
+    if (auto* waveTrack = dynamic_cast<Au3WaveTrack*>(track)) {
+        fn(waveTrack);
+        return true;
+    }
+    if (auto* midiTrack = dynamic_cast<MidiTrack*>(track)) {
+        fn(midiTrack);
+        return true;
+    }
+    return false;
+}
+
+PlayableTrack* findPlayableTrack(Au3Project& project, long trackId)
+{
+    return dynamic_cast<PlayableTrack*>(DomAccessor::findTrack(project, Au3TrackId(trackId)));
+}
+}
+
 volume_dbfs_t Au3TrackPlaybackControl::volume(long trackId) const
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
-    IF_ASSERT_FAILED(track) {
+    float linearVolume = 0.0f;
+    const bool found = withVolumePanTrack(projectRef(), trackId, [&](auto* track) { linearVolume = track->GetVolume(); });
+    IF_ASSERT_FAILED(found) {
         return 0.0;
     }
-
-    return LINEAR_TO_DB(track->GetVolume());
+    return LINEAR_TO_DB(linearVolume);
 }
 
 void Au3TrackPlaybackControl::setVolume(long trackId, volume_dbfs_t vol, bool completed)
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
-    IF_ASSERT_FAILED(track) {
+    const bool found = withVolumePanTrack(projectRef(), trackId, [&](auto* track) {
+        track->SetVolume(vol > -60 ? DB_TO_LINEAR(vol) : 0);
+    });
+    IF_ASSERT_FAILED(found) {
         return;
     }
-
-    track->SetVolume(vol > -60 ? DB_TO_LINEAR(vol) : 0);
 
     if (completed) {
         projectHistory()->pushHistoryState(muse::trc("playback", "Moved volume slider"),
@@ -45,22 +69,19 @@ void Au3TrackPlaybackControl::setVolume(long trackId, volume_dbfs_t vol, bool co
 
 pan_t Au3TrackPlaybackControl::pan(long trackId) const
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
-    IF_ASSERT_FAILED(track) {
-        return 0.0;
-    }
-
-    return track->GetPan();
+    pan_t panValue = 0.0;
+    withVolumePanTrack(projectRef(), trackId, [&](auto* track) { panValue = track->GetPan(); });
+    return panValue;
 }
 
 void Au3TrackPlaybackControl::setPan(long trackId, au::audio::pan_t pan, bool completed)
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
-    IF_ASSERT_FAILED(track) {
+    const bool found = withVolumePanTrack(projectRef(), trackId, [&](auto* track) {
+        track->SetPan(pan);
+    });
+    IF_ASSERT_FAILED(found) {
         return;
     }
-
-    track->SetPan(pan);
 
     if (completed) {
         projectHistory()->pushHistoryState(muse::trc("playback", "Moved pan dial"),
@@ -72,17 +93,17 @@ void Au3TrackPlaybackControl::setPan(long trackId, au::audio::pan_t pan, bool co
 
 bool Au3TrackPlaybackControl::setMuteOrSolo(long trackId, bool value, MuteOrSolo which, bool exclusive)
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    PlayableTrack* track = findPlayableTrack(projectRef(), trackId);
     if (!track) {
         return false;
     }
 
     auto& tracks = TrackList::Get(projectRef());
 
-    auto get = [which](auto* t) {
+    auto get = [which](PlayableTrack* t) {
         return which == MuteOrSolo::Solo ? t->GetSolo() : t->GetMute();
     };
-    auto set = [which](auto* t, bool v) {
+    auto set = [which](PlayableTrack* t, bool v) {
         which == MuteOrSolo::Solo ? t->SetSolo(v) : t->SetMute(v);
     };
 
@@ -129,7 +150,7 @@ void Au3TrackPlaybackControl::setSolo(const trackedit::TrackIdList& trackIds, bo
 
 bool Au3TrackPlaybackControl::solo(long trackId) const
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const PlayableTrack* track = findPlayableTrack(projectRef(), trackId);
     if (!track) {
         return false;
     }
@@ -161,7 +182,7 @@ void Au3TrackPlaybackControl::setMuted(const trackedit::TrackIdList& trackIds, b
 
 bool Au3TrackPlaybackControl::muted(long trackId) const
 {
-    Au3WaveTrack* track = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
+    const PlayableTrack* track = findPlayableTrack(projectRef(), trackId);
     if (!track) {
         return false;
     }

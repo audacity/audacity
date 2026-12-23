@@ -196,6 +196,15 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/labeleditor/addnewlabeltrackmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/labeleditor/addnewlabeltrackmodel.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianokeyboardview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianokeyboardview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.h
+
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelinecontext.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelinecontext.h
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelineviewcontroller.cpp

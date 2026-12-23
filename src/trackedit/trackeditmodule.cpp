@@ -60,6 +60,7 @@
 #include "internal/au3/au3tracksinteraction.h"
 #include "internal/au3/au3clipsinteraction.h"
 #include "internal/au3/au3labelsinteraction.h"
+#include "internal/au3/au3notesinteraction.h"
 
 using namespace au::trackedit;
 using namespace muse;
@@ -166,6 +167,7 @@ void TrackeditContext::registerExports()
     ioc()->registerExport<ITracksInteraction>(mname, new Au3TracksInteraction(iocContext()));
     ioc()->registerExport<IClipsInteraction>(mname, new Au3ClipsInteraction(iocContext()));
     ioc()->registerExport<ILabelsInteraction>(mname, new Au3LabelsInteraction(iocContext()));
+    ioc()->registerExport<INotesInteraction>(mname, new Au3NotesInteraction(iocContext()));
 }
 
 void TrackeditContext::resolveImports()

@@ -193,6 +193,58 @@ bool labelsPair(ITrackeditProjectPtr trackeditProjectPtr,
 
     return changed;
 }
+/**
+ * Detect and notifies of changes between two MIDI note lists
+ */
+bool notesPair(ITrackeditProjectPtr trackeditProjectPtr,
+               const Notes& before,
+               const Notes& after)
+{
+    bool changed = false;
+
+    notifier<Note>(
+        before,
+        after,
+        [&](const Note& note, int) {
+        changed = true;
+        trackeditProjectPtr->notifyAboutNoteAdded(note);
+    },
+        [](const Note& first, const Note& second) {
+        return first.key.itemId == second.key.itemId;
+    }
+        );
+
+    notifier<Note>(
+        after,
+        before,
+        [&](const Note& note, int) {
+        changed = true;
+        trackeditProjectPtr->notifyAboutNoteRemoved(note);
+    },
+        [](const Note& first, const Note& second) {
+        return first.key.itemId == second.key.itemId;
+    }
+        );
+
+    auto noteComparison = [](const Note& first, const Note& second) {
+        return first.pitch == second.pitch
+               && first.velocity == second.velocity
+               && first.startTime == second.startTime
+               && first.duration == second.duration
+               && first.channel == second.channel;
+    };
+
+    for (const Note& noteBefore : before) {
+        for (const Note& noteAfter : after) {
+            if (noteBefore.key == noteAfter.key && !noteComparison(noteBefore, noteAfter)) {
+                changed = true;
+                trackeditProjectPtr->notifyAboutNoteChanged(noteAfter);
+            }
+        }
+    }
+
+    return changed;
+}
 }  // namespace
 
 namespace au::trackedit::changeDetection {
@@ -233,8 +285,15 @@ void notifyOfUndoRedo(const TracksAndItems& before,
         [&](Track track, int index) {
         changed = true;
         trackeditProject->trackInserted().send(track, index);
-        for (const Clip& clip : after.clips[index]) {
-            trackeditProject->notifyAboutClipAdded(clip);
+        if (index >= 0 && index < static_cast<int>(after.clips.size())) {
+            for (const Clip& clip : after.clips[index]) {
+                trackeditProject->notifyAboutClipAdded(clip);
+            }
+        }
+        if (index >= 0 && index < static_cast<int>(after.notes.size())) {
+            for (const Note& note : after.notes[index]) {
+                trackeditProject->notifyAboutNoteAdded(note);
+            }
         }
     },
         trackIdCheck
@@ -246,8 +305,15 @@ void notifyOfUndoRedo(const TracksAndItems& before,
         before.tracks,
         [&](Track track, int index) {
         changed = true;
-        for (const Clip& clip : before.clips[index]) {
-            trackeditProject->notifyAboutClipRemoved(clip);
+        if (index >= 0 && index < static_cast<int>(before.clips.size())) {
+            for (const Clip& clip : before.clips[index]) {
+                trackeditProject->notifyAboutClipRemoved(clip);
+            }
+        }
+        if (index >= 0 && index < static_cast<int>(before.notes.size())) {
+            for (const Note& note : before.notes[index]) {
+                trackeditProject->notifyAboutNoteRemoved(note);
+            }
         }
         trackeditProject->trackRemoved().send(track);
     },
@@ -283,9 +349,11 @@ void notifyOfUndoRedo(const TracksAndItems& before,
     itemsMatcher(after.tracks,
                  before.tracks,
                  [&](int i, int j) {
-        bool clipChange = clipsPair(trackeditProject, before.clips[j], after.clips[i]);
-        if (clipChange) {
-            changed = true;
+        if (i >= 0 && i < static_cast<int>(after.clips.size()) && j >= 0 && j < static_cast<int>(before.clips.size())) {
+            bool clipChange = clipsPair(trackeditProject, before.clips[j], after.clips[i]);
+            if (clipChange) {
+                changed = true;
+            }
         }
     }
                  );
@@ -294,9 +362,24 @@ void notifyOfUndoRedo(const TracksAndItems& before,
     itemsMatcher(after.tracks,
                  before.tracks,
                  [&](int i, int j) {
-        bool labelChange = labelsPair(trackeditProject, before.labels[j], after.labels[i]);
-        if (labelChange) {
-            changed = true;
+        if (i >= 0 && i < static_cast<int>(after.labels.size()) && j >= 0 && j < static_cast<int>(before.labels.size())) {
+            bool labelChange = labelsPair(trackeditProject, before.labels[j], after.labels[i]);
+            if (labelChange) {
+                changed = true;
+            }
+        }
+    }
+                 );
+
+    //! Now checking for changes in MIDI Notes lists.
+    itemsMatcher(after.tracks,
+                 before.tracks,
+                 [&](int i, int j) {
+        if (i >= 0 && i < static_cast<int>(after.notes.size()) && j >= 0 && j < static_cast<int>(before.notes.size())) {
+            bool noteChange = notesPair(trackeditProject, before.notes[j], after.notes[i]);
+            if (noteChange) {
+                changed = true;
+            }
         }
     }
                  );

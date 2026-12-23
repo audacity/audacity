@@ -321,6 +321,36 @@ muse::RetVal<TrackId> TrackeditInteraction::newLabelTrack(const muse::String& ti
     return withPlaybackStopRetVal(&ITrackeditInteraction::newLabelTrack, title);
 }
 
+muse::RetVal<TrackId> TrackeditInteraction::newMidiTrack(const muse::String& title)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::newMidiTrack, title);
+}
+
+muse::RetVal<TrackId> TrackeditInteraction::importMidiTrack(const std::string& filePath)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::importMidiTrack, filePath);
+}
+
+muse::Ret TrackeditInteraction::exportMidiTrack(TrackId trackId, const std::string& filePath)
+{
+    return m_interaction->exportMidiTrack(trackId, filePath);
+}
+
+muse::RetVal<NoteKeyList> TrackeditInteraction::addNotes(TrackId trackId, const Notes& notes)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::addNotes, trackId, notes);
+}
+
+bool TrackeditInteraction::setNotes(const Notes& notes, bool consolidate)
+{
+    return withPlaybackStop(&ITrackeditInteraction::setNotes, notes, consolidate);
+}
+
+bool TrackeditInteraction::removeNotes(const NoteKeyList& noteKeys)
+{
+    return withPlaybackStop(&ITrackeditInteraction::removeNotes, noteKeys);
+}
+
 bool TrackeditInteraction::deleteTracks(const TrackIdList& trackIds)
 {
     return withPlaybackStop(&ITrackeditInteraction::deleteTracks, trackIds);

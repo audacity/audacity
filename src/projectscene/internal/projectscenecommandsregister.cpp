@@ -151,6 +151,19 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Piano roll"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open MIDI piano roll editor"),
+        InputSchema({
+                { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM,
+                  Arg(DataType::Int, "MIDI track id; uses the focused or first MIDI track when omitted", Presence::Optional) },
+            }),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         PROJECTSCENE_ZOOM_IN_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Zoom in"),

@@ -61,6 +61,10 @@ public:
     bool newMonoTrack() override;
     bool newStereoTrack() override;
     muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) override;
+    muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) override;
+
+    muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) override;
+    muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) override;
 
     bool deleteTracks(const TrackIdList& trackIds) override;
     bool duplicateTracks(const TrackIdList& trackIds) override;
@@ -94,7 +98,8 @@ private:
     TrackIdList pasteIntoNewTracks(const std::vector<Au3TrackDataPtr>& tracksData);
     std::shared_ptr<au3::Au3Track> createNewTrackAndPaste(std::shared_ptr<au3::Au3Track> data, au3::Au3TrackList& list, secs_t begin);
     TrackIdList determineDestinationTracksIds(const std::vector<Track>& tracks, const TrackIdList& destinationTrackIds,
-                                              const std::vector<Au3TrackDataPtr>& clipboardData, bool forLabels = false) const;
+                                              const std::vector<Au3TrackDataPtr>& clipboardData, bool forLabels = false,
+                                              bool forMidi = false) const;
 
     bool userIsOkCombineMonoToStereo() const;
     bool canMergeMonoTracksToStereo(const TrackId left, const TrackId right);
@@ -108,6 +113,8 @@ private:
                          bool isMultiSelectionCopy, bool pasteIntoExistingClip, bool& projectWasModified);
     muse::Ret pasteLabels(const std::vector<Au3TrackDataPtr>& copiedData, const TrackIdList& dstTracksIds, secs_t begin, bool moveClips,
                           bool& projectWasModified);
+    muse::Ret pasteMidi(const std::vector<Au3TrackDataPtr>& copiedData, const TrackIdList& dstTracksIds, secs_t begin, bool moveClips,
+                        bool& projectWasModified);
 
     bool mergeSelectedOnTrack(const TrackId trackId, secs_t begin, secs_t end);
     void doInsertSilence(const TrackIdList& trackIds, secs_t begin, secs_t end, secs_t duration);

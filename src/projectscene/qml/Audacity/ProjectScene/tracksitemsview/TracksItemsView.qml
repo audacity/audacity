@@ -922,7 +922,7 @@ Rectangle {
 
                     width: tracksItemsView.width
 
-                    sourceComponent: trackType === TrackType.LABEL ? trackLabelsContainer : trackClipsContainerComp
+                    sourceComponent: trackType === TrackType.LABEL ? trackLabelsContainer : (trackType === TrackType.MIDI ? trackMidiContainerComp : trackClipsContainerComp)
 
                     onLoaded: {
                         trackItemLoader.item.init()
@@ -1122,6 +1122,47 @@ Rectangle {
                                         trackClipsContainer.clearPreviewClip()
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    Component {
+                        id: trackMidiContainerComp
+
+                        TrackMidiContainer {
+                            property var itemData: trackItemLoader.itemData
+                            property int index: trackItemLoader.index
+
+                            width: trackItemLoader.width
+
+                            context: timeline.context
+                            canvas: content
+                            container: tracksItemsView
+                            canvasIndentWidth: content.anchors.leftMargin
+
+                            trackId: itemData.trackId
+                            trackTitle: itemData.trackTitle
+                            trackColor: itemData.color
+                            snapEnabled: tracksViewState.snapEnabled
+
+                            isDataSelected: itemData.isDataSelected
+                            isTrackSelected: itemData.isTrackSelected
+                            isTrackFocused: itemData.isTrackFocused
+                            isMultiSelectionActive: itemData.isMultiSelectionActive
+                            isTrackAudible: itemData.isTrackAudible
+
+                            selectionInProgress: selectionViewController.selectionInProgress
+                            selectionEditInProgress: selectionViewController.selectionEditInProgress
+                            verticalSelectionEditInProgress: selectionViewController.verticalSelectionEditInProgress
+
+                            navigationPanel: navPanels && navPanels[index] ? navPanels[index] : null
+
+                            onInteractionStarted: {
+                                tracksViewState.requestVerticalScrollLock()
+                            }
+
+                            onInteractionEnded: {
+                                tracksViewState.requestVerticalScrollUnlock()
                             }
                         }
                     }

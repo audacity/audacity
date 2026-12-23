@@ -860,6 +860,57 @@ muse::RetVal<TrackId> TrackeditOperationController::newLabelTrack(const muse::St
     return track;
 }
 
+muse::RetVal<TrackId> TrackeditOperationController::newMidiTrack(const muse::String& title)
+{
+    auto track = tracksInteraction()->newMidiTrack(title);
+    if (track.ret.success()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Created MIDI track"), muse::trc("trackedit", "New MIDI track"));
+    }
+    return track;
+}
+
+muse::RetVal<TrackId> TrackeditOperationController::importMidiTrack(const std::string& filePath)
+{
+    auto track = tracksInteraction()->importMidiTrack(filePath);
+    if (track.ret.success()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Imported MIDI"), muse::trc("trackedit", "Import MIDI"));
+    }
+    return track;
+}
+
+muse::Ret TrackeditOperationController::exportMidiTrack(TrackId trackId, const std::string& filePath)
+{
+    return tracksInteraction()->exportMidiTrack(trackId, filePath);
+}
+
+muse::RetVal<NoteKeyList> TrackeditOperationController::addNotes(TrackId trackId, const Notes& notes)
+{
+    auto retVal = notesInteraction()->addNotes(trackId, notes);
+    if (retVal.ret && !retVal.val.empty()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Added MIDI notes"), muse::trc("trackedit", "Add notes"));
+    }
+    return retVal;
+}
+
+bool TrackeditOperationController::setNotes(const Notes& notes, bool consolidate)
+{
+    const bool success = notesInteraction()->setNotes(notes);
+    if (success) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Edited MIDI notes"), muse::trc("trackedit", "Edit notes"),
+                                           consolidate ? UndoPushType::CONSOLIDATE : UndoPushType::NONE);
+    }
+    return success;
+}
+
+bool TrackeditOperationController::removeNotes(const NoteKeyList& noteKeys)
+{
+    const bool success = notesInteraction()->removeNotes(noteKeys);
+    if (success) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Removed MIDI notes"), muse::trc("trackedit", "Remove notes"));
+    }
+    return success;
+}
+
 bool TrackeditOperationController::deleteTracks(const TrackIdList& trackIds)
 {
     if (tracksInteraction()->deleteTracks(trackIds)) {

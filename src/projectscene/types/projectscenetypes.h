@@ -21,7 +21,8 @@ public:
         UNDEFINED = 0,
         MONO,
         STEREO,
-        LABEL
+        LABEL,
+        MIDI
     };
     Q_ENUM(Type)
 };

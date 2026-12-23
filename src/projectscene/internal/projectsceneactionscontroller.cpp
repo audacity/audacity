@@ -7,6 +7,8 @@
 #include "projectsceneactionscontroller.h"
 #include "../projectscenecommands.h"
 
+#include "framework/global/types/uri.h"
+
 using namespace muse;
 using namespace au::projectscene;
 using namespace muse::rcommand;
@@ -92,6 +94,7 @@ void ProjectSceneActionsController::init()
     });
     cd->onRequest(this, PROJECTSCENE_CLIP_EDIT_FADES_COMMAND, [this]() { return openClipFadesEdit(); });
     cd->onRequest(this, PROJECTSCENE_OPEN_LABEL_EDITOR_COMMAND, [this]() { return openLabelEditor(); });
+    cd->onRequest(this, PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND, [this](const Params& params) { return openMidiPianoRoll(params); });
 }
 
 void ProjectSceneActionsController::setTimelineViewController(ITimelineViewController* controller)
@@ -281,6 +284,50 @@ muse::Ret ProjectSceneActionsController::openClipFadesEdit()
 muse::Ret ProjectSceneActionsController::openLabelEditor()
 {
     interactive()->open("audacity://projectscene/openlabeleditor");
+    return make_ok();
+}
+
+muse::Ret ProjectSceneActionsController::openMidiPianoRoll(const Params& params)
+{
+    trackedit::TrackId trackId = params.at(PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM, Val(static_cast<int64_t>(-1))).toInt64();
+
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    const auto isMidiTrack = [&prj](trackedit::TrackId id) {
+        if (id == trackedit::INVALID_TRACK || !prj) {
+            return false;
+        }
+        const auto track = prj->track(id);
+        return track && track->type == trackedit::TrackType::Midi;
+    };
+
+    if (!isMidiTrack(trackId)) {
+        const trackedit::TrackId focused = trackNavigationController()->focusedTrack();
+        if (isMidiTrack(focused)) {
+            trackId = focused;
+        } else {
+            trackId = trackedit::INVALID_TRACK;
+            for (const trackedit::Track& track : prj->trackList()) {
+                if (track.type == trackedit::TrackType::Midi) {
+                    trackId = track.id;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (trackId == trackedit::INVALID_TRACK) {
+        return make_ok();
+    }
+
+    const muse::Uri editorUri("audacity://projectscene/openmidipianoroll");
+    if (interactive()->isOpened(editorUri).val) {
+        // Do not stack multiple modal piano roll dialogs on the same window.
+        return make_ok();
+    }
+
+    muse::UriQuery query(editorUri);
+    query.addParam("trackId", Val(static_cast<int64_t>(trackId)));
+    interactive()->open(query);
     return make_ok();
 }
 
