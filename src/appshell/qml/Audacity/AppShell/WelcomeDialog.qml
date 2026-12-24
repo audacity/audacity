@@ -134,8 +134,26 @@ StyledDialogView {
                     radius: 8
                 }
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 8
+                    color: "#FFFFFF"
+
+                    opacity: imageMouseArea.containsMouse ? 0.1 : 0.0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: 150
+                        }
+                    }
+                }
+
                 MouseArea {
-                    anchors.fill: image
+                    id: imageMouseArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+
                     onClicked: {
                         model.activateCurrentItem()
                     }
