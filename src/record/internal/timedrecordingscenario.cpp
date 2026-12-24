@@ -240,7 +240,7 @@ void TimedRecordingScenario::confirmStop()
     }
     m_stopConfirmationOpen = true;
 
-    constexpr int confirmButton = int(IInteractive::Button::CustomButton) + 1;
+    static constexpr int confirmButton = int(IInteractive::Button::CustomButton) + 1;
     const IInteractive::ButtonDatas buttons {
         IInteractive::ButtonData(IInteractive::Button::Cancel, muse::trc("global", "Cancel")),
         IInteractive::ButtonData(confirmButton, muse::trc("record", "Confirm"), true)
@@ -249,7 +249,7 @@ void TimedRecordingScenario::confirmStop()
     const std::string title = muse::trc("record", "Stop timed recording");
     interactive()->warning(title, muse::trc("record", "Your timed recording will be stopped."), buttons, confirmButton,
                            { IInteractive::Option::WithIcon }, title)
-    .onResolve(this, [this, confirmButton](const IInteractive::Result& result) {
+    .onResolve(this, [this](const IInteractive::Result& result) {
         m_stopConfirmationOpen = false;
 
         if (m_state != State::Recording) {

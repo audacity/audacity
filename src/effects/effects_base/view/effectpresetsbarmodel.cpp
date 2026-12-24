@@ -92,7 +92,7 @@ void EffectPresetsBarModel::load()
     captureInitialPresetState();
 }
 
-void EffectPresetsBarModel::reload(const EffectId& effectId, const EffectInstanceId& instanceId)
+void EffectPresetsBarModel::reload(const EffectId& effectId, [[maybe_unused]] const EffectInstanceId& instanceId)
 {
     assert(!effectId.empty());
     assert(instanceId != 0);

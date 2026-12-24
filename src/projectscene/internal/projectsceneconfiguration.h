@@ -65,13 +65,13 @@ public:
     void setPlaybackOnRulerClickEnabled(bool enabled) override;
     muse::async::Notification playbackOnRulerClickEnabledChanged() const override;
 
-    bool updateDisplayWhilePlayingEnabled() const;
-    void setUpdateDisplayWhilePlayingEnabled(bool enabled);
-    muse::async::Notification updateDisplayWhilePlayingEnabledChanged() const;
+    bool updateDisplayWhilePlayingEnabled() const override;
+    void setUpdateDisplayWhilePlayingEnabled(bool enabled) override;
+    muse::async::Notification updateDisplayWhilePlayingEnabledChanged() const override;
 
-    bool pinnedPlayHeadEnabled() const;
-    void setPinnedPlayHeadEnabled(bool enabled);
-    muse::async::Notification pinnedPlayHeadEnabledChanged() const;
+    bool pinnedPlayHeadEnabled() const override;
+    void setPinnedPlayHeadEnabled(bool enabled) override;
+    muse::async::Notification pinnedPlayHeadEnabledChanged() const override;
 
     int labelEditorColumnFormat(const std::string& columnName) const override;
     void setLabelEditorColumnFormat(const std::string& columnName, int format) const override;
