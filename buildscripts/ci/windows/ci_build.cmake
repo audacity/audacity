@@ -1,9 +1,6 @@
 
 message(STATUS "Build")
 
-# Config
-set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
-
 # Options
 set(CRASH_REPORT_URL "" CACHE STRING "Crash report url")
 set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio plugin validation processes")
@@ -11,22 +8,23 @@ set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio
 include(${CMAKE_CURRENT_LIST_DIR}/../common/read_build_env.cmake)
 
 # Build
-set(CONFIG
-    -DBUILD_TYPE=release_install
-    -DBUILD_MODE=${APP_BUILD_MODE}
-    -DBUILD_NUMBER=${BUILD_NUMBER}
-    -DBUILD_REVISION=${BUILD_REVISION}
-    -DBUILD_ENABLE_UNIT_TESTS=OFF
-    -DCRASH_REPORT_URL=${CRASH_REPORT_URL}
-    -DAUDIOPLUGINS_CRASHREPORT_URL=${AUDIOPLUGINS_CRASHREPORT_URL}
-)
+set(CMAKE_WRAPPER "${CMAKE_CURRENT_LIST_DIR}/cmake_wrapper.bat")
 
+# --fresh: values cached by a previous configuration must not be left behind
 execute_process(
-    COMMAND "${ROOT_DIR}/ci_build.bat" ${CONFIG}
-    RESULT_VARIABLE BUILD_RESULT
+    COMMAND "${CMAKE_WRAPPER}" --fresh --preset ci-windows
+        -DAU4_BUILD_MODE=${APP_BUILD_MODE}
+        -DCMAKE_BUILD_NUMBER=${BUILD_NUMBER}
+        -DAU4_REVISION=${BUILD_REVISION}
+        "-DMUSE_MODULE_DIAGNOSTICS_CRASHREPORT_URL=${CRASH_REPORT_URL}"
+        "-DMUSE_MODULE_AUDIOPLUGINS_CRASHREPORT_URL=${AUDIOPLUGINS_CRASHREPORT_URL}"
+    COMMAND_ERROR_IS_FATAL ANY
 )
-
-if (BUILD_RESULT GREATER 0)
-    message(FATAL_ERROR "Failed build")
-endif()
-
+execute_process(
+    COMMAND "${CMAKE_WRAPPER}" --build build.release
+    COMMAND_ERROR_IS_FATAL ANY
+)
+execute_process(
+    COMMAND "${CMAKE_WRAPPER}" --install build.release
+    COMMAND_ERROR_IS_FATAL ANY
+)

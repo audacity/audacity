@@ -1,8 +1,8 @@
 {
-  "version": 2,
+  "version": 3,
   "cmakeMinimumRequired": {
     "major": 3,
-    "minor": 20,
+    "minor": 24,
     "patch": 0
   },
   "configurePresets": [
@@ -44,6 +44,63 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "ci-base",
+      "description": "Common settings for CI builds. Expects Qt to be on the PATH.",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build.release",
+      "installDir": "${sourceDir}/build.install",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "MUSE_ENABLE_UNIT_TESTS": "OFF",
+        "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT": "ON"
+      }
+    },
+    {
+      "name": "ci-linux",
+      "displayName": "CI Linux (AppImage)",
+      "inherits": "ci-base",
+      "cacheVariables": {
+        "AU4_BUILD_CONFIGURATION": "app-portable",
+        "CMAKE_SKIP_RPATH": "ON"
+      }
+    },
+    {
+      "name": "ci-macos",
+      "displayName": "CI macOS",
+      "description": "Set OSX_ARCHITECTURES to override the default architectures.",
+      "inherits": "ci-base",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "$env{OSX_ARCHITECTURES}"
+      }
+    },
+    {
+      "name": "ci-windows",
+      "displayName": "CI Windows",
+      "description": "Expects the Visual Studio environment to be set up.",
+      "inherits": "ci-base"
+    },
+    {
+      "name": "ci-utest",
+      "displayName": "CI unit tests",
+      "inherits": "ci-base",
+      "binaryDir": "${sourceDir}/build.debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "AU4_BUILD_CONFIGURATION": "utest",
+        "MUSE_ENABLE_UNIT_TESTS": "ON",
+        "MUSE_COMPILE_USE_UNITY": "OFF"
+      }
+    },
+    {
+      "name": "ci-utest-code-coverage",
+      "displayName": "CI unit tests (code coverage)",
+      "inherits": "ci-utest",
+      "cacheVariables": {
+        "MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE": "ON"
       }
     }
   ]

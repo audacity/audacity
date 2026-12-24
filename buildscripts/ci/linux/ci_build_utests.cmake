@@ -6,39 +6,30 @@
 
 message(STATUS "Build Linux")
 
-# Config
-set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
-
 # Options
 set(BUILD_ENABLE_CODE_COVERAGE "" CACHE STRING "Build with code coverage")
 
 include(${CMAKE_CURRENT_LIST_DIR}/../common/read_build_env.cmake)
 
-if (BUILD_ENABLE_CODE_COVERAGE STREQUAL "true")
-    set(BUILD_ENABLE_CODE_COVERAGE ON)
-    set(BUILD_USE_UNITY OFF)
-else()
-    set(BUILD_ENABLE_CODE_COVERAGE OFF)
-    set(BUILD_USE_UNITY OFF) # enable it after fixing the problem with unity
+set(PRESET "ci-utest")
+if (BUILD_ENABLE_CODE_COVERAGE)
+    set(PRESET "ci-utest-code-coverage")
 endif()
 
-# Build 
-set(CONFIG
-    -DBUILD_TYPE=DEBUG_INSTALL
-    -DBUILD_CONFIGURATION=UTEST
-    -DBUILD_MODE=${APP_BUILD_MODE}
-    -DBUILD_NUMBER=${BUILD_NUMBER}
-    -DBUILD_REVISION=${BUILD_REVISION}
-    -DBUILD_ENABLE_CODE_COVERAGE=${BUILD_ENABLE_CODE_COVERAGE}
-    -DBUILD_USE_UNITY=${BUILD_USE_UNITY}
-)
-
+# Build
+# --fresh: values cached by a previous configuration must not be left behind
 execute_process(
-    COMMAND cmake ${CONFIG} -P ${ROOT_DIR}/ci_build.cmake
-    RESULT_VARIABLE BUILD_RESULT
+    COMMAND cmake --fresh --preset ${PRESET}
+        -DAU4_BUILD_MODE=${APP_BUILD_MODE}
+        -DCMAKE_BUILD_NUMBER=${BUILD_NUMBER}
+        -DAU4_REVISION=${BUILD_REVISION}
+    COMMAND_ERROR_IS_FATAL ANY
 )
-
-if (BUILD_RESULT GREATER 0) 
-    message(FATAL_ERROR "Failed build")
-endif()
-
+execute_process(
+    COMMAND cmake --build build.debug
+    COMMAND_ERROR_IS_FATAL ANY
+)
+execute_process(
+    COMMAND cmake --install build.debug
+    COMMAND_ERROR_IS_FATAL ANY
+)
