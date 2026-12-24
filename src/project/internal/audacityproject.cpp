@@ -322,10 +322,6 @@ ValNt<bool> Audacity4Project::needSave() const
     if (m_au3Project) {
         needSave.val = m_au3Project->hasUnsavedChanges();
 
-        if (m_isNewlyCreated) {
-            needSave.val = true;
-        }
-
         if (globalContext()->isRecording()) {
             needSave.val = true;
         }
