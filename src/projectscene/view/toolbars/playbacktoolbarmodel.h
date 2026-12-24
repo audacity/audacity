@@ -75,6 +75,7 @@ private:
     void updateClipGainAutomationState();
     void updateSplitState();
     void updateGlobalSpectrogramViewState();
+    void updateSelectionPlayheadLockState();
 
     void updateToggleState(const muse::rcommand::Command& command, bool isOn);
 

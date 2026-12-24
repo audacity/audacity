@@ -164,6 +164,10 @@ private:
     muse::Ret setSelectionToLoop();
     muse::Ret setLoopRegionInOut();
     muse::Ret setSelectionFollowsLoopRegion();
+    muse::Ret toggleSelectionPlayheadLock();
+
+    bool isSeekLineLockedToPlayhead() const;
+    void moveSeekLineToPlayhead();
 
     muse::Ret stepPlaybackSpeed(bool faster);
     muse::Ret toggleNormalPlaybackSpeed();
