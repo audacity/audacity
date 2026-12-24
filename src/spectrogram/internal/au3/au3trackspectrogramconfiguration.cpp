@@ -252,6 +252,44 @@ void Au3TrackSpectrogramConfiguration::setZeroPaddingFactor(int value)
     m_settings->SetZeroPaddingFactor(value);
 }
 
+SpectrogramBandwidthMode Au3TrackSpectrogramConfiguration::bandwidthMode()
+{
+    if (!maybeReloadSettings()) {
+        return SpectrogramBandwidthMode::Constant;
+    }
+    return m_settings->bandwidthMode();
+}
+
+void Au3TrackSpectrogramConfiguration::setBandwidthMode(SpectrogramBandwidthMode value)
+{
+    if (!maybeReloadSettings()) {
+        return;
+    }
+    if (m_settings->bandwidthMode() == value) {
+        return;
+    }
+    m_settings->setBandwidthMode(value);
+}
+
+SpectrogramQfactor Au3TrackSpectrogramConfiguration::qfactor()
+{
+    if (!maybeReloadSettings()) {
+        return SpectrogramQfactor::Cpb_24;
+    }
+    return m_settings->qfactor();
+}
+
+void Au3TrackSpectrogramConfiguration::setQfactor(SpectrogramQfactor value)
+{
+    if (!maybeReloadSettings()) {
+        return;
+    }
+    if (m_settings->qfactor() == value) {
+        return;
+    }
+    m_settings->setQfactor(value);
+}
+
 bool Au3TrackSpectrogramConfiguration::useGlobalSettings()
 {
     if (!maybeReloadSettings()) {

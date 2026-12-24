@@ -63,6 +63,14 @@ public:
     void setZeroPaddingFactor(int value) override;
     muse::async::Channel<int> zeroPaddingFactorChanged() const override;
 
+    SpectrogramBandwidthMode bandwidthMode() override;
+    void setBandwidthMode(SpectrogramBandwidthMode value) override;
+    muse::async::Channel<SpectrogramBandwidthMode> bandwidthModeChanged() const override;
+
+    SpectrogramQfactor qfactor() override;
+    void setQfactor(SpectrogramQfactor value) override;
+    muse::async::Channel<SpectrogramQfactor> qfactorChanged() const override;
+
     muse::async::Notification someSettingChanged() const override;
 
 private:
@@ -78,6 +86,8 @@ private:
     muse::async::Channel<SpectrogramWindowType> m_windowTypeChanged;
     muse::async::Channel<int> m_winSizeLog2Changed;
     muse::async::Channel<int> m_zeroPaddingFactorChanged;
+    muse::async::Channel<SpectrogramBandwidthMode> m_bandwidthModeChanged;
+    muse::async::Channel<SpectrogramQfactor> m_qfactorChanged;
     muse::async::Notification m_someSettingChanged;
 };
 }

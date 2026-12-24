@@ -16,6 +16,10 @@ SpectrogramBaseSection {
 
     required property AbstractSpectrogramSettingsModel settingsModel
 
+    // Minimum height to prevent layout issues during model reset
+    // Since this is the last item, trailing space doesn't matter
+    height: Math.max(implicitHeight, 400)
+
     StyledListView {
         id: listView
 
