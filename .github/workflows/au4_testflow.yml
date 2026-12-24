@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       scripts: ${{ steps.list.outputs.scripts }}
+      image: ${{ steps.image.outputs.image }}
     steps:
     - name: Clone repository
       uses: actions/checkout@v7
@@ -51,9 +52,18 @@ jobs:
         echo "scripts=$scripts" >> "$GITHUB_OUTPUT"
         echo "Discovered: $scripts"
 
+    - name: Name the runner image
+      id: image
+      env:
+        WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+      run: |
+        owner=${WORKFLOW_REPOSITORY%%/*}
+        echo "image=ghcr.io/${owner,,}/ci-testflow:latest" >> "$GITHUB_OUTPUT"
+
   run:
     needs: discover
     runs-on: ubuntu-24.04
+    container: ${{ matrix.status != 'DISABLED' && needs.discover.outputs.image || '' }}
     permissions:
       actions: read # to list the artifacts of another run when reusing one
       contents: read
@@ -78,21 +88,17 @@ jobs:
         persist-credentials: false
         sparse-checkout: buildscripts/ci/tools
 
-    - name: Setup environment
+    - name: Configure the audio devices
       if: matrix.status != 'DISABLED'
-      # A virtual display, plus the libraries the AppImage excludelist leaves to the host
       run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-          xvfb openbox dbus-x11 \
-          libgl1 libglx0 libopengl0 libegl1 \
-          libx11-6 libx11-xcb1 libxcb1 \
-          libfontconfig1 libfreetype6 libexpat1 \
-          libasound2t64
-        # The runner has no sound card. PortAudio ignores ALSA's predefined "null" device, but not an alias of it.
-        # With no recording device in its (fresh) settings, the app falls back to PortAudio's default input,
-        # which is then this one, the only device ALSA can open.
-        echo 'pcm.test_null { type null }' >> ~/.asoundrc
+        HOME=/root pulseaudio --start -n --exit-idle-time=-1 \
+          -L "module-pipe-sink sink_name=pipe_out file=/tmp/pipe.out use_system_clock_for_timing=yes" \
+          -L "module-native-protocol-unix auth-anonymous=1 socket=/tmp/pulse.sock"
+        PULSE_SERVER=unix:/tmp/pulse.sock pactl set-default-sink pipe_out
+        echo "PULSE_SERVER=unix:/tmp/pulse.sock" >> "$GITHUB_ENV"
+        printf '%s\n' 'pcm.test_null { type null }' \
+          'pcm.!default { type asym; playback.pcm "pulse"; capture.pcm "test_null" }' \
+          'ctl.!default { type pulse }' >> ~/.asoundrc
 
     - name: Download AppImage artifact
       if: matrix.status != 'DISABLED'
