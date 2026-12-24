@@ -93,7 +93,6 @@ add_subdirectory(${AU3_MODULES}/import-export au3-import-export-modules)
 # ==================================
 # AU3_LIBRARIES_LIST is now set by au3/libraries/CMakeLists.txt
 # ==================================
-set(MODULE_INCLUDE ${AU3_INCLUDE})
 set(MODULE_DEF ${AU3_DEF})
 set(MODULE_LINK
         ${AU3_LINK}
@@ -135,6 +134,9 @@ set(MODULE_USE_PCH OFF)
 set(MODULE_USE_UNITY OFF)
 
 setup_module()
+
+# SYSTEM: no warnings from the au3 headers in AU4 code
+target_include_directories(${MODULE} SYSTEM PUBLIC ${AU3_INCLUDE})
 
 target_no_warning(${MODULE} -w)
 
