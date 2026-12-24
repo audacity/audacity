@@ -128,12 +128,12 @@ bool ProjectEditObject::setSelection(const QVariantMap& value)
     std::vector<size_t> audioTracks;
     std::vector<size_t> labelTracks;
     const QVariantList tracks = value.value(QStringLiteral("tracks")).toList();
-    for (const QVariant& value : tracks) {
-        QObject* object = value.value<QObject*>();
-        if (const auto index = audioTrackIndex(m_state, object)) {
-            audioTracks.push_back(*index);
-        } else if (const auto index = labelTrackIndex(m_state, object)) {
-            labelTracks.push_back(*index);
+    for (const QVariant& track : tracks) {
+        QObject* object = track.value<QObject*>();
+        if (const auto audioIndex = audioTrackIndex(m_state, object)) {
+            audioTracks.push_back(*audioIndex);
+        } else if (const auto labelIndex = labelTrackIndex(m_state, object)) {
+            labelTracks.push_back(*labelIndex);
         } else {
             throwProjectError(this, QStringLiteral("Invalid project selection track"));
             return false;

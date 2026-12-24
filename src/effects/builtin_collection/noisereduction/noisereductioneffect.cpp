@@ -406,7 +406,7 @@ bool NoiseReductionEffect::Worker::Process(
                 mLen += extra;
             }
 
-            auto t0 = track->LongSamplesToTime(start);
+            auto pasteT0 = track->LongSamplesToTime(start);
             auto tLen = track->LongSamplesToTime(len);
             std::optional<WaveTrack::Holder> ppTempTrack;
             std::optional<ChannelGroup::ChannelIterator<WaveChannel> > pIter;
@@ -438,7 +438,7 @@ bool NoiseReductionEffect::Worker::Process(
                 constexpr auto preserveSplits = true;
                 constexpr auto merge = true;
                 track->ClearAndPaste(
-                    t0, t0 + tLen, **ppTempTrack, preserveSplits, merge);
+                    pasteT0, pasteT0 + tLen, **ppTempTrack, preserveSplits, merge);
             }
         }
     }
@@ -530,16 +530,16 @@ NoiseReductionEffect::Worker::Worker(
     }
 #endif
 
-    const double noiseGain = -settings.mNoiseGain;
+    const double noiseGainDb = -settings.mNoiseGain;
     const unsigned nAttackBlocks
         =1 + (int)(settings.mAttackTime * sampleRate / mSettings.StepSize());
     const unsigned nReleaseBlocks
         =1 + (int)(settings.mReleaseTime * sampleRate / mSettings.StepSize());
     // Applies to amplitudes, divide by 20:
-    mNoiseAttenFactor = DB_TO_LINEAR(noiseGain);
+    mNoiseAttenFactor = DB_TO_LINEAR(noiseGainDb);
     // Apply to gain factors which apply to amplitudes, divide by 20:
-    mOneBlockAttack = DB_TO_LINEAR(noiseGain / nAttackBlocks);
-    mOneBlockRelease = DB_TO_LINEAR(noiseGain / nReleaseBlocks);
+    mOneBlockAttack = DB_TO_LINEAR(noiseGainDb / nAttackBlocks);
+    mOneBlockRelease = DB_TO_LINEAR(noiseGainDb / nReleaseBlocks);
 
     mNWindowsToExamine = 1 + mSettings.StepsPerWindow();
 

@@ -240,8 +240,8 @@ void ProjectViewState::init(const std::shared_ptr<au3::IAu3Project>& project)
         });
 
         for (const auto& trackId : prj->trackIdList()) {
-            const auto prj = globalContext()->currentProject();
-            const auto viewType = getTrackViewType(prj, trackId);
+            const auto currentProject = globalContext()->currentProject();
+            const auto viewType = getTrackViewType(currentProject, trackId);
             const auto hasSpectrogram = viewType == au::trackedit::TrackViewType::Spectrogram
                                         || viewType == au::trackedit::TrackViewType::WaveformAndSpectrogram;
             frequencySelectionController()->setShowsSpectrogram(trackId, hasSpectrogram);
@@ -363,9 +363,9 @@ ProjectViewState::TrackData& ProjectViewState::makeTrackData(const trackedit::Tr
             int height = defaultHeight;
 
             if (prj) {
-                auto track = au::au3::DomAccessor::findTrack(
+                auto au3Track = au::au3::DomAccessor::findTrack(
                     *reinterpret_cast<au::au3::Au3Project*>(prj->au3ProjectPtr()), au::au3::Au3TrackId(trackId));
-                int savedHeight = au3::TrackHeightAttachment::Get(track).GetHeight();
+                int savedHeight = au3::TrackHeightAttachment::Get(au3Track).GetHeight();
                 savedHeight = savedHeight <= 0 ? defaultHeight : savedHeight;
                 height = std::max(savedHeight, TRACK_MIN_HEIGHT);
             }
