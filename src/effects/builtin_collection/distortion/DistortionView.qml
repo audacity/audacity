@@ -84,17 +84,24 @@ BuiltinEffectBase {
         }
 
         CheckBox {
+            id: dcBlock
+
+            readonly property var settingModel: DistortionSettingModelFactory.createModel(root, root.instanceId, "DC Block")
+
+            Component.onCompleted: {
+                dcBlock.settingModel.init()
+            }
+
             navigation.panel: root.typeNavigationPanel
             navigation.order: 1
 
             enabled: distortion.dcBlockUsed
 
-            //: Label of the Distortion effect checkbox that removes the DC offset (a constant shift away from zero) from the result
-            text: qsTrc("effects/distortion", "DC blocking filter")
-            checked: distortion.dcBlock
-            onClicked: function () {
-                distortion.dcBlock = !distortion.dcBlock
-                distortion.commitSettings()
+            text: dcBlock.settingModel.title
+            checked: dcBlock.settingModel.value === 1
+            onClicked: {
+                dcBlock.settingModel.value = dcBlock.settingModel.value === 1 ? 0 : 1
+                dcBlock.settingModel.commitSettings()
             }
         }
 
