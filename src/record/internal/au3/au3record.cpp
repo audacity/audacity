@@ -24,6 +24,7 @@
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
+#include "au3-project-file-io/DBConnection.h"
 #include "au3-project-file-io/ProjectFileIO.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-project-rate/ProjectRate.h"
@@ -124,6 +125,10 @@ void Au3Record::init()
         if (m_recordingClipKeys.empty()) {
             return;
         }
+        if (recordingFailed()) {
+            stop();
+            return;
+        }
         PendingTracks::Get(projectRef()).UpdatePendingTracks();
         updateRecordingClips();
     });
@@ -132,9 +137,9 @@ void Au3Record::init()
         if (m_recordingClipKeys.empty()) {
             return;
         }
-        if (const auto prj = globalContext()->currentProject()) {
-            // Autosave project during recording to keep the document synchronized with the recorded data
-            prj->autoSave();
+        // Autosave project during recording to keep the document synchronized with the recorded data
+        if (!autoSaveRecording()) {
+            stop();
         }
     });
 
@@ -143,7 +148,7 @@ void Au3Record::init()
             return;
         }
         m_recordPosition.set(m_recordPosition.val);
-        m_recordingFinished.notify();
+        m_recordingFinished.send(!recordingFailed());
 
         commandDispatcher()->dispatch(playback::PLAYBACK_SEEK_COMMAND, {
             { playback::PLAYBACK_SEEK_TIME_PARAM, muse::Val(m_recordPosition.val) },
@@ -197,6 +202,7 @@ void Au3Record::init()
             }
         }
 
+        m_recordingWriteFailed = m_recordingWriteFailed || AudioIO::Get()->HasRecordingException();
         const bool hasDropouts = labelDropouts();
 
         commitRecording();
@@ -491,7 +497,7 @@ std::vector<au::trackedit::TrackId> Au3Record::recordingTrackIds() const
     return m_recordingTrackIds;
 }
 
-Notification Au3Record::recordingFinished() const
+muse::async::Channel<bool> Au3Record::recordingFinished() const
 {
     return m_recordingFinished;
 }
@@ -519,6 +525,11 @@ Ret Au3Record::doRecord(Au3Project& project,
         LOGE() << "Audio IO is busy";
         return make_ret(Ret::Code::InternalError);
     }
+
+    if (!ProjectFileIO::Get(project).GetConnection().RetryFailedCheckpoint()) {
+        return make_ret(Ret::Code::InternalError, trc("record", "Cannot write to the project file. Check the available disk space."));
+    }
+    m_recordingWriteFailed = false;
 
     // The engine's pause flag survives stream restarts; clear it so that a
     // recording initiated from a paused playback state starts immediately
@@ -797,11 +808,35 @@ void Au3Record::showDropoutsWarning()
     });
 }
 
+bool Au3Record::recordingFailed() const
+{
+    return m_recordingWriteFailed || ProjectFileIO::Get(projectRef()).GetConnection().CheckpointFailed();
+}
+
+bool Au3Record::autoSaveRecording()
+{
+    // Write had already failed, do not attempt writing again
+    if (m_recordingWriteFailed) {
+        return false;
+    }
+
+    const auto prj = globalContext()->currentProject();
+    if (prj && !prj->autoSave()) {
+        m_recordingWriteFailed = true;
+        interactive()->error(trc("record", "Recording error"),
+                             trc("record", "Audacity could not save the recording. Check the available disk space and use Save As."));
+    }
+    return !m_recordingWriteFailed;
+}
+
 void Au3Record::commitRecording()
 {
+    // The autosave in undo history may fail and leave the project without an undo entry
+    // so autosave "manually" and skip autosave in pushHistoryState
+    autoSaveRecording();
     projectHistory()->pushHistoryState(trc("record", "Recorded audio"),
                                        /*: Undo history entry name; shown after Undo and Redo in the Edit menu */
-                                       trc("record", "Record"));
+                                       trc("record", "Record"), trackedit::UndoPushType::NOAUTOSAVE);
 }
 
 bool Au3Record::canStopTransport() const

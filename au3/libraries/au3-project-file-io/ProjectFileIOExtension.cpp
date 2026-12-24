@@ -70,11 +70,3 @@ OnCloseAction ProjectFileIOExtensionRegistry::OnClose(AudacityProject& project)
 
     return OnCloseAction::Continue;
 }
-
-void ProjectFileIOExtensionRegistry::OnUpdateSaved(
-    AudacityProject& project, const ProjectSerializer& serializer)
-{
-    for (auto& extension : GetExtensions()) {
-        extension->OnUpdateSaved(project, serializer);
-    }
-}

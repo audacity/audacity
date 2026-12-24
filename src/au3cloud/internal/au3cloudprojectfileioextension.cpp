@@ -31,10 +31,6 @@ OnCloseAction CloudProjectFileIOExtension::OnClose(AudacityProject&)
     return OnCloseAction::Continue;
 }
 
-void CloudProjectFileIOExtension::OnUpdateSaved(AudacityProject&, const ProjectSerializer&)
-{
-}
-
 CloudProjectFileIOExtension& GetExtension()
 {
     static CloudProjectFileIOExtension extension;
