@@ -89,6 +89,17 @@ Resample::Process(double factor,
                   float* outBuffer,
                   size_t outBufferLen)
 {
+    // A flushed soxr resampler must not take more input: the constant-rate
+    // engine refuses it and returns no input buffer, and soxr then writes the
+    // samples through a null pointer. Input can follow a flush when the
+    // sequence being mixed grows after its end was reached; start a fresh
+    // signal then.
+    if (mFlushed && inBufferLen > 0) {
+        soxr_clear(mHandle.get());
+        mFlushed = false;
+    }
+
+    const size_t inLen = inBufferLen;
     size_t idone, odone;
     if (mbWantConstRateResampling) {
         soxr_process(mHandle.get(),
@@ -101,6 +112,10 @@ Resample::Process(double factor,
         soxr_process(mHandle.get(),
                      inBuffer, inBufferLen, &idone,
                      outBuffer, outBufferLen, &odone);
+    }
+    // soxr flushes when the last input is taken whole
+    if (lastFlag && idone == inLen) {
+        mFlushed = true;
     }
     return { idone, odone };
 }

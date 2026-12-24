@@ -130,4 +130,31 @@ TEST_F(MixerTests, SetTimes_BeforeTheBounds_FetchesFromThere)
     //! [THEN] It fetches from the new start
     EXPECT_NEAR(nextBufferTime(*mixer), 0.1, TIME_TOLERANCE);
 }
+
+/**
+ * @brief A resampling mixer keeps mixing when the sequence grows past the end it reached
+ * @details The mixer flushes the resampler when it reaches the end of the sequence. Feeding
+ *          a flushed soxr resampler more input crashed in _soxr_deinterleave (AU4-19J1)
+ */
+TEST_F(MixerTests, Process_SequenceGrowsAfterItsEndWasReached_KeepsMixing)
+{
+    //! [GIVEN] A mixer resampling to another rate, run past the end of the sequence
+    constexpr double OTHER_RATE = 48000.0;
+    constexpr double MIXER_END = 2 * CLIP_DURATION;
+    Mixer::Inputs inputs;
+    inputs.emplace_back(PlayableSequenceFactory::Create(*m_track, m_track->GetClipInterfaces()), Mixer::Stages {});
+    Mixer mixer(std::move(inputs), std::nullopt, true, Mixer::WarpOptions { &projectRef() },
+                0.0, MIXER_END, m_track->NChannels(), BUFFER_SIZE, false, OTHER_RATE, floatSample);
+    while (mixer.MixGetCurrentTime() < CLIP_DURATION + 0.1) {
+        ASSERT_EQ(mixer.Process(BUFFER_SIZE), BUFFER_SIZE);
+    }
+
+    //! [WHEN] The sequence grows, as a track recorded into does
+    const std::vector<float> more(static_cast<size_t>(CLIP_DURATION * SAMPLE_RATE), 0.0f);
+    m_track->Append(0, reinterpret_cast<constSamplePtr>(more.data()), floatSample, more.size());
+    m_track->Flush();
+
+    //! [THEN] The mixer goes on mixing (it crashed here before)
+    EXPECT_EQ(mixer.Process(BUFFER_SIZE), BUFFER_SIZE);
+}
 } // namespace au::au3audio
