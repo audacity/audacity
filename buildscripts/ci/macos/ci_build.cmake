@@ -2,44 +2,13 @@
 message(STATUS "Build MacOS")
 
 # Config
-set(ARTIFACTS_DIR "build.artifacts")
 set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
 
 # Options
-set(BUILD_NUMBER "" CACHE STRING "Build number")
-set(BUILD_MODE "" CACHE STRING "Build mode")
-set(BUILD_REVISION "" CACHE STRING "Build revision")
 set(CRASH_REPORT_URL "" CACHE STRING "Crash report url")
 set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio plugin validation processes")
 
-if (NOT BUILD_NUMBER)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_number.env" BUILD_NUMBER)
-endif()
-
-if (NOT BUILD_MODE)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
-endif()
-
-if (NOT BUILD_REVISION)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_revision.env" BUILD_REVISION)
-endif()
-
-set(APP_BUILD_MODE "dev")
-set(APP_SUFFIX "dev")
-if (BUILD_MODE STREQUAL "devel")
-    set(APP_BUILD_MODE "dev")
-    set(APP_SUFFIX "dev")
-elseif(BUILD_MODE STREQUAL "nightly")
-    set(APP_BUILD_MODE "dev")
-    set(APP_SUFFIX "nightly")
-elseif(BUILD_MODE STREQUAL "testing")
-    set(APP_BUILD_MODE "testing")
-    set(APP_SUFFIX "testing")
-elseif(BUILD_MODE STREQUAL "stable")
-    set(APP_BUILD_MODE "release")
-    set(APP_SUFFIX "")
-endif()
-
+include(${CMAKE_CURRENT_LIST_DIR}/../common/read_build_env.cmake)
 
 # Build
 set(CONFIG
