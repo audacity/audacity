@@ -22,56 +22,40 @@ include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
 
 file (STRINGS "${BUILD_DIR}/PREFIX.txt" INSTALL_DIR)
 
-set(PACKTYPE "appimage")
-# if [ "$BUILD_MODE" == "devel" ]; then PACKTYPE=appimage; fi
-# if [ "$BUILD_MODE" == "nightly" ]; then PACKTYPE=appimage; fi
-# if [ "$BUILD_MODE" == "testing" ]; then PACKTYPE=appimage; fi
-# if [ "$BUILD_MODE" == "stable" ]; then PACKTYPE=appimage; fi
-
-
-# echo "BUILD_MODE: $BUILD_MODE"
-# echo "BUILD_VERSION: $BUILD_VERSION"
-# echo "MAJOR_VERSION: $MAJOR_VERSION"
-# echo "PACKTYPE: $PACKTYPE"
-# echo "PACKARCH: $PACKARCH"
-# echo "INSTALL_DIR: $INSTALL_DIR"
-
 audacity_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
 
-if(PACKTYPE STREQUAL "appimage")
-    # To enable automatic updates for AppImages, set UPDATE_INFORMATION according to
-    # https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
-    if (BUILD_MODE STREQUAL "stable")
-        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest|audacity-linux-*-${PACKARCH}.AppImage.zsync")
-    elseif (BUILD_MODE STREQUAL "testing")
-        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest-all|audacity-linux-*-${PACKARCH}.AppImage.zsync")
-    endif()
+# To enable automatic updates for AppImages, set UPDATE_INFORMATION according to
+# https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
+if (BUILD_MODE STREQUAL "stable")
+    set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+elseif (BUILD_MODE STREQUAL "testing")
+    set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest-all|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+endif()
 
-    set(LOCAL_ROOT_PATH "${CMAKE_CURRENT_LIST_DIR}/_deps")
-    get_filename_component(_repo_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
-    include("${_repo_root}/muse_deps/buildtools/manifest.cmake")
-    require_tool(appimagetool)
-    require_tool(linuxdeploy)
-    require_tool(linuxdeploy-plugin-qt)
-    require_tool(appimageupdatetool)
+set(LOCAL_ROOT_PATH "${CMAKE_CURRENT_LIST_DIR}/_deps")
+get_filename_component(_repo_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+include("${_repo_root}/muse_deps/buildtools/manifest.cmake")
+require_tool(appimagetool)
+require_tool(linuxdeploy)
+require_tool(linuxdeploy-plugin-qt)
+require_tool(appimageupdatetool)
 
+execute_process(
+    COMMAND bash ${CMAKE_CURRENT_LIST_DIR}/make_appimage.sh "${INSTALL_DIR}" "${ARTIFACT_NAME}" "${PACKARCH}" "${BUILD_TOOLS}/environment.sh"
+)
+
+execute_process(
+    COMMAND mv "${INSTALL_DIR}/../${ARTIFACT_NAME}" "${ARTIFACTS_DIR}/"
+)
+
+# Package file name, for the later CI steps (checksum, release)
+file(WRITE ${ARTIFACTS_DIR}/env/artifact_name.env ${ARTIFACT_NAME})
+
+if (DEFINED ENV{UPDATE_INFORMATION})
+    # zsync file contains data for automatic delta updates
     execute_process(
-        COMMAND bash ${CMAKE_CURRENT_LIST_DIR}/make_appimage.sh "${INSTALL_DIR}" "${ARTIFACT_NAME}" "${PACKARCH}" "${BUILD_TOOLS}/environment.sh"
+        COMMAND mv "${INSTALL_DIR}/../${ARTIFACT_NAME}.zsync" "${ARTIFACTS_DIR}/"
     )
-
-    execute_process(
-        COMMAND mv "${INSTALL_DIR}/../${ARTIFACT_NAME}" "${ARTIFACTS_DIR}/"
-    )
-
-    # Package file name, for the later CI steps (checksum, release)
-    file(WRITE ${ARTIFACTS_DIR}/env/artifact_name.env ${ARTIFACT_NAME})
-
-    if (DEFINED ENV{UPDATE_INFORMATION})
-        # zsync file contains data for automatic delta updates
-        execute_process(
-            COMMAND mv "${INSTALL_DIR}/../${ARTIFACT_NAME}.zsync" "${ARTIFACTS_DIR}/"
-        )
-    endif()
 endif()
 
 message(STATUS "Package has finished!")
