@@ -260,6 +260,10 @@ bool ApplicationActionController::eventFilter(QObject* watched, QEvent* event)
 
 void ApplicationActionController::processPendingEvents()
 {
+    if (!applicationEventController()) {
+        return;
+    }
+
     for (const std::unique_ptr<QEvent>& event : applicationEventController()->takePendingEvents()) {
         if (event->type() == QEvent::FileOpen) {
             handleFileOpenEvent(static_cast<const QFileOpenEvent*>(event.get()));
