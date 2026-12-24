@@ -371,12 +371,22 @@ muse::Ret ProjectActionsController::importFiles(const Params& params)
         }
     }
 
-    return project->import(filePaths);
+    return doImport(project, filePaths);
 }
 
 muse::Ret ProjectActionsController::importFile(const ImportFileCommand& command)
 {
     return importFiles({ { PROJECT_FILES_PARAM, Val(ValList { Val(command.file) }) } });
+}
+
+muse::Ret ProjectActionsController::doImport(const IAudacityProjectPtr& project, const muse::io::paths_t& paths)
+{
+    const Ret ret = project->import(paths);
+    if (!ret && ret.code() != static_cast<int>(Ret::Code::Cancel)) {
+        toastService()->showError(trc("project", "Couldn’t import"), ret.text());
+    }
+
+    return ret;
 }
 
 muse::Ret ProjectActionsController::importStartupMedia(const Params& params)
@@ -446,7 +456,7 @@ muse::Ret ProjectActionsController::processMediaFiles(const muse::io::paths_t& p
         return ret;
     }
 
-    return project->import(actualPaths);
+    return doImport(project, actualPaths);
 }
 
 bool ProjectActionsController::isUrlSupported(const QUrl& url) const
@@ -1511,7 +1521,7 @@ muse::Ret ProjectActionsController::openCloudAudioFile(const Params& params)
             return;
         }
 
-        const auto importRet = newproject->import(muse::io::paths_t { localPath });
+        const Ret importRet = doImport(newproject, muse::io::paths_t { localPath });
         fileSystem()->remove(localPath);
         if (!importRet) {
             LOGE() << importRet.toString();

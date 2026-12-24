@@ -7,8 +7,10 @@
 #include "../internal/projectactionscontroller.h"
 
 #include "context/tests/mocks/globalcontextmock.h"
+#include "global/tests/mocks/filesystemmock.h"
 #include "interactive/tests/mocks/interactivemock.h"
 #include "record/tests/mocks/recordmock.h"
+#include "toast/tests/mocks/toastservicemock.h"
 #include "trackedit/tests/mocks/trackeditinteractionmock.h"
 
 #include "mocks/audacityprojectmock.h"
@@ -17,6 +19,7 @@
 #include "mocks/recentfilescontrollermock.h"
 
 using ::testing::_;
+using ::testing::A;
 using ::testing::InSequence;
 using ::testing::NiceMock;
 using ::testing::Return;
@@ -25,7 +28,7 @@ using Button = muse::IInteractive::Button;
 
 namespace au::project {
 //! Closing a project, or quitting, while it has unsaved changes: the prompt, and what it does
-//! with a recording that is still running
+//! with a recording that is still running. And what the user is told when an import fails
 class ProjectActionsControllerTests : public ::testing::Test
 {
 public:
@@ -39,12 +42,15 @@ public:
         m_record = std::make_shared<NiceMock<record::RecordMock> >();
         m_recentFiles = std::make_shared<NiceMock<RecentFilesControllerMock> >();
         m_cloudProjects = std::make_shared<NiceMock<au3cloud::CloudProjectsProviderMock> >();
+        m_toastService = std::make_shared<NiceMock<muse::toast::ToastServiceMock> >();
 
         m_controller->globalContext.set(m_globalContext);
         m_controller->interactive.set(m_interactive);
         m_controller->record.set(m_record);
         m_controller->recentFilesController.set(m_recentFiles);
         m_controller->cloudProjectsProvider.set(m_cloudProjects);
+        m_controller->toastService.set(m_toastService);
+        m_controller->fileSystem.set(std::make_shared<NiceMock<muse::io::FileSystemMock> >());
         m_controller->audioComService.set(std::make_shared<NiceMock<au3cloud::Au3AudioComServiceMock> >());
         m_controller->trackeditInteraction.set(std::make_shared<NiceMock<trackedit::TrackeditInteractionMock> >());
 
@@ -75,6 +81,12 @@ public:
         (expectation.WillOnce(Return(muse::IInteractive::Result(int(buttons)))), ...);
     }
 
+    //! The import command, given one file
+    muse::Ret importFile(const muse::io::path_t& file)
+    {
+        return m_controller->importFiles({ { PROJECT_FILES_PARAM, muse::Val(muse::ValList { muse::Val(file) }) } });
+    }
+
     std::shared_ptr<ProjectActionsController> m_controller;
     std::shared_ptr<AudacityProjectMock> m_project;
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
@@ -82,6 +94,7 @@ public:
     std::shared_ptr<record::RecordMock> m_record;
     std::shared_ptr<RecentFilesControllerMock> m_recentFiles;
     std::shared_ptr<au3cloud::CloudProjectsProviderMock> m_cloudProjects;
+    std::shared_ptr<muse::toast::ToastServiceMock> m_toastService;
 };
 
 TEST_F(ProjectActionsControllerTests, QuitWhileRecording_AsksAboutSaving)
@@ -195,5 +208,31 @@ TEST_F(ProjectActionsControllerTests, NoUnsavedChanges_ClosesWithoutAsking)
 
     //! [WHEN] Closing
     EXPECT_TRUE(m_controller->closeOpenedProject());
+}
+
+TEST_F(ProjectActionsControllerTests, ImportFails_TellsTheUserWhy)
+{
+    //! [GIVEN] The file cannot be imported, and the importer says why
+    ON_CALL(*m_project, import(A<const muse::io::paths_t&>(), _))
+    .WillByDefault(Return(muse::make_ret(muse::Ret::Code::InternalError, "not an audio file")));
+
+    //! [THEN] The user is told why
+    EXPECT_CALL(*m_toastService, showError(_, "not an audio file")).Times(1);
+
+    //! [WHEN] Importing the file
+    EXPECT_FALSE(importFile("text.wav"));
+}
+
+TEST_F(ProjectActionsControllerTests, ImportCancelled_TellsNothing)
+{
+    //! [GIVEN] The user cancels the import
+    ON_CALL(*m_project, import(A<const muse::io::paths_t&>(), _))
+    .WillByDefault(Return(muse::make_ret(muse::Ret::Code::Cancel)));
+
+    //! [THEN] No error is shown for the user's own choice
+    EXPECT_CALL(*m_toastService, showError(_, _)).Times(0);
+
+    //! [WHEN] Importing the file
+    EXPECT_FALSE(importFile("some.wav"));
 }
 }

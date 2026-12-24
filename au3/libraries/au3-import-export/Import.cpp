@@ -49,6 +49,50 @@ ImportFileHandle
 #include "ImportProgressListener.h"
 #include "au3-basic-ui/BasicUI.h"
 
+#ifdef __WXMAC__
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <atomic>
+#include <chrono>
+#include <memory>
+#include <thread>
+
+namespace {
+bool IsDataless(const wxString& path)
+{
+    struct stat s;
+    return stat(path.data(), &s) == 0 && S_ISREG(s.st_mode) && (s.st_flags & SF_DATALESS);
+}
+
+// Reading a dataless file makes the system fetch its data
+class Download
+{
+public:
+    explicit Download(const wxString& path)
+    {
+        std::thread([path = std::string(path.data()), failed = m_failed] {
+            const int fd = open(path.c_str(), O_RDONLY);
+            if (fd < 0) {
+                *failed = true;
+                return;
+            }
+            char byte;
+            if (read(fd, &byte, 1) < 0) {
+                *failed = true;
+            }
+            close(fd);
+        }).detach();
+    }
+
+    bool Failed() const { return *m_failed; }
+
+private:
+    const std::shared_ptr<std::atomic<bool> > m_failed = std::make_shared<std::atomic<bool> >(false);
+};
+}
+#endif
+
 namespace {
 //Proxy class used by importer to capture import result
 class ImportProgressResultProxy final : public ImportProgressListener
@@ -614,25 +658,25 @@ bool Importer::Import(
         wxLogMessage(wxT("Opening with %s"), plugin->GetPluginStringID());
 
 #ifdef __WXMAC__
-        struct stat s;
-        memset(&s, 0, sizeof(struct stat));
-        auto err = stat(fName.data(), &s);
-        if (err != 0 || (S_ISREG(s.st_mode) && s.st_blocks == 0)) {
+        if (IsDataless(fName)) {
+            const Download download(fName);
             int dialogStyle = BasicUI::ProgressCanAbort | BasicUI::ProgressAppModal | BasicUI::ProgressShowElapsedTime
                               | BasicUI::ProgressSmooth;
             auto dialog
                 = BasicUI::MakeGenericProgress({}, TranslatableString("import-export", "Importing files"),
-                                               //: %1 is the name of the file being imported
-                                               TranslatableString("import-export", "Importing %1…").arg(fName.AfterLast(wxFileName::GetPathSeparator())), dialogStyle);
-            while (err != 0 || s.st_blocks == 0)
-            {
+                                               //: %1 is the name of the file being downloaded from the cloud
+                                               TranslatableString("import-export", "Downloading %1…").arg(fName.AfterLast(wxFileName::GetPathSeparator())), dialogStyle);
+            while (IsDataless(fName)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
                 BasicUI::Yield();
-                if (dialog->Pulse() != BasicUI::ProgressResult::Success) {
-                    errorMessage = TranslatableString("import-export", "Operation was canceled by user");
+                if (download.Failed()) {
+                    //: %1 is the name of the file
+                    errorMessage = TranslatableString("import-export", "“%1” could not be downloaded from the cloud.").Format(fName);
                     return false;
                 }
-                memset(&s, 0, sizeof(struct stat));
-                err = stat(fName.data(), &s);
+                if (dialog->Pulse() != BasicUI::ProgressResult::Success) {
+                    return false;
+                }
             }
         }
 #endif
@@ -797,18 +841,19 @@ bool Importer::Import(
         }
 
         // we were not able to recognize the file type
-        TranslatableString extraMessages;
+        QString extraMessages;
         for (const auto& importPlugin : sImportPluginList()) {
             auto message = importPlugin->FailureHint();
             if (!message.empty()) {
-                extraMessages += message;
-                extraMessages += TranslatableString::untranslatable("\n");
+                extraMessages += extraMessages.isEmpty() ? QStringLiteral("\n\n") : QStringLiteral("\n");
+                extraMessages += message.translated();
             }
         }
 
         /*: %s will be the filename */
-        errorMessage = TranslatableString("import-export", "Audacity did not recognize the type of the file “%1”.\n\n%2For uncompressed files, also try File > Import > Raw Data.")
-                       .Format(fName, extraMessages);
+        errorMessage = TranslatableString("import-export", "Audacity did not recognize the type of the file “%1”.%2")
+                       .Format(fName, TranslatableString::untranslatable(extraMessages));
+        // TODO: also suggest File > Import > Raw Data once Audacity 4 has it: https://github.com/audacity/audacity/issues/11592
     } else {
         // We DO have a plugin for this file, but import failed.
         TranslatableString pluglist;
