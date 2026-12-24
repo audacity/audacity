@@ -90,6 +90,7 @@ private:
     QString matchPresetForCurrentSettings() const;
     void captureInitialPresetState();
     bool restorePresetState();
+    QString lastUsedPresetId(const EffectId& effectId) const;
     void restoreLastUsedPreset(const EffectId& effectId);
     void restoreMatchedPresetForCurrentSettings();
     void persistPresetState();

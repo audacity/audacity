@@ -7,6 +7,7 @@
 
 #include "modularity/ioc.h"
 #include "../ieffectsprovider.h"
+#include "../ieffectsconfiguration.h"
 #include "../ieffectinstancesregister.h"
 
 #include "../effectstypes.h"
@@ -16,6 +17,7 @@ namespace au::effects {
 class EffectPresetsProvider : public IEffectPresetsProvider, public muse::Contextable
 {
     muse::GlobalInject<IEffectsProvider> effectsProvider;
+    muse::GlobalInject<IEffectsConfiguration> configuration;
     muse::GlobalInject<IEffectInstancesRegister> instancesRegister;
 
 public:
