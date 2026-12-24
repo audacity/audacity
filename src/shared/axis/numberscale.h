@@ -263,7 +263,7 @@ public:
 
 private:
     const AxisScale mType;
-    float mValue0;
-    float mValue1;
+    float mValue0 = 0.0f;
+    float mValue1 = 1.0f;
 };
 }

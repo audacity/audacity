@@ -24,7 +24,7 @@ long long au::spectrogram::timeToPosition(const ViewInfo& viewInfo, double proje
     if (t < INT64_MIN) {
         return INT64_MIN;
     }
-    if (t > INT64_MAX) {
+    if (t >= static_cast<double>(INT64_MAX)) {
         return INT64_MAX;
     }
     t = std::floor(t);
