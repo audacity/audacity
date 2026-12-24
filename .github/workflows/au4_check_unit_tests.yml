@@ -51,6 +51,9 @@ jobs:
       run: |
         sudo apt-get update && sudo apt-get install -y ccache
         bash ./muse/buildscripts/ci/tools/setup_ccache_config.sh
+        # Debug build with tests: the 1 GB set by setup_ccache_config.sh is too small, the cache evicts itself during the build.
+        # An env variable, since CCACHE_DIR only applies from the next step on; it also overrides ccache.conf.
+        echo "CCACHE_MAXSIZE=3G" >> $GITHUB_ENV
 
     - name: Free up disk space
       run: |
@@ -144,7 +147,8 @@ jobs:
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
-      if: always()
+      # Not on PRs: a PR's cache is only readable by that PR, and saving it evicts master's cache (10 GB repo limit).
+      if: always() && github.event_name != 'pull_request' && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
