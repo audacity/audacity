@@ -29,9 +29,6 @@ if (NOT AU4_BUILD_MODE)
     set(AU4_BUILD_MODE "dev")
 endif()
 
-# Set revision for local builds
-include(TryUseLocalRevision)
-
 message(STATUS "AU4_BUILD_CONFIGURATION: ${AU4_BUILD_CONFIGURATION}")
 message(STATUS "AU4_BUILD_MODE: ${AU4_BUILD_MODE}")
 message(STATUS "AU4_BUILD_NUMBER: ${CMAKE_BUILD_NUMBER}")
