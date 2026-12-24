@@ -3,7 +3,9 @@
  */
 #pragma once
 
+#include <chrono>
 #include <map>
+#include <string>
 #include <optional>
 #include <set>
 
@@ -167,6 +169,8 @@ private:
     void reloadNotesData();
     void notifyDataAndSelectionChanged();
     void pruneSelection();
+    void auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity = -1);
+    void auditionSelectedNotes(double durationSec = 0.32);
     void cancelActiveDrag();
     void commitPreviewChanges();
 
@@ -242,5 +246,8 @@ private:
     int64_t m_hoverNoteId = -1;
     bool m_lastPressWasEmptyGrid = false;
     bool m_initialPitchFitDone = false;
+    std::string m_auditionInstrumentRef;
+    int m_lastDragChimePitch = -1;
+    std::chrono::steady_clock::time_point m_lastChimeTime {};
 };
 }

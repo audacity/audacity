@@ -14,6 +14,7 @@ class InstrumentMenuModel : public muse::uicomponents::AbstractMenuModel
 
 public:
     explicit InstrumentMenuModel(QObject* parent = nullptr);
+    ~InstrumentMenuModel() override;
 
     QObject* trackItem() const { return m_trackItem; }
     void setTrackItem(QObject* item);
@@ -25,6 +26,7 @@ signals:
     void trackItemChanged();
 
 private:
+    muse::uicomponents::MenuItem* presetItem(const std::string& ref, const std::string& name, const std::string& colorHex, const std::string& currentRef);
     QObject* m_trackItem = nullptr;
 };
 }

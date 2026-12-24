@@ -180,9 +180,40 @@ au::trackedit::Track DomConverter::track(const Au3Track* track)
     au4t.mute = trackMute(track);
     au4t.pan = trackPan(track);
     if (const auto* midiTrack = dynamic_cast<const MidiTrack*>(track)) {
-        au4t.instrumentId = midiTrack->GetInstrument();
+        au4t.instrument = muse::String::fromStdString(midiTrack->GetInstrumentRef());
     }
     return au4t;
+}
+
+au::trackedit::Clip DomConverter::clip(const Au3MidiTrack* midiTrack, const MidiClipSpan* span)
+{
+    trackedit::Clip clip;
+    if (!midiTrack || !span) {
+        return clip;
+    }
+    clip.key = trackedit::ClipKey { midiTrack->GetId(), span->id };
+    uint64_t contentHash = 1469598103934665603ULL;
+    for (const auto& n : midiTrack->GetNotes()) {
+        if (n.startTime >= span->startTime - 1e-6 && n.startTime < span->endTime() + 1e-6) {
+            const uint64_t vals[4] = {
+                static_cast<uint64_t>(n.pitch),
+                static_cast<uint64_t>(static_cast<long long>(n.startTime * 1e6)),
+                static_cast<uint64_t>(static_cast<long long>(n.duration * 1e6)),
+                static_cast<uint64_t>(n.velocity)
+            };
+            for (uint64_t v : vals) {
+                contentHash = (contentHash ^ v) * 1099511628211ULL;
+            }
+        }
+    }
+    clip.clipVersion = static_cast<int>(contentHash & 0x7fffffffULL);
+    clip.title = wxToString(midiTrack->GetName());
+    clip.colorIndex = TrackColor::Get(midiTrack).GetColorIndex();
+    clip.isAutoColor = true;
+    clip.startTime = span->startTime;
+    clip.endTime = span->endTime();
+    clip.stereo = false;
+    return clip;
 }
 
 au::trackedit::Track DomConverter::labelTrack(const Au3LabelTrack* labelTrack)

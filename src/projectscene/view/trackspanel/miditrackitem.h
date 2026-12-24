@@ -13,7 +13,7 @@ class MidiTrackItem : public WaveTrackItem
 {
     Q_OBJECT
 
-    Q_PROPERTY(int instrumentId READ instrumentId NOTIFY instrumentChanged FINAL)
+    Q_PROPERTY(QString instrumentRef READ instrumentRef NOTIFY instrumentChanged FINAL)
     Q_PROPERTY(QString instrumentName READ instrumentName NOTIFY instrumentChanged FINAL)
     Q_PROPERTY(QColor instrumentColor READ instrumentColor NOTIFY instrumentChanged FINAL)
 
@@ -22,18 +22,18 @@ public:
 
     void init(const trackedit::Track& track) override;
 
-    int instrumentId() const { return m_instrumentId; }
+    QString instrumentRef() const { return m_instrumentRef; }
     QString instrumentName() const;
     QColor instrumentColor() const;
 
-    Q_INVOKABLE void setInstrument(int instrumentId);
+    Q_INVOKABLE void setInstrumentRef(const QString& instrumentRef);
     Q_INVOKABLE void openPianoRoll() const;
 
 signals:
     void instrumentChanged();
 
 private:
-    int m_instrumentId = 0;
+    QString m_instrumentRef;
 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction { this };

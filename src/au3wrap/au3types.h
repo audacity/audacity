@@ -22,6 +22,7 @@ using LabelTrackList = std::vector<LabelTrack*>;
 
 struct MidiNote;
 class MidiTrack;
+struct MidiClipSpan;
 
 namespace au::au3 {
 using Au3Project = ::AudacityProject;

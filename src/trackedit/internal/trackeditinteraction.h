@@ -30,7 +30,9 @@ private:
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceClips(const ClipKeyList& clipKeyList) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
-    bool setTrackInstrument(const trackedit::TrackId trackId, int instrumentId) override;
+    bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
+    muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
     bool changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle) override;
     bool changeClipPitch(const ClipKey& clipKey, int pitch) override;
     bool resetClipPitch(const ClipKey& clipKey) override;

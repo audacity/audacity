@@ -19,6 +19,7 @@
 #include "framework/global/types/uri.h"
 #include "framework/global/types/val.h"
 #include "project/projectcommands.h"
+#include "au3-midi-track/NoteAuditioner.h"
 
 #include "pianokeyboardview.h"
 
@@ -251,6 +252,13 @@ void PianoRollView::init()
             notifyDataAndSelectionChanged();
         }, muse::async::Asyncable::Mode::SetReplace);
     }
+    if (const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr) {
+        prj->trackChanged().onReceive(this, [this](const trackedit::Track& t) {
+            if (static_cast<qint64>(t.id) == m_trackId) {
+                m_auditionInstrumentRef = t.instrument.toStdString();
+            }
+        }, muse::async::Asyncable::Mode::SetReplace);
+    }
 
     loadNotes();
     reloadTempo();
@@ -271,6 +279,9 @@ void PianoRollView::loadNotes()
         return;
     }
 
+    if (const auto tr = prj->track(static_cast<trackedit::TrackId>(m_trackId)); tr.has_value()) {
+        m_auditionInstrumentRef = tr->instrument.toStdString();
+    }
     m_noteList = prj->noteList(static_cast<trackedit::TrackId>(m_trackId));
 
     m_noteList.onChanged(this, [this]() {
@@ -430,6 +441,33 @@ void PianoRollView::selectAllNotes()
         ids.insert(n.key.itemId);
     }
     setSelectedInternal(ids);
+    auditionSelectedNotes(0.3);
+}
+
+void PianoRollView::auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity)
+{
+    if (pitches.empty()) {
+        return;
+    }
+    const int vel = velocity > 0 ? velocity : m_defaultVelocity;
+    NoteAuditioner::instance().audition(m_auditionInstrumentRef, pitches, vel, durationSec, 6);
+}
+
+void PianoRollView::auditionSelectedNotes(double durationSec)
+{
+    std::vector<int> pitches;
+    int velSum = 0;
+    int count = 0;
+    for (const Note& n : m_noteList) {
+        if (isSelected(n.key.itemId)) {
+            pitches.push_back(n.pitch);
+            velSum += n.velocity;
+            ++count;
+        }
+    }
+    if (!pitches.empty()) {
+        auditionNotes(pitches, durationSec, count > 0 ? velSum / count : m_defaultVelocity);
+    }
 }
 
 void PianoRollView::clearSelection()
@@ -484,6 +522,11 @@ void PianoRollView::transposeSelectedNotes(int semitones)
     }
     if (!updates.empty()) {
         trackeditInteraction()->setNotes(updates, true);
+        std::vector<int> newPitches;
+        for (const Note& n : updates) {
+            newPitches.push_back(n.pitch);
+        }
+        auditionNotes(newPitches, 0.3);
     }
 }
 
@@ -741,6 +784,17 @@ void PianoRollView::updateMovePreview(const QPointF& pos, Qt::KeyboardModifiers 
         preview.startTime = std::max(0.0, orig.startTime + dt);
         preview.pitch = orig.pitch + dpitch;
         m_previewNotes[id] = preview;
+    }
+
+    const auto anchorNow = m_previewNotes.find(m_pressNoteId);
+    if (anchorNow != m_previewNotes.end() && anchorNow->second.pitch != m_lastDragChimePitch) {
+        const auto now = std::chrono::steady_clock::now();
+        const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - m_lastChimeTime).count();
+        if (ms >= 35) {
+            m_lastDragChimePitch = anchorNow->second.pitch;
+            m_lastChimeTime = now;
+            auditionNotes({ anchorNow->second.pitch }, 0.22, anchorNow->second.velocity);
+        }
     }
 }
 
@@ -1198,6 +1252,16 @@ void PianoRollView::mousePressEvent(QMouseEvent* event)
             setSelectedInternal({ id });
         }
 
+        if (const Note* clicked = findDomainNote(id); clicked && isSelected(id)) {
+            if (m_selectedIds.size() <= 1) {
+                auditionNotes({ clicked->pitch }, 0.38, clicked->velocity);
+            } else {
+                auditionSelectedNotes(0.32);
+            }
+            m_lastDragChimePitch = clicked->pitch;
+            m_lastChimeTime = std::chrono::steady_clock::now();
+        }
+
         m_pressNoteId = id;
         for (const Note& n : m_noteList) {
             if (isSelected(n.key.itemId)) {
@@ -1335,12 +1399,21 @@ void PianoRollView::mouseReleaseEvent(QMouseEvent* event)
         m_dragKind = DragKind::None;
         m_movedDuringDrag = false;
         update();
+        if (!m_selectedIds.empty()) {
+            auditionSelectedNotes(0.3);
+        }
         event->accept();
         return;
     }
 
     if (m_dragKind != DragKind::None) {
+        const DragKind finishedKind = m_dragKind;
+        const bool didMove = m_movedDuringDrag;
+        const int finalChimePitch = m_lastDragChimePitch;
         commitPreviewChanges();
+        if (finishedKind == DragKind::Move && didMove && finalChimePitch >= 0) {
+            auditionNotes({ finalChimePitch }, 0.3);
+        }
         event->accept();
         return;
     }

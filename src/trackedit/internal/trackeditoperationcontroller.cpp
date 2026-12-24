@@ -91,13 +91,23 @@ bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId tra
     return false;
 }
 
-bool TrackeditOperationController::setTrackInstrument(const trackedit::TrackId trackId, int instrumentId)
+bool TrackeditOperationController::setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef)
 {
-    if (tracksInteraction()->setTrackInstrument(trackId, instrumentId)) {
+    if (tracksInteraction()->setTrackInstrument(trackId, instrumentRef)) {
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Instrument"), muse::trc("trackedit", "Changed instrument"));
         return true;
     }
     return false;
+}
+
+muse::RetVal<muse::String> TrackeditOperationController::importSoundFont(const std::string& filePath)
+{
+    return tracksInteraction()->importSoundFont(filePath);
+}
+
+muse::RetVal<muse::String> TrackeditOperationController::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    return tracksInteraction()->createCustomTone(name, params, colorHex);
 }
 
 bool TrackeditOperationController::changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle)

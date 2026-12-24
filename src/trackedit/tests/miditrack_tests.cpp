@@ -12,6 +12,8 @@
 #include <QTemporaryDir>
 
 #include "au3-midi-track/MidiTrack.h"
+#include "au3-midi-track/InstrumentCatalog.h"
+#include "au3-midi-track/NoteAuditioner.h"
 #include "au3-xml/XMLWriter.h"
 #include "au3wrap/internal/au3project.h"
 #include "au3wrap/internal/domconverter.h"
@@ -188,6 +190,7 @@ TEST_F(MidiTrackTests, CopyCutPasteClearAndTimeSpansBehaveConsistently)
 TEST_F(MidiTrackTests, SoftwareSynthesisProducesAudioOnlyDuringNotes)
 {
     auto track = std::make_shared<MidiTrack>();
+    track->SetInstrumentRef("proc:0");
     // Note plays from 0.2s to 0.7s (A4 = 440Hz)
     track->AddNote(makeMidiNote(69, 0.2, 0.5, 110));
 
@@ -327,26 +330,28 @@ TEST_F(MidiTrackTests, ImportMidiTempoDefaultsAndExplicitTempoAreHonored)
     EXPECT_FALSE(corruptTrack->ImportMIDI(wxString::FromUTF8(corruptPath.c_str())));
 }
 
-TEST_F(MidiTrackTests, InstrumentsClampClonePersistAndRoundTripGmProgram)
+TEST_F(MidiTrackTests, InstrumentRefsCloneAndRoundTripGmProgram)
 {
-    EXPECT_EQ(MidiTrack::NUM_INSTRUMENTS, 12);
+    auto& cat = InstrumentCatalog::instance();
+    cat.initialize();
 
     auto track = std::make_shared<MidiTrack>();
-    EXPECT_EQ(track->GetInstrument(), 0); // Grand Piano default
+    EXPECT_FALSE(track->GetInstrumentRef().empty());
 
-    track->SetInstrument(99);
-    EXPECT_EQ(track->GetInstrument(), MidiTrack::NUM_INSTRUMENTS - 1);
-    track->SetInstrument(-5);
-    EXPECT_EQ(track->GetInstrument(), 0);
+    track->SetInstrumentRef("proc:4");
+    EXPECT_EQ(track->GetInstrumentRef(), "proc:4");
 
-    track->SetInstrument(4); // Strings
-    track->AddNote(makeMidiNote(60, 0.0, 0.5, 100));
+    // Unknown refs normalize to catalog default
+    track->SetInstrumentRef("nonexistent-ref");
+    EXPECT_EQ(track->GetInstrumentRef(), cat.defaultInstrumentRef());
 
+    track->SetInstrumentRef("proc:4");
     auto dup = std::dynamic_pointer_cast<MidiTrack>(track->Duplicate());
     ASSERT_NE(dup, nullptr);
-    EXPECT_EQ(dup->GetInstrument(), 4);
+    EXPECT_EQ(dup->GetInstrumentRef(), "proc:4");
 
-    // MIDI file export/import round-trips instrument via GM program change
+    // MIDI export/import writes GM program change and selects matching SoundFont GM preset (or synth fallback)
+    track->AddNote(makeMidiNote(60, 0.0, 0.5, 100));
     QTemporaryDir dir;
     ASSERT_TRUE(dir.isValid());
     const std::string midiPath = (dir.path() + "/instrument_roundtrip.mid").toStdString();
@@ -354,20 +359,16 @@ TEST_F(MidiTrackTests, InstrumentsClampClonePersistAndRoundTripGmProgram)
 
     auto imported = std::make_shared<MidiTrack>();
     ASSERT_TRUE(imported->ImportMIDI(wxString::FromUTF8(midiPath.c_str())));
-    EXPECT_EQ(imported->GetInstrument(), 4);
+    const std::string expectedImportRef = cat.findEntry("sf:gm:0:48") ? "sf:gm:0:48" : "proc:4";
+    EXPECT_EQ(imported->GetInstrumentRef(), expectedImportRef);
     ASSERT_EQ(imported->GetNotes().size(), 1u);
-
-    // GM family mapping picks a sensible instrument for arbitrary GM programs
-    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(48), 4);
-    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(25), 9); // Guitar family
-    EXPECT_EQ(MidiTrack::InstrumentForGmProgram(33), 8); // Bass exact
 }
 
 TEST_F(MidiTrackTests, SoftwareInstrumentsProduceDistinctBoundedAudio)
 {
-    auto render = [](int instrument) {
+    auto render = [](const std::string& ref) {
         auto track = std::make_shared<MidiTrack>();
-        track->SetInstrument(instrument);
+        track->SetInstrumentRef(ref);
         track->AddNote(makeMidiNote(60, 0.0, 0.4, 100));
         std::vector<float> buf(22050, 0.0f);
         const samplePtr ptrs[1] = { reinterpret_cast<samplePtr>(buf.data()) };
@@ -376,9 +377,9 @@ TEST_F(MidiTrackTests, SoftwareInstrumentsProduceDistinctBoundedAudio)
         return buf;
     };
 
-    const auto piano = render(0);
-    const auto strings = render(4);
-    const auto organ = render(3);
+    const auto piano = render("proc:0");
+    const auto strings = render("proc:4");
+    const auto organ = render("proc:3");
 
     double maxDiffPianoStrings = 0.0;
     double maxAbs = 0.0;
@@ -392,13 +393,19 @@ TEST_F(MidiTrackTests, SoftwareInstrumentsProduceDistinctBoundedAudio)
     EXPECT_GT(maxAbs, 0.01);
 }
 
-TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesInstrument)
+TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesInstrumentAndClips)
 {
     testtools::removeProjectIfExists(m_savedPath);
     auto& tracks = Au3TrackList::Get(projectRef());
-    MidiTrack* track = ::MidiTrack::Create(tracks, wxT("Brass Section"));
-    track->SetInstrument(7);
+    MidiTrack* track = ::MidiTrack::Create(tracks, wxT("Lead"));
+    track->SetInstrumentRef("proc:7");
     track->AddNote(makeMidiNote(64, 0.5, 0.5, 105));
+    track->AddNote(makeMidiNote(67, 0.75, 0.5, 95));
+    track->EnsureClipSpans();
+
+    const size_t spansBefore = track->GetClipSpans().size();
+    ASSERT_GE(spansBefore, 1u);
+    const double firstSpanStart = track->GetClipSpans()[0].startTime;
 
     ASSERT_TRUE(m_au3ProjectAccessor->save(muse::io::path_t(m_savedPath)));
 
@@ -414,7 +421,9 @@ TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesInstrument)
         }
     }
     ASSERT_NE(loadedMidi, nullptr);
-    EXPECT_EQ(loadedMidi->GetInstrument(), 7);
+    EXPECT_EQ(loadedMidi->GetInstrumentRef(), "proc:7");
+    ASSERT_EQ(loadedMidi->GetClipSpans().size(), spansBefore);
+    EXPECT_NEAR(loadedMidi->GetClipSpans()[0].startTime, firstSpanStart, 1e-9);
 
     loadedAccessor->close();
     testtools::removeProjectIfExists(m_savedPath);
@@ -472,4 +481,315 @@ TEST_F(MidiTrackTests, Aup4SaveAndReloadPreservesMidiTracksAndNotes)
 
     loadedAccessor->close();
     testtools::removeProjectIfExists(m_savedPath);
+}
+
+TEST_F(MidiTrackTests, SoundFontInstrumentsRenderAudioAndAuditionPcm)
+{
+    auto& cat = InstrumentCatalog::instance();
+    if (cat.defaultGmSoundFontPath().empty()) {
+        GTEST_SKIP() << "No system GM SoundFont installed";
+    }
+
+    auto track = std::make_shared<MidiTrack>();
+    const std::string ref = InstrumentCatalog::makeSfRef("gm", 0, 0); // Acoustic Grand Piano preset 0
+    ASSERT_NE(cat.findEntry(ref), nullptr);
+    track->SetInstrumentRef(ref);
+    EXPECT_EQ(track->GetInstrumentRef(), ref);
+
+    track->AddNote(makeMidiNote(60, 0.0, 0.5, 100));
+    track->AddNote(makeMidiNote(64, 0.5, 0.5, 90));
+    track->PrepareInstrument();
+
+    const size_t rate = 44100;
+    std::vector<float> buf(rate, 0.0f);
+    const samplePtr ptrs[1] = { reinterpret_cast<samplePtr>(buf.data()) };
+    sampleCount within(0);
+    ASSERT_TRUE(track->DoGet(0, 1, ptrs, floatSample, sampleCount(0), rate / 2, false, FillFormat::fillZero, true, &within));
+    double maxAbs = 0.0;
+    for (float v : buf) {
+        maxAbs = std::max(maxAbs, std::abs(static_cast<double>(v)));
+    }
+    EXPECT_GT(maxAbs, 0.001);
+    EXPECT_LE(maxAbs, 0.95);
+
+    // Offline audition rendering with applied SoundFont tone and group chord
+    auto& auditioner = NoteAuditioner::instance();
+    const std::vector<float> pcm = auditioner.renderAuditionPcm(ref, { 60, 64, 67 }, 100, 0.35);
+    ASSERT_FALSE(pcm.empty());
+    EXPECT_EQ(pcm.size() % 2, 0u);
+    double pcmPeak = 0.0;
+    for (float v : pcm) {
+        pcmPeak = std::max(pcmPeak, std::abs(static_cast<double>(v)));
+    }
+    EXPECT_GT(pcmPeak, 0.1);
+    EXPECT_LE(pcmPeak, 0.4);
+}
+
+TEST_F(MidiTrackTests, ClipSpansCopyPasteClearAndShiftBehaveConsistently)
+{
+    auto track = std::make_shared<MidiTrack>();
+    track->AddNote(makeMidiNote(60, 0.2, 0.4, 100));
+    track->AddNote(makeMidiNote(62, 0.6, 0.3, 90));
+    track->AddNote(makeMidiNote(64, 5.0, 0.5, 80)); // far away -> second clip span
+
+    ASSERT_EQ(track->GetClipSpans().size(), 2u);
+    const auto spans = track->GetClipSpans();
+
+    // Shift first span by +2 seconds moves its notes too
+    EXPECT_TRUE(track->ShiftNotesInSpan(spans[0].id, 2.0));
+    const MidiClipSpan* shifted = track->FindClipSpan(spans[0].id);
+    ASSERT_NE(shifted, nullptr);
+    EXPECT_NEAR(shifted->startTime, spans[0].startTime + 2.0, 1e-6);
+
+    // Copy first span and paste into another track at t=20 -> notes relative to paste position
+    auto copiedHolder = track->Copy(shifted->startTime, shifted->endTime());
+    auto copied = std::dynamic_pointer_cast<MidiTrack>(copiedHolder);
+    ASSERT_NE(copied, nullptr);
+
+    auto dest = std::make_shared<MidiTrack>();
+    dest->Paste(20.0, *copied, false);
+    ASSERT_EQ(dest->GetNotes().size(), 2u);
+    ASSERT_EQ(dest->GetClipSpans().size(), 1u);
+    EXPECT_GE(dest->GetClipSpans()[0].startTime, 20.0 - 0.01);
+
+    // Clear first original span removes its notes and span, leaving second span intact
+    const size_t secondId = track->GetClipSpans().back().id;
+    track->Clear(shifted->startTime, shifted->endTime(), false);
+    track->RemoveClipSpanById(spans[0].id);
+    EXPECT_EQ(track->FindClipSpan(spans[0].id), nullptr);
+    EXPECT_NE(track->FindClipSpan(secondId), nullptr);
+    EXPECT_EQ(track->GetNotes().size(), 1u);
+}
+
+TEST_F(MidiTrackTests, CatalogCustomTonePersistenceAndAuditionRender)
+{
+    QTemporaryDir sfDir;
+    QTemporaryDir presetDir;
+    ASSERT_TRUE(sfDir.isValid() && presetDir.isValid());
+
+    auto& cat = InstrumentCatalog::instance();
+    cat.setUserDirectories(sfDir.path().toStdString(), presetDir.path().toStdString());
+
+    MidiInstrumentSpec spec;
+    spec.harmonics[0] = 1.0f;
+    spec.harmonics[1] = 0.7f;
+    spec.harmonics[2] = 0.5f;
+    spec.attackSec = 0.02;
+    spec.sustain = 0.8;
+
+    const std::string ref = cat.saveCustomTone("My Test Tone", spec, "#61d9a4");
+    EXPECT_TRUE(ref.rfind("procu:") == 0);
+    ASSERT_NE(cat.findEntry(ref), nullptr);
+
+    // Persisted to JSON on disk and reloadable via reloadUserFiles
+    bool jsonFound = false;
+    for (const auto& entry : std::filesystem::directory_iterator(sfDir.path().toStdString().empty() ? "." : presetDir.path().toStdString())) {
+        if (entry.path().extension() == ".json") {
+            jsonFound = true;
+        }
+    }
+    EXPECT_TRUE(jsonFound);
+
+    cat.reloadUserFiles();
+    EXPECT_NE(cat.findEntry(ref), nullptr);
+    MidiInstrumentSpec loadedSpec;
+    ASSERT_TRUE(cat.getProceduralSpec(ref, loadedSpec));
+    EXPECT_NEAR(loadedSpec.sustain, 0.8, 1e-4);
+
+    // Custom spec renders audible PCM without opening audio hardware
+    auto& aud = NoteAuditioner::instance();
+    const auto pcm = aud.renderProceduralAuditionPcm(spec, { 60, 67 }, 100, 0.3);
+    ASSERT_FALSE(pcm.empty());
+    double peak = 0.0;
+    for (float v : pcm) {
+        peak = std::max(peak, std::abs(static_cast<double>(v)));
+    }
+    EXPECT_GT(peak, 0.05);
+
+    // Restore empty user dirs so singleton doesn't leak temp paths into other tests
+    cat.setUserDirectories("", "");
+}
+
+namespace {
+void sfAppendLE16(QByteArray& b, uint16_t v)
+{
+    b.append(char(v & 0xFF));
+    b.append(char((v >> 8) & 0xFF));
+}
+
+void sfAppendLE32(QByteArray& b, uint32_t v)
+{
+    for (int s = 0; s < 32; s += 8) {
+        b.append(char((v >> s) & 0xFF));
+    }
+}
+
+QByteArray sfRiffChunk(const char* id, const QByteArray& payload)
+{
+    QByteArray out(id, 4);
+    sfAppendLE32(out, static_cast<uint32_t>(payload.size()));
+    out.append(payload);
+    return out;
+}
+
+QByteArray sfListChunk(const char* type, const QByteArray& payload)
+{
+    QByteArray inner(type, 4);
+    inner.append(payload);
+    return sfRiffChunk("LIST", inner);
+}
+
+QByteArray sfName20(const char* name)
+{
+    QByteArray out(name);
+    while (out.size() < 20) {
+        out.append(char(0));
+    }
+    return out.left(20);
+}
+
+QByteArray buildMiniSoundFont()
+{
+    constexpr int SR = 22050;
+    QByteArray smpl;
+    for (int wave = 0; wave < 2; ++wave) {
+        for (int i = 0; i < SR; ++i) {
+            const double t = static_cast<double>(i) / SR;
+            const double v = (wave == 0)
+                ? 16000.0 * std::sin(2.0 * M_PI * 261.626 * t)
+                : 9000.0 * std::sin(2.0 * M_PI * 261.626 * t) + 6000.0 * std::sin(4.0 * M_PI * 261.626 * t);
+            sfAppendLE16(smpl, static_cast<uint16_t>(static_cast<int16_t>(v)));
+        }
+        smpl.append(QByteArray(92, char(0)));
+    }
+    const uint32_t totalSmplSamples = static_cast<uint32_t>(smpl.size() / 2);
+
+    QByteArray ifil, isng, inam;
+    sfAppendLE16(ifil, 2);
+    sfAppendLE16(ifil, 1);
+    isng.append("EMU8000\0", 8);
+    inam.append("Mini Test SF2\0", 14);
+
+    const QByteArray info = sfListChunk("INFO", sfRiffChunk("ifil", ifil) + sfRiffChunk("isng", isng) + sfRiffChunk("INAM", inam));
+    const QByteArray sdta = sfListChunk("sdta", sfRiffChunk("smpl", smpl));
+
+    QByteArray phdr;
+    phdr.append(sfName20("Test Lead"));
+    sfAppendLE16(phdr, 0); sfAppendLE16(phdr, 0); sfAppendLE16(phdr, 0); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0);
+    phdr.append(sfName20("Test Strings"));
+    sfAppendLE16(phdr, 24); sfAppendLE16(phdr, 0); sfAppendLE16(phdr, 1); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0);
+    phdr.append(sfName20("EOP"));
+    sfAppendLE16(phdr, 0); sfAppendLE16(phdr, 0); sfAppendLE16(phdr, 2); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0); sfAppendLE32(phdr, 0);
+
+    QByteArray pbag, pgen, pmod, inst, ibag, imod, igen, shdr;
+    sfAppendLE16(pbag, 0); sfAppendLE16(pbag, 0);
+    sfAppendLE16(pbag, 1); sfAppendLE16(pbag, 0);
+    sfAppendLE16(pbag, 2); sfAppendLE16(pbag, 0);
+    pmod = QByteArray(10, char(0));
+    sfAppendLE16(pgen, 41); sfAppendLE16(pgen, 0);
+    sfAppendLE16(pgen, 41); sfAppendLE16(pgen, 1);
+    sfAppendLE16(pgen, 0); sfAppendLE16(pgen, 0);
+
+    inst.append(sfName20("LeadInst")); sfAppendLE16(inst, 0);
+    inst.append(sfName20("StrInst")); sfAppendLE16(inst, 1);
+    inst.append(sfName20("EOI")); sfAppendLE16(inst, 2);
+    sfAppendLE16(ibag, 0); sfAppendLE16(ibag, 0);
+    sfAppendLE16(ibag, 1); sfAppendLE16(ibag, 0);
+    sfAppendLE16(ibag, 2); sfAppendLE16(ibag, 0);
+    imod = QByteArray(10, char(0));
+    sfAppendLE16(igen, 53); sfAppendLE16(igen, 0);
+    sfAppendLE16(igen, 53); sfAppendLE16(igen, 1);
+    sfAppendLE16(igen, 0); sfAppendLE16(igen, 0);
+
+    auto addShdr = [&](const char* nm, uint32_t start, uint32_t end, uint32_t sr) {
+        shdr.append(sfName20(nm));
+        sfAppendLE32(shdr, start); sfAppendLE32(shdr, end); sfAppendLE32(shdr, start); sfAppendLE32(shdr, end);
+        sfAppendLE32(shdr, sr);
+        shdr.append(char(60)); shdr.append(char(0));
+        sfAppendLE16(shdr, 0); sfAppendLE16(shdr, 1);
+    };
+    addShdr("sample0", 0, SR, SR);
+    addShdr("sample1", SR + 46, SR * 2 + 46, SR);
+    addShdr("EOS", totalSmplSamples, totalSmplSamples, 0);
+
+    const QByteArray pdtaPayload = sfRiffChunk("phdr", phdr) + sfRiffChunk("pbag", pbag) + sfRiffChunk("pmod", pmod)
+        + sfRiffChunk("pgen", pgen) + sfRiffChunk("inst", inst) + sfRiffChunk("ibag", ibag) + sfRiffChunk("imod", imod)
+        + sfRiffChunk("igen", igen) + sfRiffChunk("shdr", shdr);
+    QByteArray body("sfbk", 4);
+    body.append(info);
+    body.append(sdta);
+    body.append(sfListChunk("pdta", pdtaPayload));
+    return sfRiffChunk("RIFF", body);
+}
+} // namespace
+
+TEST_F(MidiTrackTests, UserSoundFontUploadCatalogIndexingAndPlayback)
+{
+    QTemporaryDir srcDir, sfDir, presetDir;
+    ASSERT_TRUE(srcDir.isValid() && sfDir.isValid() && presetDir.isValid());
+
+    const QString srcPath = srcDir.path() + "/custombank.sf2";
+    {
+        QFile f(srcPath);
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+        ASSERT_TRUE(f.write(buildMiniSoundFont()) > 0);
+        f.close();
+    }
+
+    auto& cat = InstrumentCatalog::instance();
+    cat.setUserDirectories(sfDir.path().toStdString(), presetDir.path().toStdString());
+
+    std::vector<std::string> importedRefs;
+    ASSERT_TRUE(cat.importSoundFontFile(srcPath.toStdString(), &importedRefs));
+
+    const std::string ref0 = InstrumentCatalog::makeSfRef("custombank.sf2", 0, 0);
+    const std::string ref24 = InstrumentCatalog::makeSfRef("custombank.sf2", 0, 24);
+    const auto* e0 = cat.findEntry(ref0);
+    const auto* e24 = cat.findEntry(ref24);
+    ASSERT_NE(e0, nullptr);
+    ASSERT_NE(e24, nullptr);
+    EXPECT_EQ(e0->name, "Test Lead");
+    EXPECT_EQ(e24->name, "Test Strings");
+    EXPECT_EQ(e0->group, std::string("custombank"));
+    ASSERT_EQ(importedRefs.size(), 2u);
+
+    auto track = std::make_shared<MidiTrack>();
+    track->SetInstrumentRef(ref24);
+    EXPECT_EQ(track->GetInstrumentRef(), ref24);
+    track->AddNote(makeMidiNote(60, 0.0, 0.4, 110));
+
+    const size_t rate = 22050;
+    std::vector<float> buf(rate, 0.0f);
+    const samplePtr ptrs[1] = { reinterpret_cast<samplePtr>(buf.data()) };
+    sampleCount within(0);
+    ASSERT_TRUE(track->DoGet(0, 1, ptrs, floatSample, sampleCount(0), rate, false, FillFormat::fillZero, true, &within));
+    double peak = 0.0;
+    for (float v : buf) {
+        peak = std::max(peak, std::abs(static_cast<double>(v)));
+    }
+    EXPECT_GT(peak, 0.001);
+
+    const std::vector<float> aud = NoteAuditioner::instance().renderAuditionPcm(ref0, { 64 }, 100, 0.3);
+    EXPECT_FALSE(aud.empty());
+
+    cat.setUserDirectories("", "");
+}
+
+TEST_F(MidiTrackTests, LiveAuditionRendersIntoOutputRingAndReplacesQueuedChimes)
+{
+    auto& aud = NoteAuditioner::instance();
+    aud.audition("proc:3", { 60, 67 }, 110, 0.35);
+
+    std::vector<float> out(4096 * 2, 0.0f);
+    const size_t read = aud.readSamples(out.data(), out.size());
+    EXPECT_GT(read, 0u);
+    double peak = 0.0;
+    for (size_t i = 0; i < read; ++i) {
+        peak = std::max(peak, std::abs(static_cast<double>(out[i])));
+    }
+    EXPECT_GT(peak, 0.05);
+
+    aud.audition("proc:4", { 72 }, 110, 0.25);
+    std::vector<float> out2(512, 0.0f);
+    EXPECT_GT(aud.readSamples(out2.data(), out2.size()), 0u);
 }

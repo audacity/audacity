@@ -30,6 +30,8 @@ inline static const muse::rcommand::Command PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_CO
 inline static const std::string PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM("trackId");
 inline static const muse::rcommand::Command PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND("command://projectscene/toggle-midi-piano-roll");
 inline static const std::string PROJECTSCENE_PIANO_ROLL_DOCK_NAME("pianoRollPanel");
+inline static const muse::rcommand::Command PROJECTSCENE_IMPORT_SOUNDFONT_COMMAND("command://projectscene/import-soundfont");
+inline static const muse::rcommand::Command PROJECTSCENE_OPEN_CUSTOM_TONE_DIALOG_COMMAND("command://projectscene/open-custom-tone-dialog");
 
 inline static const muse::rcommand::Command PROJECTSCENE_ZOOM_IN_COMMAND("command://projectscene/zoom-in");
 inline static const muse::rcommand::Command PROJECTSCENE_ZOOM_OUT_COMMAND("command://projectscene/zoom-out");

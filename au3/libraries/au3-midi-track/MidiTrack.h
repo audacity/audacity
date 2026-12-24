@@ -5,8 +5,11 @@
 
 #include <atomic>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
+
+#include "MidiInstrumentSpec.h"
 
 #include "au3-mixer/AudioIOSequences.h"
 #include "au3-playable-track/PlayableTrack.h"
@@ -25,6 +28,16 @@ struct MIDI_TRACK_API MidiNote
     int channel = 0;        //!< MIDI channel 0..15
 };
 
+//! A time-span MIDI clip region on a track (contains notes whose start lies inside it).
+struct MIDI_TRACK_API MidiClipSpan
+{
+    int64_t id = 0;
+    double startTime = 0.0;
+    double duration = 0.0;
+
+    double endTime() const { return startTime + duration; }
+};
+
 class MIDI_TRACK_API MidiTrack final : public UniqueChannelTrack<PlayableTrack>, public PlayableSequence
 {
 public:
@@ -35,7 +48,6 @@ public:
 
     static wxString GetDefaultName();
 
-    static int ClampInstrument(int instrument);
     static int GmProgramForInstrument(int instrument);
     static int InstrumentForGmProgram(int gmProgram);
 
@@ -56,6 +68,13 @@ public:
     static const TypeInfo& ClassTypeInfo();
 
     const std::vector<MidiNote>& GetNotes() const { return m_notes; }
+
+    // Clip spans (timeline clip blocks containing notes in [startTime, endTime))
+    const std::vector<MidiClipSpan>& GetClipSpans() const { return m_clips; }
+    const MidiClipSpan* FindClipSpan(int64_t clipId) const;
+    void RemoveClipSpanById(int64_t clipId);
+    bool ShiftNotesInSpan(int64_t clipId, double delta);
+    void EnsureClipSpans();
     const MidiNote* FindNote(int64_t noteId) const;
     int64_t NewNoteId() { return m_nextNoteId++; }
     int64_t AddNote(const MidiNote& note);
@@ -89,9 +108,10 @@ public:
     void SetPan(float pan);
     float GetPan() const { return m_pan; }
 
-    //! Built-in software instrument preset index (0..NUM_INSTRUMENTS-1)
-    int GetInstrument() const { return m_instrument.load(std::memory_order_relaxed); }
-    void SetInstrument(int instrument);
+    //! Software instrument reference ("sf:<sfont>:<bank>:<prog>" or "proc:N" or "procu:<id>")
+    std::string GetInstrumentRef() const;
+    void SetInstrumentRef(const std::string& ref);
+    void PrepareInstrument() const;
 
     // PlayableSequence / WideSampleSequence
     const ChannelGroup* FindChannelGroup() const override { return this; }
@@ -132,16 +152,31 @@ private:
     static int ClampPitch(int pitch);
     static int ClampVelocity(int velocity);
     void AddNoteInternal(const MidiNote& note);
+    void ensureClipSpans();
+    void pruneEmptyClipSpans();
+    bool ensureSoundFontReady(const std::string& sfPath, int bank, int prog) const;
+    void renderSoundFontInto(const std::string& sfPath, int bank, int prog, float* out, long long startSample, size_t len) const;
+    void renderProceduralInto(const MidiInstrumentSpec& spec, float* out, long long startSample, size_t len) const;
     void syncSnapshot() const;
     double clipLengthOf(const MidiTrack& other) const;
 
     std::vector<MidiNote> m_notes;
+    std::vector<MidiClipSpan> m_clips;
     int64_t m_nextNoteId{ 1 };
+    int64_t m_nextClipId{ 1 };
     double m_clipLen{ 0.0 }; //!< region length stored by Copy(), in seconds
     float m_volume{ 1.0f };
     float m_pan{ 0.0f };
     double m_rate{ DEFAULT_RATE };
-    std::atomic<int> m_instrument{ 0 };
+    std::atomic<std::shared_ptr<const std::string>> m_instrumentRef;
+
+    mutable std::mutex m_sfMutex;
+    mutable void* m_fluidSettings{ nullptr };
+    mutable void* m_fluidSynth{ nullptr };
+    mutable int m_sfLoadedId{ -1 };
+    mutable std::string m_sfLoadedPath;
+    mutable std::string m_sfProgramAppliedRef;
+    mutable long long m_sfCursorSample{ -1 };
 
     //! Immutable note snapshot read by the audio thread without locking.
     //! Updated on the main thread after every modification.

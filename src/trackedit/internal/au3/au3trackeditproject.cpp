@@ -256,6 +256,13 @@ au::trackedit::Clips Au3TrackeditProject::getClips(const TrackId& trackId) const
 {
     au::trackedit::Clips clips;
 
+    if (const Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(trackId))) {
+        for (const auto& span : midiTrack->GetClipSpans()) {
+            clips.push_back(DomConverter::clip(midiTrack, &span));
+        }
+        return clips;
+    }
+
     const Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(*m_impl->prj, Au3TrackId(trackId));
     if (!waveTrack) {
         return clips;
@@ -448,6 +455,11 @@ void Au3TrackeditProject::notifyAboutTrackMoved(const Track& track, int pos)
 
 au::trackedit::Clip Au3TrackeditProject::clip(const ClipKey& key) const
 {
+    if (const Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(key.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(key.itemId);
+        return span ? DomConverter::clip(midiTrack, span) : Clip();
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(*m_impl->prj, Au3TrackId(key.trackId));
     if (!waveTrack) {
         return Clip();

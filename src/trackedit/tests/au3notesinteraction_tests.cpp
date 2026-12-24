@@ -9,6 +9,8 @@
 
 #include "../internal/au3/au3notesinteraction.h"
 #include "../internal/au3/au3tracksinteraction.h"
+#include "../internal/au3/au3clipsinteraction.h"
+#include "../internal/au3/au3trackdata.h"
 #include "../internal/au3/au3trackeditproject.h"
 #include "../internal/au3/au3projecthistory.h"
 #include "../internal/trackeditoperationcontroller.h"
@@ -272,7 +274,7 @@ TEST_F(Au3NotesInteractionTests, TrackAndNoteEditsUndoRedoEndToEnd)
     realPrj.reset();
 }
 
-TEST_F(Au3NotesInteractionTests, SetTrackInstrumentClampsNotifiesAndRejectsNonMidi)
+TEST_F(Au3NotesInteractionTests, SetTrackInstrumentNotifiesAndRejectsNonMidi)
 {
     MidiTrack* track = createMidiTrack();
     ASSERT_NE(track, nullptr);
@@ -283,13 +285,13 @@ TEST_F(Au3NotesInteractionTests, SetTrackInstrumentClampsNotifiesAndRejectsNonMi
     muse::modularity::ioc(ctx)->registerExport<context::IGlobalContext>("utests", m_globalContext);
     Au3TracksInteraction scopedTracks(ctx);
 
-    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), 5));
-    EXPECT_EQ(track->GetInstrument(), 5);
+    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), muse::String::fromStdString("proc:5")));
+    EXPECT_EQ(track->GetInstrumentRef(), "proc:5");
 
-    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), 999));
-    EXPECT_EQ(track->GetInstrument(), MidiTrack::NUM_INSTRUMENTS - 1);
+    EXPECT_TRUE(scopedTracks.setTrackInstrument(track->GetId(), muse::String::fromStdString("proc:6")));
+    EXPECT_EQ(track->GetInstrumentRef(), "proc:6");
 
-    EXPECT_FALSE(scopedTracks.setTrackInstrument(999999, 2));
+    EXPECT_FALSE(scopedTracks.setTrackInstrument(999999, muse::String::fromStdString("proc:2")));
 }
 
 TEST_F(Au3NotesInteractionTests, ImportAndExportMidiFileThroughTracksInteraction)
@@ -342,6 +344,69 @@ TEST_F(Au3NotesInteractionTests, ImportAndExportMidiFileThroughTracksInteraction
 
     // Missing file fails cleanly without creating a track
     EXPECT_FALSE(tracksInteraction.importMidiTrack((dir.path() + "/missing.mid").toStdString()).ret.success());
+}
+
+TEST_F(Au3NotesInteractionTests, MidiClipsCopyCutPasteMoveAndRemoveThroughInteractions)
+{
+    MidiTrack* track = createMidiTrack();
+    ASSERT_NE(track, nullptr);
+
+    auto mkNote = [](double start, int pitch) {
+        MidiNote n;
+        n.pitch = pitch;
+        n.startTime = start;
+        n.duration = 0.25;
+        n.velocity = 100;
+        return n;
+    };
+    track->AddNotes({ mkNote(0.0, 60), mkNote(0.25, 64), mkNote(5.0, 72) });
+    track->EnsureClipSpans();
+
+    const auto spans = track->GetClipSpans();
+    ASSERT_EQ(spans.size(), 2u);
+
+    auto ctx = std::make_shared<muse::modularity::Context>(3004);
+    auto* ioc = muse::modularity::ioc(ctx);
+    ioc->registerExport<context::IGlobalContext>("utests", m_globalContext);
+    ioc->registerExport<ISelectionController>("utests", m_selectionController);
+    ioc->registerExport<ITrackNavigationController>("utests", m_trackNavigationController);
+
+    Au3ClipsInteraction clipsInt(ctx);
+    const TrackId tid = static_cast<TrackId>(track->GetId());
+
+
+    // Move first clip +2 seconds in time via moveClips (keeps key, shifts notes)
+    const ClipKey key0 { tid, spans[0].id };
+    const auto moveRet = clipsInt.moveClips({ key0 }, secs_t(2.0), 0);
+    ASSERT_TRUE(moveRet.ret.success());
+    EXPECT_NEAR(clipsInt.clipStartTime(key0), spans[0].startTime + 2.0, 1e-6);
+
+    // Copy first clip via copyClip -> paste via Au3TracksInteraction::paste on same track
+    const ITrackDataPtr copiedData = clipsInt.copyClip(key0);
+    ASSERT_NE(copiedData, nullptr);
+
+    ON_CALL(*m_selectionController, selectedTracks()).WillByDefault(Return(TrackIdList { tid }));
+
+    Au3TracksInteraction tracksInt(ctx);
+    bool projectModified = false;
+    std::vector<ITrackDataPtr> pasteList { copiedData };
+    const auto pasteRet = tracksInt.paste(pasteList, 12.0, false, false, false, projectModified);
+    ASSERT_TRUE(pasteRet.success());
+
+    // Original 3 notes + 2 pasted notes = 5 notes on track
+    EXPECT_EQ(track->GetNotes().size(), 5u);
+    bool foundPastedNoteAt12 = false;
+    for (const auto& n : track->GetNotes()) {
+        if (std::abs(n.startTime - 12.0) < 0.05) {
+            foundPastedNoteAt12 = true;
+        }
+    }
+    EXPECT_TRUE(foundPastedNoteAt12);
+
+    // Remove original moved clip -> its 2 notes removed, others remain
+    const auto removedSpan = clipsInt.removeClip(key0);
+    ASSERT_TRUE(removedSpan.has_value());
+    EXPECT_EQ(track->GetNotes().size(), 3u);
 }
 
 }

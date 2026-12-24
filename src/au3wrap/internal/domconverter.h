@@ -20,6 +20,8 @@ public:
 
     static trackedit::Label label(const Au3LabelTrack* labelTrack, const Au3Label* au3label);
 
+    static trackedit::Clip clip(const Au3MidiTrack* midiTrack, const MidiClipSpan* span);
+
     static trackedit::Note note(const Au3MidiTrack* midiTrack, const Au3MidiNote* midiNote);
 };
 }

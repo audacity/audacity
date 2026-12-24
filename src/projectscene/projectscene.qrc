@@ -9,6 +9,7 @@
         <file>qml/Audacity/ProjectScene/tracksitemsview/TrackLabelsContainer.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/TrackMidiContainer.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/PianoRollPanel.qml</file>
+        <file>qml/Audacity/ProjectScene/tracksitemsview/CustomToneDialog.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/TrackItemsContainer.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/LabelItem.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/LabelHeader.qml</file>

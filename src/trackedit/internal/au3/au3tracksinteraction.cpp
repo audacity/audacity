@@ -16,6 +16,7 @@
 #include "au3-wave-track/WaveClip.h"
 #include "au3-label-track/LabelTrack.h"
 #include "au3-midi-track/MidiTrack.h"
+#include "au3-midi-track/InstrumentCatalog.h"
 #include "au3-numeric-formats/ProjectTimeSignature.h"
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-project-rate/QualitySettings.h"
@@ -131,14 +132,14 @@ bool Au3TracksInteraction::changeTrackTitle(const TrackId trackId, const muse::S
     return true;
 }
 
-bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, int instrumentId)
+bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, const muse::String& instrumentRef)
 {
     Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
     if (!track) {
         return false;
     }
 
-    track->SetInstrument(instrumentId);
+    track->SetInstrumentRef(instrumentRef.toStdString());
 
     const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
     if (prj) {
@@ -147,6 +148,34 @@ bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, int instrum
     return true;
 }
 
+
+muse::RetVal<muse::String> Au3TracksInteraction::importSoundFont(const std::string& filePath)
+{
+    std::vector<std::string> refs;
+    if (!InstrumentCatalog::instance().importSoundFontFile(filePath, &refs) || refs.empty()) {
+        return muse::RetVal<muse::String>::make_ret(trackedit::make_ret(Err::FileError));
+    }
+    return muse::RetVal<muse::String>::make_ok(muse::String::fromStdString(refs.front()));
+}
+
+muse::RetVal<muse::String> Au3TracksInteraction::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    MidiInstrumentSpec spec;
+    for (int i = 0; i < 6; ++i) {
+        spec.harmonics[i] = params.harmonics[i];
+    }
+    spec.attackSec = params.attack;
+    spec.decayRate = params.decay;
+    spec.sustain = params.sustain;
+    spec.releaseSec = params.release;
+    spec.vibratoRate = params.vibratoRate;
+    spec.vibratoDepth = params.vibratoDepth;
+    spec.detuneRatio = params.detune;
+    spec.unisonMix = params.unison;
+
+    const std::string ref = InstrumentCatalog::instance().saveCustomTone(name, spec, colorHex);
+    return muse::RetVal<muse::String>::make_ok(muse::String::fromStdString(ref));
+}
 bool Au3TracksInteraction::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
 {
     for (const TrackId& trackId : tracksIds) {
@@ -616,6 +645,29 @@ ITrackDataPtr Au3TracksInteraction::copyNonContinuousTrackData(const TrackId tra
             clip->SetPlayStartTime(clip->GetPlayStartTime() + offset);
         }
 
+        return std::make_shared<Au3TrackData>(std::move(clipboardTrack));
+    }
+    // MIDI track: copy notes belonging to selected MIDI clips (time spans)
+    else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+        auto clipboardTrack = std::make_shared<Au3MidiTrack>();
+        clipboardTrack->SetName(midiTrack->GetName());
+        clipboardTrack->SetInstrumentRef(midiTrack->GetInstrumentRef());
+
+        std::vector<MidiNote> toAdd;
+        for (const auto& itemKey : itemKeys) {
+            const MidiClipSpan* span = midiTrack->FindClipSpan(itemKey.itemId);
+            if (!span) {
+                continue;
+            }
+            for (const auto& note : midiTrack->GetNotes()) {
+                if (note.startTime >= span->startTime - 1e-6 && note.startTime < span->endTime()) {
+                    MidiNote copy = note;
+                    copy.startTime = std::max(0.0, note.startTime + offset);
+                    toAdd.push_back(copy);
+                }
+            }
+        }
+        clipboardTrack->AddNotes(toAdd);
         return std::make_shared<Au3TrackData>(std::move(clipboardTrack));
     }
     // Try to find label track

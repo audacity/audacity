@@ -9,6 +9,7 @@
 
 #include "projectscenecommands.h"
 
+#include "au3-midi-track/InstrumentCatalog.h"
 #include "trackedit/dom/instrument.h"
 
 using namespace au::projectscene;
@@ -21,29 +22,29 @@ MidiTrackItem::MidiTrackItem(QObject* parent)
 void MidiTrackItem::init(const trackedit::Track& track)
 {
     WaveTrackItem::init(track);
-    m_instrumentId = trackedit::clampSoftwareInstrument(track.instrumentId);
+    m_instrumentRef = track.instrument.isEmpty() ? QString::fromStdString(InstrumentCatalog::instance().defaultInstrumentRef()) : track.instrument.toQString();
     emit instrumentChanged();
 }
 
 QString MidiTrackItem::instrumentName() const
 {
-    return trackedit::softwareInstrument(m_instrumentId).name.translated().toQString();
+    return QString::fromStdString(InstrumentCatalog::instance().nameForRef(m_instrumentRef.toStdString()));
 }
 
 QColor MidiTrackItem::instrumentColor() const
 {
-    return QColor(QString::fromUtf8(trackedit::softwareInstrument(m_instrumentId).colorHex));
+    return QColor(QString::fromStdString(InstrumentCatalog::instance().colorForRef(m_instrumentRef.toStdString())));
 }
 
-void MidiTrackItem::setInstrument(int instrumentId)
+void MidiTrackItem::setInstrumentRef(const QString& instrumentRef)
 {
-    const int clamped = trackedit::clampSoftwareInstrument(instrumentId);
-    if (m_instrumentId != clamped) {
-        m_instrumentId = clamped;
+    const std::string refStd = instrumentRef.toStdString();
+    if (m_instrumentRef.toStdString() != refStd) {
+        m_instrumentRef = instrumentRef;
         emit instrumentChanged();
     }
     if (trackeditInteraction()) {
-        trackeditInteraction()->setTrackInstrument(m_trackId, clamped);
+        trackeditInteraction()->setTrackInstrument(m_trackId, muse::String::fromStdString(refStd));
     }
 }
 

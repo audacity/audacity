@@ -46,9 +46,19 @@ bool TrackeditInteraction::changeTrackTitle(const trackedit::TrackId trackId, co
     return m_interaction->changeTrackTitle(trackId, title);
 }
 
-bool TrackeditInteraction::setTrackInstrument(const trackedit::TrackId trackId, int instrumentId)
+bool TrackeditInteraction::setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef)
 {
-    return m_interaction->setTrackInstrument(trackId, instrumentId);
+    return m_interaction->setTrackInstrument(trackId, instrumentRef);
+}
+
+muse::RetVal<muse::String> TrackeditInteraction::importSoundFont(const std::string& filePath)
+{
+    return m_interaction->importSoundFont(filePath);
+}
+
+muse::RetVal<muse::String> TrackeditInteraction::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    return m_interaction->createCustomTone(name, params, colorHex);
 }
 
 bool TrackeditInteraction::changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle)

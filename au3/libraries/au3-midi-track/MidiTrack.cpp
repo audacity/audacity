@@ -2,11 +2,14 @@
  * MIDI track implementation.
  */
 #include "MidiTrack.h"
+#include "InstrumentCatalog.h"
+#include "fluidsynth.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <fstream>
+#include <set>
 #include <vector>
 
 #ifdef _MSC_VER
@@ -30,49 +33,7 @@ constexpr float MASTER_NOTE_GAIN = 0.22f;
 
 //! Timbre and envelope parameters for one built-in software instrument preset.
 //! Harmonic weights are normalized per note at render time.
-struct InstrumentSpec
-{
-    float harmonics[6];
-    double attackSec;
-    double decayRate;    //!< exponential rate of initial transient decay (0 = none)
-    double sustain;      //!< sustained level after transient decay (0..1)
-    double releaseSec;
-    double vibratoRate;  //!< Hz
-    double vibratoDepth; //!< fractional frequency modulation depth
-    double detuneRatio;  //!< unison voice frequency ratio (1.0 = unison off)
-    float unisonMix;     //!< 0..1 blend of the detuned unison voice
-};
 
-const InstrumentSpec& instrumentSpec(int instrumentId)
-{
-    static const InstrumentSpec SPECS[MidiTrack::NUM_INSTRUMENTS] = {
-        // 0: Grand Piano (GM 0)
-        { { 1.0f, 0.45f, 0.22f, 0.12f, 0.06f, 0.03f }, 0.004, 2.8, 0.25, 0.03, 0.0, 0.0, 1.0, 0.0f },
-        // 1: Electric Piano (GM 4) - bell-like tine partials
-        { { 1.0f, 0.12f, 0.03f, 0.30f, 0.0f, 0.06f }, 0.003, 2.2, 0.35, 0.04, 4.5, 0.0008, 1.0, 0.0f },
-        // 2: Marimba (GM 12) - fundamental + 4th partial percussive decay
-        { { 1.0f, 0.0f, 0.0f, 0.45f, 0.0f, 0.08f }, 0.002, 9.0, 0.08, 0.02, 0.0, 0.0, 1.0, 0.0f },
-        // 3: Drawbar Organ (GM 16) - sustained drawbar mixture
-        { { 1.0f, 0.70f, 0.35f, 0.50f, 0.15f, 0.25f }, 0.010, 0.0, 1.0, 0.02, 6.0, 0.0015, 1.0, 0.0f },
-        // 4: Strings (GM 48) - slow swell, detuned ensemble, vibrato
-        { { 1.0f, 0.55f, 0.38f, 0.25f, 0.18f, 0.12f }, 0.12, 1.0, 0.80, 0.12, 5.5, 0.005, 1.004, 0.45f },
-        // 5: Warm Pad (GM 89) - slow attack, wide detune chorus
-        { { 1.0f, 0.50f, 0.30f, 0.18f, 0.08f, 0.04f }, 0.22, 1.0, 0.85, 0.20, 3.5, 0.004, 0.996, 0.50f },
-        // 6: Synth Lead (GM 81) - sawtooth 1/n partials
-        { { 1.0f, 0.50f, 0.33f, 0.25f, 0.20f, 0.16f }, 0.015, 1.0, 0.85, 0.04, 5.5, 0.003, 1.0, 0.0f },
-        // 7: Synth Brass (GM 62) - bright brassy swell
-        { { 1.0f, 0.70f, 0.50f, 0.35f, 0.25f, 0.15f }, 0.05, 1.2, 0.80, 0.06, 5.0, 0.003, 1.003, 0.25f },
-        // 8: Bass (GM 33) - strong fundamental plucked bass
-        { { 1.0f, 0.55f, 0.30f, 0.12f, 0.05f, 0.02f }, 0.005, 3.0, 0.40, 0.03, 0.0, 0.0, 1.0, 0.0f },
-        // 9: Acoustic Guitar (GM 24) - plucked string decay
-        { { 1.0f, 0.60f, 0.35f, 0.20f, 0.10f, 0.05f }, 0.004, 3.5, 0.20, 0.04, 0.0, 0.0, 1.0, 0.0f },
-        // 10: Flute (GM 73) - mostly sine, gentle breathy attack and vibrato
-        { { 1.0f, 0.18f, 0.04f, 0.01f, 0.0f, 0.0f }, 0.04, 0.5, 0.90, 0.06, 5.0, 0.006, 1.0, 0.0f },
-        // 11: Chiptune (GM 80) - square wave odd partials
-        { { 1.0f, 0.0f, 0.333f, 0.0f, 0.2f, 0.0f }, 0.003, 0.0, 1.0, 0.01, 0.0, 0.0, 1.0, 0.0f },
-    };
-    return SPECS[MidiTrack::ClampInstrument(instrumentId)];
-}
 
 static ProjectFileIORegistry::ObjectReaderEntry readerEntry {
     "miditrack",
@@ -258,9 +219,22 @@ MidiTrack::MidiTrack()
 {
     SetName(GetDefaultName());
     m_synthSnapshot = std::make_shared<const std::vector<MidiNote>>();
+    m_instrumentRef.store(std::make_shared<const std::string>(InstrumentCatalog::instance().defaultInstrumentRef()),
+                          std::memory_order_relaxed);
 }
 
-MidiTrack::~MidiTrack() = default;
+MidiTrack::~MidiTrack()
+{
+    std::lock_guard<std::mutex> lock(m_sfMutex);
+    if (m_fluidSynth) {
+        delete_fluid_synth(reinterpret_cast<fluid_synth_t*>(m_fluidSynth));
+        m_fluidSynth = nullptr;
+    }
+    if (m_fluidSettings) {
+        delete_fluid_settings(reinterpret_cast<fluid_settings_t*>(m_fluidSettings));
+        m_fluidSettings = nullptr;
+    }
+}
 
 static const Track::TypeInfo& typeInfo()
 {
@@ -292,17 +266,12 @@ int MidiTrack::ClampVelocity(int velocity)
     return std::clamp(velocity, 1, 127);
 }
 
-int MidiTrack::ClampInstrument(int instrument)
-{
-    return std::clamp(instrument, 0, NUM_INSTRUMENTS - 1);
-}
-
 int MidiTrack::GmProgramForInstrument(int instrument)
 {
     static const int GM_PROGRAMS[NUM_INSTRUMENTS] = {
         0, 4, 12, 16, 48, 89, 81, 62, 33, 24, 73, 80
     };
-    return GM_PROGRAMS[ClampInstrument(instrument)];
+    return GM_PROGRAMS[std::clamp(instrument, 0, NUM_INSTRUMENTS - 1)];
 }
 
 int MidiTrack::InstrumentForGmProgram(int gmProgram)
@@ -333,12 +302,74 @@ int MidiTrack::InstrumentForGmProgram(int gmProgram)
     }
 }
 
-void MidiTrack::SetInstrument(int instrument)
+std::string MidiTrack::GetInstrumentRef() const
 {
-    const int clamped = ClampInstrument(instrument);
-    if (m_instrument.load(std::memory_order_relaxed) != clamped) {
-        m_instrument.store(clamped, std::memory_order_relaxed);
+    auto p = m_instrumentRef.load(std::memory_order_relaxed);
+    return p ? *p : std::string("proc:0");
+}
+
+void MidiTrack::SetInstrumentRef(const std::string& ref)
+{
+    const std::string norm = InstrumentCatalog::instance().normalizeInstrumentRef(ref);
+    if (GetInstrumentRef() != norm) {
+        m_instrumentRef.store(std::make_shared<const std::string>(norm), std::memory_order_relaxed);
         Notify(true);
+        PrepareInstrument();
+    }
+}
+
+bool MidiTrack::ensureSoundFontReady(const std::string& sfPath, int bank, int prog) const
+{
+    auto* s = reinterpret_cast<fluid_synth_t*>(m_fluidSynth);
+    if (!m_fluidSettings) {
+        m_fluidSettings = new_fluid_settings();
+        fluid_settings_setnum(reinterpret_cast<fluid_settings_t*>(m_fluidSettings), "synth.sample-rate", GetRate());
+        fluid_settings_setint(reinterpret_cast<fluid_settings_t*>(m_fluidSettings), "synth.polyphony", 64);
+    }
+    if (!s) {
+        m_fluidSynth = new_fluid_synth(reinterpret_cast<fluid_settings_t*>(m_fluidSettings));
+        if (!m_fluidSynth) {
+            return false;
+        }
+        s = reinterpret_cast<fluid_synth_t*>(m_fluidSynth);
+        fluid_synth_set_gain(s, 0.45f);
+    }
+
+    if (m_sfLoadedId < 0 || m_sfLoadedPath != sfPath) {
+        if (m_sfLoadedId >= 0) {
+            fluid_synth_all_notes_off(s, 0);
+            fluid_synth_sfunload(s, m_sfLoadedId, 1);
+            m_sfLoadedId = -1;
+        }
+        m_sfProgramAppliedRef.clear();
+        const int sfid = fluid_synth_sfload(s, sfPath.c_str(), 1);
+        if (sfid < 0) {
+            return false;
+        }
+        m_sfLoadedId = sfid;
+        m_sfLoadedPath = sfPath;
+    }
+
+    const std::string progKey = std::to_string(m_sfLoadedId) + ":" + std::to_string(bank) + ":" + std::to_string(prog);
+    if (m_sfProgramAppliedRef != progKey) {
+        fluid_synth_all_notes_off(s, 0);
+        if (fluid_synth_program_select(s, 0, m_sfLoadedId, bank, prog) != 0) {
+            return false;
+        }
+        m_sfProgramAppliedRef = progKey;
+        m_sfCursorSample = -1;
+    }
+    return true;
+}
+
+void MidiTrack::PrepareInstrument() const
+{
+    const std::string ref = GetInstrumentRef();
+    std::string sfPath;
+    int bank = 0, prog = 0;
+    if (InstrumentCatalog::instance().resolveSoundFontRef(ref, sfPath, bank, prog)) {
+        std::lock_guard<std::mutex> lock(m_sfMutex);
+        ensureSoundFontReady(sfPath, bank, prog);
     }
 }
 
@@ -385,6 +416,7 @@ std::vector<int64_t> MidiTrack::AddNotes(const std::vector<MidiNote>& notes)
     }
 
     if (!ids.empty()) {
+        ensureClipSpans();
         NotifyNotesChanged();
     }
     return ids;
@@ -414,6 +446,7 @@ std::vector<int64_t> MidiTrack::UpdateNotes(const std::vector<MidiNote>& notes)
     }
 
     if (!changedIds.empty()) {
+        ensureClipSpans();
         NotifyNotesChanged();
     }
     return changedIds;
@@ -443,10 +476,11 @@ std::vector<int64_t> MidiTrack::RemoveNotes(const std::vector<int64_t>& noteIds)
 
 void MidiTrack::ClearNotes()
 {
-    if (m_notes.empty()) {
+    if (m_notes.empty() && m_clips.empty()) {
         return;
     }
     m_notes.clear();
+    m_clips.clear();
     NotifyNotesChanged();
 }
 
@@ -454,6 +488,114 @@ void MidiTrack::NotifyNotesChanged()
 {
     syncSnapshot();
     Notify(true);
+}
+
+
+const MidiClipSpan* MidiTrack::FindClipSpan(int64_t clipId) const
+{
+    for (const auto& span : m_clips) {
+        if (span.id == clipId) {
+            return &span;
+        }
+    }
+    return nullptr;
+}
+
+void MidiTrack::RemoveClipSpanById(int64_t clipId)
+{
+    const size_t before = m_clips.size();
+    m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [clipId](const MidiClipSpan& s) { return s.id == clipId; }), m_clips.end());
+    if (m_clips.size() != before) {
+        Notify(true);
+    }
+}
+
+bool MidiTrack::ShiftNotesInSpan(int64_t clipId, double delta)
+{
+    for (auto& span : m_clips) {
+        if (span.id != clipId) {
+            continue;
+        }
+        const double dt = std::max(delta, -span.startTime);
+        for (auto& note : m_notes) {
+            if (note.startTime >= span.startTime - 1e-6 && note.startTime < span.endTime() + 1e-6) {
+                note.startTime = std::max(0.0, note.startTime + dt);
+            }
+        }
+        span.startTime = std::max(0.0, span.startTime + dt);
+        syncSnapshot();
+        Notify(true);
+        return true;
+    }
+    return false;
+}
+
+void MidiTrack::EnsureClipSpans()
+{
+    ensureClipSpans();
+    Notify(true);
+}
+
+void MidiTrack::pruneEmptyClipSpans()
+{
+    m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [this](const MidiClipSpan& span) {
+        for (const auto& n : m_notes) {
+            if (n.startTime >= span.startTime - 1e-6 && n.startTime < span.endTime() - 1e-6) {
+                return false;
+            }
+        }
+        return true;
+    }), m_clips.end());
+}
+
+void MidiTrack::ensureClipSpans()
+{
+    constexpr double GAP = 0.5;
+    m_nextClipId = std::max<int64_t>(m_nextClipId, 1);
+
+    pruneEmptyClipSpans();
+
+    for (size_t i = 0; i < m_notes.size(); ++i) {
+        const double ns = std::max(0.0, m_notes[i].startTime);
+        const double ne = std::max(ns + MIN_NOTE_DURATION, m_notes[i].startTime + m_notes[i].duration);
+
+
+        int bestIdx = -1;
+        double bestDist = 1e9;
+        for (size_t j = 0; j < m_clips.size(); ++j) {
+            auto& sp = m_clips[j];
+            if (ns >= sp.startTime - GAP && ne <= sp.endTime() + GAP) {
+                const double d = std::max({ sp.startTime - ns, ns - sp.endTime(), 0.0 });
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestIdx = static_cast<int>(j);
+                }
+            }
+        }
+
+        if (bestIdx >= 0) {
+            auto& sp = m_clips[bestIdx];
+            const double oldEnd = sp.endTime();
+            sp.startTime = std::max(0.0, std::min(sp.startTime, ns));
+            sp.duration = std::max(oldEnd, ne) - sp.startTime;
+        } else {
+            m_clips.push_back({ m_nextClipId++, ns, std::max(MIN_NOTE_DURATION, ne - ns) });
+        }
+    }
+
+    std::sort(m_clips.begin(), m_clips.end(), [](const MidiClipSpan& a, const MidiClipSpan& b) { return a.startTime < b.startTime; });
+    std::vector<MidiClipSpan> merged;
+    for (const auto& span : m_clips) {
+        if (!merged.empty() && span.startTime <= merged.back().endTime() + 1e-6) {
+            auto& prev = merged.back();
+            const double endT = std::max(prev.endTime(), span.endTime());
+            prev.id = std::min(prev.id, span.id);
+            prev.duration = endT - prev.startTime;
+        } else {
+            merged.push_back(span);
+        }
+    }
+    m_clips = std::move(merged);
 }
 
 void MidiTrack::BuildAttachments()
@@ -467,19 +609,25 @@ void MidiTrack::MoveTo(double o)
     for (auto& note : m_notes) {
         note.startTime = std::max(0.0, note.startTime + delta);
     }
+    for (auto& span : m_clips) {
+        span.startTime = std::max(0.0, span.startTime + delta);
+    }
     NotifyNotesChanged();
 }
 
 void MidiTrack::ShiftBy(double t0, double delta)
 {
-    if (m_notes.empty()) {
-        return;
-    }
     for (auto& note : m_notes) {
         if (note.startTime >= t0 - 1e-9) {
             note.startTime = std::max(0.0, note.startTime + delta);
         }
     }
+    for (auto& span : m_clips) {
+        if (span.startTime >= t0 - 1e-9) {
+            span.startTime = std::max(0.0, span.startTime + delta);
+        }
+    }
+    ensureClipSpans();
     NotifyNotesChanged();
 }
 
@@ -495,7 +643,10 @@ Track::Holder MidiTrack::Copy(double t0, double t1, bool) const
     auto tmp = std::make_shared<MidiTrack>();
     tmp->Init(*this);
     tmp->m_notes.clear();
+    tmp->m_clips.clear();
     tmp->m_nextNoteId = 1;
+    tmp->m_nextClipId = 1;
+    tmp->m_instrumentRef.store(std::make_shared<const std::string>(GetInstrumentRef()), std::memory_order_relaxed);
 
     if (t1 > t0) {
         for (const auto& note : m_notes) {
@@ -508,9 +659,20 @@ Track::Holder MidiTrack::Copy(double t0, double t1, bool) const
             copy.duration = std::max(MIN_NOTE_DURATION, std::min(note.duration, t1 - note.startTime));
             tmp->m_notes.push_back(copy);
         }
+        for (const auto& span : m_clips) {
+            if (span.endTime() <= t0 || span.startTime >= t1) {
+                continue;
+            }
+            const double relStart = std::max(0.0, std::max(span.startTime, t0) - t0);
+            const double relEnd = std::min(span.endTime(), t1) - t0;
+            if (relEnd > relStart) {
+                tmp->m_clips.push_back({ tmp->m_nextClipId++, relStart, std::max(MIN_NOTE_DURATION, relEnd - relStart) });
+            }
+        }
         tmp->m_clipLen = t1 - t0;
     }
 
+    tmp->ensureClipSpans();
     tmp->syncSnapshot();
     return tmp;
 }
@@ -542,6 +704,32 @@ void MidiTrack::Clear(double t0, double t1, bool moveClips)
         }
     }
 
+    std::vector<MidiClipSpan> newSpans;
+    for (const auto& span : m_clips) {
+        if (span.endTime() <= t0 + 1e-9) {
+            newSpans.push_back(span);
+            continue;
+        }
+        if (span.startTime >= t1 - 1e-9) {
+            MidiClipSpan sp = span;
+            if (moveClips) {
+                sp.startTime = std::max(0.0, sp.startTime - (t1 - t0));
+            }
+            newSpans.push_back(sp);
+            continue;
+        }
+        if (span.startTime < t0 - 1e-9) {
+            MidiClipSpan left = span;
+            left.duration = t0 - left.startTime;
+            newSpans.push_back(left);
+        }
+        if (!moveClips && span.endTime() > t1 + 1e-9) {
+            MidiClipSpan right { m_nextClipId++, t1, span.endTime() - t1 };
+            newSpans.push_back(right);
+        }
+    }
+    m_clips = std::move(newSpans);
+    ensureClipSpans();
     NotifyNotesChanged();
 }
 
@@ -552,8 +740,8 @@ void MidiTrack::Paste(double t, const Track& src, bool moveClips)
         return;
     }
 
-    // Copy source notes locally so pasting a track into itself is also safe
     const std::vector<MidiNote> sourceNotes = other->m_notes;
+    const std::vector<MidiClipSpan> sourceSpans = other->m_clips;
     const double clipLen = clipLengthOf(*other);
 
     if (moveClips && clipLen > 0.0) {
@@ -567,6 +755,10 @@ void MidiTrack::Paste(double t, const Track& src, bool moveClips)
         AddNoteInternal(note);
     }
 
+    for (const auto& span : sourceSpans) {
+        m_clips.push_back({ m_nextClipId++, std::max(0.0, span.startTime + t), span.duration });
+    }
+    ensureClipSpans();
     NotifyNotesChanged();
 }
 
@@ -593,6 +785,13 @@ void MidiTrack::InsertSilence(double t, double len)
             note.startTime += len;
         }
     }
+    for (auto& span : m_clips) {
+        if (span.startTime >= t - 1e-9) {
+            span.startTime += len;
+        } else if (span.endTime() > t) {
+            span.duration += len;
+        }
+    }
     NotifyNotesChanged();
 }
 
@@ -601,9 +800,11 @@ Track::Holder MidiTrack::PasteInto(AudacityProject&, TrackList& list) const
     auto pNewTrack = std::make_shared<MidiTrack>();
     pNewTrack->Init(*this);
     pNewTrack->m_notes = m_notes;
+    pNewTrack->m_clips = m_clips;
     pNewTrack->m_nextNoteId = m_nextNoteId;
+    pNewTrack->m_nextClipId = m_nextClipId;
     pNewTrack->m_clipLen = m_clipLen;
-    pNewTrack->m_instrument.store(GetInstrument(), std::memory_order_relaxed);
+    pNewTrack->m_instrumentRef.store(std::make_shared<const std::string>(GetInstrumentRef()), std::memory_order_relaxed);
     pNewTrack->syncSnapshot();
     list.Add(pNewTrack);
     return pNewTrack;
@@ -627,7 +828,7 @@ bool MidiTrack::ImportMIDI(const wxString& fileName)
     newSeq->convert_to_seconds();
 
     // Pick up the first GM program change event to select the closest built-in instrument.
-    int importedInstrument = 0;
+    int firstGmProgram = 0;
     bool programFound = false;
     for (int t = 0; t < newSeq->tracks() && !programFound; ++t) {
         Alg_track_ptr tr = newSeq->track(t);
@@ -637,7 +838,7 @@ bool MidiTrack::ImportMIDI(const wxString& fileName)
                 const Alg_update_ptr upd = reinterpret_cast<Alg_update_ptr>(e);
                 const char* attrName = upd->parameter.attr_name();
                 if (attrName && std::strcmp(attrName, "programi") == 0) {
-                    importedInstrument = InstrumentForGmProgram(static_cast<int>(upd->parameter.i));
+                    firstGmProgram = static_cast<int>(upd->parameter.i);
                     programFound = true;
                 }
             }
@@ -666,11 +867,21 @@ bool MidiTrack::ImportMIDI(const wxString& fileName)
     iter.end();
 
     m_notes = std::move(imported);
-    m_instrument.store(importedInstrument, std::memory_order_relaxed);
+    m_clips.clear();
+    m_nextClipId = 1;
+    // Select matching GM SoundFont preset when available, else built-in synth preset.
+    std::string newRef;
+    const int gmProgForTrack = firstGmProgram;
+    newRef = "sf:gm:0:" + std::to_string(gmProgForTrack);
+    if (!InstrumentCatalog::instance().findEntry(newRef)) {
+        newRef = "proc:" + std::to_string(InstrumentForGmProgram(gmProgForTrack));
+    }
+    m_instrumentRef.store(std::make_shared<const std::string>(newRef), std::memory_order_relaxed);
     m_nextNoteId = 1;
     for (const auto& n : m_notes) {
         m_nextNoteId = std::max(m_nextNoteId, n.id + 1);
     }
+    ensureClipSpans();
     NotifyNotesChanged();
     return true;
 }
@@ -695,7 +906,7 @@ bool MidiTrack::ExportMIDI(const wxString& fileName, double tempoBpm) const
     programEvt->time = 0.0;
     programEvt->chan = 0;
     programEvt->parameter.set_attr(symbol_table.insert_string("programi"));
-    programEvt->parameter.i = GmProgramForInstrument(GetInstrument());
+    programEvt->parameter.i = InstrumentCatalog::instance().gmProgramForRef(GetInstrumentRef());
     seq.add_event(programEvt, 0);
 
     std::vector<const MidiNote*> sorted;
@@ -774,7 +985,15 @@ bool MidiTrack::DoGet(size_t iChannel, size_t nBuffers, const samplePtr buffers[
         return false;
     }
 
-    ClearSamples(buffers[0], format, 0, len);
+    std::vector<float> tempBuffer;
+    float* out = nullptr;
+    if (format == floatSample) {
+        out = reinterpret_cast<float*>(buffers[0]);
+    } else {
+        tempBuffer.assign(len, 0.0f);
+        out = tempBuffer.data();
+    }
+    std::fill_n(out, len, 0.0f);
 
     if (backwards || len == 0) {
         if (pNumWithinClips) {
@@ -785,102 +1004,26 @@ bool MidiTrack::DoGet(size_t iChannel, size_t nBuffers, const samplePtr buffers[
 
     const auto notes = m_synthSnapshot.load(std::memory_order_acquire);
     if (notes && !notes->empty()) {
-        const double rate = GetRate();
+        const std::string ref = GetInstrumentRef();
+        auto& cat = InstrumentCatalog::instance();
         const long long startSample = start.as_long_long();
-        const double windowStart = startSample / rate;
-        const double windowEnd = (startSample + static_cast<long long>(len)) / rate;
-        const InstrumentSpec& spec = instrumentSpec(GetInstrument());
 
-        std::vector<float> tempBuffer;
-        float* out = nullptr;
-        if (format == floatSample) {
-            out = reinterpret_cast<float*>(buffers[0]);
+        std::string sfPath;
+        int bank = 0, prog = 0;
+        if (cat.isSoundFontRef(ref) && cat.resolveSoundFontRef(ref, sfPath, bank, prog)) {
+            renderSoundFontInto(sfPath, bank, prog, out, startSample, len);
         } else {
-            tempBuffer.assign(len, 0.0f);
-            out = tempBuffer.data();
-        }
-
-        double normH[6];
-        double hSum = 0.0;
-        for (double w : spec.harmonics) {
-            hSum += w;
-        }
-        hSum = std::max(1e-6, hSum);
-        for (int k = 0; k < 6; ++k) {
-            normH[k] = spec.harmonics[k] / hSum;
-        }
-
-        for (const auto& note : *notes) {
-            if (note.duration <= 0.0) {
-                continue;
-            }
-            if (note.startTime + note.duration <= windowStart || note.startTime >= windowEnd) {
-                continue;
-            }
-
-            const long long noteFirstSample = static_cast<long long>(std::floor(note.startTime * rate + 0.5));
-            const long long noteLastSample = static_cast<long long>(std::floor((note.startTime + note.duration) * rate + 0.5));
-            const long long iBegin = std::max(0LL, noteFirstSample - startSample);
-            const long long iEnd = std::min(static_cast<long long>(len), noteLastSample - startSample);
-            if (iBegin >= iEnd) {
-                continue;
-            }
-
-            const double freq = 440.0 * std::pow(2.0, (note.pitch - 69) / 12.0);
-            const double omega = TWO_PI * freq / rate;
-            const double omega2 = omega * spec.detuneRatio;
-            const double attack = std::max(0.001, std::min(spec.attackSec, note.duration * 0.45));
-            const double release = std::max(0.001, std::min(spec.releaseSec, note.duration * 0.45));
-            const double amp = (static_cast<double>(note.velocity) / 127.0) * MASTER_NOTE_GAIN;
-
-            double phase = TWO_PI * freq * (((startSample + iBegin) / rate) - note.startTime);
-            double phase2 = phase * spec.detuneRatio;
-            double decayEnv = 1.0 - spec.sustain;
-            const double decayMul = spec.decayRate > 0.0 ? std::exp(-spec.decayRate / rate) : 1.0;
-            const bool hasVibrato = spec.vibratoDepth > 0.0 && spec.vibratoRate > 0.0;
-            const bool hasUnison = spec.unisonMix > 0.0f;
-
-            for (long long i = iBegin; i < iEnd; ++i) {
-                const double tau = ((startSample + i) / rate) - note.startTime;
-                const double remaining = note.duration - tau;
-                double env = spec.sustain + decayEnv;
-                decayEnv *= decayMul;
-                if (tau < attack) {
-                    env *= tau / attack;
-                }
-                if (remaining < release) {
-                    env *= std::max(0.0, remaining / release);
-                }
-
-                const double ph = phase;
-                double sample = normH[0] * std::sin(ph)
-                                + normH[1] * std::sin(2.0 * ph)
-                                + normH[2] * std::sin(3.0 * ph)
-                                + normH[3] * std::sin(4.0 * ph)
-                                + normH[4] * std::sin(5.0 * ph)
-                                + normH[5] * std::sin(6.0 * ph);
-                if (hasUnison) {
-                    const double u = std::sin(phase2) + 0.5 * std::sin(2.0 * phase2) + 0.25 * std::sin(3.0 * phase2);
-                    sample = (sample + spec.unisonMix * (u * 0.35)) / (1.0 + spec.unisonMix * 0.35);
-                }
-
-                out[i] += static_cast<float>(amp * env * sample);
-
-                double inc = omega;
-                if (hasVibrato) {
-                    inc *= 1.0 + spec.vibratoDepth * std::sin(TWO_PI * spec.vibratoRate * tau);
-                }
-                phase += inc;
-                phase2 += hasVibrato ? (inc * spec.detuneRatio) : omega2;
-            }
+            MidiInstrumentSpec spec;
+            cat.getProceduralSpec(ref, spec);
+            renderProceduralInto(spec, out, startSample, len);
         }
 
         for (size_t i = 0; i < len; ++i) {
-            out[i] = std::clamp(out[i], -0.95f, 0.95f);
+            out[i] = (std::abs(out[i]) < 1e-6f) ? 0.0f : std::clamp(out[i], -0.95f, 0.95f);
         }
 
         if (format != floatSample) {
-            CopySamples(reinterpret_cast<constSamplePtr>(tempBuffer.data()), floatSample, buffers[0], format, len);
+            CopySamples(reinterpret_cast<constSamplePtr>(out), floatSample, buffers[0], format, len);
         }
     }
 
@@ -890,11 +1033,242 @@ bool MidiTrack::DoGet(size_t iChannel, size_t nBuffers, const samplePtr buffers[
     return true;
 }
 
+void MidiTrack::renderProceduralInto(const MidiInstrumentSpec& spec, float* out, long long startSample, size_t len) const
+{
+    auto notes = m_synthSnapshot.load(std::memory_order_acquire);
+    if (!notes || notes->empty()) {
+        return;
+    }
+    const double rate = GetRate();
+    const double windowStart = startSample / rate;
+    const double windowEnd = (startSample + static_cast<long long>(len)) / rate;
+
+    double normH[6];
+    double hSum = 0.0;
+    for (double w : spec.harmonics) {
+        hSum += w;
+    }
+    hSum = std::max(1e-6, hSum);
+    for (int k = 0; k < 6; ++k) {
+        normH[k] = spec.harmonics[k] / hSum;
+    }
+
+    for (const auto& note : *notes) {
+        if (note.duration <= 0.0) {
+            continue;
+        }
+        if (note.startTime + note.duration <= windowStart || note.startTime >= windowEnd) {
+            continue;
+        }
+
+        const long long noteFirstSample = static_cast<long long>(std::floor(note.startTime * rate + 0.5));
+        const long long noteLastSample = static_cast<long long>(std::floor((note.startTime + note.duration) * rate + 0.5));
+        const long long iBegin = std::max(0LL, noteFirstSample - startSample);
+        const long long iEnd = std::min(static_cast<long long>(len), noteLastSample - startSample);
+        if (iBegin >= iEnd) {
+            continue;
+        }
+
+        const double freq = 440.0 * std::pow(2.0, (note.pitch - 69) / 12.0);
+        const double omega = TWO_PI * freq / rate;
+        const double omega2 = omega * spec.detuneRatio;
+        const double attack = std::max(0.001, std::min(spec.attackSec, note.duration * 0.45));
+        const double release = std::max(0.001, std::min(spec.releaseSec, note.duration * 0.45));
+        const double amp = (static_cast<double>(note.velocity) / 127.0) * MASTER_NOTE_GAIN;
+
+        double phase = TWO_PI * freq * (((startSample + iBegin) / rate) - note.startTime);
+        double phase2 = phase * spec.detuneRatio;
+        double decayEnv = 1.0 - spec.sustain;
+        const double decayMul = spec.decayRate > 0.0 ? std::exp(-spec.decayRate / rate) : 1.0;
+        const bool hasVibrato = spec.vibratoDepth > 0.0 && spec.vibratoRate > 0.0;
+        const bool hasUnison = spec.unisonMix > 0.0f;
+
+        for (long long i = iBegin; i < iEnd; ++i) {
+            const double tau = ((startSample + i) / rate) - note.startTime;
+            const double remaining = note.duration - tau;
+            double env = spec.sustain + decayEnv;
+            decayEnv *= decayMul;
+            if (tau < attack) {
+                env *= tau / attack;
+            }
+            if (remaining < release) {
+                env *= std::max(0.0, remaining / release);
+            }
+
+            const double ph = phase;
+            double sample = normH[0] * std::sin(ph)
+                            + normH[1] * std::sin(2.0 * ph)
+                            + normH[2] * std::sin(3.0 * ph)
+                            + normH[3] * std::sin(4.0 * ph)
+                            + normH[4] * std::sin(5.0 * ph)
+                            + normH[5] * std::sin(6.0 * ph);
+            if (hasUnison) {
+                const double u = std::sin(phase2) + 0.5 * std::sin(2.0 * phase2) + 0.25 * std::sin(3.0 * phase2);
+                sample = (sample + spec.unisonMix * (u * 0.35)) / (1.0 + spec.unisonMix * 0.35);
+            }
+
+            out[i] += static_cast<float>(amp * env * sample);
+
+            double inc = omega;
+            if (hasVibrato) {
+                inc *= 1.0 + spec.vibratoDepth * std::sin(TWO_PI * spec.vibratoRate * tau);
+            }
+            phase += inc;
+            phase2 += hasVibrato ? (inc * spec.detuneRatio) : omega2;
+        }
+    }
+}
+
+void MidiTrack::renderSoundFontInto(const std::string& sfPath, int bank, int prog, float* out, long long startSample, size_t len) const
+{
+    std::lock_guard<std::mutex> lock(m_sfMutex);
+    if (!ensureSoundFontReady(sfPath, bank, prog)) {
+        return;
+    }
+
+    auto* s = reinterpret_cast<fluid_synth_t*>(m_fluidSynth);
+    const double rate = GetRate();
+    const long long endSample = startSample + static_cast<long long>(len);
+
+    long long cur = m_sfCursorSample;
+    if (cur < 0 || startSample < cur || startSample - cur > static_cast<long long>(rate * 3.0)) {
+        fluid_synth_all_notes_off(s, 0);
+        cur = startSample;
+        // Trigger notes that are already sustaining at window start (e.g. seek into a note).
+        const auto notes = m_synthSnapshot.load(std::memory_order_acquire);
+        if (notes) {
+            for (const auto& n : *notes) {
+                const double noteEnd = n.startTime + n.duration;
+                if (n.startTime <= (startSample / rate) && noteEnd > (startSample / rate)) {
+                    fluid_synth_noteon(s, 0, n.pitch, n.velocity);
+                }
+            }
+        }
+    }
+
+    std::vector<float> tmpL(len, 0.0f), tmpR(len, 0.0f);
+    const auto notes = m_synthSnapshot.load(std::memory_order_acquire);
+    while (cur < endSample) {
+        long long nextT = endSample;
+        if (notes) {
+            for (const auto& n : *notes) {
+                const long long ns = static_cast<long long>(std::llround(n.startTime * rate));
+                const long long ne = static_cast<long long>(std::llround((n.startTime + n.duration) * rate));
+                if (ns > cur && ns < nextT) {
+                    nextT = ns;
+                }
+                if (ne > cur && ne < nextT) {
+                    nextT = ne;
+                }
+            }
+        }
+
+        const int frames = static_cast<int>(nextT - cur);
+        if (frames > 0) {
+            const size_t offset = static_cast<size_t>(cur - startSample);
+            fluid_synth_write_float(s, frames, tmpL.data() + offset, 0, 1, tmpR.data() + offset, 0, 1);
+        }
+
+        if (nextT < endSample && notes) {
+            for (const auto& n : *notes) {
+                const long long ne = static_cast<long long>(std::llround((n.startTime + n.duration) * rate));
+                if (ne == nextT) {
+                    fluid_synth_noteoff(s, 0, n.pitch);
+                }
+            }
+            for (const auto& n : *notes) {
+                const long long ns = static_cast<long long>(std::llround(n.startTime * rate));
+                if (ns == nextT) {
+                    fluid_synth_noteon(s, 0, n.pitch, n.velocity);
+                }
+            }
+        }
+        cur = nextT;
+        m_sfCursorSample = cur;
+    }
+
+    for (size_t i = 0; i < len; ++i) {
+        out[i] += 0.5f * (tmpL[i] + tmpR[i]);
+    }
+}
+
+namespace au3_midi
+{
+void RenderProceduralNote(const MidiInstrumentSpec& spec, int pitch, int velocity, double durationSec,
+                          double sampleRate, std::vector<float>& leftOut, std::vector<float>& rightOut)
+{
+    const size_t len = static_cast<size_t>(std::max(1.0, durationSec * sampleRate));
+    leftOut.assign(len, 0.0f);
+    rightOut.assign(len, 0.0f);
+
+    double normH[6];
+    double hSum = 0.0;
+    for (double w : spec.harmonics) {
+        hSum += w;
+    }
+    hSum = std::max(1e-6, hSum);
+    for (int k = 0; k < 6; ++k) {
+        normH[k] = spec.harmonics[k] / hSum;
+    }
+
+    pitch = std::clamp(pitch, 0, 127);
+    velocity = std::clamp(velocity, 1, 127);
+    const double freq = 440.0 * std::pow(2.0, (pitch - 69) / 12.0);
+    const double omega = TWO_PI * freq / sampleRate;
+    const double attack = std::max(0.001, std::min(spec.attackSec, durationSec * 0.45));
+    const double release = std::max(0.005, std::min(spec.releaseSec * 1.5, durationSec * 0.45));
+    const double amp = (static_cast<double>(velocity) / 127.0) * 0.35;
+
+    double phase = 0.0;
+    double phase2 = 0.0;
+    double decayEnv = 1.0 - spec.sustain;
+    const double decayMul = spec.decayRate > 0.0 ? std::exp(-spec.decayRate / sampleRate) : 1.0;
+
+    for (size_t i = 0; i < len; ++i) {
+        const double tau = i / sampleRate;
+        const double remaining = durationSec - tau;
+        double env = spec.sustain + decayEnv;
+        decayEnv *= decayMul;
+        if (tau < attack) {
+            env *= tau / attack;
+        }
+        if (remaining < release) {
+            env *= std::max(0.0, remaining / release);
+        }
+
+        double sample = normH[0] * std::sin(phase)
+                        + normH[1] * std::sin(2.0 * phase)
+                        + normH[2] * std::sin(3.0 * phase)
+                        + normH[3] * std::sin(4.0 * phase)
+                        + normH[4] * std::sin(5.0 * phase)
+                        + normH[5] * std::sin(6.0 * phase);
+        if (spec.unisonMix > 0.0f) {
+            const double u = std::sin(phase2) + 0.5 * std::sin(2.0 * phase2);
+            sample = (sample + spec.unisonMix * u * 0.3) / (1.0 + spec.unisonMix * 0.3);
+        }
+
+        const float v = static_cast<float>(amp * env * sample);
+        leftOut[i] = v;
+        rightOut[i] = v;
+
+        double inc = omega;
+        if (spec.vibratoDepth > 0.0 && spec.vibratoRate > 0.0) {
+            inc *= 1.0 + spec.vibratoDepth * std::sin(TWO_PI * spec.vibratoRate * tau);
+        }
+        phase += inc;
+        phase2 += inc * spec.detuneRatio;
+    }
+}
+}
+
 bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& attrs)
 {
     if (tag == "miditrack") {
         m_notes.clear();
+        m_clips.clear();
         m_nextNoteId = 1;
+        m_nextClipId = 1;
+        std::string instRef;
         for (const auto& pair : attrs) {
             const auto& attr = pair.first;
             const auto& value = pair.second;
@@ -907,8 +1281,8 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
                 m_volume = std::clamp(static_cast<float>(dblValue), 0.0f, 4.0f);
             } else if (attr == "pan" && value.TryGet(dblValue)) {
                 m_pan = std::clamp(static_cast<float>(dblValue), -1.0f, 1.0f);
-            } else if (attr == "instrument" && value.TryGet(dblValue)) {
-                m_instrument.store(ClampInstrument(static_cast<int>(dblValue)), std::memory_order_relaxed);
+            } else if (attr == "instrument") {
+                instRef = value.ToString();
             } else if (attr == "rate" && value.TryGet(dblValue)) {
                 if (dblValue > 0.0) {
                     m_rate = dblValue;
@@ -919,7 +1293,31 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
                 }
             }
         }
+        const std::string resolved = InstrumentCatalog::instance().normalizeInstrumentRef(instRef);
+        m_instrumentRef.store(std::make_shared<const std::string>(resolved), std::memory_order_relaxed);
         syncSnapshot();
+        return true;
+    }
+
+    if (tag == "mclip") {
+        MidiClipSpan span;
+        long long idValue = 0;
+        double dblValue = 0.0;
+        for (const auto& pair : attrs) {
+            const auto& attr = pair.first;
+            const auto& value = pair.second;
+            if (attr == "id" && value.TryGet(idValue)) {
+                span.id = static_cast<int64_t>(idValue);
+            } else if (attr == "start" && value.TryGet(dblValue)) {
+                span.startTime = std::max(0.0, dblValue);
+            } else if (attr == "duration" && value.TryGet(dblValue)) {
+                span.duration = std::max(0.0, dblValue);
+            }
+        }
+        if (span.id > 0 && span.duration > 0.0) {
+            m_nextClipId = std::max(m_nextClipId, span.id + 1);
+            m_clips.push_back(span);
+        }
         return true;
     }
 
@@ -929,26 +1327,25 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
         int intValue = 0;
         double dblValue = 0.0;
         for (const auto& pair : attrs) {
-            const auto& attr = pair.first;
-            const auto& value = pair.second;
-
-            if (attr == "id" && value.TryGet(idValue)) {
+            const std::string_view attr = pair.first;
+            const auto& pairVal = pair.second;
+            if (attr == "id" && pairVal.TryGet(idValue)) {
                 n.id = static_cast<int64_t>(idValue);
-            } else if (attr == "pitch" && value.TryGet(intValue)) {
+            } else if (attr == "pitch" && pairVal.TryGet(intValue)) {
                 n.pitch = ClampPitch(intValue);
-            } else if (attr == "velocity" && value.TryGet(intValue)) {
+            } else if (attr == "velocity" && pairVal.TryGet(intValue)) {
                 n.velocity = ClampVelocity(intValue);
-            } else if (attr == "start" && value.TryGet(dblValue)) {
+            } else if (attr == "start" && pairVal.TryGet(dblValue)) {
                 n.startTime = std::max(0.0, dblValue);
-            } else if (attr == "duration" && value.TryGet(dblValue)) {
+            } else if (attr == "duration" && pairVal.TryGet(dblValue)) {
                 n.duration = std::max(MIN_NOTE_DURATION, dblValue);
-            } else if (attr == "channel" && value.TryGet(intValue)) {
+            } else if (attr == "channel" && pairVal.TryGet(intValue)) {
                 n.channel = ((intValue % NUM_MIDI_CHANNELS) + NUM_MIDI_CHANNELS) % NUM_MIDI_CHANNELS;
             }
         }
 
         if (n.id <= 0 || n.duration <= 0.0) {
-            return true; // Skip malformed notes without failing project load
+            return true;
         }
 
         if (n.id >= m_nextNoteId) {
@@ -963,7 +1360,7 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
 
 XMLTagHandler* MidiTrack::HandleXMLChild(const std::string_view& tag)
 {
-    if (tag == "note") {
+    if (tag == "note" || tag == "mclip") {
         return this;
     }
     return nullptr;
@@ -972,6 +1369,7 @@ XMLTagHandler* MidiTrack::HandleXMLChild(const std::string_view& tag)
 void MidiTrack::HandleXMLEndTag(const std::string_view& tag)
 {
     if (tag == "miditrack") {
+        ensureClipSpans();
         syncSnapshot();
     }
 }
@@ -983,9 +1381,17 @@ void MidiTrack::WriteXML(XMLWriter& xmlFile) const
     PlayableTrack::WriteXMLAttributes(xmlFile);
     xmlFile.WriteAttr(wxT("volume"), static_cast<double>(m_volume), 12);
     xmlFile.WriteAttr(wxT("pan"), static_cast<double>(m_pan), 12);
-    xmlFile.WriteAttr(wxT("instrument"), m_instrument.load(std::memory_order_relaxed));
+    xmlFile.WriteAttr(wxT("instrument"), wxString::FromUTF8(GetInstrumentRef().c_str()));
     xmlFile.WriteAttr(wxT("rate"), m_rate, 17);
     xmlFile.WriteAttr(wxT("nextnoteid"), static_cast<long long>(m_nextNoteId));
+
+    for (const auto& span : m_clips) {
+        xmlFile.StartTag(wxT("mclip"));
+        xmlFile.WriteAttr(wxT("id"), static_cast<long long>(span.id));
+        xmlFile.WriteAttr(wxT("start"), span.startTime, 17);
+        xmlFile.WriteAttr(wxT("duration"), span.duration, 17);
+        xmlFile.EndTag(wxT("mclip"));
+    }
 
     for (const auto& note : m_notes) {
         xmlFile.StartTag(wxT("note"));
@@ -1019,12 +1425,14 @@ Track::Holder MidiTrack::Clone(bool) const
     auto result = std::make_shared<MidiTrack>();
     result->Init(*this);
     result->m_notes = m_notes;
+    result->m_clips = m_clips;
     result->m_nextNoteId = m_nextNoteId;
+    result->m_nextClipId = m_nextClipId;
     result->m_clipLen = m_clipLen;
     result->m_volume = m_volume;
     result->m_pan = m_pan;
     result->m_rate = m_rate;
-    result->m_instrument.store(GetInstrument(), std::memory_order_relaxed);
+    result->m_instrumentRef.store(std::make_shared<const std::string>(GetInstrumentRef()), std::memory_order_relaxed);
     result->syncSnapshot();
     return result;
 }
@@ -1034,10 +1442,11 @@ Track::Holder MidiTrack::TrackEmptyCopy() const
     auto result = std::make_shared<MidiTrack>();
     result->Init(*this);
     result->m_nextNoteId = m_nextNoteId;
+    result->m_nextClipId = m_nextClipId;
     result->m_volume = m_volume;
     result->m_pan = m_pan;
     result->m_rate = m_rate;
-    result->m_instrument.store(GetInstrument(), std::memory_order_relaxed);
+    result->m_instrumentRef.store(std::make_shared<const std::string>(GetInstrumentRef()), std::memory_order_relaxed);
     result->syncSnapshot();
     return result;
 }

@@ -1143,6 +1143,7 @@ Rectangle {
                             trackId: itemData.trackId
                             trackTitle: itemData.trackTitle
                             trackColor: itemData.color
+                            snapEnabled: tracksViewState.snapEnabled
 
                             isDataSelected: itemData.isDataSelected
                             isTrackSelected: itemData.isTrackSelected

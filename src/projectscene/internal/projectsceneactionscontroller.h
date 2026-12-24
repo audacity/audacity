@@ -20,6 +20,7 @@
 #include "../iprojectsceneuistate.h"
 #include "trackedit/internal/itracknavigationcontroller.h"
 #include "trackedit/iselectioncontroller.h"
+#include "trackedit/itrackeditinteraction.h"
 
 namespace au::projectscene {
 class ProjectSceneActionsController : public IProjectSceneActionsController, public muse::rcommand::Commandable,
@@ -34,6 +35,7 @@ class ProjectSceneActionsController : public IProjectSceneActionsController, pub
     muse::ContextInject<muse::ui::INavigationController> navigationController { this };
     muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController { this };
     muse::ContextInject<trackedit::ISelectionController> selectionController { this };
+    muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction { this };
 
 public:
     ProjectSceneActionsController(const muse::modularity::ContextPtr& ctx)
@@ -79,6 +81,9 @@ private:
     muse::Ret openLabelEditor();
     muse::Ret openMidiPianoRoll(const muse::rcommand::Params& params);
     muse::Ret toggleMidiPianoRoll();
+    muse::Ret importSoundFont(const muse::rcommand::Params& params);
+    muse::Ret openCustomToneDialog(const muse::rcommand::Params& params);
+    trackedit::TrackId resolveMidiTrackId(const muse::rcommand::Params& params) const;
 
     muse::Ret toggleEffectsPanel();
     muse::Ret requestAudioSetupContextMenu();

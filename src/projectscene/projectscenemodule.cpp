@@ -75,7 +75,9 @@
 #include "view/midi/pianorollview.h"
 #include "view/midi/pianokeyboardview.h"
 #include "view/midi/pianorollcontextmenumodel.h"
-#include "view/midi/miditrackpreview.h"
+#include "view/midi/miditrackclipsmodel.h"
+#include "view/midi/customtonemodel.h"
+#include "au3-midi-track/InstrumentCatalog.h"
 #include "view/midi/pianorollpanelmodel.h"
 #include "view/midi/instrumentmenumodel.h"
 
@@ -129,6 +131,8 @@ void ProjectSceneModule::resolveImports()
                            "Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/editclipfades"),
                            "Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
+        ir->registerQmlUri(muse::Uri("audacity://projectscene/customtonedialog"),
+                           "Audacity/ProjectScene/tracksitemsview/CustomToneDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/openlabeleditor"),
                            "Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
         ir->registerQmlUri(muse::Uri("audacity://projectscene/addnewlabeltrack"),
@@ -198,7 +202,9 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<PianoRollView>("Audacity.ProjectScene", 1, 0, "PianoRollView");
     qmlRegisterType<PianoKeyboardView>("Audacity.ProjectScene", 1, 0, "PianoKeyboardView");
     qmlRegisterType<PianoRollContextMenuModel>("Audacity.ProjectScene", 1, 0, "PianoRollContextMenuModel");
-    qmlRegisterType<MidiTrackPreview>("Audacity.ProjectScene", 1, 0, "MidiTrackPreview");
+    qmlRegisterType<MidiTrackClipsModel>("Audacity.ProjectScene", 1, 0, "MidiTrackClipsModel");
+    qmlRegisterType<MidiClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "MidiClipContextMenuModel");
+    qmlRegisterType<CustomToneModel>("Audacity.ProjectScene", 1, 0, "CustomToneModel");
     qmlRegisterType<PianoRollPanelModel>("Audacity.ProjectScene", 1, 0, "PianoRollPanelModel");
     qmlRegisterType<InstrumentMenuModel>("Audacity.ProjectScene", 1, 0, "InstrumentMenuModel");
     qmlRegisterType<TrackClipsView>("Audacity.ProjectScene", 1, 0, "TrackClipsView");
@@ -243,6 +249,10 @@ void ProjectSceneModule::registerUiTypes()
 void ProjectSceneModule::onInit(const muse::IApplication::RunMode&)
 {
     m_configuration->init();
+
+    // Preload the built-in instrument catalog (General MIDI SoundFont presets + synth presets)
+    // during startup so the first click on a track's instrument selector opens instantly.
+    InstrumentCatalog::instance().initialize();
 }
 
 IContextSetup* ProjectSceneModule::newContext(const muse::modularity::ContextPtr& ctx) const

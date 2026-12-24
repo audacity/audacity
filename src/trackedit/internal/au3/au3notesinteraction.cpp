@@ -1,3 +1,4 @@
+#include <cmath>
 /*
  * Audacity: A Digital Audio Editor
  */
@@ -24,12 +25,59 @@ au::au3::Au3Project& Au3NotesInteraction::projectRef() const
     return *reinterpret_cast<Au3Project*>(globalContext()->currentProject()->au3ProjectPtr());
 }
 
+namespace {
+au::trackedit::Clips readMidiClipsVec(const au::trackedit::ITrackeditProjectPtr& prj, au::trackedit::TrackId trackId)
+{
+    au::trackedit::Clips out;
+    if (prj) {
+        const auto l = prj->clipList(trackId);
+        out.assign(l.begin(), l.end());
+    }
+    return out;
+}
+
+void notifyMidiClipsDiff(const au::trackedit::ITrackeditProjectPtr& prj, const au::trackedit::Clips& before, const au::trackedit::Clips& after)
+{
+    if (!prj) {
+        return;
+    }
+    for (const auto& c : after) {
+        bool found = false;
+        for (const auto& b : before) {
+            if (b.key.itemId == c.key.itemId) {
+                found = true;
+                if (std::abs(b.startTime - c.startTime) > 1e-9 || std::abs(b.endTime - c.endTime) > 1e-9 || b.clipVersion != c.clipVersion) {
+                    prj->notifyAboutClipChanged(c);
+                }
+                break;
+            }
+        }
+        if (!found) {
+            prj->notifyAboutClipAdded(c);
+        }
+    }
+    for (const auto& b : before) {
+        bool found = false;
+        for (const auto& c : after) {
+            if (c.key.itemId == b.key.itemId) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            prj->notifyAboutClipRemoved(b);
+        }
+    }
+}
+} // namespace
+
 muse::RetVal<NoteKeyList> Au3NotesInteraction::addNotes(TrackId toTrackId, const Notes& notes)
 {
     Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(toTrackId));
     if (!track) {
         return muse::RetVal<NoteKeyList>::make_ret(trackedit::make_ret(Err::TrackNotFound));
     }
+    const au::trackedit::Clips beforeAddClips = readMidiClipsVec(globalContext()->currentTrackeditProject(), toTrackId);
 
     std::vector<MidiNote> toAdd;
     toAdd.reserve(notes.size());
@@ -44,6 +92,8 @@ muse::RetVal<NoteKeyList> Au3NotesInteraction::addNotes(TrackId toTrackId, const
     }
 
     const std::vector<int64_t> addedIds = track->AddNotes(toAdd);
+    notifyMidiClipsDiff(globalContext()->currentTrackeditProject(), beforeAddClips,
+                        readMidiClipsVec(globalContext()->currentTrackeditProject(), toTrackId));
 
     NoteKeyList keys;
     keys.reserve(addedIds.size());
@@ -96,9 +146,11 @@ bool Au3NotesInteraction::setNotes(const Notes& notes)
             updates.push_back(n);
         }
 
+        const au::trackedit::Clips beforeSetClips = readMidiClipsVec(prj, trackId);
         const std::vector<int64_t> changedIds = track->UpdateNotes(updates);
         if (!changedIds.empty()) {
             anyChanged = true;
+            notifyMidiClipsDiff(prj, beforeSetClips, readMidiClipsVec(prj, trackId));
         }
         if (prj) {
             for (const int64_t id : changedIds) {
@@ -142,9 +194,11 @@ bool Au3NotesInteraction::removeNotes(const NoteKeyList& noteKeys)
             }
         }
 
+        const au::trackedit::Clips beforeRemClips = readMidiClipsVec(prj, trackId);
         const std::vector<int64_t> removedIds = track->RemoveNotes(ids);
         if (!removedIds.empty()) {
             anyRemoved = true;
+            notifyMidiClipsDiff(prj, beforeRemClips, readMidiClipsVec(prj, trackId));
         }
         if (prj) {
             for (const int64_t id : removedIds) {

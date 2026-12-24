@@ -14,7 +14,9 @@ public:
     MOCK_METHOD(bool, trimTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, changeTrackTitle, (const TrackId, const muse::String&), (override));
-    MOCK_METHOD(bool, setTrackInstrument, (const TrackId, int), (override));
+    MOCK_METHOD(bool, setTrackInstrument, (const TrackId, const muse::String&), (override));
+    MOCK_METHOD(muse::RetVal<muse::String>, importSoundFont, (const std::string&), (override));
+    MOCK_METHOD(muse::RetVal<muse::String>, createCustomTone, (const std::string&, const CustomToneParams&, const std::string&), (override));
 
     MOCK_METHOD(bool, changeTracksColor, (const TrackIdList&, ClipColorIndex), (override));
 
