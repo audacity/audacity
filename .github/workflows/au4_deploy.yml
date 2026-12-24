@@ -156,7 +156,7 @@ jobs:
         git push origin "${TAG_NAME}"
 
     - name: Create draft release
-      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
       with: # https://github.com/softprops/action-gh-release?tab=readme-ov-file#inputs
         draft: true
         prerelease: ${{ inputs.release_type != 'stable' }}
