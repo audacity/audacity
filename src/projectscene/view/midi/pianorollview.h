@@ -39,6 +39,8 @@ class PianoRollView : public QQuickPaintedItem, public muse::Contextable, public
     Q_PROPERTY(int defaultVelocity READ defaultVelocity WRITE setDefaultVelocity NOTIFY defaultVelocityChanged FINAL)
     Q_PROPERTY(qreal defaultNoteDuration READ defaultNoteDuration WRITE setDefaultNoteDuration NOTIFY defaultNoteDurationChanged FINAL)
     Q_PROPERTY(qreal tempo READ tempo NOTIFY tempoChanged FINAL)
+    Q_PROPERTY(bool auditionEnabled READ auditionEnabled WRITE setAuditionEnabled NOTIFY auditionEnabledChanged FINAL)
+    Q_PROPERTY(qreal playheadTime READ playheadTime WRITE setPlayheadTime NOTIFY playheadTimeChanged FINAL)
 
     Q_PROPERTY(int selectedCount READ selectedCount NOTIFY selectedCountChanged FINAL)
     Q_PROPERTY(int noteCount READ noteCount NOTIFY noteCountChanged FINAL)
@@ -87,6 +89,10 @@ public:
     qreal defaultNoteDuration() const { return m_defaultNoteDuration; }
     void setDefaultNoteDuration(qreal d);
     qreal tempo() const { return m_bpm; }
+    bool auditionEnabled() const { return m_auditionEnabled; }
+    void setAuditionEnabled(bool enabled);
+    qreal playheadTime() const { return m_playheadTime; }
+    void setPlayheadTime(qreal t);
 
     int selectedCount() const { return static_cast<int>(m_selectedIds.size()); }
     int noteCount() const { return static_cast<int>(m_noteList.size()); }
@@ -123,6 +129,7 @@ public:
     Q_INVOKABLE void importMidi();
     Q_INVOKABLE void exportMidi();
     Q_INVOKABLE void pasteClipboard();
+    Q_INVOKABLE void previewPitch(int pitch);
 
     void paint(QPainter* painter) override;
 
@@ -140,6 +147,8 @@ signals:
     void defaultVelocityChanged();
     void defaultNoteDurationChanged();
     void tempoChanged();
+    void auditionEnabledChanged();
+    void playheadTimeChanged();
     void selectedCountChanged();
     void noteCountChanged();
     void selectedPitchesChanged();
@@ -165,11 +174,12 @@ private:
     enum class EdgeZone { None = 0, Left = -1, Right = 1 };
 
     void loadNotes();
+    void subscribeProjectChannels();
     void reloadTempo();
     void reloadNotesData();
     void notifyDataAndSelectionChanged();
     void pruneSelection();
-    void auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity = -1);
+    void auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity = -1, bool force = false);
     void auditionSelectedNotes(double durationSec = 0.32);
     void cancelActiveDrag();
     void commitPreviewChanges();
@@ -208,6 +218,8 @@ private:
     qreal m_defaultNoteDuration = 0.0;
 
     double m_bpm = 120.0;
+    bool m_auditionEnabled = true;
+    qreal m_playheadTime = 0.0;
     int m_timeSigUpper = 4;
     int m_timeSigLower = 4;
 
@@ -226,6 +238,8 @@ private:
     muse::async::NotifyList<trackedit::Note> m_noteList;
     bool m_hasNoteListSubscription = false;
     muse::async::Channel<trackedit::TimeSignature> m_tempoChannel;
+    muse::async::Channel<trackedit::Track> m_trackChangedChannel;
+    muse::async::Channel<trackedit::Track> m_trackRemovedChannel;
     std::set<int64_t> m_selectedIds;
 
     DragKind m_dragKind = DragKind::None;

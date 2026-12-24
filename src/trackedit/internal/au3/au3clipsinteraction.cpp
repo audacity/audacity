@@ -533,12 +533,19 @@ std::optional<TimeSpan> Au3ClipsInteraction::removeClip(const trackedit::ClipKey
         }
         const trackedit::Clip domClip = DomConverter::clip(midiTrack, span);
         const double s = span->startTime, e = span->endTime();
-        midiTrack->Clear(s, e, false);
-        midiTrack->RemoveClipSpanById(clipKey.itemId);
-        midiTrack->EnsureClipSpans();
-
         trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        std::vector<au::trackedit::Note> removedNotes;
+        for (const auto& n : midiTrack->GetNotes()) {
+            if (n.clipId == clipKey.itemId || (n.clipId == 0 && n.startTime >= s - 1e-6 && n.startTime < e - 1e-6)) {
+                removedNotes.push_back(DomConverter::note(midiTrack, &n));
+            }
+        }
+        midiTrack->RemoveRegionAndNotes(clipKey.itemId);
+
         if (prj) {
+            for (const auto& rn : removedNotes) {
+                prj->notifyAboutNoteRemoved(rn);
+            }
             prj->notifyAboutClipRemoved(domClip);
             prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
         }
@@ -580,11 +587,18 @@ bool Au3ClipsInteraction::removeClips(const ClipKeyList& clipKeyList, bool moveC
             }
             const trackedit::Clip domClip = DomConverter::clip(midiTrack, span);
             const double s = span->startTime, e = span->endTime();
-            midiTrack->Clear(s, e, moveClips);
-            midiTrack->RemoveClipSpanById(clipKey.itemId);
-            midiTrack->EnsureClipSpans();
             trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+            std::vector<au::trackedit::Note> removedNotes;
+            for (const auto& n : midiTrack->GetNotes()) {
+                if (n.clipId == clipKey.itemId || (n.clipId == 0 && n.startTime >= s - 1e-6 && n.startTime < e - 1e-6)) {
+                    removedNotes.push_back(DomConverter::note(midiTrack, &n));
+                }
+            }
+            midiTrack->RemoveRegionAndNotes(clipKey.itemId);
             if (prj) {
+                for (const auto& rn : removedNotes) {
+                    prj->notifyAboutNoteRemoved(rn);
+                }
                 prj->notifyAboutClipRemoved(domClip);
                 prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
             }
@@ -668,6 +682,9 @@ muse::RetVal<ClipKeyList> Au3ClipsInteraction::moveClips(const ClipKeyList& clip
             for (auto* t : Au3TrackList::Get(projectRef()).Any<Au3MidiTrack>()) {
                 midiTrackIds.push_back(t->GetId());
             }
+            if (midiTrackIds.empty()) {
+                return muse::RetVal<ClipKeyList>::make_ok(clipKeyList);
+            }
 
             resultKeys.clear();
             for (const auto& key : clipKeyList) {
@@ -685,8 +702,8 @@ muse::RetVal<ClipKeyList> Au3ClipsInteraction::moveClips(const ClipKeyList& clip
                     continue;
                 }
                 const double s = span->startTime, e = span->endTime();
-                auto cutHolder = srcTrack->Cut(s, e, false);
-                srcTrack->RemoveClipSpanById(key.itemId);
+                auto cutHolder = srcTrack->Copy(s, e, true);
+                srcTrack->RemoveRegionAndNotes(key.itemId);
 
                 const double newStart = std::max(0.0, s + dt);
                 dstTrack->Paste(newStart, *cutHolder, false);

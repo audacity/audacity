@@ -525,23 +525,101 @@ TEST_F(MidiTrackTests, SoundFontInstrumentsRenderAudioAndAuditionPcm)
     EXPECT_LE(pcmPeak, 0.4);
 }
 
-TEST_F(MidiTrackTests, ClipSpansCopyPasteClearAndShiftBehaveConsistently)
+TEST_F(MidiTrackTests, DrawingNotesAcrossGapsExtendsSingleOriginalClip)
 {
     auto track = std::make_shared<MidiTrack>();
     track->AddNote(makeMidiNote(60, 0.2, 0.4, 100));
-    track->AddNote(makeMidiNote(62, 0.6, 0.3, 90));
-    track->AddNote(makeMidiNote(64, 5.0, 0.5, 80)); // far away -> second clip span
+    track->AddNote(makeMidiNote(62, 4.5, 0.3, 90));
+    track->AddNote(makeMidiNote(64, 12.0, 0.5, 80));
+
+    ASSERT_EQ(track->GetClipSpans().size(), 1u);
+    const auto& span = track->GetClipSpans()[0];
+    EXPECT_NEAR(span.startTime, 0.2, 1e-6);
+    EXPECT_GE(span.endTime(), 12.5 - 1e-6);
+    for (const auto& n : track->GetNotes()) {
+        EXPECT_EQ(n.clipId, span.id);
+    }
+}
+
+TEST_F(MidiTrackTests, CreateRegionAddsSeparateClipMoveClampsAtZeroAndDeleteIsIsolated)
+{
+    auto track = std::make_shared<MidiTrack>();
+    const int64_t r1 = track->CreateRegion(0.0, 1.0);
+    track->AddNotes({ makeMidiNote(60, 0.1, 0.4, 100), makeMidiNote(62, 0.5, 0.4, 100) });
+
+    const int64_t r2 = track->CreateRegion(10.0, 2.0);
+    track->AddNotes({ makeMidiNote(64, 10.2, 0.5, 90), makeMidiNote(65, 10.8, 0.5, 90) });
+
+    ASSERT_EQ(track->GetClipSpans().size(), 2u);
+    ASSERT_EQ(track->GetNotes().size(), 4u);
+
+    ASSERT_TRUE(track->ShiftNotesInSpan(r2, -50.0));
+    const MidiClipSpan* sp2 = track->FindClipSpan(r2);
+    ASSERT_NE(sp2, nullptr);
+    EXPECT_NEAR(sp2->startTime, 0.0, 1e-6);
+    double nA = -1, nB = -1;
+    for (const auto& n : track->GetNotes()) {
+        if (n.pitch == 64) nA = n.startTime;
+        if (n.pitch == 65) nB = n.startTime;
+    }
+    EXPECT_GE(nA, 0.0);
+    EXPECT_GE(nB, 0.0);
+    EXPECT_NEAR(nB - nA, 0.6, 1e-6);
+
+    EXPECT_TRUE(track->RemoveRegionAndNotes(r1));
+    EXPECT_EQ(track->FindClipSpan(r1), nullptr);
+    EXPECT_NE(track->FindClipSpan(r2), nullptr);
+    ASSERT_EQ(track->GetNotes().size(), 2u);
+    for (const auto& n : track->GetNotes()) {
+        EXPECT_EQ(n.clipId, r2);
+    }
+}
+
+TEST_F(MidiTrackTests, PastedClipStaysSeparateFromExistingClipsEvenWhenAdjacent)
+{
+    auto track = std::make_shared<MidiTrack>();
+    const int64_t rA = track->CreateRegion(0.0, 1.0);
+    track->AddNote(makeMidiNote(60, 0.2, 0.4, 100));
+
+    const int64_t rB = track->CreateRegion(10.0, 1.0);
+    track->AddNote(makeMidiNote(72, 10.2, 0.4, 100));
+    ASSERT_EQ(track->GetClipSpans().size(), 2u);
+
+    auto copiedHolder = track->Copy(10.0, 11.0);
+    auto copied = std::dynamic_pointer_cast<MidiTrack>(copiedHolder);
+    ASSERT_NE(copied, nullptr);
+    track->Paste(3.0, *copied, false);
+
+    ASSERT_EQ(track->GetClipSpans().size(), 3u);
+    ASSERT_EQ(track->GetNotes().size(), 3u);
+    bool hasHighPitchInNewSpan = false;
+    for (const auto& n : track->GetNotes()) {
+        EXPECT_NE(track->FindClipSpan(n.clipId), nullptr);
+        if (n.pitch == 72 && std::abs(n.startTime - 3.2) < 0.05) {
+            hasHighPitchInNewSpan = true;
+        }
+    }
+    EXPECT_TRUE(hasHighPitchInNewSpan);
+    EXPECT_NE(track->FindClipSpan(rA), nullptr);
+    EXPECT_NE(track->FindClipSpan(rB), nullptr);
+}
+
+TEST_F(MidiTrackTests, ClipSpansCopyPasteClearAndShiftBehaveConsistently)
+{
+    auto track = std::make_shared<MidiTrack>();
+    track->CreateRegion(0.0, 1.2);
+    track->AddNotes({ makeMidiNote(60, 0.2, 0.4, 100), makeMidiNote(62, 0.6, 0.3, 90) });
+    track->CreateRegion(5.0, 1.0);
+    track->AddNote(makeMidiNote(64, 5.0, 0.5, 80));
 
     ASSERT_EQ(track->GetClipSpans().size(), 2u);
     const auto spans = track->GetClipSpans();
 
-    // Shift first span by +2 seconds moves its notes too
     EXPECT_TRUE(track->ShiftNotesInSpan(spans[0].id, 2.0));
     const MidiClipSpan* shifted = track->FindClipSpan(spans[0].id);
     ASSERT_NE(shifted, nullptr);
     EXPECT_NEAR(shifted->startTime, spans[0].startTime + 2.0, 1e-6);
 
-    // Copy first span and paste into another track at t=20 -> notes relative to paste position
     auto copiedHolder = track->Copy(shifted->startTime, shifted->endTime());
     auto copied = std::dynamic_pointer_cast<MidiTrack>(copiedHolder);
     ASSERT_NE(copied, nullptr);
@@ -552,10 +630,8 @@ TEST_F(MidiTrackTests, ClipSpansCopyPasteClearAndShiftBehaveConsistently)
     ASSERT_EQ(dest->GetClipSpans().size(), 1u);
     EXPECT_GE(dest->GetClipSpans()[0].startTime, 20.0 - 0.01);
 
-    // Clear first original span removes its notes and span, leaving second span intact
-    const size_t secondId = track->GetClipSpans().back().id;
-    track->Clear(shifted->startTime, shifted->endTime(), false);
-    track->RemoveClipSpanById(spans[0].id);
+    const int64_t secondId = track->GetClipSpans().back().id;
+    track->RemoveRegionAndNotes(spans[0].id);
     EXPECT_EQ(track->FindClipSpan(spans[0].id), nullptr);
     EXPECT_NE(track->FindClipSpan(secondId), nullptr);
     EXPECT_EQ(track->GetNotes().size(), 1u);

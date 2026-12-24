@@ -60,6 +60,7 @@ TrackItemsContainer {
                     readonly property var tctx: root.context
                     readonly property real baseX: tctx ? tctx.timeToPosition(startTime) : 0
                     readonly property real baseEndX: tctx ? tctx.timeToPosition(endTime) : baseX + 40
+                    readonly property real minDragPx: tctx ? (tctx.timeToPosition(0.0) - baseX) : -baseX
 
                     x: baseX + (selected ? dragOffsetPx : 0)
                     y: 2
@@ -158,7 +159,7 @@ TrackItemsContainer {
                                 moved = true
                             }
                             if (moved) {
-                                clipBlock.dragOffsetPx = dx
+                                clipBlock.dragOffsetPx = Math.max(clipBlock.minDragPx, dx)
                             }
                         }
 
@@ -168,7 +169,7 @@ TrackItemsContainer {
                                     const pps = (clipBlock.tctx && clipBlock.tctx.zoom > 0) ? clipBlock.tctx.zoom : 100
                                     const dt = clipBlock.dragOffsetPx / pps
                                     clipBlock.dragOffsetPx = 0
-                                    clipsModel.commitMove(dt, root.snapEnabled)
+                                    clipsModel.commitMove(Number(clipBlock.clipId), dt, root.snapEnabled, pps)
                                 } else {
                                     clipBlock.dragOffsetPx = 0
                                 }

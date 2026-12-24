@@ -40,6 +40,13 @@ Item {
         onFitNotesRequested: {
             Qt.callLater(rollView.fitToNotes)
         }
+
+        onFollowPlayheadRequested: function (time) {
+            const span = rollView.width / Math.max(1.0, root.viewPixelsPerSecond)
+            if (time > root.viewStartTime + span * 0.85 || time < root.viewStartTime) {
+                root.viewStartTime = Math.max(0.0, time - span * 0.2)
+            }
+        }
     }
 
     QtObject {
@@ -105,6 +112,14 @@ Item {
                 accentButton: root.snapEnabled
                 Layout.preferredHeight: 26
                 onClicked: root.snapEnabled = !root.snapEnabled
+            }
+
+            FlatButton {
+                text: qsTrc("projectscene", "Note preview")
+                minWidth: 24
+                accentButton: rollView.auditionEnabled
+                Layout.preferredHeight: 26
+                onClicked: rollView.auditionEnabled = !rollView.auditionEnabled
             }
 
             StyledTextLabel {
@@ -259,6 +274,10 @@ Item {
                 onBottomPitchShiftRequested: function (newBottomPitch) {
                     rollView.bottomPitch = newBottomPitch
                 }
+
+                onPitchPreviewRequested: function (pitch) {
+                    rollView.previewPitch(pitch)
+                }
             }
 
             PianoRollView {
@@ -278,6 +297,7 @@ Item {
 
                 startTime: root.viewStartTime
                 pixelsPerSecond: root.viewPixelsPerSecond
+                playheadTime: panelModel.playheadTime
 
                 onFitRequested: function (startT, endT) {
                     root.fitHorizontal(startT, endT)

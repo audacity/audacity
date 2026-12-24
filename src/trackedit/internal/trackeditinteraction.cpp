@@ -50,6 +50,11 @@ bool TrackeditInteraction::setTrackInstrument(const trackedit::TrackId trackId, 
 {
     return m_interaction->setTrackInstrument(trackId, instrumentRef);
 }
+bool TrackeditInteraction::createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration)
+{
+    return m_interaction->createMidiRegion(trackId, startTime, duration);
+}
+
 
 muse::RetVal<muse::String> TrackeditInteraction::importSoundFont(const std::string& filePath)
 {

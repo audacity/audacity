@@ -418,6 +418,8 @@ TEST_F(Au3SelectionControllerTests, SelectingMidiClipsDoesNotAssertAndReturnsSpa
     const TrackId tid = midiTrack->GetId();
 
     MidiNote n1;
+    midiTrack->CreateRegion(2.0, 0.6);
+    midiTrack->CreateRegion(10.0, 0.6);
     n1.pitch = 60; n1.velocity = 100; n1.startTime = 2.0; n1.duration = 0.5; n1.channel = 0;
     MidiNote n2;
     n2.pitch = 64; n2.velocity = 100; n2.startTime = 10.0; n2.duration = 0.5; n2.channel = 0;

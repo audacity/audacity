@@ -37,6 +37,7 @@ public:
     virtual bool silenceClips(const ClipKeyList& clipKeyList) = 0;
     virtual bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) = 0;
     virtual bool setTrackInstrument(const TrackId trackId, const muse::String& instrumentRef) = 0;
+    virtual bool createMidiRegion(const TrackId trackId, double startTime, double duration) = 0;
     virtual muse::RetVal<muse::String> importSoundFont(const std::string& filePath) = 0;
     virtual muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) = 0;
 

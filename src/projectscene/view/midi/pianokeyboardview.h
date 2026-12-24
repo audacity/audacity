@@ -65,6 +65,8 @@ signals:
 
     //! Emitted when user wants to scroll the pitch range by a delta in semitones
     void bottomPitchShiftRequested(int newBottomPitch);
+    void pitchPreviewRequested(int pitch);
+    void pitchPreviewEnded();
 
 protected:
     void mousePressEvent(QMouseEvent* event) override;
@@ -91,5 +93,6 @@ private:
     QPointF m_pressPos;
     int m_pressBottomPitch = 36;
     bool m_dragged = false;
+    int m_previewPitch = -1;
 };
 }

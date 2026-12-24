@@ -52,6 +52,7 @@ public:
     bool silenceClips(const ClipKeyList& clipKeyList) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
     bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    bool createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration) override;
     muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
     muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
 

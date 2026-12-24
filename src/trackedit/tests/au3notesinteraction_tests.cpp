@@ -359,6 +359,8 @@ TEST_F(Au3NotesInteractionTests, MidiClipsCopyCutPasteMoveAndRemoveThroughIntera
         n.velocity = 100;
         return n;
     };
+    track->CreateRegion(0.0, 0.6);
+    track->CreateRegion(5.0, 0.6);
     track->AddNotes({ mkNote(0.0, 60), mkNote(0.25, 64), mkNote(5.0, 72) });
     track->EnsureClipSpans();
 
@@ -403,7 +405,8 @@ TEST_F(Au3NotesInteractionTests, MidiClipsCopyCutPasteMoveAndRemoveThroughIntera
     }
     EXPECT_TRUE(foundPastedNoteAt12);
 
-    // Remove original moved clip -> its 2 notes removed, others remain
+    // Remove original moved clip -> its 2 notes removed with noteRemoved notifications, others remain
+    EXPECT_CALL(*m_trackEditProject, notifyAboutNoteRemoved(_)).Times(2);
     const auto removedSpan = clipsInt.removeClip(key0);
     ASSERT_TRUE(removedSpan.has_value());
     EXPECT_EQ(track->GetNotes().size(), 3u);

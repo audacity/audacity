@@ -26,6 +26,7 @@ struct MIDI_TRACK_API MidiNote
     double startTime = 0.0; //!< seconds
     double duration = 0.0;  //!< seconds, always > 0
     int channel = 0;        //!< MIDI channel 0..15
+    int64_t clipId = 0;     //!< owning MidiClipSpan id (0 = unassigned, resolved on normalize)
 };
 
 //! A time-span MIDI clip region on a track (contains notes whose start lies inside it).
@@ -73,8 +74,13 @@ public:
     const std::vector<MidiClipSpan>& GetClipSpans() const { return m_clips; }
     const MidiClipSpan* FindClipSpan(int64_t clipId) const;
     void RemoveClipSpanById(int64_t clipId);
+    //! Creates an explicit empty MIDI clip region at [startTime, startTime+duration) and makes it active.
+    int64_t CreateRegion(double startTime, double duration);
+    //! Removes a clip region together with the notes belonging to it (without touching other regions' notes).
+    bool RemoveRegionAndNotes(int64_t clipId);
     bool ShiftNotesInSpan(int64_t clipId, double delta);
     void EnsureClipSpans();
+    int64_t GetActiveClipId() const { return m_activeClipId; }
     const MidiNote* FindNote(int64_t noteId) const;
     int64_t NewNoteId() { return m_nextNoteId++; }
     int64_t AddNote(const MidiNote& note);
@@ -153,7 +159,8 @@ private:
     static int ClampVelocity(int velocity);
     void AddNoteInternal(const MidiNote& note);
     void ensureClipSpans();
-    void pruneEmptyClipSpans();
+    int64_t findContainingSpanId(double timeSec) const;
+    int64_t findFallbackSpanIdForNewNote() const;
     bool ensureSoundFontReady(const std::string& sfPath, int bank, int prog) const;
     void renderSoundFontInto(const std::string& sfPath, int bank, int prog, float* out, long long startSample, size_t len) const;
     void renderProceduralInto(const MidiInstrumentSpec& spec, float* out, long long startSample, size_t len) const;
@@ -164,6 +171,7 @@ private:
     std::vector<MidiClipSpan> m_clips;
     int64_t m_nextNoteId{ 1 };
     int64_t m_nextClipId{ 1 };
+    int64_t m_activeClipId{ 0 };
     double m_clipLen{ 0.0 }; //!< region length stored by Copy(), in seconds
     float m_volume{ 1.0f };
     float m_pan{ 0.0f };

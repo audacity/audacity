@@ -41,6 +41,7 @@ public:
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
     bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    bool createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration) override;
     muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
     muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
     bool changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex) override;

@@ -186,6 +186,25 @@ void PianoRollView::setSnapEnabled(bool enabled)
     m_snapEnabled = enabled;
     emit snapEnabledChanged();
 }
+void PianoRollView::setAuditionEnabled(bool enabled)
+{
+    if (m_auditionEnabled == enabled) {
+        return;
+    }
+    m_auditionEnabled = enabled;
+    emit auditionEnabledChanged();
+}
+
+void PianoRollView::setPlayheadTime(qreal t)
+{
+    if (qFuzzyCompare(m_playheadTime, t)) {
+        return;
+    }
+    m_playheadTime = t;
+    emit playheadTimeChanged();
+    update();
+}
+
 
 void PianoRollView::setToolMode(int mode)
 {
@@ -247,23 +266,58 @@ void PianoRollView::init()
     if (globalContext()) {
         globalContext()->currentTrackeditProjectChanged().onNotify(this, [this]() {
             m_selectedIds.clear();
+            subscribeProjectChannels();
             loadNotes();
             reloadTempo();
             notifyDataAndSelectionChanged();
         }, muse::async::Asyncable::Mode::SetReplace);
     }
-    if (const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr) {
-        prj->trackChanged().onReceive(this, [this](const trackedit::Track& t) {
-            if (static_cast<qint64>(t.id) == m_trackId) {
-                m_auditionInstrumentRef = t.instrument.toStdString();
-            }
-        }, muse::async::Asyncable::Mode::SetReplace);
-    }
 
+    subscribeProjectChannels();
     loadNotes();
     reloadTempo();
     notifyDataAndSelectionChanged();
 }
+
+void PianoRollView::subscribeProjectChannels()
+{
+    m_trackChangedChannel.disconnect(this);
+    m_trackRemovedChannel.disconnect(this);
+    m_trackChangedChannel = muse::async::Channel<trackedit::Track>();
+    m_trackRemovedChannel = muse::async::Channel<trackedit::Track>();
+
+    const trackedit::ITrackeditProjectPtr prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    if (!prj) {
+        return;
+    }
+
+    m_trackChangedChannel = prj->trackChanged();
+    m_trackChangedChannel.onReceive(this, [this](const trackedit::Track& t) {
+        if (static_cast<qint64>(t.id) == m_trackId) {
+            m_auditionInstrumentRef = t.instrument.toStdString();
+            if (m_dragKind == DragKind::None) {
+                reloadNotesData();
+            }
+        }
+    }, muse::async::Asyncable::Mode::SetReplace);
+
+    m_trackRemovedChannel = prj->trackRemoved();
+    m_trackRemovedChannel.onReceive(this, [this](const trackedit::Track& t) {
+        if (static_cast<qint64>(t.id) != m_trackId) {
+            return;
+        }
+        m_dragKind = DragKind::None;
+        m_dragOriginalNotes.clear();
+        m_previewNotes.clear();
+        m_drawPreviewNote.reset();
+        m_selectedIds.clear();
+        m_noteList.clear();
+        m_trackId = -1;
+        emit trackIdChanged();
+        notifyDataAndSelectionChanged();
+    }, muse::async::Asyncable::Mode::SetReplace);
+}
+
 
 void PianoRollView::loadNotes()
 {
@@ -275,6 +329,11 @@ void PianoRollView::loadNotes()
 
     const trackedit::ITrackeditProjectPtr prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
     if (!prj || m_trackId < 0 || !prj->track(static_cast<trackedit::TrackId>(m_trackId)).has_value()) {
+        m_selectedIds.clear();
+        if (m_trackId != -1) {
+            m_trackId = -1;
+            emit trackIdChanged();
+        }
         notifyDataAndSelectionChanged();
         return;
     }
@@ -370,14 +429,17 @@ void PianoRollView::reloadTempo()
 void PianoRollView::reloadNotesData()
 {
     const trackedit::ITrackeditProjectPtr prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
-    if (!prj || m_trackId < 0) {
-        m_noteList.clear();
-    } else {
-        m_noteList = prj->noteList(static_cast<trackedit::TrackId>(m_trackId));
+    m_noteList.clear();
+    if (prj && m_trackId >= 0 && prj->track(static_cast<trackedit::TrackId>(m_trackId)).has_value()) {
+        const auto fresh = prj->noteList(static_cast<trackedit::TrackId>(m_trackId));
+        for (const auto& n : fresh) {
+            m_noteList.push_back(n);
+        }
     }
     pruneSelection();
     notifyDataAndSelectionChanged();
 }
+
 
 void PianoRollView::pruneSelection()
 {
@@ -444,8 +506,19 @@ void PianoRollView::selectAllNotes()
     auditionSelectedNotes(0.3);
 }
 
-void PianoRollView::auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity)
+void PianoRollView::previewPitch(int pitch)
 {
+    if (pitch < 0 || pitch > 127) {
+        return;
+    }
+    auditionNotes({ pitch }, 0.6, m_defaultVelocity, true);
+}
+
+void PianoRollView::auditionNotes(const std::vector<int>& pitches, double durationSec, int velocity, bool force)
+{
+    if (!m_auditionEnabled && !force) {
+        return;
+    }
     if (pitches.empty()) {
         return;
     }
@@ -890,6 +963,16 @@ void PianoRollView::updateDrawPreview(const QPointF& pos, Qt::KeyboardModifiers 
     } else {
         m_drawPreviewNote->pitch = pitchAtPress;
     }
+
+    if (m_drawPreviewNote->pitch != m_lastDragChimePitch) {
+        const auto now = std::chrono::steady_clock::now();
+        const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - m_lastChimeTime).count();
+        if (ms >= 35) {
+            m_lastDragChimePitch = m_drawPreviewNote->pitch;
+            m_lastChimeTime = now;
+            auditionNotes({ m_drawPreviewNote->pitch }, 0.22, m_drawPreviewNote->velocity);
+        }
+    }
 }
 
 void PianoRollView::updateVelocityPreview(const QPointF& pos)
@@ -1141,6 +1224,17 @@ void PianoRollView::paint(QPainter* painter)
         painter->restore();
     }
 
+    if (m_playheadTime >= 0.0) {
+        const qreal phx = static_cast<qreal>(noteTimeToLocalX(m_playheadTime, m_startTime, pps));
+        if (phx >= -2.0 && phx <= w + 2.0) {
+            painter->save();
+            painter->setRenderHint(QPainter::Antialiasing, false);
+            painter->setPen(QPen(QColor(255, 92, 92, 235), 2.0));
+            painter->drawLine(QPointF(phx, 0.0), QPointF(phx, gh));
+            painter->restore();
+        }
+    }
+
     if (m_dragKind == DragKind::Marquee) {
         const QRectF rect = QRectF(m_pressPos, m_marqueeEnd).normalized()
                                 .intersected(QRectF(0.0, 0.0, w, gh));
@@ -1303,6 +1397,9 @@ void PianoRollView::mousePressEvent(QMouseEvent* event)
     m_drawPreviewNote = draft;
     m_lastPressWasEmptyGrid = true;
     m_dragKind = DragKind::DrawNote;
+    m_lastDragChimePitch = draft.pitch;
+    m_lastChimeTime = std::chrono::steady_clock::now();
+    auditionNotes({ draft.pitch }, 0.38, draft.velocity);
     update();
     event->accept();
 }

@@ -99,6 +99,15 @@ bool TrackeditOperationController::setTrackInstrument(const trackedit::TrackId t
     }
     return false;
 }
+bool TrackeditOperationController::createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration)
+{
+    if (tracksInteraction()->createMidiRegion(trackId, startTime, duration)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Create MIDI region"), muse::trc("trackedit", "Create MIDI region"));
+        return true;
+    }
+    return false;
+}
+
 
 muse::RetVal<muse::String> TrackeditOperationController::importSoundFont(const std::string& filePath)
 {

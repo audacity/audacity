@@ -4,6 +4,8 @@
 #include "pianorollpanelmodel.h"
 
 #include "trackedit/dom/track.h"
+#include "trackedit/itrackeditproject.h"
+#include <algorithm>
 
 using namespace au::projectscene;
 
@@ -37,6 +39,7 @@ void PianoRollPanelModel::init()
 
     if (globalContext()) {
         globalContext()->currentTrackeditProjectChanged().onNotify(this, [this]() {
+            subscribeTrackRemoval();
             refreshFollowTrack(false);
             if (m_trackId < 0) {
                 const qint64 id = resolveTargetMidiTrack();
@@ -69,6 +72,27 @@ void PianoRollPanelModel::init()
     pianoRollOpenRequests().onReceive(this, [this](const PianoRollOpenRequest& req) {
         applyOpenRequest(req);
     }, muse::async::Asyncable::Mode::SetReplace);
+
+    subscribeTrackRemoval();
+
+    if (globalContext() && globalContext()->playbackState()) {
+        auto ps = globalContext()->playbackState();
+        m_playbackPosChannel = ps->playbackPositionChanged();
+        m_playbackPosChannel.onReceive(this, [this](muse::secs_t pos) {
+            const double time = std::max(0.0, static_cast<double>(pos));
+            if (!qFuzzyCompare(m_playheadTime, time)) {
+                m_playheadTime = time;
+                emit playheadTimeChanged();
+            }
+            auto pstate = globalContext() ? globalContext()->playbackState() : nullptr;
+            if (pstate && pstate->isPlaying()) {
+                emit followPlayheadRequested(time);
+            } else {
+                emit revealTimeRequested(time);
+            }
+        }, muse::async::Asyncable::Mode::SetReplace);
+        m_playheadTime = std::max(0.0, static_cast<double>(ps->playbackPosition()));
+    }
 
     // Initial track: last explicit open target if still a MIDI track, else follow focus/selection.
     if (isMidiTrack(g_lastOpenRequest.trackId)) {
@@ -133,6 +157,22 @@ void PianoRollPanelModel::setTrackInternal(qint64 trackId)
     m_trackId = trackId;
     emit trackIdChanged();
     emit trackTitleChanged();
+}
+
+void PianoRollPanelModel::subscribeTrackRemoval()
+{
+    m_trackRemovedChannel.disconnect(this);
+    m_trackRemovedChannel = muse::async::Channel<trackedit::Track>();
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    if (!prj) {
+        return;
+    }
+    m_trackRemovedChannel = prj->trackRemoved();
+    m_trackRemovedChannel.onReceive(this, [this](const trackedit::Track& t) {
+        if (static_cast<qint64>(t.id) == m_trackId) {
+            setTrackInternal(-1);
+        }
+    }, muse::async::Asyncable::Mode::SetReplace);
 }
 
 void PianoRollPanelModel::selectTrack(qint64 trackId)

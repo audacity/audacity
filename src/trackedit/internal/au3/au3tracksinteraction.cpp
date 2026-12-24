@@ -147,6 +147,23 @@ bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, const muse:
     }
     return true;
 }
+bool Au3TracksInteraction::createMidiRegion(const TrackId trackId, double startTime, double duration)
+{
+    Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
+    if (!track) {
+        return false;
+    }
+    const int64_t newId = track->CreateRegion(startTime, duration);
+    auto prj = globalContext()->currentTrackeditProject();
+    if (prj) {
+        if (const MidiClipSpan* sp = track->FindClipSpan(newId)) {
+            prj->notifyAboutClipAdded(DomConverter::clip(track, sp));
+        }
+        prj->notifyAboutTrackChanged(DomConverter::track(track));
+    }
+    return true;
+}
+
 
 
 muse::RetVal<muse::String> Au3TracksInteraction::importSoundFont(const std::string& filePath)

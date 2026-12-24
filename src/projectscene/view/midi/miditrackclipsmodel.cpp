@@ -109,6 +109,12 @@ void MidiTrackClipsModel::subscribe()
 
 void MidiTrackClipsModel::reload()
 {
+    if (m_reloading) {
+        return;
+    }
+    m_reloading = true;
+    struct ReloadGuard { bool& flag; ~ReloadGuard() { flag = false; } } guard { m_reloading };
+
     QList<qint64> newIds;
     QVector<QVariantMap> newMaps;
 
@@ -150,8 +156,9 @@ void MidiTrackClipsModel::reload()
                 if (n.startTime < c.startTime - 1e-6 || n.startTime >= c.endTime - 1e-6) {
                     continue;
                 }
-                const double x = std::clamp((n.startTime - c.startTime) / dur, 0.0, 1.0);
-                const double w = std::clamp(n.duration / dur, 0.02, 1.0 - x);
+                const double x = std::clamp((n.startTime - c.startTime) / dur, 0.0, 0.999);
+                const double maxW = std::max(0.02, 1.0 - x);
+                const double w = std::clamp(n.duration / dur, 0.02, maxW);
                 const double y = 1.0 - (static_cast<double>(n.pitch) - minP) / pSpan;
                 QVariantMap nr;
                 nr["x"] = x;
@@ -247,39 +254,112 @@ void MidiTrackClipsModel::focusTrack()
     reload();
 }
 
-void MidiTrackClipsModel::commitMove(qreal dtSeconds, bool snapEnabled)
+void MidiTrackClipsModel::commitMove(qint64 draggedClipId, qreal dtSeconds, bool snapEnabled, qreal pixelsPerSecond)
 {
-    if (!trackeditInteraction() || m_trackId < 0) {
+    if (!trackeditInteraction() || m_trackId < 0 || m_committingMove) {
         return;
     }
+    m_committingMove = true;
+    struct CommitGuard { bool& flag; ~CommitGuard() { flag = false; } } guard { m_committingMove };
+
+    const au::trackedit::TrackId tid = static_cast<au::trackedit::TrackId>(m_trackId);
     au::trackedit::ClipKeyList keys = selectedKeysForTrack();
+    if (draggedClipId > 0) {
+        const au::trackedit::ClipKey targetKey { tid, static_cast<int64_t>(draggedClipId) };
+        if (std::find(keys.begin(), keys.end(), targetKey) == keys.end()) {
+            keys = { targetKey };
+        }
+    }
     if (keys.empty()) {
+        reload();
         return;
     }
 
     const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
-    double dt = static_cast<double>(dtSeconds);
-    double minStart = 0.0;
+    double minStart = 1e18;
+    double maxEnd = 0.0;
     if (prj) {
         for (const auto& key : keys) {
             const auto t = prj->itemTimeSpan(key);
             if (t.has_value()) {
                 minStart = std::min(minStart, static_cast<double>(t->start()));
+                maxEnd = std::max(maxEnd, static_cast<double>(t->end()));
             }
         }
     }
+    if (minStart > 1e17) {
+        minStart = 0.0;
+        maxEnd = minStart;
+    }
+
+    double dt = std::max(static_cast<double>(dtSeconds), -minStart);
+    const double thresholdSec = std::clamp(8.0 / std::max(1.0, static_cast<double>(pixelsPerSecond)), 0.015, 0.5);
+
     if (snapEnabled && prj) {
-        const double bpm = prj->timeSignature().tempo > 0.0 ? prj->timeSignature().tempo : 120.0;
-        const double step = 0.25 * (60.0 / bpm); // sixteenth note grid
-        if (step > 1e-6) {
-            dt = std::round(dt / step) * step;
+        std::vector<double> candidates { 0.0 };
+        for (const auto& tr : prj->trackList()) {
+            const auto cl = prj->clipList(tr.id);
+            for (const auto& c : cl) {
+                if (std::find(keys.begin(), keys.end(), c.key) != keys.end()) {
+                    continue;
+                }
+                candidates.push_back(c.startTime);
+                candidates.push_back(c.endTime);
+            }
+        }
+
+        const double movingDur = std::max(0.0, maxEnd - minStart);
+        const double movingStart = minStart + dt;
+        const double movingEnd = movingStart + movingDur;
+
+        bool hasEdgeSnap = false;
+        double bestAdjust = 0.0;
+        for (double cand : candidates) {
+            const double adjustStart = cand - movingStart;
+            if (std::abs(adjustStart) <= thresholdSec && (!hasEdgeSnap || std::abs(adjustStart) < std::abs(bestAdjust))) {
+                hasEdgeSnap = true;
+                bestAdjust = adjustStart;
+            }
+            const double adjustEnd = cand - movingEnd;
+            if (std::abs(adjustEnd) <= thresholdSec && (!hasEdgeSnap || std::abs(adjustEnd) < std::abs(bestAdjust))) {
+                hasEdgeSnap = true;
+                bestAdjust = adjustEnd;
+            }
+        }
+
+        if (hasEdgeSnap) {
+            dt = std::max(dt + bestAdjust, -minStart);
+        } else {
+            const double bpm = prj->timeSignature().tempo > 0.0 ? prj->timeSignature().tempo : 120.0;
+            const double step = 0.25 * (60.0 / bpm);
+            if (step > 1e-6) {
+                const double gridDt = std::round(dt / step) * step;
+                if (std::abs(gridDt - dt) <= thresholdSec) {
+                    dt = std::max(gridDt, -minStart);
+                }
+            }
         }
     }
-    dt = std::max(dt, -minStart);
 
-    if (std::abs(dt) > 1e-6) {
+    dt = std::max(dt, -minStart);
+    if (std::abs(dt) > 1e-7) {
         trackeditInteraction()->moveClips(keys, au::trackedit::secs_t(dt), 0);
     }
+    reload();
+}
+
+void MidiTrackClipsModel::createMidiRegionAt(qreal beginTime)
+{
+    if (!trackeditInteraction() || m_trackId < 0) {
+        return;
+    }
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    const double tempo = (prj && prj->timeSignature().tempo > 0.0) ? prj->timeSignature().tempo : 120.0;
+    const int upper = (prj && prj->timeSignature().upper > 0) ? prj->timeSignature().upper : 4;
+    const double barDur = std::max(0.25, upper * (60.0 / tempo));
+    const double startT = std::max(0.0, static_cast<double>(beginTime));
+
+    trackeditInteraction()->createMidiRegion(static_cast<au::trackedit::TrackId>(m_trackId), startT, barDur);
     reload();
 }
 
@@ -361,6 +441,7 @@ void MidiClipContextMenuModel::load()
         actionItem("cut", muse::TranslatableString("trackedit", "Cut"), hasClips),
         actionItem("paste", muse::TranslatableString("trackedit", "Paste"), true),
         makeSeparator(),
+        actionItem("create-region", muse::TranslatableString("trackcontextmenu", "Create MIDI Region"), true),
         actionItem("piano-roll", muse::TranslatableString("trackcontextmenu", "Open in piano roll"), true),
         makeSeparator(),
         actionItem("delete", muse::TranslatableString("trackedit", "Delete"), hasClips)
@@ -382,6 +463,8 @@ void MidiClipContextMenuModel::handleMenuItem(const QString& itemId)
         model->cutSelected();
     } else if (id == "paste") {
         model->pasteAtTime(m_contextTime);
+    } else if (id == "create-region") {
+        model->createMidiRegionAt(m_contextTime);
     } else if (id == "delete") {
         model->deleteSelected();
     } else if (id == "piano-roll") {

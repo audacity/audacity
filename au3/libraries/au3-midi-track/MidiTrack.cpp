@@ -5,6 +5,7 @@
 #include "InstrumentCatalog.h"
 #include "fluidsynth.h"
 
+#include <map>
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -397,6 +398,7 @@ int64_t MidiTrack::AddNote(const MidiNote& note)
     return ids.empty() ? 0 : ids.front();
 }
 
+
 std::vector<int64_t> MidiTrack::AddNotes(const std::vector<MidiNote>& notes)
 {
     std::vector<int64_t> ids;
@@ -411,6 +413,24 @@ std::vector<int64_t> MidiTrack::AddNotes(const std::vector<MidiNote>& notes)
         n.duration = std::max(MIN_NOTE_DURATION, n.duration);
         n.channel = ((n.channel % NUM_MIDI_CHANNELS) + NUM_MIDI_CHANNELS) % NUM_MIDI_CHANNELS;
 
+        // Place the note into the region containing it, or extend the active/original region
+        // rather than starting a new region just because there is a time gap.
+        int64_t targetSpanId = 0;
+        if (n.clipId > 0 && FindClipSpan(n.clipId) != nullptr) {
+            targetSpanId = n.clipId;
+        } else {
+            targetSpanId = findContainingSpanId(n.startTime);
+            if (targetSpanId == 0) {
+                targetSpanId = findFallbackSpanIdForNewNote();
+            }
+        }
+        if (targetSpanId == 0) {
+            targetSpanId = m_nextClipId++;
+            m_clips.push_back({ targetSpanId, n.startTime, std::max(0.1, n.duration) });
+        }
+
+        n.clipId = targetSpanId;
+        m_activeClipId = targetSpanId;
         AddNoteInternal(n);
         ids.push_back(n.id);
     }
@@ -427,6 +447,7 @@ bool MidiTrack::UpdateNote(const MidiNote& note)
     return !UpdateNotes({ note }).empty();
 }
 
+
 std::vector<int64_t> MidiTrack::UpdateNotes(const std::vector<MidiNote>& notes)
 {
     std::vector<int64_t> changedIds;
@@ -438,7 +459,13 @@ std::vector<int64_t> MidiTrack::UpdateNotes(const std::vector<MidiNote>& notes)
                 n.velocity = ClampVelocity(note.velocity);
                 n.startTime = std::max(0.0, note.startTime);
                 n.duration = std::max(MIN_NOTE_DURATION, note.duration);
-                n.channel = ((note.channel % NUM_MIDI_CHANNELS) + NUM_MIDI_CHANNELS) % NUM_MIDI_CHANNELS;
+                n.channel = ((n.channel % NUM_MIDI_CHANNELS) + NUM_MIDI_CHANNELS) % NUM_MIDI_CHANNELS;
+                if (note.clipId > 0 && FindClipSpan(note.clipId) != nullptr) {
+                    n.clipId = note.clipId;
+                } else if (FindClipSpan(n.clipId) == nullptr) {
+                    n.clipId = 0;
+                }
+                m_activeClipId = n.clipId;
                 changedIds.push_back(n.id);
                 break;
             }
@@ -474,6 +501,7 @@ std::vector<int64_t> MidiTrack::RemoveNotes(const std::vector<int64_t>& noteIds)
     return removedIds;
 }
 
+
 void MidiTrack::ClearNotes()
 {
     if (m_notes.empty() && m_clips.empty()) {
@@ -481,6 +509,7 @@ void MidiTrack::ClearNotes()
     }
     m_notes.clear();
     m_clips.clear();
+    m_activeClipId = 0;
     NotifyNotesChanged();
 }
 
@@ -501,14 +530,87 @@ const MidiClipSpan* MidiTrack::FindClipSpan(int64_t clipId) const
     return nullptr;
 }
 
+
 void MidiTrack::RemoveClipSpanById(int64_t clipId)
 {
     const size_t before = m_clips.size();
     m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [clipId](const MidiClipSpan& s) { return s.id == clipId; }), m_clips.end());
     if (m_clips.size() != before) {
+        if (m_activeClipId == clipId) {
+            m_activeClipId = m_clips.empty() ? 0 : m_clips.back().id;
+        }
         Notify(true);
     }
 }
+
+int64_t MidiTrack::CreateRegion(double startTime, double duration)
+{
+    MidiClipSpan span;
+    span.id = m_nextClipId++;
+    span.startTime = std::max(0.0, startTime);
+    span.duration = std::max(0.1, duration);
+    m_clips.push_back(span);
+    m_activeClipId = span.id;
+    Notify(true);
+    return span.id;
+}
+
+bool MidiTrack::RemoveRegionAndNotes(int64_t clipId)
+{
+    const MidiClipSpan* found = FindClipSpan(clipId);
+    if (!found) {
+        return false;
+    }
+    const double s = found->startTime;
+    const double e = found->endTime();
+
+    m_notes.erase(std::remove_if(m_notes.begin(), m_notes.end(), [clipId, s, e](const MidiNote& n) {
+        if (n.clipId == clipId) {
+            return true;
+        }
+        if (n.clipId == 0 && n.startTime >= s - 1e-6 && n.startTime < e - 1e-6) {
+            return true;
+        }
+        return false;
+    }), m_notes.end());
+
+    m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [clipId](const MidiClipSpan& sp) {
+        return sp.id == clipId;
+    }), m_clips.end());
+
+    if (m_activeClipId == clipId) {
+        m_activeClipId = m_clips.empty() ? 0 : m_clips.back().id;
+    }
+    NotifyNotesChanged();
+    return true;
+}
+
+int64_t MidiTrack::findContainingSpanId(double timeSec) const
+{
+    int64_t bestId = 0;
+    double bestDur = 1e18;
+    for (const auto& sp : m_clips) {
+        if (timeSec >= sp.startTime - 1e-6 && timeSec < sp.endTime() - 1e-6) {
+            if (sp.duration < bestDur) {
+                bestDur = sp.duration;
+                bestId = sp.id;
+            }
+        }
+    }
+    return bestId;
+}
+
+int64_t MidiTrack::findFallbackSpanIdForNewNote() const
+{
+    if (m_activeClipId != 0 && FindClipSpan(m_activeClipId) != nullptr) {
+        return m_activeClipId;
+    }
+    if (!m_clips.empty()) {
+        return m_clips.back().id;
+    }
+    return 0;
+}
+
 
 bool MidiTrack::ShiftNotesInSpan(int64_t clipId, double delta)
 {
@@ -517,12 +619,18 @@ bool MidiTrack::ShiftNotesInSpan(int64_t clipId, double delta)
             continue;
         }
         const double dt = std::max(delta, -span.startTime);
+        const double s = span.startTime;
+        const double e = span.endTime();
         for (auto& note : m_notes) {
-            if (note.startTime >= span.startTime - 1e-6 && note.startTime < span.endTime() + 1e-6) {
+            const bool belongs = (note.clipId == clipId)
+                || (note.clipId == 0 && note.startTime >= s - 1e-6 && note.startTime < e - 1e-6);
+            if (belongs) {
+                note.clipId = clipId;
                 note.startTime = std::max(0.0, note.startTime + dt);
             }
         }
         span.startTime = std::max(0.0, span.startTime + dt);
+        ensureClipSpans();
         syncSnapshot();
         Notify(true);
         return true;
@@ -533,69 +641,60 @@ bool MidiTrack::ShiftNotesInSpan(int64_t clipId, double delta)
 void MidiTrack::EnsureClipSpans()
 {
     ensureClipSpans();
+    syncSnapshot();
     Notify(true);
-}
-
-void MidiTrack::pruneEmptyClipSpans()
-{
-    m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [this](const MidiClipSpan& span) {
-        for (const auto& n : m_notes) {
-            if (n.startTime >= span.startTime - 1e-6 && n.startTime < span.endTime() - 1e-6) {
-                return false;
-            }
-        }
-        return true;
-    }), m_clips.end());
 }
 
 void MidiTrack::ensureClipSpans()
 {
-    constexpr double GAP = 0.5;
     m_nextClipId = std::max<int64_t>(m_nextClipId, 1);
+    m_nextNoteId = std::max<int64_t>(m_nextNoteId, 1);
 
-    pruneEmptyClipSpans();
+    // Drop only invalid/zero-length spans; keep explicit empty regions (e.g. from Create MIDI Region).
+    m_clips.erase(std::remove_if(m_clips.begin(), m_clips.end(), [](const MidiClipSpan& sp) {
+        return sp.id <= 0 || sp.duration <= 0.0;
+    }), m_clips.end());
 
-    for (size_t i = 0; i < m_notes.size(); ++i) {
-        const double ns = std::max(0.0, m_notes[i].startTime);
-        const double ne = std::max(ns + MIN_NOTE_DURATION, m_notes[i].startTime + m_notes[i].duration);
+    for (const auto& sp : m_clips) {
+        m_nextClipId = std::max(m_nextClipId, sp.id + 1);
+    }
 
-
-        int bestIdx = -1;
-        double bestDist = 1e9;
-        for (size_t j = 0; j < m_clips.size(); ++j) {
-            auto& sp = m_clips[j];
-            if (ns >= sp.startTime - GAP && ne <= sp.endTime() + GAP) {
-                const double d = std::max({ sp.startTime - ns, ns - sp.endTime(), 0.0 });
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestIdx = static_cast<int>(j);
-                }
+    // Assign notes without a valid region to an existing region (never split purely by time gaps).
+    for (auto& note : m_notes) {
+        if (note.clipId > 0 && FindClipSpan(note.clipId) != nullptr) {
+            continue;
+        }
+        // Legacy/imported notes without region reference: prefer containing span, then active span,
+        // or create a fresh span when track has no regions yet.
+        int64_t targetId = findContainingSpanId(note.startTime);
+        if (targetId == 0) {
+            if (m_clips.empty()) {
+                targetId = m_nextClipId++;
+                m_clips.push_back({ targetId, std::max(0.0, note.startTime), std::max(0.1, note.duration) });
+            } else {
+                targetId = m_activeClipId != 0 && FindClipSpan(m_activeClipId) ? m_activeClipId : m_clips.front().id;
             }
         }
-
-        if (bestIdx >= 0) {
-            auto& sp = m_clips[bestIdx];
-            const double oldEnd = sp.endTime();
-            sp.startTime = std::max(0.0, std::min(sp.startTime, ns));
-            sp.duration = std::max(oldEnd, ne) - sp.startTime;
-        } else {
-            m_clips.push_back({ m_nextClipId++, ns, std::max(MIN_NOTE_DURATION, ne - ns) });
-        }
+        note.clipId = targetId;
     }
 
-    std::sort(m_clips.begin(), m_clips.end(), [](const MidiClipSpan& a, const MidiClipSpan& b) { return a.startTime < b.startTime; });
-    std::vector<MidiClipSpan> merged;
-    for (const auto& span : m_clips) {
-        if (!merged.empty() && span.startTime <= merged.back().endTime() + 1e-6) {
-            auto& prev = merged.back();
-            const double endT = std::max(prev.endTime(), span.endTime());
-            prev.id = std::min(prev.id, span.id);
-            prev.duration = endT - prev.startTime;
-        } else {
-            merged.push_back(span);
+    // Expand each region to include its member notes (gaps extend the clip's bounds, never spawn extra clips).
+    for (auto& sp : m_clips) {
+        double startT = sp.startTime;
+        double endT = sp.endTime();
+        for (const auto& n : m_notes) {
+            if (n.clipId == sp.id) {
+                startT = std::min(startT, n.startTime);
+                endT = std::max(endT, n.startTime + std::max(MIN_NOTE_DURATION, n.duration));
+            }
         }
+        sp.startTime = std::max(0.0, startT);
+        sp.duration = std::max(0.1, endT - sp.startTime);
     }
-    m_clips = std::move(merged);
+
+    if (m_activeClipId == 0 || FindClipSpan(m_activeClipId) == nullptr) {
+        m_activeClipId = m_clips.empty() ? 0 : m_clips.front().id;
+    }
 }
 
 void MidiTrack::BuildAttachments()
@@ -646,9 +745,28 @@ Track::Holder MidiTrack::Copy(double t0, double t1, bool) const
     tmp->m_clips.clear();
     tmp->m_nextNoteId = 1;
     tmp->m_nextClipId = 1;
+    tmp->m_activeClipId = 0;
     tmp->m_instrumentRef.store(std::make_shared<const std::string>(GetInstrumentRef()), std::memory_order_relaxed);
 
+    std::map<int64_t, int64_t> idMap;
+
     if (t1 > t0) {
+        for (const auto& span : m_clips) {
+            if (span.endTime() <= t0 || span.startTime >= t1) {
+                continue;
+            }
+            const double relStart = std::max(0.0, std::max(span.startTime, t0) - t0);
+            const double relEnd = std::min(span.endTime(), t1) - t0;
+            if (relEnd > relStart) {
+                const int64_t newId = tmp->m_nextClipId++;
+                tmp->m_clips.push_back({ newId, relStart, std::max(MIN_NOTE_DURATION, relEnd - relStart) });
+                idMap[span.id] = newId;
+                if (tmp->m_activeClipId == 0) {
+                    tmp->m_activeClipId = newId;
+                }
+            }
+        }
+
         for (const auto& note : m_notes) {
             if (note.startTime < t0 || note.startTime >= t1) {
                 continue;
@@ -657,17 +775,18 @@ Track::Holder MidiTrack::Copy(double t0, double t1, bool) const
             copy.id = tmp->m_nextNoteId++;
             copy.startTime = std::max(0.0, note.startTime - t0);
             copy.duration = std::max(MIN_NOTE_DURATION, std::min(note.duration, t1 - note.startTime));
+            int64_t mapped = idMap.count(note.clipId) ? idMap[note.clipId] : 0;
+            if (mapped == 0) {
+                // Note outside its region bounds; assign to an existing copied region or make one
+                mapped = tmp->findContainingSpanId(copy.startTime);
+                if (mapped == 0) {
+                    mapped = tmp->m_nextClipId++;
+                    tmp->m_clips.push_back({ mapped, copy.startTime, std::max(0.1, copy.duration) });
+                    idMap[note.clipId] = mapped;
+                }
+            }
+            copy.clipId = mapped;
             tmp->m_notes.push_back(copy);
-        }
-        for (const auto& span : m_clips) {
-            if (span.endTime() <= t0 || span.startTime >= t1) {
-                continue;
-            }
-            const double relStart = std::max(0.0, std::max(span.startTime, t0) - t0);
-            const double relEnd = std::min(span.endTime(), t1) - t0;
-            if (relEnd > relStart) {
-                tmp->m_clips.push_back({ tmp->m_nextClipId++, relStart, std::max(MIN_NOTE_DURATION, relEnd - relStart) });
-            }
         }
         tmp->m_clipLen = t1 - t0;
     }
@@ -729,9 +848,15 @@ void MidiTrack::Clear(double t0, double t1, bool moveClips)
         }
     }
     m_clips = std::move(newSpans);
+    for (auto& n : m_notes) {
+        if (FindClipSpan(n.clipId) == nullptr) {
+            n.clipId = findContainingSpanId(n.startTime);
+        }
+    }
     ensureClipSpans();
     NotifyNotesChanged();
 }
+
 
 void MidiTrack::Paste(double t, const Track& src, bool moveClips)
 {
@@ -748,15 +873,38 @@ void MidiTrack::Paste(double t, const Track& src, bool moveClips)
         InsertSilence(t, clipLen);
     }
 
+    std::map<int64_t, int64_t> idMap;
+    int64_t firstPastedSpanId = 0;
+    for (const auto& span : sourceSpans) {
+        const int64_t newId = m_nextClipId++;
+        m_clips.push_back({ newId, std::max(0.0, span.startTime + t), std::max(0.1, span.duration) });
+        idMap[span.id] = newId;
+        if (firstPastedSpanId == 0) {
+            firstPastedSpanId = newId;
+        }
+    }
+
     for (const auto& srcNote : sourceNotes) {
         MidiNote note = srcNote;
         note.id = m_nextNoteId++;
         note.startTime = std::max(0.0, note.startTime + t);
+        auto it = idMap.find(srcNote.clipId);
+        if (it == idMap.end()) {
+            const int64_t newId = m_nextClipId++;
+            m_clips.push_back({ newId, note.startTime, std::max(0.1, note.duration) });
+            idMap[srcNote.clipId] = newId;
+            if (firstPastedSpanId == 0) {
+                firstPastedSpanId = newId;
+            }
+            note.clipId = newId;
+        } else {
+            note.clipId = it->second;
+        }
         AddNoteInternal(note);
     }
 
-    for (const auto& span : sourceSpans) {
-        m_clips.push_back({ m_nextClipId++, std::max(0.0, span.startTime + t), span.duration });
+    if (firstPastedSpanId != 0) {
+        m_activeClipId = firstPastedSpanId;
     }
     ensureClipSpans();
     NotifyNotesChanged();
@@ -1268,6 +1416,7 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
         m_clips.clear();
         m_nextNoteId = 1;
         m_nextClipId = 1;
+        m_activeClipId = 0;
         std::string instRef;
         for (const auto& pair : attrs) {
             const auto& attr = pair.first;
@@ -1290,6 +1439,10 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
             } else if (attr == "nextnoteid" && value.TryGet(int64Value)) {
                 if (int64Value > 0) {
                     m_nextNoteId = int64Value;
+                }
+            } else if (attr == "activeclip" && value.TryGet(int64Value)) {
+                if (int64Value > 0) {
+                    m_activeClipId = int64Value;
                 }
             }
         }
@@ -1341,6 +1494,8 @@ bool MidiTrack::HandleXMLTag(const std::string_view& tag, const AttributesList& 
                 n.duration = std::max(MIN_NOTE_DURATION, dblValue);
             } else if (attr == "channel" && pairVal.TryGet(intValue)) {
                 n.channel = ((intValue % NUM_MIDI_CHANNELS) + NUM_MIDI_CHANNELS) % NUM_MIDI_CHANNELS;
+            } else if (attr == "clip" && pairVal.TryGet(idValue)) {
+                n.clipId = static_cast<int64_t>(idValue);
             }
         }
 
@@ -1384,6 +1539,7 @@ void MidiTrack::WriteXML(XMLWriter& xmlFile) const
     xmlFile.WriteAttr(wxT("instrument"), wxString::FromUTF8(GetInstrumentRef().c_str()));
     xmlFile.WriteAttr(wxT("rate"), m_rate, 17);
     xmlFile.WriteAttr(wxT("nextnoteid"), static_cast<long long>(m_nextNoteId));
+    xmlFile.WriteAttr(wxT("activeclip"), static_cast<long long>(m_activeClipId));
 
     for (const auto& span : m_clips) {
         xmlFile.StartTag(wxT("mclip"));
@@ -1401,6 +1557,7 @@ void MidiTrack::WriteXML(XMLWriter& xmlFile) const
         xmlFile.WriteAttr(wxT("start"), note.startTime, 17);
         xmlFile.WriteAttr(wxT("duration"), note.duration, 17);
         xmlFile.WriteAttr(wxT("channel"), note.channel);
+        xmlFile.WriteAttr(wxT("clip"), static_cast<long long>(note.clipId));
         xmlFile.EndTag(wxT("note"));
     }
 
@@ -1428,6 +1585,7 @@ Track::Holder MidiTrack::Clone(bool) const
     result->m_clips = m_clips;
     result->m_nextNoteId = m_nextNoteId;
     result->m_nextClipId = m_nextClipId;
+    result->m_activeClipId = m_activeClipId;
     result->m_clipLen = m_clipLen;
     result->m_volume = m_volume;
     result->m_pan = m_pan;

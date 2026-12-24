@@ -106,6 +106,9 @@ void PianoKeyboardView::paint(QPainter* painter)
             highlighted[p] = true;
         }
     }
+    if (m_previewPitch >= 0 && m_previewPitch < 128) {
+        highlighted[m_previewPitch] = true;
+    }
 
     // Draw white keys first, then black keys on top so keys align 1:1 with pitch rows
     const int topPitch = std::min(127, m_bottomPitch + static_cast<int>(std::ceil(height() / m_rowHeight)) + 1);
@@ -163,7 +166,9 @@ void PianoKeyboardView::mousePressEvent(QMouseEvent* event)
     m_pressing = true;
     m_dragged = false;
     m_pressPos = event->position();
-    m_pressBottomPitch = m_bottomPitch;
+    m_previewPitch = pitchAtY(event->position().y());
+    emit pitchPreviewRequested(m_previewPitch);
+    update();
     event->accept();
 }
 
@@ -173,13 +178,11 @@ void PianoKeyboardView::mouseMoveEvent(QMouseEvent* event)
         event->ignore();
         return;
     }
-    const qreal dy = event->position().y() - m_pressPos.y();
-    if (std::abs(dy) > 2.0) {
-        m_dragged = true;
-    }
-    if (m_dragged) {
-        const int steps = static_cast<int>(std::llround(dy / std::max(1.0, m_rowHeight)));
-        emit bottomPitchShiftRequested(std::clamp(m_pressBottomPitch + steps, 0, maxVisibleBottomPitch()));
+    const int pitch = pitchAtY(event->position().y());
+    if (pitch != m_previewPitch) {
+        m_previewPitch = pitch;
+        emit pitchPreviewRequested(pitch);
+        update();
     }
     event->accept();
 }
@@ -191,11 +194,9 @@ void PianoKeyboardView::mouseReleaseEvent(QMouseEvent* event)
         return;
     }
     m_pressing = false;
-    if (!m_dragged) {
-        const int pitch = pitchAtY(event->position().y());
-        const int visibleRows = std::max(1, static_cast<int>(height() / std::max(1.0, m_rowHeight)));
-        emit bottomPitchShiftRequested(std::clamp(pitch - visibleRows / 2, 0, maxVisibleBottomPitch()));
-    }
+    m_previewPitch = -1;
+    emit pitchPreviewEnded();
+    update();
     event->accept();
 }
 

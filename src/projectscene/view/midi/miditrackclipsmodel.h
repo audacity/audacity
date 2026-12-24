@@ -47,7 +47,8 @@ public:
     Q_INVOKABLE void init();
     Q_INVOKABLE void selectClip(qint64 clipId, bool additive);
     Q_INVOKABLE void focusTrack();
-    Q_INVOKABLE void commitMove(qreal dtSeconds, bool snapEnabled);
+    Q_INVOKABLE void commitMove(qint64 draggedClipId, qreal dtSeconds, bool snapEnabled, qreal pixelsPerSecond);
+    Q_INVOKABLE void createMidiRegionAt(qreal beginTime);
     Q_INVOKABLE void copySelected();
     Q_INVOKABLE void cutSelected();
     Q_INVOKABLE void deleteSelected();
@@ -68,6 +69,8 @@ private:
 
     bool m_initialized = false;
     bool m_hasSubscription = false;
+    bool m_reloading = false;
+    bool m_committingMove = false;
     qint64 m_trackId = -1;
     QList<qint64> m_ids;
     QVector<QVariantMap> m_maps;
