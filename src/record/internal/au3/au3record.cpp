@@ -779,7 +779,7 @@ bool Au3Record::labelDropouts()
 
 void Au3Record::showDropoutsWarning()
 {
-    constexpr int turnOffButton = int(IInteractive::Button::CustomButton) + 1;
+    static constexpr int turnOffButton = int(IInteractive::Button::CustomButton) + 1;
     const IInteractive::ButtonDatas buttons {
         IInteractive::ButtonData(turnOffButton, trc("record", "Turn off dropout detection")),
         interactive()->buttonData(IInteractive::Button::Ok)
@@ -790,7 +790,7 @@ void Au3Record::showDropoutsWarning()
                                            "• You are saving directly to a slow external storage device");
 
     interactive()->warning(trc("record", "Recorded audio was lost"), text, buttons, int(IInteractive::Button::Ok))
-    .onResolve(this, [this, turnOffButton](const IInteractive::Result& result) {
+    .onResolve(this, [this](const IInteractive::Result& result) {
         if (result.isButton(turnOffButton)) {
             recordConfiguration()->setDetectDropouts(false);
         }
