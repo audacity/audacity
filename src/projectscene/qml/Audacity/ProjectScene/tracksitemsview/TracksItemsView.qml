@@ -1164,6 +1164,10 @@ Rectangle {
                             onInteractionEnded: {
                                 tracksViewState.requestVerticalScrollUnlock()
                             }
+
+                            onUpdateItemGuideline: function (time) {
+                                root.updateGuidelineAtTime(time)
+                            }
                         }
                     }
 

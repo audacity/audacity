@@ -17,6 +17,7 @@ TrackItemsContainer {
             id: clipArea
 
             readonly property var tctx: root.context
+            property real dragDxPx: 0
 
             MidiTrackClipsModel {
                 id: clipsModel
@@ -56,13 +57,13 @@ TrackItemsContainer {
                     required property bool selected
                     required property var notes
 
-                    property real dragOffsetPx: 0
+                    property real dragOffsetPx: clipArea.dragDxPx
                     readonly property var tctx: root.context
                     readonly property real baseX: tctx ? tctx.timeToPosition(startTime) : 0
                     readonly property real baseEndX: tctx ? tctx.timeToPosition(endTime) : baseX + 40
                     readonly property real minDragPx: tctx ? (tctx.timeToPosition(0.0) - baseX) : -baseX
 
-                    x: baseX + (selected ? dragOffsetPx : 0)
+                    x: baseX + (selected ? clipArea.dragDxPx : 0)
                     y: 2
                     width: Math.max(5, baseEndX - baseX - 2)
                     height: Math.max(12, clipArea.height - 4 - root.bottomSeparatorHeight)
@@ -141,7 +142,8 @@ TrackItemsContainer {
                         onPressed: {
                             pressAreaX = mapToItem(clipArea, mouse.x, 0).x
                             moved = false
-                            clipBlock.dragOffsetPx = 0
+                            clipArea.dragDxPx = 0
+                            clipsModel.resetMovePreview()
                             if (mouse.button === Qt.LeftButton) {
                                 const mod = (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) !== 0
                                 clipsModel.selectClip(Number(clipBlock.clipId), mod)
@@ -159,7 +161,15 @@ TrackItemsContainer {
                                 moved = true
                             }
                             if (moved) {
-                                clipBlock.dragOffsetPx = Math.max(clipBlock.minDragPx, dx)
+                                const pps = (clipBlock.tctx && clipBlock.tctx.zoom > 0) ? clipBlock.tctx.zoom : 100
+                                const res = clipsModel.previewMove(Number(clipBlock.clipId), dx, pps, root.snapEnabled)
+                                clipArea.dragDxPx = Number(res.dxPx)
+                                const gtime = Number(res.guidelineTime)
+                                if (gtime >= 0) {
+                                    root.updateItemGuideline(gtime)
+                                } else {
+                                    root.clearItemGuideline()
+                                }
                             }
                         }
 
@@ -167,12 +177,13 @@ TrackItemsContainer {
                             if (mouse.button === Qt.LeftButton) {
                                 if (moved) {
                                     const pps = (clipBlock.tctx && clipBlock.tctx.zoom > 0) ? clipBlock.tctx.zoom : 100
-                                    const dt = clipBlock.dragOffsetPx / pps
-                                    clipBlock.dragOffsetPx = 0
-                                    clipsModel.commitMove(Number(clipBlock.clipId), dt, root.snapEnabled, pps)
-                                } else {
-                                    clipBlock.dragOffsetPx = 0
+                                    const dt = clipArea.dragDxPx / pps
+                                    clipsModel.commitMove(Number(clipBlock.clipId), dt, pps)
                                 }
+                                clipArea.dragDxPx = 0
+                                moved = false
+                                clipsModel.resetMovePreview()
+                                root.clearItemGuideline()
                             } else if (mouse.button === Qt.RightButton) {
                                 const p = mapToItem(clipArea, mouse.x, 0)
                                 clipMenuModel.contextTime = clipBlock.tctx ? clipBlock.tctx.positionToTime(p.x) : clipBlock.startTime
@@ -183,8 +194,10 @@ TrackItemsContainer {
                         }
 
                         onCanceled: {
-                            clipBlock.dragOffsetPx = 0
+                            clipArea.dragDxPx = 0
                             moved = false
+                            clipsModel.resetMovePreview()
+                            root.clearItemGuideline()
                         }
                     }
                 }

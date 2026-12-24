@@ -254,49 +254,58 @@ void MidiTrackClipsModel::focusTrack()
     reload();
 }
 
-void MidiTrackClipsModel::commitMove(qint64 draggedClipId, qreal dtSeconds, bool snapEnabled, qreal pixelsPerSecond)
+void MidiTrackClipsModel::resetMovePreview()
 {
-    if (!trackeditInteraction() || m_trackId < 0 || m_committingMove) {
-        return;
-    }
-    m_committingMove = true;
-    struct CommitGuard { bool& flag; ~CommitGuard() { flag = false; } } guard { m_committingMove };
+    m_moveSnapper.reset();
+}
 
+bool MidiTrackClipsModel::resolveMoveSet(qint64 draggedClipId, au::trackedit::ClipKeyList& ko,
+                                         double& minStartOut, double& maxEndOut) const
+{
     const au::trackedit::TrackId tid = static_cast<au::trackedit::TrackId>(m_trackId);
-    au::trackedit::ClipKeyList keys = selectedKeysForTrack();
+    ko = selectedKeysForTrack();
     if (draggedClipId > 0) {
-        const au::trackedit::ClipKey targetKey { tid, static_cast<int64_t>(draggedClipId) };
-        if (std::find(keys.begin(), keys.end(), targetKey) == keys.end()) {
-            keys = { targetKey };
+        const au::trackedit::ClipKey tk { tid, static_cast<int64_t>(draggedClipId) };
+        if (std::find(ko.begin(), ko.end(), tk) == ko.end()) {
+            ko = { tk };
         }
     }
-    if (keys.empty()) {
-        reload();
-        return;
-    }
-
+    minStartOut = 1e18;
+    maxEndOut = 0.0;
     const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
-    double minStart = 1e18;
-    double maxEnd = 0.0;
     if (prj) {
-        for (const auto& key : keys) {
+        for (const auto& key : ko) {
             const auto t = prj->itemTimeSpan(key);
             if (t.has_value()) {
-                minStart = std::min(minStart, static_cast<double>(t->start()));
-                maxEnd = std::max(maxEnd, static_cast<double>(t->end()));
+                minStartOut = std::min(minStartOut, static_cast<double>(t->start()));
+                maxEndOut = std::max(maxEndOut, static_cast<double>(t->end()));
             }
         }
     }
-    if (minStart > 1e17) {
-        minStart = 0.0;
-        maxEnd = minStart;
+    if (minStartOut > 1e17) {
+        minStartOut = 0.0;
+        maxEndOut = minStartOut;
+    }
+    return !ko.empty() && maxEndOut > minStartOut;
+}
+
+QVariantMap MidiTrackClipsModel::previewMove(qint64 draggedClipId, qreal dxPixels, qreal pixelsPerSecond, bool snapToGrid)
+{
+    au::trackedit::ClipKeyList keys;
+    double minStart = 0.0, maxEnd = 0.0;
+    QVariantMap out;
+    out["dxPx"] = dxPixels;
+    out["guidelineTime"] = -1.0;
+    if (!resolveMoveSet(draggedClipId, keys, minStart, maxEnd)) {
+        return out;
     }
 
-    double dt = std::max(static_cast<double>(dtSeconds), -minStart);
-    const double thresholdSec = std::clamp(8.0 / std::max(1.0, static_cast<double>(pixelsPerSecond)), 0.015, 0.5);
+    const double pps = std::max(1.0, static_cast<double>(pixelsPerSecond));
+    const double rawDt = static_cast<double>(dxPixels) / pps;
+    std::vector<double> candidates { 0.0 };
 
-    if (snapEnabled && prj) {
-        std::vector<double> candidates { 0.0 };
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    if (prj) {
         for (const auto& tr : prj->trackList()) {
             const auto cl = prj->clipList(tr.id);
             for (const auto& c : cl) {
@@ -307,44 +316,34 @@ void MidiTrackClipsModel::commitMove(qint64 draggedClipId, qreal dtSeconds, bool
                 candidates.push_back(c.endTime);
             }
         }
-
-        const double movingDur = std::max(0.0, maxEnd - minStart);
-        const double movingStart = minStart + dt;
-        const double movingEnd = movingStart + movingDur;
-
-        bool hasEdgeSnap = false;
-        double bestAdjust = 0.0;
-        for (double cand : candidates) {
-            const double adjustStart = cand - movingStart;
-            if (std::abs(adjustStart) <= thresholdSec && (!hasEdgeSnap || std::abs(adjustStart) < std::abs(bestAdjust))) {
-                hasEdgeSnap = true;
-                bestAdjust = adjustStart;
-            }
-            const double adjustEnd = cand - movingEnd;
-            if (std::abs(adjustEnd) <= thresholdSec && (!hasEdgeSnap || std::abs(adjustEnd) < std::abs(bestAdjust))) {
-                hasEdgeSnap = true;
-                bestAdjust = adjustEnd;
-            }
-        }
-
-        if (hasEdgeSnap) {
-            dt = std::max(dt + bestAdjust, -minStart);
-        } else {
-            const double bpm = prj->timeSignature().tempo > 0.0 ? prj->timeSignature().tempo : 120.0;
-            const double step = 0.25 * (60.0 / bpm);
-            if (step > 1e-6) {
-                const double gridDt = std::round(dt / step) * step;
-                if (std::abs(gridDt - dt) <= thresholdSec) {
-                    dt = std::max(gridDt, -minStart);
-                }
-            }
-        }
     }
 
-    dt = std::max(dt, -minStart);
-    if (std::abs(dt) > 1e-7) {
-        trackeditInteraction()->moveClips(keys, au::trackedit::secs_t(dt), 0);
+    double gridStep = 0.0;
+    if (prj) {
+        const double bpm = prj->timeSignature().tempo > 0.0 ? prj->timeSignature().tempo : 120.0;
+        gridStep = 0.25 * (60.0 / bpm);
     }
+
+    const ClipMoveSnapResult r = m_moveSnapper.update(rawDt, minStart, std::max(0.0, maxEnd - minStart),
+                                                      candidates, pps, snapToGrid, gridStep);
+    out["dxPx"] = r.dt * pps;
+    out["guidelineTime"] = r.guidelineTime;
+    return out;
+}
+
+void MidiTrackClipsModel::commitMove(qint64 draggedClipId, qreal dtSeconds, qreal pixelsPerSecond)
+{
+    (void)pixelsPerSecond;
+    if (!trackeditInteraction() || m_trackId < 0 || m_committingMove) { resetMovePreview(); return; }
+    m_committingMove = true;
+    struct CommitGuard { bool& flag; ~CommitGuard() { flag = false; } } guard { m_committingMove };
+    au::trackedit::ClipKeyList keys;
+    double minStart = 0.0, maxEnd = 0.0;
+    if (resolveMoveSet(draggedClipId, keys, minStart, maxEnd)) {
+        const double dt = std::max(static_cast<double>(dtSeconds), -minStart);
+        if (std::abs(dt) > 1e-7) trackeditInteraction()->moveClips(keys, au::trackedit::secs_t(dt), 0);
+    }
+    resetMovePreview();
     reload();
 }
 

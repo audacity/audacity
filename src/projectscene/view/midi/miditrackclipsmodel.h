@@ -8,6 +8,7 @@
 #include <QVariantMap>
 
 #include "uicomponents/qml/Muse/UiComponents/abstractmenumodel.h"
+#include "clipmovesnap.h"
 #include "modularity/ioc.h"
 #include "async/asyncable.h"
 #include "async/notifylist.h"
@@ -47,7 +48,9 @@ public:
     Q_INVOKABLE void init();
     Q_INVOKABLE void selectClip(qint64 clipId, bool additive);
     Q_INVOKABLE void focusTrack();
-    Q_INVOKABLE void commitMove(qint64 draggedClipId, qreal dtSeconds, bool snapEnabled, qreal pixelsPerSecond);
+    Q_INVOKABLE void resetMovePreview();
+    Q_INVOKABLE QVariantMap previewMove(qint64 draggedClipId, qreal dxPixels, qreal pixelsPerSecond, bool snapToGrid);
+    Q_INVOKABLE void commitMove(qint64 draggedClipId, qreal dtSeconds, qreal pixelsPerSecond);
     Q_INVOKABLE void createMidiRegionAt(qreal beginTime);
     Q_INVOKABLE void copySelected();
     Q_INVOKABLE void cutSelected();
@@ -61,6 +64,7 @@ private:
     void subscribe();
     void reload();
     trackedit::ClipKeyList selectedKeysForTrack() const;
+    bool resolveMoveSet(qint64 draggedClipId, trackedit::ClipKeyList& keysOut, double& minStartOut, double& maxEndOut) const;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
     muse::ContextInject<trackedit::ISelectionController> selectionController { this };
@@ -75,6 +79,8 @@ private:
     QList<qint64> m_ids;
     QVector<QVariantMap> m_maps;
     muse::async::NotifyList<trackedit::Clip> m_clipList;
+
+    ClipMoveSnapper m_moveSnapper;
 };
 
 class MidiClipContextMenuModel : public muse::uicomponents::AbstractMenuModel

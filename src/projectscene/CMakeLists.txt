@@ -204,6 +204,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackclipsmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackclipsmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/clipmovesnap.h
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/customtonemodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/customtonemodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollpanelmodel.cpp
