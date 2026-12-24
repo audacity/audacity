@@ -14,6 +14,5 @@ public:
     void OnLoad(AudacityProject&) override;
     OnSaveAction OnSave(AudacityProject&, const ProjectSaveCallback&) override;
     OnCloseAction OnClose(AudacityProject&) override;
-    void OnUpdateSaved(AudacityProject& project, const ProjectSerializer& serializer) override;
 };
 }

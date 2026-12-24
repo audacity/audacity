@@ -14,7 +14,6 @@
 #include <string>
 
 class AudacityProject;
-class ProjectSerializer;
 
 using ProjectSaveCallback
     =std::function<bool (const std::string& path, bool nameChanged)>;
@@ -64,9 +63,6 @@ public:
         AudacityProject& project, const ProjectSaveCallback& projectSaveCallback)      = 0;
     //! This hook is called before the project is closed
     virtual OnCloseAction OnClose(AudacityProject& project) = 0;
-    //! This hook is called after the project blob is saved
-    virtual void OnUpdateSaved(
-        AudacityProject& project, const ProjectSerializer& serializer) = 0;
 };
 
 //! Extension registry for project file I/O extensions
@@ -83,6 +79,4 @@ struct PROJECT_FILE_IO_API ProjectFileIOExtensionRegistry final
     static OnSaveAction OnSave(
         AudacityProject& project, const ProjectSaveCallback& projectSaveCallback);
     static OnCloseAction OnClose(AudacityProject& project);
-    static void
-    OnUpdateSaved(AudacityProject& project, const ProjectSerializer& serializer);
 };

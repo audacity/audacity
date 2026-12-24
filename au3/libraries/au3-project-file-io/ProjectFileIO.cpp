@@ -903,10 +903,8 @@ bool ProjectFileIO::ReadSavedDocBlockIDs(BlockIDs& blockids)
 
 bool ProjectFileIO::CopyTo(const FilePath& destpath,
                            const TranslatableString& msg,
-                           bool isTemporary,
-                           bool prune /* = false */,
-                           const std::vector<const TrackList*>& tracks /* = {} */,
-                           bool keepSavedDoc /* = false */)
+                           CopyMode mode,
+                           const std::vector<const TrackList*>& tracks /* = {} */)
 {
     using namespace BasicUI;
 
@@ -918,6 +916,8 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
     // Get access to the active tracklist
     auto pProject = &mProject;
 
+    // Copy the stored project doc and keep only the blocks it references
+    const bool keepSavedDoc = mode == CopyMode::Compact && !IsTemporary();
     WaveTrackUtilities::SampleBlockIDSet blockids;
 
     // Collect the blockids of the stored project doc
@@ -927,7 +927,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         }
     }
     // Collect all active blockids
-    else if (prune) {
+    else if (!tracks.empty()) {
         for (auto trackList : tracks) {
             if (trackList) {
                 WaveTrackUtilities::InspectBlocks(*trackList, {}, &blockids);
@@ -957,35 +957,18 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
     }
 
     auto db = DB();
-    Connection destConn = nullptr;
     bool success = false;
+    bool transactionStarted = false;
     int rc = SQLITE_OK;
-    ProgressResult res = ProgressResult::Success;
 
     // Cleanup in case things go awry
     auto cleanup = finally([&]
     {
         if (!success) {
-            if (destConn) {
-                destConn->Close();
-                destConn = nullptr;
-            }
-
             // Rollback transaction in case one was active.
-            // If this fails (probably due to memory or disk space), the transaction will
-            // (presumably) still be active, so further updates to the project file will
-            // fail as well. Not really much we can do about it except tell the user.
-            auto result = sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-
-            // Only capture the error if there wasn't a previous error
-            if (result != SQLITE_OK && (rc == SQLITE_DONE || rc == SQLITE_OK)) {
-                ADD_EXCEPTION_CONTEXT("sqlite3.rc", std::to_string(rc));
-                ADD_EXCEPTION_CONTEXT(
-                    "sqlite3.context", "ProjectFileIO::CopyTo.cleanup");
-
-                SetDBError(
-                    TranslatableString("project-file-io", "Failed to rollback transaction during import")
-                    );
+            // SQLite can roll back the transaction automatically when the disk is full.
+            if (transactionStarted && !sqlite3_get_autocommit(db)) {
+                sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
             }
 
             // And detach the outbound DB in case (if it's attached). Don't check for
@@ -1025,8 +1008,10 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         return false;
     }
 
-    if (pConn->SetPageSize("outbound") != SQLITE_OK) {
-        wxLogError(wxT("Failed to set the page size of %s"), destpath);
+    rc = pConn->SetPageSize("outbound");
+    if (rc != SQLITE_OK) {
+        SetDBError(TranslatableString("project-file-io", "Unable to initialize the project file"), {}, rc);
+        return false;
     }
 
     // Install our schema into the new database
@@ -1079,14 +1064,11 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
         wxLongLong_t count = 0;
         wxLongLong_t total = blockids.size();
 
-        // Start a transaction.  Since we're running without a journal,
-        // this really doesn't provide rollback.  It just prevents SQLite
-        // from auto committing after each step through the loop.
-        //
-        // Also note that we will have an open transaction if we fail
-        // while copying the blocks. This is fine since we're just going
-        // to delete the database anyway.
-        sqlite3_exec(db, "BEGIN;", nullptr, nullptr, nullptr);
+        // Use one transaction so SQLite does not commit each sample block separately.
+        if (Exec("BEGIN;", {}) != SQLITE_OK) {
+            return false;
+        }
+        transactionStarted = true;
 
         // Copy sample blocks from the main DB to the outbound DB
         for (auto blockid : blockids) {
@@ -1164,12 +1146,16 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
                     );
                 return false;
             }
-        } else if (!WriteDoc(isTemporary ? "autosave" : "project", doc, "outbound")) {
+        } else if (!WriteDoc(mode == CopyMode::Compact ? "autosave" : "project", doc, "outbound")) {
             return false;
         }
 
         // See BEGIN above...
-        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
+        // The last pages can fail to write when SQLite commits the copy.
+        if (Exec("COMMIT;", {}) != SQLITE_OK) {
+            return false;
+        }
+        transactionStarted = false;
     }
 
     // Detach the destination database
@@ -1287,51 +1273,30 @@ FilePath ProjectFileIO::SafetyFileName(const FilePath& src)
     return result;
 }
 
+void ProjectFileIO::ShowSaveError(const FilePath& fileName)
+{
+    ShowError(*ProjectFramePlacement(&mProject),
+              TranslatableString("project-file-io", "Error Saving Project"),
+              //: %1 is the file path
+              TranslatableString("project-file-io",
+                                 "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+              .Format(fileName),
+              "Error:_Disk_full_or_not_writable");
+}
+
 bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
 {
-    std::atomic_bool done = { false };
-    bool success = false;
-    auto thread = std::thread([&]
-    {
-        success = wxRenameFile(src, dst);
-        done = true;
-    });
-
-    // Provides a progress dialog with indeterminate mode
-    using namespace BasicUI;
-    auto pd = MakeGenericProgress(*ProjectFramePlacement(&mProject),
-                                  TranslatableString("project-file-io", "Copying Project"),
-                                  TranslatableString("project-file-io", "This may take several seconds"));
-    wxASSERT(pd);
-
-    // Wait for the checkpoints to end
-    while (!done)
-    {
-        using namespace std::chrono;
-        std::this_thread::sleep_for(50ms);
-        pd->Pulse();
-    }
-    thread.join();
-
-    if (!success) {
-        ShowError(*ProjectFramePlacement(&mProject),
-                  TranslatableString("project-file-io", "Error Writing to File"),
-                  //: %1 is the file path
-                  TranslatableString("project-file-io",
-                                     "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
-                  .Format(dst),
-                  "Error:_Disk_full_or_not_writable"
-                  );
+    if (wxRename(src, dst) != 0) {
+        ShowSaveError(dst);
         return false;
     }
-
     return true;
 }
 
 bool ProjectFileIO::MoveProject(const FilePath& src, const FilePath& dst)
 {
     // Assume the src database file is not busy.
-    if (!RenameOrWarn(src, dst)) {
+    if (wxRename(src, dst) != 0) {
         return false;
     }
 
@@ -1346,10 +1311,8 @@ bool ProjectFileIO::MoveProject(const FilePath& src, const FilePath& dst)
             // If any one of the renames failed, back out the previous ones.
             // This should be a no-fail recovery!  Not clear what to do if any
             // of these renames fails.
-            for (auto& pair : pairs) {
-                if (!(pair.first.empty() && pair.second.empty())) {
-                    wxRenameFile(pair.second, pair.first);
-                }
+            for (const auto& pair : pairs) {
+                RenameOrWarn(pair.second, pair.first);
             }
         }
     });
@@ -1456,6 +1419,7 @@ ProjectFileIO::BackupProject::BackupProject(
 {
     auto safety = SafetyFileName(path);
     if (!projectFileIO.MoveProject(path, safety)) {
+        projectFileIO.ShowSaveError(path);
         return;
     }
 
@@ -1547,8 +1511,7 @@ void ProjectFileIO::Compact(
     // REVIEW: Compact can fail on the CopyTo with no error messages.  That's OK?
     // LLL: We could display an error message or just ignore the failure and allow
     // the file to be compacted the next time it's saved.
-    if (CopyTo(tempName, TranslatableString("project-file-io", "Compacting project"), IsTemporary(), !tracks.empty(), tracks,
-               !IsTemporary())) {
+    if (CopyTo(tempName, TranslatableString("project-file-io", "Compacting project"), CopyMode::Compact, tracks)) {
         // Must close the database to rename it
         if (CloseConnection()) {
             // Only use the new file if it is actually smaller than the original.
@@ -2095,7 +2058,7 @@ bool ProjectFileIO::WriteDoc(const char* table,
     }
 
     const wxString setVersionSql
-        =wxString::Format("PRAGMA user_version = %u", ProjectSchemaVersion.GetPacked());
+        =wxString::Format("PRAGMA %s.user_version = %u", schema, ProjectSchemaVersion.GetPacked());
 
     if (!Query(setVersionSql.c_str(), [](auto...) { return 0; })) {
         // DV: Very unlikely case.
@@ -2106,18 +2069,20 @@ bool ProjectFileIO::WriteDoc(const char* table,
     }
 
     // Write the project journal
-    if (!strcmp(table, "project") && !strcmp(schema, "main")) {
-        const wxString journalSql = wxString::Format(
-            "INSERT INTO main.project_history(saved_at, dict, doc)"
+    if (!strcmp(table, "project")) {
+        wxString journalSql = wxString::Format(
+            "INSERT INTO <schema>.project_history(saved_at, dict, doc)"
             "  SELECT CAST(strftime('%%s','now') AS INTEGER), dict, doc"
-            "  FROM main.project WHERE id = 1;"
-            "DELETE FROM main.project_history WHERE generation NOT IN"
-            "  (SELECT generation FROM main.project_history"
-            "   ORDER BY generation DESC LIMIT %d);",
+            "  FROM <schema>.project WHERE id = 1;"
+            "DELETE FROM <schema>.project_history WHERE generation NOT IN"
+            "  (SELECT generation FROM <schema>.project_history"
+            "   ORDER BY generation DESC LIMIT %d);"
+            // Autosave no longer needed
+            "DELETE FROM <schema>.autosave;",
             kProjectHistoryDepth);
+        journalSql.Replace("<schema>", schema);
 
-        if (!Query(journalSql.c_str(), [](auto...) { return 0; })) {
-            reportError(journalSql);
+        if (Exec(journalSql.c_str(), {}) != SQLITE_OK) {
             return false;
         }
     }
@@ -2266,18 +2231,31 @@ bool ProjectFileIO::UpdateSaved(const TrackList* tracks)
     WriteXMLHeader(doc);
     WriteXML(doc, tracks);
 
-    if (!WriteDoc("project", doc)) {
-        return false;
-    }
+    return WriteDoc("project", doc);
+}
 
-    // Autosave no longer needed
-    if (!AutoSaveDelete()) {
-        return false;
-    }
-
-    ProjectFileIOExtensionRegistry::OnUpdateSaved(mProject, doc);
-
-    return true;
+static bool OnSameDevice(const FilePath& src, const FilePath& dst)
+{
+    const auto directory = wxFileName(dst).GetPath(wxPATH_GET_VOLUME | wxPATH_GET_SEPARATOR);
+#if defined(__WXMSW__)
+    // We can't simply test the drive letter, because NTFS allows volume mounting
+    const auto volumeName = [](const FilePath& path) {
+        wchar_t root[MAX_PATH + 1];
+        wchar_t volume[MAX_PATH + 1];
+        if (!GetVolumePathNameW(path.wc_str(), root, WXSIZEOF(root))
+            || GetDriveTypeW(root) == DRIVE_REMOTE
+            || !GetVolumeNameForVolumeMountPointW(root, volume, WXSIZEOF(volume))) {
+            return wxString{};
+        }
+        return wxString(volume);
+    };
+    const auto source = volumeName(src);
+    return !source.empty() && source.IsSameAs(volumeName(directory), false);
+#else
+    wxStructStat source, destination;
+    return wxStat(src, &source) == 0 && wxStat(directory, &destination) == 0
+           && source.st_dev == destination.st_dev;
+#endif
 }
 
 // REVIEW: This function is believed to report an error to the user in all cases
@@ -2289,11 +2267,12 @@ bool ProjectFileIO::SaveProject(
     // In the case where we're saving a temporary project to a permanent project,
     // we'll try to simply rename the project to save a bit of time. We then fall
     // through to the normal Save (not SaveAs) processing.
-    if (IsTemporary() && mFileName != fileName) {
+    if (IsTemporary() && mFileName != fileName && OnSameDevice(mFileName, fileName)) {
         FilePath savedName = mFileName;
         if (CloseConnection()) {
             bool reopened = false;
             bool moved = false;
+            bool copyRequired = false;
             if (true == (moved = MoveProject(savedName, fileName))) {
                 if (OpenConnection(fileName)) {
                     reopened = true;
@@ -2304,13 +2283,13 @@ bool ProjectFileIO::SaveProject(
                     reopened = OpenConnection(savedName);
                 }
             } else {
-                // Rename can fail -- if it's to a different device, requiring
-                // real copy of contents, which might exhaust space
+                // Rename is not possible, will try to copy later
+                copyRequired = true;
                 reopened = OpenConnection(savedName);
             }
 
-            // Warning issued in MoveProject()
-            if (reopened && !moved) {
+            if (reopened && !moved && !copyRequired) {
+                ShowSaveError(fileName);
                 return false;
             }
 
@@ -2335,12 +2314,8 @@ bool ProjectFileIO::SaveProject(
     if (mFileName != fileName) {
         // Do NOT prune here since we need to retain the Undo history
         // after we switch to the new file.
-        if (!CopyTo(fileName, TranslatableString("project-file-io", "Saving project"), false)) {
-            ShowError({},
-                      TranslatableString("project-file-io", "Error Saving Project"),
-                      FileException::WriteFailureMessage(fileName),
-                      "Error:_Disk_full_or_not_writable"
-                      );
+        if (!CopyTo(fileName, TranslatableString("project-file-io", "Saving project"), CopyMode::SaveAs)) {
+            ShowSaveError(fileName);
             return false;
         }
 
@@ -2351,8 +2326,7 @@ bool ProjectFileIO::SaveProject(
 
         // NOTE: There is a noticeable delay here when dealing with large multi-hour
         //       projects that we just created. The delay occurs in Open() when it
-        //       calls SafeMode() and is due to the switch from the NONE journal mode
-        //       to the WAL journal mode.
+        //       calls SafeMode() to switch to the WAL journal mode.
         //
         //       So, we do the Open() in a thread and display a progress dialog. Since
         //       this is currently the only known instance where this occurs, we do the
@@ -2390,65 +2364,35 @@ bool ProjectFileIO::SaveProject(
             thread.join();
 
             if (!success) {
-                // Additional help via a Help button links to the manual.
-                ShowError({},
-                          TranslatableString("project-file-io", "Error Saving Project"),
-                          //: %1 is the underlying error message
-                          TranslatableString("project-file-io",
-                                             "The project failed to open, possibly due to limited space\non the storage device.\n\n%1").arg(
-                              GetLastError()),
-                          "Error:_Disk_full_or_not_writable");
-
-                newConn = nullptr;
-
                 // Clean up the destination project
-                if (!wxRemoveFile(fileName)) {
-                    wxLogMessage("Failed to remove destination project after open failure: %s", fileName);
-                }
+                RemoveProject(fileName);
 
+                // Additional help via a Help button links to the manual.
+                ShowSaveError(fileName);
                 return false;
             }
         }
 
         // Autosave no longer needed in original project file.
-        if (!AutoSaveDelete()) {
-            // Additional help via a Help button links to the manual.
-            ShowError({},
-                      TranslatableString("project-file-io", "Error Saving Project"),
-                      //: %1 is the underlying error message
-                      TranslatableString("project-file-io",
-                                         "Unable to remove autosave information, possibly due to limited space\non the storage device.\n\n%1").arg(
-                          GetLastError()),
-                      "Error:_Disk_full_or_not_writable");
-
-            newConn = nullptr;
-
-            // Clean up the destination project
-            if (!wxRemoveFile(fileName)) {
-                wxLogMessage("Failed to remove destination project after AutoSaveDelete failure: %s", fileName);
-            }
-
-            return false;
+        // AutoSaveDelete() may fail if the original disk is full, do not treat this as a "save-as" failure
+        if (!IsTemporary() && AutoSaveDelete()) {
+            // Try to compact the original project file.
+            auto empty = TrackList::Create(&mProject);
+            Compact({ lastSaved ? lastSaved : empty.get() }, true);
         }
-
-        // Try to compact the original project file.
-        auto empty = TrackList::Create(&mProject);
-        Compact({ lastSaved ? lastSaved : empty.get() }, true);
 
         // Safe to close the original project file now. Not much we can do if this fails,
         // but we should still be in good shape since we'll be switching to the newly
         // saved database below.
         CloseProject();
 
+        // The project is saved at this point, reset the temporary flag so it is assigned the correct name in UseConnection
+        mTemporary = false;
+
         // And make it the active project file
         UseConnection(std::move(newConn), fileName);
-    }
-
-    if (!UpdateSaved()) {
-        ShowError(
-            {}, TranslatableString("project-file-io", "Error Saving Project"),
-            FileException::WriteFailureMessage(fileName),
-            "Error:_Disk_full_or_not_writable");
+    } else if (!GetConnection().RetryFailedCheckpoint() || !UpdateSaved()) {
+        ShowSaveError(fileName);
         return false;
     }
 
@@ -2472,7 +2416,7 @@ bool ProjectFileIO::SaveProject(
 
 bool ProjectFileIO::SaveCopy(const FilePath& fileName)
 {
-    return CopyTo(fileName, TranslatableString("project-file-io", "Backing up project"), false, true,
+    return CopyTo(fileName, TranslatableString("project-file-io", "Backing up project"), CopyMode::Backup,
                   { &TrackList::Get(mProject) });
 }
 
