@@ -6,6 +6,7 @@
 #include <chrono>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "framework/global/async/channel.h"
@@ -16,9 +17,9 @@
 #include "au3wrap/au3types.h"
 #include "audioconfigurationtypes.h"
 #include "audiotypes.h"
+#include "iaudiometer.h"
 
 struct TransportSequences;
-struct AudioIOStartTransportOptions;
 class ChannelGroup;
 class RealtimeEffectState;
 namespace au::audio {
@@ -60,6 +61,9 @@ public:
         std::optional<double> streamStartTime;
         bool soundActivatedRecording = false;
         double soundActivationLevelDb = DEFAULT_SOUND_ACTIVATION_LEVEL_DB;
+        //! What the stream feeds, if anything; stopped when it ends
+        IAudioMeterPtr playbackMeter;
+        IAudioMeterPtr captureMeter;
     };
 
     //! Returns a positive stream token on success, 0 otherwise.
@@ -78,7 +82,8 @@ public:
     virtual std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                             size_t effectListIndex, const std::string& newEffectId) = 0;
 
-    virtual void startMonitoring(AudacityProject& project) = 0;
+    //! Monitoring feeds `captureMeter`, if any, and stops it when it ends
+    virtual void startMonitoring(AudacityProject& project, const IAudioMeterPtr& captureMeter) = 0;
     virtual void stopMonitoring() = 0;
     //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
     virtual void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) = 0;
@@ -97,6 +102,7 @@ public:
     virtual void handleDeviceChange() = 0;
 
     virtual muse::String lastErrorString() const = 0;
+    virtual std::vector<std::pair<double, double> > lostCaptureIntervals() const = 0;
     virtual double getPlaybackSampleRate() const = 0;
     virtual void updateTimePosition(unsigned long newlyConsumedSamples) = 0;
     virtual std::optional<AudioCallbackInfo> consumeNextCallbackInfo() = 0;

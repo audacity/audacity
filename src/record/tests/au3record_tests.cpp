@@ -22,6 +22,7 @@
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 
 #include "au3audio/tests/mocks/audioenginemock.h"
+#include "audio/tests/mocks/audiometersmock.h"
 #include "playback/tests/mocks/playbackconfigurationmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -92,6 +93,7 @@ public:
         m_record->selectionController.set(m_selectionController);
         m_record->trackNavigationController.set(m_trackNavigationController);
         m_record->audioEngine.set(m_audioEngine);
+        m_record->meters.set(std::make_shared<NiceMock<audio::AudioMetersMock> >());
         m_record->recordConfiguration.set(m_recordConfiguration);
         m_record->audioDriverController.set(m_audioDriverController);
         m_record->playbackConfiguration.set(m_playbackConfiguration);

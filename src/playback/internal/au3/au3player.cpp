@@ -11,8 +11,8 @@
 #include "au3-track/Track.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
-#include "au3-audio-devices/AudioIOBase.h"
-#include "au3-audio-io/ProjectAudioIO.h"
+#include "au3-playable-track/PlayableTrack.h"
+#include "au3-preferences/Prefs.h"
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-project-rate/ProjectRate.h"
 
@@ -99,7 +99,6 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
     Au3Project& project = projectRef();
 
     const bool newDefault = true; //(mode == PlayMode::loopedPlay);
-    auto options = ProjectAudioIO::GetDefaultOptions(project, newDefault);
     bool backwards = false;
 
     auto& tracks = Au3TrackList::Get(project);
@@ -116,9 +115,9 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
         audioEngine()->stopTransport();
     }
 
-    auto& pStartTime = options.pStartTime;
+    const std::optional<double> pStartTime = std::max(0.0, playRegion.GetStart());
 
-    bool nonWaveToo = options.playNonWaveTracks;
+    const bool nonWaveToo = true;
 
     double t0 = selectedRegion.t0();
     double t1 = selectedRegion.t1();
@@ -253,6 +252,7 @@ muse::Ret Au3Player::doPlayTracks(TrackList& trackList, double startTime, double
     engineOptions.isDefaultPolicy = options.isDefaultPolicy;
     engineOptions.sampleRate = ProjectRate::Get(project).GetRate();
     engineOptions.streamStartTime = options.streamStartTime;
+    engineOptions.playbackMeter = meters()->playbackMeter();
 
     int token = audioEngine()->startTransport(seqs, startTime, endTime, mixerEndTime, project, engineOptions);
     bool success = token > 0;
@@ -319,19 +319,6 @@ void Au3Player::stop()
     // close, causing a use-after-free in updatePlaybackPosition().
     m_timer.stop();
 
-    // So that we continue monitoring after playing or recording.
-    // also clean the MeterQueues
-    Au3Project& project = projectRef();
-    auto& projectAudioIO = ProjectAudioIO::Get(project);
-    auto playbackMeter = projectAudioIO.GetPlaybackMeter();
-    if (playbackMeter) {
-        playbackMeter->stop();
-    }
-
-    auto captureMeter= projectAudioIO.GetCaptureMeter();
-    if (captureMeter) {
-        captureMeter->stop();
-    }
 }
 
 void Au3Player::pause()

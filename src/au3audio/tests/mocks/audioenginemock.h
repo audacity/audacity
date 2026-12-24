@@ -33,7 +33,7 @@ public:
     MOCK_METHOD(std::shared_ptr<RealtimeEffectState>, replaceRealtimeEffectState,
                 (AudacityProject&, ChannelGroup*, size_t, const std::string&), (override));
 
-    MOCK_METHOD(void, startMonitoring, (AudacityProject & project), (override));
+    MOCK_METHOD(void, startMonitoring, (AudacityProject & project, const IAudioMeterPtr& captureMeter), (override));
     MOCK_METHOD(void, stopMonitoring, (), (override));
     MOCK_METHOD(void, setMonitoredTracks, (const std::vector<MonitoredTrack>& tracks), (override));
     MOCK_METHOD(void, setInputVolume, (float newInputVolume), (override));
@@ -48,6 +48,7 @@ public:
     MOCK_METHOD(void, handleDeviceChange, (), (override));
 
     MOCK_METHOD(muse::String, lastErrorString, (), (const, override));
+    MOCK_METHOD((std::vector<std::pair<double, double> >), lostCaptureIntervals, (), (const, override));
     MOCK_METHOD(double, getPlaybackSampleRate, (), (const, override));
     MOCK_METHOD(void, updateTimePosition, (unsigned long newlyConsumedSamples), (override));
     MOCK_METHOD(std::optional<AudioCallbackInfo>, consumeNextCallbackInfo, (), (override));

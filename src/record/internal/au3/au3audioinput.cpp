@@ -5,12 +5,9 @@
 #include "au3audioinput.h"
 
 #include "global/async/async.h"
-
-#include "au3-audio-io/ProjectAudioIO.h"
 #include "au3-wave-track/WaveTrack.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometerfactory.h"
 
 #include "au3recordingtracks.h"
 
@@ -24,7 +21,7 @@ using namespace au::playback;
 using namespace au::au3;
 
 Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
-    : muse::Contextable(ctx), m_inputMeter{au::au3::createAudioMeter()}
+    : muse::Contextable(ctx)
 {
     globalContext()->currentProjectChanged().onNotify(this, [this](){
         m_monitoredTracks.clear();
@@ -36,8 +33,6 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
         }
 
         m_inputChannelsCount = audioDriverController()->configuration().inputChannels;
-
-        initMeter();
 
         updateMonitoredTracks();
         updateAudioEngineMonitoring();
@@ -143,17 +138,6 @@ bool Au3AudioInput::updateMonitoredTracks()
     return true;
 }
 
-void Au3AudioInput::initMeter()
-{
-    Au3Project* project = projectRef();
-    if (!project) {
-        return;
-    }
-
-    auto& projectAudioIO = ProjectAudioIO::Get(*project);
-    projectAudioIO.SetCaptureMeter(m_inputMeter);
-}
-
 float Au3AudioInput::recordVolume() const
 {
     return muse::linear_to_db(audioEngine()->getInputVolume());
@@ -174,13 +158,13 @@ muse::async::Channel<float> Au3AudioInput::recordVolumeChanged() const
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioInput::recordSignalChanges() const
 {
-    return m_inputMeter->dataChanged();
+    return meters()->captureMeter()->dataChanged();
 }
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioInput::recordTrackSignalChanges(
     int64_t key) const
 {
-    return m_inputMeter->dataChanged(audio::IAudioMeter::TrackId { key });
+    return meters()->captureMeter()->dataChanged(audio::IAudioMeter::TrackId { key });
 }
 
 void Au3AudioInput::startAudioEngineMonitoring() const
@@ -190,7 +174,7 @@ void Au3AudioInput::startAudioEngineMonitoring() const
         if (!project) {
             return;
         }
-        audioEngine()->startMonitoring(*project);
+        audioEngine()->startMonitoring(*project, meters()->captureMeter());
     });
 }
 

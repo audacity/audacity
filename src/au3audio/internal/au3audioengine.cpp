@@ -14,6 +14,7 @@
 #include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
+#include "au3audiometer.h"
 #include "defaultplaybackpolicy.h"
 #include "au3audioiolistener.h"
 
@@ -195,6 +196,20 @@ std::optional<au::audio::AudioStreamDescriptor> Au3AudioEngine::currentStream() 
     };
 }
 
+namespace {
+std::shared_ptr<IMeterSender> meterSender(std::shared_ptr<Au3AudioMeter>& sender, const au::audio::IAudioMeterPtr& meter)
+{
+    if (!meter) {
+        return nullptr;
+    }
+    // The same, which a running monitoring may still feed
+    if (!sender || sender->audioMeter() != meter) {
+        sender = std::make_shared<Au3AudioMeter>(meter);
+    }
+    return sender;
+}
+}
+
 int Au3AudioEngine::startTransport(const TransportSequences& sequences, const double startTime, const double endTime,
                                    const double mixerEndTime,
                                    AudacityProject& project, const StartTransportOptions& options)
@@ -211,6 +226,8 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     if (options.streamStartTime.has_value()) {
         au3Options.pStartTime = *options.streamStartTime;
     }
+    au3Options.playbackMeter = meterSender(m_playbackMeterSender, options.playbackMeter);
+    au3Options.captureMeter = meterSender(m_captureMeterSender, options.captureMeter);
 
     setUpVarispeedDevice(au3Options, sequences.captureSequences.empty() /*streamOnlyPlays=*/);
 
@@ -261,9 +278,10 @@ void Au3AudioEngine::seek(double time)
     AudioIO::Get()->SeekTo(time);
 }
 
-void Au3AudioEngine::startMonitoring(AudacityProject& project)
+void Au3AudioEngine::startMonitoring(AudacityProject& project, const audio::IAudioMeterPtr& captureMeter)
 {
     AudioIOStartTransportOptions options = ProjectAudioIO::GetDefaultOptions(project);
+    options.captureMeter = meterSender(m_captureMeterSender, captureMeter);
     options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
     setUpVarispeedDevice(options, false /*streamOnlyPlays=*/);
     AudioIO::Get()->StartMonitoring(options);
@@ -345,6 +363,11 @@ void Au3AudioEngine::handleDeviceChange()
 muse::String Au3AudioEngine::lastErrorString() const
 {
     return au::au3::wxToString(AudioIO::Get()->LastPaErrorString());
+}
+
+std::vector<std::pair<double, double> > Au3AudioEngine::lostCaptureIntervals() const
+{
+    return AudioIO::Get()->LostCaptureIntervals();
 }
 
 double Au3AudioEngine::getPlaybackSampleRate() const

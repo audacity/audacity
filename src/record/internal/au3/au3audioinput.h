@@ -10,7 +10,7 @@
 #include "framework/global/modularity/ioc.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometer.h"
+#include "audio/iaudiometers.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudioengine.h"
 #include "context/iglobalcontext.h"
@@ -31,6 +31,7 @@ class Au3AudioInput : public IAudioInput, public muse::async::Asyncable, public 
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
+    muse::ContextInject<au::audio::IAudioMeters> meters{ this };
     muse::ContextInject<playback::IPlaybackController> playbackController{ this };
     muse::ContextInject<record::IRecordController> controller{ this };
     muse::ContextInject<trackedit::ISelectionController> selectionController{ this };
@@ -49,7 +50,6 @@ public:
 private:
     au3::Au3Project* projectRef() const;
 
-    void initMeter();
     bool isTrackMeterMonitoring() const;
     void subscribeToTrackChanges();
     void onRecordingTracksChanged();
@@ -63,7 +63,6 @@ private:
     bool audioEngineShouldBeMonitoring() const;
 
     mutable muse::async::Channel<float> m_recordVolumeChanged;
-    const std::shared_ptr<au::au3::Au3AudioMeter> m_inputMeter;
     int m_inputChannelsCount{};
     std::vector<audio::MonitoredTrack> m_monitoredTracks;
 };

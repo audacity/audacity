@@ -14,6 +14,7 @@
 #include "audio/audiotypes.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudioengine.h"
+#include "audio/iaudiometers.h"
 #include "audio/iaudiostreamsuspender.h"
 #include "context/iglobalcontext.h"
 #include "playback/iplayback.h"
@@ -40,6 +41,7 @@ public:
 
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
     muse::ContextInject<IPlayback> playback { this };
+    muse::ContextInject<audio::IAudioMeters> meters { this };
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<record::IRecordController> recordController{ this };
