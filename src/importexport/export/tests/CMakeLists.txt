@@ -8,6 +8,7 @@ set(MODULE_TEST exporter_tests)
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/au3exportparameters_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/exportchannelmapping_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/exportcommandoptions_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/exportdefaults_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/exportaudiostepmodel_tests.cpp

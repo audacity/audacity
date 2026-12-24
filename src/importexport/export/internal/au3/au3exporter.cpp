@@ -336,12 +336,7 @@ muse::Ret Au3Exporter::prepareMix(Au3Project& project, const Options& options)
         return muse::make_ret(muse::Ret::Code::InternalError, muse::trc("export", "All selected audio is muted"));
     }
 
-    int inputChannelsCount = 0;
-    for (const auto& exportedTrack : exportedTracks) {
-        inputChannelsCount += exportedTrack->NChannels();
-    }
-
-    m_downMix = std::make_unique<MixerOptions::Downmix>(inputChannelsCount, exportChannels);
+    m_downMix.reset();
     m_mixerSpec = nullptr;
     if (ExportChannelsPref::ExportChannels(exportChannelsType) == ExportChannelsPref::ExportChannels::MONO) {
         m_numChannels = 1;
@@ -354,28 +349,20 @@ muse::Ret Au3Exporter::prepareMix(Au3Project& project, const Options& options)
         //muted channels should not be present in exported file -
         //apply channel mask to exclude them
         auto& trackList = TrackList::Get(project);
-        auto channelMask = prepareChannelMask(trackList, m_selectedOnly);
-        m_downMix = std::make_unique<MixerOptions::Downmix>(*m_downMix, channelMask);
-        m_mixerSpec = m_downMix.get();
-
+        const std::vector<bool> channelMask = prepareChannelMask(trackList, m_selectedOnly);
         const std::vector<std::vector<bool> > matrix = utils::valToMatrix(exportCustomChannelMapping);
         m_numChannels = exportChannels;
 
-        for (int in = 0; in < inputChannelsCount; ++in) {
-            for (unsigned int out = 0; out < m_numChannels; ++out) {
-                m_mixerSpec->mMap[in][out] = false;
+        MixerOptions::Downmix mapping(static_cast<unsigned>(channelMask.size()), m_numChannels);
+        mapping.SetNumChannels(m_numChannels);
+        for (size_t in = 0; in < channelMask.size(); ++in) {
+            for (size_t out = 0; out < m_numChannels; ++out) {
+                mapping.mMap[in][out] = in < matrix.size() && out < matrix[in].size() && matrix[in][out];
             }
         }
 
-        const int rows = std::min(inputChannelsCount, static_cast<int>(matrix.size()));
-        for (int in = 0; in < rows; ++in) {
-            const int cols = std::min(static_cast<int>(m_numChannels), static_cast<int>(matrix[in].size()));
-            for (int out = 0; out < cols; ++out) {
-                if (matrix[in][out]) {
-                    m_mixerSpec->mMap[in][out] = true;
-                }
-            }
-        }
+        m_downMix = std::make_unique<MixerOptions::Downmix>(mapping, channelMask);
+        m_mixerSpec = m_downMix.get();
     }
 
     return muse::make_ok();
