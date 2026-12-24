@@ -10,10 +10,10 @@
 
 using namespace au::uicomponents;
 
-static constexpr size_t pow10(int power)
+static constexpr size_t pow10(size_t power)
 {
     size_t result = 1;
-    for (int i = 0; i < power; ++i) {
+    for (size_t i = 0; i < power; ++i) {
         result *= 10;
     }
     return result;

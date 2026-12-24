@@ -18,6 +18,7 @@ namespace au::effects {
 class ValueWarper : public QObject, public QQmlParserStatus
 {
     Q_OBJECT
+    Q_INTERFACES(QQmlParserStatus)
 
     Q_PROPERTY(double value READ value WRITE setValue NOTIFY valueChanged FINAL)
     Q_PROPERTY(double min READ min WRITE setMin NOTIFY minChanged FINAL)

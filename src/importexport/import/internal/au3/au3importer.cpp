@@ -440,7 +440,6 @@ void au::importexport::Au3Importer::addImportedTracks(const muse::io::path_t& fi
 {
     Au3Project* project = reinterpret_cast<Au3Project*>(globalContext()->currentProject()->au3ProjectPtr());
     auto& tracks = TrackList::Get(*project);
-    auto& projectFileIO = ProjectFileIO::Get(*project);
 
     std::vector<Track*> results;
 

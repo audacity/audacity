@@ -232,7 +232,7 @@ private:
                        const EffectParameter< Params, Member, Type, Value >& param)
     {
         // Deserialize and assign one variable (or fail)
-        Value temp;
+        Value temp {};
         if (!parms.ReadAndVerify(param.key, &temp, param.def,
                                  param.min, param.max)) {
             return false;

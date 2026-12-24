@@ -307,9 +307,9 @@ muse::Ret ProjectActionsController::openCloudProject(const QString& cloudProject
     };
 
     std::optional<io::path_t> localPath;
-    if (const auto record = cloudProjectsProvider()->projectRecordForId(cloudProjectId.toStdString());
-        record&& !record->localPath.empty()) {
-        localPath = record->localPath;
+    if (const auto cloudRecord = cloudProjectsProvider()->projectRecordForId(cloudProjectId.toStdString());
+        cloudRecord&& !cloudRecord->localPath.empty()) {
+        localPath = cloudRecord->localPath;
     }
 
     if (localPath && snapshotId.isEmpty()) {
@@ -1018,8 +1018,8 @@ muse::Ret ProjectActionsController::openProject(const muse::io::path_t& path, co
     }
 
     //! Step 5. Check, if the project is a known cloud project, then open it through the cloud flow
-    if (const auto record = cloudProjectsProvider()->projectRecordForPath(actualPath)) {
-        return openCloudProject(actualPath, record->projectId);
+    if (const auto cloudRecord = cloudProjectsProvider()->projectRecordForPath(actualPath)) {
+        return openCloudProject(actualPath, cloudRecord->projectId);
     }
 
     //! Step 6. Open project in the current window
@@ -1545,8 +1545,9 @@ muse::Ret ProjectActionsController::updateCloudAudioPreview(const Params& params
         }
 
         std::optional<muse::io::path_t> localPath;
-        if (const auto record = cloudProjectsProvider()->projectRecordForId(projectId); record&& !record->localPath.empty()) {
-            localPath = record->localPath;
+        if (const auto cloudRecord = cloudProjectsProvider()->projectRecordForId(projectId);
+            cloudRecord&& !cloudRecord->localPath.empty()) {
+            localPath = cloudRecord->localPath;
         }
 
         if (localPath && dispatchAudioPreviewToWindowWithProject(*localPath, projectId)) {

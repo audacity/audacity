@@ -155,6 +155,8 @@ set(MODULE_USE_UNITY OFF)
 setup_module()
 
 target_no_warning(${MODULE} -w)
+# No warnings from its headers either
+set_target_properties(${MODULE} PROPERTIES SYSTEM ON)
 
 if (CC_IS_CLANG)
     set_property(TARGET ${MODULE} APPEND_STRING PROPERTY COMPILE_FLAGS "-fobjc-arc")

@@ -60,14 +60,14 @@ bool validValue(const ParameterDescriptor& descriptor, const Value& value)
         if (descriptor.maximum && *number > std::get<int64_t>(*descriptor.maximum)) {
             return false;
         }
-    } else if (const auto* number = std::get_if<double>(&value)) {
-        if (!std::isfinite(*number)) {
+    } else if (const auto* real = std::get_if<double>(&value)) {
+        if (!std::isfinite(*real)) {
             return false;
         }
-        if (descriptor.minimum && *number < std::get<double>(*descriptor.minimum)) {
+        if (descriptor.minimum && *real < std::get<double>(*descriptor.minimum)) {
             return false;
         }
-        if (descriptor.maximum && *number > std::get<double>(*descriptor.maximum)) {
+        if (descriptor.maximum && *real > std::get<double>(*descriptor.maximum)) {
             return false;
         }
     } else if (descriptor.type == ParameterType::Enumeration) {
@@ -84,15 +84,15 @@ std::string serialize(const Settings& settings)
     muse::JsonObject root;
     for (const auto&[key, value] : settings.values) {
         muse::JsonObject item;
-        if (const auto* data = std::get_if<bool>(&value)) {
+        if (const auto* flag = std::get_if<bool>(&value)) {
             item["type"] = "bool";
-            item["value"] = *data;
-        } else if (const auto* data = std::get_if<int64_t>(&value)) {
+            item["value"] = *flag;
+        } else if (const auto* integer = std::get_if<int64_t>(&value)) {
             item["type"] = "int64";
-            item["value"] = std::to_string(*data);
-        } else if (const auto* data = std::get_if<double>(&value)) {
+            item["value"] = std::to_string(*integer);
+        } else if (const auto* real = std::get_if<double>(&value)) {
             item["type"] = "double";
-            item["value"] = *data;
+            item["value"] = *real;
         } else {
             item["type"] = "string";
             item["value"] = std::get<std::string>(value);

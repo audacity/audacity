@@ -107,13 +107,16 @@ void TrackHeightController::init()
 
 au::trackedit::TrackIdList TrackHeightController::targetTracks(std::optional<trackedit::TrackId> track) const
 {
-    if (track && !muse::contains(allTracks(), *track)) {
-        LOGW() << "track " << *track << " is not in the project, using the focused track";
-        track.reset();
+    trackedit::TrackId anchor = trackNavigationController()->focusedTrack();
+    if (track) {
+        if (muse::contains(allTracks(), *track)) {
+            anchor = *track;
+        } else {
+            LOGW() << "track " << *track << " is not in the project, using the focused track";
+        }
     }
 
     const trackedit::TrackIdList selected = selectionController()->selectedTracks();
-    const trackedit::TrackId anchor = track.value_or(trackNavigationController()->focusedTrack());
     if (anchor == trackedit::INVALID_TRACK) {
         return selected;
     }

@@ -118,7 +118,7 @@ private:
     IProjectViewStatePtr viewState() const;
 
     std::shared_ptr<ITrackRuler> buildRulerModel();
-    double stepToPosition(double step, int channel, bool isNegativeSample) const;
+    double stepToPosition(double step, size_t channel, bool isNegativeSample) const;
 
     std::shared_ptr<ITrackRuler> m_model =  nullptr;
 

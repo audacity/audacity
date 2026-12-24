@@ -34,7 +34,7 @@ void ChannelMappingTableViewModel::handleEdit(int row, int column)
         return;
     }
 
-    if (row >= m_matrix.size() || column >= m_matrix[row].size()) {
+    if (row >= static_cast<int>(m_matrix.size()) || column >= static_cast<int>(m_matrix[row].size())) {
         return;
     }
 
@@ -99,16 +99,16 @@ QVector<QVector<TableViewCell*> > ChannelMappingTableViewModel::makeTable()
     using muse::Val;
     using muse::uicomponents::TableViewCell;
 
-    const int rows = m_rows.size();
+    const int rows = static_cast<int>(m_rows.size());
     const int cols = std::max(1, m_channelCount);
 
     std::vector<std::vector<bool> > newMatrix(rows, std::vector<bool>(cols, false));
 
-    const int oldRows = m_matrix.size();
+    const int oldRows = static_cast<int>(m_matrix.size());
     const int rowLimit = std::min(rows, oldRows);
 
     for (int rIdx = 0; rIdx < rowLimit; ++rIdx) {
-        const int oldCols = m_matrix[rIdx].size();
+        const int oldCols = static_cast<int>(m_matrix[rIdx].size());
         const int colLimit = std::min(cols, oldCols);
 
         for (int cIdx = 0; cIdx < colLimit; ++cIdx) {
@@ -145,7 +145,7 @@ bool ChannelMappingTableViewModel::doCellValueChangeRequested(int row, int colum
 
 void ChannelMappingTableViewModel::loadMatrixFromConfiguration()
 {
-    const int rows = m_rows.size();
+    const int rows = static_cast<int>(m_rows.size());
     const int cols = std::max(1, m_channelCount);
 
     const muse::Val val = exportConfiguration()->exportCustomChannelMapping();

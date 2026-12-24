@@ -13,9 +13,9 @@ constexpr int DEBOUNCE_INTERVAL_MS = 500;
 
 //! NOTE Device plugged/unplugged and system default input/output changed
 const AudioObjectPropertyAddress LISTENED_PROPERTIES[] = {
-    { kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster },
-    { kAudioHardwarePropertyDefaultInputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster },
-    { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster },
+    { kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMain },
+    { kAudioHardwarePropertyDefaultInputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMain },
+    { kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMain },
 };
 
 OSStatus devicesChangedCallback(AudioObjectID, UInt32, const AudioObjectPropertyAddress*, void* clientData)

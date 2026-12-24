@@ -26,7 +26,7 @@ std::unique_ptr<IAudioMeter> IAudioMeter::create()
 
 void AudioMeter::decay(LevelState& level)
 {
-    constexpr float decayDb = decayDbPerSecond * updatePeriod;
+    constexpr float decayDb = static_cast<float>(decayDbPerSecond * updatePeriod);
     if (level.hangover == 0) {
         level.db = std::max(level.db - decayDb, leastDb);
     } else {
@@ -71,9 +71,9 @@ AudioMeter::AudioMeter(std::unique_ptr<ITimer> playingTimer, std::unique_ptr<ITi
             }
         }
 
-        QueueItem item;
-        while (m_lockFreeQueue.Get(item)) {
-            m_mainThreadQueue.emplace(item);
+        QueueItem queuedItem;
+        while (m_lockFreeQueue.Get(queuedItem)) {
+            m_mainThreadQueue.emplace(queuedItem);
         }
 
         const auto now = std::chrono::steady_clock::now();
@@ -85,8 +85,8 @@ AudioMeter::AudioMeter(std::unique_ptr<ITimer> playingTimer, std::unique_ptr<ITi
             m_mainThreadQueue.pop();
         }
 
-        for (std::pair<const TrackId, TrackData>& entry : m_trackData) {
-            auto& trackData = entry.second;
+        for (std::pair<const TrackId, TrackData>& trackEntry : m_trackData) {
+            auto& trackData = trackEntry.second;
             for (const std::pair<const audioch_t, Levels>& entry : trackData.channelLevels) {
                 const auto& [channel, levels] = entry;
                 trackData.notificationChannel.send(channel, MeterSignal {

@@ -17,8 +17,8 @@ using namespace au::projectscene;
 namespace {
 constexpr qreal dashLength = 4;
 
-const QColor lineColor = QColor::fromRgbF(0, 0, 0, 0.5);
-const QColor shadingColor = QColor::fromRgbF(0, 0, 0, 0.2);
+const QColor lineColor = QColor::fromRgbF(0, 0, 0, 0.5f);
+const QColor shadingColor = QColor::fromRgbF(0, 0, 0, 0.2f);
 const QColor highlightColor = Qt::white;
 
 ::FadeType au3FadeType(FadeTypes::Type type)

@@ -179,7 +179,7 @@ QString LabelsTableViewModel::labelEditorColumnFormat(const std::string& columnN
 
 void LabelsTableViewModel::connectToColumnFormatChange(muse::uicomponents::TableViewHeader* columnHeader, const std::string& columnName)
 {
-    connect(columnHeader, &TableViewHeader::currentFormatIdChanged, [=](){
+    connect(columnHeader, &TableViewHeader::currentFormatIdChanged, [this, columnHeader, columnName](){
         configuration()->setLabelEditorColumnFormat(columnName, columnHeader->currentFormatId().toInt());
     });
 }
@@ -261,7 +261,7 @@ void LabelsTableViewModel::addNewLabel()
 
     insertRow(row, cells);
 
-    QTimer::singleShot(100, [=](){
+    QTimer::singleShot(100, [this, row](){
         TableViewCell* labelCell = findCell(row, LABEL_COLUMN);
         labelCell->requestEdit();
     });

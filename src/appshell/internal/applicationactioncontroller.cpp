@@ -148,10 +148,10 @@ void ApplicationActionController::onDropEvent(QDropEvent* event)
         return;
     }
 
-    const QUrl& url = urls.front();
-    if (url.isLocalFile() && extensionInstaller()->isFileSupported(url.toLocalFile())) {
+    const QUrl& firstUrl = urls.front();
+    if (firstUrl.isLocalFile() && extensionInstaller()->isFileSupported(firstUrl.toLocalFile())) {
         event->accept();
-        const muse::io::path_t filePath = url.toLocalFile();
+        const muse::io::path_t filePath = firstUrl.toLocalFile();
         muse::async::Async::call(this, [this, filePath]() {
             extensionInstaller()->installExtension(filePath);
         });

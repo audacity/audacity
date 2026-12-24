@@ -29,7 +29,7 @@ static void app_init_qrc()
     Q_INIT_RESOURCE(app);
 }
 
-#ifndef MU_BUILD_CRASHPAD_CLIENT
+#ifndef MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT
 static void crashCallback(int signum)
 {
     const char* signame = "UNKNOWN SIGNAME";

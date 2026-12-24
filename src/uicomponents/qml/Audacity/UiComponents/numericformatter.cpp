@@ -367,7 +367,7 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
     }
 
     for (size_t i = 0; i < m_fields.size(); i++) {
-        long long value = -1;
+        long long fieldValue = -1;
 
         if (m_fieldConfigs[i].frac) {
             // JKC: This old code looks bogus to me.
@@ -377,7 +377,7 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
             // rounding required
             // I did the rounding earlier.
             if (t_frac >= 0) {
-                value = t_frac * m_fieldConfigs[i].base;
+                fieldValue = t_frac * m_fieldConfigs[i].base;
             }
             // JKC: TODO: Find out what the range is supposed to do.
             // It looks bogus too.
@@ -385,16 +385,16 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
             //   value = value % mFields[i].range;
         } else {
             if (t_int >= 0) {
-                value = long(t_int) / m_fieldConfigs[i].base;
+                fieldValue = long(t_int) / m_fieldConfigs[i].base;
                 if (m_fieldConfigs[i].range > 0) {
-                    value = value % m_fieldConfigs[i].range;
+                    fieldValue = fieldValue % m_fieldConfigs[i].range;
                 }
             }
         }
 
         char field[10];
 
-        if (value < 0) {
+        if (fieldValue < 0) {
             for (size_t ii = 0; ii < m_fields[i].digits; ++ii) {
                 field[ii] = '-';
             }
@@ -402,7 +402,7 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
                 field[ii] = '\0';
             }
         } else {
-            snprintf(field, sizeof(field), m_fields[i].formatStr.toStdString().c_str(), (int)value);
+            snprintf(field, sizeof(field), m_fields[i].formatStr.toStdString().c_str(), (int)fieldValue);
         }
 
         result.fieldValueStrings.push_back(field);
@@ -424,8 +424,8 @@ std::optional<double> NumericFormatter::stringToValue(const QString& value) cons
     }
 
     for (i = 0; i < m_fields.size(); i++) {
-        const int pos = m_fields[i].pos;
-        const int digits = m_fields[i].digits;
+        const int pos = static_cast<int>(m_fields[i].pos);
+        const int digits = static_cast<int>(m_fields[i].digits);
 
         if (pos >= value.size() || pos + digits > value.size()) {
             return std::nullopt;
