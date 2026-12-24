@@ -131,9 +131,9 @@ TEST_F(ExportChannelMappingTests, FollowsTheMappingWithMoreOutputsThanInputs)
 
     //! [WHEN] Exporting to 4 channels, the first track to channel 1 and the second one to channels 3 and 4
     const std::vector<float> levels = exportedLevels(4, {
-        { true, false, false, false },
-        { false, false, true, true },
-    });
+            { true, false, false, false },
+            { false, false, true, true },
+        });
 
     //! [THEN] Each channel only has the track mapped to it
     EXPECT_THAT(levels, Pointwise(FloatNear(TOLERANCE), { 0.25f, 0.0f, 0.5f, 0.5f }));
@@ -148,10 +148,10 @@ TEST_F(ExportChannelMappingTests, KeepsTheMappingOfAudibleTracksWhenAnotherIsMut
 
     //! [WHEN] Exporting to 3 channels, each track to its own channel
     const std::vector<float> levels = exportedLevels(3, {
-        { true, false, false },
-        { false, true, false },
-        { false, false, true },
-    });
+            { true, false, false },
+            { false, true, false },
+            { false, false, true },
+        });
 
     //! [THEN] The channel of the muted track is silent and the others keep their track
     EXPECT_THAT(levels, Pointwise(FloatNear(TOLERANCE), { 0.0f, 0.25f, 0.5f }));
