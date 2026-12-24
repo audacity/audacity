@@ -84,6 +84,10 @@ macro(do_build build_type build_dir)
         list(APPEND CONFIGURE_ARGS -DMUSE_COMPILE_USE_UNITY=${BUILD_USE_UNITY})
     endif()
 
+    if (DEFINED ENV{MUSE_COMPILE_WARNINGS_AS_ERRORS})
+        list(APPEND CONFIGURE_ARGS -DMUSE_COMPILE_WARNINGS_AS_ERRORS=$ENV{MUSE_COMPILE_WARNINGS_AS_ERRORS})
+    endif()
+
     # Allow macos architecture override with env OSX_ARCHITECTURES
     if (DEFINED ENV{OSX_ARCHITECTURES} AND NOT "$ENV{OSX_ARCHITECTURES}" STREQUAL "")
         string(REPLACE ";" "\\;" _osx_architectures "$ENV{OSX_ARCHITECTURES}")
