@@ -89,6 +89,13 @@ void SelectionViewController::onPressed(double time, double y, spectrogram::Spec
             m_selectionStartTime = time;
             m_startY = y;
             selectionController()->setSelectionStartTime(m_selectionStartTime);
+        } else if (selectionController()->timeSelectionIsEmpty()) {
+            //! NOTE: with no time selection, extend from the cursor the user sees. The stored
+            //! start can be stale: deleting a selection, for one, leaves it where that selection
+            //! was started, not where the cursor is now. Store it, so a further Shift+click
+            //! extends from it too
+            m_selectionStartTime = playbackController()->lastPlaybackSeekTime();
+            selectionController()->setSelectionStartTime(m_selectionStartTime);
         } else {
             m_selectionStartTime = selectionController()->selectionStartTime();
         }
