@@ -187,7 +187,6 @@ EffectStyledDialogView {
                         navigation.name: "Bypass effect"
                         toolTipTitle: qsTrc("effects", "Bypass effect")
                         size: presetsBar.implicitHeight
-                        isMasterEffect: viewerModel.isMasterEffect
                         accentButton: viewerModel.isActive
 
                         onClicked: viewerModel.isActive = !viewerModel.isActive
