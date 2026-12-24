@@ -26,7 +26,7 @@ std::unique_ptr<IAudioMeter> IAudioMeter::create()
 
 void AudioMeter::decay(LevelState& level)
 {
-    constexpr float decayDb = decayDbPerSecond * updatePeriod;
+    constexpr float decayDb = static_cast<float>(decayDbPerSecond * updatePeriod);
     if (level.hangover == 0) {
         level.db = std::max(level.db - decayDb, leastDb);
     } else {

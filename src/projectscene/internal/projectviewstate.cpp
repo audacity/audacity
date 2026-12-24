@@ -62,9 +62,9 @@ constexpr int numDecimals(float value)
     return count;
 }
 
-static_assert(numDecimals(0.14999999) == 2);
-static_assert(numDecimals(1.00) == 0);
-static_assert(numDecimals(0.005) == 3);
+static_assert(numDecimals(0.14999999f) == 2);
+static_assert(numDecimals(1.00f) == 0);
+static_assert(numDecimals(0.005f) == 3);
 
 void saveProjectSnap(std::shared_ptr<au::au3::IAu3Project> project, const Snap& snap)
 {

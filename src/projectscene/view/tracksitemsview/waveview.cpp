@@ -40,11 +40,11 @@ static const QColor CLASSIC_RMS_COLOR = QColor(151, 151, 253);                  
 static const QColor CLASSIC_RMS_SELECTED_COLOR = QColor(151, 151, 253);             // Rms: #9797FD // TODO: This need update
 static const QColor CLASSIC_CLIPPING_COLOR = QColor(239, 71, 111);                  // Clipped: #ef476f
 
-static const float SAMPLE_HEAD_DEFAULT_ALPHA= 0.6;
-static const float SAMPLE_HEAD_CLIP_SELECTED_ALPHA = 0.8;
-static const float SAMPLE_HEAD_DATA_SELECTED_ALPHA = 0.9;
-static const float SAMPLE_STALK_DEFAULT_ALPHA = 0.4;
-static const float SAMPLE_STALK_CLIP_SELECTED_ALPHA = 0.6;
+static const float SAMPLE_HEAD_DEFAULT_ALPHA= 0.6f;
+static const float SAMPLE_HEAD_CLIP_SELECTED_ALPHA = 0.8f;
+static const float SAMPLE_HEAD_DATA_SELECTED_ALPHA = 0.9f;
+static const float SAMPLE_STALK_DEFAULT_ALPHA = 0.4f;
+static const float SAMPLE_STALK_CLIP_SELECTED_ALPHA = 0.6f;
 
 WaveView::WaveView(QQuickItem* parent)
     : QQuickItem(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
@@ -216,26 +216,26 @@ void WaveView::applyColorfulStyle(IWavePainter::Params& params,
                                   const QColor& clipSelectedColor,
                                   bool selected)
 {
-    float normalBgAlpha = 0.8;
+    float normalBgAlpha = 0.8f;
     QColor blankBrush;
     if (selected) {
         blankBrush = clipSelectedColor;
         params.style.normalBackground = clipSelectedColor;
         params.style.selectedBackground = clipSelectedColor;
     } else {
-        blankBrush = muse::blendQColors(BACKGROUND_COLOR, clipColor, 0.9);
+        blankBrush = muse::blendQColors(BACKGROUND_COLOR, clipColor, 0.9f);
         params.style.normalBackground = muse::blendQColors(BACKGROUND_COLOR, clipColor, normalBgAlpha);
         params.style.selectedBackground = clipSelectedColor;
     }
 
-    params.style.samplePen = muse::blendQColors(blankBrush, SAMPLES_BASE_COLOR, 0.8);
+    params.style.samplePen = muse::blendQColors(blankBrush, SAMPLES_BASE_COLOR, 0.8f);
     params.style.selectedSamplePen = muse::blendQColors(blankBrush,
                                                         selected ? SAMPLES_HIGHLIGHT_COLOR : SAMPLES_BASE_COLOR,
-                                                        0.75);
-    params.style.rmsPen = muse::blendQColors(params.style.samplePen, RMS_BASE_COLOR, 0.25);
-    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, RMS_BASE_COLOR, 0.6); // TODO: use RMS_SELECTED_COLOR
+                                                        0.75f);
+    params.style.rmsPen = muse::blendQColors(params.style.samplePen, RMS_BASE_COLOR, 0.25f);
+    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, RMS_SELECTED_COLOR, 0.6f);
     params.style.clippedPen = CLIPPING_SOLID_COLOR;
-    params.style.centerLine = muse::blendQColors(params.style.samplePen, CENTER_LINE_COLOR, 0.2);
+    params.style.centerLine = muse::blendQColors(params.style.samplePen, CENTER_LINE_COLOR, 0.2f);
 
     float headAlpha = selected ? SAMPLE_HEAD_CLIP_SELECTED_ALPHA : SAMPLE_HEAD_DEFAULT_ALPHA;
     float stalkAlpha = selected ? SAMPLE_STALK_CLIP_SELECTED_ALPHA : SAMPLE_STALK_DEFAULT_ALPHA;
@@ -258,7 +258,7 @@ void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected)
     params.style.samplePen = baseSampleColor;
     params.style.selectedSamplePen = CLASSIC_SAMPLES_BASE_SELECTED_COLOR;
     params.style.rmsPen = CLASSIC_RMS_COLOR;
-    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, CLASSIC_RMS_COLOR, 0.6); // TODO: use CLASSIC_RMS_SELECTED_COLOR
+    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, CLASSIC_RMS_SELECTED_COLOR, 0.6f);
     params.style.clippedPen = CLASSIC_CLIPPING_COLOR;
     params.style.centerLine = baseSampleColor;
     params.style.sampleHead = baseSampleColor;

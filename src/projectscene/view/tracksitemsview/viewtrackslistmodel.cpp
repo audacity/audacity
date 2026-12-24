@@ -36,9 +36,9 @@ constexpr int numDecimals(float value)
     return count;
 }
 
-static_assert(numDecimals(0.14999999) == 2);
-static_assert(numDecimals(1.00) == 0);
-static_assert(numDecimals(0.005) == 3);
+static_assert(numDecimals(0.14999999f) == 2);
+static_assert(numDecimals(1.00f) == 0);
+static_assert(numDecimals(0.005f) == 3);
 }
 
 ViewTracksListModel::ViewTracksListModel(QObject* parent)
@@ -209,7 +209,8 @@ void ViewTracksListModel::load()
     prj->trackRemoved().onReceive(this, [this](const trackedit::Track& track) {
         for (size_t i = 0; i < m_trackList.size(); ++i) {
             if (m_trackList.at(i).id == track.id) {
-                beginRemoveRows(QModelIndex(), i, i);
+                const int row = static_cast<int>(i);
+                beginRemoveRows(QModelIndex(), row, row);
                 m_trackList.erase(m_trackList.begin() + i);
                 endRemoveRows();
                 break;
@@ -235,7 +236,7 @@ void ViewTracksListModel::load()
     emit isVerticalRulersVisibleChanged();
 
     playbackConfiguration()->playbackMeterDbRangeChanged().onNotify(this, [this]() {
-        emit dataChanged(index(0), index(m_trackList.size() - 1), { DbRangeRole });
+        emit dataChanged(index(0), index(static_cast<int>(m_trackList.size()) - 1), { DbRangeRole });
     }, muse::async::Asyncable::Mode::SetReplace);
 
     const IProjectViewStatePtr viewState = globalContext()->currentProject()->viewState();

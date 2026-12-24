@@ -424,8 +424,8 @@ std::optional<double> NumericFormatter::stringToValue(const QString& value) cons
     }
 
     for (i = 0; i < m_fields.size(); i++) {
-        const int pos = m_fields[i].pos;
-        const int digits = m_fields[i].digits;
+        const int pos = static_cast<int>(m_fields[i].pos);
+        const int digits = static_cast<int>(m_fields[i].digits);
 
         if (pos >= value.size() || pos + digits > value.size()) {
             return std::nullopt;

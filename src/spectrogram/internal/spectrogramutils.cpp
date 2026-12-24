@@ -56,7 +56,7 @@ void au::spectrogram::findCorrection(
         denom < 0.5) {
         // The computation of oldX0 in the other branch
         // may underflow and the assertion would be violated.
-        oldX0 = oldLen;
+        oldX0 = static_cast<int>(oldLen);
         correction = 0.0;
     } else {
         // What integer position in the old cache array does that map to?
