@@ -5,11 +5,6 @@ message(STATUS "Setup Windows build environment")
 set(BUILD_TOOLS "c:/build_tools")
 set(ENV_FILE ${BUILD_TOOLS}/environment.sh)
 
-# Options
-set(BUILD_WIN_PORTABLE "" CACHE STRING "Build number")
-option(BUILD_WIN_PORTABLE "Build app portable" OFF)
-
-
 # Install tools
 execute_process(COMMAND choco install -y git.install)
 execute_process(COMMAND choco install -y wget)

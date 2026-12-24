@@ -1,64 +1,28 @@
 
 message(STATUS "Build MacOS")
 
-# Config
-set(ARTIFACTS_DIR "build.artifacts")
-set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
-
 # Options
-set(BUILD_NUMBER "" CACHE STRING "Build number")
-set(BUILD_MODE "" CACHE STRING "Build mode")
-set(BUILD_REVISION "" CACHE STRING "Build revision")
 set(CRASH_REPORT_URL "" CACHE STRING "Crash report url")
 set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio plugin validation processes")
 
-if (NOT BUILD_NUMBER)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_number.env" BUILD_NUMBER)
-endif()
-
-if (NOT BUILD_MODE)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
-endif()
-
-if (NOT BUILD_REVISION)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_revision.env" BUILD_REVISION)
-endif()
-
-set(APP_BUILD_MODE "dev")
-set(APP_SUFFIX "dev")
-if (BUILD_MODE STREQUAL "devel")
-    set(APP_BUILD_MODE "dev")
-    set(APP_SUFFIX "dev")
-elseif(BUILD_MODE STREQUAL "nightly")
-    set(APP_BUILD_MODE "dev")
-    set(APP_SUFFIX "nightly")
-elseif(BUILD_MODE STREQUAL "testing")
-    set(APP_BUILD_MODE "testing")
-    set(APP_SUFFIX "testing")
-elseif(BUILD_MODE STREQUAL "stable")
-    set(APP_BUILD_MODE "release")
-    set(APP_SUFFIX "")
-endif()
-
+include(${CMAKE_CURRENT_LIST_DIR}/../common/read_build_env.cmake)
 
 # Build
-set(CONFIG
-    -DBUILD_TYPE=release_install
-    -DBUILD_MODE=${APP_BUILD_MODE}
-    -DBUILD_NUMBER=${BUILD_NUMBER}
-    -DBUILD_REVISION=${BUILD_REVISION}
-    -DBUILD_ENABLE_UNIT_TESTS=OFF
-    -DCRASH_REPORT_URL=${CRASH_REPORT_URL}
-    -DAUDIOPLUGINS_CRASHREPORT_URL=${AUDIOPLUGINS_CRASHREPORT_URL}
-)
-
+# --fresh: values cached by a previous configuration must not be left behind
 execute_process(
-    COMMAND cmake ${CONFIG} -P ${ROOT_DIR}/ci_build.cmake
-    RESULT_VARIABLE BUILD_RESULT
+    COMMAND cmake --fresh --preset ci-macos
+        -DAU4_BUILD_MODE=${APP_BUILD_MODE}
+        -DCMAKE_BUILD_NUMBER=${BUILD_NUMBER}
+        -DAU4_REVISION=${BUILD_REVISION}
+        "-DMUSE_MODULE_DIAGNOSTICS_CRASHREPORT_URL=${CRASH_REPORT_URL}"
+        "-DMUSE_MODULE_AUDIOPLUGINS_CRASHREPORT_URL=${AUDIOPLUGINS_CRASHREPORT_URL}"
+    COMMAND_ERROR_IS_FATAL ANY
 )
-
-if (BUILD_RESULT GREATER 0)
-    message(FATAL_ERROR "Failed build or install")
-else()
-    message(STATUS "Success build and install")
-endif()
+execute_process(
+    COMMAND cmake --build build.release
+    COMMAND_ERROR_IS_FATAL ANY
+)
+execute_process(
+    COMMAND cmake --install build.release
+    COMMAND_ERROR_IS_FATAL ANY
+)

@@ -29,9 +29,6 @@ if (NOT AU4_BUILD_MODE)
     set(AU4_BUILD_MODE "dev")
 endif()
 
-# Set revision for local builds
-include(TryUseLocalRevision)
-
 message(STATUS "AU4_BUILD_CONFIGURATION: ${AU4_BUILD_CONFIGURATION}")
 message(STATUS "AU4_BUILD_MODE: ${AU4_BUILD_MODE}")
 message(STATUS "AU4_BUILD_NUMBER: ${CMAKE_BUILD_NUMBER}")
@@ -165,6 +162,7 @@ endif()
 ###########################################
 # Configure framework
 ###########################################
+set(MUSE_APP_REVISION ${AU4_REVISION})
 set(MUSE_APP_BUILD_NUMBER ${CMAKE_BUILD_NUMBER})
 set(MUSE_APP_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 set(MUSE_APP_INSTALL_RESOURCES_LOCATION "${AU4_SHARE_NAME}${AU4_INSTALL_NAME}")
