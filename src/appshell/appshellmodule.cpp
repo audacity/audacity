@@ -24,7 +24,6 @@
 
 #include <QQmlEngine>
 
-#include "framework/global/iapplicationeventcontroller.h"
 #include "framework/global/modularity/ioc.h"
 
 #include "framework/interactive/iinteractiveuriregister.h"
@@ -90,18 +89,6 @@ void AppShellModule::resolveImports()
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);
     if (cr) {
         cr->reg(std::make_shared<AppShellCommandsRegister>());
-    }
-}
-
-void AppShellModule::onPreInit(const muse::IApplication::RunMode& mode)
-{
-    if (mode == muse::IApplication::RunMode::AudioPluginRegistration) {
-        return;
-    }
-
-    auto eventController = globalIoc()->resolve<muse::IApplicationEventController>(mname);
-    if (eventController) {
-        eventController->setPendingEventTypes({ QEvent::FileOpen });
     }
 }
 
