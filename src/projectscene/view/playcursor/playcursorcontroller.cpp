@@ -105,6 +105,12 @@ void PlayCursorController::beginSeekGesture(double time, double x, double y)
     m_seekGesturePressPos = QPointF(x, y);
 }
 
+void PlayCursorController::beginSelectionExtendGesture()
+{
+    m_seekGestureActive = true;
+    m_seekGestureDragged = true;
+}
+
 void PlayCursorController::updateSeekGesture(double x, double y)
 {
     if (!m_seekGestureActive || m_seekGestureDragged) {

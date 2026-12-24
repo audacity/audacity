@@ -616,6 +616,10 @@ Rectangle {
                             // Don't move the playhead yet: the seek is deferred to the release
                             // and dropped if this press turns into a drag
                             playCursorController.beginSeekGesture(timeline.context.positionToTime(e.x), e.x, e.y)
+                        } else if ((e.modifiers & Qt.ShiftModifier) && !(e.modifiers & Qt.ControlModifier) && !pressBelongsToSplitTool) {
+                            // Shift+click extends the selection: on release, move the playhead to
+                            // its start as a drag selection does, even when extending to the left
+                            playCursorController.beginSelectionExtendGesture()
                         }
 
                         if (!pressBelongsToSplitTool) {
@@ -707,7 +711,8 @@ Rectangle {
                         selectionViewController.onReleased(releaseTime, e.y)
 
                         // Deferred from the press. A plain click repositions the playhead and the
-                        // next playback start; a drag selection moves them to its start when stopped.
+                        // next playback start; a drag or Shift+click selection moves them to its start
+                        // when stopped.
                         if (playCursorController.endSeekGesture(timeline.context.selectionStartTime)) {
                             playCursorController.setPlaybackRegionByTime(timeline.context.selectionStartTime, timeline.context.selectionEndTime)
                         }
