@@ -15,7 +15,6 @@ constexpr size_t TEST_LOOKAHEAD = 8;
 constexpr size_t TEST_NUM_CHANNELS = 1;
 constexpr auto TEST_GAIN = 0.5;
 constexpr auto TEST_OTHER_GAIN = 2.0;
-constexpr auto TEST_THIRD_GAIN = -1.0;
 constexpr size_t TEST_SIGNAL_LENGTH = 10 * TEST_LOOKAHEAD;
 //! The smoother computes in single precision, the expectations in double precision
 constexpr auto TEST_RELATIVE_TOLERANCE = 1e-6;
