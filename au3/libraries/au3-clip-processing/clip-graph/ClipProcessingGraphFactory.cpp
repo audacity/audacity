@@ -15,5 +15,6 @@ std::unique_ptr<IClipProcessingNode> ClipProcessingGraphFactory::CreateGraph(con
     auto buffered = std::make_unique<ClipBufferingNode>(std::move(stretched), lookaheadSamples);
     // Getting the fades may construct them, which must not happen on the audio thread
     auto faded = std::make_unique<ClipFadesNode>(std::move(buffered), ClipFades::Get(clip), clip.GetRate());
+    // TODO : envelope node here ?
     return faded;
 }

@@ -4,22 +4,20 @@
 #include <cmath>
 
 #include "framework/global/log.h"
-#include "framework/global/realfn.h"
 
 #include "au3-audio-io/AudioIO.h"
 #include "au3-audio-io/ProjectAudioIO.h"
-#include "au3-time-frequency-selection/ViewInfo.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
+#include "au3audiometer.h"
 #include "defaultplaybackpolicy.h"
-#include "au3audioiolistener.h"
+#include "au3wrap/au3audioiolistener.h"
 
 using namespace au::au3audio;
 
-std::shared_ptr<Au3AudioIOListener> s_audioIOListener;
+std::shared_ptr<au::au3::Au3AudioIOListener> s_audioIOListener;
 
 namespace {
 /**
@@ -70,31 +68,12 @@ AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityPro
 {
     auto options = ProjectAudioIO::DefaultOptionsFactory(project, newDefault);
     options.listener = s_audioIOListener;
-
-    const auto& playRegion = ViewInfo::Get(project).playRegion;
-    const bool loopEnabled = playRegion.Active();
-    options.loopEnabled = loopEnabled;
-
-    if (newDefault) {
-        const double playableEndTime = au::au3::DomAccessor::playableEndTime(project);
-        const double loopEndTime = playRegion.GetEnd();
-        options.policyFactory = [&project, playableEndTime, loopEndTime](
-            const AudioIOStartTransportOptions& options) -> std::unique_ptr<PlaybackPolicy>
-        {
-            return std::make_unique<DefaultPlaybackPolicy>(project, playableEndTime, loopEndTime,
-                                                           options.loopEnabled);
-        };
-
-        double startTime = playRegion.GetStart();
-        options.pStartTime.emplace(muse::RealIsEqualOrMore(startTime, 0.0) ? startTime : 0.0);
-    }
-
     return options;
 }
 
 void Au3AudioEngine::init()
 {
-    s_audioIOListener = std::make_shared<Au3AudioIOListener>();
+    s_audioIOListener = std::make_shared<au::au3::Au3AudioIOListener>();
     AudioIO::Init();
     s_varispeedDevice = &m_varispeedDevice;
     s_heardFrames = &m_heardFrames;
@@ -116,7 +95,7 @@ void Au3AudioEngine::deinit()
 
 void Au3AudioEngine::setUpVarispeedDevice(AudioIOStartTransportOptions& options, bool streamOnlyPlays)
 {
-    options.onStreamOpening = [this, streamOnlyPlays](const double sampleRate, const unsigned numPlaybackChannels, unsigned) {
+    options.onStreamOpening = [this](const double sampleRate, const unsigned numPlaybackChannels, unsigned) {
         if (numPlaybackChannels > 0) {
             m_speedChanger->Prepare(sampleRate, numPlaybackChannels);
         } else {
@@ -156,16 +135,6 @@ double Au3AudioEngine::transportTime() const
     return AudioIO::Get()->GetTransportTime();
 }
 
-bool Au3AudioEngine::isSeekPending() const
-{
-    return AudioIO::Get()->IsSeekPending();
-}
-
-bool Au3AudioEngine::transportUsesDefaultPolicy() const
-{
-    return m_transportUsesDefaultPolicy;
-}
-
 bool Au3AudioEngine::isMonitoring() const
 {
     return AudioIO::Get()->IsMonitoring();
@@ -199,7 +168,7 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
                                    const double mixerEndTime,
                                    AudacityProject& project, const StartTransportOptions& options)
 {
-    AudioIOStartTransportOptions au3Options = ProjectAudioIO::GetDefaultOptions(project, options.isDefaultPolicy);
+    AudioIOStartTransportOptions au3Options = ProjectAudioIO::GetDefaultOptions(project);
     au3Options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
     au3Options.soundActivatedRecording = options.soundActivatedRecording;
     au3Options.soundActivationLevelDb = options.soundActivationLevelDb;
@@ -211,23 +180,26 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     if (options.streamStartTime.has_value()) {
         au3Options.pStartTime = *options.streamStartTime;
     }
+    assert(options.playbackMapper);
+    au3Options.policyFactory = [mapper = options.playbackMapper](const AudioIOStartTransportOptions&) {
+        return std::make_unique<DefaultPlaybackPolicy>(mapper);
+    };
 
     setUpVarispeedDevice(au3Options, sequences.captureSequences.empty() /*streamOnlyPlays=*/);
 
     auto& audioIO = *AudioIO::Get();
     const int token = audioIO.StartTransport(sequences, startTime, endTime, mixerEndTime, au3Options);
     if (token > 0) {
-        m_transportUsesDefaultPolicy = options.isDefaultPolicy;
         ProjectAudioIO::Get(project).SetAudioIOToken(token);
         LOGI() << "PortAudio latency report (ms): outputLatency=" << audioIO.GetHardwarePlaybackLatencyMs() <<
             ", inputLatency=" << audioIO.GetHardwareCaptureLatencyMs();
+        updateDeviceLatency();
     }
     return token;
 }
 
 void Au3AudioEngine::stopTransport()
 {
-    m_transportUsesDefaultPolicy = false;
     AudioIO::Get()->StopTransport();
     AudioIO::Get()->StopMonitoring();
     AudioIO::Get()->WaitWhileBusy();
@@ -256,9 +228,25 @@ void Au3AudioEngine::pauseTransport(const bool pause)
     AudioIO::Get()->SetPaused(pause);
 }
 
-void Au3AudioEngine::seek(double time)
+void Au3AudioEngine::setPlaybackMeter(AudacityProject& project, const audio::IAudioMeterPtr& meter)
 {
-    AudioIO::Get()->SeekTo(time);
+    ProjectAudioIO::Get(project).SetPlaybackMeter(meter ? std::make_shared<Au3AudioMeter>(meter) : nullptr);
+}
+
+void Au3AudioEngine::setCaptureMeter(AudacityProject& project, const audio::IAudioMeterPtr& meter)
+{
+    ProjectAudioIO::Get(project).SetCaptureMeter(meter ? std::make_shared<Au3AudioMeter>(meter) : nullptr);
+}
+
+void Au3AudioEngine::stopMeters(AudacityProject& project)
+{
+    const auto& projectAudioIO = ProjectAudioIO::Get(project);
+    if (const auto& playbackMeter = projectAudioIO.GetPlaybackMeter()) {
+        playbackMeter->stop();
+    }
+    if (const auto& captureMeter = projectAudioIO.GetCaptureMeter()) {
+        captureMeter->stop();
+    }
 }
 
 void Au3AudioEngine::startMonitoring(AudacityProject& project)
@@ -267,6 +255,25 @@ void Au3AudioEngine::startMonitoring(AudacityProject& project)
     options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
     setUpVarispeedDevice(options, false /*streamOnlyPlays=*/);
     AudioIO::Get()->StartMonitoring(options);
+    if (AudioIO::Get()->IsMonitoring()) {
+        updateDeviceLatency();
+    }
+}
+
+void Au3AudioEngine::updateDeviceLatency()
+{
+    const auto& audioIO = *AudioIO::Get();
+    audio::DeviceLatency latency;
+    if (audioIO.GetNumCaptureChannels() > 0) {
+        latency.input = audioIO.GetHardwareCaptureLatencyMs() / 1000.0;
+    }
+    if (audioIO.GetNumPlaybackChannels() > 0) {
+        latency.output = audioIO.GetHardwarePlaybackLatencyMs() / 1000.0;
+    }
+    if (latency != m_deviceLatency) {
+        m_deviceLatency = latency;
+        m_deviceLatencyChanged.notify();
+    }
 }
 
 void Au3AudioEngine::stopMonitoring()
@@ -347,6 +354,11 @@ muse::String Au3AudioEngine::lastErrorString() const
     return au::au3::wxToString(AudioIO::Get()->LastPaErrorString());
 }
 
+std::vector<std::pair<double, double> > Au3AudioEngine::lostCaptureIntervals() const
+{
+    return AudioIO::Get()->LostCaptureIntervals();
+}
+
 double Au3AudioEngine::getPlaybackSampleRate() const
 {
     // AudioIO plays at speed 1 to a device whose clock runs faster: only here does it show
@@ -386,4 +398,14 @@ muse::async::Notification Au3AudioEngine::recordingFinished() const
 muse::async::Notification Au3AudioEngine::streamStopped() const
 {
     return m_streamStopped;
+}
+
+std::optional<au::audio::DeviceLatency> Au3AudioEngine::deviceLatency() const
+{
+    return m_deviceLatency;
+}
+
+muse::async::Notification Au3AudioEngine::deviceLatencyChanged() const
+{
+    return m_deviceLatencyChanged;
 }

@@ -22,31 +22,14 @@
 class AudacityProject;
 struct AudioIOStartTransportOptions;
 class BoundedEnvelope;
-using PRCrossfadeData = std::vector< std::vector < float > >;
 
 // This can become a bottleneck to the update rate of the playhead position.
 // Let's set this to 10ms at 48kHz. Even at 16kHz, that'd be a refresh rate of 33fps.
 constexpr size_t TimeQueueGrainSize = 480;
 
-struct RecordingSchedule {
-    double mLeadInTime{};
-    double mLatencyCompensation{}; // negative value usually
-    double mDuration{};
-    PRCrossfadeData mCrossfadeData;
-
-    // These are initialized by the main thread, then updated
-    // only by the thread calling SequenceBufferExchange:
-    double mPosition{};
-    bool mLatencyCorrected{};
-
-    double TotalCorrection() const { return mLatencyCompensation - mLeadInTime; }
-    double ToConsume() const;
-    double Consumed() const;
-    double ToDiscard() const;
-};
-
 class Mixer;
 struct PlaybackSchedule;
+struct RecordingSchedule;
 
 //! Describes an amount of contiguous (but maybe time-warped) data to be extracted from tracks to play
 struct PlaybackSlice {
@@ -99,18 +82,28 @@ public:
 
     //! @section Called by the PortAudio callback thread
 
-    //! Whether repositioning commands are allowed during playback
-    virtual bool AllowSeek(PlaybackSchedule& schedule);
+    //! Whether a seek was requested that ApplyPendingSeek() has not applied yet
+    virtual bool HasPendingSeek(PlaybackSchedule& schedule);
 
     //! Returns true if schedule.GetSequenceTime() has reached the end of playback
     virtual bool Done(PlaybackSchedule& schedule, unsigned long outputFrames //!< how many playback frames were taken from RingBuffers
                       );
 
-    //! Called when the playhead needs to jump a certain distance
-    /*! @param offset signed amount requested to be added to schedule::GetSequenceTime()
-       @return the new value that will be set as the schedule's track time
+    //! Called when what the ring buffers held was discarded, before ApplyPendingSeek
+    virtual void Flush(PlaybackSchedule& schedule);
+
+    struct Repositioned {
+        double time; //!< The schedule's new sequence time
+        double end; //!< Where the mixers stop
+    };
+
+    //! Called as the stream starts; sets the schedule's sequence time
+    /*! @return where the mixers go
      */
-    virtual double OffsetSequenceTime(PlaybackSchedule& schedule, double offset);
+    virtual Repositioned Reposition(PlaybackSchedule& schedule);
+
+    //! Called once what the ring buffers held was discarded; sets the schedule's sequence time
+    virtual Repositioned ApplyPendingSeek(PlaybackSchedule& schedule);
 
     //! @section Called by the AudioIO::SequenceBufferExchange thread
 
@@ -146,10 +139,6 @@ public:
         PlaybackSchedule& schedule, const Mixers& playbackMixers, size_t frames, //!< how many samples were just now buffered for play
         size_t available //!< how many more samples may be buffered
         );
-
-    //! @section To be removed
-
-    virtual bool Looping(const PlaybackSchedule& schedule) const;
 
 protected:
     double mRate = 0;

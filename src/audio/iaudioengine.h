@@ -4,8 +4,10 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "framework/global/async/channel.h"
@@ -16,9 +18,10 @@
 #include "au3wrap/au3types.h"
 #include "audioconfigurationtypes.h"
 #include "audiotypes.h"
+#include "iaudiometer.h"
+#include "iplaybackmapper.h"
 
 struct TransportSequences;
-struct AudioIOStartTransportOptions;
 class ChannelGroup;
 class RealtimeEffectState;
 namespace au::audio {
@@ -27,6 +30,15 @@ struct AudioCallbackInfo {
     int numSamples = 0;
     //! Accounts for playback speed
     std::chrono::nanoseconds duration { 0 };
+};
+
+//! As the device reports them, in seconds
+struct DeviceLatency {
+    //! None if the device was opened without inputs, or without outputs
+    std::optional<double> input;
+    std::optional<double> output;
+
+    bool operator==(const DeviceLatency&) const = default;
 };
 
 class IAudioEngine : MODULE_GLOBAL_INTERFACE
@@ -47,12 +59,8 @@ public:
     virtual bool isStreamActive(AudacityProject& project) const = 0;
     //! Playback time of the active stream.
     virtual double transportTime() const = 0;
-    //! Whether a seek() is requested that the stream has not applied yet (transportTime() still runs on from before it)
-    virtual bool isSeekPending() const = 0;
-    virtual bool transportUsesDefaultPolicy() const = 0;
 
     struct StartTransportOptions {
-        bool isDefaultPolicy = true;
         double sampleRate = 0.0;
         double leadInTime = 0.0;
         std::vector<std::vector<float> >* crossfadeData = nullptr;
@@ -60,6 +68,8 @@ public:
         std::optional<double> streamStartTime;
         bool soundActivatedRecording = false;
         double soundActivationLevelDb = DEFAULT_SOUND_ACTIVATION_LEVEL_DB;
+        //! Required: what the stream plays; the stream's start position is what it maps the first frame to
+        std::shared_ptr<IPlaybackMapper> playbackMapper;
     };
 
     //! Returns a positive stream token on success, 0 otherwise.
@@ -68,7 +78,6 @@ public:
                                AudacityProject& project, const StartTransportOptions& options) = 0;
     virtual void stopTransport() = 0;
     virtual void pauseTransport(bool pause) = 0;
-    virtual void seek(double time) = 0;
 
     // Realtime effect stack of the live stream
     virtual std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
@@ -78,10 +87,19 @@ public:
     virtual std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
                                                                             size_t effectListIndex, const std::string& newEffectId) = 0;
 
+    //! The meters fed by streams started for this project.
+    virtual void setPlaybackMeter(AudacityProject& project, const IAudioMeterPtr& meter) = 0;
+    virtual void setCaptureMeter(AudacityProject& project, const IAudioMeterPtr& meter) = 0;
+    //! Clears the meter queues of the project's meters.
+    virtual void stopMeters(AudacityProject& project) = 0;
+
     virtual void startMonitoring(AudacityProject& project) = 0;
     virtual void stopMonitoring() = 0;
     //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
     virtual void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) = 0;
+    //! The track whose realtime effects the monitored input goes through, then the master's, if the engine can do that;
+    //! the master's only if none. Engines that can't monitor through the effects monitor the input as it comes.
+    virtual void setMonitoredTrack(std::optional<int64_t> track) = 0;
 
     virtual void setInputVolume(float newInputVolume) = 0;
     virtual float getInputVolume() const = 0;
@@ -97,6 +115,7 @@ public:
     virtual void handleDeviceChange() = 0;
 
     virtual muse::String lastErrorString() const = 0;
+    virtual std::vector<std::pair<double, double> > lostCaptureIntervals() const = 0;
     virtual double getPlaybackSampleRate() const = 0;
     virtual void updateTimePosition(unsigned long newlyConsumedSamples) = 0;
     virtual std::optional<AudioCallbackInfo> consumeNextCallbackInfo() = 0;
@@ -106,5 +125,9 @@ public:
     virtual muse::async::Notification recordingCommitRequested() const = 0;
     virtual muse::async::Notification recordingFinished() const = 0;
     virtual muse::async::Notification streamStopped() const = 0;
+
+    //! Of the device opened last, if any
+    virtual std::optional<DeviceLatency> deviceLatency() const = 0;
+    virtual muse::async::Notification deviceLatencyChanged() const = 0;
 };
 }

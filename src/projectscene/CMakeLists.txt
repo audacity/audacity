@@ -83,6 +83,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistitemmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/tracksendsmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/tracksendsmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistitemmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectlistitemmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/realtimeeffectrowactionscontroller.cpp
@@ -112,6 +114,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/snaptoolbaritem.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/snaptoolbaritem.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/audioenginetoolbaritem.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/audioenginetoolbaritem.h
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/workspacestoolbarmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/toolbars/workspacestoolbarmodel.h
 
@@ -211,10 +215,10 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelinecontextmenumodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/gridlines.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/gridlines.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/playregioncontroller.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/playregioncontroller.h
-    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/playregionmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/playregionmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/loopregioncontroller.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/loopregioncontroller.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/loopregionmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/timeline/loopregionmodel.h
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/snaptimeformatter.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/snaptimeformatter.h
 
