@@ -210,7 +210,12 @@ echo "Unmount"
 hdiutil detach $DEV -force || true
 
 # Convert the disk image to read-only
-hdiutil convert ${WORKING_DIRECTORY}/${DMGNAME} -format ULFO -o ${WORKING_DIRECTORY}/${COMPRESSEDDMGNAME}
+hdiutil convert "${WORKING_DIRECTORY}/${DMGNAME}" -format ULFO -o "${WORKING_DIRECTORY}/${COMPRESSEDDMGNAME}" || exit 1
+
+if [[ "$SIGN_IDENTITY" != "-" ]]; then
+  codesign --timestamp -s "$SIGN_IDENTITY" "${WORKING_DIRECTORY}/${COMPRESSEDDMGNAME}" || exit 1
+  codesign --verify --verbose=2 "${WORKING_DIRECTORY}/${COMPRESSEDDMGNAME}" || exit 1
+fi
 
 shasum -a 256 ${WORKING_DIRECTORY}/${COMPRESSEDDMGNAME}
 
