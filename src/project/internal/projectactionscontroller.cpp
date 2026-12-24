@@ -273,7 +273,8 @@ muse::Ret ProjectActionsController::open(const Params& params)
         ret = processMediaFiles({ filePaths.front() });
     }
 
-    if (!ret) {
+    bool open_new_project = check_ret(ret, Ret::Code::Cancel);
+    if (!ret && !open_new_project) {
         openPageIfNeed(HOME_PAGE_URI);
     }
 
