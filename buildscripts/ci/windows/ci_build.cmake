@@ -9,7 +9,6 @@ set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
 set(BUILD_NUMBER "" CACHE STRING "Build number")
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(BUILD_REVISION "" CACHE STRING "Build revision")
-set(BUILD_WIN_PORTABLE "" CACHE STRING "Build portable")
 set(CRASH_REPORT_URL "" CACHE STRING "Crash report url")
 set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio plugin validation processes")
 
