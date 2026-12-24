@@ -9,6 +9,7 @@
 #include "muse_framework_config.h"
 #include "app_config.h"
 
+#include "framework/global/iapplicationeventcontroller.h"
 #include "framework/diagnostics/diagnosticsmodule.h"
 #include "framework/draw/drawmodule.h"
 #include "framework/actions/actionsmodule.h"
@@ -116,10 +117,15 @@
 using namespace muse;
 using namespace au::app;
 
-std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<AudacityCmdOptions>& options) const
+std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<AudacityCmdOptions>& options,
+                                                       const std::shared_ptr<IApplicationEventController>& eventController) const
 {
     IF_ASSERT_FAILED(options) {
         return nullptr;
+    }
+
+    if (eventController) {
+        modularity::globalIoc()->registerExport<IApplicationEventController>("app", eventController);
     }
 
     switch (options->runMode) {
