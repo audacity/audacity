@@ -14,14 +14,20 @@
 #include "audio/iaudioengine.h"
 
 #include "au3wrap/au3types.h"
+#include "au3-utility/Observer.h"
 
 #include <QTimer>
 
 #include <chrono>
+#include <memory>
 #include <optional>
 
 struct TransportSequences;
+class LoopRegion;
+
 namespace au::playback {
+class PlaybackMapper;
+
 class Au3Player : public IPlayer, public muse::async::Asyncable, public muse::Contextable
 {
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
@@ -36,7 +42,8 @@ public:
     bool isBusy() const override;
 
     void play(std::optional<muse::secs_t> startTime = std::nullopt) override;
-    void playRange(const PlaybackRegion& range) override;
+    void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) override;
+    void setPlayedSelection(const std::optional<PlaybackRegion>& selection) override;
     void seek(const muse::secs_t newPosition, bool applyIfPlaying = false) override;
     void rewind() override;
     void stop() override;
@@ -46,12 +53,8 @@ public:
     bool isRunning() const override;
     PlaybackStatus playbackStatus() const override;
     muse::async::Channel<PlaybackStatus> playbackStatusChanged() const override;
-    muse::ValNt<bool> reachedEnd() const override;
+    muse::async::Channel<PlaybackEnd> playbackEnded() const override;
 
-    bool isPlayingWithDefaultPolicy() const override;
-
-    PlaybackRegion playbackRegion() const override;
-    void setPlaybackRegion(const PlaybackRegion& region) override;
     muse::secs_t playableEndTime() const override;
 
     PlaybackRegion loopRegion() const override;
@@ -80,6 +83,7 @@ private:
 
     TransportSequences makeTransportTracks(au3::Au3TrackList& trackList, bool selectedOnly);
 
+    void doPlay(std::optional<muse::secs_t> startTime, const std::optional<PlaybackRegion>& selection);
     muse::Ret doPlayTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options = {});
 
     void updateStreamState();
@@ -88,7 +92,7 @@ private:
     muse::async::Notification m_loopRegionChanged;
 
     muse::ValCh<PlaybackStatus> m_playbackStatus;
-    muse::ValNt<bool> m_reachedEnd;
+    muse::async::Channel<PlaybackEnd> m_playbackEnded;
 
     muse::ValCh<muse::secs_t> m_playbackPosition;
 
@@ -98,6 +102,9 @@ private:
         const std::chrono::steady_clock::time_point time;
         const unsigned long long consumedSamples;
     };
+
+    std::weak_ptr<PlaybackMapper> m_playbackMapper;
+    Observer::Subscription m_loopRegionSubscription;
 
     std::optional<TargetPoint> m_currentTarget;
     unsigned long long m_consumedSamplesSoFar = 0;

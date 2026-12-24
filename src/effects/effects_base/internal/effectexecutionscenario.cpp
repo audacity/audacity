@@ -1016,14 +1016,12 @@ muse::Ret EffectExecutionScenario::doPreviewEffect(const EffectId& effectId, Eff
     {
         playback::PlayTracksOptions opt;
         opt.selectedOnly = true;
-        opt.isDefaultPolicy = false;
 
         // Setting looping to `false` ensures that the loop region won't interfere with preview.
         // Also, looping is of course not effective during preview. Having it visually disabled
         // makes it clear to the user.
         const auto loopWasActive = player->isLoopRegionActive();
         player->setLoopRegionActive(false);
-        player->setPlaybackRegion({ effect.mT0, newCtx.t1 });
         // The playhead may be left anywhere by a previous (stopped) preview. Move it to the start now, otherwise
         // the position jump after the stream has started may make the playback controller stop playback right away.
         player->seek(effect.mT0, false);

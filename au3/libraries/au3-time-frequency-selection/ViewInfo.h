@@ -102,15 +102,15 @@ enum : int {
     kTrackInfoSliderExtra = 5,
 };
 
-struct PlayRegionMessage : Observer::Message {};
+struct LoopRegionMessage : Observer::Message {};
 
-class TIME_FREQUENCY_SELECTION_API PlayRegion : public Observer::Publisher<PlayRegionMessage>
+class TIME_FREQUENCY_SELECTION_API LoopRegion : public Observer::Publisher<LoopRegionMessage>
 {
 public:
-    PlayRegion() = default;
+    LoopRegion() = default;
 
-    PlayRegion(const PlayRegion&) = delete;
-    PlayRegion& operator=(const PlayRegion& that)
+    LoopRegion(const LoopRegion&) = delete;
+    LoopRegion& operator=(const LoopRegion& that)
     {
         mActive = that.mActive;
         // Guarantee the equivalent un-swapped order of endpoints
@@ -217,7 +217,7 @@ public:
     // Current selection
 
     NotifyingSelectedRegion selectedRegion;
-    PlayRegion playRegion;
+    LoopRegion loopRegion;
 
     // Scroll info
 

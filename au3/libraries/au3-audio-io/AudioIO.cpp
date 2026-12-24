@@ -1023,7 +1023,6 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
 
     mNumFramesThroughCallback = 0;
 
-    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     mLastRecordingOffset = 0;
     mCaptureSequences = sequences.captureSequences;
     mPlaybackSequences = sequences.playbackSequences;
@@ -1151,16 +1150,15 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
                                                         mPlaybackSamplesToCopy);
 
     if (pStartTime) {
-        // Calculate the NEW time position
-        const auto time = *pStartTime;
-
         // Main thread's initialization of mTime
-        mPlaybackSchedule.SetSequenceTime(time);
-        mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, 0);
+        mPlaybackSchedule.SetSequenceTime(*pStartTime);
+        // The policy may start elsewhere, e.g. at a loop start
+        const auto [time, end] = mPlaybackSchedule.GetPolicy().Reposition(mPlaybackSchedule);
 
-        // Reset mixer positions for all playback sequences
+        // Reset mixer bounds and positions for all playback sequences: the policy may start before the stream
+        // start, where the mixers' bounds would clamp it
         for (auto& mixer : mPlaybackMixers) {
-            mixer->Reposition(time);
+            mixer->SetTimes(time, end);
         }
     }
 
@@ -1589,7 +1587,6 @@ void AudioIO::StopTransport()
         return;
     }
 
-    mSeekTime.store(NoSeek, std::memory_order_relaxed);
     StopMeters();
     ResetMeters();
 
@@ -1811,11 +1808,6 @@ void AudioIO::StopTransport()
 
     // Don't cause a busy wait in the audio thread after stopping scrubbing
     mPlaybackSchedule.ResetMode();
-}
-
-void AudioIO::SeekTo(double time)
-{
-    mSeekTime.store(time, std::memory_order_release);
 }
 
 void AudioIO::SetPaused(bool state, bool publish)
@@ -2788,14 +2780,9 @@ bool AudioIoCallback::FillOutputBuffers(
         return false;
     }
 
-    if (double seekTime = mSeekTime.load(std::memory_order_acquire); !std::isnan(seekTime)) {
-        if (!mPlaybackSchedule.GetPolicy().AllowSeek(mPlaybackSchedule)) {
-            // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
-            mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_relaxed);
-        } else {
-            mCallbackReturn = CallbackDoSeek(seekTime);
-            return true;
-        }
+    if (mPlaybackSchedule.GetPolicy().HasPendingSeek(mPlaybackSchedule)) {
+        mCallbackReturn = CallbackDoSeek();
+        return true;
     }
 
     // Choose a common size to take from all ring buffers
@@ -2905,8 +2892,8 @@ bool AudioIoCallback::FillOutputBuffers(
                     +=(oldVolume + deltaVolume * i) * tempBufs[n][i];
             }
         }
-        CallbackCheckCompletion(mCallbackReturn, numberOfRetrievedFrames);
     }
+    CallbackCheckCompletion(mCallbackReturn, mMaxFramesOutput);
 
     mOldPlaybackVolume = playbackVolume;
 
@@ -3505,7 +3492,7 @@ int AudioIoCallback::AudioCallback(
     return mCallbackReturn;
 }
 
-int AudioIoCallback::CallbackDoSeek(double seekTime)
+int AudioIoCallback::CallbackDoSeek()
 {
     const int token = mStreamToken;
     wxMutexLocker locker(mSuspendAudioThread);
@@ -3535,20 +3522,6 @@ int AudioIoCallback::CallbackDoSeek(double seekTime)
         std::this_thread::sleep_for(50ms);
     }
 
-    // Calculate the NEW time position, in the PortAudio callback. The offset is taken from
-    // the sequence time now, as the main thread may have advanced it since SeekTo()
-    const double offset = seekTime - mPlaybackSchedule.GetSequenceTime();
-    const auto time
-        =mPlaybackSchedule.GetPolicy().OffsetSequenceTime(mPlaybackSchedule, offset);
-
-    mPlaybackSchedule.SetSequenceTime(time);
-
-    // Reset mixer bounds and positions, and flush buffers, for all sequences.
-    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
-    // loop region: widen them to [time, mT1] so that a seek outside the loop region lands there
-    for (auto& mixer : mPlaybackMixers) {
-        mixer->SetTimes(time, mPlaybackSchedule.mT1, true);
-    }
     for (auto& buffer : mPlaybackBuffers) {
         const auto toDiscard = buffer->AvailForGet();
         const auto discarded = buffer->Discard(toDiscard);
@@ -3562,11 +3535,18 @@ int AudioIoCallback::CallbackDoSeek(double seekTime)
             buffer->Discard(toDiscard);
         }
     }
+    mPlaybackSchedule.GetPolicy().Flush(mPlaybackSchedule);
+
+    const auto [time, end] = mPlaybackSchedule.GetPolicy().ApplyPendingSeek(mPlaybackSchedule);
+
+    // Reset mixer bounds and positions for all sequences.
+    // Mixer::Reposition clamps to the mixer's bounds, which a looping policy narrows to the
+    // loop region: widen them to [time, end] so that a seek outside the loop region lands there
+    for (auto& mixer : mPlaybackMixers) {
+        mixer->SetTimes(time, end, true);
+    }
 
     mPlaybackSchedule.mTimeQueue.Prime(time);
-
-    // Only replace `mSeekTime` if it still equals `seekTime`: another `SeekTo` call may have arrived since.
-    mSeekTime.compare_exchange_strong(seekTime, NoSeek, std::memory_order_release);
 
     // Reload the ring buffers
     ProcessOnceAndWait();

@@ -29,21 +29,21 @@ StyledDialogView {
         }
     }
 
-    PlayRegionController {
-        id: playRegionController
+    LoopRegionController {
+        id: loopRegionController
     }
 
     Component.onCompleted: {
         selectionModel.init()
-        playRegionController.beginPreview()
+        loopRegionController.beginPreview()
     }
 
     onStartChanged: {
-        playRegionController.setPreviewStartTime(start)
+        loopRegionController.setPreviewStartTime(start)
     }
 
     onEndChanged: {
-        playRegionController.setPreviewEndTime(end)
+        loopRegionController.setPreviewEndTime(end)
     }
 
     NavigationPanel {
@@ -178,7 +178,7 @@ StyledDialogView {
                 buttonId: ButtonBoxModel.Cancel
                 minWidth: 80
                 onClicked: {
-                    playRegionController.endPreview()
+                    loopRegionController.endPreview()
                     root.reject()
                 }
             }
@@ -198,7 +198,7 @@ StyledDialogView {
                             end: root.end
                         }
                     }
-                    playRegionController.endPreview()
+                    loopRegionController.endPreview()
                     root.hide()
                 }
             }

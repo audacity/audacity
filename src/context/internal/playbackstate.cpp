@@ -51,8 +51,3 @@ bool PlaybackState::isBusy() const
 {
     return m_player ? m_player->isBusy() : false;
 }
-
-bool PlaybackState::reachedEnd() const
-{
-    return m_player ? m_player->reachedEnd().val : true;
-}

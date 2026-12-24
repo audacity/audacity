@@ -16,6 +16,7 @@
 #include "au3wrap/au3types.h"
 #include "audioconfigurationtypes.h"
 #include "audiotypes.h"
+#include "iplaybackmapper.h"
 
 struct TransportSequences;
 struct AudioIOStartTransportOptions;
@@ -47,12 +48,8 @@ public:
     virtual bool isStreamActive(AudacityProject& project) const = 0;
     //! Playback time of the active stream.
     virtual double transportTime() const = 0;
-    //! Whether a seek() is requested that the stream has not applied yet (transportTime() still runs on from before it)
-    virtual bool isSeekPending() const = 0;
-    virtual bool transportUsesDefaultPolicy() const = 0;
 
     struct StartTransportOptions {
-        bool isDefaultPolicy = true;
         double sampleRate = 0.0;
         double leadInTime = 0.0;
         std::vector<std::vector<float> >* crossfadeData = nullptr;
@@ -60,6 +57,8 @@ public:
         std::optional<double> streamStartTime;
         bool soundActivatedRecording = false;
         double soundActivationLevelDb = DEFAULT_SOUND_ACTIVATION_LEVEL_DB;
+        //! Required: what the stream plays; the stream's start position is what it maps the first frame to
+        std::shared_ptr<IPlaybackMapper> playbackMapper;
     };
 
     //! Returns a positive stream token on success, 0 otherwise.
@@ -68,7 +67,6 @@ public:
                                AudacityProject& project, const StartTransportOptions& options) = 0;
     virtual void stopTransport() = 0;
     virtual void pauseTransport(bool pause) = 0;
-    virtual void seek(double time) = 0;
 
     // Realtime effect stack of the live stream
     virtual std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
