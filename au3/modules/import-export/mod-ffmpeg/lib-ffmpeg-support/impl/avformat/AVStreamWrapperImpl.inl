@@ -184,6 +184,18 @@ public:
       return {};
    }
 
+   bool IsVideo() const noexcept override
+   {
+      if (mAVStream != nullptr)
+#if LIBAVFORMAT_VERSION_MAJOR <= 58
+         return mAVStream->codec->codec_type == AVMEDIA_TYPE_VIDEO;
+#else
+         return mAVStream->codecpar->codec_type == AVMEDIA_TYPE_VIDEO;
+#endif
+
+      return {};
+   }
+
    AVCodecIDFwd GetAVCodecID() const noexcept override
    {
       if (mAVStream != nullptr)
@@ -230,13 +242,40 @@ public:
 #endif
    }
 
-   int SetParametersFromContext(AVCodecContextWrapper& context) noexcept
+   int SetParametersFromContext(AVCodecContextWrapper& context) noexcept override
    {
 #if LIBAVFORMAT_VERSION_MAJOR <= 58
       return 0;
 #else
       return mFFmpeg.avcodec_parameters_from_context(
          mAVStream->codecpar, context.GetWrappedValue());
+#endif
+   }
+
+   int CopyParametersFrom(const AVStreamWrapper& source) noexcept override
+   {
+      const AVStream* srcStream = source.GetWrappedValue();
+      if (mAVStream == nullptr || srcStream == nullptr)
+         return AUDACITY_AVERROR(EINVAL);
+
+#if LIBAVFORMAT_VERSION_MAJOR <= 58
+      if (mFFmpeg.avcodec_copy_context == nullptr)
+         return AUDACITY_AVERROR(ENOSYS);
+
+      const int ret = mFFmpeg.avcodec_copy_context(mAVStream->codec, srcStream->codec);
+      if (ret >= 0)
+         mAVStream->codec->codec_tag = 0;
+
+      return ret;
+#else
+      if (mFFmpeg.avcodec_parameters_copy == nullptr)
+         return AUDACITY_AVERROR(ENOSYS);
+
+      const int ret = mFFmpeg.avcodec_parameters_copy(mAVStream->codecpar, srcStream->codecpar);
+      if (ret >= 0)
+         mAVStream->codecpar->codec_tag = 0;
+
+      return ret;
 #endif
    }
 

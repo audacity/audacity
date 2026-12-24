@@ -112,6 +112,9 @@
  */
 
 #define AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
+#define AUDACITY_AV_DISPOSITION_ATTACHED_PIC (1 << 10)
+#define AUDACITY_AVSEEK_FLAG_BACKWARD 1
+#define AUDACITY_AV_PKT_FLAG_KEY 0x0001
 
 typedef struct AVDictionary AVDictionary;
 typedef struct AVFifoBuffer AVFifoBuffer;

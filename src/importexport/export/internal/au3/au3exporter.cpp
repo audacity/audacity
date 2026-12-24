@@ -4,6 +4,8 @@
 
 #include "au3exporter.h"
 #include "au3exportparameters.h"
+#include "au3noreencodeexporter.h"
+#include "../noreencodeplan.h"
 
 #include <algorithm>
 #include <optional>
@@ -961,4 +963,77 @@ OptionsEditorUPtr Au3Exporter::optionsEditor() const
     }
 
     return nullptr;
+}
+
+muse::RetVal<NoReencodePreparation> Au3Exporter::prepareExportWithoutReencoding(
+    const muse::io::path_t& sourcePathOverride,
+    const std::vector<muse::io::path_t>& recentFiles,
+    au::project::IAudacityProjectPtr project) const
+{
+    auto exportProject = project ? project : globalContext()->currentProject();
+    IF_ASSERT_FAILED(exportProject) {
+        return muse::make_ret(muse::Ret::Code::InternalError, "No active project.");
+    }
+
+    Au3Project* au3Project = reinterpret_cast<Au3Project*>(exportProject->au3ProjectPtr());
+    IF_ASSERT_FAILED(au3Project) {
+        return muse::make_ret(muse::Ret::Code::InternalError, "Invalid project state.");
+    }
+
+    const NoReencodeProjectSnapshot snapshot = captureNoReencodeSnapshot(
+        *au3Project, exportProject->path(), exportProject->importedFilePath(), recentFiles);
+
+    NoReencodePreparation prep;
+    if (!sourcePathOverride.empty()) {
+        prep.sourcePath = sourcePathOverride;
+    } else {
+        prep.sourcePath = discoverOriginalMediaPath(snapshot, [](const muse::io::path_t& path) -> std::optional<double> {
+            const muse::RetVal<NoReencodeMediaInfo> probed = probeNoReencodeMedia(path);
+            if (!probed.ret || probed.val.durationSec <= 0.0) {
+                return std::nullopt;
+            }
+            return probed.val.durationSec;
+        });
+    }
+
+    if (prep.sourcePath.empty()) {
+        return muse::RetVal<NoReencodePreparation>::make_ok(prep);
+    }
+
+    const muse::RetVal<NoReencodeMediaInfo> probed = probeNoReencodeMedia(prep.sourcePath);
+    if (!probed.ret) {
+        return probed.ret;
+    }
+    prep.mediaInfo = probed.val;
+
+    NoReencodePlanOptions planOptions;
+    planOptions.mode = NoReencodeMode::Auto;
+    planOptions.preserveGaps = !prep.mediaInfo.hasRealVideo;
+
+    const std::optional<double> duration = prep.mediaInfo.durationSec > 0.0
+                                           ? std::optional<double>(prep.mediaInfo.durationSec)
+                                           : std::nullopt;
+    prep.plan = buildNoReencodePlan(snapshot, duration, planOptions);
+
+    return muse::RetVal<NoReencodePreparation>::make_ok(prep);
+}
+
+muse::Ret Au3Exporter::exportWithoutReencoding(
+    const muse::io::path_t& sourcePath,
+    const std::vector<NoReencodeSegment>& segments,
+    const muse::io::path_t& outputPath,
+    au::project::IAudacityProjectPtr project)
+{
+    auto exportProject = project ? project : globalContext()->currentProject();
+    IF_ASSERT_FAILED(exportProject) {
+        return muse::make_ret(muse::Ret::Code::InternalError, "No active project.");
+    }
+
+    Au3Project* au3Project = reinterpret_cast<Au3Project*>(exportProject->au3ProjectPtr());
+    IF_ASSERT_FAILED(au3Project) {
+        return muse::make_ret(muse::Ret::Code::InternalError, "Invalid project state.");
+    }
+
+    const Tags& tags = Tags::Get(*au3Project);
+    return exportStreamCopy(sourcePath, segments, outputPath, &tags, true /*replaceMetadata*/);
 }

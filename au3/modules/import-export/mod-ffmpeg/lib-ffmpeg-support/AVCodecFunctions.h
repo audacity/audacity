@@ -38,9 +38,12 @@ struct FFMPEG_SUPPORT_API AVCodecFunctions
     // The following functions are not present in all library versions:
     AVPacket*(*av_packet_alloc)() = nullptr;
     void (*av_packet_free)(AVPacket** pkt) = nullptr;
+    int (*av_new_packet)(AVPacket* pkt, int size) = nullptr;
     void (*avcodec_free_context)(AVCodecContext** avctx) = nullptr;
     int (*avcodec_parameters_to_context)(AVCodecContext* codec, const AVCodecParameters* par) = nullptr;
     int (*avcodec_parameters_from_context)(AVCodecParameters* par, const AVCodecContext* codec)= nullptr;
+    int (*avcodec_parameters_copy)(AVCodecParameters* dst, const AVCodecParameters* src) = nullptr;
+    int (*avcodec_copy_context)(AVCodecContext* dest, const AVCodecContext* src) = nullptr;
     int (*avcodec_decode_audio4)(AVCodecContext* avctx, AVFrame* frame, int* got_output, const AVPacket* avpkt) = nullptr;
     int (*avcodec_encode_audio2)(AVCodecContext* avctx, AVPacket* pkt, const AVFrame* frame, int* got_output) = nullptr;
     void (*avcodec_register_all)(void) = nullptr;

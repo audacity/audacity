@@ -78,6 +78,7 @@ public:
 
     muse::io::path_t path() const override { return m_path; }
     muse::async::Notification pathChanged() const override { return m_pathChanged; }
+    muse::io::path_t importedFilePath() const override { return m_importedFilePath; }
 
     bool isNewlyCreated() const override;
     bool isImported() const override;
@@ -111,7 +112,7 @@ private:
     void setPath(const muse::io::path_t& path);
 
     muse::Ret doLoad(const muse::io::path_t& path, bool forceMode, const std::string& format);
-    muse::Ret doImport(const muse::io::path_t& path, bool forceMode) const;
+    muse::Ret doImport(const muse::io::path_t& path, bool forceMode);
     muse::Ret doImportIntoTrack(const muse::io::path_t& path, trackedit::TrackId dstTrackId, muse::secs_t startTime);
 
     muse::Ret saveProject(const muse::io::path_t& path, bool generateBackup = true, bool createThumbnail = true);
@@ -125,6 +126,7 @@ private:
     muse::async::Notification m_aboutCloseEnd;
 
     muse::io::path_t m_path;
+    muse::io::path_t m_importedFilePath;
     muse::async::Notification m_pathChanged;
     muse::async::Notification m_isCloudProjectChanged;
     muse::async::Notification m_displayNameChanged;

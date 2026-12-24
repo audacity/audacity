@@ -36,9 +36,12 @@ public:
     virtual AudacityAVBufferRef* GetBuf() const noexcept = 0;
 
     virtual int64_t GetPresentationTimestamp() const noexcept = 0;
+    virtual void SetPresentationTimestamp(int64_t pts) noexcept = 0;
     virtual int64_t GetDecompressionTimestamp() const noexcept = 0;
+    virtual void SetDecompressionTimestamp(int64_t dts) noexcept = 0;
 
     virtual int GetDuration() const noexcept = 0;
+    virtual void SetDuration(int64_t duration) noexcept = 0;
 
     virtual void RescalePresentationTimestamp(AudacityAVRational bq, AudacityAVRational cq) noexcept = 0;
     virtual void RescaleDecompressionTimestamp(AudacityAVRational bq, AudacityAVRational cq) noexcept = 0;
@@ -47,6 +50,7 @@ public:
     virtual uint8_t* GetData() const noexcept = 0;
     virtual int GetSize() const noexcept = 0;
 
+    virtual bool AllocateData(const uint8_t* data, int size) noexcept = 0;
     virtual bool OffsetPacket(size_t offset) noexcept = 0;
     virtual void ResetData() noexcept = 0;
     virtual void ResetTimestamps() noexcept = 0;
@@ -55,7 +59,9 @@ public:
     virtual void SetStreamIndex(int index) noexcept = 0;
 
     virtual int GetFlags() const noexcept = 0;
+    virtual void SetFlags(int flags) noexcept = 0;
     virtual int64_t GetPos() const noexcept = 0;
+    virtual void SetPos(int64_t pos) noexcept = 0;
     virtual int64_t GetConvergenceDuration() const noexcept = 0;
 
     //! @post return value is not null

@@ -33,9 +33,12 @@ bool LoadAVCodecFunctions(
 
     GET_SYMBOL(av_packet_alloc);
     GET_SYMBOL(av_packet_free);
+    GET_SYMBOL(av_new_packet);
     GET_SYMBOL(avcodec_free_context);
     GET_SYMBOL(avcodec_parameters_to_context);
     GET_SYMBOL(avcodec_parameters_from_context);
+    GET_SYMBOL(avcodec_parameters_copy);
+    GET_SYMBOL(avcodec_copy_context);
     // Missing in FFmpeg 59
     GET_SYMBOL(avcodec_decode_audio4);
     GET_SYMBOL(avcodec_encode_audio2);
