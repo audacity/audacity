@@ -8,6 +8,7 @@
 # Also sets:
 # - APP_BUILD_MODE: the value of AU4_BUILD_MODE for this build mode
 # - APP_SUFFIX:     distinguishes the build modes in the names of installed files
+# - DEBUG_INFO_ARGS: CMake arguments for release builds, to omit unneeded debug information
 
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(BUILD_NUMBER "" CACHE STRING "Build number")
@@ -43,4 +44,14 @@ elseif(BUILD_MODE STREQUAL "stable")
     set(APP_SUFFIX "")
 else()
     message(FATAL_ERROR "BUILD_MODE not set or not valid: '${BUILD_MODE}'")
+endif()
+
+set(DEBUG_INFO_ARGS)
+if ("$ENV{DO_UPLOAD_SYMBOLS}" STREQUAL "false")
+    # Omit debug information to reduce the size of the compiler cache.
+    set(DEBUG_INFO_ARGS
+        -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=
+        "-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG"
+        "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG"
+    )
 endif()

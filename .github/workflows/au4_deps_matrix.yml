@@ -49,7 +49,7 @@ jobs:
         with:
           submodules: recursive
 
-      # ci_build.bat runs native vcvars itself; on the arm runner ilammy would
+      # cmake_wrapper.bat runs native vcvars itself; on the arm runner ilammy would
       # layer an x64 environment underneath it for nothing.
       - name: Setup MSVC
         if: matrix.os == 'windows' && matrix.runner != 'windows-11-arm'
