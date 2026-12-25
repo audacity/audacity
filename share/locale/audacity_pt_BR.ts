@@ -30,7 +30,7 @@
     <message>
         <location filename="../../muse/framework/accessibility/internal/accessibleiteminterface.cpp" line="338"/>
         <source>%1 panel</source>
-        <translation>%1 painel</translation>
+        <translation>Painel %1</translation>
     </message>
 </context>
 <context>
@@ -750,7 +750,7 @@ Após a recuperação, salve os projetos para garantir que as alterações sejam
     <message>
         <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
         <source>Dock</source>
-        <translation>Fixar</translation>
+        <translation>Encaixar</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
@@ -1740,7 +1740,7 @@ Após a recuperação, salve os projetos para garantir que as alterações sejam
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <translation>Opções de velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
@@ -1751,17 +1751,17 @@ Após a recuperação, salve os projetos para garantir que as alterações sejam
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Aumentar velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <translation>Diminuir velocidade de reprodução</translation>
     </message>
 </context>
 <context>
@@ -2107,7 +2107,7 @@ Após a recuperação, salve os projetos para garantir que as alterações sejam
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp" line="61"/>
         <source>Unable to store preset in config file</source>
-        <translation>Não foi possível salvar o arquivo de predefinições</translation>
+        <translation>Não foi possível salvar a predefinição no arquivo de configuração</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp" line="118"/>
@@ -2210,7 +2210,7 @@ Após a recuperação, salve os projetos para garantir que as alterações sejam
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp" line="484"/>
         <source>Failed to set preset name</source>
-        <translation>Não foi possível dar nome ao arquivo de predefinições</translation>
+        <translation>Falha ao definir o nome da predefinição</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp" line="489"/>
@@ -2337,7 +2337,7 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="29"/>
         <source>Hard Clipping</source>
-        <translation>Clipping pesado</translation>
+        <translation>Clipping abrupto</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="29"/>
@@ -2357,17 +2357,17 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="31"/>
         <source>Hard Overdrive</source>
-        <translation>Overdrive pesado</translation>
+        <translation>Overdrive forte</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="31"/>
         <source>Cubic Curve (odd harmonics)</source>
-        <translation>Curva cúbica (função ímpar)</translation>
+        <translation>Curva cúbica (harmônicos ímpares)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="32"/>
         <source>Even Harmonics</source>
-        <translation>Paridade de função par</translation>
+        <translation>Harmônicos pares</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="32"/>
@@ -2387,17 +2387,17 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="34"/>
         <source>Hard Limiter 1413</source>
-        <translation>Limitador 1413 pesado</translation>
+        <translation>Limitador rígido 1413</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="60"/>
         <source>Hard clip -12dB, 80% make-up gain</source>
-        <translation>Corte direto -12dB, 80% de ganho</translation>
+        <translation>Clipping abrupto -12dB, 80% de ganho de compensação</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="62"/>
         <source>Soft clip -12dB, 80% make-up gain</source>
-        <translation>Corte suave -12dB, 80% ganho fabricado</translation>
+        <translation>Clipping suave -12dB, 80% de ganho de compensação</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="63"/>
@@ -2418,7 +2418,7 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="66"/>
         <source>Light Crunch Overdrive</source>
-        <translation>Overdrive com Crunch leve</translation>
+        <translation>Overdrive com crunch leve</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="67"/>
@@ -2433,7 +2433,7 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="69"/>
         <source>Valve Overdrive</source>
-        <translation>Overdrive de válvulas</translation>
+        <translation>Overdrive valvulado</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="70"/>
@@ -2448,27 +2448,27 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="72"/>
         <source>Leveller, Light, -70dB noise floor</source>
-        <translation>Nivelador, Leve, -70dB base de ruído</translation>
+        <translation>Nivelador, Leve, piso de ruído de -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="73"/>
         <source>Leveller, Moderate, -70dB noise floor</source>
-        <translation>Nivelador, Moderado, -70dB base de ruído</translation>
+        <translation>Nivelador, Moderado, piso de ruído de -70dB </translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="74"/>
         <source>Leveller, Heavy, -70dB noise floor</source>
-        <translation>Nivelador, Pesado, -70dB base de ruído</translation>
+        <translation>Nivelador, Pesado, piso de ruído de -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="75"/>
         <source>Leveller, Heavier, -70dB noise floor</source>
-        <translation>Nivelador, Mais Pesado, -70dB base de ruído</translation>
+        <translation>Nivelador, Mais Pesado, piso de ruído de -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="76"/>
         <source>Leveller, Heaviest, -70dB noise floor</source>
-        <translation>Nivelador, Extremamente Pesado, -70dB base de ruído</translation>
+        <translation>Nivelador, Extremamente Pesado, piso de ruído de -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="77"/>
@@ -2478,12 +2478,12 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="78"/>
         <source>Full-wave Rectifier</source>
-        <translation>Retificador de onda inteira</translation>
+        <translation>Retificador de onda completa</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="79"/>
         <source>Full-wave Rectifier (DC blocked)</source>
-        <translation>Retificador de onda inteira (DC Bloqueado)</translation>
+        <translation>Retificador de onda inteira (com bloqueio de DC)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="80"/>
@@ -2498,7 +2498,7 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="111"/>
         <source>Waveshaping distortion effect</source>
-        <translation>Efeito de distorção em formato de onda</translation>
+        <translation>Efeito de distorção por modelagem da forma de onda</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EchoBase.cpp" line="21"/>
@@ -2508,7 +2508,7 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EchoBase.cpp" line="41"/>
         <source>Repeats the selected audio again and again</source>
-        <translation>Repetir áudio selecionado novamente e novamente</translation>
+        <translation>Repete o áudio selecionado várias vezes</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EchoBase.cpp" line="81"/>
@@ -2539,17 +2539,17 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="187"/>
         <source>Bass Boost</source>
-        <translation>Bass Boost</translation>
+        <translation>Reforço de graves</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="189"/>
         <source>Bass Cut</source>
-        <translation>Corte de Graves</translation>
+        <translation>Corte de graves</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="191"/>
         <source>Low rolloff for speech</source>
-        <translation>Baixo rolloff para fala</translation>
+        <translation>Atenuação de graves para fala</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="194"/>
@@ -2564,12 +2564,12 @@ Por favor, selecione uma seção da faixa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="199"/>
         <source>Treble Boost</source>
-        <translation>Impulso de agudos</translation>
+        <translation>Reforço de agudos</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="201"/>
         <source>Treble Cut</source>
-        <translation>Impulso de Corte</translation>
+        <translation>Corte de agudos</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="276"/>
@@ -2638,7 +2638,7 @@ A mensagem de erro diz:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="29"/>
         <source>Find Clipping</source>
-        <translation>Encontrar Clipping</translation>
+        <translation>Detectar clipping</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="49"/>
@@ -2664,7 +2664,7 @@ A mensagem de erro diz:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/LegacyCompressorBase.cpp" line="42"/>
         <source>Legacy Compressor</source>
-        <translation>Compressor Legado</translation>
+        <translation>Compressor legado</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/LegacyCompressorBase.cpp" line="67"/>
@@ -2787,12 +2787,12 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="33"/>
         <source>Sine</source>
-        <translation>Seno</translation>
+        <translation>Onda senoidal</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="34"/>
         <source>Square</source>
-        <translation>Quadrado</translation>
+        <translation>Onda quadrada</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="35"/>
@@ -2802,13 +2802,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="36"/>
         <source>Square, no alias</source>
-        <translation>Quadrado, sem graduação</translation>
+        <translation>Onda quadrada sem aliasing</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="37"/>
         <source>Triangle</source>
         <comment>waveform</comment>
-        <translation>Triângulo</translation>
+        <translation>Onda triangular</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/TruncSilenceBase.cpp" line="61"/>
@@ -2869,17 +2869,17 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="43"/>
         <source>Cut and leave gap</source>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="45"/>
         <source>Cut and close gap on this track</source>
-        <translation>Colar e fechar o espaço nesta faixa</translation>
+        <translation>Recortar e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="47"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>Colar e fechar o espaço em todas as faixas</translation>
+        <translation>Recortar e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="52"/>
@@ -2889,12 +2889,12 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="54"/>
         <source>Delete and close gap on this track</source>
-        <translation>Excluir e deixar espaço nesta faixa</translation>
+        <translation>Excluir e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="56"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Excluir e deixar espaço em todas as faixas</translation>
+        <translation>Excluir e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="60"/>
@@ -2909,7 +2909,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="68"/>
         <source>Cut and…</source>
-        <translation>Cortar e…</translation>
+        <translation>Recortar e…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="69"/>
@@ -3300,13 +3300,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="53"/>
         <source>Minimize window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimizar janela</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="63"/>
         <source>Zoom window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zoom da janela</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="73"/>
@@ -3433,7 +3433,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="820"/>
         <source>De&amp;lete</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Exc&amp;uir</translation>
+        <translation>Exc&amp;luir</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="173"/>
@@ -3489,7 +3489,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="146"/>
         <source>Open</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Aberto</translation>
+        <translation>Abrir</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="59"/>
@@ -3597,7 +3597,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="31"/>
         <source>Beats &amp;&amp; measures</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Batidas e medidas</translation>
+        <translation>Batidas e compassos</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="41"/>
@@ -3615,7 +3615,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="61"/>
         <source>Show clipping in waveform</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Mostrar clipping em forma de onda</translation>
+        <translation>Mostrar clipping na forma de onda</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="71"/>
@@ -3657,7 +3657,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Editar fades</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3717,7 +3717,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="240"/>
         <source>Increase all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Ajustar altura de todas as faixas</translation>
+        <translation>Aumentar altura de todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="250"/>
@@ -3867,7 +3867,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="501"/>
         <source>Contract selection from right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Estender seleção à direita</translation>
+        <translation>Reduzir seleção à direita</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="511"/>
@@ -3885,13 +3885,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="531"/>
         <source>Move playhead to track start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mover indicador para o início da faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="541"/>
         <source>Move playhead to track end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mover indicador para o fim da faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="551"/>
@@ -3903,7 +3903,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="601"/>
         <source>Snapping</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Encaixando</translation>
+        <translation>Encaixe</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="561"/>
@@ -3995,7 +3995,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="102"/>
         <source>Rewind to end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Voltar ao fim</translation>
+        <translation>Ir para o fim</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="112"/>
@@ -4013,7 +4013,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="141"/>
         <source>Change audio host</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Alterar o dispositivo de áudio</translation>
+        <translation>Alterar host de áudio</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="153"/>
@@ -4079,7 +4079,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="261"/>
         <source>Set loop region in out</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Definir a região de loop na saída</translation>
+        <translation>Definir início e fim do loop</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="271"/>
@@ -4157,19 +4157,19 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="396"/>
         <source>Increase playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Aumentar velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="406"/>
         <source>Decrease playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Diminuir velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="416"/>
         <source>Toggle normal playback speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alternar velocidade normal de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="426"/>
@@ -4247,7 +4247,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="23"/>
         <source>Spectrogram settings…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Configurar espectograma…</translation>
+        <translation>Configurar espectrograma…</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="41"/>
@@ -4349,7 +4349,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="228"/>
         <source>New label track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Novo rótulo de faixa</translation>
+        <translation>Nova faixa de rótulos</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="238"/>
@@ -4674,7 +4674,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="870"/>
         <source>Split clips at silences</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Dividir clipe nos silêncios</translation>
+        <translation>Dividir clipes nos silêncios</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="890"/>
@@ -4686,25 +4686,25 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="902"/>
         <source>Cut and leave gap</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="912"/>
         <source>Cut and close gap (per clip)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Cortar e deixar espaço (por clipe)</translation>
+        <translation>Recortar e fechar espaço (por clipe)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="922"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Cortar e deixar espaço (por faixa)</translation>
+        <translation>Recortar e fechar espaço (por faixa)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="932"/>
         <source>Cut and close gap (all tracks)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Cortar e deixar espaço (todas as faixas)</translation>
+        <translation>Recortar e fechar espaço (todas as faixas)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="942"/>
@@ -4866,37 +4866,37 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/importexport/export/exportcommands.h" line="424"/>
         <source>Export as WAV with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar como WAV com configurações</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="468"/>
         <source>Export as MP3 with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar como MP3 com configurações</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="513"/>
         <source>Export as FLAC with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar como FLAC com configurações</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="563"/>
         <source>Export as OGG with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar como OGG com configurações</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="76"/>
         <source>Play from start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Reproduzir do início</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="84"/>
         <source>Set volume</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Definir volume</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="103"/>
@@ -4908,7 +4908,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/playbackcommands.h" line="122"/>
         <source>Pan left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Balancear à esqueda</translation>
+        <translation>Balancear à esquerda</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="132"/>
@@ -4926,7 +4926,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="218"/>
         <source>Select time</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar tempo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="246"/>
@@ -4944,25 +4944,25 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="321"/>
         <source>Select next clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar próximo clipe</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="330"/>
         <source>Select previous clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar clipe anterior</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="339"/>
         <source>Select next label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar próximo rótulo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="348"/>
         <source>Select previous label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar rótulo anterior</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="357"/>
@@ -4974,31 +4974,31 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="375"/>
         <source>Rename labels</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Renomear rótulos</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="393"/>
         <source>Add label with text</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Adicionar rótulo com texto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="27"/>
         <source>&amp;Project recovery…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Recuperação do &amp;projeto…</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="53"/>
         <source>Open file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Abrir arquivo</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="71"/>
         <source>Import file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importar arquivo</translation>
     </message>
 </context>
 <context>
@@ -5025,13 +5025,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="55"/>
         <source>Minimize the window</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimizar a janela</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="65"/>
         <source>Make the window fill the screen, or restore its size</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fazer com que a janela ocupe toda a tela ou restaurar seu tamanho</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="75"/>
@@ -5061,7 +5061,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="115"/>
         <source>Open preferences</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Abrir preferências</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="125"/>
@@ -5091,7 +5091,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="165"/>
         <source>Open spectrogram preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Abrir as preferências do espectograma</translation>
+        <translation>Abrir as preferências do espectrograma</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="185"/>
@@ -5169,43 +5169,43 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="443"/>
         <source>Select left of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar à esquerda da posição de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="453"/>
         <source>Select right of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar à direita da posição de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="534"/>
         <source>Move cursor to nearest zero crossings</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ir aos cruzamentos por zero mais próximos</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="544"/>
         <source>Set clip color same as track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Definir cor do clipe igual à da faixa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="628"/>
         <source>Show track as waveform</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mostrar faixa como forma de onda</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="640"/>
         <source>Show track as spectrogram</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mostrar faixa como espectrograma</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="652"/>
         <source>Show track as multi-view</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mostrar faixa como vista múltipla</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="764"/>
@@ -5217,7 +5217,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="778"/>
         <source>Duplicate selected range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Duplicar o intervalo selecionado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="822"/>
@@ -5295,13 +5295,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="33"/>
         <source>Open project or file</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Abrir projeto ou arquivo</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="71"/>
         <source>Import files</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importar arquivos</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="108"/>
@@ -5313,7 +5313,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="118"/>
         <source>Save project to cloud</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Salvar projeto na nuvem</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="128"/>
@@ -5391,7 +5391,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="33"/>
         <source>Show time in beats and measures</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mostrar tempo em batidas e compassos</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="43"/>
@@ -5409,7 +5409,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="63"/>
         <source>Show clipping in waveform</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Mostrar clipping em forma de onda</translation>
+        <translation>Mostrar clipping na forma de onda</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="73"/>
@@ -5451,7 +5451,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="138"/>
         <source>Edit the fades of the selected clips</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Editar os fades dos clipes selecionados</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="148"/>
@@ -5511,7 +5511,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="242"/>
         <source>Increase all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>Ajustar altura de todas as faixas</translation>
+        <translation>Aumentar altura de todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="252"/>
@@ -5661,7 +5661,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="503"/>
         <source>Contract selection from right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Estender seleção à direita</translation>
+        <translation>Reduzir seleção à direita</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="513"/>
@@ -5679,13 +5679,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="533"/>
         <source>Move playhead to track start</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mover indicador para o início da faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="543"/>
         <source>Move playhead to track end</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mover indicador para o fim da faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="553"/>
@@ -5697,7 +5697,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="603"/>
         <source>Snapping</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Encaixando</translation>
+        <translation>Encaixe</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="563"/>
@@ -5781,19 +5781,19 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="104"/>
         <source>Rewind to end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Voltar ao fim</translation>
+        <translation>Ir para o fim</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="73"/>
         <source>Pause playback</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pausar reprodução</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="114"/>
         <source>Seek to a given time</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ir para um tempo específico</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="130"/>
@@ -5805,7 +5805,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="143"/>
         <source>Change audio host</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Alterar o dispositivo de áudio</translation>
+        <translation>Alterar host de áudio</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="155"/>
@@ -5871,7 +5871,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="263"/>
         <source>Set loop region in out</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Definir a região de loop na saída</translation>
+        <translation>Definir início e fim do loop</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="273"/>
@@ -5949,19 +5949,19 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="398"/>
         <source>Play at the next faster speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Reproduzir na próxima velocidade mais rápida</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="408"/>
         <source>Play at the next slower speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Reproduzir na próxima velocidade mais lenta</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="418"/>
         <source>Switch between the normal speed and the last speed that was set</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Alternar entre a velocidade normal e a última velocidade definida</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="428"/>
@@ -5973,7 +5973,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="438"/>
         <source>Set playback speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Definir velocidade de reprodução</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="448"/>
@@ -5991,13 +5991,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="44"/>
         <source>Record on a new track, or on the current track when “Record on a new track” is turned on in Preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gravar em uma nova faixa ou na faixa atual quando a opção “Gravar em uma nova faixa” estiver ativada nas Preferências</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="55"/>
         <source>Pause recording</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pausar gravação</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="65"/>
@@ -6147,7 +6147,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="230"/>
         <source>New label track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Novo rótulo de faixa</translation>
+        <translation>Nova faixa de rótulos</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="240"/>
@@ -6165,7 +6165,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="260"/>
         <source>Move track down</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Mover faixa para cima</translation>
+        <translation>Mover faixa para baixo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="270"/>
@@ -6219,7 +6219,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="852"/>
         <source>Split selection into new track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Dividir seleção em uma nova faixa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="373"/>
@@ -6411,7 +6411,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="872"/>
         <source>Split clips at silences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Dividir clipe nos silêncios</translation>
+        <translation>Dividir clipes nos silêncios</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="882"/>
@@ -6429,25 +6429,25 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="904"/>
         <source>Cut and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="914"/>
         <source>Cut and close gap (per clip)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cortar e deixar espaço (por clipe)</translation>
+        <translation>Recortar e fechar espaço (por clipe)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="924"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cortar e deixar espaço (por faixa)</translation>
+        <translation>Recortar e fechar espaço (por faixa)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="934"/>
         <source>Cut and close gap (all tracks)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cortar e deixar espaço (todas as faixas)</translation>
+        <translation>Recortar e fechar espaço (todas as faixas)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="944"/>
@@ -6615,31 +6615,31 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/importexport/export/exportcommands.h" line="426"/>
         <source>Export the project audio as a WAV file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar o áudio do projeto como um arquivo WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="470"/>
         <source>Export the project audio as an MP3 file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar o áudio do projeto como um arquivo MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="515"/>
         <source>Export the project audio as a FLAC file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar o áudio do projeto como um arquivo FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="565"/>
         <source>Export the project audio as an Ogg Vorbis file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportar o áudio do projeto como um arquivo Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="78"/>
         <source>Play the project from the start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Reproduzir o projeto do início</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="86"/>
@@ -6675,7 +6675,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="220"/>
         <source>Select a time range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecione um intervalo de tempo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="248"/>
@@ -6693,25 +6693,25 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="323"/>
         <source>Select next clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar próximo clipe</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="332"/>
         <source>Select previous clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar clipe anterior</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="341"/>
         <source>Select next label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar próximo rótulo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="350"/>
         <source>Select previous label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Selecionar rótulo anterior</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="359"/>
@@ -6723,31 +6723,31 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="377"/>
         <source>Rename selected labels</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Renomear rótulos selecionados</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="395"/>
         <source>Add label with text</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Adicionar rótulo com texto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="29"/>
         <source>Recover a corrupted project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Recuperar um projeto corrompido</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="55"/>
         <source>Open a project or media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Abrir um projeto ou arquivo de mídia</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="73"/>
         <source>Import a media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importar um arquivo de mídia</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="25"/>
@@ -6838,7 +6838,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="299"/>
         <source>Relative to</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Em relação a</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="258"/>
@@ -6852,14 +6852,14 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="308"/>
         <source>Track count</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Contagem de faixas</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="268"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="313"/>
         <source>Mode</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Modo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="367"/>
@@ -6872,7 +6872,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/trackeditcommands.h" line="403"/>
         <source>Text</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Texto</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="497"/>
@@ -6891,7 +6891,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="607"/>
         <source>Sample rate in Hz</source>
         <extracomment>Command parameter label: shown in the command parameters dialog and in the macro step summary</extracomment>
-        <translation type="unfinished"/>
+        <translation>Taxa de amostragem em Hz</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="118"/>
@@ -6903,7 +6903,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/playback/playbackcommands.h" line="94"/>
         <source>Volume (dB)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Volume (dB)</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="113"/>
@@ -6915,13 +6915,13 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/project/projectcommands.h" line="63"/>
         <source>File to open</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Arquivo a ser aberto</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="81"/>
         <source>Media file to import</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Arquivo de mídia a ser importado</translation>
     </message>
 </context>
 <context>
@@ -7035,32 +7035,32 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="37"/>
         <source>Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Definir visibilidade do painel</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="38"/>
         <source>Dock: Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Painel: definir visibilidade</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="48"/>
         <source>Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Mostrar/ocultar painel</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="49"/>
         <source>Dock: Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Painel: mostrar/ocultar</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="56"/>
         <source>Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Alternar modo flutuante do painel</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="57"/>
         <source>Dock: Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Painel: alternar modo flutuante</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="64"/>
@@ -7380,7 +7380,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="20"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Compressor effect knob that sets the gain added after the compression, to make up for the lost volume, in decibels</extracomment>
-        <translation>Ganho fabricado</translation>
+        <translation>Ganho de compensação</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="24"/>
@@ -8099,22 +8099,22 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="64"/>
         <source>Fade In</source>
-        <translation>Suavização de Entrada (Fade in)</translation>
+        <translation>Fade-in</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="78"/>
         <source>Applies a linear fade-in to the selected audio</source>
-        <translation>Aplica uma suavização linear de entrada (fade-in) para o áudio selecionado</translation>
+        <translation>Aplica um fade-in linear ao áudio selecionado</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="81"/>
         <source>Fade Out</source>
-        <translation>Suavização de Saída (Fade out)</translation>
+        <translation>Fade-out</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="95"/>
         <source>Applies a linear fade-out to the selected audio</source>
-        <translation>Aplica uma suavização linear de saída (fade-out) para o áudio selecionado</translation>
+        <translation>Aplica um fade-out linear ao áudio selecionado</translation>
     </message>
 </context>
 <context>
@@ -8138,7 +8138,7 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/effects/builtin_collection/invert/inverteffect.cpp" line="15"/>
         <source>Invert</source>
-        <translation>Inverter</translation>
+        <translation>Inverter polaridade</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/invert/inverteffect.cpp" line="26"/>
@@ -8151,18 +8151,18 @@ Tente redefinir todos os clipes esticados ou mixar e renderizar as faixas antes 
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="30"/>
         <source>Loudness Normalization</source>
-        <translation>Normalizar altura</translation>
+        <translation>Normalização de sonoridade</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="59"/>
         <source>Sets the loudness of one or more tracks</source>
-        <translation>Define a altura de uma ou mais faixas</translation>
+        <translation>Ajusta a sonoridade de uma ou mais faixas</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="88"/>
         <source>Normalizing Loudness…
 </source>
-        <translation>Normalizando altura…
+        <translation>Normalizando a sonoridade…
 </translation>
     </message>
     <message>
@@ -8512,7 +8512,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="8"/>
         <source>Shelf filter</source>
-        <translation>Filtro Shelf</translation>
+        <translation>Filtro shelf</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="9"/>
@@ -8547,12 +8547,12 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="15"/>
         <source>Amount (dB)</source>
-        <translation>Quantidade (dB)</translation>
+        <translation>Ganho (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="16"/>
         <source>Error.~%Frequency set too high for selected track.</source>
-        <translation>Erro.~%Frequência colocada muito alta para a faixa selecionada.</translation>
+        <translation>Erro.~%A frequência definida é muito alta para a faixa selecionada.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="17"/>
@@ -8583,9 +8583,9 @@ ou, para LISP, comece com um parêntese de abertura, como:
         <source>~aNotch filter parameters cannot be applied.~%~
                       Try increasing the low frequency bound~%~
                       or reduce the filter ‘Width’.</source>
-        <translation>~aOs parâmetros do filtro Notch não podem ser aplicados.~%~
-                      Tente aumentar o limite de alta frequência ou~%~
-                      reduzir a ‘Largura’ do filtro.</translation>
+        <translation>~aOs parâmetros do filtro notch não podem ser aplicados.~%~
+                      Tente aumentar o limite inferior de frequência~%~
+                      ou reduzir a ‘Largura’ do filtro.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="22"/>
@@ -8615,7 +8615,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="27"/>
         <source>~aCenter frequency must be above 0 Hz.</source>
-        <translation>~aA frequência central tem de ser pelo menos 0 Hz.</translation>
+        <translation>~aA frequência central deve ser maior que 0 Hz.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="28"/>
@@ -8638,7 +8638,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="30"/>
         <source>Amplify selection</source>
-        <translation>Ampliar seleção</translation>
+        <translation>Amplificar seleção</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="31"/>
@@ -8658,57 +8658,57 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="34"/>
         <source>Adjustable fade</source>
-        <translation>Suavização ajustável</translation>
+        <translation>Fade ajustável</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="35"/>
         <source>Fade Type</source>
-        <translation>Tipo de suavização</translation>
+        <translation>Tipo de fade</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="36"/>
         <source>Fade Up</source>
-        <translation>Suavização - para cima</translation>
+        <translation>Fade ascendente</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="37"/>
         <source>Fade Down</source>
-        <translation>Suavização - para baixo</translation>
+        <translation>Fade descendente</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="38"/>
         <source>S-Curve Up</source>
-        <translation>Curva em S - para cima</translation>
+        <translation>Curva em S ascendente</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="39"/>
         <source>S-Curve Down</source>
-        <translation>Curva em S - para baixo</translation>
+        <translation>Curva em S descendente</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="40"/>
         <source>Mid-fade Adjust (%)</source>
-        <translation>Ajuste durante suavização (mid-fade) (%)</translation>
+        <translation>Ajuste do ponto médio do fade (%)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="41"/>
         <source>Start/End as</source>
-        <translation>Início-Fim como</translation>
+        <translation>Unidade dos ganhos inicial e final</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="42"/>
         <source>% of Original</source>
-        <translation>% do Original</translation>
+        <translation>% do original</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="43"/>
         <source>dB Gain</source>
-        <translation>dB Ganho</translation>
+        <translation>Ganho em dB</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="44"/>
         <source>Start (or end)</source>
-        <translation>Início (ou Fim)</translation>
+        <translation>Início (ou fim)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="45"/>
@@ -8718,72 +8718,72 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="46"/>
         <source>Handy Presets (override controls)</source>
-        <translation>Predefinições Manuais (sobrepor controles)</translation>
+        <translation>Predefinições rápidas (sobrepõe controles)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="47"/>
         <source>None Selected</source>
-        <translation>Nada selecionado</translation>
+        <translation>Nenhuma selecionada</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="48"/>
         <source>Linear In</source>
-        <translation>Linear - entrada</translation>
+        <translation>Fade-in linear</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="49"/>
         <source>Linear Out</source>
-        <translation>Linear - saída</translation>
+        <translation>Fade-out linear</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="50"/>
         <source>Exponential In</source>
-        <translation>Exponencial - entrada</translation>
+        <translation>Fade-in exponencial</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="51"/>
         <source>Exponential Out</source>
-        <translation>Exponencial - saída</translation>
+        <translation>Fade-out exponencial</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="52"/>
         <source>Logarithmic In</source>
-        <translation>Logarítmico - entrada</translation>
+        <translation>Fade-in logarítmico</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="53"/>
         <source>Logarithmic Out</source>
-        <translation>Logarítmico - saída</translation>
+        <translation>Fade-out logarítmico</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="54"/>
         <source>Rounded In</source>
-        <translation>Arredondado - entrada</translation>
+        <translation>Fade-in arredondado</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="55"/>
         <source>Rounded Out</source>
-        <translation>Arredondado - saída</translation>
+        <translation>Fade-out arredondado</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="56"/>
         <source>Cosine In</source>
-        <translation>Cosseno - entrada</translation>
+        <translation>Fade-in cossenoidal</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="57"/>
         <source>Cosine Out</source>
-        <translation>Cosseno - saída</translation>
+        <translation>Fade-out cossenoidal</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="58"/>
         <source>S-Curve In</source>
-        <translation>Curva em S - entrada</translation>
+        <translation>Fade-in com curva em S</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="59"/>
         <source>S-Curve Out</source>
-        <translation>Curva em S - saída</translation>
+        <translation>Fade-out com curva em S</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="60"/>
@@ -8822,7 +8822,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="67"/>
         <source>Clip fix</source>
-        <translation>Reparar clipe</translation>
+        <translation>Corrigir clipping</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="68"/>
@@ -8832,7 +8832,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="69"/>
         <source>Threshold of Clipping (%)</source>
-        <translation>Limiar de Clipping (%)</translation>
+        <translation>Limiar de clipping (%)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="70"/>
@@ -8857,7 +8857,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="74"/>
         <source>Error.~%Crossfade Clips may only be applied to one track.</source>
-        <translation>Erro.~%Crossfade em clipes só podem ser aplicados a uma faixa.</translation>
+        <translation>Erro.~%O crossfade de clipes só pode ser aplicado a uma faixa.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="75"/>
@@ -8897,7 +8897,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="82"/>
         <source>Fade direction</source>
-        <translation>Direção da suavização</translation>
+        <translation>Direção do fade</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="83"/>
@@ -8917,7 +8917,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="86"/>
         <source>Error.~%Select 2 (or more) tracks to crossfade.</source>
-        <translation>Erro.~%Selecione 2 (ou mais) faixas para o Crossfade.</translation>
+        <translation>Erro.~%Selecione 2 (ou mais) faixas para o crossfade.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="87"/>
@@ -9047,7 +9047,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="112"/>
         <source>Label text</source>
-        <translation>Texto do Rótulo</translation>
+        <translation>Texto do rótulo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="113"/>
@@ -9122,17 +9122,17 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="127"/>
         <source>Warning: Overlapping region labels.~%</source>
-        <translation>Atenção: Região dos Rótulos sobreposta.~%</translation>
+        <translation>Atenção: Rótulos de região sobrepostos.~%</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="128"/>
         <source>region labels</source>
-        <translation>região dos rótulos</translation>
+        <translation>rótulos de região</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="129"/>
         <source>point labels</source>
-        <translation>ponto dos rótulos</translation>
+        <translation>rótulos de ponto</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="130"/>
@@ -9201,17 +9201,17 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="142"/>
         <source>Label sounds</source>
-        <translation>Sons de rótulos</translation>
+        <translation>Rotular sons</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="143"/>
         <source>Threshold level (dB)</source>
-        <translation>Nível do limiar (dB)</translation>
+        <translation>Limiar (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="144"/>
         <source>Threshold measurement</source>
-        <translation>Medida do limiar</translation>
+        <translation>Medição do limiar</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="145"/>
@@ -9236,7 +9236,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="149"/>
         <source>Minimum label interval</source>
-        <translation>Intervalo mínimo entre Rótulos</translation>
+        <translation>Intervalo mínimo entre rótulos</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="150"/>
@@ -9256,22 +9256,22 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="153"/>
         <source>Region around sounds</source>
-        <translation>Região ao redor dos áudios</translation>
+        <translation>Região ao redor de cada som</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="154"/>
         <source>Region between sounds</source>
-        <translation>Região entre os áudios</translation>
+        <translation>Região entre os sons</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="155"/>
         <source>Maximum leading silence</source>
-        <translation>Máximo de silêncio pré-trilha</translation>
+        <translation>Silêncio máximo antes do som</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="156"/>
         <source>Maximum trailing silence</source>
-        <translation>Máximo de silêncio pós-trilha</translation>
+        <translation>Silêncio máximo após o som</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="157"/>
@@ -9293,7 +9293,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
         <source>No sounds found.~%~
                  Try lowering ‘Threshold level (dB)’.</source>
         <translation>Nenhum som encontrado.~%~
-                 Tente diminuir o ‘Nível do limiar (dB)’.</translation>
+                 Tente diminuir o valor de ‘Limiar (dB)’.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="161"/>
@@ -9317,12 +9317,12 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="164"/>
         <source>Soft Limit</source>
-        <translation>Limite suave</translation>
+        <translation>Limitação suave</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="165"/>
         <source>Hard Limit</source>
-        <translation>Limite áspero</translation>
+        <translation>Limitação rígida</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="166"/>
@@ -9332,7 +9332,7 @@ ou, para LISP, comece com um parêntese de abertura, como:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="167"/>
         <source>Hard Clip</source>
-        <translation>Clipping pesado</translation>
+        <translation>Clipping abrupto</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="168"/>
@@ -9351,7 +9351,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="170"/>
         <source>Limit to (dB)</source>
-        <translation>Limitar em (dB)</translation>
+        <translation>Limitar a (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="171"/>
@@ -9361,7 +9361,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="172"/>
         <source>Apply Make-up Gain</source>
-        <translation>Aplicar Ganho fabricado</translation>
+        <translation>Aplicar ganho de compensação</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="173"/>
@@ -9391,32 +9391,32 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="178"/>
         <source>Stereo Linking</source>
-        <translation>Unir Estéreo</translation>
+        <translation>Vinculação de canais estéreo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="179"/>
         <source>Link Stereo Tracks</source>
-        <translation>Unir Faixas Estéreo</translation>
+        <translation>Vincular canais estéreo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="180"/>
         <source>Don’t Link Stereo</source>
-        <translation>Não unir faixas estéreo</translation>
+        <translation>Não vincular canais estéreo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="181"/>
         <source>Gate threshold (dB)</source>
-        <translation>Limiar do gate (dB)</translation>
+        <translation>Limiar da porta (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="182"/>
         <source>Gate frequencies above (kHz)</source>
-        <translation>Frequências do Gate acima de (kHz)</translation>
+        <translation>Aplicar a frequências acima de (kHz)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="183"/>
         <source>Level reduction (dB)</source>
-        <translation>Redução de Ruído (dB)</translation>
+        <translation>Redução de nível (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="184"/>
@@ -9435,9 +9435,9 @@ Canal direito</translation>
                              is too high for selected track.~%~
                              Set the control below ~a kHz.</source>
         <translation>Erro.~%~
-                             Frequências de gate acima de: ~s kHz~%~
+                             A frequência de ~s kHz definida para a porta~%~
                              é muito alta para a faixa selecionada.~%~
-                             Defina o controle abaixo de ~a kHz.</translation>
+                             Defina um valor inferior a ~a kHz.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="187"/>
@@ -9445,15 +9445,15 @@ Canal direito</translation>
                             Insufficient audio selected.~%~
                             Make the selection longer than ~a ms.</source>
         <translation>Erro.~%~
-                            Áudio selecionado insuficiente.~%~
-                            Faça a seleção mais longa que ~a ms.</translation>
+                            A seleção de áudio é insuficiente.~%~
+                            Selecione um trecho com duração maior que ~a ms.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="188"/>
         <source>Peak based on first ~a seconds ~a dB~%~
                Suggested Threshold Setting ~a dB.</source>
-        <translation>Pico com base nos primeiros ~a segundos ~a dB~%~
-               Configuração de Limiar Sugerida ~a dB.</translation>
+        <translation>Pico nos primeiros ~a segundos ~a dB~%~
+               Limiar sugerido ~a dB.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="189"/>
@@ -9463,7 +9463,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="190"/>
         <source>Notch filter</source>
-        <translation>Filtro Notch</translation>
+        <translation>Filtro notch</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="191"/>
@@ -9492,7 +9492,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="195"/>
         <source>Select file(s) to install</source>
-        <translation>Selecione o(s) arquivos(s) para importar</translation>
+        <translation>Selecione arquivos(s) para importar</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="196"/>
@@ -9532,7 +9532,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="203"/>
         <source>Allow overwriting</source>
-        <translation>Permitir gravação por cima</translation>
+        <translation>Permitir sobrescrita</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="204"/>
@@ -9587,12 +9587,12 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="213"/>
         <source>Unsupported file type:</source>
-        <translation>Arquivos não suportados:</translation>
+        <translation>Tipo de arquivo não suportado:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="214"/>
         <source>Files already installed (‘Allow Overwriting’ disabled):</source>
-        <translation>Arquivos já instalados (‘Permitir sobregravação’ desativado):</translation>
+        <translation>Arquivos já instalados (opção ‘Permitir sobrescrita’ desativado):</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="215"/>
@@ -9612,12 +9612,12 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="219"/>
         <source>Pluck MIDI pitch</source>
-        <translation>Tom MIDI Pluck</translation>
+        <translation>Nota MIDI do Pluck</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="220"/>
         <source>Fade-out type</source>
-        <translation>Tipo suavização na saída (fade-out)</translation>
+        <translation>Tipo de fade-out</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="221"/>
@@ -9632,7 +9632,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="223"/>
         <source>Duration (60s max)</source>
-        <translation>Duração (60s máx)</translation>
+        <translation>Duração (máx. 60s)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="224"/>
@@ -9657,17 +9657,17 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="228"/>
         <source>Beats per bar</source>
-        <translation>Batidas por barra</translation>
+        <translation>Batidas por compasso</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="229"/>
         <source>1 - 20 beats/measure</source>
-        <translation>1 - 20 batidas/medida</translation>
+        <translation>1 - 20 batidas/compasso</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="230"/>
         <source>Swing amount</source>
-        <translation>Quantidade de Swing</translation>
+        <translation>Intensidade do swing</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="231"/>
@@ -9677,47 +9677,47 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="232"/>
         <source>Set ‘Number of bars’ to zero to enable the ‘Rhythm track duration’.</source>
-        <translation>Defina ‘Número de barras’ como zero para ativar a ‘Duração da faixa de ritmo’.</translation>
+        <translation>Defina ‘Número de compassos’ como zero para ativar a ‘Duração da faixa de ritmo’.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="233"/>
         <source>Number of bars</source>
-        <translation>Número de barras</translation>
+        <translation>Número de compassos</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="234"/>
         <source>1 - 1000 bars</source>
-        <translation>1 - 1000 barras</translation>
+        <translation>1 - 1000 compassos</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="235"/>
         <source>Rhythm track duration</source>
-        <translation>Duração da Faixa de Ritmo</translation>
+        <translation>Duração da faixa de ritmo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="236"/>
         <source>Used if ‘Number of bars’ = 0</source>
-        <translation>Utilizado se &apos;Número de barras&apos; = 0</translation>
+        <translation>Utilizado se &apos;Número de compassos&apos; = 0</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="237"/>
         <source>Start time offset</source>
-        <translation>Compensação no início</translation>
+        <translation>Atraso inicial</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="238"/>
         <source>Silence before first beat</source>
-        <translation>Silenciar antes da primeira batida</translation>
+        <translation>Silêncio antes da primeira batida</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="239"/>
         <source>Beat sound</source>
-        <translation>Som de Batida</translation>
+        <translation>Som da batida</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="240"/>
         <source>Metronome Tick</source>
-        <translation>Tique do Metrônomo</translation>
+        <translation>Tique do metrônomo</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="241"/>
@@ -9737,27 +9737,27 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="244"/>
         <source>Resonant Noise</source>
-        <translation>Ruído de ressonância</translation>
+        <translation>Ruído ressonante</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="245"/>
         <source>Noise Click</source>
-        <translation>Ruído Click</translation>
+        <translation>Clique de ruído</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="246"/>
         <source>Drip (short)</source>
-        <translation>Drip (curto)</translation>
+        <translation>Gota (curta)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="247"/>
         <source>Drip (long)</source>
-        <translation>Drip (longo)</translation>
+        <translation>Gota (longa)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="248"/>
         <source>MIDI pitch of strong beat</source>
-        <translation>Tom MIDI da batida forte</translation>
+        <translation>Nota MIDI da batida forte</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="249"/>
@@ -9767,13 +9767,13 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="250"/>
         <source>MIDI pitch of weak beat</source>
-        <translation>Tom MIDI da batida suave</translation>
+        <translation>Nota MIDI da batida fraca</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="251"/>
         <source>Set either ‘Number of bars’ or~%~
                     ‘Rhythm track duration’ to greater than zero.</source>
-        <translation>Defina ‘Número de barras’ ou~%~
+        <translation>Defina ‘Número de compassos’ ou~%~
                     ‘Duração da faixa de ritmo’ para maior que zero.</translation>
     </message>
     <message>
@@ -9844,7 +9844,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="265"/>
         <source>Sample data export</source>
-        <translation>Exportar dados de exemplo</translation>
+        <translation>Exportar dados das amostras</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="266"/>
@@ -10015,7 +10015,7 @@ Canal direito</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="298"/>
         <source>Sample Data Export</source>
-        <translation>Exportar dados de exemplo</translation>
+        <translation>Exportar dados das amostras</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="299"/>
@@ -10174,7 +10174,7 @@ Daulton</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="329"/>
         <source>Sample data Import</source>
-        <translation>Importar dados de exemplo</translation>
+        <translation>Importar dados das amostras</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="330"/>
@@ -10184,17 +10184,17 @@ Daulton</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="331"/>
         <source>Invalid data handling</source>
-        <translation>Erro ao manipular dados</translation>
+        <translation>Tratamentos de dados inválidos</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="332"/>
         <source>Throw Error</source>
-        <translation>Exibir Erro</translation>
+        <translation>Gerar erro</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="333"/>
         <source>Read as Zero</source>
-        <translation>Ler como Zero</translation>
+        <translation>Ler como zero</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="334"/>
@@ -10251,12 +10251,12 @@ Daulton</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="342"/>
         <source>Sine</source>
-        <translation>Seno</translation>
+        <translation>Onda senoidal</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="343"/>
         <source>Triangle</source>
-        <translation>Triângulo</translation>
+        <translation>Onda triangular</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="344"/>
@@ -10271,7 +10271,7 @@ Daulton</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="346"/>
         <source>Square</source>
-        <translation>Quadrado</translation>
+        <translation>Onda quadrada</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="347"/>
@@ -10354,7 +10354,7 @@ Daulton</translation>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="103"/>
         <source>Paulstretch is only for an extreme time-stretch or “stasis” effect</source>
-        <translation>Use Paulstretch apenas para um extensão do tempo extrema ou um efeito de “êxtase” sonoro</translation>
+        <translation>Use Paulstretch apenas para um extensão temporal extrema ou um efeito de “estase” sonoro</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="187"/>
@@ -10368,10 +10368,10 @@ Daulton</translation>
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>Áudio selecionado é muito curto para visualizar.
+        <translation>A seleção de áudio é curta demais para visualizar.
 
-Tente aumentar a seleção para pelo menos %1 segs,
-ou reduzir a ‘Resolução do tempo’ para menos de %2 seg.</translation>
+Tente aumentar a seleção para pelo menos %1 segundos,
+ou reduzir a ‘Resolução temporal’ para menos de %2 segundos.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="234"/>
@@ -10383,7 +10383,7 @@ For the current audio selection, the maximum
         <translation>Impossível visualizar.
 
 Para a seleção de áudio atual, a resolução máxima
-em ‘Resolução do tempo’ é de %1 segundos.</translation>
+em ‘Resolução temporal’ é de %1 segundos.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="243"/>
@@ -10392,10 +10392,10 @@ em ‘Resolução do tempo’ é de %1 segundos.</translation>
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>A resolução em ‘Resolução do tempo’ é muito longa para esta seleção.
+        <translation>A resolução em ‘Resolução temporal’ é muito longa para esta seleção.
 
 Tente aumentar a seleção de áudio para no mínimo %1 segundos,
-ou reduzir a ‘Resolução do tempo’ para menos de %2 segundos.</translation>
+ou reduzir a ‘Resolução temporal’ para menos de %2 segundos.</translation>
     </message>
 </context>
 <context>
@@ -10592,12 +10592,12 @@ Selecione uma área para reparar que tenha áudio em pelo menos um dos lados (qu
     <message>
         <location filename="../../src/effects/builtin_collection/reverse/reverseeffect.cpp" line="21"/>
         <source>Reverse</source>
-        <translation>Inverter Início e Fim</translation>
+        <translation>Inverter sentido do áudio</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverse/reverseeffect.cpp" line="30"/>
         <source>Reverses the selected audio</source>
-        <translation>Exportando áudio selecionado como</translation>
+        <translation>Inverte a ordem temporal do áudio selecionado</translation>
     </message>
 </context>
 <context>
@@ -10605,12 +10605,12 @@ Selecione uma área para reparar que tenha áudio em pelo menos um dos lados (qu
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretcheffect.cpp" line="43"/>
         <source>Sliding stretch</source>
-        <translation>Estender deslizante</translation>
+        <translation>Variação gradual</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretcheffect.cpp" line="68"/>
         <source>Allows continuous changes to the tempo and/or pitch</source>
-        <translation>Permite alterações contínuas para o andamento e/ou tom</translation>
+        <translation>Permite alterações contínuas no andamento e/ou tom</translation>
     </message>
 </context>
 <context>
@@ -10790,7 +10790,7 @@ Selecione uma área para reparar que tenha áudio em pelo menos um dos lados (qu
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="616"/>
         <source>Percentage change</source>
-        <translation>Porcentagem a alterar</translation>
+        <translation>Variação percentual</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="681"/>
@@ -10856,7 +10856,7 @@ Selecione uma área para reparar que tenha áudio em pelo menos um dos lados (qu
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovalviewmodel.cpp" line="23"/>
         <source>Threshold (lower is more sensitive)</source>
-        <translation>Limiar (mais sensível quanto menor o valor)</translation>
+        <translation>Limiar (quanto menor, mais sensível)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovalviewmodel.cpp" line="63"/>
@@ -10937,7 +10937,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="48"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Distortion effect knob that sets how much the volume is raised again after clipping</extracomment>
-        <translation>Ganho fabricado</translation>
+        <translation>Ganho de compensação</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="54"/>
@@ -10979,7 +10979,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="91"/>
         <source>Noise floor</source>
         <extracomment>Label of the Distortion effect knob that sets the level below which the sound is treated as silence, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Piso de ruído</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="93"/>
@@ -10991,13 +10991,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="95"/>
         <source>Degree of levelling</source>
         <extracomment>Label of the Distortion effect knob that sets how strongly the levels are made equal, from 0 to 5</extracomment>
-        <translation type="unfinished"/>
+        <translation>Grau de nivelamento</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="104"/>
         <source>Limit</source>
         <extracomment>Label of the Distortion effect knob that sets the level that the sound cannot go above, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Limite</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="106"/>
@@ -11083,13 +11083,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="17"/>
         <source>Delay time</source>
         <extracomment>Label of the Echo effect control that sets the time between the original sound and each echo, in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tempo de atraso</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="21"/>
         <source>Decay factor</source>
         <extracomment>Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fator de decaimento</translation>
     </message>
 </context>
 <context>
@@ -11161,7 +11161,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/LegacyCompressorView.qml" line="18"/>
         <source>Legacy Compressor</source>
         <extracomment>Title of the Legacy Compressor effect dialog</extracomment>
-        <translation>Compressor Legado</translation>
+        <translation>Compressor legado</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="17"/>
@@ -11173,7 +11173,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="21"/>
         <source>Noise floor</source>
         <extracomment>Label of the Legacy Compressor effect knob that sets the level below which the sound is not made louder, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Piso de ruído</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="25"/>
@@ -11197,13 +11197,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
         <source>Make-up gain for 0 dB after compressing</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the result is made louder so that its peak is at 0 dB. &quot;Make-up&quot; means to correct for the reduction.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Compensar ganho para 0 dB após a compressão</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="41"/>
         <source>Compress based on peaks</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the compression uses the peak levels of the sound, not the average (RMS) levels.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Comprimir com base nos picos</translation>
     </message>
 </context>
 <context>
@@ -11219,7 +11219,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="27"/>
         <source>Normalize loudness</source>
-        <translation>Normalizar a altura</translation>
+        <translation>Normalizar sonoridade</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="33"/>
@@ -11229,7 +11229,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="34"/>
         <source>Perceived loudness</source>
-        <translation>Altura percebida</translation>
+        <translation>Sonoridade percebida</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="53"/>
@@ -11435,7 +11435,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="87"/>
         <source>Time resolution</source>
-        <translation>Resolução do tempo</translation>
+        <translation>Resolução temporal</translation>
     </message>
 </context>
 <context>
@@ -11569,38 +11569,38 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchPitchControls.qml" line="63"/>
         <source>Percentage change</source>
         <extracomment>Label of the Sliding stretch effect slider that sets the pitch shift as a percentage</extracomment>
-        <translation>Porcentagem a alterar</translation>
+        <translation>Variação percentual</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="10"/>
         <source>Sliding stretch</source>
-        <translation>Estender deslizante</translation>
+        <translation>Variação gradual</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="16"/>
         <source>Initial tempo change</source>
         <extracomment>Title of the Sliding stretch effect card that sets the tempo change at the start of the selection, in percent</extracomment>
-        <translation>Mudança inicial de andamento</translation>
+        <translation>Alteração inicial de andamento</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="20"/>
         <source>Final tempo change</source>
         <extracomment>Title of the Sliding stretch effect card that sets the tempo change at the end of the selection, in percent</extracomment>
-        <translation>Mudança de andamento final</translation>
+        <translation>Alteração de andamento final</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="24"/>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="32"/>
         <source>Initial pitch shift</source>
         <extracomment>Title of the Sliding stretch effect card that sets the pitch shift at the start of the selection</extracomment>
-        <translation>Mudança de tom inicial</translation>
+        <translation>Alteração inicial de tom</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="28"/>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="36"/>
         <source>Final pitch shift</source>
         <extracomment>Title of the Sliding stretch effect card that sets the pitch shift at the end of the selection</extracomment>
-        <translation>Mudança de tom final</translation>
+        <translation>Alteração final de tom</translation>
     </message>
 </context>
 <context>
@@ -11633,12 +11633,12 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
         <source>Sine</source>
-        <translation>Seno</translation>
+        <translation>Onda senoidal</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
         <source>Square</source>
-        <translation>Quadrado</translation>
+        <translation>Onda quadrada</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
@@ -11648,12 +11648,12 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
         <source>Square, no alias</source>
-        <translation>Quadrado, sem graduação</translation>
+        <translation>Onda quadrada sem aliasing</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="36"/>
         <source>Triangle</source>
-        <translation>Triângulo</translation>
+        <translation>Onda triangular</translation>
     </message>
 </context>
 <context>
@@ -12468,12 +12468,12 @@ Os efeitos mestre serão reativados após a exportação.</translation>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="31"/>
         <source>Choose the output folder</source>
-        <translation type="unfinished"/>
+        <translation>Selecione a pasta de saída</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="132"/>
         <source>Preview</source>
-        <translation>Visualizar</translation>
+        <translation>Visualização</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="30"/>
@@ -12485,57 +12485,57 @@ Os efeitos mestre serão reativados após a exportação.</translation>
         <location filename="../../src/importexport/export/exportcommands.h" line="91"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="95"/>
         <source>Project rate</source>
-        <translation type="unfinished"/>
+        <translation>Taxa do projeto</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="40"/>
         <source>Preset: %1</source>
-        <translation type="unfinished"/>
+        <translation>Predefinição: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="41"/>
         <source>Variable: %1</source>
-        <translation type="unfinished"/>
+        <translation>Variável: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="42"/>
         <source>Average: %1</source>
-        <translation type="unfinished"/>
+        <translation>Média: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="43"/>
         <source>Constant: %1</source>
-        <translation type="unfinished"/>
+        <translation>Constante: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="179"/>
         <source>Unknown export format: %1</source>
-        <translation type="unfinished"/>
+        <translation>Formato de exportação desconhecido: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="225"/>
         <source>The export file name must contain %1 when the macro runs on files</source>
-        <translation type="unfinished"/>
+        <translation>O nome do arquivo de exportação deve conter %1 quando a macro for executada nos arquivos</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="36"/>
         <source>WAV</source>
-        <translation type="unfinished"/>
+        <translation>WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="37"/>
         <source>MP3</source>
-        <translation type="unfinished"/>
+        <translation>MP3q</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="38"/>
         <source>FLAC</source>
-        <translation type="unfinished"/>
+        <translation>FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="39"/>
         <source>Ogg Vorbis</source>
-        <translation type="unfinished"/>
+        <translation>Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="43"/>
@@ -12565,7 +12565,7 @@ Os efeitos mestre serão reativados após a exportação.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="319"/>
         <source>Bit rate mode</source>
-        <translation type="unfinished"/>
+        <translation>Modo de taxa de bits</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="325"/>
@@ -12585,12 +12585,12 @@ Os efeitos mestre serão reativados após a exportação.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="27"/>
         <source>The output path is not valid. Use a full folder path. It can start with {ProjectDir} when the project is saved.</source>
-        <translation type="unfinished"/>
+        <translation>O caminho de saída não é válido. Use um caminho completo para a pasta. Ele pode começar com {ProjectDir} quando o projeto for salvo.</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="40"/>
         <source>Add %1 to the file name to run the macro on files</source>
-        <translation type="unfinished"/>
+        <translation>Adicione %1 ao nome do arquivo para executar a macro nos arquivos</translation>
     </message>
 </context>
 <context>
@@ -13168,7 +13168,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1164"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1432"/>
         <source>Success</source>
-        <translation>Successo</translation>
+        <translation>Sucesso</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1437"/>
@@ -15374,7 +15374,7 @@ do projeto não é suportada pelo formato atual de saída do arquivo. </translat
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1574"/>
         <source>You may resample to one of the rates below.</source>
-        <translation>Você deve recriar a amostra para uma das taxas abaixo.</translation>
+        <translation>Você pode reamostrar o áudio usando uma das taxas abaixo.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1581"/>
@@ -16256,17 +16256,17 @@ O Libsndfile diz “%2”</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="19"/>
         <source>Cut and leave gap</source>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="21"/>
         <source>Cut and close gap on this track</source>
-        <translation>Colar e fechar a lacuna nesta faixa</translation>
+        <translation>Recortar e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="23"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>Colar e fechar a lacuna em todas as faixas</translation>
+        <translation>Recortar e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="28"/>
@@ -16291,12 +16291,12 @@ O Libsndfile diz “%2”</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>Excluir e deixar espaço nesta faixa</translation>
+        <translation>Excluir e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Excluir e deixar espaço em todas as faixas</translation>
+        <translation>Excluir e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="45"/>
@@ -16306,7 +16306,7 @@ O Libsndfile diz “%2”</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="51"/>
         <source>Cut and…</source>
-        <translation>Cortar e…</translation>
+        <translation>Recortar e…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="52"/>
@@ -16339,7 +16339,7 @@ O Libsndfile diz “%2”</translation>
     <message>
         <location filename="../../au3/libraries/au3-label-track/LabelTrack.cpp" line="56"/>
         <source>E&amp;xtended (with frequency ranges)</source>
-        <translation>E&amp;xtendido (com intervalos de frequência)</translation>
+        <translation>E&amp;stendido (com intervalos de frequência)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-label-track/LabelTrack.cpp" line="142"/>
@@ -16359,7 +16359,7 @@ O Libsndfile diz “%2”</translation>
     <message>
         <location filename="../../au3/libraries/au3-label-track/LabelTrack.cpp" line="798"/>
         <source>One or more saved labels could not be read.</source>
-        <translation>Uma ou mais faixas de rótulo não puderam ser lidas.</translation>
+        <translation>Não foi possível ler um ou mais rótulos salvos.</translation>
     </message>
 </context>
 <context>
@@ -16603,7 +16603,7 @@ Além disso, o Mastering MuseScore conta com uma comunidade de músicos, com esp
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="142"/>
         <source>Edit</source>
-        <translation>Edição</translation>
+        <translation>Editar</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="146"/>
@@ -16735,12 +16735,12 @@ Além disso, o Mastering MuseScore conta com uma comunidade de músicos, com esp
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="292"/>
         <source>The remaining steps need an open project</source>
-        <translation type="unfinished"/>
+        <translation>Os passos restantes exigem um projeto aberto</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="328"/>
         <source>The step type “%1” is not available</source>
-        <translation type="unfinished"/>
+        <translation>O tipo de passo “%1” não está disponível</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="339"/>
@@ -16781,7 +16781,7 @@ Além disso, o Mastering MuseScore conta com uma comunidade de músicos, com esp
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="114"/>
         <source>custom macro step has no id</source>
-        <translation type="unfinished"/>
+        <translation>o passo personalizado da macro não possui um identificador</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="123"/>
@@ -16864,7 +16864,7 @@ Além disso, o Mastering MuseScore conta com uma comunidade de músicos, com esp
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="196"/>
         <source>The macro can be imported, but it will fail at these steps:</source>
-        <translation>A macro pode ser importada, mas falhará nas seguintes etapas:</translation>
+        <translation>A macro pode ser importada, mas falhará nos seguintes passos:</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="206"/>
@@ -17315,7 +17315,7 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="414"/>
         <source>Overwrite the plug-in file %1?</source>
-        <translation>Substituir plugin no arquivo %1?</translation>
+        <translation>Substituir o arquivo do plugin %1?</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="417"/>
@@ -17357,17 +17357,17 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="28"/>
         <source>Cut and leave gap</source>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="30"/>
         <source>Cut and close gap on this track</source>
-        <translation>Colar e fechar a lacuna nesta faixa</translation>
+        <translation>Recortar e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="32"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>Colar e fechar a lacuna em todas as faixas</translation>
+        <translation>Recortar e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="37"/>
@@ -17377,17 +17377,17 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>Excluir e deixar espaço nesta faixa</translation>
+        <translation>Excluir e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Excluir e deixar espaço em todas as faixas</translation>
+        <translation>Excluir e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="49"/>
         <source>Cut and…</source>
-        <translation>Cortar e…</translation>
+        <translation>Recortar e…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="50"/>
@@ -17564,7 +17564,7 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="148"/>
         <source>Navigate previous row control</source>
-        <translation>Navegar para o controle de próxima linha</translation>
+        <translation>Ir para o controle da linha anterior</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="155"/>
@@ -17877,19 +17877,19 @@ Ele não será carregado.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="952"/>
         <source>semitones + cents</source>
         <extracomment>Name of display format that shows log of frequency * in semitones and cents</extracomment>
-        <translation>semitons + centos</translation>
+        <translation>semitons + cents</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="959"/>
         <source>1000 semitones &gt;0100 cents|17.312340491</source>
         <extracomment>Format string for displaying log of frequency in semitones * and cents. * Change the decimal points for your locale. Don't change the numbers. * The decimal separator is specified using '&lt;' if your language uses a ',' or * to '&gt;' if your language uses a '.'.</extracomment>
-        <translation>1000 semitons &lt;0100 centos|17,312340491</translation>
+        <translation>1000 semitons &lt;0100 cents|17,312340491</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="961"/>
         <source>hundredths of cents</source>
         <extracomment>a cent is a hundredth of a semitone (which is 1/12 octave)</extracomment>
-        <translation>centésimos de centos</translation>
+        <translation>centésimos de cents</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="968"/>
@@ -18227,12 +18227,12 @@ Ele não será carregado.</translation>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="48"/>
         <source>Playing at %1%</source>
         <extracomment>%1 is the playback speed, as a percentage of the normal speed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Reproduzindo a %1%</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="52"/>
         <source>Paused</source>
-        <translation type="unfinished"/>
+        <translation>Pausado</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="55"/>
@@ -18669,7 +18669,7 @@ Ele não será carregado.</translation>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="146"/>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="199"/>
         <source>Success</source>
-        <translation>Successo</translation>
+        <translation>Sucesso</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="147"/>
@@ -18978,7 +18978,7 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="27"/>
         <source>Use device sample rate</source>
-        <translation>Usar taxa de amostragem padrão</translation>
+        <translation>Usar taxa de amostragem do dispositivo</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="42"/>
@@ -19515,7 +19515,7 @@ Ele não será carregado.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="783"/>
         <source>Project not saved</source>
-        <translation type="unfinished"/>
+        <translation>Projeto não salvo</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="800"/>
@@ -19643,12 +19643,12 @@ Deseja usar o local padrão? Ele poderá ser alterado mais tarde em Preferência
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1379"/>
         <source>Recover…</source>
-        <translation type="unfinished"/>
+        <translation>Recuperar…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1382"/>
         <source>Open the project recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Abrir a ferramenta de recuperação de projetos</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="585"/>
@@ -19729,7 +19729,7 @@ Remova a proteção contra gravação verificando as propriedades do arquivo, ce
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="70"/>
         <source>“%1” contains audio but no project document.</source>
-        <translation type="unfinished"/>
+        <translation>“%1” contém áudio, mas nenhum documento de projeto.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
@@ -19739,17 +19739,17 @@ Remova a proteção contra gravação verificando as propriedades do arquivo, ce
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
         <source>A channel of a stereo track is missing.</source>
-        <translation type="unfinished"/>
+        <translation>Um canal de uma faixa estéreo está faltando.</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
         <source>A clip has negative length after trimming</source>
-        <translation type="unfinished"/>
+        <translation>Um clipe apresenta comprimento negativo após o corte</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
         <source>“%1” is damaged: %2</source>
-        <translation type="unfinished"/>
+        <translation>“%1” está danificado: %2</translation>
     </message>
 </context>
 <context>
@@ -19936,12 +19936,12 @@ O arquivo pode estar corrompido ou ser somente leitura.</translation>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="853"/>
         <source>Unable to initialize the project file</source>
-        <translation>Não foi possível abrir o arquivo de projeto</translation>
+        <translation>Não foi possível inicializar o arquivo de projeto</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="987"/>
         <source>Failed to rollback transaction during import</source>
-        <translation>Failed to rollback transaction during import</translation>
+        <translation>Falha ao reverter a transação durante a importação</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1011"/>
@@ -19968,7 +19968,7 @@ O arquivo pode estar corrompido ou ser somente leitura.</translation>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1101"/>
         <source>Failed to bind SQL parameter</source>
-        <translation>Não foi possível executar parâmetro SQL</translation>
+        <translation>Não foi possível vincular o parâmetro SQL</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1116"/>
@@ -20061,7 +20061,10 @@ The following command failed:
 
 %1</source>
         <extracomment>%1 is the SQL command that failed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Falha ao ler o arquivo de projeto.
+O seguinte comando falhou:
+
+%1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2009"/>
@@ -20558,107 +20561,107 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Recuperação do projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
         <source>Another program changed the project at the same time</source>
-        <translation type="unfinished"/>
+        <translation>Outro programa alterou o projeto ao mesmo tempo</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
         <source>There is not enough free disk space or no write permission</source>
-        <translation type="unfinished"/>
+        <translation>Não há espaço livre suficiente em disco ou não há permissão de gravação</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
         <source>A newer version of Audacity saved this project</source>
-        <translation type="unfinished"/>
+        <translation>Uma versão mais recente do Audacity salvou este projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
         <source>This file is not a readable Audacity project</source>
-        <translation type="unfinished"/>
+        <translation>Este arquivo não é um projeto do Audacity legível</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
         <source>This tool cannot repair this damage yet</source>
-        <translation type="unfinished"/>
+        <translation>Esta ferramenta ainda não consegue reparar este dano</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
         <source>The recovered project failed its final check and was deleted</source>
-        <translation type="unfinished"/>
+        <translation>O projeto recuperado falhou na verificação final e foi excluído</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
         <source>An internal error stopped the recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Um erro interno interrompeu a ferramenta de recuperação</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
         <source>1. Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>1. Recuperação sem perdas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
         <source>Best case, restores the full project with no quality loss</source>
-        <translation type="unfinished"/>
+        <translation>Na melhor das hipóteses, restaura o projeto completo sem perda de qualidade</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
         <source>2. Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>2. Recuperação com perdas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
         <source>Replaces missing audio with silence of the same length</source>
-        <translation type="unfinished"/>
+        <translation>Substitui o áudio ausente por silêncio da mesma duração</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
         <source>3. Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Recuperação do banco de dados</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
         <source>Last resort for severely corrupted files</source>
-        <translation type="unfinished"/>
+        <translation>Último recurso para arquivos gravemente corrompidos</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
         <source>Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>Recuperação sem perdas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
         <source>Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Recuperação com perdas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
         <source>Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>Recuperação do banco de dados</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
         <source>PASSED</source>
-        <translation type="unfinished"/>
+        <translation>APROVADO</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
         <source>FAILED</source>
-        <translation type="unfinished"/>
+        <translation>REPROVADO</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
         <source>NOT CHECKED</source>
-        <translation type="unfinished"/>
+        <translation>NÃO VERIFICADO</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
         <source>Your original file was not changed</source>
-        <translation type="unfinished"/>
+        <translation>Seu arquivo original não foi alterado</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
@@ -20679,39 +20682,39 @@ Por favor, selecione outro nome e tente novamente.</translation>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
         <source>“%1”, clip “%2”: %3 s to %4 s</source>
         <extracomment>A missing piece of audio: the track name, the clip name, then its start and end in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>“%1”, clipe “%2”: %3 s até %4 s</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
         <source>Send diagnostics report</source>
-        <translation type="unfinished"/>
+        <translation>Enviar relatório de diagnóstico</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
         <source>Run lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Executar recuperação com perdas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
         <source>Open project</source>
-        <translation type="unfinished"/>
+        <translation>Abrir projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
         <source>Select a project to recover</source>
-        <translation type="unfinished"/>
+        <translation>Selecione um projeto para recuperar</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
         <source>Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</source>
-        <translation type="unfinished"/>
+        <translation>Escolha um arquivo de projeto do Audacity (.aup4) e nós o analisaremos para ajudar você a entender quais opções de recuperação estão disponíveis.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
         <source>Project file path</source>
-        <translation type="unfinished"/>
+        <translation>Caminho do arquivo de projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
@@ -20721,57 +20724,57 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
         <source>Audacity projects</source>
-        <translation type="unfinished"/>
+        <translation>Projetos do Audacity</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
         <source>This project is open in Audacity. Close it, then try again.</source>
-        <translation type="unfinished"/>
+        <translation>Este projeto está aberto no Audacity. Feche-o e tente novamente.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Running project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Executando recuperação do projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Analyzing your project</source>
-        <translation type="unfinished"/>
+        <translation>Analisando seu projeto</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Replacing %n missing block(s) with silence…</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Substituindo %n bloco ausente por silêncio…</numerusform><numerusform>Substituindo %n blocos ausentes por silêncio…</numerusform><numerusform>Substituindo %n bloco(s) ausente(s) por silêncio…</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Checking database integrity and scanning blocks…</source>
-        <translation type="unfinished"/>
+        <translation>Verificando a integridade dos bancos de dados e examinando os blocos…</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis complete</source>
-        <translation type="unfinished"/>
+        <translation>Análise concluída</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis failed</source>
-        <translation type="unfinished"/>
+        <translation>Falha na análise</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
         <source>Your project has been analyzed. Review the issues below and proceed to recovery.</source>
-        <translation type="unfinished"/>
+        <translation>Seu projeto foi analisado. Revise os problemas abaixo e prossiga com a recuperação.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
         <source>%n Track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n Faixa</numerusform><numerusform>%n Faixas</numerusform><numerusform>%n Faixa(s)</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
         <source>%n Clip(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n Clipe</numerusform><numerusform>%n Clipes</numerusform><numerusform>%n Clipe(s)</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
@@ -20787,48 +20790,48 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Hide advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Ocultar detalhes avançados</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Show advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Mostrar detalhes avançados</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
         <source>Summary</source>
-        <translation type="unfinished"/>
+        <translation>Resumo</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
         <source>Missing blocks</source>
-        <translation type="unfinished"/>
+        <translation>Blocos ausentes</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
         <source>Database status</source>
-        <translation type="unfinished"/>
+        <translation>Status do banco de dados</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
         <source>Integrity check:</source>
-        <translation type="unfinished"/>
+        <translation>Verificação de integridade:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
         <source>Project state</source>
-        <translation type="unfinished"/>
+        <translation>Estado do projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
         <source>Autosave data:</source>
-        <translation type="unfinished"/>
+        <translation>Dados salvos automaticamente:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>Present</source>
-        <translation type="unfinished"/>
+        <translation>Presente</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
@@ -20838,27 +20841,27 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
         <source>Missing blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Blocos ausentes:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
         <source>Orphan blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Blocos órfãos:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
         <source>Statistics</source>
-        <translation type="unfinished"/>
+        <translation>Estatísticas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
         <source>Project version:</source>
-        <translation type="unfinished"/>
+        <translation>Versão do projeto:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
         <source>Sample rate:</source>
-        <translation>Taxa de Amostragem:</translation>
+        <translation>Taxa de amostragem:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
@@ -20868,87 +20871,87 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
         <source>Clips:</source>
-        <translation type="unfinished"/>
+        <translation>Clipes:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
         <source>Sample blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Blocos de amostra:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
         <source>Advanced tools</source>
-        <translation type="unfinished"/>
+        <translation>Ferramentas avançadas</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
         <source>Choose a recovery method</source>
-        <translation type="unfinished"/>
+        <translation>Escolha um método de recuperação</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
         <source>These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</source>
-        <translation type="unfinished"/>
+        <translation>Esses métodos podem nem sempre funcionar, mas são opções que você pode tentar. Comece pelo primeiro método e, se ele não recuperar totalmente o seu projeto, volte aqui e tente o próximo.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
         <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
-        <translation type="unfinished"/>
+        <translation>A recuperação cria um novo arquivo. Seu arquivo original permanece intacto, portanto, é seguro tentar métodos diferentes.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
         <source>Missing audio is replaced with silence of the same length. All other audio stays as it is.</source>
-        <translation type="unfinished"/>
+        <translation>O áudio ausente é substituído por silêncio da mesma duração. Todo o restante do áudio permanece como está.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
         <source>What we found in your project</source>
-        <translation type="unfinished"/>
+        <translation>O que encontramos no seu projeto</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
         <source>Sample blocks</source>
-        <translation type="unfinished"/>
+        <translation>Blocos de amostra</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
         <source>Orphan blocks</source>
-        <translation type="unfinished"/>
+        <translation>Blocos órfãos</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery failed</source>
-        <translation type="unfinished"/>
+        <translation>Falha na recuperação</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery attempt finished</source>
-        <translation type="unfinished"/>
+        <translation>Tentativa de recuperação concluída</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
         <source>The recovery process has run. Open your project to check if it worked.</source>
-        <translation type="unfinished"/>
+        <translation>O processo de recuperação foi executado. Abra seu projeto para verificar se funcionou.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
         <source>Method used</source>
-        <translation type="unfinished"/>
+        <translation>Método usado</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
         <source>Recovered file</source>
-        <translation type="unfinished"/>
+        <translation>Arquivo recuperado</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
         <source>Open the project to check what’s missing. If important content didn’t come back, you can try another method.</source>
-        <translation type="unfinished"/>
+        <translation>Abra o projeto para verificar o que está faltando. Se algum conteúdo importante não tiver sido recuperado, você pode tentar outro método.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
         <source>Recovered</source>
-        <translation type="unfinished"/>
+        <translation>Recuperado</translation>
     </message>
 </context>
 <context>
@@ -21030,12 +21033,12 @@ Por favor, selecione outro nome e tente novamente.</translation>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="361"/>
         <source>Snap</source>
         <extracomment>Noun: label of the snapping control in the playback toolbar</extracomment>
-        <translation>Encaixar</translation>
+        <translation>Encaixe</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="362"/>
         <source>Snapping</source>
-        <translation>Encaixando</translation>
+        <translation>Encaixe</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="363"/>
@@ -21061,7 +21064,7 @@ Por favor, selecione outro nome e tente novamente.</translation>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="15"/>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="433"/>
         <source>New label track</source>
-        <translation>Novo rótulo de faixa</translation>
+        <translation>Nova faixa de rótulos</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="66"/>
@@ -21374,7 +21377,7 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="72"/>
         <source>Label text</source>
-        <translation>Texto do Rótulo</translation>
+        <translation>Texto do rótulo</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="78"/>
@@ -21494,7 +21497,7 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/waveview.cpp" line="805"/>
         <source>Moved Samples</source>
-        <translation>Amostragem Movida</translation>
+        <translation>Amostras movidas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/waveview.cpp" line="805"/>
@@ -21565,62 +21568,62 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-in length…</source>
-        <translation type="unfinished"/>
+        <translation>Editar duração do fade-in…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-out length…</source>
-        <translation type="unfinished"/>
+        <translation>Editar duração do fade-out…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Remover fade-in</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Remover fade-out</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>Edit fades - %1</source>
-        <translation type="unfinished"/>
+        <translation>Editar fades - %1</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>%n clips</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n clipe</numerusform><numerusform>%n clipes</numerusform><numerusform>%n clipes</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="72"/>
         <source>Fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Fade-in</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="93"/>
         <source>Fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Fade-out</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
         <source>Mixed</source>
-        <translation type="unfinished"/>
+        <translation>Misturado</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
         <source>Length</source>
-        <translation>Tamanho</translation>
+        <translation>Duração</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="131"/>
         <source>Shape</source>
-        <translation type="unfinished"/>
+        <translation>Forma</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="14"/>
         <source>S-curve</source>
-        <translation type="unfinished"/>
+        <translation>Curva em S</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="18"/>
@@ -21630,7 +21633,7 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="22"/>
         <source>Exponential</source>
-        <translation type="unfinished"/>
+        <translation>Exponencial</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="26"/>
@@ -21640,18 +21643,18 @@ Por favor, selecione outro nome e tente novamente.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
         <source>Square root</source>
-        <translation type="unfinished"/>
+        <translation>Raiz quadrada</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
         <source>Equal power</source>
-        <translation type="unfinished"/>
+        <translation>Potência igual</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="68"/>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="69"/>
         <source>Edited fades</source>
-        <translation type="unfinished"/>
+        <translation>Fades editados</translation>
     </message>
 </context>
 <context>
@@ -21726,12 +21729,15 @@ Por favor, selecione outro nome e tente novamente.</translation>
 
 • Other applications are competing with Audacity for processor time
 • You are saving directly to a slow external storage device</source>
-        <translation type="unfinished"/>
+        <translation>O áudio gravado foi perdido nos locais indicados. Possíveis causas:
+
+• Outros aplicativos estão competindo com o Audacity por tempo de processamento
+• Você está salvando diretamente em um dispositivo de armazenamento externo lento</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="792"/>
         <source>Recorded audio was lost</source>
-        <translation type="unfinished"/>
+        <translation>O áudio gravado foi perdido</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="804"/>
@@ -22169,22 +22175,22 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="27"/>
         <source>Cut and leave gap</source>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e deixar espaço</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="29"/>
         <source>Cut and close gap</source>
-        <translation>Cortar e deixar espaço</translation>
+        <translation>Recortar e fechar espaço</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="31"/>
         <source>Cut and close gap on this track</source>
-        <translation>Colar e fechar o espaço nesta faixa</translation>
+        <translation>Recortar e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="33"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>Colar e fechar o espaço em todas as faixas</translation>
+        <translation>Recortar e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="38"/>
@@ -22214,17 +22220,17 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="51"/>
         <source>Delete and close gap on this track</source>
-        <translation>Excluir e deixar espaço nesta faixa</translation>
+        <translation>Excluir e fechar o espaço nesta faixa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="53"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Excluir e deixar espaço em todas as faixas</translation>
+        <translation>Excluir e fechar o espaço em todas as faixas</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="63"/>
         <source>Cut and…</source>
-        <translation>Cortar e…</translation>
+        <translation>Recortar e…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="64"/>
@@ -22363,7 +22369,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="360"/>
         <source>(edited)</source>
-        <translation type="unfinished"/>
+        <translation>(editado)</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="366"/>
@@ -22380,7 +22386,7 @@ Deseja substituí-los?</translation>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="34"/>
         <source>Project page</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work while a project is open: playback, recording, editing, view and effects</extracomment>
-        <translation type="unfinished"/>
+        <translation>Página do projeto</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="37"/>
@@ -23039,7 +23045,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="57"/>
         <source>The directory is not empty</source>
-        <translation>A pasta está vazia</translation>
+        <translation>A pasta não está vazia</translation>
     </message>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="58"/>
@@ -23059,7 +23065,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="61"/>
         <source>An error occurred when making a path</source>
-        <translation>Ocorreu um erro ao criar um localização para o arquivo</translation>
+        <translation>Ocorreu um erro ao criar um caminho</translation>
     </message>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="62"/>
@@ -23158,7 +23164,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../muse/framework/toast/qml/Muse/Toast/toastlistmodel.cpp" line="49"/>
         <source>Success</source>
-        <translation>Successo</translation>
+        <translation>Sucesso</translation>
     </message>
     <message>
         <location filename="../../muse/framework/toast/qml/Muse/Toast/toastlistmodel.cpp" line="106"/>
@@ -23330,7 +23336,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1237"/>
         <source>Could not mix down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Não foi possível mixar para mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1238"/>
@@ -23340,7 +23346,7 @@ Deseja substituí-los?</translation>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1393"/>
         <source>Mix</source>
-        <translation>Misturar</translation>
+        <translation>Mixar</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1688"/>
@@ -23501,7 +23507,7 @@ Você deseja continuar?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="221"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1044"/>
         <source>Render</source>
-        <translation>Processar</translation>
+        <translation>Renderizar</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="261"/>
@@ -23589,25 +23595,25 @@ Você deseja continuar?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="150"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="151"/>
         <source>Changed fade in</source>
-        <translation>Fade in alterado</translation>
+        <translation>Fade-in alterado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="162"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="163"/>
         <source>Changed fade out</source>
-        <translation>Fade out alterado</translation>
+        <translation>Fade-out alterado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="174"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="175"/>
         <source>Changed fade in type</source>
-        <translation type="unfinished"/>
+        <translation>Tipo de fade-in alterado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="186"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="187"/>
         <source>Changed fade out type</source>
-        <translation type="unfinished"/>
+        <translation>Tipo de fade-out alterado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="473"/>
@@ -23750,7 +23756,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="858"/>
         <source>New label track</source>
-        <translation>Novo rótulo de faixa</translation>
+        <translation>Nova faixa de rótulos</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="866"/>
@@ -23827,7 +23833,7 @@ Você deseja continuar?</translation>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1020"/>
         <source>Resampled audio track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Faixa de áudio reamostrada</numerusform><numerusform>Faixas de áudio reamostradas</numerusform><numerusform>Faixa(s) de áudio reamostrada(s)</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1043"/>
@@ -23894,7 +23900,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1113"/>
         <source>Cut label</source>
-        <translation>Cortar rótulo</translation>
+        <translation>Recortar rótulo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1130"/>
@@ -24047,7 +24053,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="162"/>
         <source>offset</source>
-        <translation type="unfinished"/>
+        <translation>desvio</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="216"/>
@@ -24063,12 +24069,12 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="239"/>
         <source>From</source>
-        <translation type="unfinished"/>
+        <translation>De</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="257"/>
         <source>To</source>
-        <translation type="unfinished"/>
+        <translation>Até</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="280"/>
@@ -24083,12 +24089,12 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="314"/>
         <source>Track count</source>
-        <translation type="unfinished"/>
+        <translation>Contagem de faixas</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="327"/>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>Modo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="346"/>
@@ -24098,25 +24104,25 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="148"/>
         <source>%1 + %2 s</source>
-        <translation type="unfinished"/>
+        <translation>%1 + %2 s</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="150"/>
         <source>%1 - %2 s</source>
         <extracomment>Part of a macro step summary: a time before a time point. %1 is the time point, for example &quot;Project end&quot;. %2 is a number of seconds. &quot;s&quot; is the abbreviation for seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 - %2 s</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="156"/>
         <location filename="../../src/trackedit/internal/selectstep.h" line="43"/>
         <source>Whole project</source>
-        <translation type="unfinished"/>
+        <translation>Projeto inteiro</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="159"/>
         <source>%1 to %2</source>
         <extracomment>Part of a macro step summary: a time range. %1 is the start time, %2 is the end time, for example &quot;Selection start + 1.000 s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 a %2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="168"/>
@@ -24127,7 +24133,7 @@ Você deseja continuar?</translation>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="172"/>
         <source>track %1</source>
         <extracomment>Part of a macro step summary: one track to select. %1 is the track number</extracomment>
-        <translation type="unfinished"/>
+        <translation>faixa %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="174"/>
@@ -24139,13 +24145,13 @@ Você deseja continuar?</translation>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="177"/>
         <source>add %1</source>
         <extracomment>Part of a macro step summary: add tracks to the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>adicionar %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="179"/>
         <source>remove %1</source>
         <extracomment>Part of a macro step summary: remove tracks from the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>remover %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="295"/>
@@ -24156,12 +24162,12 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="27"/>
         <source>Project start</source>
-        <translation type="unfinished"/>
+        <translation>Início do projeto</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="28"/>
         <source>Project end</source>
-        <translation type="unfinished"/>
+        <translation>Fim do projeto</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="29"/>
@@ -24176,7 +24182,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="44"/>
         <source>Custom range</source>
-        <translation type="unfinished"/>
+        <translation>Intervalo personalizado</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="57"/>
@@ -24186,7 +24192,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="58"/>
         <source>Track range</source>
-        <translation type="unfinished"/>
+        <translation>Intervalo de faixa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="202"/>
@@ -24447,7 +24453,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesView.qml" line="103"/>
         <source>Directories list</source>
-        <translation>Pasta</translation>
+        <translation>Lista de pastas</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="76"/>
@@ -24863,7 +24869,7 @@ Você deseja continuar?</translation>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
         <source>Step %1 of %2</source>
-        <translation type="unfinished"/>
+        <translation>Passo %1 de %2</translation>
     </message>
 </context>
 <context>
