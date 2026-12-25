@@ -174,7 +174,7 @@ TEST_F(AppShortcutsScopesTests, CommandWinsOverNoneCommandInSameScope)
 
 TEST_F(AppShortcutsScopesTests, ScopeTitleIsCaseInsensitive)
 {
-    EXPECT_EQ(m_resolver->scopeTitle("timeline").str, m_resolver->scopeTitle("TIMELINE").str);
+    EXPECT_EQ(m_resolver->scopeTitle("timeline").untranslated(), m_resolver->scopeTitle("TIMELINE").untranslated());
 }
 
 TEST_F(AppShortcutsScopesTests, TrackNavigationSectionWinsWhenTrackViewFocused)

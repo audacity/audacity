@@ -112,3 +112,17 @@ TEST_F(MacroManager_MacrosCommandsRegisterTests, TitleShowsAmpersandOfMacroName)
     ASSERT_EQ(infos.size(), 1);
     EXPECT_EQ(infos.front().title.qTranslatedWithoutMnemonic(), "Fade & Normalize");
 }
+
+TEST_F(MacroManager_MacrosCommandsRegisterTests, CopiedTitleKeepsOriginalNameAfterRename)
+{
+    const std::string name = "Café & %1";
+    ASSERT_TRUE(m_repository->save(Macro { name, {} }));
+    ASSERT_EQ(m_register->commandInfoList().size(), 1);
+    const MnemonicString title = m_register->commandInfoList().front().title;
+
+    ASSERT_TRUE(m_repository->rename(name, "Renamed"));
+    ASSERT_THAT(m_register->commandList(), ElementsAre(makeMacroRunCommand("Renamed")));
+
+    EXPECT_FALSE(title.raw().isTranslatable());
+    EXPECT_EQ(title.qTranslatedWithoutMnemonic(), QString::fromStdString(name));
+}
