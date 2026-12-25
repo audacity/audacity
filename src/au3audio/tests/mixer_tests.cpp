@@ -130,4 +130,27 @@ TEST_F(MixerTests, SetTimes_BeforeTheBounds_FetchesFromThere)
     //! [THEN] It fetches from the new start
     EXPECT_NEAR(nextBufferTime(*mixer), 0.1, TIME_TOLERANCE);
 }
+
+/**
+ * @brief The mixer produces every sample up to its end
+ * @details The time left is accumulated buffer by buffer, and truncating it to samples
+ *          dropped the last one for many lengths (issue #13075)
+ */
+TEST_F(MixerTests, Process_UntilTheEnd_ProducesEverySample)
+{
+    const size_t clipSamples = static_cast<size_t>(CLIP_DURATION * SAMPLE_RATE);
+    for (size_t expected = 1000; expected <= clipSamples; expected += 997) {
+        //! [GIVEN] A mixer bounded to a whole number of samples
+        std::unique_ptr<Mixer> mixer = makeMixer(0.0, expected / SAMPLE_RATE);
+
+        //! [WHEN] It is processed until it has nothing left
+        size_t total = 0;
+        while (const size_t produced = mixer->Process(BUFFER_SIZE)) {
+            total += produced;
+        }
+
+        //! [THEN] No sample is missing or added
+        EXPECT_EQ(total, expected);
+    }
+}
 } // namespace au::au3audio
