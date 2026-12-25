@@ -1,3 +1,4 @@
+#include "au3-midi-track/MidiTrack.h"
 /*
 * Audacity: A Digital Audio Editor
 */
@@ -134,6 +135,11 @@ muse::async::Channel<au::trackedit::ClipKey, secs_t, bool> Au3ClipsInteraction::
 
 muse::secs_t Au3ClipsInteraction::clipStartTime(const trackedit::ClipKey& clipKey) const
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        return span ? span->startTime : -1.0;
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     if (!waveTrack) {
         return -1.0;
@@ -147,8 +153,13 @@ muse::secs_t Au3ClipsInteraction::clipStartTime(const trackedit::ClipKey& clipKe
     return clip->GetPlayStartTime();
 }
 
-muse::secs_t Au3ClipsInteraction::clipEndTime(const ClipKey& clipKey) const
+muse::secs_t Au3ClipsInteraction::clipEndTime(const trackedit::ClipKey& clipKey) const
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        return span ? span->endTime() : -1.0;
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     if (!waveTrack) {
         return -1.0;
@@ -164,13 +175,18 @@ muse::secs_t Au3ClipsInteraction::clipEndTime(const ClipKey& clipKey) const
 
 muse::secs_t Au3ClipsInteraction::clipDuration(const trackedit::ClipKey& clipKey) const
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        return span ? span->duration : -1.0;
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
-    IF_ASSERT_FAILED(waveTrack) {
+    if (!waveTrack) {
         return -1.0;
     }
 
     std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, clipKey.itemId);
-    IF_ASSERT_FAILED(clip) {
+    if (!clip) {
         return -1.0;
     }
 
@@ -179,6 +195,14 @@ muse::secs_t Au3ClipsInteraction::clipDuration(const trackedit::ClipKey& clipKey
 
 bool Au3ClipsInteraction::changeClipStartTime(const trackedit::ClipKey& clipKey, secs_t newStartTime, bool completed)
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        if (!span) {
+            return false;
+        }
+        const double dt = std::max(0.0, static_cast<double>(newStartTime)) - span->startTime;
+        return moveClips({ clipKey }, trackedit::secs_t(dt), 0).ret.success();
+    }
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     IF_ASSERT_FAILED(waveTrack) {
         return false;
@@ -435,6 +459,25 @@ bool Au3ClipsInteraction::renderClipPitchAndSpeed(const ClipKey& clipKey)
 
 ITrackDataPtr Au3ClipsInteraction::cutClip(const ClipKey& clipKey)
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        if (!span) {
+            return nullptr;
+        }
+        const trackedit::Clip domClip = DomConverter::clip(midiTrack, span);
+        const double s = span->startTime, e = span->endTime();
+        auto cutTrack = midiTrack->Cut(s, e, false);
+        midiTrack->RemoveClipSpanById(clipKey.itemId);
+        midiTrack->EnsureClipSpans();
+
+        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        if (prj) {
+            prj->notifyAboutClipRemoved(domClip);
+            prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+        }
+        return std::make_shared<Au3TrackData>(std::move(cutTrack));
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     IF_ASSERT_FAILED(waveTrack) {
         return nullptr;
@@ -458,6 +501,15 @@ ITrackDataPtr Au3ClipsInteraction::cutClip(const ClipKey& clipKey)
 
 ITrackDataPtr Au3ClipsInteraction::copyClip(const ClipKey& clipKey)
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        if (!span) {
+            return nullptr;
+        }
+        auto trackCopy = midiTrack->Copy(span->startTime, span->endTime());
+        return std::make_shared<Au3TrackData>(std::move(trackCopy));
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     IF_ASSERT_FAILED(waveTrack) {
         return nullptr;
@@ -469,12 +521,37 @@ ITrackDataPtr Au3ClipsInteraction::copyClip(const ClipKey& clipKey)
     }
 
     auto track = waveTrack->Copy(clip->Start(), clip->End());
-
     return std::make_shared<Au3TrackData>(std::move(track));
 }
 
 std::optional<TimeSpan> Au3ClipsInteraction::removeClip(const trackedit::ClipKey& clipKey)
 {
+    if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+        if (!span) {
+            return std::nullopt;
+        }
+        const trackedit::Clip domClip = DomConverter::clip(midiTrack, span);
+        const double s = span->startTime, e = span->endTime();
+        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        std::vector<au::trackedit::Note> removedNotes;
+        for (const auto& n : midiTrack->GetNotes()) {
+            if (n.clipId == clipKey.itemId || (n.clipId == 0 && n.startTime >= s - 1e-6 && n.startTime < e - 1e-6)) {
+                removedNotes.push_back(DomConverter::note(midiTrack, &n));
+            }
+        }
+        midiTrack->RemoveRegionAndNotes(clipKey.itemId);
+
+        if (prj) {
+            for (const auto& rn : removedNotes) {
+                prj->notifyAboutNoteRemoved(rn);
+            }
+            prj->notifyAboutClipRemoved(domClip);
+            prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+        }
+        return TimeSpan{ s, e };
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
     IF_ASSERT_FAILED(waveTrack) {
         return std::nullopt;
@@ -503,6 +580,30 @@ bool Au3ClipsInteraction::removeClips(const ClipKeyList& clipKeyList, bool moveC
     }
 
     for (const auto& clipKey : clipKeyList) {
+        if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(clipKey.trackId))) {
+            const MidiClipSpan* span = midiTrack->FindClipSpan(clipKey.itemId);
+            if (!span) {
+                return false;
+            }
+            const trackedit::Clip domClip = DomConverter::clip(midiTrack, span);
+            const double s = span->startTime, e = span->endTime();
+            trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+            std::vector<au::trackedit::Note> removedNotes;
+            for (const auto& n : midiTrack->GetNotes()) {
+                if (n.clipId == clipKey.itemId || (n.clipId == 0 && n.startTime >= s - 1e-6 && n.startTime < e - 1e-6)) {
+                    removedNotes.push_back(DomConverter::note(midiTrack, &n));
+                }
+            }
+            midiTrack->RemoveRegionAndNotes(clipKey.itemId);
+            if (prj) {
+                for (const auto& rn : removedNotes) {
+                    prj->notifyAboutNoteRemoved(rn);
+                }
+                prj->notifyAboutClipRemoved(domClip);
+                prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+            }
+            continue;
+        }
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(clipKey.trackId));
         IF_ASSERT_FAILED(waveTrack) {
             return false;
@@ -526,6 +627,120 @@ bool Au3ClipsInteraction::removeClips(const ClipKeyList& clipKeyList, bool moveC
 muse::RetVal<ClipKeyList> Au3ClipsInteraction::moveClips(const ClipKeyList& clipKeyList, secs_t timePositionOffset,
                                                          int trackPositionOffset)
 {
+    if (!clipKeyList.empty()) {
+        bool allMidi = true;
+        for (const auto& key : clipKeyList) {
+            if (!DomAccessor::findMidiTrack(projectRef(), Au3TrackId(key.trackId))) {
+                allMidi = false;
+                break;
+            }
+        }
+        if (allMidi) {
+            ClipKeyList resultKeys = clipKeyList;
+            if (m_busy) {
+                return muse::RetVal<ClipKeyList>::make_ok(resultKeys);
+            }
+            m_busy = true;
+            const muse::Defer defer([&] { m_busy = false; });
+
+            double minStart = 1e18;
+            for (const auto& key : clipKeyList) {
+                if (Au3MidiTrack* mt = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(key.trackId))) {
+                    if (const MidiClipSpan* span = mt->FindClipSpan(key.itemId)) {
+                        minStart = std::min(minStart, span->startTime);
+                    }
+                }
+            }
+            const double dt = std::max(static_cast<double>(timePositionOffset), -minStart);
+
+            if (trackPositionOffset == 0) {
+                const auto prj = globalContext()->currentTrackeditProject();
+                for (const auto& key : clipKeyList) {
+                    if (Au3MidiTrack* mt = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(key.trackId))) {
+                        const MidiClipSpan* beforeSpan = mt->FindClipSpan(key.itemId);
+                        const double oldStart = beforeSpan ? beforeSpan->startTime : 0.0;
+                        const double oldEnd = beforeSpan ? beforeSpan->endTime() : 0.0;
+                        mt->ShiftNotesInSpan(key.itemId, dt);
+                        if (prj) {
+                            if (const MidiClipSpan* sp = mt->FindClipSpan(key.itemId)) {
+                                prj->notifyAboutClipChanged(DomConverter::clip(mt, sp));
+                            }
+                            for (const auto& after : mt->GetNotes()) {
+                                if (after.startTime >= oldStart + dt - 1e-6 && after.startTime < oldEnd + dt + 1e-6) {
+                                    prj->notifyAboutNoteChanged(DomConverter::note(mt, &after));
+                                }
+                            }
+                            prj->notifyAboutTrackChanged(DomConverter::track(mt));
+                        }
+                    }
+                }
+                return muse::RetVal<ClipKeyList>::make_ok(clipKeyList);
+            }
+
+            // Cross-track move between MIDI tracks
+            std::vector<TrackId> midiTrackIds;
+            for (auto* t : Au3TrackList::Get(projectRef()).Any<Au3MidiTrack>()) {
+                midiTrackIds.push_back(t->GetId());
+            }
+            if (midiTrackIds.empty()) {
+                return muse::RetVal<ClipKeyList>::make_ok(clipKeyList);
+            }
+
+            resultKeys.clear();
+            for (const auto& key : clipKeyList) {
+                auto it = std::find(midiTrackIds.begin(), midiTrackIds.end(), key.trackId);
+                if (it == midiTrackIds.end()) {
+                    resultKeys.push_back(key);
+                    continue;
+                }
+                const int srcIdx = static_cast<int>(std::distance(midiTrackIds.begin(), it));
+                const int dstIdx = std::clamp(srcIdx + trackPositionOffset, 0, static_cast<int>(midiTrackIds.size()) - 1);
+                Au3MidiTrack* srcTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(key.trackId));
+                Au3MidiTrack* dstTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(midiTrackIds[dstIdx]));
+                const MidiClipSpan* span = srcTrack ? srcTrack->FindClipSpan(key.itemId) : nullptr;
+                if (!srcTrack || !dstTrack || !span) {
+                    continue;
+                }
+                const double s = span->startTime, e = span->endTime();
+                auto cutHolder = srcTrack->Copy(s, e, true);
+                srcTrack->RemoveRegionAndNotes(key.itemId);
+
+                const double newStart = std::max(0.0, s + dt);
+                dstTrack->Paste(newStart, *cutHolder, false);
+                dstTrack->EnsureClipSpans();
+
+                int64_t bestId = key.itemId;
+                double bestDist = 1e18;
+                for (const auto& sp : dstTrack->GetClipSpans()) {
+                    const double d = std::abs(sp.startTime - newStart);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestId = sp.id;
+                    }
+                }
+                resultKeys.push_back(ClipKey { dstTrack->GetId(), bestId });
+            }
+            {
+                const auto prj = globalContext()->currentTrackeditProject();
+                if (prj) {
+                    for (const auto& tId : midiTrackIds) {
+                        if (Au3MidiTrack* mt = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(tId))) {
+                            prj->notifyAboutTrackChanged(DomConverter::track(mt));
+                        }
+                    }
+                    for (const auto& k : resultKeys) {
+                        if (Au3MidiTrack* mt = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(k.trackId))) {
+                            if (const MidiClipSpan* sp = mt->FindClipSpan(k.itemId)) {
+                                prj->notifyAboutClipAdded(DomConverter::clip(mt, sp));
+                            }
+                        }
+                    }
+                }
+            }
+            return muse::RetVal<ClipKeyList>::make_ok(resultKeys);
+        }
+    }
+
     ClipKeyList newClipKeyList = clipKeyList;
 
     //! NOTE: cannot start moving until previous move is handled
@@ -598,7 +813,6 @@ muse::RetVal<ClipKeyList> Au3ClipsInteraction::moveClips(const ClipKeyList& clip
                 return false;
             }
         }
-        // No early return, meaning that the user did not cancel the operation. Now we can apply the changes.
         for (const auto& [oldOne, newOne] : toReplace) {
             utils::exchangeTrack(Au3TrackList::Get(projectRef()), *oldOne, *newOne);
             prj->notifyAboutTrackChanged(DomConverter::track(newOne.get()));
@@ -855,18 +1069,25 @@ std::optional<secs_t> Au3ClipsInteraction::leftmostClipStartTime(const ClipKeyLi
 {
     std::optional<secs_t> leftmostStartTime;
     for (const auto& selectedClip : clipKeys) {
-        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
-        IF_ASSERT_FAILED(waveTrack) {
+        double t = 0.0;
+        if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(selectedClip.trackId))) {
+            const MidiClipSpan* span = midiTrack->FindClipSpan(selectedClip.itemId);
+            if (!span) {
+                continue;
+            }
+            t = span->startTime;
+        } else if (Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId))) {
+            std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
+            if (!clip) {
+                continue;
+            }
+            t = clip->GetPlayStartTime();
+        } else {
             continue;
         }
 
-        std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
-        IF_ASSERT_FAILED(clip) {
-            continue;
-        }
-
-        if (!leftmostStartTime.has_value() || !muse::RealIsEqualOrMore(clip->GetPlayStartTime(), leftmostStartTime.value())) {
-            leftmostStartTime = clip->GetPlayStartTime();
+        if (!leftmostStartTime.has_value() || !muse::RealIsEqualOrMore(t, leftmostStartTime.value())) {
+            leftmostStartTime = t;
         }
     }
 

@@ -102,7 +102,7 @@ bool SplitToolController::trackSplittable(int trackId) const
     }
 
     const std::optional<trackedit::Track> track = prj->trackeditProject()->track(trackId);
-    return track.has_value() && track->type != trackedit::TrackType::Label;
+    return track.has_value() && (track->type == trackedit::TrackType::Mono || track->type == trackedit::TrackType::Stereo);
 }
 
 void SplitToolController::mouseDown(double pos)

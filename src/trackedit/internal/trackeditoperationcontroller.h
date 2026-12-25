@@ -12,6 +12,7 @@
 #include "itracksinteraction.h"
 #include "iclipsinteraction.h"
 #include "ilabelsinteraction.h"
+#include "inotesinteraction.h"
 #include "itrackeditclipboard.h"
 #include "iprojecthistory.h"
 #include "context/iglobalcontext.h"
@@ -28,6 +29,7 @@ class TrackeditOperationController : public ITrackeditInteraction, public muse::
     muse::ContextInject<ITracksInteraction> tracksInteraction { this };
     muse::ContextInject<IClipsInteraction> clipsInteraction { this };
     muse::ContextInject<ILabelsInteraction> labelsInteraction { this };
+    muse::ContextInject<INotesInteraction> notesInteraction { this };
     muse::ContextInject<ITrackeditClipboard> clipboard { this };
     muse::ContextInject<IProjectHistory> projectHistory { this };
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
@@ -49,6 +51,10 @@ public:
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceClips(const ClipKeyList& clipKeyList) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
+    bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    bool createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration) override;
+    muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
+    muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
 
     bool changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle) override;
     bool changeClipPitch(const ClipKey& clipKey, int pitch) override;
@@ -107,6 +113,14 @@ public:
     bool newMonoTrack() override;
     bool newStereoTrack() override;
     muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) override;
+    muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) override;
+
+    muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) override;
+    muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) override;
+
+    muse::RetVal<NoteKeyList> addNotes(TrackId trackId, const Notes& notes) override;
+    bool setNotes(const Notes& notes, bool consolidate = false) override;
+    bool removeNotes(const NoteKeyList& noteKeys) override;
 
     bool deleteTracks(const TrackIdList& trackIds) override;
     bool duplicateTracks(const TrackIdList& trackIds) override;

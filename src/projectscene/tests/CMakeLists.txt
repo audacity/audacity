@@ -26,6 +26,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/trackheightcontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/wavedatacache_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/wavescenegraph_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/pianorollview_tests.cpp
 
     ${CMAKE_CURRENT_LIST_DIR}/snaptestaccess.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/globalcontextmock.h

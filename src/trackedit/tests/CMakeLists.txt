@@ -24,6 +24,8 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/au3tracksinteraction_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3clipsinteraction_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3labelsinteractions_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/au3notesinteraction_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/miditrack_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3selectioncontroller_tests.cpp
 
     ${CMAKE_CURRENT_LIST_DIR}/changedetection_tests.cpp
@@ -39,6 +41,7 @@ set(MODULE_TEST_LINK
         au3wrap
         effects_base
         au3-label-track
+        au3-midi-track
         au3-project-file-io
         au3-project-history
         au3-realtime-effects

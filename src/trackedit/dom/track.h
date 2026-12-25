@@ -17,7 +17,8 @@ enum class TrackType {
     Undefined,
     Mono,
     Stereo,
-    Label
+    Label,
+    Midi
 };
 
 enum class TrackFormat : int {
@@ -68,6 +69,7 @@ struct Track {
     bool solo = false;
     bool mute = false;
     pan_t pan = 0.0f;
+    muse::String instrument; //!< software instrument reference for MIDI tracks
 };
 
 using TrackList = std::vector<Track>;

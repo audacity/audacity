@@ -38,6 +38,7 @@ MenuItemList CanvasContextMenuModel::makeItems()
         makeMenuItem(trackedit::TRACKEDIT_NEW_MONO_TRACK_COMMAND),
         makeMenuItem(trackedit::TRACKEDIT_NEW_STEREO_TRACK_COMMAND),
         makeMenuItem(trackedit::TRACKEDIT_NEW_LABEL_TRACK_COMMAND),
+        makeMenuItem(trackedit::TRACKEDIT_NEW_MIDI_TRACK_COMMAND),
         makeSeparator(),
         makeMenuItem(trackedit::TRACKEDIT_SELECT_ALL_COMMAND),
         makeMenuItem(trackedit::TRACKEDIT_CLEAR_SELECTION_COMMAND)

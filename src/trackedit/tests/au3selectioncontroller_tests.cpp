@@ -10,6 +10,7 @@
 #include "spectrogram/tests/mocks/frequencyselectioncontrollermock.h"
 
 #include "au3-label-track/LabelTrack.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "au3wrap/internal/domaccessor.h"
 
 namespace au::trackedit {
@@ -408,5 +409,48 @@ TEST_F(Au3SelectionControllerTests, ClipsInRangeSelectionFollowTheSelectedTracks
 
     removeTrack(waveTrackId);
     removeTrack(labelTrackId);
+}
+
+TEST_F(Au3SelectionControllerTests, SelectingMidiClipsDoesNotAssertAndReturnsSpanTimes)
+{
+    auto* midiTrack = ::MidiTrack::Create(Au3TrackList::Get(projectRef()), wxT("MIDI Selection"));
+    ASSERT_NE(midiTrack, nullptr);
+    const TrackId tid = midiTrack->GetId();
+
+    MidiNote n1;
+    midiTrack->CreateRegion(2.0, 0.6);
+    midiTrack->CreateRegion(10.0, 0.6);
+    n1.pitch = 60; n1.velocity = 100; n1.startTime = 2.0; n1.duration = 0.5; n1.channel = 0;
+    MidiNote n2;
+    n2.pitch = 64; n2.velocity = 100; n2.startTime = 10.0; n2.duration = 0.5; n2.channel = 0;
+    midiTrack->AddNotes({ n1, n2 });
+    midiTrack->EnsureClipSpans();
+    const auto spans = midiTrack->GetClipSpans();
+    ASSERT_EQ(spans.size(), 2u);
+
+    m_selectionController->setSelectedClips({ ClipKey { tid, spans[0].id }, ClipKey { tid, spans[1].id } }, true);
+
+    const auto lStart = m_selectionController->leftMostSelectedClipStartTime();
+    const auto rEnd = m_selectionController->rightMostSelectedClipEndTime();
+    ASSERT_TRUE(lStart.has_value());
+    ASSERT_TRUE(rEnd.has_value());
+    EXPECT_NEAR(static_cast<double>(*lStart), spans[0].startTime, 1e-6);
+    EXPECT_NEAR(static_cast<double>(*rEnd), spans[1].endTime(), 1e-6);
+
+    const auto sStart = m_selectionController->selectedClipStartTime();
+    const auto sEnd = m_selectionController->selectedClipEndTime();
+    ASSERT_TRUE(sStart.has_value() && sEnd.has_value());
+    EXPECT_NEAR(static_cast<double>(*sStart), spans[0].startTime, 1e-6);
+    EXPECT_NEAR(static_cast<double>(*sEnd), spans[0].endTime(), 1e-6);
+
+    m_selectionController->setSelectedTracks({ tid }, true);
+    m_selectionController->setDataSelectedStartTime(spans[0].startTime, true);
+    m_selectionController->setDataSelectedEndTime(spans[0].endTime(), true);
+    const auto touching = m_selectionController->clipsIntersectingRangeSelection();
+    EXPECT_EQ(touching.size(), 1u);
+
+    m_selectionController->resetSelectedClips();
+    m_selectionController->resetDataSelection();
+    removeTrack(tid);
 }
 }

@@ -76,6 +76,19 @@ const std::vector<CommandInfo> commandInfos = {
         Decoration(),
         Availability::UI | Availability::MCP
     },
+    CommandInfo{
+        PROJECT_IMPORT_MIDI_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Import MIDI…"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Import MIDI files"),
+        InputSchema({
+                { PROJECT_FILES_PARAM,
+                  Arg(DataType::List, "Paths of the MIDI files to import; asks for files when omitted", Presence::Optional) },
+            }),
+        Decoration(),
+        Availability::UI
+    },
     makeCommandInfo<ImportFileCommand>(),
     CommandInfo{
         PROJECT_IMPORT_STARTUP_MEDIA_COMMAND,
@@ -199,10 +212,13 @@ const std::vector<CommandInfo> commandInfos = {
     CommandInfo{
         PROJECT_EXPORT_MIDI_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
-        TranslatableString("command", "&Export MIDI"),
+        TranslatableString("command", "&Export MIDI…"),
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description", "Export MIDI"),
-        InputSchema(),
+        InputSchema({
+                { PROJECT_TRACK_ID_PARAM,
+                  Arg(DataType::Int, "MIDI track id; exports the selected or first MIDI track when omitted", Presence::Optional) },
+            }),
         Decoration(),
         Availability::UI
     },

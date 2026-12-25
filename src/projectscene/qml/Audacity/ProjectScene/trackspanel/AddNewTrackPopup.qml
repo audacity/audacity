@@ -56,6 +56,12 @@ StyledPopupView {
                     icon: IconCode.LOOP_IN,
                     text: qsTrc("projectscene", "Label"),
                     enabled: true
+                },
+                {
+                    type: TrackType.MIDI,
+                    icon: IconCode.MUSIC_NOTES,
+                    text: qsTrc("projectscene", "MIDI"),
+                    enabled: true
                 }
             ]
 

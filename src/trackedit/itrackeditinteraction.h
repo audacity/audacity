@@ -1,6 +1,8 @@
 #pragma once
 
 #include "dom/track.h"
+#include "dom/instrument.h"
+#include "dom/note.h"
 
 #include "global/modularity/imoduleinterface.h"
 #include "global/types/string.h"
@@ -34,6 +36,10 @@ public:
     virtual bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) = 0;
     virtual bool silenceClips(const ClipKeyList& clipKeyList) = 0;
     virtual bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) = 0;
+    virtual bool setTrackInstrument(const TrackId trackId, const muse::String& instrumentRef) = 0;
+    virtual bool createMidiRegion(const TrackId trackId, double startTime, double duration) = 0;
+    virtual muse::RetVal<muse::String> importSoundFont(const std::string& filePath) = 0;
+    virtual muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) = 0;
 
     virtual bool changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle) = 0;
     virtual bool changeClipPitch(const ClipKey& clipKey, int pitch) = 0;
@@ -94,6 +100,14 @@ public:
     virtual bool newMonoTrack() = 0;
     virtual bool newStereoTrack() = 0;
     virtual muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) = 0;
+    virtual muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) = 0;
+
+    virtual muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) = 0;
+    virtual muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) = 0;
+
+    virtual muse::RetVal<NoteKeyList> addNotes(TrackId trackId, const Notes& notes) = 0;
+    virtual bool setNotes(const Notes& notes, bool consolidate = false) = 0;
+    virtual bool removeNotes(const NoteKeyList& noteKeys) = 0;
 
     virtual bool deleteTracks(const TrackIdList& trackIds) = 0;
     virtual bool duplicateTracks(const TrackIdList& trackIds) = 0;

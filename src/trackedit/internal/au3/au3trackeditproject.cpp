@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "au3-label-track/LabelTrack.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "au3-track/Track.h"
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-time-track/TimeTrack.h"
@@ -234,6 +235,11 @@ void Au3TrackeditProject::onTrackDataChanged(const TrackId& trackId)
     if (labelIt != m_labelsChanged.end()) {
         labelIt->second.changed();
     }
+
+    auto noteIt = m_notesChanged.find(trackId);
+    if (noteIt != m_notesChanged.end()) {
+        noteIt->second.changed();
+    }
 }
 
 void Au3TrackeditProject::onProjectTempoChange(double newTempo)
@@ -249,6 +255,13 @@ void Au3TrackeditProject::onProjectTempoChange(double newTempo)
 au::trackedit::Clips Au3TrackeditProject::getClips(const TrackId& trackId) const
 {
     au::trackedit::Clips clips;
+
+    if (const Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(trackId))) {
+        for (const auto& span : midiTrack->GetClipSpans()) {
+            clips.push_back(DomConverter::clip(midiTrack, &span));
+        }
+        return clips;
+    }
 
     const Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(*m_impl->prj, Au3TrackId(trackId));
     if (!waveTrack) {
@@ -281,6 +294,24 @@ au::trackedit::Labels Au3TrackeditProject::getLabels(const TrackId& trackId) con
     return labels;
 }
 
+au::trackedit::Notes Au3TrackeditProject::getNotes(const TrackId& trackId) const
+{
+    au::trackedit::Notes notes;
+
+    const Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(trackId));
+    if (!midiTrack) {
+        return notes;
+    }
+
+    const auto& au3notes = midiTrack->GetNotes();
+    notes.reserve(au3notes.size());
+    for (const auto& midiNote : au3notes) {
+        notes.push_back(DomConverter::note(midiTrack, &midiNote));
+    }
+
+    return notes;
+}
+
 muse::async::NotifyList<au::trackedit::Clip> Au3TrackeditProject::clipList(const au::trackedit::TrackId& trackId) const
 {
     au::trackedit::Clips clips = getClips(trackId);
@@ -311,6 +342,22 @@ muse::async::NotifyList<au::trackedit::Label> Au3TrackeditProject::labelList(con
     labelNotifyList.setNotify(notifier.notify());
 
     return labelNotifyList;
+}
+
+muse::async::NotifyList<au::trackedit::Note> Au3TrackeditProject::noteList(const au::trackedit::TrackId& trackId) const
+{
+    au::trackedit::Notes notes = getNotes(trackId);
+    muse::async::NotifyList<au::trackedit::Note> noteNotifyList;
+
+    noteNotifyList.reserve(notes.size());
+    for (Note& note : notes) {
+        noteNotifyList.push_back(std::move(note));
+    }
+
+    async::ChangedNotifier<Note>& notifier = m_notesChanged[trackId];
+    noteNotifyList.setNotify(notifier.notify());
+
+    return noteNotifyList;
 }
 
 au::trackedit::ItemTimeSpanList Au3TrackeditProject::itemTimeSpansSorted(const au::trackedit::TrackId& trackId) const
@@ -408,6 +455,11 @@ void Au3TrackeditProject::notifyAboutTrackMoved(const Track& track, int pos)
 
 au::trackedit::Clip Au3TrackeditProject::clip(const ClipKey& key) const
 {
+    if (const Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(key.trackId))) {
+        const MidiClipSpan* span = midiTrack->FindClipSpan(key.itemId);
+        return span ? DomConverter::clip(midiTrack, span) : Clip();
+    }
+
     Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(*m_impl->prj, Au3TrackId(key.trackId));
     if (!waveTrack) {
         return Clip();
@@ -434,6 +486,36 @@ au::trackedit::Label Au3TrackeditProject::label(const LabelKey& key) const
     }
 
     return DomConverter::label(labelTrack, au3Label);
+}
+
+au::trackedit::Note Au3TrackeditProject::note(const au::trackedit::NoteKey& key) const
+{
+    Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(*m_impl->prj, Au3TrackId(key.trackId));
+    if (!midiTrack) {
+        return Note();
+    }
+
+    const MidiNote* au3note = midiTrack->FindNote(key.itemId);
+    if (!au3note) {
+        return Note();
+    }
+
+    return DomConverter::note(midiTrack, au3note);
+}
+
+void Au3TrackeditProject::notifyAboutNoteChanged(const Note& note)
+{
+    m_notesChanged[note.key.trackId].itemChanged(note);
+}
+
+void Au3TrackeditProject::notifyAboutNoteAdded(const Note& note)
+{
+    m_notesChanged[note.key.trackId].itemAdded(note);
+}
+
+void Au3TrackeditProject::notifyAboutNoteRemoved(const Note& note)
+{
+    m_notesChanged[note.key.trackId].itemRemoved(note);
 }
 
 void Au3TrackeditProject::notifyAboutTrackClipListChanged(const Track& track)
@@ -603,6 +685,7 @@ TracksAndItems Au3TrackeditProject::buildTracksAndItems() const
 
     newCache.clips.reserve(newCache.tracks.size());
     newCache.labels.reserve(newCache.tracks.size());
+    newCache.notes.reserve(newCache.tracks.size());
 
     for (const Track& track : newCache.tracks) {
         trackedit::Clips clips = getClips(track.id);
@@ -610,6 +693,9 @@ TracksAndItems Au3TrackeditProject::buildTracksAndItems() const
 
         trackedit::Labels labels = getLabels(track.id);
         newCache.labels.push_back(std::move(labels));
+
+        trackedit::Notes notes = getNotes(track.id);
+        newCache.notes.push_back(std::move(notes));
     }
 
     return newCache;

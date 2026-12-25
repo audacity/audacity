@@ -10,6 +10,7 @@
 #include "au3-time-frequency-selection/SelectedRegion.h"
 #include "au3-track/Track.h"
 #include "au3-wave-track/WaveTrack.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "au3-clip-processing/PlayableSequenceFactory.h"
 #include "au3-audio-devices/AudioIOBase.h"
 #include "au3-audio-io/ProjectAudioIO.h"
@@ -143,7 +144,7 @@ void Au3Player::play(std::optional<muse::secs_t> startTime)
     if (nonWaveToo) {
         hasaudio = !tracks.Any<PlayableTrack>().empty();
     } else {
-        hasaudio = !tracks.Any<Au3WaveTrack>().empty();
+        hasaudio = !tracks.Any<Au3WaveTrack>().empty() || !tracks.Any<Au3MidiTrack>().empty();
     }
 
     double latestEnd = playableEndTime();
@@ -649,6 +650,14 @@ TransportSequences Au3Player::makeTransportTracks(Au3TrackList& trackList, bool 
         for (auto pTrack : range) {
             result.playbackSequences.push_back(
                 PlayableSequenceFactory::Create(*pTrack, pTrack->GetClipInterfaces()));
+        }
+    }
+    {
+        const auto range = trackList.Any<Au3MidiTrack>()
+                           + (selectedOnly ? &Au3Track::IsSelected : &Au3Track::Any);
+        for (auto pTrack : range) {
+            result.playbackSequences.push_back(
+                std::dynamic_pointer_cast<const PlayableSequence>(pTrack->SharedPointer<const Track>()));
         }
     }
     return result;

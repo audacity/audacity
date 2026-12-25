@@ -30,6 +30,10 @@ private:
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceClips(const ClipKeyList& clipKeyList) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
+    bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    bool createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration) override;
+    muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
+    muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
     bool changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle) override;
     bool changeClipPitch(const ClipKey& clipKey, int pitch) override;
     bool resetClipPitch(const ClipKey& clipKey) override;
@@ -85,6 +89,14 @@ private:
     bool newMonoTrack() override;
     bool newStereoTrack() override;
     muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) override;
+    muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) override;
+
+    muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) override;
+    muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) override;
+
+    muse::RetVal<NoteKeyList> addNotes(TrackId trackId, const Notes& notes) override;
+    bool setNotes(const Notes& notes, bool consolidate = false) override;
+    bool removeNotes(const NoteKeyList& noteKeys) override;
 
     bool deleteTracks(const TrackIdList& trackIds) override;
     bool duplicateTracks(const TrackIdList& trackIds) override;

@@ -3,6 +3,7 @@
 #include <QFileDialog>
 #include <QWindow>
 
+#include <cctype>
 #include <variant>
 
 #include "framework/global/async/async.h"
@@ -127,7 +128,8 @@ void ProjectActionsController::init()
 
     cd->onRequest(this, PROJECT_EXPORT_AUDIO_COMMAND, [this]() { return exportAudio(); });
     cd->onRequest(this, PROJECT_EXPORT_LABELS_COMMAND, [this](const Params& params) { return exportLabels(params); });
-    cd->onRequest(this, PROJECT_EXPORT_MIDI_COMMAND, [this]() { return exportMIDI(); });
+    cd->onRequest(this, PROJECT_EXPORT_MIDI_COMMAND, [this](const Params& params) { return exportMIDI(params); });
+    cd->onRequest(this, PROJECT_IMPORT_MIDI_COMMAND, [this](const Params& params) { return importMIDI(params); });
 
     cd->onRequest(this, PROJECT_OPEN_METADATA_DIALOG_COMMAND, [this]() { return openMetadataDialog(); });
     cd->onRequest(this, PROJECT_OPEN_CUSTOM_FFMPEG_OPTIONS_COMMAND, [this]() { return openCustomFFmpegOptions(); });
@@ -1745,10 +1747,158 @@ muse::Ret ProjectActionsController::exportLabels(const Params& params)
     return make_ok();
 }
 
-muse::Ret ProjectActionsController::exportMIDI()
+au::trackedit::TrackId ProjectActionsController::findTargetMidiTrack(const Params& params) const
 {
-    NOT_IMPLEMENTED;
-    return make_ret(Ret::Code::NotImplemented);
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (!prj) {
+        return trackedit::INVALID_TRACK;
+    }
+
+    const auto isMidiTrack = [&prj](trackedit::TrackId id) {
+        if (id == trackedit::INVALID_TRACK) {
+            return false;
+        }
+        const auto track = prj->track(id);
+        return track && track->type == trackedit::TrackType::Midi;
+    };
+
+    const trackedit::TrackId paramTrackId = params.at(PROJECT_TRACK_ID_PARAM, Val(static_cast<int64_t>(-1))).toInt64();
+    if (isMidiTrack(paramTrackId)) {
+        return paramTrackId;
+    }
+
+    for (const trackedit::TrackId id : selectionController()->selectedTracks()) {
+        if (isMidiTrack(id)) {
+            return id;
+        }
+    }
+
+    for (const trackedit::Track& track : prj->trackList()) {
+        if (track.type == trackedit::TrackType::Midi) {
+            return track.id;
+        }
+    }
+
+    return trackedit::INVALID_TRACK;
+}
+
+muse::Ret ProjectActionsController::exportMIDI(const Params& params)
+{
+    const trackedit::TrackId trackId = findTargetMidiTrack(params);
+    if (trackId == trackedit::INVALID_TRACK) {
+        interactive()->error(muse::trc("project", "Export MIDI"), muse::trc("project", "There are no MIDI tracks to export."));
+        return make_ok();
+    }
+
+    const auto prj = globalContext()->currentTrackeditProject();
+    const auto track = prj ? prj->track(trackId) : std::nullopt;
+    std::string baseName = track ? track->title.toStdString() : "midi";
+    for (char& c : baseName) {
+        if (c == '/' || c == '\\') {
+            c = '_';
+        }
+    }
+
+    muse::io::path_t defaultDir = configuration()->lastOpenedProjectsPath();
+    if (defaultDir.empty()) {
+        defaultDir = configuration()->userProjectsPath();
+    }
+    const muse::io::path_t defaultPath = defaultDir.empty()
+                                         ? muse::io::path_t(baseName + ".mid")
+                                         : muse::io::path_t(defaultDir.toStdString() + "/" + baseName + ".mid");
+
+    std::vector<std::string> filter {
+        muse::trc("project", "MIDI files") + " (*.mid *.midi)",
+        muse::trc("project", "All files") + " (*)"
+    };
+
+    auto promise = interactive()->selectSavingFile(muse::trc("project", "Export MIDI"), defaultPath, filter);
+    promise.onResolve(this, [this, trackId](const muse::io::path_t& path) {
+        if (path.empty()) {
+            return;
+        }
+        std::string filePath = path.toStdString();
+        auto endsWithIgnoreCase = [](const std::string& str, const std::string& suffix) {
+            if (str.size() < suffix.size()) {
+                return false;
+            }
+            for (size_t i = 0; i < suffix.size(); ++i) {
+                const char a = str[str.size() - suffix.size() + i];
+                const char b = suffix[i];
+                if (std::tolower(static_cast<unsigned char>(a)) != std::tolower(static_cast<unsigned char>(b))) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        if (!endsWithIgnoreCase(filePath, ".mid") && !endsWithIgnoreCase(filePath, ".midi")) {
+            filePath += ".mid";
+        }
+
+        const muse::Ret ret = trackeditInteraction()->exportMidiTrack(trackId, filePath);
+        if (!ret.success()) {
+            interactive()->error(muse::trc("project", "Export MIDI"),
+                                 ret.text().empty() ? muse::trc("project", "Could not export the MIDI file.") : ret.text());
+        }
+    }).onReject(this, [](int, const std::string&) {
+        // Dialog cancelled
+    });
+
+    return make_ok();
+}
+
+muse::Ret ProjectActionsController::importMIDI(const Params& params)
+{
+    if (!globalContext()->currentProject()) {
+        return make_ret(Ret::Code::NotSupported);
+    }
+
+    if (params.contains(PROJECT_FILES_PARAM)) {
+        muse::io::paths_t filePaths;
+        for (const Val& file : params.at(PROJECT_FILES_PARAM).toList()) {
+            const io::path_t path = file.toPath();
+            if (!path.empty()) {
+                filePaths.push_back(fileSystem()->absoluteFilePath(path).empty() ? path : fileSystem()->absoluteFilePath(path));
+            }
+        }
+        importMidiFilePaths(filePaths);
+        return make_ok();
+    }
+
+    muse::io::path_t defaultDir = configuration()->lastOpenedProjectsPath();
+    if (defaultDir.empty()) {
+        defaultDir = configuration()->userProjectsPath();
+    }
+
+    std::vector<std::string> filter {
+        muse::trc("project", "MIDI files") + " (*.mid *.midi)",
+        muse::trc("project", "All files") + " (*)"
+    };
+
+    auto promise = interactive()->selectOpeningFiles(muse::trc("project", "Import MIDI"), defaultDir, filter);
+    promise.onResolve(this, [this](const muse::io::paths_t& paths) {
+        importMidiFilePaths(paths);
+    }).onReject(this, [](int, const std::string&) {
+        // Dialog cancelled
+    });
+
+    return make_ok();
+}
+
+void ProjectActionsController::importMidiFilePaths(const muse::io::paths_t& filePaths)
+{
+    for (const muse::io::path_t& path : filePaths) {
+        if (path.empty()) {
+            continue;
+        }
+        const muse::RetVal<trackedit::TrackId> result = trackeditInteraction()->importMidiTrack(path.toStdString());
+        if (!result.ret.success()) {
+            interactive()->error(muse::trc("project", "Import MIDI"),
+                                 muse::mtrc("project", "Could not open MIDI file: %1").arg(path.toString()).toStdString());
+        } else {
+            configuration()->setLastOpenedProjectsPath(muse::io::dirpath(path));
+        }
+    }
 }
 
 void ProjectActionsController::undo()

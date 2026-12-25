@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
+#include <limits>
 
 #include "au3-track/Track.h"
 #include "au3-track/TimeWarper.h"
@@ -13,6 +15,9 @@
 #include "au3-wave-track/WaveTrack.h"
 #include "au3-wave-track/WaveClip.h"
 #include "au3-label-track/LabelTrack.h"
+#include "au3-midi-track/MidiTrack.h"
+#include "au3-midi-track/InstrumentCatalog.h"
+#include "au3-numeric-formats/ProjectTimeSignature.h"
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-project-rate/QualitySettings.h"
 #include "au3-effects/MixAndRender.h"
@@ -68,6 +73,14 @@ au::context::IPlaybackStatePtr Au3TracksInteraction::playbackState() const
 bool Au3TracksInteraction::trimTracksData(const std::vector<TrackId>& tracksIds, secs_t begin, secs_t end)
 {
     for (TrackId trackId : tracksIds) {
+        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+            midiTrack->Clear(0.0, begin, false);
+            midiTrack->Clear(end, std::numeric_limits<double>::max(), false);
+            prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+            continue;
+        }
+
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
         IF_ASSERT_FAILED(waveTrack) {
             continue;
@@ -75,7 +88,6 @@ bool Au3TracksInteraction::trimTracksData(const std::vector<TrackId>& tracksIds,
 
         waveTrack->Trim(begin, end);
 
-        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
         prj->notifyAboutTrackChanged(DomConverter::track(waveTrack));
     }
 
@@ -85,13 +97,19 @@ bool Au3TracksInteraction::trimTracksData(const std::vector<TrackId>& tracksIds,
 bool Au3TracksInteraction::silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end)
 {
     for (TrackId trackId : tracksIds) {
+        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+        if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+            midiTrack->Silence(begin, end, {});
+            prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+            continue;
+        }
+
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
         IF_ASSERT_FAILED(waveTrack) {
             return false;
         }
         waveTrack->Silence(begin, end, {});
 
-        trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
         prj->notifyAboutTrackChanged(DomConverter::track(waveTrack));
     }
 
@@ -114,6 +132,67 @@ bool Au3TracksInteraction::changeTrackTitle(const TrackId trackId, const muse::S
     return true;
 }
 
+bool Au3TracksInteraction::setTrackInstrument(const TrackId trackId, const muse::String& instrumentRef)
+{
+    Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
+    if (!track) {
+        return false;
+    }
+
+    track->SetInstrumentRef(instrumentRef.toStdString());
+
+    const trackedit::ITrackeditProjectPtr prj = globalContext()->currentTrackeditProject();
+    if (prj) {
+        prj->notifyAboutTrackChanged(DomConverter::track(track));
+    }
+    return true;
+}
+bool Au3TracksInteraction::createMidiRegion(const TrackId trackId, double startTime, double duration)
+{
+    Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
+    if (!track) {
+        return false;
+    }
+    const int64_t newId = track->CreateRegion(startTime, duration);
+    auto prj = globalContext()->currentTrackeditProject();
+    if (prj) {
+        if (const MidiClipSpan* sp = track->FindClipSpan(newId)) {
+            prj->notifyAboutClipAdded(DomConverter::clip(track, sp));
+        }
+        prj->notifyAboutTrackChanged(DomConverter::track(track));
+    }
+    return true;
+}
+
+
+
+muse::RetVal<muse::String> Au3TracksInteraction::importSoundFont(const std::string& filePath)
+{
+    std::vector<std::string> refs;
+    if (!InstrumentCatalog::instance().importSoundFontFile(filePath, &refs) || refs.empty()) {
+        return muse::RetVal<muse::String>::make_ret(trackedit::make_ret(Err::FileError));
+    }
+    return muse::RetVal<muse::String>::make_ok(muse::String::fromStdString(refs.front()));
+}
+
+muse::RetVal<muse::String> Au3TracksInteraction::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    MidiInstrumentSpec spec;
+    for (int i = 0; i < 6; ++i) {
+        spec.harmonics[i] = params.harmonics[i];
+    }
+    spec.attackSec = params.attack;
+    spec.decayRate = params.decay;
+    spec.sustain = params.sustain;
+    spec.releaseSec = params.release;
+    spec.vibratoRate = params.vibratoRate;
+    spec.vibratoDepth = params.vibratoDepth;
+    spec.detuneRatio = params.detune;
+    spec.unisonMix = params.unison;
+
+    const std::string ref = InstrumentCatalog::instance().saveCustomTone(name, spec, colorHex);
+    return muse::RetVal<muse::String>::make_ok(muse::String::fromStdString(ref));
+}
 bool Au3TracksInteraction::changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex)
 {
     for (const TrackId& trackId : tracksIds) {
@@ -176,10 +255,13 @@ muse::Ret Au3TracksInteraction::paste(const std::vector<ITrackDataPtr>& data, se
     std::vector<Au3TrackDataPtr> labelData;
     std::vector<Au3TrackDataPtr> clipData;
 
+    std::vector<Au3TrackDataPtr> midiData;
     for (const auto& trackData : copiedData) {
         if (trackData->track()) {
             if (dynamic_cast<Au3LabelTrack*>(trackData->track().get()) != nullptr) {
                 labelData.push_back(trackData);
+            } else if (dynamic_cast<Au3MidiTrack*>(trackData->track().get()) != nullptr) {
+                midiData.push_back(trackData);
             } else {
                 clipData.push_back(trackData);
             }
@@ -204,14 +286,24 @@ muse::Ret Au3TracksInteraction::paste(const std::vector<ITrackDataPtr>& data, se
     if (selectedTracks.empty()) {
         const TrackIdList tracksIdsToSelect = pasteIntoNewTracks(copiedData);
         selectionController()->setSelectedTracks(tracksIdsToSelect);
-        trackNavigationController()->setFocus(TrackFocus::track(tracksIdsToSelect.front()));
+        if (!tracksIdsToSelect.empty()) {
+            trackNavigationController()->setFocus(TrackFocus::track(tracksIdsToSelect.front()));
+        }
         projectWasModified = true;
         return muse::make_ok();
     }
 
     muse::Ret result = muse::make_ok();
     TrackIdList finalSelectedTracks;
-    TrackIdList originalSelectedTracks = selectedTracks; // Save original selection for clips
+    const TrackIdList originalSelectedTracks = selectedTracks; // Save original selection
+
+    const auto accumulateSelection = [&finalSelectedTracks, this]() {
+        for (const TrackId id : selectionController()->selectedTracks()) {
+            if (!muse::contains(finalSelectedTracks, id)) {
+                finalSelectedTracks.push_back(id);
+            }
+        }
+    };
 
     // Paste labels if any
     if (!labelData.empty()) {
@@ -220,8 +312,18 @@ muse::Ret Au3TracksInteraction::paste(const std::vector<ITrackDataPtr>& data, se
         if (!result) {
             return result;
         }
-        // pasteLabels sets selection to the label track, save it
-        finalSelectedTracks = selectionController()->selectedTracks();
+        accumulateSelection();
+    }
+
+    // Paste MIDI data if any
+    if (!midiData.empty()) {
+        TrackIdList dstTracksIds = determineDestinationTracksIds(tracks, originalSelectedTracks, midiData, false /*for labels*/,
+                                                                 true /*forMidi*/);
+        result = pasteMidi(midiData, dstTracksIds, begin, moveClips, projectWasModified);
+        if (!result) {
+            return result;
+        }
+        accumulateSelection();
     }
 
     // Paste clips if any
@@ -233,13 +335,13 @@ muse::Ret Au3TracksInteraction::paste(const std::vector<ITrackDataPtr>& data, se
         if (!result) {
             return result;
         }
-        // If we also pasted labels, combine the selections
-        if (!labelData.empty()) {
-            TrackIdList clipSelectedTracks = selectionController()->selectedTracks();
-            finalSelectedTracks.insert(finalSelectedTracks.end(), clipSelectedTracks.begin(), clipSelectedTracks.end());
-            selectionController()->setSelectedTracks(finalSelectedTracks);
-            trackNavigationController()->setFocus(TrackFocus::track(finalSelectedTracks.front()));
-        }
+        accumulateSelection();
+    }
+
+    // Restore the combined selection of everything that was pasted
+    if (finalSelectedTracks.size() > 1 || (!finalSelectedTracks.empty() && !clipData.empty() && (!labelData.empty() || !midiData.empty()))) {
+        selectionController()->setSelectedTracks(finalSelectedTracks);
+        trackNavigationController()->setFocus(TrackFocus::track(finalSelectedTracks.front()));
     }
 
     return result;
@@ -397,6 +499,63 @@ muse::Ret Au3TracksInteraction::pasteClips(const std::vector<Au3TrackDataPtr>& c
     return ok;
 }
 
+muse::Ret Au3TracksInteraction::pasteMidi(const std::vector<Au3TrackDataPtr>& copiedData,
+                                          const TrackIdList& dstTracksIds,
+                                          secs_t begin,
+                                          bool moveClips,
+                                          bool& projectWasModified)
+{
+    projectWasModified = true;
+    auto prj = globalContext()->currentTrackeditProject();
+    auto& tracks = Au3TrackList::Get(projectRef());
+
+    const bool newTracksNeeded = dstTracksIds.size() != copiedData.size();
+
+    for (size_t i = 0; i < dstTracksIds.size(); ++i) {
+        Au3MidiTrack* targetTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(dstTracksIds[i]));
+
+        if (!targetTrack) {
+            targetTrack = ::MidiTrack::Create(tracks);
+            prj->notifyAboutTrackAdded(DomConverter::track(targetTrack));
+        }
+
+        const auto trackToPaste = std::dynamic_pointer_cast<Au3MidiTrack>(copiedData.at(i)->track());
+        IF_ASSERT_FAILED(trackToPaste) {
+            continue;
+        }
+
+        std::unordered_set<int64_t> existingIds;
+        for (const auto& note : targetTrack->GetNotes()) {
+            existingIds.insert(note.id);
+        }
+
+        targetTrack->Paste(begin, *trackToPaste, moveClips);
+        for (const auto& note : targetTrack->GetNotes()) {
+            if (existingIds.find(note.id) == existingIds.end()) {
+                prj->notifyAboutNoteAdded(DomConverter::note(targetTrack, &note));
+            }
+        }
+        prj->notifyAboutTrackChanged(DomConverter::track(targetTrack));
+    }
+
+    if (newTracksNeeded) {
+        std::vector<Au3TrackDataPtr> remainingData(copiedData.begin() + dstTracksIds.size(), copiedData.end());
+        const auto tracksIdsToSelect = pasteIntoNewTracks(remainingData);
+        TrackIdList allDstTracksIds = dstTracksIds;
+        allDstTracksIds.insert(allDstTracksIds.end(), tracksIdsToSelect.begin(), tracksIdsToSelect.end());
+
+        if (!allDstTracksIds.empty()) {
+            selectionController()->setSelectedTracks(allDstTracksIds);
+            trackNavigationController()->setFocus(TrackFocus::track(allDstTracksIds.front()));
+        }
+    } else if (!dstTracksIds.empty()) {
+        selectionController()->setSelectedTracks(dstTracksIds);
+        trackNavigationController()->setFocus(TrackFocus::track(dstTracksIds.front()));
+    }
+
+    return muse::make_ok();
+}
+
 muse::Ret Au3TracksInteraction::pasteLabels(const std::vector<Au3TrackDataPtr>& copiedData,
                                             const TrackIdList& dstTracksIds,
                                             secs_t begin,
@@ -471,11 +630,16 @@ ITrackDataPtr Au3TracksInteraction::cutTrackData(const TrackId trackId, secs_t b
     } else if (Au3LabelTrack* labelTrack = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(trackId))) {
         track = labelTrack->Cut(begin, end, moveClips);
         originTrack = labelTrack;
+    } else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+        track = midiTrack->Cut(begin, end, moveClips);
+        originTrack = midiTrack;
     }
 
     const auto data = std::make_shared<Au3TrackData>(std::move(track));
 
-    prj->notifyAboutTrackChanged(DomConverter::track(originTrack));
+    if (originTrack) {
+        prj->notifyAboutTrackChanged(DomConverter::track(originTrack));
+    }
 
     return data;
 }
@@ -498,6 +662,29 @@ ITrackDataPtr Au3TracksInteraction::copyNonContinuousTrackData(const TrackId tra
             clip->SetPlayStartTime(clip->GetPlayStartTime() + offset);
         }
 
+        return std::make_shared<Au3TrackData>(std::move(clipboardTrack));
+    }
+    // MIDI track: copy notes belonging to selected MIDI clips (time spans)
+    else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+        auto clipboardTrack = std::make_shared<Au3MidiTrack>();
+        clipboardTrack->SetName(midiTrack->GetName());
+        clipboardTrack->SetInstrumentRef(midiTrack->GetInstrumentRef());
+
+        std::vector<MidiNote> toAdd;
+        for (const auto& itemKey : itemKeys) {
+            const MidiClipSpan* span = midiTrack->FindClipSpan(itemKey.itemId);
+            if (!span) {
+                continue;
+            }
+            for (const auto& note : midiTrack->GetNotes()) {
+                if (note.startTime >= span->startTime - 1e-6 && note.startTime < span->endTime()) {
+                    MidiNote copy = note;
+                    copy.startTime = std::max(0.0, note.startTime + offset);
+                    toAdd.push_back(copy);
+                }
+            }
+        }
+        clipboardTrack->AddNotes(toAdd);
         return std::make_shared<Au3TrackData>(std::move(clipboardTrack));
     }
     // Try to find label track
@@ -526,6 +713,8 @@ ITrackDataPtr Au3TracksInteraction::copyContinuousTrackData(const TrackId trackI
         track = waveTrack->Copy(begin, end);
     } else if (Au3LabelTrack* labelTrack = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(trackId))) {
         track = labelTrack->Copy(begin, end);
+    } else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+        track = midiTrack->Copy(begin, end);
     }
 
     return std::make_shared<Au3TrackData>(std::move(track));
@@ -546,9 +735,14 @@ bool Au3TracksInteraction::removeTracksData(const TrackIdList& tracksIds, secs_t
         } else if (Au3LabelTrack* labelTrack = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(trackId))) {
             labelTrack->Clear(begin, end, moveClips);
             track = labelTrack;
+        } else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+            midiTrack->Clear(begin, end, moveClips);
+            track = midiTrack;
         }
 
-        prj->notifyAboutTrackChanged(DomConverter::track(track));
+        if (track) {
+            prj->notifyAboutTrackChanged(DomConverter::track(track));
+        }
     }
 
     return true;
@@ -698,6 +892,9 @@ bool Au3TracksInteraction::duplicateSelectedOnTracks(const TrackIdList& tracksId
         } else if (Au3LabelTrack* labelTrack = DomAccessor::findLabelTrack(projectRef(), Au3TrackId(trackId))) {
             dest = labelTrack->Copy(begin, end, false);
             dest->MoveTo(std::max(static_cast<double>(begin), labelTrack->GetStartTime()));
+        } else if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+            dest = midiTrack->Copy(begin, end, false);
+            dest->MoveTo(std::max(static_cast<double>(begin), midiTrack->GetStartTime()));
         }
 
         if (dest) {
@@ -788,6 +985,58 @@ muse::RetVal<au::trackedit::TrackId> Au3TracksInteraction::newLabelTrack(const m
     trackNavigationController()->setFocus(TrackFocus::track(track->GetId()));
 
     return muse::RetVal<TrackId>::make_ok(track->GetId());
+}
+
+muse::RetVal<au::trackedit::TrackId> Au3TracksInteraction::newMidiTrack(const muse::String& title)
+{
+    auto& tracks = Au3TrackList::Get(projectRef());
+    Au3MidiTrack* track = title.empty() ? ::MidiTrack::Create(tracks) : ::MidiTrack::Create(tracks, wxFromString(title));
+
+    const auto prj = globalContext()->currentTrackeditProject();
+    prj->notifyAboutTrackAdded(DomConverter::track(track));
+
+    selectionController()->setSelectedTracks({ track->GetId() });
+    trackNavigationController()->setFocus(TrackFocus::track(track->GetId()));
+
+    return muse::RetVal<TrackId>::make_ok(track->GetId());
+}
+
+muse::RetVal<au::trackedit::TrackId> Au3TracksInteraction::importMidiTrack(const std::string& filePath)
+{
+    auto& tracks = Au3TrackList::Get(projectRef());
+    auto track = std::make_shared<Au3MidiTrack>();
+
+    if (!track->ImportMIDI(wxFromStdString(filePath))) {
+        return muse::RetVal<TrackId>::make_ret(trackedit::make_ret(Err::FileError));
+    }
+
+    const wxString baseName = wxFromStdString(std::filesystem::path(filePath).stem().string());
+    track->SetName(tracks.MakeUniqueTrackName(baseName.empty() ? MidiTrack::GetDefaultName() : baseName));
+    tracks.Add(track);
+    track->BuildAttachments();
+
+    const auto prj = globalContext()->currentTrackeditProject();
+    prj->notifyAboutTrackAdded(DomConverter::track(track.get()));
+
+    selectionController()->setSelectedTracks({ track->GetId() });
+    trackNavigationController()->setFocus(TrackFocus::track(track->GetId()));
+
+    return muse::RetVal<TrackId>::make_ok(track->GetId());
+}
+
+muse::Ret Au3TracksInteraction::exportMidiTrack(TrackId trackId, const std::string& filePath)
+{
+    Au3MidiTrack* track = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId));
+    if (!track) {
+        return trackedit::make_ret(Err::TrackNotFound);
+    }
+
+    const double bpm = ProjectTimeSignature::Get(projectRef()).GetTempo();
+    if (!track->ExportMIDI(wxFromStdString(filePath), bpm)) {
+        return trackedit::make_ret(Err::FileError);
+    }
+
+    return muse::make_ok();
 }
 
 bool Au3TracksInteraction::deleteTracks(const TrackIdList& trackIds)
@@ -1551,6 +1800,9 @@ TrackIdList Au3TracksInteraction::pasteIntoNewTracks(const std::vector<Au3TrackD
     Au3Track* pFirstNewTrack = nullptr;
     for (const auto& data : tracksData) {
         auto pNewTrack = createNewTrackAndPaste(data->track(), tracks, selectedStartTime);
+        if (!pNewTrack) {
+            continue;
+        }
         if (!pFirstNewTrack) {
             pFirstNewTrack = pNewTrack.get();
         }
@@ -1569,6 +1821,11 @@ TrackIdList Au3TracksInteraction::pasteIntoNewTracks(const std::vector<Au3TrackD
             const auto& labels = labelTrack->GetLabels();
             for (size_t i = 0; i < labels.size(); ++i) {
                 prj->notifyAboutLabelAdded(DomConverter::label(labelTrack, &labels[i]));
+            }
+        }
+        else if (Au3MidiTrack* midiTrack = dynamic_cast<Au3MidiTrack*>(pNewTrack.get())) {
+            for (const auto& note : midiTrack->GetNotes()) {
+                prj->notifyAboutNoteAdded(DomConverter::note(midiTrack, &note));
             }
         }
 
@@ -1597,13 +1854,18 @@ std::shared_ptr<au::au3::Au3Track> Au3TracksInteraction::createNewTrackAndPaste(
         newLabelTrack->Paste(begin, *track, false);
         return newLabelTrack->SharedPointer();
     }
+    else if (dynamic_cast<Au3MidiTrack*>(track.get())) {
+        Au3MidiTrack* newMidiTrack = ::MidiTrack::Create(list);
+        newMidiTrack->Paste(begin, *track, false);
+        return newMidiTrack->SharedPointer();
+    }
 
     return nullptr;
 }
 
 TrackIdList Au3TracksInteraction::determineDestinationTracksIds(const std::vector<Track>& tracks, const TrackIdList& destinationTrackIds,
                                                                 const std::vector<Au3TrackDataPtr>& clipboardData,
-                                                                bool forLabels) const
+                                                                bool forLabels, bool forMidi) const
 {
     //! NOTE: determine tracks to which clipboard content will be pasted,
     //! depending on clipboard size, types and currently selected tracks
@@ -1618,9 +1880,14 @@ TrackIdList Au3TracksInteraction::determineDestinationTracksIds(const std::vecto
                && DomConverter::track(data->track().get()).type == TrackType::Label;
     });
 
-    auto matchesFilter = [forLabels](TrackType trackType) -> bool {
-        return forLabels ? trackType == TrackType::Label
-               : trackType == TrackType::Mono || trackType == TrackType::Stereo;
+    auto matchesFilter = [forLabels, forMidi](TrackType trackType) -> bool {
+        if (forLabels) {
+            return trackType == TrackType::Label;
+        }
+        if (forMidi) {
+            return trackType == TrackType::Midi;
+        }
+        return trackType == TrackType::Mono || trackType == TrackType::Stereo;
     };
 
     const size_t clipboardTracksSize = std::count_if(clipboardData.begin(), clipboardData.end(), [&matchesFilter](const auto& data) {
@@ -1863,6 +2130,16 @@ void Au3TracksInteraction::doInsertSilence(const TrackIdList& trackIds, secs_t b
     const auto prj = globalContext()->currentTrackeditProject();
 
     for (const auto& trackId : trackIds) {
+        if (Au3MidiTrack* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(trackId))) {
+            if (!muse::is_zero(duration)) {
+                midiTrack->InsertSilence(begin, duration);
+            } else {
+                midiTrack->Clear(begin, end, false);
+            }
+            prj->notifyAboutTrackChanged(DomConverter::track(midiTrack));
+            continue;
+        }
+
         Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId));
 
         IF_ASSERT_FAILED(waveTrack) {
