@@ -16,32 +16,21 @@ Item {
     property alias navigationSection: navPanel.section
     property alias navigationOrderStart: navPanel.order
 
-    property bool detached: false
-    readonly property bool fullScreen: root.detached && Window.window !== null && Window.window.visibility === Window.FullScreen
-
-    function toggleFullScreen() {
+    function resizeUndockedWindow() {
         const window = root.Window.window
-        if (!window || !root.detached) {
+        if (!window || window.width >= window.height) {
             return
         }
 
-        if (root.fullScreen) {
-            window.showNormal()
-        } else {
-            window.showFullScreen()
-            root.forceActiveFocus()
-        }
+        const width = 560
+        const height = 400
+        window.x -= width - window.width
+        window.width = width
+        window.height = height
     }
 
-    Keys.onShortcutOverride: function (event) {
-        event.accepted = root.fullScreen && event.key === Qt.Key_Escape
-    }
-
-    Keys.onEscapePressed: function (event) {
-        if (root.fullScreen) {
-            root.toggleFullScreen()
-            event.accepted = true
-        }
+    function toggleFullScreen() {
+        fullScreenLoader.active = !fullScreenLoader.active && model.hasVideo
     }
 
     //! Every readout in the bottom row is a number that changes many times a
@@ -73,6 +62,30 @@ Item {
 
     VideoPanelModel {
         id: model
+
+        onStateChanged: {
+            if (!model.hasVideo) {
+                fullScreenLoader.active = false
+            }
+        }
+    }
+
+    onVisibleChanged: {
+        if (!root.visible) {
+            fullScreenLoader.active = false
+        }
+    }
+
+    Loader {
+        id: fullScreenLoader
+
+        active: false
+
+        sourceComponent: VideoFullScreenWindow {
+            panelScreen: root.Screen
+
+            onCloseRequested: fullScreenLoader.active = false
+        }
     }
 
     Component.onCompleted: {
@@ -81,7 +94,7 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: root.fullScreen ? 0 : 8
+        anchors.margins: 8
         spacing: 8
 
         VideoSurfaceItem {
@@ -92,7 +105,7 @@ Item {
 
             MouseArea {
                 anchors.fill: parent
-                enabled: root.detached
+                enabled: model.hasVideo
                 onDoubleClicked: root.toggleFullScreen()
             }
 
@@ -108,7 +121,7 @@ Item {
 
         StyledTextLabel {
             Layout.fillWidth: true
-            visible: model.sourceMismatch && !root.fullScreen
+            visible: model.sourceMismatch
             text: model.warningText
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignLeft
@@ -117,7 +130,6 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            visible: !root.fullScreen
 
             //! The frame on screen and how far it is from the playhead. The
             //! drift is the only place a sync error becomes a number the user

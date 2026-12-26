@@ -3,7 +3,10 @@
 */
 #include "videopanelmenumodel.h"
 
+#include "settings.h"
 #include "translation.h"
+
+#include "project/projectcommands.h"
 
 #include "../videoattachpolicy.h"
 
@@ -13,11 +16,20 @@ using namespace muse::uicomponents;
 static const QString ATTACH_ITEM_ID("video-attach");
 static const QString DETACH_ITEM_ID("video-detach");
 static const QString SET_OFFSET_ITEM_ID("video-set-offset");
+static const QString IMPORT_AUDIO_ITEM_ID("video-import-audio");
 static const QString FULL_SCREEN_ITEM_ID("video-full-screen");
+static const QString KEEP_UNDOCKED_ITEM_ID("video-keep-undocked");
+
+static const muse::Settings::Key KEEP_UNDOCKED("video", "videoPanel/keepUndocked");
 
 VideoPanelMenuModel::VideoPanelMenuModel(QObject* parent)
     : AbstractMenuModel(parent)
 {
+    muse::settings()->setDefaultValue(KEEP_UNDOCKED, muse::Val(true));
+    muse::settings()->valueChanged(KEEP_UNDOCKED).onReceive(this, [this](const muse::Val&) {
+        emit keepUndockedChanged();
+        load();
+    });
 }
 
 void VideoPanelMenuModel::load()
@@ -52,6 +64,12 @@ void VideoPanelMenuModel::load()
     offsetItem->setEnabled(hasVideo);
     items << offsetItem;
 
+    MenuItem* importAudioItem = new MenuItem(this);
+    importAudioItem->setId(IMPORT_AUDIO_ITEM_ID);
+    importAudioItem->setTitle(muse::TranslatableString("video", "Import audio from video"));
+    importAudioItem->setEnabled(hasVideo);
+    items << importAudioItem;
+
     MenuItem* detachItem = new MenuItem(this);
     detachItem->setId(DETACH_ITEM_ID);
     detachItem->setTitle(muse::TranslatableString("video", "Remove video"));
@@ -61,26 +79,27 @@ void VideoPanelMenuModel::load()
     MenuItem* fullScreenItem = new MenuItem(this);
     fullScreenItem->setId(FULL_SCREEN_ITEM_ID);
     fullScreenItem->setTitle(muse::TranslatableString("video", "Full screen"));
-    fullScreenItem->setEnabled(m_detached);
+    fullScreenItem->setEnabled(hasVideo);
     items << fullScreenItem;
+
+    MenuItem* keepUndockedItem = new MenuItem(this);
+    keepUndockedItem->setId(KEEP_UNDOCKED_ITEM_ID);
+    keepUndockedItem->setTitle(muse::TranslatableString("video", "Keep undocked"));
+    keepUndockedItem->setCheckable(true);
+    keepUndockedItem->setChecked(keepUndocked());
+    items << keepUndockedItem;
 
     setItems(items);
 }
 
-bool VideoPanelMenuModel::detached() const
+bool VideoPanelMenuModel::keepUndocked() const
 {
-    return m_detached;
+    return muse::settings()->value(KEEP_UNDOCKED).toBool();
 }
 
-void VideoPanelMenuModel::setDetached(bool detached)
+void VideoPanelMenuModel::setKeepUndocked(bool keep)
 {
-    if (m_detached == detached) {
-        return;
-    }
-
-    m_detached = detached;
-    emit detachedChanged();
-    load();
+    muse::settings()->setSharedValue(KEEP_UNDOCKED, muse::Val(keep));
 }
 
 void VideoPanelMenuModel::handleMenuItem(const QString& itemId)
@@ -90,12 +109,22 @@ void VideoPanelMenuModel::handleMenuItem(const QString& itemId)
         return;
     }
 
+    if (itemId == KEEP_UNDOCKED_ITEM_ID) {
+        setKeepUndocked(!keepUndocked());
+        return;
+    }
+
     if (videoService() == nullptr) {
         return;
     }
 
     if (itemId == ATTACH_ITEM_ID) {
         attach();
+        return;
+    }
+
+    if (itemId == IMPORT_AUDIO_ITEM_ID) {
+        importAudio();
         return;
     }
 
@@ -132,4 +161,11 @@ void VideoPanelMenuModel::attach()
     }
 
     videoService()->attach(path.toStdString());
+}
+
+void VideoPanelMenuModel::importAudio()
+{
+    commandDispatcher()->dispatch(project::PROJECT_IMPORT_COMMAND, {
+        { project::PROJECT_FILES_PARAM, muse::Val(muse::ValList { muse::Val(videoService()->attachedPath()) }) }
+    });
 }

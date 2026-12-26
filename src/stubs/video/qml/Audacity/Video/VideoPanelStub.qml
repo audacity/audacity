@@ -9,4 +9,7 @@ import QtQuick
 Item {
     property var navigationSection
     property int navigationOrderStart
+
+    function toggleFullScreen() {}
+    function resizeUndockedWindow() {}
 }

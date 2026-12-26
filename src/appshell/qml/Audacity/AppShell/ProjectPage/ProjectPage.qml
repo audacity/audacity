@@ -53,10 +53,50 @@ DockPage {
     VideoPanelMenuModel {
         id: videoPanelMenuModel
 
-        detached: videoPanel.floating
+        onKeepUndockedChanged: videoPanelDocking.schedule()
 
         Component.onCompleted: {
             videoPanelMenuModel.load()
+        }
+    }
+
+    Timer {
+        id: videoPanelDocking
+
+        property bool wasFloating: false
+        property bool resizePending: false
+
+        signal undockedByDefault
+
+        interval: 0
+
+        function schedule() {
+            videoPanelDocking.restart()
+        }
+
+        onTriggered: {
+            if (!videoPanel.inited || !videoPanel.isOpen()) {
+                videoPanelDocking.wasFloating = false
+                return
+            }
+
+            if (videoPanel.floating || !videoPanelMenuModel.keepUndocked) {
+                videoPanelDocking.wasFloating = videoPanel.floating
+                if (videoPanel.floating && videoPanelDocking.resizePending) {
+                    videoPanelDocking.undockedByDefault()
+                }
+                videoPanelDocking.resizePending = false
+                return
+            }
+
+            if (videoPanelDocking.wasFloating) {
+                videoPanelDocking.wasFloating = false
+                videoPanelMenuModel.keepUndocked = false
+                return
+            }
+
+            videoPanelDocking.resizePending = true
+            videoPanel.setFloating(true)
         }
     }
 
@@ -536,7 +576,7 @@ DockPage {
 
             contextMenuModel: videoPanelMenuModel
 
-            groupName: root.toolPanelsGroup
+            groupName: videoPanelMenuModel.keepUndocked ? "" : root.toolPanelsGroup
             location: Location.Right
 
             //! NOTE: hidden by default
@@ -546,20 +586,31 @@ DockPage {
             //! below the tracks, not only beside them. Where the picture wants
             //! to be depends on the edit, and a wide short strip over the
             //! timeline is a reasonable place for it.
-            dropDestinations: root.verticalPanelDropDestinations.concat(root.horizontalPanelDropDestinations)
+            dropDestinations: videoPanelMenuModel.keepUndocked ? [] : root.verticalPanelDropDestinations.concat(root.horizontalPanelDropDestinations)
+
+            onFloatingChanged: videoPanelDocking.schedule()
+            onVisibleChanged: videoPanelDocking.schedule()
+            onInitedChanged: videoPanelDocking.schedule()
 
             VideoPanel {
                 id: videoPanelContent
 
                 navigationSection: videoPanel.navigationSection
                 navigationOrderStart: videoPanel.contentNavigationPanelOrderStart
-                detached: videoPanel.floating
 
                 Connections {
                     target: videoPanelMenuModel
 
                     function onFullScreenToggleRequested() {
                         videoPanelContent.toggleFullScreen()
+                    }
+                }
+
+                Connections {
+                    target: videoPanelDocking
+
+                    function onUndockedByDefault() {
+                        videoPanelContent.resizeUndockedWindow()
                     }
                 }
             }

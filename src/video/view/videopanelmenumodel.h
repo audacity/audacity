@@ -9,6 +9,7 @@
 #include "global/async/asyncable.h"
 #include "framework/interactive/iinteractive.h"
 #include "modularity/ioc.h"
+#include "rcommand/icommanddispatcher.h"
 
 #include "../ivideoservice.h"
 
@@ -27,7 +28,7 @@ class VideoPanelMenuModel : public muse::uicomponents::AbstractMenuModel
 {
     Q_OBJECT
 
-    Q_PROPERTY(bool detached READ detached WRITE setDetached NOTIFY detachedChanged FINAL)
+    Q_PROPERTY(bool keepUndocked READ keepUndocked WRITE setKeepUndocked NOTIFY keepUndockedChanged FINAL)
 
 public:
     explicit VideoPanelMenuModel(QObject* parent = nullptr);
@@ -38,21 +39,22 @@ public:
     Q_INVOKABLE void load() override;
     void handleMenuItem(const QString& itemId) override;
 
-    bool detached() const;
-    void setDetached(bool detached);
+    bool keepUndocked() const;
+    void setKeepUndocked(bool keep);
 
 signals:
-    void detachedChanged();
+    void keepUndockedChanged();
     void fullScreenToggleRequested();
 
 private:
     muse::ContextInject<IVideoService> videoService { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
+    muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
 
     void attach();
+    void importAudio();
 
     bool m_subscribed = false;
-    bool m_detached = false;
 };
 }
 
