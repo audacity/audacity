@@ -35,6 +35,14 @@ Item {
         fullScreenLoader.active = !fullScreenLoader.active && model.hasVideo
     }
 
+    function setUndockedWindowHidden(hidden) {
+        const window = root.Window.window
+        if (window && window.transientParent) {
+            window.opacity = hidden ? 0 : 1
+            window.flags = hidden ? window.flags | Qt.WindowTransparentForInput : window.flags & ~Qt.WindowTransparentForInput
+        }
+    }
+
     //! Every readout in the bottom row is a number that changes many times a
     //! second, and in a proportional face each digit is a different width, so
     //! the row twitches continuously. A fixed-pitch face fixes that.
@@ -128,6 +136,7 @@ Item {
         id: fullScreenLoader
 
         active: false
+        onActiveChanged: root.setUndockedWindowHidden(fullScreenLoader.active)
 
         sourceComponent: VideoFullScreenWindow {
             panelScreen: root.Screen
