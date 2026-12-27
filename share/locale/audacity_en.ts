@@ -216,12 +216,12 @@
         <translation>History</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="478"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="482"/>
         <source>Are you sure you want to revert to factory settings?</source>
         <translation>Are you sure you want to revert to factory settings?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="479"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="483"/>
         <source>This action will reset all your app preferences and custom UI configurations. It also deletes your custom workspaces and shortcuts. You will also need to scan all third party plugins again.
 
 This action will not delete any of your projects.</source>
@@ -230,32 +230,32 @@ This action will not delete any of your projects.</source>
 This action will not delete any of your projects.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="491"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="495"/>
         <source>Revert</source>
         <translation>Revert</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="493"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="497"/>
         <source>Revert to factory settings</source>
         <translation>Revert to factory settings</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="505"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="509"/>
         <source>Would you like to restart Audacity now?</source>
         <translation>Would you like to restart Audacity now?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="506"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="510"/>
         <source>Audacity needs to be restarted for these changes to take effect.</source>
         <translation>Audacity needs to be restarted for these changes to take effect.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="512"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="516"/>
         <source>Restart</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="514"/>
+        <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="518"/>
         <source>Restart Audacity</source>
         <translation>Restart Audacity</translation>
     </message>
@@ -739,17 +739,17 @@ After recovery, save the projects to ensure changes are written to disk.</transl
 <context>
     <name>appshell/dock</name>
     <message>
-        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="64"/>
+        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="67"/>
         <source>Close</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
+        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="123"/>
         <source>Dock</source>
         <translation>Dock</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
+        <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="123"/>
         <source>Undock</source>
         <translation>Undock</translation>
     </message>
@@ -6902,95 +6902,63 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <translation type="unfinished">This will create a .zip file with information about your %1 setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="37"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="38"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="36"/>
         <location filename="../../muse/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="71"/>
         <source>Save diagnostic files</source>
         <translation>Save diagnostic files</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="45"/>
-        <source>Show paths…</source>
-        <translation>Show paths…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="46"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="43"/>
         <source>Show paths</source>
         <translation>Show paths</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="53"/>
-        <source>Show profiler…</source>
-        <translation>Show profiler…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="54"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="50"/>
         <source>Show profiler</source>
         <translation>Show profiler</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="61"/>
-        <source>Show graphics info…</source>
-        <translation>Show graphics info…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="62"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="57"/>
         <source>Show graphics info</source>
         <translation>Show graphics info</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="69"/>
-        <source>Show navigation tree…</source>
-        <translation>Show navigation tree…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="70"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="64"/>
         <source>Show navigation tree</source>
         <translation>Show navigation tree</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="77"/>
-        <source>Show accessibility tree…</source>
-        <translation>Show accessibility tree…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="78"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="71"/>
         <source>Show accessibility tree</source>
         <translation>Show accessibility tree</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="85"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="86"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="78"/>
         <source>Dump accessibility tree to console</source>
         <translation>Dump accessibility tree to console</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="93"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="94"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="85"/>
         <source>Show engraving elements</source>
         <translation>Show engraving elements</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="101"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="102"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="92"/>
         <source>Show engraving undo stack</source>
         <translation>Show engraving undo stack</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="109"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="110"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="99"/>
         <source>Show engraving style options list</source>
         <translation>Show engraving style options list</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="117"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="118"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="106"/>
         <source>Show actions list</source>
         <translation>Show actions list</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="125"/>
-        <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="126"/>
+        <location filename="../../muse/framework/diagnostics/diagnosticscommands.h" line="113"/>
         <source>Show commands list</source>
         <translation type="unfinished">Show commands list</translation>
     </message>
@@ -6998,42 +6966,22 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
 <context>
     <name>dock</name>
     <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="37"/>
-        <source>Set Open</source>
-        <translation type="unfinished">Set Open</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="38"/>
+        <location filename="../../muse/framework/dockwindow/dockcommands.h" line="38"/>
         <source>Dock: Set Open</source>
         <translation type="unfinished">Dock: Set Open</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="48"/>
-        <source>Toggle dock</source>
-        <translation type="unfinished">Toggle dock</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="49"/>
+        <location filename="../../muse/framework/dockwindow/dockcommands.h" line="53"/>
         <source>Dock: Toggle dock</source>
         <translation type="unfinished">Dock: Toggle dock</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="56"/>
-        <source>Toggle dock floating</source>
-        <translation type="unfinished">Toggle dock floating</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="57"/>
+        <location filename="../../muse/framework/dockwindow/dockcommands.h" line="66"/>
         <source>Dock: Toggle dock floating</source>
         <translation type="unfinished">Dock: Toggle dock floating</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="64"/>
-        <source>Restore the &amp;default layout</source>
-        <translation type="unfinished">Restore the &amp;default layout</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="65"/>
+        <location filename="../../muse/framework/dockwindow/dockcommands.h" line="79"/>
         <source>Restore the default layout</source>
         <translation type="unfinished">Restore the default layout</translation>
     </message>
@@ -12947,7 +12895,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/importexport/export/qml/Export/ExportAudioStepDialog.qml" line="197"/>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="734"/>
         <location filename="../../src/importexport/labels/qml/Export/ExportLabelsDialog.qml" line="240"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="155"/>
+        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="157"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="140"/>
         <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="176"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="321"/>
@@ -13238,13 +13186,13 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Milliseconds</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="106"/>
+        <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="101"/>
         <source>Collapse</source>
         <extracomment>Collapse a tree item</extracomment>
         <translation>Collapse</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="108"/>
+        <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="103"/>
         <source>Expand</source>
         <extracomment>Expand a tree item</extracomment>
         <translation>Expand</translation>
@@ -16453,7 +16401,7 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 <context>
     <name>macromanager</name>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="168"/>
+        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="170"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="153"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="91"/>
         <source>Confirm</source>
@@ -17389,162 +17337,82 @@ It will not be loaded.</translation>
 <context>
     <name>navigation</name>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="35"/>
-        <source>Escape</source>
-        <translation>Escape</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="36"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="35"/>
         <source>Navigate escape</source>
         <translation>Navigate escape</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="43"/>
-        <source>Next section</source>
-        <translation>Next section</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="44"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="42"/>
         <source>Navigate next section</source>
         <translation>Navigate next section</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="51"/>
-        <source>Previous section</source>
-        <translation>Previous section</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="52"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="49"/>
         <source>Navigate previous section</source>
         <translation>Navigate previous section</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="59"/>
-        <source>Next panel</source>
-        <translation>Next panel</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="60"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="56"/>
         <source>Navigate next panel</source>
         <translation>Navigate next panel</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="67"/>
-        <source>Previous panel</source>
-        <translation>Previous panel</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="68"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="63"/>
         <source>Navigate previous panel</source>
         <translation>Navigate previous panel</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="75"/>
-        <source>Next tab</source>
-        <translation>Next tab</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="76"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="71"/>
         <source>Navigate next tab</source>
         <translation>Navigate next tab</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="83"/>
-        <source>Previous tab</source>
-        <translation>Previous tab</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="84"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="78"/>
         <source>Navigate previous tab</source>
         <translation>Navigate previous tab</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="91"/>
-        <source>Right</source>
-        <translation>Right</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="92"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="85"/>
         <source>Navigate right</source>
         <translation>Navigate right</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="99"/>
-        <source>Left</source>
-        <translation>Left</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="100"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="92"/>
         <source>Navigate left</source>
         <translation>Navigate left</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="107"/>
-        <source>Up</source>
-        <translation>Up</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="108"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="99"/>
         <source>Navigate up</source>
         <translation>Navigate up</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="115"/>
-        <source>Down</source>
-        <translation>Down</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="116"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="106"/>
         <source>Navigate down</source>
         <translation>Navigate down</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="123"/>
-        <source>First control</source>
-        <translation>First control</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="124"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="113"/>
         <source>Navigate first control</source>
         <translation>Navigate first control</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="131"/>
-        <source>Last control</source>
-        <translation>Last control</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="132"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="120"/>
         <source>Navigate last control</source>
         <translation>Navigate last control</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="139"/>
-        <source>Next row control</source>
-        <translation>Next row control</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="140"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="127"/>
         <source>Navigate next row control</source>
         <translation>Navigate next row control</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="147"/>
-        <source>Previous row control</source>
-        <translation>Previous row control</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="148"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="134"/>
         <source>Navigate previous row control</source>
         <translation>Navigate previous row control</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="155"/>
-        <source>Trigger control</source>
-        <translation>Trigger control</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="156"/>
+        <location filename="../../muse/framework/ui/navigationcommands.h" line="141"/>
         <source>Navigate trigger control</source>
         <translation>Navigate trigger control</translation>
     </message>
@@ -22922,12 +22790,7 @@ Do you want to overwrite them?</translation>
 <context>
     <name>testflow</name>
     <message>
-        <location filename="../../muse/framework/testflow/internal/testflowcommandsregister.cpp" line="36"/>
-        <source>Show scripts</source>
-        <translation>Show scripts</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/testflow/internal/testflowcommandsregister.cpp" line="37"/>
+        <location filename="../../muse/framework/testflow/testflowcommands.h" line="36"/>
         <source>Show scripts…</source>
         <translation>Show scripts…</translation>
     </message>
@@ -24517,7 +24380,7 @@ Do you wish to continue?</translation>
         <translation>hh:mm:ss + hundredths</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="159"/>
+        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="160"/>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="31"/>
         <source>hh:mm:ss + milliseconds</source>
         <translation>hh:mm:ss + milliseconds</translation>
@@ -24805,8 +24668,7 @@ Do you wish to continue?</translation>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="245"/>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="257"/>
-        <location filename="../../muse/framework/update/internal/updatecommandsregister.cpp" line="36"/>
-        <location filename="../../muse/framework/update/internal/updatecommandsregister.cpp" line="37"/>
+        <location filename="../../muse/framework/update/updatecommands.h" line="36"/>
         <source>Check for update</source>
         <translation>Check for update</translation>
     </message>
@@ -24875,26 +24737,22 @@ Do you wish to continue?</translation>
 <context>
     <name>vst</name>
     <message>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="36"/>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="37"/>
+        <location filename="../../muse/framework/vst/vstcommands.h" line="41"/>
         <source>Use old view</source>
         <translation>Use old view</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="44"/>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="45"/>
+        <location filename="../../muse/framework/vst/vstcommands.h" line="49"/>
         <source>Use new view</source>
         <translation>Use new view</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="52"/>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="53"/>
+        <location filename="../../muse/framework/vst/vstcommands.h" line="57"/>
         <source>Open FX editor</source>
         <translation>Open FX editor</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="65"/>
-        <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="66"/>
+        <location filename="../../muse/framework/vst/vstcommands.h" line="76"/>
         <source>Open instrument editor</source>
         <translation>Open instrument editor</translation>
     </message>
@@ -25122,7 +24980,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/WorkspacesDialog.qml" line="34"/>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="47"/>
+        <location filename="../../muse/framework/workspace/workspacecommands.h" line="52"/>
         <source>Edit workspaces</source>
         <translation>Edit workspaces</translation>
     </message>
@@ -25186,19 +25044,12 @@ Template for clip name generation on inserting new empty clip</extracomment>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="36"/>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="37"/>
+        <location filename="../../muse/framework/workspace/workspacecommands.h" line="39"/>
         <source>Select workspace</source>
         <translation>Select workspace</translation>
     </message>
     <message>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="46"/>
-        <source>Edit workspaces…</source>
-        <translation>Edit workspaces…</translation>
-    </message>
-    <message>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="54"/>
-        <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="55"/>
+        <location filename="../../muse/framework/workspace/workspacecommands.h" line="60"/>
         <source>Create new workspace</source>
         <translation>Create new workspace</translation>
     </message>
