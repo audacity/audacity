@@ -60,9 +60,9 @@ void ProjectPageModel::revealVideoPanelIfAttached()
         return;
     }
 
-    commandDispatcher()->dispatch(dock::DOCK_SET_OPEN_COMMAND, {
-        { "dock_name", Val(videoPanelName().toStdString()) },
-        { "open", Val(true) },
+    commandDispatcher()->dispatch(dock::SetOpenCommand {
+        .dockName = videoPanelName().toStdString(),
+        .open = true
     });
 }
 
