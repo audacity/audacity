@@ -11,5 +11,6 @@ QtObject {
 
     signal fullScreenToggleRequested
 
-    function load() {}
+    function load() {
+    }
 }

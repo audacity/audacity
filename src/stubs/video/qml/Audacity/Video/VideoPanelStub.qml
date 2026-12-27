@@ -10,6 +10,8 @@ Item {
     property var navigationSection
     property int navigationOrderStart
 
-    function toggleFullScreen() {}
-    function placeUndockedWindow(area, isFirst) {}
+    function toggleFullScreen() {
+    }
+    function placeUndockedWindow(area, isFirst) {
+    }
 }
