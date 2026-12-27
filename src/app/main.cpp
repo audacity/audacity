@@ -13,6 +13,7 @@
 #include "commandlineparser.h"
 #include "log.h"
 
+#include "framework/global/internal/applicationeventcontroller.h"
 #include "framework/multiwindows/singleinstance.h"
 
 #include "muse_framework_config.h"
@@ -210,13 +211,19 @@ int main(int argc, char** argv)
         qApplication = guiApp;
     }
 
+    //! NOTE On macOS files and urls (e.g. from a browser) are opened with QEvent::FileOpen.
+    //! It may come before the application is set up, so the controller is created as early as possible
+    //! and keeps the event until the context can handle it
+    auto eventController = std::make_shared<muse::ApplicationEventController>();
+    eventController->setPendingEventTypes({ QEvent::FileOpen });
+
     commandLineParser.processBuiltinArgs(*qApplication);
 
     // ====================================================
     // Create and run the application
     // ====================================================
     au::app::AppFactory factory;
-    std::shared_ptr<muse::IApplication> app = factory.newApp(commandLineParser.options());
+    std::shared_ptr<muse::IApplication> app = factory.newApp(commandLineParser.options(), eventController);
 
     app->setup();
 

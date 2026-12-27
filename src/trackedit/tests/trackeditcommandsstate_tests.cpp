@@ -58,7 +58,7 @@ public:
 
     bool enabled(const muse::rcommand::Command& command) const
     {
-        return m_state->commandState(command).enabled;
+        return m_state->commandState(command).enabled();
     }
 
     std::shared_ptr<muse::modularity::Context> m_testCtx;

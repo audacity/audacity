@@ -174,7 +174,7 @@ void NavigableAppMenuModel::setOpenedMenuId(QString openedMenuId)
 
     //! NOTE: after opening the menu, position on the first control
     if (navigationStarted && menuOpened) {
-        commandDispatcher()->dispatch(muse::ui::FIRST_CONTROL_COMMAND);
+        commandDispatcher()->dispatch(muse::ui::FirstControlCommand {});
     }
 
     emit openedMenuIdChanged(m_openedMenuId);

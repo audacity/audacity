@@ -79,9 +79,9 @@ void ProjectPageModel::updatePlaybackMeterVisibility()
                                        && (playbackUiState()->playbackMeterPosition()
                                            == playback::PlaybackMeterPosition::MeterPosition::SideBar);
         muse::async::Async::call(this, [this, meterPanelVisible]() {
-            commandDispatcher()->dispatch(dock::DOCK_SET_OPEN_COMMAND, {
-                { "dock_name", Val(playbackMeterPanelName().toStdString()) },
-                { "open", Val(meterPanelVisible) },
+            commandDispatcher()->dispatch(dock::SetOpenCommand {
+                .dockName = playbackMeterPanelName().toStdString(),
+                .open = meterPanelVisible
             });
         });
     }
@@ -139,5 +139,5 @@ QString ProjectPageModel::statusBarName() const
 
 void ProjectPageModel::toggleDock(const QString& name)
 {
-    commandDispatcher()->dispatch(dock::DOCK_TOGGLE_COMMAND, { { "dock_name", Val(name.toStdString()) } });
+    commandDispatcher()->dispatch(dock::ToggleCommand { .dockName = name.toStdString() });
 }

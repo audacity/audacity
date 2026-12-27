@@ -26,6 +26,7 @@
 
 #include <QString>
 
+#include "global/async/notification.h"
 #include "global/async/promise.h"
 #include "modularity/imoduleinterface.h"
 
@@ -52,7 +53,8 @@ public:
     virtual void setStartupUrl(const QString& url) = 0;
 
     virtual muse::async::Promise<muse::Ret> runOnSplashScreen() = 0;
-    virtual void runAfterSplashScreen() = 0;
+    virtual muse::async::Promise<muse::Ret> runAfterSplashScreen() = 0;
+    virtual muse::async::Notification startupPageOpened() const = 0;
     virtual bool startupCompleted() const = 0;
 };
 }

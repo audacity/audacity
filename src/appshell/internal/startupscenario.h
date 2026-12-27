@@ -74,7 +74,8 @@ public:
     void setStartupUrl(const QString& url) override;
 
     muse::async::Promise<muse::Ret> runOnSplashScreen() override;
-    void runAfterSplashScreen() override;
+    muse::async::Promise<muse::Ret> runAfterSplashScreen() override;
+    muse::async::Notification startupPageOpened() const override;
     bool startupCompleted() const override;
 
 protected:
@@ -104,6 +105,7 @@ private:
     bool m_removeMediaFilesAfterImport = false;
     QString m_startupUrl;
     bool m_startupCompleted = false;
+    muse::async::Notification m_startupPageOpened;
     QTimer m_updateCheckTimer;
 };
 }
