@@ -11,5 +11,5 @@ Item {
     property int navigationOrderStart
 
     function toggleFullScreen() {}
-    function resizeUndockedWindow() {}
+    function placeUndockedWindow(area, isFirst) {}
 }

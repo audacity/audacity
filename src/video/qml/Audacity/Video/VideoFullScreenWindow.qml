@@ -16,8 +16,10 @@ Window {
     signal closeRequested
 
     screen: Qt.application.screens.find(s => s.virtualX === panelScreen.virtualX && s.virtualY === panelScreen.virtualY) ?? null
-    width: Screen.width
-    height: Screen.height
+    x: panelScreen.virtualX
+    y: panelScreen.virtualY
+    width: panelScreen.width
+    height: panelScreen.height
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "black"
     title: qsTrc("video", "Video")

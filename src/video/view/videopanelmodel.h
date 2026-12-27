@@ -29,6 +29,7 @@ class VideoPanelModel : public QObject, public muse::async::Asyncable, public mu
     Q_PROPERTY(bool hasVideo READ hasVideo NOTIFY stateChanged FINAL)
     Q_PROPERTY(QString statusText READ statusText NOTIFY stateChanged FINAL)
     Q_PROPERTY(QString sourceName READ sourceName NOTIFY stateChanged FINAL)
+    Q_PROPERTY(double videoAspect READ videoAspect NOTIFY stateChanged FINAL)
 
     //! The reopened file does not match what was saved with the project.
     Q_PROPERTY(bool sourceMismatch READ sourceMismatch NOTIFY stateChanged FINAL)
@@ -61,6 +62,7 @@ public:
     bool hasVideo() const;
     QString statusText() const;
     QString sourceName() const;
+    double videoAspect() const;
     bool sourceMismatch() const;
     bool needsFFmpeg() const;
 

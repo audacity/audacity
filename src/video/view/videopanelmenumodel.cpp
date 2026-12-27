@@ -21,11 +21,13 @@ static const QString FULL_SCREEN_ITEM_ID("video-full-screen");
 static const QString KEEP_UNDOCKED_ITEM_ID("video-keep-undocked");
 
 static const muse::Settings::Key KEEP_UNDOCKED("video", "videoPanel/keepUndocked");
+static const muse::Settings::Key UNDOCKED_ONCE("video", "videoPanel/undockedOnce");
 
 VideoPanelMenuModel::VideoPanelMenuModel(QObject* parent)
     : AbstractMenuModel(parent)
 {
     muse::settings()->setDefaultValue(KEEP_UNDOCKED, muse::Val(true));
+    muse::settings()->setDefaultValue(UNDOCKED_ONCE, muse::Val(false));
     muse::settings()->valueChanged(KEEP_UNDOCKED).onReceive(this, [this](const muse::Val&) {
         emit keepUndockedChanged();
         load();
@@ -100,6 +102,21 @@ bool VideoPanelMenuModel::keepUndocked() const
 void VideoPanelMenuModel::setKeepUndocked(bool keep)
 {
     muse::settings()->setSharedValue(KEEP_UNDOCKED, muse::Val(keep));
+}
+
+bool VideoPanelMenuModel::undockedOnce() const
+{
+    return muse::settings()->value(UNDOCKED_ONCE).toBool();
+}
+
+void VideoPanelMenuModel::setUndockedOnce(bool undocked)
+{
+    if (undockedOnce() == undocked) {
+        return;
+    }
+
+    muse::settings()->setSharedValue(UNDOCKED_ONCE, muse::Val(undocked));
+    emit undockedOnceChanged();
 }
 
 void VideoPanelMenuModel::handleMenuItem(const QString& itemId)

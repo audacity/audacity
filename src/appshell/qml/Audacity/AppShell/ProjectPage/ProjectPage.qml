@@ -42,6 +42,7 @@ DockPage {
     property var topToolKeyNavSec
 
     property ProjectPageModel pageModel: ProjectPageModel {}
+    property Item tracksArea: null
 
     signal externalDropAreaEntered(var drop)
     signal externalDropAreaExited
@@ -64,9 +65,9 @@ DockPage {
         id: videoPanelDocking
 
         property bool wasFloating: false
-        property bool resizePending: false
+        property bool undocking: false
 
-        signal undockedByDefault
+        signal placementRequested(bool isFirst)
 
         interval: 0
 
@@ -82,10 +83,12 @@ DockPage {
 
             if (videoPanel.floating || !videoPanelMenuModel.keepUndocked) {
                 videoPanelDocking.wasFloating = videoPanel.floating
-                if (videoPanel.floating && videoPanelDocking.resizePending) {
-                    videoPanelDocking.undockedByDefault()
+                const isFirst = videoPanelMenuModel.keepUndocked && !videoPanelMenuModel.undockedOnce
+                if (videoPanel.floating && (videoPanelDocking.undocking || isFirst)) {
+                    videoPanelMenuModel.undockedOnce = true
+                    videoPanelDocking.placementRequested(isFirst)
                 }
-                videoPanelDocking.resizePending = false
+                videoPanelDocking.undocking = false
                 return
             }
 
@@ -95,7 +98,7 @@ DockPage {
                 return
             }
 
-            videoPanelDocking.resizePending = true
+            videoPanelDocking.undocking = true
             videoPanel.setFloating(true)
         }
     }
@@ -609,8 +612,8 @@ DockPage {
                 Connections {
                     target: videoPanelDocking
 
-                    function onUndockedByDefault() {
-                        videoPanelContent.resizeUndockedWindow()
+                    function onPlacementRequested(isFirst) {
+                        videoPanelContent.placeUndockedWindow(root.tracksArea, isFirst)
                     }
                 }
             }
@@ -625,6 +628,10 @@ DockPage {
         navDefaultControl: tracksNavModel.defaultNavigationControl
 
         timelineNavigationSection: root.timelineKeyNavSec
+
+        Component.onCompleted: {
+            root.tracksArea = tracksItemsView
+        }
 
         Binding {
             target: tracksNavModel

@@ -16,17 +16,19 @@ Item {
     property alias navigationSection: navPanel.section
     property alias navigationOrderStart: navPanel.order
 
-    function resizeUndockedWindow() {
+    function placeUndockedWindow(area, isFirst) {
         const window = root.Window.window
-        if (!window || window.width >= window.height) {
-            return
+        if (window && (isFirst || window.height >= area.height)) {
+            placementTimer.area = area
+            placementTimer.settledCount = 0
+            placementTimer.restart()
+            placementTimeout.restart()
         }
+    }
 
-        const width = 560
-        const height = 400
-        window.x -= width - window.width
-        window.width = width
-        window.height = height
+    function fittedPictureSize(maxWidth, maxHeight) {
+        const height = Math.min(maxHeight, maxWidth / model.videoAspect)
+        return Qt.size(height * model.videoAspect, height)
     }
 
     function toggleFullScreen() {
@@ -74,6 +76,52 @@ Item {
         if (!root.visible) {
             fullScreenLoader.active = false
         }
+    }
+
+    Timer {
+        id: placementTimer
+
+        property Item area: null
+        property int settledCount: 0
+
+        interval: 50
+        repeat: true
+        triggeredOnStart: true
+
+        onTriggered: {
+            const window = root.Window.window
+            if (!window || !root.visible) {
+                placementTimer.stop()
+                return
+            }
+
+            const picture = root.fittedPictureSize(400, 300)
+            const width = Math.round(picture.width + window.width - surface.width)
+            const height = Math.round(picture.height + window.height - surface.height)
+            const corner = area.mapToGlobal(area.width, 0)
+            const x = Math.round(corner.x - width)
+            const y = Math.round(corner.y)
+
+            if (window.x === x && window.y === y && window.width === width && window.height === height) {
+                if (++settledCount >= 6) {
+                    placementTimer.stop()
+                }
+                return
+            }
+
+            settledCount = 0
+            window.x = x
+            window.y = y
+            window.width = width
+            window.height = height
+        }
+    }
+
+    Timer {
+        id: placementTimeout
+
+        interval: 1500
+        onTriggered: placementTimer.stop()
     }
 
     Loader {
@@ -129,7 +177,9 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
             spacing: 8
+            clip: true
 
             //! The frame on screen and how far it is from the playhead. The
             //! drift is the only place a sync error becomes a number the user
@@ -159,6 +209,7 @@ Item {
                 }
 
                 StyledTextLabel {
+                    visible: root.width >= 260
                     text: qsTrc("video", "frame %1").arg(surface.frameNumber)
                     font.family: root.monoFamily
                     opacity: 0.6
@@ -166,7 +217,7 @@ Item {
                 }
 
                 StyledTextLabel {
-                    visible: Math.abs(surface.driftMs) >= 1
+                    visible: root.width >= 260 && Math.abs(surface.driftMs) >= 1
                     text: qsTrc("video", "%1 ms").arg(surface.driftMs > 0 ? "+" + surface.driftMs : surface.driftMs)
                     font.family: root.monoFamily
                     opacity: 0.6
@@ -199,6 +250,8 @@ Item {
             //! Which file is on screen matters far less than where in it we
             //! are, so it sits at the far end and stays quiet.
             StyledTextLabel {
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 Layout.maximumWidth: root.width * 0.4
                 horizontalAlignment: Text.AlignRight
                 text: model.hasVideo ? model.sourceName : ""

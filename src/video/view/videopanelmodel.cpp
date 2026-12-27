@@ -165,6 +165,12 @@ QString VideoPanelModel::warningText() const
                       "It may have been replaced or re-encoded.");
 }
 
+double VideoPanelModel::videoAspect() const
+{
+    const VideoStreamInfo& info = videoService()->streamInfo();
+    return info.isValid() ? double(info.width) / info.height : 16.0 / 9.0;
+}
+
 QString VideoPanelModel::statusText() const
 {
     if (videoService() == nullptr) {

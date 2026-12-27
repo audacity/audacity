@@ -7,6 +7,7 @@ import QtQuick
 //! a row count, and none is offered, so the menu keeps its built-in items.
 QtObject {
     property bool keepUndocked: false
+    property bool undockedOnce: true
 
     signal fullScreenToggleRequested
 

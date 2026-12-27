@@ -29,6 +29,7 @@ class VideoPanelMenuModel : public muse::uicomponents::AbstractMenuModel
     Q_OBJECT
 
     Q_PROPERTY(bool keepUndocked READ keepUndocked WRITE setKeepUndocked NOTIFY keepUndockedChanged FINAL)
+    Q_PROPERTY(bool undockedOnce READ undockedOnce WRITE setUndockedOnce NOTIFY undockedOnceChanged FINAL)
 
 public:
     explicit VideoPanelMenuModel(QObject* parent = nullptr);
@@ -42,8 +43,12 @@ public:
     bool keepUndocked() const;
     void setKeepUndocked(bool keep);
 
+    bool undockedOnce() const;
+    void setUndockedOnce(bool undocked);
+
 signals:
     void keepUndockedChanged();
+    void undockedOnceChanged();
     void fullScreenToggleRequested();
 
 private:
