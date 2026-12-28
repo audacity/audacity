@@ -38,13 +38,10 @@ Here is the track chain:
 
 ```mermaid
 flowchart LR
-    C[sequence's graph] --> S[PlayheadMappingNode] --> End[EndOfTrackNode] --> FX[EffectsNode] --> MS[MuteSoloNode] --> GP[GainPanNode] --> Meter[MeterTapNode]
+    C[sequence's graph] --> S[PlayheadMappingNode] --> End[EndOfTrackNode] --> FX[EffectsNode]
     style S fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style End fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style FX fill:#a5c9a1,stroke:#4f7a4a,color:#000
-    style MS fill:#a5c9a1,stroke:#4f7a4a,color:#000
-    style GP fill:#a5c9a1,stroke:#4f7a4a,color:#000
-    style Meter fill:#a5c9a1,stroke:#4f7a4a,color:#000
     style C fill:#dcdcdc,stroke:#707070,color:#000
 ```
 
