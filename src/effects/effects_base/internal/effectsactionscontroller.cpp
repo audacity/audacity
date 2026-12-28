@@ -119,7 +119,7 @@ muse::Ret EffectsActionsController::applyEffect(const EffectId& effectId, const 
     playbackController()->stop();
     const muse::Ret ret = effectExecutionScenario()->performEffect(effectId, effectParams);
     if (!ret) {
-        LOGE() << "applyEffect failed: effectId=" << effectId << ", code=" << ret.code() << ", text=" << ret.text();
+        LOGE() << "applyEffect failed: effectId=" << effectId << ", code=" << ret.code().value() << ", text=" << ret.text();
     }
     return ret;
 }
