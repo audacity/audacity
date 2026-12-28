@@ -344,7 +344,7 @@ std::optional<size_t> MixerSource::Acquire(Buffers& data, size_t bound)
     bool hasEndTime = mT1 < std::numeric_limits<decltype(mT1)>::max();
 
     const sampleCount requested = sampleCount { bound };
-    const sampleCount available = hasEndTime ? sampleCount { (mT1 - mTime) * mRate } : sampleCount::max();
+    const sampleCount available = hasEndTime ? sampleCount { (mT1 - mTime) * mRate + 0.5 } : sampleCount::max();
 
     const auto target = std::min(requested, available).as_size_t();
 
