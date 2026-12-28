@@ -14,6 +14,7 @@
 
 namespace au::audio {
 class AudioConfiguration;
+class Au3AudioDriverController;
 
 class AudioEngineSwitcher final : public IAudioEngine, public IAudioDriverController, public IAudioBackendRegister
 {
@@ -106,7 +107,7 @@ private:
     const std::shared_ptr<AudioConfiguration> m_configuration;
     std::vector<AudioBackend> m_backends;
     std::shared_ptr<IAudioEngine> m_engine;
-    std::shared_ptr<IAudioDriverController> m_driver;
+    std::shared_ptr<Au3AudioDriverController> m_driver;
 
     std::unique_ptr<muse::async::Asyncable> m_backendSubscriptions;
 

@@ -13,13 +13,13 @@
 #include "audio/iaudiostreamsuspender.h"
 #include "mocks/audioenginemock.h"
 
-#include "../internal/au3audiodrivercontroller.h"
-#include "../internal/portaudiodevices.h"
+#include "audio/driver/au3audiodrivercontroller.h"
+#include "portaudiodevices/internal/portaudiodevices.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
 
-namespace au::au3audio {
+namespace au::audio {
 namespace {
 struct SuspensionState {
     int suspendCalls = 0;
@@ -86,8 +86,6 @@ public:
         ON_CALL(*m_application, contexts())
         .WillByDefault(Return(std::vector<muse::modularity::ContextPtr> { m_requesterContext, m_ownerContext }));
         m_controller.application.set(m_application);
-
-        m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_controller.audioEngine.set(m_audioEngine);
 
         audio::AudioConfigurationSnapshot initial;
@@ -113,9 +111,9 @@ public:
         m_controller.m_applying = applying;
     }
 
+    const std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
     const std::shared_ptr<audio::AudioConfiguration> m_configuration = std::make_shared<audio::AudioConfiguration>();
-    Au3AudioDriverController m_controller { std::make_unique<PortAudioDevices>(), m_configuration };
-    std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine;
+    Au3AudioDriverController m_controller { std::make_unique<portaudiodevices::PortAudioDevices>(), m_configuration };
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
     muse::modularity::ContextPtr m_ownerContext;
     muse::modularity::ContextPtr m_requesterContext;

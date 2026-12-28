@@ -3,10 +3,10 @@
  */
 #pragma once
 
-#include "iaudiodevices.h"
+#include "audio/driver/iaudiodevices.h"
 
-namespace au::au3audio {
-class PortAudioDevices final : public IAudioDevices
+namespace au::portaudiodevices {
+class PortAudioDevices final : public audio::IAudioDevices
 {
 public:
     std::vector<std::string> apis() const override;
