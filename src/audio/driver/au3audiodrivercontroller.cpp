@@ -370,6 +370,23 @@ AudioStreamRestorer Au3AudioDriverController::suspend(const AudioStreamDescripto
     return suspender ? suspender->suspendForAudioConfiguration(stream.kind) : nullptr;
 }
 
+AudioStreamRestorer Au3AudioDriverController::suspendStream() const
+{
+    const auto stream = audioEngine() ? audioEngine()->currentStream() : std::nullopt;
+    if (!stream) {
+        return [] { return true; };
+    }
+    if (auto restoreStream = suspendOrForceStop(*stream)) {
+        return restoreStream;
+    }
+    // E.g. monitoring for a project whose window is closing, which stopping the transport doesn't stop
+    audioEngine()->stopMonitoring();
+    if (audioEngine()->currentStream()) {
+        return {};
+    }
+    return [] { return true; };
+}
+
 AudioStreamRestorer Au3AudioDriverController::suspendOrForceStop(const AudioStreamDescriptor& stream) const
 {
     if (auto restoreStream = suspend(stream)) {

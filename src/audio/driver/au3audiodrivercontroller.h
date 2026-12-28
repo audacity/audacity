@@ -28,6 +28,8 @@ class Au3AudioDriverController final : public IAudioDriverController, public mus
 public:
     Au3AudioDriverController(std::unique_ptr<IAudioDevices> devices, std::shared_ptr<AudioConfiguration> configuration);
 
+    AudioStreamRestorer suspendStream() const;
+
     void init();
 
     std::vector<std::string> apis() const override;

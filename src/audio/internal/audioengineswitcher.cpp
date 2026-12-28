@@ -7,12 +7,23 @@
 #include <cstdlib>
 
 #include "framework/global/log.h"
+#include "framework/global/settings.h"
 
 #include "audio/driver/au3audiodrivercontroller.h"
 
 #include "audioconfiguration.h"
 
 using namespace au::audio;
+
+namespace {
+const muse::Settings::Key BACKEND_KEY("audio", "audio/backend");
+
+//! Every field: what a change of backend changes
+AudioConfigurationDelta wholeConfiguration()
+{
+    return { ~fieldMask(AudioConfigurationField::None) };
+}
+}
 
 AudioEngineSwitcher::AudioEngineSwitcher(std::shared_ptr<AudioConfiguration> configuration)
     : m_configuration{std::move(configuration)}
@@ -26,19 +37,17 @@ void AudioEngineSwitcher::onAllInited()
         return;
     }
 
-    // TODO: replace with a persistent user setting
-    const char* const requested = std::getenv("AU_AUDIO_BACKEND");
-    const auto backend = std::find_if(m_backends.begin(), m_backends.end(), [requested](const auto& b) {
-        return requested && b.id == requested;
-    });
-    const AudioBackend& chosen = backend != m_backends.end() ? *backend : m_backends.back();
-    if (activate(chosen)) {
-        LOGI() << "audio backend: " << chosen.id;
+    // The environment variable is for testing: it doesn't change the choice
+    const char* const overridden = std::getenv("AU_AUDIO_BACKEND");
+    const auto chosen = overridden ? std::string { overridden } : muse::settings()->value(BACKEND_KEY).toString();
+    const auto backend = findBackend(chosen);
+    if (activate(backend != m_backends.end() ? *backend : m_backends.back())) {
+        LOGI() << "audio backend: " << m_activeId;
         return;
     }
     for (const auto& other : m_backends) {
         if (activate(other)) {
-            LOGW() << "audio backend: " << other.id << ", the chosen one failing";
+            LOGW() << "audio backend: " << m_activeId << ", the chosen one failing";
             return;
         }
     }
@@ -54,15 +63,109 @@ void AudioEngineSwitcher::registerBackend(const AudioBackend& backend)
     m_backends.push_back(backend);
 }
 
+std::vector<AudioBackend>::const_iterator AudioEngineSwitcher::findBackend(const std::string& id) const
+{
+    return std::find_if(m_backends.begin(), m_backends.end(), [&id](const auto& backend) { return backend.id == id; });
+}
+
+std::vector<std::string> AudioEngineSwitcher::backends() const
+{
+    std::vector<std::string> ids;
+    for (const auto& backend : m_backends) {
+        ids.push_back(backend.id);
+    }
+    return ids;
+}
+
+std::string AudioEngineSwitcher::backendTitle(const std::string& id) const
+{
+    const auto it = findBackend(id);
+    if (it == m_backends.end() || it->title.empty()) {
+        return id;
+    }
+    return it->title;
+}
+
+std::string AudioEngineSwitcher::activeBackend() const
+{
+    return m_activeId;
+}
+
+ApplyResult AudioEngineSwitcher::setActiveBackend(const std::string& id)
+{
+    const auto next = findBackend(id);
+    if (next == m_backends.end()) {
+        return { ApplyStatus::InvalidConfiguration };
+    }
+    if (id == m_activeId) {
+        muse::settings()->setSharedValue(BACKEND_KEY, muse::Val(id));
+        return { ApplyStatus::NoChange };
+    }
+
+    // Give up the devices, as a change of audio configuration does
+    AudioStreamRestorer restoreStream = [] { return true; };
+    if (engine().currentStream()) {
+        restoreStream = m_driver->suspendStream();
+        if (!restoreStream) {
+            return { ApplyStatus::OwnerUnavailable };
+        }
+    }
+
+    const auto playbackVolume = engine().getPlaybackVolume();
+    const auto inputVolume = engine().getInputVolume();
+    const auto previous = findBackend(m_activeId);
+    tearDown();
+    const bool created = activate(*next);
+    if (created) {
+        LOGI() << "audio backend: " << id;
+        muse::settings()->setSharedValue(BACKEND_KEY, muse::Val(id));
+    } else {
+        LOGE() << "audio backend " << id << " could not be created";
+        const bool recreated = previous != m_backends.end() && activate(*previous);
+        IF_ASSERT_FAILED(recreated) {
+            return { ApplyStatus::InternalError, true };
+        }
+    }
+    engine().setPlaybackVolume(playbackVolume);
+    engine().setInputVolume(inputVolume);
+    engine().setMonitoredTrack(m_monitoredTrack);
+
+    // Each backend has its devices and configuration
+    m_configuration->notifyChanged(wholeConfiguration());
+    m_audioDeviceListChanged.notify();
+    m_activeBackendChanged.notify();
+
+    const bool restored = restoreStream();
+    return { created ? ApplyStatus::Applied : ApplyStatus::InternalError, !restored };
+}
+
+muse::async::Notification AudioEngineSwitcher::activeBackendChanged() const
+{
+    return m_activeBackendChanged;
+}
+
+void AudioEngineSwitcher::tearDown()
+{
+    // Unsubscribes from the backend's notifications, before the backend goes
+    m_backendSubscriptions.reset();
+    m_engine.reset();
+    m_driver.reset();
+    m_activeId.clear();
+}
+
 bool AudioEngineSwitcher::activate(const AudioBackend& backend)
 {
     auto instance = backend.create();
     if (!instance.engine || !instance.devices) {
         return false;
     }
+    m_activeId = backend.id;
     m_engine = std::move(instance.engine);
     m_driver = std::make_shared<Au3AudioDriverController>(std::move(instance.devices), m_configuration);
     m_driver->init();
+    m_engine->setMonitoredTracks(m_monitoredTracks);
+    m_engine->setPlaybackSpeed(m_playbackSpeed);
+    m_engine->setPlaybackPreservePitch(m_playbackPreservePitch);
 
     m_backendSubscriptions = std::make_unique<muse::async::Asyncable>();
     auto* const subscriptions = m_backendSubscriptions.get();
@@ -174,11 +277,13 @@ void AudioEngineSwitcher::stopMonitoring()
 
 void AudioEngineSwitcher::setMonitoredTrack(std::optional<int64_t> track)
 {
+    m_monitoredTrack = track;
     engine().setMonitoredTrack(track);
 }
 
 void AudioEngineSwitcher::setMonitoredTracks(const std::vector<MonitoredTrack>& tracks)
 {
+    m_monitoredTracks = tracks;
     engine().setMonitoredTracks(tracks);
 }
 
@@ -204,11 +309,13 @@ float AudioEngineSwitcher::getPlaybackVolume() const
 
 void AudioEngineSwitcher::setPlaybackSpeed(double speed)
 {
+    m_playbackSpeed = speed;
     engine().setPlaybackSpeed(speed);
 }
 
 void AudioEngineSwitcher::setPlaybackPreservePitch(bool preserve)
 {
+    m_playbackPreservePitch = preserve;
     engine().setPlaybackPreservePitch(preserve);
 }
 

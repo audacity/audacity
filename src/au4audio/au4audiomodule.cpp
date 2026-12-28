@@ -27,7 +27,7 @@ void Au4AudioModule::resolveImports()
     IF_ASSERT_FAILED(backendRegister) {
         return;
     }
-    backendRegister->registerBackend({ "new-portaudio", [this] () -> audio::AudioBackendInstance {
+    backendRegister->registerBackend({ "new-portaudio", "New audio engine (PortAudio)", [this] () -> audio::AudioBackendInstance {
             const auto portAudio = globalIoc()->resolve<portaudiodevices::IPortAudioDeviceAccess>(mname);
             IF_ASSERT_FAILED(portAudio) return {};
             return { std::make_shared<Au4AudioEngine>(portAudio->createDeviceOpener()), portAudio->createDevices() };
