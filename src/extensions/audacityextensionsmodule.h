@@ -9,7 +9,7 @@
 #include "framework/global/async/asyncable.h"
 #include "framework/global/modularity/imodulesetup.h"
 #include "framework/global/modularity/ioc.h"
-#include "framework/shortcuts_v2/icommandshortcutsregister.h"
+#include "framework/shortcuts/icommandshortcutsregister.h"
 
 namespace au::extensions {
 class AudacityExtensionsModule final : public muse::modularity::IModuleSetup

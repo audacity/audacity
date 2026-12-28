@@ -6,7 +6,7 @@
 #include "framework/interactive/iinteractiveuriregister.h"
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/icommandsstate.h"
-#include "framework/shortcuts_v2/icommandshortcutsregister.h"
+#include "framework/shortcuts/icommandshortcutsregister.h"
 
 #include "context/shortcutscopes.h"
 

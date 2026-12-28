@@ -6,7 +6,7 @@
 #include <memory>
 
 #include "framework/global/modularity/ioc.h"
-#include "framework/shortcuts_v2/ishortcutsresolver.h"
+#include "framework/shortcuts/ishortcutsresolver.h"
 #include "framework/ui/inavigationcontroller.h"
 
 #include "context/iuicontextresolver.h"

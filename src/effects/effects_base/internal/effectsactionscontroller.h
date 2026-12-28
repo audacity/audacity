@@ -11,7 +11,7 @@
 #include "framework/global/async/asyncable.h"
 #include "framework/rcommand/commandable.h"
 #include "framework/rcommand/icommanddispatcher.h"
-#include "framework/shortcuts_v2/icommandshortcutsregister.h"
+#include "framework/shortcuts/icommandshortcutsregister.h"
 
 #include "playback/iplaybackcontroller.h"
 #include "../ieffectexecutionscenario.h"

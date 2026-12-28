@@ -23,7 +23,7 @@
 
 #include "framework/extensions/extensionstypes.h"
 
-#include "framework/shortcuts_v2/shortcutcontext.h"
+#include "framework/shortcuts/shortcutcontext.h"
 #include "log.h"
 
 using namespace au::context;
