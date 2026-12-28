@@ -160,8 +160,6 @@ public:
 
     void SetCaptureMeter(
         const std::shared_ptr<AudacityProject>& project, const std::weak_ptr<IMeterSender>& meter);
-    void SetPlaybackMeter(
-        const std::shared_ptr<AudacityProject>& project, const std::weak_ptr<IMeterSender>& meter);
 
     /** \brief update state after changing what audio devices are selected
      *
