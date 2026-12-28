@@ -5,6 +5,8 @@
 
 #include "framework/global/log.h"
 
+#include "audio/driver/au3audiodrivercontroller.h"
+
 #include "audioconfiguration.h"
 
 using namespace au::audio;
@@ -43,12 +45,13 @@ void AudioEngineSwitcher::registerBackend(const AudioBackend& backend)
 
 bool AudioEngineSwitcher::activate(const AudioBackend& backend)
 {
-    auto instance = backend.create(m_configuration);
-    if (!instance.engine || !instance.driverController) {
+    auto instance = backend.create();
+    if (!instance.engine || !instance.devices) {
         return false;
     }
     m_engine = std::move(instance.engine);
-    m_driver = std::move(instance.driverController);
+    m_driver = std::make_shared<Au3AudioDriverController>(std::move(instance.devices), m_configuration);
+    m_driver->init();
 
     m_backendSubscriptions = std::make_unique<muse::async::Asyncable>();
     auto* const subscriptions = m_backendSubscriptions.get();

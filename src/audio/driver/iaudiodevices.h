@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace au::au3audio {
+namespace au::audio {
 class IAudioDevices
 {
 public:
