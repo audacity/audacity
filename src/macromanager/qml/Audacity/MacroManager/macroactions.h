@@ -9,7 +9,7 @@
 #include "framework/global/modularity/ioc.h"
 #include "framework/global/iglobalconfiguration.h"
 #include "framework/interactive/iinteractive.h"
-#include "framework/shortcuts_v2/icommandshortcutsregister.h"
+#include "framework/shortcuts/icommandshortcutsregister.h"
 #include "macromanager/imacrosrepository.h"
 
 #include "macromanager/macromanagertypes.h"

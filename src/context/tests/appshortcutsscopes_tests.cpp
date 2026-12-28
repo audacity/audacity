@@ -5,7 +5,7 @@
 
 #include "context/internal/appshortcutsscopes.h"
 
-#include "framework/shortcuts_v2/internal/shortcutsresolver.h"
+#include "framework/shortcuts/internal/shortcutsresolver.h"
 
 #include "framework/ui/tests/mocks/navigationmocks.h"
 

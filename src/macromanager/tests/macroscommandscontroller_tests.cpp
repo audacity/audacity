@@ -15,7 +15,7 @@
 #include "global/tests/mocks/applicationmock.h"
 #include "global/tests/mocks/globalconfigurationmock.h"
 #include "rcommand/tests/mocks/commanddispatchermock.h"
-#include "shortcuts_v2/tests/mocks/commandshortcutsregistermock.h"
+#include "shortcuts/tests/mocks/commandshortcutsregistermock.h"
 
 #include "macromanager/macromanagercommands.h"
 #include "macromanager/internal/macroscommandscontroller.h"

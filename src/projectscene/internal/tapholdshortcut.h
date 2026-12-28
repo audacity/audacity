@@ -11,8 +11,8 @@
 #include "modularity/ioc.h"
 #include "async/asyncable.h"
 #include "rcommand/commandtypes.h"
-#include "shortcuts_v2/icommandshortcutsregister.h"
-#include "shortcuts_v2/ishortcutsresolver.h"
+#include "shortcuts/icommandshortcutsregister.h"
+#include "shortcuts/ishortcutsresolver.h"
 
 namespace au::projectscene {
 class TapHoldShortcut : public QObject, public muse::Contextable, public muse::async::Asyncable
