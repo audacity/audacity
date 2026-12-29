@@ -15,11 +15,11 @@ set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio
 option(ENABLE_CRASHPAD_CLIENT "Enable crashpad client" ON)
 
 if (NOT BUILD_NUMBER)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_number.env" BUILD_NUMBER)
+    message(FATAL_ERROR "not set BUILD_NUMBER")
 endif()
 
 if (NOT BUILD_MODE)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
+    message(FATAL_ERROR "not set BUILD_MODE")
 endif()
 
 if (NOT BUILD_REVISION)

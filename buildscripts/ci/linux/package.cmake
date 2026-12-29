@@ -7,11 +7,12 @@ set(ARTIFACTS_DIR "build.artifacts")
 set(BUILD_DIR "build.release")
 
 # Options
+set(BUILD_NUMBER "" CACHE STRING "Build number")
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(PACKARCH "x86_64" CACHE STRING "Package architecture")
 
-if (NOT BUILD_MODE)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
+if (NOT BUILD_NUMBER)
+    message(FATAL_ERROR "not set BUILD_NUMBER")
 endif()
 
 if (NOT BUILD_MODE)

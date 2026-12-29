@@ -106,7 +106,9 @@ jobs:
 
       - name: Configure workflow
         shell: bash
-        run: cmake -DEVENT=workflow_dispatch -DBUILD_MODE=devel -DARTIFACT_INFO="deps_${{ matrix.os }}${{ matrix.arch && format('_{0}', matrix.arch) || '' }}_${{ matrix.mode }}" -P ${CI_DIR}/common/ci_configure.cmake
+        run: |
+          cmake -DEVENT=workflow_dispatch -DBUILD_MODE=devel -DARTIFACT_INFO="deps_${{ matrix.os }}${{ matrix.arch && format('_{0}', matrix.arch) || '' }}_${{ matrix.mode }}" -P ${CI_DIR}/common/ci_configure.cmake
+          echo "BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)" | tee -a $GITHUB_ENV
 
       - name: Build
         shell: bash
@@ -116,9 +118,9 @@ jobs:
           case "${{ matrix.os }}" in
             # crashpad needs no system library; it is never built in system mode
             # (require_tool would have no system tool to resolve), so turn the client off there.
-            linux)   source $HOME/build_tools/environment.sh; cmake -DCRASH_REPORT_URL="''" -DENABLE_CRASHPAD_CLIENT=${{ matrix.mode == 'system' && 'OFF' || 'ON' }} -P ${CI_DIR}/linux/ci_build.cmake ;;
-            macos)   source $HOME/build_tools/environment.sh; cmake -DCRASH_REPORT_URL="''" -P ${CI_DIR}/macos/ci_build.cmake ;;
-            windows) source /c/build_tools/environment.sh;     cmake -DCRASH_REPORT_URL="''" -P ${CI_DIR}/windows/ci_build.cmake ;;
+            linux)   source $HOME/build_tools/environment.sh; cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DCRASH_REPORT_URL="''" -DENABLE_CRASHPAD_CLIENT=${{ matrix.mode == 'system' && 'OFF' || 'ON' }} -P ${CI_DIR}/linux/ci_build.cmake ;;
+            macos)   source $HOME/build_tools/environment.sh; cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DCRASH_REPORT_URL="''" -P ${CI_DIR}/macos/ci_build.cmake ;;
+            windows) source /c/build_tools/environment.sh;     cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DCRASH_REPORT_URL="''" -P ${CI_DIR}/windows/ci_build.cmake ;;
           esac
 
       # The crash-symbol pipeline must work wherever crashpad runs: prebuilt
@@ -190,9 +192,9 @@ jobs:
         shell: bash
         run: |
           case "${{ matrix.os }}" in
-            linux)   cmake -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/linux/package.cmake ;;
-            macos)   cmake -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/macos/package.cmake ;;
-            windows) cmake -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/windows/package.cmake ;;
+            linux)   cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/linux/package.cmake ;;
+            macos)   cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/macos/package.cmake ;;
+            windows) cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/windows/package.cmake ;;
           esac
           # package.cmake's execute_process does not propagate failures; assert
           # the artifact landed.

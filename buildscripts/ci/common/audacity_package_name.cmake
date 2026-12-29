@@ -36,23 +36,15 @@ function(audacity_package_name OUT_VAR OS ARCH EXT)
         set(ARCH "arm64")
     endif()
 
-    # BUILD_MODE and ARTIFACTS_DIR are the calling package script's; when it has
-    # none, muse_package_name() falls back to build.artifacts/env/build_mode.env.
-    set(_from_caller)
-    if (BUILD_MODE)
-        list(APPEND _from_caller MODE "${BUILD_MODE}")
-    endif()
-    if (ARTIFACTS_DIR)
-        list(APPEND _from_caller ARTIFACTS_DIR "${ARTIFACTS_DIR}")
-    endif()
-
+    # BUILD_MODE and BUILD_NUMBER are the calling package script's
     muse_package_name(NAME
         APP audacity
         VERSION "${VERSION}"
         PATTERN "{app}-{os}-{version}-{arch}.{ext}"
         NIGHTLY_PATTERN "{app}-nightly-{os}-{version}.{build}-{arch}.{ext}"
         OS "${OS}" ARCH "${ARCH}" EXT "${EXT}"
-        ${_from_caller}
+        MODE "${BUILD_MODE}"
+        BUILD "${BUILD_NUMBER}"
     )
     set(${OUT_VAR} "${NAME}" PARENT_SCOPE)
 endfunction()
