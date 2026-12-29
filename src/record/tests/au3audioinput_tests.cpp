@@ -16,6 +16,7 @@
 
 #include "au3audio/tests/mocks/audioenginemock.h"
 #include "audio/tests/mocks/audiometersmock.h"
+#include "audio/tests/mocks/audioconfigurationmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -59,6 +60,7 @@ public:
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_meterController = std::make_shared<NiceMock<RecordMeterControllerMock> >();
         m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
+        m_audioConfiguration = std::make_shared<NiceMock<audio::AudioConfigurationMock> >();
 
         ON_CALL(*m_globalContext, currentProjectChanged()).WillByDefault(Return(m_projectChanged));
         ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_currentProject));
@@ -78,9 +80,7 @@ public:
         ON_CALL(*m_audioDriverController, inputDevices())
         .WillByDefault(Return(std::vector<std::string> { "Test Input Device" }));
         ON_CALL(*m_audioDriverController, inputChannelsAvailable()).WillByDefault(Return(2));
-        audio::AudioConfiguration audioConfiguration;
-        audioConfiguration.inputChannels = 2;
-        ON_CALL(*m_audioDriverController, configuration()).WillByDefault(Return(audioConfiguration));
+        ON_CALL(*m_audioConfiguration, inputChannels()).WillByDefault(Return(2));
 
         auto ioc = muse::modularity::ioc(m_context);
         ioc->registerExport<context::IGlobalContext>(MODULE_NAME, m_globalContext);
@@ -95,6 +95,7 @@ public:
         globalIoc->registerExport<audio::IAudioEngine>(MODULE_NAME, m_audioEngine);
         globalIoc->registerExport<IRecordMeterController>(MODULE_NAME, m_meterController);
         globalIoc->registerExport<audio::IAudioDriverController>(MODULE_NAME, m_audioDriverController);
+        globalIoc->registerExport<audio::IAudioConfiguration>(MODULE_NAME, m_audioConfiguration);
 
         initTestProject();
     }
@@ -116,6 +117,7 @@ public:
         globalIoc->unregister<audio::IAudioEngine>(MODULE_NAME);
         globalIoc->unregister<IRecordMeterController>(MODULE_NAME);
         globalIoc->unregister<audio::IAudioDriverController>(MODULE_NAME);
+        globalIoc->unregister<audio::IAudioConfiguration>(MODULE_NAME);
         muse::modularity::removeIoC(m_context);
     }
 
@@ -176,6 +178,7 @@ public:
     std::shared_ptr<audio::AudioEngineMock> m_audioEngine;
     std::shared_ptr<RecordMeterControllerMock> m_meterController;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
+    std::shared_ptr<audio::AudioConfigurationMock> m_audioConfiguration;
 
     muse::async::Notification m_projectChanged;
     muse::async::Notification m_playingChanged;

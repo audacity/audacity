@@ -24,6 +24,7 @@
 #include "au3audio/tests/mocks/audioenginemock.h"
 #include "audio/tests/mocks/audiometersmock.h"
 #include "playback/tests/mocks/playbackconfigurationmock.h"
+#include "audio/tests/mocks/audioconfigurationmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
 
@@ -82,6 +83,7 @@ public:
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_recordConfiguration = std::make_shared<NiceMock<RecordConfigurationMock> >();
         m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
+        m_audioConfiguration = std::make_shared<NiceMock<audio::AudioConfigurationMock> >();
         m_playbackConfiguration = std::make_shared<NiceMock<playback::PlaybackConfigurationMock> >();
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
@@ -96,6 +98,7 @@ public:
         m_record->meters.set(std::make_shared<NiceMock<audio::AudioMetersMock> >());
         m_record->recordConfiguration.set(m_recordConfiguration);
         m_record->audioDriverController.set(m_audioDriverController);
+        m_record->audioConfiguration.set(m_audioConfiguration);
         m_record->playbackConfiguration.set(m_playbackConfiguration);
 
         ON_CALL(*m_globalContext, currentProject())
@@ -119,10 +122,8 @@ public:
         ON_CALL(*m_audioDriverController, inputChannelsAvailable())
         .WillByDefault(Return(2));
 
-        audio::AudioConfiguration audioConfiguration;
-        audioConfiguration.inputChannels = 2;
-        ON_CALL(*m_audioDriverController, configuration())
-        .WillByDefault(Return(audioConfiguration));
+        ON_CALL(*m_audioConfiguration, inputChannels())
+        .WillByDefault(Return(2));
 
         ON_CALL(*m_recordConfiguration, leadInTimeDuration())
         .WillByDefault(Return(2.0));
@@ -212,10 +213,8 @@ public:
 
     void setInputChannels(int channels)
     {
-        audio::AudioConfiguration audioConfiguration;
-        audioConfiguration.inputChannels = channels;
-        ON_CALL(*m_audioDriverController, configuration())
-        .WillByDefault(Return(audioConfiguration));
+        ON_CALL(*m_audioConfiguration, inputChannels())
+        .WillByDefault(Return(channels));
         ON_CALL(*m_audioDriverController, inputChannelsAvailable())
         .WillByDefault(Return(channels));
     }
@@ -254,6 +253,7 @@ public:
     std::shared_ptr<audio::AudioEngineMock> m_audioEngine;
     std::shared_ptr<RecordConfigurationMock> m_recordConfiguration;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
+    std::shared_ptr<audio::AudioConfigurationMock> m_audioConfiguration;
     std::shared_ptr<playback::PlaybackConfigurationMock> m_playbackConfiguration;
     std::shared_ptr<trackedit::ProjectHistoryMock> m_projectHistory;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;

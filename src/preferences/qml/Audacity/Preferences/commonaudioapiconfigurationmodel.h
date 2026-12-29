@@ -30,6 +30,7 @@
 #include "framework/global/modularity/ioc.h"
 #include "framework/interactive/iinteractive.h"
 
+#include "audio/iaudioconfiguration.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "ui/iuiconfiguration.h"
 
@@ -70,6 +71,7 @@ class CommonAudioApiConfigurationModel : public QObject, public muse::async::Asy
     Q_PROPERTY(bool asioUseDeviceSampleRate READ asioUseDeviceSampleRate NOTIFY asioUseDeviceSampleRateChanged)
 
     muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
     muse::ContextInject<muse::IInteractive> interactive { this };

@@ -11,6 +11,7 @@
 
 #include "au3wrap/au3types.h"
 #include "audio/iaudiometers.h"
+#include "audio/iaudioconfiguration.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudioengine.h"
 #include "context/iglobalcontext.h"
@@ -28,6 +29,7 @@ class Au3AudioInput : public IAudioInput, public muse::async::Asyncable, public 
     muse::GlobalInject<record::IRecordConfiguration> configuration;
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
     muse::GlobalInject<record::IRecordMeterController> meterController;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };

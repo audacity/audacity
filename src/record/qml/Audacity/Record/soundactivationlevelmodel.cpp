@@ -31,7 +31,7 @@ void SoundActivationLevelModel::init()
         setLevel(recordConfiguration()->soundActivationLevel());
     });
 
-    audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
+    audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
         if (delta.contains(audio::AudioConfigurationField::InputChannels)) {
             emit recordingChannelsCountChanged();
         }
@@ -91,7 +91,7 @@ void SoundActivationLevelModel::setListening(bool listening)
 
 int SoundActivationLevelModel::recordingChannelsCount() const
 {
-    return audioDriverController()->configuration().inputChannels;
+    return audioConfiguration()->inputChannels();
 }
 
 float SoundActivationLevelModel::leftChannelPressure() const

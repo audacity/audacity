@@ -11,9 +11,6 @@ namespace au::audio {
 class AudioDriverControllerMock : public IAudioDriverController
 {
 public:
-    MOCK_METHOD(AudioConfiguration, configuration, (), (const, override));
-    MOCK_METHOD(muse::async::Channel<AudioConfigurationDelta>, configurationChanged, (), (const, override));
-
     MOCK_METHOD(std::vector<std::string>, apis, (), (const, override));
     MOCK_METHOD(std::vector<std::string>, outputDevices, (), (const, override));
     MOCK_METHOD(std::vector<std::string>, outputDevices, (const std::string&), (const, override));

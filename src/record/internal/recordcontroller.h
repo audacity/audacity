@@ -17,7 +17,7 @@
 #include "trackedit/itracksinteraction.h"
 #include "trackedit/itrackeditinteraction.h"
 #include "trackedit/internal/itracknavigationcontroller.h"
-#include "audio/driver/iaudiodrivercontroller.h"
+#include "audio/iaudioconfiguration.h"
 #include "record/irecordconfiguration.h"
 
 #include "record/irecord.h"
@@ -29,7 +29,7 @@ class RecordController : public IRecordController, public muse::rcommand::Comman
     public muse::Contextable
 {
     muse::GlobalInject<record::IRecordConfiguration> configuration;
-    muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher{ this };
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };

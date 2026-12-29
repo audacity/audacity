@@ -275,7 +275,7 @@ RetVal<WritableSampleTrackArray> Au3Record::chooseRecordingTracks(Au3Project& pr
         return make_ret(Err::MismatchedSamplingRatesError);
     }
 
-    const int recordingChannels = std::max(0, audioDriverController()->configuration().inputChannels);
+    const int recordingChannels = std::max(0, audioConfiguration()->inputChannels());
     return RetVal<WritableSampleTrackArray>::make_ok(
         ChooseRecordingTracks(project, selectedTracks, trackNavigationController()->focusedTrack(), recordingChannels));
 }
@@ -592,7 +592,7 @@ Ret Au3Record::doRecord(Au3Project& project,
         // Count the tracks.
         auto numTracks = trackList.Any<const Au3WaveTrack>().size();
 
-        const auto recordingChannels = std::max(1, audioDriverController()->configuration().inputChannels);
+        const auto recordingChannels = std::max(1, audioConfiguration()->inputChannels());
 
         const RecordingTrackNameOptions nameOptions = recordConfiguration()->recordingTrackNameOptions();
         const wxString defaultTrackName = trackList.MakeUniqueTrackName(Au3WaveTrack::GetDefaultAudioTrackNamePreference());

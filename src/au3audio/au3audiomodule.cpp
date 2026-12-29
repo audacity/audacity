@@ -52,8 +52,8 @@ void Au3AudioModule::resolveImports()
     IF_ASSERT_FAILED(backendRegister) {
         return;
     }
-    backendRegister->registerBackend({ "portaudio", [] {
-            const auto driverController = std::make_shared<Au3AudioDriverController>();
+    backendRegister->registerBackend({ "portaudio", [](const std::shared_ptr<audio::AudioConfiguration>& configuration) {
+            const auto driverController = std::make_shared<Au3AudioDriverController>(configuration);
             driverController->init();
             return audio::AudioBackendInstance { std::make_shared<Au3AudioEngine>(), driverController };
         } });

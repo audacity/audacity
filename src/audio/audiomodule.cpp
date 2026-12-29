@@ -3,13 +3,15 @@
 */
 #include "audiomodule.h"
 
+#include "internal/audioconfiguration.h"
 #include "internal/audioengineswitcher.h"
 #include "internal/audiometers.h"
 #include "internal/audiothreadsecurer.h"
 
 namespace au::audio {
 AudioModule::AudioModule()
-    : m_audioThreadSecurer{std::make_shared<AudioThreadSecurer>()}, m_audioEngineSwitcher{std::make_shared<AudioEngineSwitcher>()}
+    : m_configuration{std::make_shared<AudioConfiguration>()}, m_audioThreadSecurer{std::make_shared<AudioThreadSecurer>()},
+    m_audioEngineSwitcher{std::make_shared<AudioEngineSwitcher>(m_configuration)}
 {
 }
 
@@ -20,6 +22,7 @@ std::string AudioModule::moduleName() const
 
 void AudioModule::registerExports()
 {
+    globalIoc()->registerExport<IAudioConfiguration>(moduleName(), m_configuration);
     globalIoc()->registerExport<IAudioEngine>(moduleName(), m_audioEngineSwitcher);
     globalIoc()->registerExport<IAudioDriverController>(moduleName(), m_audioEngineSwitcher);
     globalIoc()->registerExport<IAudioBackendRegister>(moduleName(), m_audioEngineSwitcher);
@@ -30,6 +33,8 @@ void AudioModule::registerExports()
 
 void AudioModule::onInit(const muse::IApplication::RunMode&)
 {
+    m_configuration->init();
+
     m_audioThreadSecurer->setupMainThread();
 
     //! NOTE At the moment this is needed for VST plugins

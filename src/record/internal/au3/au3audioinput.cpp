@@ -32,7 +32,7 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
             return;
         }
 
-        m_inputChannelsCount = audioDriverController()->configuration().inputChannels;
+        m_inputChannelsCount = audioConfiguration()->inputChannels();
 
         updateMonitoredTracks();
         updateAudioEngineMonitoring();
@@ -60,9 +60,9 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
             updateAudioEngineMonitoring();
         }, muse::async::Asyncable::Mode::SetReplace);
 
-        audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
+        audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
             if (delta.contains(audio::AudioConfigurationField::InputChannels)) {
-                m_inputChannelsCount = audioDriverController()->configuration().inputChannels;
+                m_inputChannelsCount = audioConfiguration()->inputChannels();
                 updateMonitoredTracks();
                 updateAudioEngineMonitoring();
             }
