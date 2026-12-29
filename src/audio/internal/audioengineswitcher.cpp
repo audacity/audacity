@@ -5,7 +5,14 @@
 
 #include "framework/global/log.h"
 
+#include "audioconfiguration.h"
+
 using namespace au::audio;
+
+AudioEngineSwitcher::AudioEngineSwitcher(std::shared_ptr<AudioConfiguration> configuration)
+    : m_configuration{std::move(configuration)}
+{
+}
 
 void AudioEngineSwitcher::onAllInited()
 {
@@ -36,7 +43,7 @@ void AudioEngineSwitcher::registerBackend(const AudioBackend& backend)
 
 bool AudioEngineSwitcher::activate(const AudioBackend& backend)
 {
-    auto instance = backend.create();
+    auto instance = backend.create(m_configuration);
     if (!instance.engine || !instance.driverController) {
         return false;
     }
@@ -52,9 +59,6 @@ bool AudioEngineSwitcher::activate(const AudioBackend& backend)
     m_engine->recordingFinished().onNotify(subscriptions, [this] { m_recordingFinished.notify(); });
     m_engine->streamStopped().onNotify(subscriptions, [this] { m_streamStopped.notify(); });
 
-    m_driver->configurationChanged().onReceive(subscriptions, [this](const AudioConfigurationDelta& delta) {
-        m_configurationChanged.send(delta);
-    });
     m_driver->audioDeviceListChanged().onNotify(subscriptions, [this] { m_audioDeviceListChanged.notify(); });
     m_driver->usedOutputDeviceChanged().onReceive(subscriptions, [this](const std::string& device) {
         m_usedOutputDeviceChanged.send(device);
@@ -265,16 +269,6 @@ muse::async::Notification AudioEngineSwitcher::streamStopped() const
 }
 
 // IAudioDriverController
-
-AudioConfiguration AudioEngineSwitcher::configuration() const
-{
-    return driver().configuration();
-}
-
-muse::async::Channel<AudioConfigurationDelta> AudioEngineSwitcher::configurationChanged() const
-{
-    return m_configurationChanged;
-}
 
 std::vector<std::string> AudioEngineSwitcher::apis() const
 {

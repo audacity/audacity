@@ -9,6 +9,7 @@
 #include <limits>
 #include <stdexcept>
 
+#include "audio/audioconfigurationtypes.h"
 #include "framework/global/containers.h"
 #include "framework/global/defer.h"
 #include "framework/global/log.h"
@@ -31,18 +32,8 @@ using namespace au::au3;
 using namespace au::au3audio;
 
 namespace {
-const muse::Settings::Key AUDIO_HOST("au3audio", "AudioIO/Host");
-const muse::Settings::Key PLAYBACK_DEVICE("au3audio", "AudioIO/PlaybackDevice");
-const muse::Settings::Key RECORDING_DEVICE("au3audio", "AudioIO/RecordingDevice");
-const muse::Settings::Key INPUT_CHANNELS("au3audio", "AudioIO/RecordChannels");
-const muse::Settings::Key AUTOMATIC_LATENCY_COMPENSATION("au3audio", "AudioIO/AutomaticLatencyCompensation");
-const muse::Settings::Key LATENCY_DURATION("au3audio", "AudioIO/LatencyDuration");
-const muse::Settings::Key LATENCY_COMPENSATION("au3audio", "AudioIO/LatencyCompensation");
-const muse::Settings::Key DEFAULT_PROJECT_SAMPLE_RATE("au3audio", "SamplingRate/DefaultProjectSampleRate");
-const muse::Settings::Key DEFAULT_PROJECT_SAMPLE_FORMAT("au3audio", "SamplingRate/DefaultProjectSampleFormatChoice");
 const muse::Settings::Key RECORDING_SOURCE("au3audio", "AudioIO/RecordingSource");
 const muse::Settings::Key RECORDING_SOURCE_INDEX("au3audio", "AudioIO/RecordingSourceIndex");
-const muse::Settings::Key ASIO_USE_DEVICE_SAMPLE_RATE("au3audio", "AudioIO/ASIO/UseDeviceSampleRate");
 
 std::string preferredAudioHost(const std::vector<std::string>& hosts)
 {
@@ -66,26 +57,6 @@ std::string preferredAudioHost(const std::vector<std::string>& hosts)
         }
     }
     return hosts.front();
-}
-
-std::string displaySampleFormat(const std::string& internal)
-{
-    for (const auto& symbol : QualitySettings::SampleFormatSetting.GetSymbols()) {
-        if (internal == symbol.Internal()) {
-            return symbol.Msgid().translated().toStdString();
-        }
-    }
-    return {};
-}
-
-std::string internalSampleFormat(const std::string& display)
-{
-    for (const auto& symbol : QualitySettings::SampleFormatSetting.GetSymbols()) {
-        if (display == symbol.Msgid().translated().toStdString()) {
-            return symbol.Internal().ToStdString();
-        }
-    }
-    return {};
 }
 
 bool restoreSafely(const AudioStreamRestorer& restoreStream) noexcept
@@ -151,37 +122,30 @@ std::string effectiveInputDevice(const std::string& api, const AudioDeviceSelect
     return systemDefaultInputDevice(api);
 }
 
-AudioDeviceSelection selectionFromSetting(const std::string& value)
-{
-    if (value.empty()) {
-        return std::nullopt;
-    }
-    return value;
 }
+
+Au3AudioDriverController::Au3AudioDriverController(std::shared_ptr<AudioConfiguration> configuration)
+    : m_configuration{std::move(configuration)}
+{
 }
 
 void Au3AudioDriverController::init()
 {
-    initDefaults();
-
     const auto availableApis = apis();
+    m_configuration->setDeviceDefaults(preferredAudioHost(availableApis), DeviceManager::GetOptimalSupportedSampleRate());
 
-    const auto configuredApi = settings()->value(AUDIO_HOST).toString();
-    if (!availableApis.empty() && !muse::contains(availableApis, configuredApi)) {
-        settings()->setLocalValue(AUDIO_HOST, muse::Val(preferredAudioHost(availableApis)));
+    AudioConfigurationSnapshot value = m_configuration->fromSettings();
+    AudioConfigurationDelta corrected;
+
+    if (!availableApis.empty() && !muse::contains(availableApis, value.api)) {
+        value.api = preferredAudioHost(availableApis);
+        corrected.fields |= fieldMask(AudioConfigurationField::Api);
     }
 
-    const auto api = settings()->value(AUDIO_HOST).toString();
-    const auto inputDevice = selectionFromSetting(settings()->value(RECORDING_DEVICE).toString());
-    refreshInputDeviceSettings(api, inputDevice);
-    const auto availableChannels = inputChannelsAvailable(api, inputDevice);
-    const auto inputChannels
-        = availableChannels > 0
-          ? std::clamp(settings()->value(INPUT_CHANNELS).toInt(), 1,
-                       availableChannels)
-          : 0;
-    settings()->setLocalValue(INPUT_CHANNELS, muse::Val(inputChannels));
-    m_configuration = configurationFromSettings();
+    refreshInputDeviceSettings(value.api, value.inputDevice);
+    const auto availableChannels = inputChannelsAvailable(value.api, value.inputDevice);
+    value.inputChannels = availableChannels > 0 ? std::clamp(value.inputChannels, 1, availableChannels) : 0;
+    m_configuration->write(value, corrected);
 
     systemAudioDevicesListener()->systemDevicesChanged().onNotify(this, [this]() {
         onSystemDevicesChanged();
@@ -204,7 +168,7 @@ void Au3AudioDriverController::onSystemDevicesChanged()
         return;
     }
 
-    const auto before = m_configuration;
+    const auto before = m_configuration->snapshot();
     const std::string prevOutputDevice = effectiveOutputDevice(before.api, before.outputDevice);
     const std::string prevInputDevice = effectiveInputDevice(before.api, before.inputDevice);
 
@@ -215,7 +179,7 @@ void Au3AudioDriverController::onSystemDevicesChanged()
         return;
     }
 
-    const auto after = m_configuration;
+    const auto after = m_configuration->snapshot();
     const std::string outputDevice = effectiveOutputDevice(after.api, after.outputDevice);
     const std::string inputDevice = effectiveInputDevice(after.api, after.inputDevice);
 
@@ -225,49 +189,6 @@ void Au3AudioDriverController::onSystemDevicesChanged()
     if (inputDevice != prevInputDevice) {
         m_usedInputDeviceChanged.send(inputDevice);
     }
-}
-
-void Au3AudioDriverController::initDefaults()
-{
-    const auto availableApis = apis();
-    settings()->setDefaultValue(AUDIO_HOST, muse::Val(preferredAudioHost(availableApis)));
-
-    settings()->setDefaultValue(PLAYBACK_DEVICE, muse::Val(std::string()));
-    settings()->setDefaultValue(RECORDING_DEVICE, muse::Val(std::string()));
-    settings()->setDefaultValue(INPUT_CHANNELS, muse::Val(1));
-    settings()->setDefaultValue(LATENCY_DURATION, muse::Val(100.0));
-    settings()->setDefaultValue(AUTOMATIC_LATENCY_COMPENSATION, muse::Val(false));
-    settings()->setDefaultValue(LATENCY_COMPENSATION, muse::Val(-130.0));
-    settings()->setDefaultValue(ASIO_USE_DEVICE_SAMPLE_RATE, muse::Val(true));
-    settings()->setDefaultValue(DEFAULT_PROJECT_SAMPLE_RATE, muse::Val(DeviceManager::GetOptimalSupportedSampleRate()));
-    settings()->setDefaultValue(DEFAULT_PROJECT_SAMPLE_FORMAT,
-                                muse::Val(QualitySettings::SampleFormatSetting.Default().Internal().ToStdString()));
-}
-
-AudioConfiguration Au3AudioDriverController::configurationFromSettings() const
-{
-    AudioConfiguration result;
-    result.api = settings()->value(AUDIO_HOST).toString();
-    result.outputDevice = selectionFromSetting(settings()->value(PLAYBACK_DEVICE).toString());
-    result.inputDevice = selectionFromSetting(settings()->value(RECORDING_DEVICE).toString());
-    result.inputChannels = settings()->value(INPUT_CHANNELS).toInt();
-    result.bufferLength = settings()->value(LATENCY_DURATION).toDouble();
-    result.automaticLatencyCompensation = settings()->value(AUTOMATIC_LATENCY_COMPENSATION).toBool();
-    result.latencyCompensation = settings()->value(LATENCY_COMPENSATION).toDouble();
-    result.defaultSampleRate = settings()->value(DEFAULT_PROJECT_SAMPLE_RATE).toInt();
-    result.defaultSampleFormat = displaySampleFormat(settings()->value(DEFAULT_PROJECT_SAMPLE_FORMAT).toString());
-    result.asioUseDeviceSampleRate = settings()->value(ASIO_USE_DEVICE_SAMPLE_RATE).toBool();
-    return result;
-}
-
-AudioConfiguration Au3AudioDriverController::configuration() const
-{
-    return m_configuration;
-}
-
-muse::async::Channel<AudioConfigurationDelta> Au3AudioDriverController::configurationChanged() const
-{
-    return m_configurationChanged;
 }
 
 std::vector<std::string> Au3AudioDriverController::apis() const
@@ -288,7 +209,7 @@ std::vector<std::string> Au3AudioDriverController::apis() const
 
 std::vector<std::string> Au3AudioDriverController::outputDevices() const
 {
-    return outputDevices(m_configuration.api);
+    return outputDevices(m_configuration->api());
 }
 
 std::vector<std::string> Au3AudioDriverController::outputDevices(const std::string& api) const
@@ -310,7 +231,7 @@ std::string Au3AudioDriverController::systemDefaultOutputDevice(const std::strin
 
 std::vector<std::string> Au3AudioDriverController::inputDevices() const
 {
-    return inputDevices(m_configuration.api);
+    return inputDevices(m_configuration->api());
 }
 
 std::vector<std::string> Au3AudioDriverController::inputDevices(const std::string& api) const
@@ -332,8 +253,7 @@ std::string Au3AudioDriverController::systemDefaultInputDevice(const std::string
 
 int Au3AudioDriverController::inputChannelsAvailable() const
 {
-    return inputChannelsAvailable(m_configuration.api,
-                                  m_configuration.inputDevice);
+    return inputChannelsAvailable(m_configuration->api(), m_configuration->inputDevice());
 }
 
 int Au3AudioDriverController::inputChannelsAvailable(const std::string& api, const AudioDeviceSelection& inputDevice) const
@@ -361,10 +281,10 @@ std::vector<std::string> Au3AudioDriverController::sampleFormats() const
     return formats;
 }
 
-std::optional<AudioConfiguration> Au3AudioDriverController::normalizedConfiguration(
-    const AudioConfiguration& current, const AudioConfigurationChange& change) const
+std::optional<AudioConfigurationSnapshot> Au3AudioDriverController::normalizedConfiguration(
+    const AudioConfigurationSnapshot& current, const AudioConfigurationChange& change) const
 {
-    AudioConfiguration result = current;
+    AudioConfigurationSnapshot result = current;
 
     if (change.api) {
         if (!muse::contains(apis(), *change.api)) {
@@ -385,7 +305,7 @@ std::optional<AudioConfiguration> Au3AudioDriverController::normalizedConfigurat
 
     if (change.bufferLength) {
         result.bufferLength = muse::RealIsEqualOrMore(*change.bufferLength, 0.0)
-                              ? *change.bufferLength : settings()->defaultValue(LATENCY_DURATION).toDouble();
+                              ? *change.bufferLength : m_configuration->defaultBufferLength();
     }
     if (change.automaticLatencyCompensation) {
         result.automaticLatencyCompensation = *change.automaticLatencyCompensation;
@@ -413,8 +333,8 @@ std::optional<AudioConfiguration> Au3AudioDriverController::normalizedConfigurat
     return result;
 }
 
-AudioConfigurationDelta Au3AudioDriverController::makeDelta(const AudioConfiguration& before,
-                                                            const AudioConfiguration& after) const
+AudioConfigurationDelta Au3AudioDriverController::makeDelta(const AudioConfigurationSnapshot& before,
+                                                            const AudioConfigurationSnapshot& after) const
 {
     AudioConfigurationDelta delta;
     const auto add = [&delta](AudioConfigurationField field) { delta.fields |= fieldMask(field); };
@@ -553,41 +473,12 @@ AudioStreamRestorer Au3AudioDriverController::suspendOrForceStop(const AudioStre
     return [] { return true; };
 }
 
-void Au3AudioDriverController::writeConfiguration(const AudioConfiguration& value,
+void Au3AudioDriverController::writeConfiguration(const AudioConfigurationSnapshot& value,
                                                   const AudioConfigurationDelta& delta,
                                                   const muse::modularity::ContextPtr& requester)
 {
-    if (delta.contains(AudioConfigurationField::Api)) {
-        settings()->setLocalValue(AUDIO_HOST, muse::Val(value.api));
-    }
-    if (delta.contains(AudioConfigurationField::OutputDevice)) {
-        settings()->setLocalValue(PLAYBACK_DEVICE, muse::Val(value.outputDevice.value_or(std::string())));
-    }
-    if (delta.contains(AudioConfigurationField::InputDevice)) {
-        settings()->setLocalValue(RECORDING_DEVICE, muse::Val(value.inputDevice.value_or(std::string())));
-    }
-    if (delta.contains(AudioConfigurationField::InputChannels)) {
-        settings()->setLocalValue(INPUT_CHANNELS, muse::Val(value.inputChannels));
-    }
-    if (delta.contains(AudioConfigurationField::BufferLength)) {
-        settings()->setLocalValue(LATENCY_DURATION, muse::Val(value.bufferLength));
-    }
-    if (delta.contains(AudioConfigurationField::AutomaticLatencyCompensation)) {
-        settings()->setLocalValue(AUTOMATIC_LATENCY_COMPENSATION, muse::Val(value.automaticLatencyCompensation));
-    }
-    if (delta.contains(AudioConfigurationField::LatencyCompensation)) {
-        settings()->setLocalValue(LATENCY_COMPENSATION, muse::Val(value.latencyCompensation));
-    }
-    if (delta.contains(AudioConfigurationField::AsioUseDeviceSampleRate)) {
-        settings()->setLocalValue(ASIO_USE_DEVICE_SAMPLE_RATE, muse::Val(value.asioUseDeviceSampleRate));
-    }
-    if (delta.contains(AudioConfigurationField::DefaultSampleFormat)) {
-        const auto internal = internalSampleFormat(value.defaultSampleFormat);
-        settings()->setLocalValue(DEFAULT_PROJECT_SAMPLE_FORMAT, muse::Val(internal));
-        QualitySettings::SampleFormatSetting.Write(wxString(internal));
-    }
+    m_configuration->write(value, delta);
     if (delta.contains(AudioConfigurationField::DefaultSampleRate)) {
-        settings()->setLocalValue(DEFAULT_PROJECT_SAMPLE_RATE, muse::Val(static_cast<int>(value.defaultSampleRate)));
         // Deliberate: beyond being the default for new projects, the new rate
         // retargets the requester's open project (and only that one — other
         // windows keep the rate they were opened with).
@@ -598,11 +489,10 @@ void Au3AudioDriverController::writeConfiguration(const AudioConfiguration& valu
     if (delta.contains(AudioConfigurationField::InputDevice) || delta.contains(AudioConfigurationField::Api)) {
         refreshInputDeviceSettings(value.api, value.inputDevice);
     }
-    m_configuration = value;
 }
 
-bool Au3AudioDriverController::rollbackAndRestore(const AudioConfiguration& before,
-                                                  const AudioConfiguration& attempted,
+bool Au3AudioDriverController::rollbackAndRestore(const AudioConfigurationSnapshot& before,
+                                                  const AudioConfigurationSnapshot& attempted,
                                                   const muse::modularity::ContextPtr& requester,
                                                   std::optional<double> requesterProjectRate,
                                                   bool refreshDeviceState,
@@ -644,7 +534,7 @@ void Au3AudioDriverController::publish(const AudioConfigurationDelta& delta,
     // Notification failures cannot roll back committed configuration.
     if (!delta.empty()) {
         try {
-            m_configurationChanged.send(delta);
+            m_configuration->notifyChanged(delta);
         } catch (...) {
         }
     }
@@ -663,7 +553,7 @@ ApplyResult Au3AudioDriverController::apply(const muse::modularity::ContextPtr& 
         return { ApplyStatus::Busy };
     }
 
-    const auto before = m_configuration;
+    const auto before = m_configuration->snapshot();
     const auto normalized = normalizedConfiguration(before, change);
     if (!normalized) {
         return { ApplyStatus::InvalidConfiguration };
@@ -735,7 +625,7 @@ ApplyResult Au3AudioDriverController::rescan()
 
     std::optional<AudioStreamDescriptor> stream;
     AudioStreamRestorer restoreStream;
-    const auto before = m_configuration;
+    const auto before = m_configuration->snapshot();
     auto attempted = before;
     bool writeStarted = false;
     try {
@@ -786,7 +676,7 @@ ApplyResult Au3AudioDriverController::rescan()
 
 ApplyResult Au3AudioDriverController::reload(const muse::modularity::ContextPtr& requester)
 {
-    const auto fromSettings = configurationFromSettings();
+    const auto fromSettings = m_configuration->fromSettings();
     AudioConfigurationChange change;
     change.api = fromSettings.api;
     change.outputDevice = fromSettings.outputDevice;
@@ -802,9 +692,8 @@ ApplyResult Au3AudioDriverController::reload(const muse::modularity::ContextPtr&
     if (!result.succeeded() && result.status != ApplyStatus::Busy) {
         // Restore persisted settings when the live configuration rejects them.
         try {
-            const auto currentSettings = configurationFromSettings();
-            writeConfiguration(m_configuration,
-                               makeDelta(currentSettings, m_configuration), {});
+            const auto current = m_configuration->snapshot();
+            writeConfiguration(current, makeDelta(m_configuration->fromSettings(), current), {});
         } catch (...) {
         }
     }
@@ -820,7 +709,7 @@ ApplyResult Au3AudioDriverController::openAsioDriverSettings(const AudioRoutingC
     change.api = routing.api;
     change.outputDevice = routing.outputDevice;
     change.inputDevice = routing.inputDevice;
-    const auto before = m_configuration;
+    const auto before = m_configuration->snapshot();
     const auto normalized = normalizedConfiguration(before, change);
     if (!normalized) {
         return { ApplyStatus::InvalidRouting };

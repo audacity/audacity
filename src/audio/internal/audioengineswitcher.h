@@ -13,9 +13,13 @@
 #include "audio/iaudioengine.h"
 
 namespace au::audio {
+class AudioConfiguration;
+
 class AudioEngineSwitcher final : public IAudioEngine, public IAudioDriverController, public IAudioBackendRegister
 {
 public:
+    explicit AudioEngineSwitcher(std::shared_ptr<AudioConfiguration> configuration);
+
     void onAllInited();
 
     // IAudioBackendRegister
@@ -72,9 +76,6 @@ public:
     muse::async::Notification streamStopped() const override;
 
     // IAudioDriverController
-    AudioConfiguration configuration() const override;
-    muse::async::Channel<AudioConfigurationDelta> configurationChanged() const override;
-
     std::vector<std::string> apis() const override;
     std::vector<std::string> outputDevices() const override;
     std::vector<std::string> outputDevices(const std::string& api) const override;
@@ -102,6 +103,7 @@ private:
     IAudioEngine& engine() const;
     IAudioDriverController& driver() const;
 
+    const std::shared_ptr<AudioConfiguration> m_configuration;
     std::vector<AudioBackend> m_backends;
     std::shared_ptr<IAudioEngine> m_engine;
     std::shared_ptr<IAudioDriverController> m_driver;
@@ -114,7 +116,6 @@ private:
     muse::async::Notification m_recordingFinished;
     muse::async::Notification m_streamStopped;
 
-    muse::async::Channel<AudioConfigurationDelta> m_configurationChanged;
     muse::async::Notification m_audioDeviceListChanged;
     muse::async::Channel<std::string> m_usedOutputDeviceChanged;
     muse::async::Channel<std::string> m_usedInputDeviceChanged;

@@ -12,7 +12,7 @@ class AudacityProject;
 namespace au::audio {
 using AudioDeviceSelection = std::optional<std::string>;
 
-struct AudioConfiguration {
+struct AudioConfigurationSnapshot {
     std::string api;
     AudioDeviceSelection outputDevice;
     AudioDeviceSelection inputDevice;

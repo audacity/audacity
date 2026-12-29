@@ -138,7 +138,7 @@ Ret RecordController::startWithNewTrack()
 
     stopPlaybackIfPaused();
 
-    const int recordingChannels = std::max(1, audioDriverController()->configuration().inputChannels);
+    const int recordingChannels = std::max(1, audioConfiguration()->inputChannels());
 
     au::trackedit::TrackIdList newTracks;
     if (recordingChannels == 2) {

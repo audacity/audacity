@@ -8,6 +8,7 @@
 #include "modularity/imodulesetup.h"
 
 namespace au::audio {
+class AudioConfiguration;
 class AudioEngineSwitcher;
 class AudioThreadSecurer;
 class AudioModule : public muse::modularity::IModuleSetup
@@ -22,6 +23,7 @@ private:
     void onAllInited(const muse::IApplication::RunMode& mode) override;
     muse::modularity::IContextSetup* newContext(const muse::modularity::ContextPtr& ctx) const override;
 
+    const std::shared_ptr<AudioConfiguration> m_configuration;
     const std::shared_ptr<AudioThreadSecurer> m_audioThreadSecurer;
     const std::shared_ptr<AudioEngineSwitcher> m_audioEngineSwitcher;
 };

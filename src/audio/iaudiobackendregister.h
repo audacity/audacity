@@ -13,6 +13,8 @@
 #include "iaudioengine.h"
 
 namespace au::audio {
+class AudioConfiguration;
+
 struct AudioBackendInstance {
     std::shared_ptr<IAudioEngine> engine;
     std::shared_ptr<IAudioDriverController> driverController;
@@ -20,8 +22,8 @@ struct AudioBackendInstance {
 
 struct AudioBackend {
     std::string id;
-    //! Without an engine if it fails
-    std::function<AudioBackendInstance()> create;
+    //! Without an engine if it fails. The driver controller is the one to change `configuration`.
+    std::function<AudioBackendInstance(const std::shared_ptr<AudioConfiguration>& configuration)> create;
 };
 
 class IAudioBackendRegister : MODULE_GLOBAL_INTERFACE
