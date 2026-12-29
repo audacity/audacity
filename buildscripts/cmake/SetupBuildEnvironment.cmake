@@ -129,6 +129,11 @@ endif()
 ##
 include(SetupCompileWarnings)
 
+if (CC_IS_MSVC)
+    # C4250: inherits a member via dominance. The effect instances use virtual inheritance on purpose
+    add_compile_options(/wd4250)
+endif()
+
 # Common
 string(TOUPPER ${CMAKE_BUILD_TYPE} _BUILD_TYPE)
 if(_BUILD_TYPE MATCHES "DEBUG") #Debug

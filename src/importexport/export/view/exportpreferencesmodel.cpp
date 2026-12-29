@@ -222,16 +222,17 @@ QString ExportPreferencesModel::currentProcess() const
 
 void ExportPreferencesModel::setCurrentProcess(const QString& newProcess)
 {
-    ExportProcessType type;
-    for (const auto& process : EXPORT_PROCESS_MAPPING) {
-        if (newProcess == processName(process.first)) {
-            type = process.first;
-        }
-    }
-
     if (newProcess == currentProcess()) {
         return;
     }
+
+    const auto it = std::find_if(EXPORT_PROCESS_MAPPING.begin(), EXPORT_PROCESS_MAPPING.end(), [&newProcess](const auto& process) {
+        return newProcess == processName(process.first);
+    });
+    IF_ASSERT_FAILED(it != EXPORT_PROCESS_MAPPING.end()) {
+        return;
+    }
+    const ExportProcessType type = it->first;
 
     if (type == ExportProcessType::AUDIO_IN_LOOP_REGION && !playbackController()->loopRegion().isValid()) {
         interactive()->error(muse::trc("export", "No loop region"),

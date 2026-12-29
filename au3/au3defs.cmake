@@ -226,8 +226,9 @@ macro(audacity_library NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL
         target_compile_definitions(${au3_target_name} PUBLIC ${WXPLATFORM_DEFS})
     endif()
 
-    # Disable warnings for AU3 code
+    # Disable warnings for AU3 code, also for its headers when AU4 code includes them
     target_no_warning(${au3_target_name} -w)
+    set_target_properties(${au3_target_name} PROPERTIES SYSTEM ON)
 
     # Note: AU3 tests are disabled for now as Catch2 is not set up in AU4
     # TODO: Add Catch2 support and enable tests
@@ -248,6 +249,7 @@ macro( audacity_header_only_library NAME SOURCES IMPORT_TARGETS
     target_sources( ${NAME} INTERFACE ${SOURCES})
     target_link_libraries( ${NAME} INTERFACE ${IMPORT_TARGETS} )
     target_compile_definitions( ${NAME} INTERFACE ${ADDITIONAL_DEFINES} )
+    set_target_properties( ${NAME} PROPERTIES SYSTEM ON )
 
     # just for graphviz
 #    collect_edges( ${NAME} "${IMPORT_TARGETS}" "SHARED" )

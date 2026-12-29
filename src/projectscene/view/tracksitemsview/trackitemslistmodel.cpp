@@ -617,7 +617,7 @@ void TrackItemsListModel::onItemsMoveChanged()
             }
         }
         if (!ghosts.empty()) {
-            beginInsertRows(QModelIndex(), firstGhostRow, firstGhostRow + ghosts.size() - 1);
+            beginInsertRows(QModelIndex(), firstGhostRow, firstGhostRow + static_cast<int>(ghosts.size()) - 1);
             for (const trackedit::TrackItemKey& key : ghosts) {
                 ViewTrackItem* item = createDragGhost(key);
                 item->setDragGhost(true);

@@ -37,7 +37,7 @@ bool HistoryPanelModel::isProjectLoaded() const
 void HistoryPanelModel::onCurrentProjectChanged()
 {
     beginResetModel();
-    m_rowCount = isProjectLoaded() ? std::max(projectHistory()->undoRedoActionCount(), static_cast<size_t>(1)) : 0;
+    m_rowCount = isProjectLoaded() ? static_cast<int>(std::max(projectHistory()->undoRedoActionCount(), static_cast<size_t>(1))) : 0;
     endResetModel();
 
     emit currentIndexChanged();
@@ -45,7 +45,7 @@ void HistoryPanelModel::onCurrentProjectChanged()
 
 void HistoryPanelModel::onHistoryEvent()
 {
-    int newRowCount = projectHistory()->undoRedoActionCount();
+    int newRowCount = static_cast<int>(projectHistory()->undoRedoActionCount());
 
     if (m_rowCount < newRowCount) {
         beginInsertRows(QModelIndex(), m_rowCount, newRowCount - 1);
@@ -61,7 +61,7 @@ void HistoryPanelModel::onHistoryEvent()
     // redo stack is cleared, and the new action is pushed onto the stack;
     // that means that the item at the current index now represents the new
     // action, rather than the action on the redo stack.
-    int newCurrentIndex = projectHistory()->currentStateIndex();
+    int newCurrentIndex = static_cast<int>(projectHistory()->currentStateIndex());
     emit dataChanged(index(newCurrentIndex), index(newCurrentIndex));
 
     emit currentIndexChanged();
@@ -97,7 +97,7 @@ QHash<int, QByteArray> HistoryPanelModel::roleNames() const
 
 int HistoryPanelModel::currentIndex() const
 {
-    return isProjectLoaded() ? projectHistory()->currentStateIndex() : 0;
+    return isProjectLoaded() ? static_cast<int>(projectHistory()->currentStateIndex()) : 0;
 }
 
 bool HistoryPanelModel::isUndoRedoAvailable() const

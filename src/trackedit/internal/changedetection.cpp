@@ -31,7 +31,7 @@ void notifier(const std::vector<TYPE>& first,
         }
 
         if (!found) {
-            notification(second[i], i);
+            notification(second[i], static_cast<int>(i));
         }
     }
 }
@@ -46,7 +46,7 @@ void itemsMatcher(const TrackList& first,
     for (size_t i = 0; i < second.size(); i++) {
         for (size_t j = 0; j < first.size(); j++) {
             if (second[i].id == first[j].id) {
-                action(i, j);
+                action(static_cast<int>(i), static_cast<int>(j));
             }
         }
     }

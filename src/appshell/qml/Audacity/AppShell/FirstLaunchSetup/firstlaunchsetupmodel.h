@@ -86,7 +86,7 @@ private:
     struct Page {
         QString m_url;
         std::string m_backgroundUri;
-        QVariantMap m_properties;
+        QVariantMap m_properties = {};
 
         [[nodiscard]] QVariantMap toMap() const;
     };

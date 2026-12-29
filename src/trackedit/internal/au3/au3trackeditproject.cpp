@@ -175,20 +175,6 @@ std::optional<au::trackedit::Track> Au3TrackeditProject::track(TrackId trackId) 
     return toReturn;
 }
 
-static std::string eventTypeToString(const TrackListEvent& e)
-{
-    switch (e.mType) {
-    case TrackListEvent::SELECTION_CHANGE: return "SELECTION_CHANGE";
-    case TrackListEvent::TRACK_DATA_CHANGE: return "TRACK_DATA_CHANGE";
-    case TrackListEvent::PERMUTED: return "PERMUTED";
-    case TrackListEvent::RESIZING: return "RESIZING";
-    case TrackListEvent::ADDITION: return "ADDITION";
-    case TrackListEvent::DELETION: return e.mExtra ? "REPLACING" : "DELETION";
-    case TrackListEvent::UNDO_REDO_BEGIN: return "UNDO_REDO_BEGIN";
-    case TrackListEvent::UNDO_REDO_END: return "UNDO_REDO_END";
-    }
-}
-
 void Au3TrackeditProject::onTrackListEvent(const TrackListEvent& e)
 {
     if (e.mType == TrackListEvent::UNDO_REDO_BEGIN || e.mType == TrackListEvent::UNDO_REDO_END) {

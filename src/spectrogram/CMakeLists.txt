@@ -128,3 +128,6 @@ set(MODULE_LINK
 set(MODULE_LINK_PUBLIC shared)
 
 setup_module()
+
+# No warnings from the headers of the third-party tft library
+set_target_properties(tft PROPERTIES SYSTEM ON)

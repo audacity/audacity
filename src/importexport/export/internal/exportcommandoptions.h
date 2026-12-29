@@ -23,7 +23,7 @@ struct OutputPathContext {
     muse::io::path_t defaultDir;
     std::optional<muse::io::path_t> projectDir;
     std::string projectName;
-    std::optional<std::string> macroFileName;
+    std::optional<std::string> macroFileName = std::nullopt;
 };
 
 using ExportFormatCommand = std::variant<ExportWavCommand, ExportMp3Command, ExportFlacCommand, ExportOggCommand>;

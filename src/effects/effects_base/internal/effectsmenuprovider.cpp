@@ -25,6 +25,7 @@ muse::uicomponents::MenuItemList EffectsMenuProvider::destructiveEffectMenu(IEff
         break;
     case EffectFilter::RealtimeProcessorsOnly:
         LOGE() << "Unexpected filter type RealtimeProcessorsOnly for destructiveEffectMenu";
+        [[fallthrough]];
     case EffectFilter::ProcessorsOnly:
         filter = [](const EffectMeta& meta) { return meta.type != EffectType::Processor; };
         break;

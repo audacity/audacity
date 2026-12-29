@@ -116,7 +116,7 @@ void Au3AudioEngine::deinit()
 
 void Au3AudioEngine::setUpVarispeedDevice(AudioIOStartTransportOptions& options, bool streamOnlyPlays)
 {
-    options.onStreamOpening = [this, streamOnlyPlays](const double sampleRate, const unsigned numPlaybackChannels, unsigned) {
+    options.onStreamOpening = [this](const double sampleRate, const unsigned numPlaybackChannels, unsigned) {
         if (numPlaybackChannels > 0) {
             m_speedChanger->Prepare(sampleRate, numPlaybackChannels);
         } else {

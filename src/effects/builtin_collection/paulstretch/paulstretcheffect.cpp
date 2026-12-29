@@ -41,7 +41,7 @@ const EffectParameterMethods& PaulstretchEffect::Parameters() const
 class PaulStretch
 {
 public:
-    PaulStretch(float rap_, size_t in_bufsize_, float samplerate_);
+    PaulStretch(float rap_, size_t in_bufsize_);
     // in_bufsize is also a half of a FFT buffer (in samples)
     virtual ~PaulStretch();
 
@@ -56,7 +56,6 @@ public:
 private:
     void process_spectrum(float* WXUNUSED(freq)) {}
 
-    const float samplerate;
     const float rap;
     const size_t in_bufsize;
 
@@ -260,7 +259,7 @@ bool PaulstretchEffect::ProcessOne(
         // This encloses all the allocations of buffers, including those in
         // the constructor of the PaulStretch object
 
-        PaulStretch stretch(amount, stretch_buf_size, rate);
+        PaulStretch stretch(amount, stretch_buf_size);
 
         auto nget = stretch.get_nsamples_for_fill();
 
@@ -355,9 +354,8 @@ size_t PaulstretchEffect::GetBufferSize(double rate) const
 
 /*************************************************************/
 
-PaulStretch::PaulStretch(float rap_, size_t in_bufsize_, float samplerate_)
-    : samplerate{samplerate_}
-    , rap{std::max(1.0f, rap_)}
+PaulStretch::PaulStretch(float rap_, size_t in_bufsize_)
+    : rap{std::max(1.0f, rap_)}
     , in_bufsize{in_bufsize_}
     , out_bufsize{std::max(size_t { 8 }, in_bufsize)}
     , out_buf{out_bufsize}

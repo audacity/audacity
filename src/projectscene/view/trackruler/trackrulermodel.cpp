@@ -179,7 +179,7 @@ void TrackRulerModel::setHeight(int height)
     }
 }
 
-double TrackRulerModel::stepToPosition(double step, int channel, bool isNegativeSample) const
+double TrackRulerModel::stepToPosition(double step, size_t channel, bool isNegativeSample) const
 {
     if (!m_model) {
         return 0.0;

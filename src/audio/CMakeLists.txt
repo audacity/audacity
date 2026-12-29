@@ -30,3 +30,8 @@ set(MODULE_LINK
 )
 
 setup_module()
+
+if (CC_IS_MSVC)
+    # C4456: nested loops use the same name "_" for the map keys they don't need
+    set_source_files_properties(internal/audiometer.cpp PROPERTIES COMPILE_OPTIONS /wd4456)
+endif()

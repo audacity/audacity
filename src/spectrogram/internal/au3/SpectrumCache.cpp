@@ -517,8 +517,8 @@ void SpecCache::PopulateConstantQ(const Au3SpectrogramSettings& settings, const 
         if (lowerBoundX >= upperBoundX) {
             continue;
         }
-        assert(lowerBoundX >= 0 && lowerBoundX < numPixels);
-        assert(upperBoundX > 0 && upperBoundX <= numPixels);
+        assert(lowerBoundX >= 0 && lowerBoundX < static_cast<int>(numPixels));
+        assert(upperBoundX > 0 && upperBoundX <= static_cast<int>(numPixels));
         // Calculate number of samples needed to cover range
         // Easy as subtracting where[] locations of extremes
         // Get rid of bias on "where" array
@@ -549,7 +549,7 @@ void SpecCache::PopulateConstantQ(const Au3SpectrogramSettings& settings, const 
 
         // 3: OverlapL
         if (fromView < 0 && toView <= numSamplesInClip - 1) {
-            missingLeft = -fromView.as_size_t();
+            missingLeft = static_cast<unsigned int>((-fromView).as_size_t());
             nPre = 0;
             nPost = std::min(nPost, (unsigned int)((numSamplesInClip - 1 - toView).as_size_t()));
         }
@@ -566,7 +566,7 @@ void SpecCache::PopulateConstantQ(const Au3SpectrogramSettings& settings, const 
         }
         // 6: Enclosing
         else if (fromView < 0 && toView > numSamplesInClip - 1) {
-            missingLeft = -fromView.as_size_t();
+            missingLeft = static_cast<unsigned int>((-fromView).as_size_t());
             missingRight = (toView - (numSamplesInClip - 1)).as_size_t();
             nPre = 0;
             nPost = 0;

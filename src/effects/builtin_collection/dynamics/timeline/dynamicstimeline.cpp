@@ -171,7 +171,7 @@ DynamicsTimeline::createSequenceData(const QColor& color, DrawerType drawerType,
     } else {
         drawer = std::make_unique<LineSequencePainter>(m_drawerViewportX);
     }
-    auto node = createGeometryNode(std::move(color));
+    auto node = createGeometryNode(color);
     node->setGeometry(&drawer->geometry());
     return { visible, std::move(drawer), node, {} };
 }

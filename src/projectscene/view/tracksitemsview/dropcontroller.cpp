@@ -91,7 +91,7 @@ void DropController::startImportSession()
         return;
     }
 
-    m_trackCountBeforeImport = prj->trackList().size();
+    m_trackCountBeforeImport = static_cast<int>(prj->trackList().size());
 }
 
 void DropController::endImportSession()

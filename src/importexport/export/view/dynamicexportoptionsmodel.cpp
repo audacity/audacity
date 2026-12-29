@@ -78,7 +78,7 @@ int DynamicExportOptionsModel::rowCount(const QModelIndex& parent) const
     if (parent.isValid()) {
         return 0;
     }
-    return m_rows.size();
+    return static_cast<int>(m_rows.size());
 }
 
 QVariant DynamicExportOptionsModel::data(const QModelIndex& idx, int role) const

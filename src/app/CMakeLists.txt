@@ -317,6 +317,10 @@ if (CC_IS_MSVC)
     endif()
 endif(CC_IS_MSVC)
 
+if (MUSE_COMPILE_WARNINGS_AS_ERRORS)
+    target_warnings_as_errors(audacity)
+endif()
+
 ###########################################
 # Link
 ##########################################
