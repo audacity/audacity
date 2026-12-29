@@ -1853,12 +1853,16 @@ bool ProjectFileIO::AutoSave()
     WriteXMLHeader(autosave);
     WriteXML(autosave);
 
-    if (WriteDoc("autosave", autosave)) {
-        mModified = true;
-        return true;
+    const bool written = WriteDoc("autosave", autosave);
+    if (auto& currConn = CurrConn()) {
+        currConn->SetAutoSaveStale(!written);
     }
 
-    return false;
+    if (written) {
+        mModified = true;
+    }
+
+    return written;
 }
 
 uint64_t ProjectFileIO::HistoryStateHash()
@@ -2783,13 +2787,17 @@ static UndoManager::StateHash::Scope stateHashScope {
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {
     [](AudacityProject& project) {
-        auto& projectFileIO = ProjectFileIO::Get(project);
-        if (!projectFileIO.AutoSave()) {
-            throw SimpleMessageBoxException{
-                      ExceptionType::Internal,
-                      TranslatableString("project-file-io", "Automatic database backup failed."),
-                      TranslatableString("project-file-io", "Warning"),
-                      "Error:_Disk_full_or_not_writable"
-            };
-        }
+        // Report a failure (a full disk, say) without letting it escape: the
+        // undo, redo and history callers do not handle exceptions
+        GuardedCall([&] {
+            auto& projectFileIO = ProjectFileIO::Get(project);
+            if (!projectFileIO.AutoSave()) {
+                throw SimpleMessageBoxException {
+                    ExceptionType::Internal,
+                    TranslatableString("project-file-io", "Automatic database backup failed."),
+                    TranslatableString("project-file-io", "Warning"),
+                    "Error:_Disk_full_or_not_writable"
+                };
+            }
+        });
     } };

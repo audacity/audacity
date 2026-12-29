@@ -77,7 +77,12 @@ void DBConnection::SetBypass(bool bypass)
 
 bool DBConnection::ShouldBypass()
 {
-    return mBypass;
+    return mBypass || mAutoSaveStale;
+}
+
+void DBConnection::SetAutoSaveStale(bool stale)
+{
+    mAutoSaveStale = stale;
 }
 
 void DBConnection::SetError(

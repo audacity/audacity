@@ -2,6 +2,7 @@
  * Audacity: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
+#include <sqlite3.h>
 #include "global/defer.h"
 
 #include <cmath>
@@ -10,6 +11,7 @@
 #include "../internal/au3/au3projecthistory.h"
 #include "../internal/au3/au3trackdata.h"
 
+#include "au3-project-file-io/DBConnection.h"
 #include "au3-project-file-io/ProjectFileIO.h"
 #include "au3-wave-track/WaveTrackUtilities.h"
 #include "au3-project-file-io/ProjectFileIO.h"
@@ -1753,6 +1755,77 @@ TEST_F(Au3ClipsInteractionTests, CanceledFadeDragKeepsTheFadeStoredBeyondATrimme
     restoredClip->SetTrimRight(0.0);
     EXPECT_DOUBLE_EQ(ClipFades::Get(*restoredClip).fadeIn(), fadeIn);
 
+    removeTrack(trackId);
+}
+
+TEST_F(Au3ClipsInteractionTests, AFailedAutosaveDoesNotThrowOutOfUndoRedoOrNewStates)
+{
+    //! [GIVEN] A clip with two history states
+    constexpr double clipDuration = 10.0;
+    TrackTemplateFactory factory(projectRef(), DEFAULT_SAMPLE_RATE);
+    const auto track = factory.createTrackFromTemplate("track", { { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+    const TrackId trackId = factory.addTrackToProject(track);
+    const ClipKey clipKey { trackId, track->GetClip(0)->GetId() };
+    const auto fadeIn = [&] {
+        const auto clip = DomAccessor::findWaveClip(DomAccessor::findWaveTrack(projectRef(), Au3TrackId(trackId)), clipKey.itemId);
+        return ClipFades::Get(*clip).fadeIn();
+    };
+
+    const std::unique_ptr<Au3ProjectHistory> history = makeProjectHistory();
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, 1.0));
+    history->pushHistoryState("first", "first");
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, 2.0));
+    history->pushHistoryState("second", "second");
+    const size_t last = history->currentStateIndex();
+
+    //! [WHEN] The autosave can no longer be written, as on a full disk
+    sqlite3* db = ProjectFileIO::Get(projectRef()).GetConnection().DB();
+    ASSERT_EQ(sqlite3_exec(db, "CREATE TEMP TRIGGER fail_autosave BEFORE INSERT ON main.autosave"
+                               " BEGIN SELECT RAISE(ABORT, 'database or disk is full'); END;", nullptr, nullptr, nullptr), SQLITE_OK);
+    ASSERT_FALSE(ProjectFileIO::Get(projectRef()).AutoSave());
+
+    //! [THEN] Undo, redo and new states still complete, and history matches the tracks
+    EXPECT_NO_THROW(history->undo());
+    EXPECT_EQ(history->currentStateIndex(), last - 1);
+    EXPECT_DOUBLE_EQ(fadeIn(), 1.0);
+
+    EXPECT_NO_THROW(history->redo());
+    EXPECT_EQ(history->currentStateIndex(), last);
+    EXPECT_DOUBLE_EQ(fadeIn(), 2.0);
+
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, 3.0));
+    EXPECT_NO_THROW(history->pushHistoryState("third", "third"));
+    EXPECT_EQ(history->currentStateIndex(), last + 1);
+
+    EXPECT_NO_THROW(history->modifyState(true));
+
+    //! [THEN] Abandoning redo states keeps their audio, which the autosave on disk may still use
+    const auto blockCount = [&] {
+        int count = 0;
+        sqlite3_exec(db, "SELECT COUNT(*) FROM sampleblocks;", [](void* out, int, char** vals, char**) {
+            *static_cast<int*>(out) = std::stoi(vals[0]);
+            return 0;
+        }, &count, nullptr);
+        return count;
+    };
+
+    ASSERT_EQ(sqlite3_exec(db, "DROP TRIGGER temp.fail_autosave;", nullptr, nullptr, nullptr), SQLITE_OK);
+    {
+        const auto added = factory.createTrackFromTemplate("added", { { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+        factory.addTrackToProject(added);
+    }
+    history->pushHistoryState("added", "added");
+    const int blocksWithAddedTrack = blockCount();
+
+    ASSERT_EQ(sqlite3_exec(db, "CREATE TEMP TRIGGER fail_autosave BEFORE INSERT ON main.autosave"
+                               " BEGIN SELECT RAISE(ABORT, 'database or disk is full'); END;", nullptr, nullptr, nullptr), SQLITE_OK);
+    history->undo();
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, 4.0));
+    history->pushHistoryState("fourth", "fourth");
+    EXPECT_EQ(blockCount(), blocksWithAddedTrack);
+
+    ASSERT_EQ(sqlite3_exec(db, "DROP TRIGGER temp.fail_autosave;", nullptr, nullptr, nullptr), SQLITE_OK);
+    ASSERT_TRUE(ProjectFileIO::Get(projectRef()).AutoSave());
     removeTrack(trackId);
 }
 
