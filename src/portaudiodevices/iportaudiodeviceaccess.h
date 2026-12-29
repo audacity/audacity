@@ -9,6 +9,7 @@
 
 namespace au::audio {
 class IAudioDevices;
+class IDeviceOpener;
 }
 
 namespace au::portaudiodevices {
@@ -20,5 +21,6 @@ public:
     virtual ~IPortAudioDeviceAccess() = default;
 
     virtual std::unique_ptr<audio::IAudioDevices> createDevices() const = 0;
+    virtual std::shared_ptr<audio::IDeviceOpener> createDeviceOpener() const = 0;
 };
 }

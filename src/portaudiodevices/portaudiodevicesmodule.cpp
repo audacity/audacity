@@ -3,6 +3,7 @@
  */
 #include "portaudiodevicesmodule.h"
 #include "iportaudiodeviceaccess.h"
+#include "internal/portaudiodevice.h"
 #include "internal/portaudiodevices.h"
 #include "framework/global/modularity/ioc.h"
 
@@ -16,6 +17,11 @@ public:
     std::unique_ptr<au::audio::IAudioDevices> createDevices() const override
     {
         return std::make_unique<PortAudioDevices>();
+    }
+
+    std::shared_ptr<au::audio::IDeviceOpener> createDeviceOpener() const override
+    {
+        return std::make_shared<PortAudioDeviceOpener>();
     }
 };
 }
