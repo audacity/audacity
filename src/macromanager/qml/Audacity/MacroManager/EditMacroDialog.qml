@@ -66,6 +66,12 @@ StyledDialogView {
         macroCommandsModel.load(root.macroId)
     }
 
+    onAboutToClose: function (closeEvent) {
+        if (!macroCommandsModel.confirmClose()) {
+            closeEvent.accepted = false
+        }
+    }
+
     onNavigationActivateRequested: {
         searchField.navigationPanel.requestActive()
     }
@@ -290,13 +296,30 @@ StyledDialogView {
             FlatButton {
                 Layout.preferredHeight: prv.buttonHeight
 
-                text: qsTrc("macromanager", "Done")
+                text: qsTrc("global", "Cancel")
 
                 navigation.panel: parent.navigationPanel
                 navigation.column: 2
 
                 onClicked: {
+                    macroCommandsModel.discardChanges()
                     root.hide()
+                }
+            }
+
+            FlatButton {
+                Layout.preferredHeight: prv.buttonHeight
+
+                text: qsTrc("global", "OK")
+                accentButton: true
+
+                navigation.panel: parent.navigationPanel
+                navigation.column: 3
+
+                onClicked: {
+                    if (macroCommandsModel.save()) {
+                        root.hide()
+                    }
                 }
             }
         }

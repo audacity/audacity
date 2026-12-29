@@ -184,6 +184,8 @@ Ret MacrosRepository::remove(const std::string& name)
         LOGE() << "failed to remove macro " << name << ": " << ret.toString();
     }
 
+    const bool removed = ret.success();
+
     for (const std::string& referencingName : referencingMacros(name)) {
         if (!ret) {
             break;
@@ -199,6 +201,9 @@ Ret MacrosRepository::remove(const std::string& name)
     }
 
     reload();
+    if (removed) {
+        m_macroRemoved.send(std::string(name));
+    }
     m_macroListChanged.notify();
     m_macrosChanged.notify();
 
@@ -224,6 +229,7 @@ Ret MacrosRepository::rename(const std::string& oldName, const std::string& newN
     renamed.name = newName;
 
     Ret ret = writeMacroFile(edited(renamed), m_userMacroFiles.at(oldName));
+    const bool renameWritten = ret.success();
 
     for (const Macro& dependent : m_macros) {
         if (!ret) {
@@ -246,6 +252,9 @@ Ret MacrosRepository::rename(const std::string& oldName, const std::string& newN
     }
 
     reload();
+    if (renameWritten) {
+        m_macroRenamed.send(std::string(oldName), newName);
+    }
     m_macroListChanged.notify();
     m_macrosChanged.notify();
 
@@ -260,6 +269,16 @@ async::Notification MacrosRepository::macrosChanged() const
 async::Notification MacrosRepository::macroListChanged() const
 {
     return m_macroListChanged;
+}
+
+async::Channel<std::string> MacrosRepository::macroRemoved() const
+{
+    return m_macroRemoved;
+}
+
+async::Channel<std::string, std::string> MacrosRepository::macroRenamed() const
+{
+    return m_macroRenamed;
 }
 
 Macro MacrosRepository::edited(Macro macro) const
