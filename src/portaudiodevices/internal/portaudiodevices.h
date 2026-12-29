@@ -9,6 +9,7 @@ namespace au::portaudiodevices {
 class PortAudioDevices final : public audio::IAudioDevices
 {
 public:
+    std::string settingsGroup() const override { return "AudioIO"; }
     std::vector<std::string> apis() const override;
     std::string preferredApi(const std::vector<std::string>& apis) const override;
 

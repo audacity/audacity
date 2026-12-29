@@ -15,7 +15,7 @@
 namespace au::audio {
 struct AudioBackendInstance {
     std::shared_ptr<IAudioEngine> engine;
-    std::unique_ptr<IAudioDevices> devices;
+    std::shared_ptr<IAudioDevices> devices;
 };
 
 struct AudioBackend {

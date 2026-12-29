@@ -13,6 +13,8 @@ class IAudioDevices
 public:
     virtual ~IAudioDevices() = default;
 
+    virtual std::string settingsGroup() const = 0;
+
     virtual std::vector<std::string> apis() const = 0;
     //! The API to select when the configured one is not available.
     virtual std::string preferredApi(const std::vector<std::string>& apis) const = 0;

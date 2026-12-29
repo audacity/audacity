@@ -10,6 +10,7 @@ class AudioConfiguration final : public IAudioConfiguration
 {
 public:
     void init();
+    void setSettingsGroup(const std::string& group);
     void setDeviceDefaults(const std::string& api, uint64_t optimalSampleRate);
 
     AudioConfigurationSnapshot snapshot() const;
@@ -35,6 +36,7 @@ public:
     muse::async::Channel<AudioConfigurationDelta> configurationChanged() const override;
 
 private:
+    std::string m_settingsGroup;
     AudioConfigurationSnapshot m_values;
     uint64_t m_optimalSampleRate = 0;
     muse::async::Channel<AudioConfigurationDelta> m_configurationChanged;

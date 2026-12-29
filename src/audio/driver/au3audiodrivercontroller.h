@@ -26,7 +26,7 @@ class Au3AudioDriverController final : public IAudioDriverController, public mus
     muse::GlobalInject<ISystemAudioDevicesListener> systemAudioDevicesListener;
 
 public:
-    Au3AudioDriverController(std::unique_ptr<IAudioDevices> devices, std::shared_ptr<AudioConfiguration> configuration);
+    Au3AudioDriverController(std::shared_ptr<IAudioDevices> devices, std::shared_ptr<AudioConfiguration> configuration);
 
     AudioStreamRestorer suspendStream() const;
 
@@ -77,7 +77,7 @@ private:
                             const muse::modularity::ContextPtr& requester, std::optional<double> requesterProjectRate,
                             bool refreshDeviceState, bool writeStarted, const AudioStreamRestorer& restoreStream) noexcept;
     void publish(const AudioConfigurationDelta& delta, bool deviceListChanged = false) noexcept;
-    const std::unique_ptr<IAudioDevices> m_devices;
+    const std::shared_ptr<IAudioDevices> m_devices;
     const std::shared_ptr<AudioConfiguration> m_configuration;
 
     bool m_applying = false;

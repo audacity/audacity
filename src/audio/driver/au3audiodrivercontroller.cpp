@@ -45,7 +45,7 @@ bool changesRouting(const AudioConfigurationDelta& delta)
 }
 }
 
-Au3AudioDriverController::Au3AudioDriverController(std::unique_ptr<IAudioDevices> devices,
+Au3AudioDriverController::Au3AudioDriverController(std::shared_ptr<IAudioDevices> devices,
                                                    std::shared_ptr<AudioConfiguration> configuration)
     : m_devices{std::move(devices)}, m_configuration{std::move(configuration)}
 {

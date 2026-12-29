@@ -11,6 +11,7 @@ namespace au::audio {
 class AudioDevicesMock : public IAudioDevices
 {
 public:
+    MOCK_METHOD(std::string, settingsGroup, (), (const, override));
     MOCK_METHOD(std::vector<std::string>, apis, (), (const, override));
     MOCK_METHOD(std::string, preferredApi, (const std::vector<std::string>&), (const, override));
     MOCK_METHOD(std::vector<std::string>, outputDevices, (const std::string&), (const, override));

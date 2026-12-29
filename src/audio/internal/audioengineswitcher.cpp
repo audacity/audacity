@@ -161,6 +161,7 @@ bool AudioEngineSwitcher::activate(const AudioBackend& backend)
     }
     m_activeId = backend.id;
     m_engine = std::move(instance.engine);
+    m_configuration->setSettingsGroup(instance.devices->settingsGroup());
     m_driver = std::make_shared<Au3AudioDriverController>(std::move(instance.devices), m_configuration);
     m_driver->init();
     m_engine->setMonitoredTracks(m_monitoredTracks);

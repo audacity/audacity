@@ -8,6 +8,9 @@
 
 #include "audio/iaudiobackendregister.h"
 #include "portaudiodevices/iportaudiodeviceaccess.h"
+#ifdef AU_USE_JUCE
+#include "jucedevices/ijucedeviceaccess.h"
+#endif
 
 #include "internal/au4audioengine.h"
 
@@ -32,4 +35,13 @@ void Au4AudioModule::resolveImports()
             IF_ASSERT_FAILED(portAudio) return {};
             return { std::make_shared<Au4AudioEngine>(portAudio->createDeviceOpener()), portAudio->createDevices() };
         } });
+
+#ifdef AU_USE_JUCE
+    backendRegister->registerBackend({ "new-juce", "New audio engine (JUCE)", [this] () -> audio::AudioBackendInstance {
+            const auto juce = globalIoc()->resolve<jucedevices::IJuceDeviceAccess>(mname);
+            IF_ASSERT_FAILED(juce) return {};
+            const auto juceDevices = juce->createDevices();
+            return { std::make_shared<Au4AudioEngine>(juceDevices.opener), juceDevices.devices };
+        } });
+#endif
 }
