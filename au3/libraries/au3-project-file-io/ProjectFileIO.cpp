@@ -1849,20 +1849,25 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
 
 bool ProjectFileIO::AutoSave()
 {
+    const auto setStale = [this](bool stale) {
+        if (auto& currConn = CurrConn()) {
+            currConn->SetAutoSaveStale(stale);
+        }
+    };
+    // Stale until the write succeeds, as it can also fail by throwing
+    setStale(true);
+
     ProjectSerializer autosave;
     WriteXMLHeader(autosave);
     WriteXML(autosave);
 
-    const bool written = WriteDoc("autosave", autosave);
-    if (auto& currConn = CurrConn()) {
-        currConn->SetAutoSaveStale(!written);
-    }
-
-    if (written) {
+    if (WriteDoc("autosave", autosave)) {
+        setStale(false);
         mModified = true;
+        return true;
     }
 
-    return written;
+    return false;
 }
 
 uint64_t ProjectFileIO::HistoryStateHash()

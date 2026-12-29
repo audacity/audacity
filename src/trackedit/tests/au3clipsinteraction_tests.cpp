@@ -1826,6 +1826,27 @@ TEST_F(Au3ClipsInteractionTests, AFailedAutosaveDoesNotThrowOutOfUndoRedoOrNewSt
 
     ASSERT_EQ(sqlite3_exec(db, "DROP TRIGGER temp.fail_autosave;", nullptr, nullptr, nullptr), SQLITE_OK);
     ASSERT_TRUE(ProjectFileIO::Get(projectRef()).AutoSave());
+
+    //! [THEN] The same holds when the write fails by throwing: its transaction cannot start
+    {
+        const auto added = factory.createTrackFromTemplate("thrown", { { 0.0, { { clipDuration, TrackTemplateFactory::createNoise } } } });
+        factory.addTrackToProject(added);
+    }
+    history->pushHistoryState("thrown", "thrown");
+    const int blocksBeforeThrow = blockCount();
+
+    ASSERT_EQ(sqlite3_set_authorizer(db, [](void*, int action, const char* operation, const char* name, const char*, const char*) {
+        const bool deny = action == SQLITE_SAVEPOINT && std::string_view(operation) == "BEGIN"
+                          && std::string_view(name) == "UpdateProject";
+        return deny ? SQLITE_DENY : SQLITE_OK;
+    }, nullptr), SQLITE_OK);
+    EXPECT_NO_THROW(history->undo());
+    ASSERT_TRUE(m_clipsInteraction->changeClipFadeIn(clipKey, 5.0));
+    EXPECT_NO_THROW(history->pushHistoryState("fifth", "fifth"));
+    EXPECT_EQ(blockCount(), blocksBeforeThrow);
+
+    ASSERT_EQ(sqlite3_set_authorizer(db, nullptr, nullptr), SQLITE_OK);
+    ASSERT_TRUE(ProjectFileIO::Get(projectRef()).AutoSave());
     removeTrack(trackId);
 }
 
