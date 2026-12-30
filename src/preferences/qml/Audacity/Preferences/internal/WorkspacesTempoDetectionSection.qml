@@ -51,7 +51,7 @@ BaseSection {
             interactive: false
 
             delegate: CheckBox {
-                text: model.name
+                text: model.title
 
                 width: ListView.view.contentWidth
 
