@@ -71,9 +71,11 @@ QList<NumericViewFormat> makeTimecodeFormats()
                             "01000,01000 frames|75" },
 
         NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::BarBeat),
+                            //: Musical time in measures and beats.
                             muse::TranslatableString("uicomponents", "bar:beat"),
                             "bar:beat" },
         NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::BarBeatTick),
+                            //: Musical time in measures, beats and sixteenth notes.
                             muse::TranslatableString("uicomponents", "bar:beat:tick"),
                             "bar:beat:tick" },
     };

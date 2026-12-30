@@ -14,15 +14,19 @@ QString translatedFieldLabel(QString label)
 {
     const QString unit = label.trimmed().remove('+');
     if (unit == "d") {
+        //: Abbreviation for days in a time display.
         return label.replace(unit, muse::qtrc("timecode", "d"));
     }
     if (unit == "h") {
+        //: Abbreviation for hours in a time display.
         return label.replace(unit, muse::qtrc("timecode", "h"));
     }
     if (unit == "m") {
+        //: Abbreviation for minutes in a time display.
         return label.replace(unit, muse::qtrc("timecode", "m"));
     }
     if (unit == "s") {
+        //: Abbreviation for seconds in a time display.
         return label.replace(unit, muse::qtrc("timecode", "s"));
     }
     return label;
@@ -32,11 +36,13 @@ QString translatedUnit(const QString& label, int count)
 {
     // Qt returns the plural source text when there is no translation for English.
     if (label == " samples") {
+        //: Audio sample unit after a number. The time display supplies the digits.
         const QString unit = muse::qtrc("timecode", "samples", nullptr, count);
         return count == 1 && unit == "samples" ? QStringLiteral("sample") : unit;
     }
 
     if (label == " frames") {
+        //: Frame unit after a number. The time display supplies the digits.
         const QString unit = muse::qtrc("timecode", "frames", nullptr, count);
         return count == 1 && unit == "frames" ? QStringLiteral("frame") : unit;
     }

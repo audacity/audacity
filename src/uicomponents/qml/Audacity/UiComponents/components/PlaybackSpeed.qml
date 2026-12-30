@@ -67,6 +67,7 @@ Item {
             margins: 6
 
             navigation.name: "PlaybackSpeedOptionsButton"
+            //: Screen reader name for the Speed button, which opens the option to preserve pitch at different playback speeds.
             navigation.accessible.name: qsTrc("au/uicomponents", "Playback speed options")
 
             contentItem: Row {
@@ -75,6 +76,7 @@ Item {
                 StyledTextLabel {
                     anchors.verticalCenter: parent.verticalCenter
 
+                    //: Short button label beside the playback speed percentage on the toolbar.
                     text: qsTrc("au/uicomponents", "Speed")
                     font: ui.theme.tabBoldFont
                     color: ui.theme.fontSecondaryColor
@@ -149,6 +151,7 @@ Item {
 
             showMenu: false
             backgroundLeftRadius: 0
+            //: Screen reader label for the speed display and input field. The display adds the percentage, for example 100%.
             accessibleName: qsTrc("au/uicomponents", "Playback speed") + " "
 
             model: speedModel
@@ -182,6 +185,7 @@ Item {
                     navigation.panel: numericView.navigation.panel
                     navigation.row: numericView.navigation.row
                     navigation.column: numericView.navigationColumnEnd + 1
+                    //: Screen reader name for the up arrow button. It selects the next higher playback speed preset.
                     navigation.accessible.name: qsTrc("au/uicomponents", "Increase playback speed")
 
                     onClicked: function (mouse) {
@@ -201,6 +205,7 @@ Item {
                     navigation.panel: numericView.navigation.panel
                     navigation.row: numericView.navigation.row
                     navigation.column: upButton.navigation.column + 1
+                    //: Screen reader name for the down arrow button. It selects the next lower playback speed preset.
                     navigation.accessible.name: qsTrc("au/uicomponents", "Decrease playback speed")
 
                     onClicked: function (mouse) {

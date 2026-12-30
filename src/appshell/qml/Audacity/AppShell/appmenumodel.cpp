@@ -66,6 +66,7 @@ static QString makeId(const Command& command, int itemIndex)
 static const QString RENAME_CLIP_ITEM_ID("rename-clip-item");
 static const QString RENAME_LABEL_ITEM_ID("rename-label-item");
 
+//: Title of the macOS menu that lists the open windows.
 static const auto WINDOW_MENU_TITLE = TranslatableString("appshell-menu-window", "&Window");
 
 AppMenuModel::AppMenuModel(QObject* parent)
@@ -449,7 +450,9 @@ MenuItemList AppMenuModel::makeExtensionItems()
 MenuItem* AppMenuModel::makeWindowMenu()
 {
     const MenuItemList windowItems {
+        //: Use the macOS Window menu command that minimizes the active window to the Dock.
         makeMenuItem(APP_MINIMIZE_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Minimize")),
+        //: Use the macOS Window menu command that maximizes the window or restores its previous size.
         makeMenuItem(APP_ZOOM_WINDOW_COMMAND, TranslatableString("appshell-menu-window", "&Zoom"))
     };
 
