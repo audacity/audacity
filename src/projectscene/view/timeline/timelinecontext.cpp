@@ -1,5 +1,7 @@
 #include "timelinecontext.h"
 
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <QWheelEvent>
 #include <cmath>
 
@@ -175,7 +177,7 @@ void TimelineContext::initToViewState(double frameWidth)
     } else {
         double initialTimeRange = trackEditProject() ? trackEditProject()->totalTime().to_double() * 2 : 0.0;
         if (muse::is_zero(initialTimeRange)) {
-            m_zoom = configuration()->zoom(iocContext());
+            m_zoom = configuration()->zoom(screen());
         } else {
             m_zoom = m_frameWidth / initialTimeRange;
         }
@@ -586,6 +588,13 @@ void TimelineContext::zoomDefault()
     setZoom(newZoom, findZoomFocusPosition());
 }
 
+const QScreen* TimelineContext::screen() const
+{
+    const QQuickItem* item = qobject_cast<QQuickItem*>(parent());
+    const QQuickWindow* window = item ? item->window() : nullptr;
+    return window ? window->screen() : nullptr;
+}
+
 qreal TimelineContext::frameCenterPosition() const
 {
     return m_frameWidth / 2.0;
@@ -664,7 +673,7 @@ double TimelineContext::getZoomOfPreset(ZoomPresets::Preset preset) const
     switch (preset) {
     default:
     case ZoomPresets::ZoomDefault:
-        result = configuration()->zoom(iocContext());
+        result = configuration()->zoom(screen());
         break;
     // ZoomToFit and ZoomToSelection calculated zoom values are used only to determine
     // which preset to use. The actual zooming happens in separate functions
