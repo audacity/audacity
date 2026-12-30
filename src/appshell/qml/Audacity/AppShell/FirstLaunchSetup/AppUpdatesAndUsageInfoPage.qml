@@ -53,7 +53,7 @@ Page {
         //: Heading for the choice to share anonymous information about how often people use Audacity in the Getting Started dialog.
         readonly property string usageInfoTitleText: qsTrc("appshell/gettingstarted", "Usage info")
         readonly property string privacyPolicyUrl: "https://www.audacityteam.org/legal/privacy-notice/"
-        //: This button completes setup without sharing anonymous usage information in the Getting Started dialog.
+        //: This button completes setup with anonymous usage sharing off. It leaves update and crash report settings unchanged.
         readonly property string dontTurnOnButtonText: qsTrc("appshell/gettingstarted", "Don’t turn on")
     }
 

@@ -29,6 +29,7 @@ StyledPopupView {
     CheckBox {
         id: preservePitchCheckBox
 
+        //: Checkbox in the Speed menu and Preferences. When selected, the pitch stays the same during faster or slower playback.
         text: qsTrc("preferences", "Preserve pitch when playing at speed")
 
         checked: root.preservePitch

@@ -392,9 +392,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         PLAYBACK_INCREASE_SPEED_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for the command that selects the next higher playback speed preset.
         TranslatableString("command", "Increase playback speed"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: This command selects the next faster preset, for example from 100% to 125%.
         TranslatableString("command_description", "Play at the next faster speed"),
         InputSchema(),
         Decoration(),
@@ -402,9 +402,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         PLAYBACK_DECREASE_SPEED_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for the command that selects the next lower playback speed preset.
         TranslatableString("command", "Decrease playback speed"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: This command selects the next slower preset, for example from 100% to 75%.
         TranslatableString("command_description", "Play at the next slower speed"),
         InputSchema(),
         Decoration(),
@@ -412,9 +412,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         PLAYBACK_TOGGLE_NORMAL_SPEED_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for switching between 100% playback speed and the last speed above or below 100%.
         TranslatableString("command", "Toggle normal playback speed"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: For example, the first use changes the speed from 75% to 100%. The second use restores 75%.
         TranslatableString("command_description", "Switch between the normal speed and the last speed that was set"),
         InputSchema(),
         Decoration(),
@@ -432,9 +432,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         PLAYBACK_SPEED_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for the playback speed control on the toolbar.
         TranslatableString("command", "Speed"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: The playback speed control shows a percentage. At 100%, audio plays at normal speed.
         TranslatableString("command_description", "Set playback speed"),
         InputSchema(),
         Decoration(),

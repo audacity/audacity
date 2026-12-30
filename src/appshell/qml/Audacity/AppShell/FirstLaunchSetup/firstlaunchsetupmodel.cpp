@@ -144,7 +144,7 @@ QString FirstLaunchSetupModel::nextButtonText() const
     }
 
     if (m_currentPageIndex == m_usageInfoPageIndex) {
-        //: This button enables sharing of anonymous usage information and completes setup.
+        //: This button completes setup with anonymous usage sharing on. It leaves update and crash report settings unchanged.
         return muse::qtrc("appshell/gettingstarted", "Turn on");
     }
 
