@@ -5,7 +5,35 @@
 
 #include <cstdio>
 
+#include "translation.h"
+
 using namespace au::uicomponents;
+
+namespace {
+QString translatedFieldLabel(QString label)
+{
+    const QString unit = label.trimmed().remove('+');
+    if (unit == "d") {
+        return label.replace(unit, muse::qtrc("timecode", "d"));
+    }
+    if (unit == "h") {
+        return label.replace(unit, muse::qtrc("timecode", "h"));
+    }
+    if (unit == "m") {
+        return label.replace(unit, muse::qtrc("timecode", "m"));
+    }
+    if (unit == "s") {
+        return label.replace(unit, muse::qtrc("timecode", "s"));
+    }
+    if (unit == "samples") {
+        return label.replace(unit, muse::qtrc("uicomponents", "samples"));
+    }
+    if (unit == "frames") {
+        return label.replace(unit, muse::qtrc("uicomponents", "frames"));
+    }
+    return label;
+}
+}
 
 /**
 NumericConverter
@@ -287,6 +315,8 @@ void NumericFormatter::init()
     pos += m_prefix.length();
 
     for (i = 0; i < m_fields.size(); i++) {
+        // Translate only the label. The format also controls the field ranges and frame rate.
+        m_fields[i].label = translatedFieldLabel(m_fields[i].label);
         m_fields[i].pos = pos;
 
         for (size_t j = 0; j < m_fields[i].digits; j++) {
