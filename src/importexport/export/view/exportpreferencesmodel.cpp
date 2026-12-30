@@ -40,6 +40,11 @@ QString prepareExtensionsString(const QStringList& extensionList)
     return result;
 }
 
+QString formatTitle(const std::string& format)
+{
+    return muse::qtrc("import-export", format.c_str());
+}
+
 QString otherSampleRateLabel()
 {
     return muse::qtrc("export", "Other…");
@@ -470,11 +475,11 @@ void ExportPreferencesModel::setCurrentFormat(const QString& format)
     emit hasMetadataChanged();
 }
 
-QStringList ExportPreferencesModel::formatsList() const
+QVariantList ExportPreferencesModel::formatsList() const
 {
-    QStringList result;
+    QVariantList result;
     for (const auto& format : exporter()->formatsList()) {
-        result << QString::fromStdString(format);
+        result << QVariantMap { { "name", formatTitle(format) }, { "code", QString::fromStdString(format) } };
     }
 
     return result;
@@ -740,13 +745,10 @@ QStringList ExportPreferencesModel::fileFilter()
     QString allExt = prepareExtensionsString(supportedExtensionsList());
     QStringList filter { muse::qtrc("project", "All supported files") + " (" + allExt + ")" };
 
-    for (const auto& format : formatsList()) {
-        QString extensionString = prepareExtensionsString(formatExtensions(format));
-        if (extensionString.isEmpty()) {
-            filter.append(muse::qtrc("project", format));
-        } else {
-            filter.append(muse::qtrc("project", format + " (" + prepareExtensionsString(formatExtensions(format)) + ")"));
-        }
+    for (const auto& format : exporter()->formatsList()) {
+        const QString extensions = prepareExtensionsString(formatExtensions(QString::fromStdString(format)));
+        const QString title = formatTitle(format);
+        filter.append(extensions.isEmpty() ? title : title + " (" + extensions + ")");
     }
 
     return filter;
