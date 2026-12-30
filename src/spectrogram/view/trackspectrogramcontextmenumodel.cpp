@@ -4,13 +4,11 @@
 #include "trackspectrogramcontextmenumodel.h"
 
 #include "actions/actiontypes.h"
-#include "framework/global/translation.h"
 #include "framework/uicomponents/qml/Muse/UiComponents/menuitem.h"
 #include "effects/effects_base/effectscommands.h"
 #include "effects/effects_base/effectstypes.h"
 #include "spectrogramcommands.h"
 #include "spectrogramtypes.h"
-#include "types/translatablestring.h"
 
 namespace au::spectrogram {
 TrackSpectrogramContextMenuModel::TrackSpectrogramContextMenuModel(QObject* parent)
@@ -48,12 +46,7 @@ muse::uicomponents::MenuItem* TrackSpectrogramContextMenuModel::makeSpectralEffe
     if (!effect) {
         return nullptr;
     }
-    muse::uicomponents::MenuItem* const item = makeMenuItem(effects::makeEffectOpenCommand(effect->effectId));
-    IF_ASSERT_FAILED(item) {
-        return nullptr;
-    }
-    item->setTitle(muse::TranslatableString::untranslatable(effect->title));
-    return item;
+    return makeMenuItem(effects::makeEffectOpenCommand(effect->effectId));
 }
 
 void TrackSpectrogramContextMenuModel::load()
