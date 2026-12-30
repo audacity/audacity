@@ -5,18 +5,15 @@
 
 #include "numericformatter.h"
 
-#include "translation.h"
-
 using namespace au::uicomponents;
 
 namespace {
 QList<NumericViewFormat> makeFrequencyFormats()
 {
-    // translate all
     return { NumericViewFormat { static_cast<NumericViewFormatType>(FrequencyFormatType::Centihertz),
-                                 muse::qtrc("uicomponents", "Hz"), "010,01000>0100 Hz" },
+                                 muse::TranslatableString("uicomponents", "Hz"), "010,01000>0100 Hz" },
              NumericViewFormat { static_cast<NumericViewFormatType>(FrequencyFormatType::Hertz),
-                                 muse::qtrc("uicomponents", "kHz"), "01000>01000 kHz|0.001" },
+                                 muse::TranslatableString("uicomponents", "kHz"), "01000>01000 kHz|0.001" },
     };
 }
 }

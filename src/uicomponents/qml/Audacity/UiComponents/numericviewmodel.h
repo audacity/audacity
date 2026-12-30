@@ -6,6 +6,7 @@
 #include <QAbstractListModel>
 #include <QQuickItem>
 
+#include "framework/global/types/translatablestring.h"
 #include "framework/uicomponents/qml/Muse/UiComponents/menuitem.h"
 
 #include "uicomponents/types/numerictypes.h"
@@ -16,7 +17,7 @@
 namespace au::uicomponents {
 struct NumericViewFormat {
     NumericViewFormatType type = NumericViewFormatType::Undefined;
-    QString title;
+    muse::TranslatableString title;
     QString formatStr;
 
     bool isValid() const
@@ -73,7 +74,7 @@ public:
     void setCurrentFormat(int format);
 
     QString currentFormatStr() const;
-    void setCurrentFormatStr(const QString& formatStr);
+    void setCurrentFormatStr(const QString& formatId);
 
     muse::uicomponents::MenuItemList availableFormats();
     QVariantList availableFormats_property();
