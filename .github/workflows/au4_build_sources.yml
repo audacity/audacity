@@ -54,11 +54,15 @@ jobs:
               -DARTIFACT_INFO="Sources${ADD_INFO}" \
               -P ${CI_DIR}/common/ci_configure.cmake
 
+        # The given build number, or else the one that ci_configure.cmake generated
+        echo "BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)" | tee -a $GITHUB_ENV
         echo "UPLOAD_ARTIFACT_NAME=$(cat ./build.artifacts/env/upload_artifact_name.env)" | tee -a $GITHUB_ENV
 
     - name: Package
+      env:
+        BUILD_MODE: ${{ inputs.build_mode }}
       run: |
-        cmake -P ${CI_DIR}/sources/package.cmake
+        cmake -DBUILD_MODE=${BUILD_MODE} -DBUILD_NUMBER=${BUILD_NUMBER} -P ${CI_DIR}/sources/package.cmake
 
     - name: Checksum
       run: |

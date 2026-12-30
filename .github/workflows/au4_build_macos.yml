@@ -133,7 +133,10 @@ jobs:
         if [ -z "$BUILD_MODE" ]; then
           BUILD_MODE=$(cat ./build.artifacts/env/build_mode.env)
         fi
-        echo "BUILD_MODE: $BUILD_MODE"
+        echo "BUILD_MODE=$BUILD_MODE" | tee -a $GITHUB_ENV
+
+        # The given build number, or else the one that ci_configure.cmake generated
+        echo "BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)" | tee -a $GITHUB_ENV
 
         DO_BUILD='true'
         UPLOAD_ARTIFACT_NAME=$(cat ./build.artifacts/env/upload_artifact_name.env)
@@ -231,7 +234,7 @@ jobs:
         C_URL=${SENTRY_URL}; if [ -z "$C_URL" ]; then C_URL="''"; fi
         C_URL_PV=${SENTRY_PLUGIN_VALIDATION_URL}; if [ -z "$C_URL_PV" ]; then C_URL_PV="''"; fi
         source $HOME/build_tools/environment.sh
-        cmake -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/macos/ci_build.cmake
+        cmake -DBUILD_MODE=${BUILD_MODE} -DBUILD_NUMBER=${BUILD_NUMBER} -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/macos/ci_build.cmake
 
     - name: Show ccache stats
       uses: $/.github/actions/report-ccache
@@ -274,7 +277,7 @@ jobs:
       if: env.DO_BUILD == 'true'
       run: |
         source $HOME/build_tools/environment.sh
-        cmake -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/macos/package.cmake
+        cmake -DBUILD_MODE=${BUILD_MODE} -DBUILD_NUMBER=${BUILD_NUMBER} -DPACKARCH=${{ matrix.arch }} -P ${CI_DIR}/macos/package.cmake
 
     - name: Notarize
       if: env.DO_NOTARIZE == 'true'

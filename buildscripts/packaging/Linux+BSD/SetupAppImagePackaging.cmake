@@ -23,7 +23,7 @@ if (AU4_BUILD_CONFIGURATION STREQUAL "app-portable")
     # Build portable AppImage as per https://github.com/probonopd/AppImageKit
     add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/portable)
 
-    execute_process(COMMAND echo ${CMAKE_INSTALL_PREFIX} OUTPUT_FILE PREFIX.txt)
+    file(WRITE "${PROJECT_BINARY_DIR}/PREFIX.txt" "${CMAKE_INSTALL_PREFIX}\n")
 
     # Prepare portable scripts:
     configure_file(${CMAKE_CURRENT_LIST_DIR}/portable/AppRun.in AppRun @ONLY)

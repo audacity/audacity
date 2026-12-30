@@ -8,10 +8,22 @@
 #   audacity-<version>/OFFLINE_BUILD.md
 #
 # Run from the repository root after ci_configure.cmake:
-#   cmake -P buildscripts/ci/sources/package.cmake
+#   cmake -DBUILD_MODE=<mode> -DBUILD_NUMBER=<number> -P buildscripts/ci/sources/package.cmake
 
 set(ARTIFACTS_DIR "build.artifacts")
 set(STAGING_DIR "build.sources")
+
+# Options
+set(BUILD_NUMBER "" CACHE STRING "Build number")
+set(BUILD_MODE "" CACHE STRING "Build mode")
+
+if (NOT BUILD_NUMBER)
+    message(FATAL_ERROR "not set BUILD_NUMBER")
+endif()
+
+if (NOT BUILD_MODE)
+    message(FATAL_ERROR "not set BUILD_MODE")
+endif()
 
 get_filename_component(ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 include(${CMAKE_CURRENT_LIST_DIR}/../common/package_name.cmake)
@@ -28,7 +40,8 @@ muse_package_name(ARCHIVE_NAME
     EXT tar.xz
     PATTERN "{app}-sources-{version}.{ext}"
     NIGHTLY_PATTERN "{app}-nightly-sources-{version}.{build}.{ext}"
-    ARTIFACTS_DIR "${ARTIFACTS_DIR}"
+    MODE "${BUILD_MODE}"
+    BUILD "${BUILD_NUMBER}"
 )
 string(REGEX REPLACE "\\.tar\\.xz$" "" TOP_DIR "${ARCHIVE_NAME}")
 string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # audacity-<version>, audacity-nightly-<version>.<build>

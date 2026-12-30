@@ -42,6 +42,8 @@ jobs:
               -DARTIFACT_INFO="build.artifacts/" \
               -P ${CI_DIR}/common/ci_configure.cmake
 
+        echo "BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)" | tee -a $GITHUB_ENV
+
     - name: Restore ccache files
       id: restore-ccache
       if: env.CODE_COVERAGE != 'true'
@@ -86,7 +88,7 @@ jobs:
     - name: Build
       run: |
         source $HOME/build_tools/environment.sh
-        cmake -DBUILD_ENABLE_CODE_COVERAGE="$CODE_COVERAGE" -P ${CI_DIR}/linux/ci_build_utests.cmake
+        cmake -DBUILD_MODE=devel -DBUILD_NUMBER=${BUILD_NUMBER} -DBUILD_ENABLE_CODE_COVERAGE="$CODE_COVERAGE" -P ${CI_DIR}/linux/ci_build_utests.cmake
 
     - name: Show ccache stats
       if: env.CODE_COVERAGE != 'true'

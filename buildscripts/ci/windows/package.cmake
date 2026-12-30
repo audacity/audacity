@@ -7,16 +7,17 @@ set(BUILD_DIR "build.release")
 set(INSTALL_DIR "build.install")
 
 # Options
+set(BUILD_NUMBER "" CACHE STRING "Build number")
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(PACKARCH "x86_64" CACHE STRING "Package architecture")
 
 set(UPGRADE_UUID "11111111-1111-1111-1111-111111111111" CACHE STRING "WiX Upgrade GUID")
 
-if (NOT BUILD_MODE)
-  file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
+# Check options
+if (NOT BUILD_NUMBER)
+  message(FATAL_ERROR "not set BUILD_NUMBER")
 endif()
 
-# Check options
 if (NOT BUILD_MODE)
   message(FATAL_ERROR "not set BUILD_MODE")
 endif()

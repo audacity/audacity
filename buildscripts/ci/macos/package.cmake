@@ -8,12 +8,17 @@ set(PACKAGING_DIR ${CMAKE_CURRENT_LIST_DIR}/../../packaging/MacOS)
 set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
 
 # Options
+set(BUILD_NUMBER "" CACHE STRING "Build number")
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(PACKARCH "universal" CACHE STRING "Package architecture")
 set(BUILD_VERSION "" CACHE STRING "Build mode")
 
+if (NOT BUILD_NUMBER)
+    message(FATAL_ERROR "not set BUILD_NUMBER")
+endif()
+
 if (NOT BUILD_MODE)
-    file (STRINGS "${ARTIFACTS_DIR}/env/build_mode.env" BUILD_MODE)
+    message(FATAL_ERROR "not set BUILD_MODE")
 endif()
 
 include(${ROOT_DIR}/version.cmake)
