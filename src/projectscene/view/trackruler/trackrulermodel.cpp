@@ -1,6 +1,7 @@
 /*
 * Audacity: A Digital Audio Editor
 */
+#include "framework/global/translation.h"
 #include "trackedit/dom/track.h"
 #include "projectscene/view/trackruler/linearstereoruler.h"
 #include "projectscene/view/trackruler/linearmonoruler.h"
@@ -239,10 +240,11 @@ void TrackRulerModel::setRulerType(int rulerType)
 
 QVariant TrackRulerModel::availableRulerTypes() const
 {
+    using au::trackedit::TrackRulerType;
     return QVariant::fromValue(QList<QMap<QString, QVariant> > {
-        { { "label", "Logarithmic (dB)" }, { "value", static_cast<int>(au::trackedit::TrackRulerType::DbLog) } },
-        { { "label", "Linear (dB)" }, { "value", static_cast<int>(au::trackedit::TrackRulerType::DbLinear) } },
-        { { "label", "Linear (amp)" }, { "value", static_cast<int>(au::trackedit::TrackRulerType::Linear) } },
+        { { "label", muse::qtrc("preferences", "Logarithmic (dB)") }, { "value", static_cast<int>(TrackRulerType::DbLog) } },
+        { { "label", muse::qtrc("preferences", "Linear (dB)") }, { "value", static_cast<int>(TrackRulerType::DbLinear) } },
+        { { "label", muse::qtrc("preferences", "Linear (amp)") }, { "value", static_cast<int>(TrackRulerType::Linear) } },
     });
 }
 
