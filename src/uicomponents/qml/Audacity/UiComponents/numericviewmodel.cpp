@@ -76,7 +76,12 @@ QHash<int, QByteArray> NumericViewModel::roleNames() const
 
 QString NumericViewModel::valueString() const
 {
-    return m_valueString;
+    return m_unit.isEmpty() ? m_valueString : m_valueString + ' ' + m_unit;
+}
+
+QString NumericViewModel::unitAtZero() const
+{
+    return m_unit.isEmpty() ? QString() : m_formatter->valueToString(0.0, true).unit;
 }
 
 double NumericViewModel::value() const
@@ -262,7 +267,9 @@ void NumericViewModel::updateValueString(bool toNearest)
         return;
     }
 
-    QString newValueString = m_formatter->valueToString(m_value, toNearest).valueString;
+    const auto result = m_formatter->valueToString(m_value, toNearest);
+    const QString& newValueString = result.valueString;
+    m_unit = result.unit;
 
     if (newValueString.size() != m_valueString.size()) {
         beginResetModel();
@@ -278,6 +285,7 @@ void NumericViewModel::updateValueString(bool toNearest)
     }
 
     m_fieldsInteractionController->setValueString(m_valueString);
+    emit valueStringChanged();
 }
 
 const NumericViewFormat& NumericViewModel::currentViewFormat() const

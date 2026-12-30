@@ -25,6 +25,7 @@ public:
     struct ConversionResult
     {
         QString valueString;
+        QString unit;
         std::vector<QString> fieldValueStrings;
     };
 

@@ -188,6 +188,27 @@ RowLayout {
                         }
                     }
                 }
+
+                StyledTextLabel {
+                    id: unitLabel
+
+                    visible: !isEmpty
+                    height: row.height
+                    width: Math.max(implicitWidth, Math.ceil(unitMetrics.advanceWidth) + leftPadding)
+                    leftPadding: 3
+                    horizontalAlignment: Text.AlignLeft
+
+                    text: root.model ? root.model.unit : ""
+                    font: ui.theme.tabBoldFont
+                    color: root.textColor
+                    opacity: 0.75 * (root.enabled ? 1.0 : ui.theme.itemOpacityDisabled)
+
+                    TextMetrics {
+                        id: unitMetrics
+                        font: unitLabel.font
+                        text: root.model ? root.model.unitAtZero : ""
+                    }
+                }
             }
         }
 
