@@ -5,6 +5,7 @@
 #include "serialization/xmlstreamwriter.h"
 #include "serialization/xmlstreamreader.h"
 #include "io/buffer.h"
+#include "translation.h"
 
 #include "au3metadata.h"
 #include "project/types/projectmeta.h"
@@ -84,8 +85,8 @@ std::string Au3Metadata::buildXml(const project::ProjectMeta& meta) const
 
     xml.startElement("tags");
 
-    for (size_t i = 0; i < kStdTags.size(); ++i) {
-        const std::string& name = kStdTags[i];
+    for (int i = 0; i < project::standardTags.size(); ++i) {
+        const std::string& name = project::standardTags[i];
         const std::string& val  = meta.*(project::kStdMembers[i]);
 
         XmlStreamWriter::Attributes attrs;
@@ -121,7 +122,7 @@ ProjectMeta Au3Metadata::parseXml(const std::string& xml) const
 
     au::project::ProjectMeta loaded = project::ProjectMeta();
 
-    for (size_t i = 0; i < kStdTags.size(); ++i) {
+    for (int i = 0; i < project::standardTags.size(); ++i) {
         loaded.*(project::kStdMembers[i]) = std::string();
     }
     loaded.additionalTags.clear();
@@ -147,8 +148,8 @@ ProjectMeta Au3Metadata::parseXml(const std::string& xml) const
             const std::string val  = valueAttr.toStdString();
 
             bool assigned = false;
-            for (size_t i = 0; i < kStdTags.size(); ++i) {
-                if (name == kStdTags[i]) {
+            for (int i = 0; i < project::standardTags.size(); ++i) {
+                if (name == project::standardTags[i]) {
                     loaded.*(project::kStdMembers[i]) = val;
                     assigned = true;
                     break;
