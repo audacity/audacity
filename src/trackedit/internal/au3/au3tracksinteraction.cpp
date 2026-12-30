@@ -44,10 +44,6 @@
 using namespace au::trackedit;
 using namespace au::au3;
 
-namespace {
-const std::string mixingDownToMonoLabel = muse::trc("trackedit", "Mixing down to mono…");
-}
-
 Au3TracksInteraction::Au3TracksInteraction(const muse::modularity::ContextPtr& ctx)
     : muse::Contextable(ctx)
 {
@@ -333,7 +329,8 @@ muse::Ret Au3TracksInteraction::pasteClips(const std::vector<Au3TrackDataPtr>& c
         } else if (trackToPaste->NChannels() == 1 && dstWaveTrack->NChannels() == 2) {
             trackToPaste->MonoToStereo();
         } else if (trackToPaste->NChannels() == 2 && dstWaveTrack->NChannels() == 1) {
-            ok = utils::withProgress(*interactive(), mixingDownToMonoLabel, [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
+            ok = utils::withProgress(*interactive(), muse::trc("trackedit", "Mixing down to mono…"),
+                                     [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
             {
                 return trackToPaste->MixDownToMono(progressCb, cancelCb);
             });
@@ -1193,7 +1190,7 @@ bool Au3TracksInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksId
     }
 
     bool failed = false;
-    const muse::Ret ret = utils::withProgress(*interactive(), mixingDownToMonoLabel,
+    const muse::Ret ret = utils::withProgress(*interactive(), muse::trc("trackedit", "Mixing down to mono…"),
                                               [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
     {
         std::vector<std::pair<Au3WaveTrack*, std::shared_ptr<Au3WaveTrack> > > toReplace;
