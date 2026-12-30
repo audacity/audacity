@@ -55,6 +55,16 @@ public:
             });
         });
 
+        //! NOTE Capture registered command callbacks so we can invoke them in tests
+        ON_CALL(*m_commandDispatcher,
+                onRequest(::testing::Matcher<muse::rcommand::Commandable*>(_),
+                          ::testing::Matcher<const muse::rcommand::Command&>(_),
+                          ::testing::Matcher<const muse::rcommand::ICommandDispatcher::CallBack&>(_)))
+        .WillByDefault([this](muse::rcommand::Commandable*, const muse::rcommand::Command& command,
+                              const muse::rcommand::ICommandDispatcher::CallBack& cb) {
+            m_commandCallbacks[command] = cb;
+        });
+
         m_interactive = std::make_shared<NiceMock<InteractiveMock> >();
         m_controller->interactive.set(m_interactive);
 
@@ -158,6 +168,13 @@ public:
     void togglePlayStopAndSetCursor()
     {
         m_controller->togglePlayStopAndSetCursorAction();
+    }
+
+    void invokeCommand(const muse::rcommand::Command& command)
+    {
+        auto it = m_commandCallbacks.find(command);
+        ASSERT_NE(it, m_commandCallbacks.end()) << "Command not registered: " << command.toString();
+        it->second(muse::rcommand::make_request(command, {}));
     }
 
     void playSelection()
@@ -363,6 +380,7 @@ public:
 
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
     std::shared_ptr<muse::rcommand::CommandDispatcherMock> m_commandDispatcher;
+    std::map<muse::rcommand::Command, muse::rcommand::ICommandDispatcher::CallBack> m_commandCallbacks;
     std::shared_ptr<InteractiveMock> m_interactive;
     std::shared_ptr<record::RecordControllerMock> m_recordController;
     std::shared_ptr<record::RecordMock> m_record;
@@ -977,6 +995,64 @@ TEST_F(PlaybackControllerTests, TogglePlayStopSelect_StopsAndNextPlayContinuesFr
 
     //! [WHEN] Toggle play/stop-select again
     togglePlayStopAndSetCursor();
+}
+
+/**
+ * @brief Play/Stop and Set Cursor while playing from a cursor
+ * @details User clicked at 5 secs, played and pressed X at 42 secs:
+ *          the cursor (a point selection) moves to the stop position
+ */
+TEST_F(PlaybackControllerTests, PlayStopAndSetCursorCommand_MovesTheCursorToStopPosition)
+{
+    //! [GIVEN] The selection is a cursor at 5 secs and playback is running
+    ON_CALL(*m_selectionController, dataSelectedStartTime())
+    .WillByDefault(Return(secs_t(5.0)));
+    ON_CALL(*m_selectionController, dataSelectedEndTime())
+    .WillByDefault(Return(secs_t(5.0)));
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+
+    //! [GIVEN] The playhead is at 42 secs
+    const secs_t stopPosition = 42.0;
+    EXPECT_CALL(*m_player, playbackPosition())
+    .WillRepeatedly(Return(stopPosition));
+
+    //! [EXPECT] The selection end moves first, so the start is never after the end
+    ::testing::InSequence sequence;
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(stopPosition, true))
+    .Times(1);
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(stopPosition, true))
+    .Times(1);
+
+    //! [WHEN] The Play/Stop and Set Cursor command is sent
+    invokeCommand(PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND);
+}
+
+/**
+ * @brief Play/Stop and Set Cursor while playing inside a selection
+ * @details User pressed X at 42 secs inside the selection 5..50 secs:
+ *          as in Audacity 3, the selection start moves to the stop position and its end stays
+ */
+TEST_F(PlaybackControllerTests, PlayStopAndSetCursorCommand_InsideSelectionMovesOnlyItsStart)
+{
+    //! [GIVEN] The selection is 5..50 secs and playback is running
+    setTimeSelection(5.0, 50.0);
+    ON_CALL(*m_player, playbackStatus())
+    .WillByDefault(Return(PlaybackStatus::Running));
+
+    //! [GIVEN] The playhead is at 42 secs
+    const secs_t stopPosition = 42.0;
+    EXPECT_CALL(*m_player, playbackPosition())
+    .WillRepeatedly(Return(stopPosition));
+
+    //! [EXPECT] Only the selection start moves to the stop position
+    EXPECT_CALL(*m_selectionController, setDataSelectedEndTime(_, _))
+    .Times(0);
+    EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(stopPosition, true))
+    .Times(1);
+
+    //! [WHEN] The Play/Stop and Set Cursor command is sent
+    invokeCommand(PLAYBACK_TOGGLE_PLAY_STOP_AND_SET_CURSOR_COMMAND);
 }
 
 /**
