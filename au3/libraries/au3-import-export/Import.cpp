@@ -674,7 +674,13 @@ bool Importer::Import(
                     errorMessage = TranslatableString("import-export", "“%1” could not be downloaded from the cloud.").Format(fName);
                     return false;
                 }
-                if (dialog->Pulse() != BasicUI::ProgressResult::Success) {
+                const auto progress = dialog->Pulse();
+                if (progress == BasicUI::ProgressResult::Cancelled) {
+                    return false;
+                }
+                if (progress != BasicUI::ProgressResult::Success) {
+                    //: %1 is the name of the file
+                    errorMessage = TranslatableString("import-export", "“%1” has not been downloaded from the cloud yet.").Format(fName);
                     return false;
                 }
             }
