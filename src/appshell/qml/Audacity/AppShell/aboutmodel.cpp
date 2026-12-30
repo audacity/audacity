@@ -17,6 +17,7 @@ namespace {
 struct CreditEntry {
     const char* name;
     const char* role;
+    const char* handle = nullptr;
 };
 
 struct LibraryEntry {
@@ -28,125 +29,144 @@ struct ThanksEntry {
     const char* name;
 };
 
+constexpr const char* QUALITY_ASSURANCE = QT_TRANSLATE_NOOP("appshell/about", "quality assurance");
+constexpr const char* DEVELOPER = QT_TRANSLATE_NOOP("appshell/about", "developer");
+constexpr const char* DESIGNER = QT_TRANSLATE_NOOP("appshell/about", "designer");
+constexpr const char* AUDIO_DEVELOPER = QT_TRANSLATE_NOOP("appshell/about", "audio developer");
+constexpr const char* CO_FOUNDER_AND_DEVELOPER = QT_TRANSLATE_NOOP("appshell/about", "co-founder and developer");
+constexpr const char* DOCUMENTATION_AND_SUPPORT = QT_TRANSLATE_NOOP("appshell/about", "documentation and support");
+constexpr const char* EFFECTS_PRESETS = QT_TRANSLATE_NOOP("appshell/about", "effects presets");
+constexpr const char* TESTER = QT_TRANSLATE_NOOP("appshell/about", "tester");
+constexpr const char* PROJECT_MANAGER = QT_TRANSLATE_NOOP("appshell/about", "project manager");
+constexpr const char* DOCUMENTATION_AND_SUPPORT_FRENCH = QT_TRANSLATE_NOOP("appshell/about", "documentation and support, French");
+constexpr const char* SYSTEM_ADMINISTRATION = QT_TRANSLATE_NOOP("appshell/about", "system administration");
+constexpr const char* QA_TESTER_DOCUMENTATION_AND_SUPPORT = QT_TRANSLATE_NOOP("appshell/about", "QA tester, documentation and support");
+constexpr const char* ACCESSIBILITY_ADVISOR = QT_TRANSLATE_NOOP("appshell/about", "accessibility advisor");
+constexpr const char* GRAPHIC_ARTIST = QT_TRANSLATE_NOOP("appshell/about", "graphic artist");
+constexpr const char* COMPOSER = QT_TRANSLATE_NOOP("appshell/about", "composer");
+constexpr const char* NYQUIST_PLUG_INS = QT_TRANSLATE_NOOP("appshell/about", "Nyquist plug-ins");
+constexpr const char* WEB_DEVELOPER = QT_TRANSLATE_NOOP("appshell/about", "web developer");
+constexpr const char* GRAPHICS = QT_TRANSLATE_NOOP("appshell/about", "graphics");
+
 constexpr CreditEntry sTeamMembers[] =  {
-    { "dozzzzer", "quality assurance" },
-    { "Igor Korsukov", "developer" },
-    { "Jessica Williamson", "designer" },
-    { "Paul Martin", "audio developer, @luapmartin" },
-    { "Alexander Dawson", "designer" },
-    { "Gabriel Sartori", "developer" },
-    { "Yana Larina", "project manager" },
-    { "Matthieu Hodgkinson", "audio developer" },
-    { "Dmitry Makarenko", "developer" },
-    { "Elnur Ismailzada", "developer" },
-    { "Johan Althoff", "designer" },
+    { "dozzzzer", QUALITY_ASSURANCE },
+    { "Igor Korsukov", DEVELOPER },
+    { "Jessica Williamson", DESIGNER },
+    { "Paul Martin", AUDIO_DEVELOPER, "@luapmartin" },
+    { "Alexander Dawson", DESIGNER },
+    { "Gabriel Sartori", DEVELOPER },
+    { "Yana Larina", PROJECT_MANAGER },
+    { "Matthieu Hodgkinson", AUDIO_DEVELOPER },
+    { "Dmitry Makarenko", DEVELOPER },
+    { "Elnur Ismailzada", DEVELOPER },
+    { "Johan Althoff", DESIGNER },
     { "Martin Keary", nullptr },
-    { "Grzegorz Wojciechowski", "developer" },
-    { "Antons \xc4\x8cinakovs", "quality assurance" }
+    { "Grzegorz Wojciechowski", DEVELOPER },
+    { "Antons \xc4\x8cinakovs", QUALITY_ASSURANCE }
 };
 
 constexpr CreditEntry sEmeritusTeam[] = {
-    { "Gale Andrews", "quality assurance" },
-    { "Richard Ash", "developer" },
-    { "Christian Brochec", "documentation and support, French" },
-    { "Matt Brubeck", "developer" },
-    { "Arturo \"Buanzo\" Busleiman", "system administration" },
-    { "Michael Chinen", "developer" },
-    { "James Crook", "developer" },
-    { "Roger Dannenberg", "co-founder and developer" },
+    { "Gale Andrews", QUALITY_ASSURANCE },
+    { "Richard Ash", DEVELOPER },
+    { "Christian Brochec", DOCUMENTATION_AND_SUPPORT_FRENCH },
+    { "Matt Brubeck", DEVELOPER },
+    { "Arturo \"Buanzo\" Busleiman", SYSTEM_ADMINISTRATION },
+    { "Michael Chinen", DEVELOPER },
+    { "James Crook", DEVELOPER },
+    { "Roger Dannenberg", CO_FOUNDER_AND_DEVELOPER },
     { "Steve Daulton", nullptr },
-    { "Al Dimond", "developer" },
-    { "Benjamin Drung", "developer" },
-    { "Joshua Haberman", "developer" },
-    { "Ruslan Ijbulatov", "developer" },
-    { "Vaughan Johnson", "developer" },
-    { "Greg Kozikowski", "documentation and support" },
-    { "Paul Licameli", "developer" },
-    { "Leland Lucius", "developer" },
-    { "Dominic Mazzoni", "co-founder and developer" },
-    { "Markus Meyer", "developer" },
-    { "Monty Montgomery", "developer" },
-    { "Shane Mueller", "developer" },
-    { "Tony Oetzmann", "documentation and support" },
-    { "Alexandre Prokoudine", "documentation and support" },
-    { "Peter Sampson", "QA tester, documentation and support" },
-    { "Martyn Shaw", "developer" },
-    { "Dmitry Vedenko", "developer" },
-    { "Bill Wharrie", "documentation and support" },
-    { "Casper Jeukendrup", "developer" }
+    { "Al Dimond", DEVELOPER },
+    { "Benjamin Drung", DEVELOPER },
+    { "Joshua Haberman", DEVELOPER },
+    { "Ruslan Ijbulatov", DEVELOPER },
+    { "Vaughan Johnson", DEVELOPER },
+    { "Greg Kozikowski", DOCUMENTATION_AND_SUPPORT },
+    { "Paul Licameli", DEVELOPER },
+    { "Leland Lucius", DEVELOPER },
+    { "Dominic Mazzoni", CO_FOUNDER_AND_DEVELOPER },
+    { "Markus Meyer", DEVELOPER },
+    { "Monty Montgomery", DEVELOPER },
+    { "Shane Mueller", DEVELOPER },
+    { "Tony Oetzmann", DOCUMENTATION_AND_SUPPORT },
+    { "Alexandre Prokoudine", DOCUMENTATION_AND_SUPPORT },
+    { "Peter Sampson", QA_TESTER_DOCUMENTATION_AND_SUPPORT },
+    { "Martyn Shaw", DEVELOPER },
+    { "Dmitry Vedenko", DEVELOPER },
+    { "Bill Wharrie", DOCUMENTATION_AND_SUPPORT },
+    { "Casper Jeukendrup", DEVELOPER }
 };
 
 constexpr CreditEntry sContributors[] = {
-    { "Leo Wattenberg", "designer" },
-    { "Peter Jonas", "developer" },
-    { "Lynn Allan", "developer" },
-    { "Brian Armstrong", "developer" },
-    { "David Avery", "developer" },
-    { "David Bailes", "accessibility advisor" },
-    { "Brian Beard (Kurtsley)", "developer" },
-    { "William Bland", "developer" },
-    { "Sami Boukortt", "developer" },
-    { "Jeremy R. Brown", "developer" },
-    { "Alex S. Brown", "developer" },
-    { "David Bryant", "developer" },
-    { "Chris Cannam", "developer" },
-    { "Subhradeep Chakraborty", "developer" },
-    { "Cory Cook", "developer" },
-    { "Craig DeForest", "developer" },
-    { "Edgar Franke (Edgar-RFT)", "developer" },
-    { "Anton Gerasimov", "developer" },
-    { "Mitch Golden", "developer" },
-    { "Brian Gunlogson", "developer" },
-    { "Gonzalo Guzm\xc3\xa1n", "documentation and support" },
-    { "Andrew Hallendorff", "developer" },
-    { "Robert H\xc3\xa4nggi", "developer" },
-    { "Jouni Helminen", "designer" },
-    { "Daniel Horgan", "developer" },
-    { "David Hostetler", "developer" },
-    { "Edward Hui", "developer" },
-    { "Vladislav Isaev", "effects presets" },
-    { "Marek Iwaszkiewicz", "effects presets" },
-    { "Steve Jolly", "developer" },
-    { "Steven Jones", "developer" },
-    { "Henric Jungheim", "developer" },
-    { "Myungchul Keum", "developer" },
-    { "Arun Kishore", "developer" },
-    { "Paul Livesey", "developer" },
-    { "Harvey Lubin", "graphic artist" },
-    { "Max Maisel", "developer" },
-    { "Pietro Marcello", "developer" },
-    { "Greg Mekkes", "developer" },
-    { "Abe Milde", "developer" },
-    { "Ryan Miller", "tester" },
-    { "Paul Nasca", "developer" },
-    { "Clayton Otey", "developer" },
-    { "Pavel Penikov", "tester" },
-    { "Mark Phillips", "developer" },
-    { "Andr\xc3\xa9 Pinto", "developer" },
-    { "Pokechu22", "developer" },
-    { "Jean Claude Risset", "composer" },
-    { "RuRo", "developer" },
-    { "Augustus Saunders", "developer" },
-    { "Benjamin Schwartz", "developer" },
-    { "Cliff Scott", "tester" },
-    { "David R. Sky", "Nyquist plug-ins" },
-    { "Joe Souza", "developer" },
-    { "K. Soze", "developer" },
-    { "Rob Sykes", "developer" },
-    { "Mike Underwood", "developer" },
-    { "Philip Van Baren", "developer" },
-    { "Salvo Ventura", "developer" },
-    { "Darrell Walisser", "developer" },
-    { "Jun Wan", "developer" },
-    { "Daniel Winzen", "developer" },
-    { "Tom Woodhams", "developer" },
-    { "Mark Young", "developer" },
-    { "Wing Yu", "developer" },
+    { "Leo Wattenberg", DESIGNER },
+    { "Peter Jonas", DEVELOPER },
+    { "Lynn Allan", DEVELOPER },
+    { "Brian Armstrong", DEVELOPER },
+    { "David Avery", DEVELOPER },
+    { "David Bailes", ACCESSIBILITY_ADVISOR },
+    { "Brian Beard (Kurtsley)", DEVELOPER },
+    { "William Bland", DEVELOPER },
+    { "Sami Boukortt", DEVELOPER },
+    { "Jeremy R. Brown", DEVELOPER },
+    { "Alex S. Brown", DEVELOPER },
+    { "David Bryant", DEVELOPER },
+    { "Chris Cannam", DEVELOPER },
+    { "Subhradeep Chakraborty", DEVELOPER },
+    { "Cory Cook", DEVELOPER },
+    { "Craig DeForest", DEVELOPER },
+    { "Edgar Franke (Edgar-RFT)", DEVELOPER },
+    { "Anton Gerasimov", DEVELOPER },
+    { "Mitch Golden", DEVELOPER },
+    { "Brian Gunlogson", DEVELOPER },
+    { "Gonzalo Guzm\xc3\xa1n", DOCUMENTATION_AND_SUPPORT },
+    { "Andrew Hallendorff", DEVELOPER },
+    { "Robert H\xc3\xa4nggi", DEVELOPER },
+    { "Jouni Helminen", DESIGNER },
+    { "Daniel Horgan", DEVELOPER },
+    { "David Hostetler", DEVELOPER },
+    { "Edward Hui", DEVELOPER },
+    { "Vladislav Isaev", EFFECTS_PRESETS },
+    { "Marek Iwaszkiewicz", EFFECTS_PRESETS },
+    { "Steve Jolly", DEVELOPER },
+    { "Steven Jones", DEVELOPER },
+    { "Henric Jungheim", DEVELOPER },
+    { "Myungchul Keum", DEVELOPER },
+    { "Arun Kishore", DEVELOPER },
+    { "Paul Livesey", DEVELOPER },
+    { "Harvey Lubin", GRAPHIC_ARTIST },
+    { "Max Maisel", DEVELOPER },
+    { "Pietro Marcello", DEVELOPER },
+    { "Greg Mekkes", DEVELOPER },
+    { "Abe Milde", DEVELOPER },
+    { "Ryan Miller", TESTER },
+    { "Paul Nasca", DEVELOPER },
+    { "Clayton Otey", DEVELOPER },
+    { "Pavel Penikov", TESTER },
+    { "Mark Phillips", DEVELOPER },
+    { "Andr\xc3\xa9 Pinto", DEVELOPER },
+    { "Pokechu22", DEVELOPER },
+    { "Jean Claude Risset", COMPOSER },
+    { "RuRo", DEVELOPER },
+    { "Augustus Saunders", DEVELOPER },
+    { "Benjamin Schwartz", DEVELOPER },
+    { "Cliff Scott", TESTER },
+    { "David R. Sky", NYQUIST_PLUG_INS },
+    { "Joe Souza", DEVELOPER },
+    { "K. Soze", DEVELOPER },
+    { "Rob Sykes", DEVELOPER },
+    { "Mike Underwood", DEVELOPER },
+    { "Philip Van Baren", DEVELOPER },
+    { "Salvo Ventura", DEVELOPER },
+    { "Darrell Walisser", DEVELOPER },
+    { "Jun Wan", DEVELOPER },
+    { "Daniel Winzen", DEVELOPER },
+    { "Tom Woodhams", DEVELOPER },
+    { "Mark Young", DEVELOPER },
+    { "Wing Yu", DEVELOPER },
 };
 
 constexpr CreditEntry sGraphics[] = {
-    { "Shinta Carolinasari", "web developer" },
-    { "Bayu Rizaldhan Rayes", "graphics" },
+    { "Shinta Carolinasari", WEB_DEVELOPER },
+    { "Bayu Rizaldhan Rayes", GRAPHICS },
 };
 
 constexpr LibraryEntry sLibraries[] = {
@@ -196,7 +216,11 @@ QVariantMap makeCredit(const CreditEntry& e)
 {
     QVariantMap m;
     m["name"] = QString::fromUtf8(e.name);
-    m["role"] = e.role ? QString::fromUtf8(e.role) : QString();
+    QString role = e.role ? muse::qtrc("appshell/about", e.role) : QString();
+    if (e.handle) {
+        role += ", " + QString::fromUtf8(e.handle);
+    }
+    m["role"] = role;
     m["url"]  = QString();
     return m;
 }
