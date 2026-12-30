@@ -5,12 +5,14 @@
 
 #include <QString>
 
+#include "framework/global/types/translatablestring.h"
+
 namespace au::spectrogram {
 template<typename PropertyType>
 struct TableEntry {
     const int index;
     const PropertyType value;
-    const QString name;
+    const muse::TranslatableString name;
 };
 
 template<typename PropertyType>
@@ -21,7 +23,7 @@ QString propertyNameFromIndex(const Table<PropertyType>& table, int index)
 {
     for (const auto& entry : table) {
         if (entry.index == index) {
-            return entry.name;
+            return entry.name.qTranslated();
         }
     }
     return QString();
@@ -33,7 +35,7 @@ QList<QString> propertyNames(const Table<PropertyType>& table)
     QList<QString> names;
     names.reserve(static_cast<int>(table.size()));
     for (const auto& entry : table) {
-        names.push_back(entry.name);
+        names.push_back(entry.name.qTranslated());
     }
     return names;
 }
