@@ -37,6 +37,11 @@ std::optional<au::trackedit::TrackItemKey> firstItemOnTopmostTrack(const TrackId
 
     return std::nullopt;
 }
+
+double farthestSelectionBoundary(double selectionStart, double selectionEnd, double time)
+{
+    return std::abs(time - selectionEnd) < std::abs(time - selectionStart) ? selectionStart : selectionEnd;
+}
 }
 
 SelectionViewController::SelectionViewController(QObject* parent)
@@ -90,7 +95,8 @@ void SelectionViewController::onPressed(double time, double y, spectrogram::Spec
             m_startY = y;
             selectionController()->setSelectionStartTime(m_selectionStartTime);
         } else {
-            m_selectionStartTime = selectionController()->selectionStartTime();
+            m_selectionStartTime = farthestSelectionBoundary(selectionController()->dataSelectedStartTime(),
+                                                             selectionController()->dataSelectedEndTime(), time);
         }
     }
     emit selectionStarted();
