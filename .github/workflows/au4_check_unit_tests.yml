@@ -100,8 +100,9 @@ jobs:
         cmake -DBUILD_ENABLE_CODE_COVERAGE=${ENABLE_CODE_COVERAGE} -P ${CI_DIR}/linux/ci_build_utests.cmake
 
     - name: Show ccache stats
-      run: |
-        ccache -sv
+      uses: $/.github/actions/report-ccache
+      with:
+        key: ${{ steps.restore-ccache.outputs.cache-matched-key }}
 
     - name: Run tests
       run: |

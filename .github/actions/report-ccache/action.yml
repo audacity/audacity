@@ -1,0 +1,22 @@
+name: Report ccache statistics
+description: Show the restored key, hits and misses in the job summary.
+inputs:
+  key:
+    description: Cache key from the restore step
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CCACHE_KEY: ${{ inputs.key }}
+      run: |
+        stats=$(ccache -sv)
+        echo "$stats"
+
+        {
+            printf '### ccache\n\nRestored key: `%s`\n\n' "${CCACHE_KEY:-none}"
+            # Stop before the separate counters for local storage.
+            awk '/^ *Hits:/ { print "-", $0 } /^ *Misses:/ { print "-", $0; exit }' <<< "$stats"
+        } >> "$GITHUB_STEP_SUMMARY"
