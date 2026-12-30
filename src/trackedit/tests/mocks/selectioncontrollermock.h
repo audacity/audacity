@@ -79,9 +79,6 @@ public:
     MOCK_METHOD(muse::async::Channel<secs_t>, dataSelectedEndTimeChanged, (), (const, override));
     MOCK_METHOD(muse::async::Channel<secs_t>, dataSelectedEndTimeSelected, (), (const, override));
 
-    MOCK_METHOD(trackedit::secs_t, selectionStartTime, (), (const override));
-    MOCK_METHOD(void, setSelectionStartTime, (trackedit::secs_t), (override));
-
     MOCK_METHOD(void, initSelectionAtPlayhead, (), (override));
 
     MOCK_METHOD(void, resetTimeSelection, (), (override));

@@ -278,7 +278,6 @@ void PlaybackController::stopAndSeekToPlaybackPosition()
         selectionController()->setDataSelectedEndTime(stopPosition, true);
     }
     selectionController()->setDataSelectedStartTime(stopPosition, true);
-    selectionController()->setSelectionStartTime(stopPosition);
 }
 
 Channel<uint32_t> PlaybackController::midiTickPlayed() const

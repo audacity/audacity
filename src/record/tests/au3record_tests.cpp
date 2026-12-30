@@ -265,13 +265,10 @@ public:
 
 TEST_F(Au3RecordTests, LeadInRecordingStartsAtPlayheadPosition)
 {
-    //! [GIVEN] A selected track, the playhead at 8s and a stale selection start at 5s
-    //! (e.g. left behind by a previous recording)
+    //! [GIVEN] A selected track and the playhead at 8s
     addSelectedMonoTrack();
     ON_CALL(*m_playbackState, playbackPosition())
     .WillByDefault(Return(muse::secs_t(8.0)));
-    ON_CALL(*m_selectionController, selectionStartTime())
-    .WillByDefault(Return(trackedit::secs_t(5.0)));
 
     double startedAt = -1.0;
     audio::IAudioEngine::StartTransportOptions transportOptions;
@@ -289,8 +286,7 @@ TEST_F(Au3RecordTests, LeadInRecordingStartsAtPlayheadPosition)
     muse::Ret ret = m_record->leadInRecording();
     EXPECT_TRUE(ret);
 
-    //! [THEN] The stream starts recording at the playhead position, not at the
-    //! stale selection start
+    //! [THEN] The stream starts recording at the playhead position
     EXPECT_DOUBLE_EQ(startedAt, 8.0);
     EXPECT_DOUBLE_EQ(transportOptions.leadInTime, 2.0);
 }

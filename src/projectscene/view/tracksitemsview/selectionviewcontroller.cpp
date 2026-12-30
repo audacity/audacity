@@ -93,7 +93,6 @@ void SelectionViewController::onPressed(double time, double y, spectrogram::Spec
         if (!modifierHeld) {
             m_selectionStartTime = time;
             m_startY = y;
-            selectionController()->setSelectionStartTime(m_selectionStartTime);
         } else {
             m_selectionStartTime = farthestSelectionBoundary(selectionController()->dataSelectedStartTime(),
                                                              selectionController()->dataSelectedEndTime(), time);

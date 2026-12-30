@@ -105,9 +105,6 @@ public:
     virtual muse::async::Channel<secs_t> dataSelectedEndTimeChanged() const = 0;
     virtual muse::async::Channel<secs_t> dataSelectedEndTimeSelected() const = 0;
 
-    virtual trackedit::secs_t selectionStartTime() const = 0;
-    virtual void setSelectionStartTime(trackedit::secs_t time) = 0;
-
     virtual void initSelectionAtPlayhead() = 0;
 
     virtual void resetTimeSelection() = 0;
