@@ -5,7 +5,7 @@
 ## Requirements & Dependencies
 
 * Git
-* CMake
+* CMake 3.28 or later
 * A package manager (tested: Choco on Windows, Homebrew on macOS)
 * A CMake generator (tested: Ninja)
 * A C++ compiler (tested: MSVC on Windows, g++ on Linux)

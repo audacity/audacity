@@ -55,24 +55,12 @@ jobs:
         if: matrix.os == 'windows' && matrix.runner != 'windows-11-arm'
         uses: ilammy/msvc-dev-cmd@v1
 
-      # Qt's arm64 install needs an x64 python (no arm64 aqtinstall wheels)
-      - name: Setup x64 Python (WoA)
-        if: matrix.runner == 'windows-11-arm'
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-          architecture: x64
-
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+        uses: musescore/muse_framework/.github/actions/install-qt@main
         with:
-          setup-python: ${{ matrix.runner != 'windows-11-arm' }}
-          version: '6.11.2'
           host: ${{ matrix.qt_host }}
-          target: 'desktop'
           arch: ${{ matrix.qt_arch }}
           modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-          cache: true
 
       - name: Platform setup
         shell: bash

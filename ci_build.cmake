@@ -84,6 +84,15 @@ macro(do_build build_type build_dir)
         list(APPEND CONFIGURE_ARGS -DMUSE_COMPILE_USE_UNITY=${BUILD_USE_UNITY})
     endif()
 
+    if ("${build_type}" STREQUAL "RelWithDebInfo" AND "$ENV{DO_UPLOAD_SYMBOLS}" STREQUAL "false")
+        # Omit debug information to reduce the size of the compiler cache.
+        list(APPEND CONFIGURE_ARGS
+            -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=
+            "-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG"
+            "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG"
+        )
+    endif()
+
     # Allow macos architecture override with env OSX_ARCHITECTURES
     if (DEFINED ENV{OSX_ARCHITECTURES} AND NOT "$ENV{OSX_ARCHITECTURES}" STREQUAL "")
         string(REPLACE ";" "\\;" _osx_architectures "$ENV{OSX_ARCHITECTURES}")

@@ -4,7 +4,7 @@
 #
 # **********************************************************************
 
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.28)
 
 cmake_policy(SET CMP0091 OLD) # not set MSVC default args
 
@@ -12,6 +12,7 @@ project(audacity LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 

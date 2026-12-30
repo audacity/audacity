@@ -86,11 +86,11 @@ jobs:
         submodules: recursive
 
     - name: Override muse_framework
-      if: inputs.framework_ref != '' || github.event_name == 'schedule'
+      if: inputs.framework_ref != ''
       uses: actions/checkout@v7
       with:
         repository: ${{ inputs.framework_repo || 'musescore/muse_framework' }}
-        ref: ${{ inputs.framework_ref || 'main' }}
+        ref: ${{ inputs.framework_ref }}
         path: muse
         submodules: recursive
 
@@ -201,22 +201,22 @@ jobs:
       uses: actions/cache/restore@v6
       with:
         path: ${{ github.workspace }}/.ccache
-        key: ${{runner.os}}-${{runner.arch}}-ccache-
-        restore-keys: ${{runner.os}}-${{runner.arch}}-ccache-
+        # All arches build on the same runner, so the target arch must be in the key.
+        key: ${{runner.os}}-${{runner.arch}}-${{matrix.arch}}-ccache-
+        restore-keys: ${{runner.os}}-${{runner.arch}}-${{matrix.arch}}-ccache-
     - name: Setup ccache
       run: |
         brew install ccache
         bash ./muse/buildscripts/ci/tools/setup_ccache_config.sh
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: 'mac'
-        target: 'desktop'
         arch: 'clang_64'
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
+        # All three targets use the same Qt package.
+        cache: ${{ github.event_name == 'schedule' && matrix.arch == 'arm64' }}
 
     - name: Setup environment
       if: env.DO_BUILD == 'true'
@@ -234,8 +234,9 @@ jobs:
         cmake -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/macos/ci_build.cmake
 
     - name: Show ccache stats
-      run: |
-        ccache -sv
+      uses: $/.github/actions/report-ccache
+      with:
+        key: ${{ steps.restore-ccache.outputs.cache-matched-key }}
 
     - name: Upload build for self-test
       if: env.DO_BUILD == 'true'
@@ -296,12 +297,14 @@ jobs:
 
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
-      if: always()
+      # Only the same PR can use its cache, which can displace the shared cache.
+      # Builds that upload symbols use different compiler flags.
+      if: always() && github.event_name != 'pull_request' && env.DO_UPLOAD_SYMBOLS != 'true'
       run: |
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
-      if: always()
+      if: always() && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
@@ -319,14 +322,11 @@ jobs:
     runs-on: macos-26
     steps:
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: 'mac'
-        target: 'desktop'
         arch: 'clang_64'
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
 
     - name: Download build artifact
       uses: actions/download-artifact@v8

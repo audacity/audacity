@@ -85,11 +85,11 @@ jobs:
         submodules: recursive
 
     - name: Override muse_framework
-      if: inputs.framework_ref != '' || github.event_name == 'schedule'
+      if: inputs.framework_ref != ''
       uses: actions/checkout@v7
       with:
         repository: ${{ inputs.framework_repo || 'musescore/muse_framework' }}
-        ref: ${{ inputs.framework_ref || 'main' }}
+        ref: ${{ inputs.framework_ref }}
         path: muse
         submodules: recursive
 
@@ -216,26 +216,13 @@ jobs:
     - name: Register msvc problem matcher
       run: echo "::add-matcher::.github/problem_matchers/msvc.json"
 
-    - name: Setup x64 Python (WoA)
-      if: matrix.runner == 'windows-11-arm'
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.12'
-        architecture: x64
-
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        setup-python: ${{ matrix.runner != 'windows-11-arm' }}
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
-        # https://github.com/miurahr/aqtinstall/pull/1000#issuecomment-4109913885
-        aqtsource: 'git+https://github.com/miurahr/aqtinstall.git'
-        py7zrversion: '@git+https://github.com/miurahr/py7zr.git'
+        cache: ${{ github.event_name == 'schedule' }}
 
     - name: Setup environment
       if: env.DO_BUILD == 'true'
@@ -253,8 +240,9 @@ jobs:
         cmake -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/windows/ci_build.cmake
 
     - name: Show ccache stats
-      run: |
-        ccache -sv
+      uses: $/.github/actions/report-ccache
+      with:
+        key: ${{ steps.restore-ccache.outputs.cache-matched-key }}
 
     - name: Upload build for self-test
       if: env.DO_BUILD == 'true'
@@ -301,13 +289,15 @@ jobs:
 
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
-      if: always()
+      # Only the same PR can use its cache, which can displace the shared cache.
+      # Builds that upload symbols use different compiler flags.
+      if: always() && github.event_name != 'pull_request' && env.DO_UPLOAD_SYMBOLS != 'true'
       shell: bash
       run: |
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
-      if: always()
+      if: always() && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
@@ -323,26 +313,12 @@ jobs:
           - { runner: windows-11-arm, arch: aarch64, qt_host: windows_arm64, qt_arch: win64_msvc2022_arm64 }
     runs-on: ${{ matrix.runner }}
     steps:
-    - name: Setup x64 Python (WoA)
-      if: matrix.runner == 'windows-11-arm'
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.12'
-        architecture: x64
-
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        setup-python: ${{ matrix.runner != 'windows-11-arm' }}
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
-        # https://github.com/miurahr/aqtinstall/pull/1000#issuecomment-4109913885
-        aqtsource: 'git+https://github.com/miurahr/aqtinstall.git'
-        py7zrversion: '@git+https://github.com/miurahr/py7zr.git'
 
     - name: Download build artifact
       uses: actions/download-artifact@v8

@@ -84,11 +84,11 @@ jobs:
         submodules: recursive
 
     - name: Override muse_framework
-      if: inputs.framework_ref != '' || github.event_name == 'schedule'
+      if: inputs.framework_ref != ''
       uses: actions/checkout@v7
       with:
         repository: ${{ inputs.framework_repo || 'musescore/muse_framework' }}
-        ref: ${{ inputs.framework_ref || 'main' }}
+        ref: ${{ inputs.framework_ref }}
         path: muse
         submodules: recursive
 
@@ -197,14 +197,12 @@ jobs:
       run: echo "::add-matcher::.github/problem_matchers/gcc.json"
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
+        cache: ${{ github.event_name == 'schedule' }}
 
     - name: Setup environment
       if: env.DO_BUILD == 'true'
@@ -220,8 +218,9 @@ jobs:
         cmake -DCRASH_REPORT_URL=$C_URL -DAUDIOPLUGINS_CRASHREPORT_URL=$C_URL_PV -P ${CI_DIR}/linux/ci_build.cmake
 
     - name: Show ccache stats
-      run: |
-        ccache -sv
+      uses: $/.github/actions/report-ccache
+      with:
+        key: ${{ steps.restore-ccache.outputs.cache-matched-key }}
 
     - name: Check bundled deps are self-contained
       if: env.DO_BUILD == 'true'
@@ -268,12 +267,14 @@ jobs:
 
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
-      if: always()
+      # Only the same PR can use its cache, which can displace the shared cache.
+      # Builds that upload symbols use different compiler flags.
+      if: always() && github.event_name != 'pull_request' && env.DO_UPLOAD_SYMBOLS != 'true'
       run: |
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
     - name: Save ccache files
-      if: always()
+      if: always() && steps.prepare-save-ccache.outcome == 'success'
       uses: actions/cache/save@v6
       with:
         key: ${{ steps.restore-ccache.outputs.cache-primary-key }}${{ steps.prepare-save-ccache.outputs.CCACHE_TIMESTAMP }}
@@ -301,14 +302,11 @@ jobs:
         bash ${CI_DIR}/linux/setup.sh
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
 
     - name: Download build artifact
       uses: actions/download-artifact@v8
