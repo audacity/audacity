@@ -2,62 +2,66 @@ var Home = require("steps/Home.js");
 var Project = require("Audacity.Project");
 var u = require("steps/TestUtils.js");
 
-const RECORDING_DURATION_MS = 150;
-const MINIMUM_EXPECTED_DURATION_SECONDS = 0.05;
-const TRIAL_COUNT = 3;
+// AudioIO::DrainRecordBuffers waits for mMinCaptureSecsToCopy during recording.
+const MIN_REGULAR_TRANSFER_MS = 200;
+const PAUSE_DELAYS_MS = [50, 100, 150];
 
-var results = [];
-var failures = 0;
+function clipDuration(trackIndex) {
+    if (trackIndex >= Project.trackCount()) {
+        return 0;
+    }
+    const clip = Project.clipsOnTrack(trackIndex)[0];
+    return clip ? clip.end - clip.start : 0;
+}
 
-function performShortRecording(trial) {
-    api.log.info(
-        "Trial " +
-            trial +
-            ": starting " +
-            RECORDING_DURATION_MS +
-            " ms recording",
-    );
-
+function recordAndStop(pauseDelayMs) {
     const recordedTrackIndex = Project.trackCount();
-
-    // This creates and selects a new track before starting recording.
     u.run("command://record/on-new-track");
 
-    // Keep this below mMinCaptureSecsToCopy, which is 200 ms.
-    u.sleep(RECORDING_DURATION_MS);
+    // Wait for the first transfer so that Audacity has applied the latency correction.
+    for (var waited = 0; waited < 5000; waited += 10) {
+        if (clipDuration(recordedTrackIndex) > 0) {
+            break;
+        }
+        u.sleep(10);
+    }
 
+    // Pause capture and let any regular transfer finish before we measure the clip.
+    u.sleep(pauseDelayMs);
+    u.run("command://record/pause");
+    u.sleep(300);
+
+    const beforeStop = clipDuration(recordedTrackIndex);
     u.run("command://record/stop");
 
     // Allow recording finalization and project notifications to complete.
     u.sleep(750);
 
-    const clip = Project.clipsOnTrack(recordedTrackIndex)[0];
-    const duration = clip ? clip.end - clip.start : 0;
-    results.push(duration);
-
+    const afterStop = clipDuration(recordedTrackIndex);
     api.log.info(
-        "Trial " +
-            trial +
-            ": clip duration = " +
-            duration.toFixed(6) +
-            " seconds",
+        "Pause delay = " +
+            pauseDelayMs +
+            " ms, clip duration before stop = " +
+            beforeStop.toFixed(6) +
+            " s, after stop = " +
+            afterStop.toFixed(6) +
+            " s",
     );
 
-    if (duration < MINIMUM_EXPECTED_DURATION_SECONDS) {
-        ++failures;
-        api.log.error(
-            "Trial " +
-                trial +
-                ": recording is empty or too short; final capture buffer " +
-                "was probably not drained",
-        );
+    if (!(beforeStop > 0)) {
+        u.fail("No audio appeared during recording");
     }
+    if (!(afterStop >= beforeStop)) {
+        u.fail("The clip lost audio when recording stopped");
+    }
+
+    return Math.round((afterStop - beforeStop) * 1000);
 }
 
 var testCase = {
     name: "TC3.1: Recording final capture-buffer drain",
     description:
-        "Checks that a sub-200 ms recording is committed when recording stops",
+        "Checks that Audacity adds the last partial buffer to the clip when recording stops",
 
     steps: [
         {
@@ -75,36 +79,18 @@ var testCase = {
         },
 
         {
-            name: "Make short recordings",
+            name: "Check the final capture buffer",
             func: function () {
-                for (var trial = 1; trial <= TRIAL_COUNT; ++trial) {
-                    performShortRecording(trial);
+                // A pause can coincide with a regular transfer and leave the buffer empty.
+                var sawPartialBuffer = false;
+                for (var i = 0; i < PAUSE_DELAYS_MS.length; ++i) {
+                    const addedMs = recordAndStop(PAUSE_DELAYS_MS[i]);
+                    if (addedMs > 0 && addedMs < MIN_REGULAR_TRANSFER_MS) {
+                        sawPartialBuffer = true;
+                    }
                 }
-            },
-        },
-
-        {
-            name: "Verify recorded durations",
-            func: function () {
-                var summary = [];
-
-                for (var i = 0; i < results.length; ++i) {
-                    summary.push(results[i].toFixed(6));
-                }
-
-                api.log.info(
-                    "Recorded durations: [" + summary.join(", ") + "]",
-                );
-
-                if (failures > 0) {
-                    u.fail(
-                        failures +
-                            " of " +
-                            TRIAL_COUNT +
-                            " short recordings contained less than " +
-                            MINIMUM_EXPECTED_DURATION_SECONDS.toFixed(3) +
-                            " seconds of audio",
-                    );
+                if (!sawPartialBuffer) {
+                    u.fail("No trial added a partial capture buffer when recording stopped");
                 }
             },
         },
