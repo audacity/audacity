@@ -66,7 +66,7 @@ static QString makeId(const Command& command, int itemIndex)
 static const QString RENAME_CLIP_ITEM_ID("rename-clip-item");
 static const QString RENAME_LABEL_ITEM_ID("rename-label-item");
 
-static const TranslatableString WINDOW_MENU_TITLE("appshell-menu-window", "&Window");
+static const auto WINDOW_MENU_TITLE = TranslatableString("appshell-menu-window", "&Window");
 
 AppMenuModel::AppMenuModel(QObject* parent)
     : AbstractMenuModel(parent)
