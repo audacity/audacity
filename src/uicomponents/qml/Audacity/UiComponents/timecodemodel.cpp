@@ -64,7 +64,7 @@ QList<NumericViewFormat> makeTimecodeFormats()
                             "01000,01000 frames|25" },
 
         NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSCDDAFrames),
-                            muse::TranslatableString("uicomponents", "hh:mm:ss + CDDA frames (25 fps)"),
+                            muse::TranslatableString("numeric-formats", "hh:mm:ss + CDDA frames (75 fps)"),
                             "0100 h 060 m 060 s+>75 frames" },
         NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::CDDAFrames),
                             muse::TranslatableString("uicomponents", "CDDA frames (75 fps)"),
