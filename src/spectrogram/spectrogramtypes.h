@@ -113,7 +113,6 @@ enum class SpectralEffectId {
 struct SpectralEffect {
     SpectralEffectId spectralEffectId;
     muse::String effectId;
-    muse::String title;
 };
 
 using SpectralEffectList = std::vector<SpectralEffect>;
