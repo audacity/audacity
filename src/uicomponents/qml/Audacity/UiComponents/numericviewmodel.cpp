@@ -17,7 +17,7 @@ muse::uicomponents::MenuItemList makeMenuItemList(const QList<NumericViewFormat>
     for (const NumericViewFormat& format : formats) {
         auto* item = new muse::uicomponents::MenuItem(parent);
         item->setId(QString::number(static_cast<int>(format.type)));
-        item->setTitle(muse::TranslatableString::untranslatable(format.title));
+        item->setTitle(format.title);
         item->setCheckable(true);
 
         list << item;
@@ -141,19 +141,13 @@ void NumericViewModel::setCurrentFormat(int format)
 
 QString NumericViewModel::currentFormatStr() const
 {
-    NumericViewFormat current = currentViewFormat();
-    if (!current.isValid()) {
-        return QString();
-    }
-
-    return current.title;
+    return currentViewFormat().title.untranslated().toQString();
 }
 
-void NumericViewModel::setCurrentFormatStr(const QString& title)
+void NumericViewModel::setCurrentFormatStr(const QString& formatId)
 {
-    for (int i = 0; i < m_availableViewFormats.size(); ++i) {
-        NumericViewFormat format = m_availableViewFormats[i];
-        if (format.title == title) {
+    for (const NumericViewFormat& format : m_availableViewFormats) {
+        if (format.title.untranslated().toQString() == formatId) {
             setCurrentFormat(static_cast<int>(format.type));
             return;
         }
