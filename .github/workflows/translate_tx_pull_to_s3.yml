@@ -72,13 +72,12 @@ jobs:
 
       - name: Install Qt for lrelease
         if: steps.configure.outputs.DO_PUSH_TO_S3 == 'true'
-        uses: jurplel/install-qt-action@v4
+        uses: musescore/muse_framework/.github/actions/install-qt@main
         with:
-          version: 6.11.2
           host: "linux"
-          target: "desktop"
           arch: "linux_gcc_64"
-          cache: true
+          # lrelease does not use these modules. Keep the same list as the Linux build to reuse its Qt cache.
+          modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
 
       - name: Install cmake
         if: steps.configure.outputs.DO_PUSH_TO_S3 == 'true'

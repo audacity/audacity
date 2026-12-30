@@ -210,14 +210,13 @@ jobs:
         bash ./muse/buildscripts/ci/tools/setup_ccache_config.sh
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: 'mac'
-        target: 'desktop'
         arch: 'clang_64'
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
+        # All three targets use the same Qt package.
+        cache: ${{ github.event_name == 'schedule' && matrix.arch == 'arm64' }}
 
     - name: Setup environment
       if: env.DO_BUILD == 'true'
@@ -323,14 +322,11 @@ jobs:
     runs-on: macos-26
     steps:
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: 'mac'
-        target: 'desktop'
         arch: 'clang_64'
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
 
     - name: Download build artifact
       uses: actions/download-artifact@v8

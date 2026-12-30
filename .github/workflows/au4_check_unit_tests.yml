@@ -65,14 +65,11 @@ jobs:
         sudo rm -rf /opt/hostedtoolcache/CodeQL
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: 'linux'
-        target: 'desktop'
         arch: 'linux_gcc_64'
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
 
     - name: Setup environment
       run: |

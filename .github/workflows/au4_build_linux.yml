@@ -197,14 +197,12 @@ jobs:
       run: echo "::add-matcher::.github/problem_matchers/gcc.json"
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
+        cache: ${{ github.event_name == 'schedule' }}
 
     - name: Setup environment
       if: env.DO_BUILD == 'true'
@@ -304,14 +302,11 @@ jobs:
         bash ${CI_DIR}/linux/setup.sh
 
     - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+      uses: musescore/muse_framework/.github/actions/install-qt@main
       with:
-        version: '6.11.2'
         host: ${{ matrix.qt_host }}
-        target: 'desktop'
         arch: ${{ matrix.qt_arch }}
         modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
-        cache: true
 
     - name: Download build artifact
       uses: actions/download-artifact@v8
