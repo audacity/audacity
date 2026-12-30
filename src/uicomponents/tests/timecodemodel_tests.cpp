@@ -60,6 +60,13 @@ INSTANTIATE_TEST_SUITE_P(
         TimecodeModelTestParam { TimecodeFormatType::HHMMSS, TimecodeMode::TimePoint, 61.0, "00 h 01 m 01 s" },
         TimecodeModelTestParam { TimecodeFormatType::HHMMSS, TimecodeMode::TimePoint, 3600.0, "01 h 00 m 00 s" },
         TimecodeModelTestParam { TimecodeFormatType::HHMMSS, TimecodeMode::TimePoint, 3601.0, "01 h 00 m 01 s" },
+        TimecodeModelTestParam { TimecodeFormatType::Samples, TimecodeMode::Duration, 1.0 / SAMPLE_RATE, "000,000,001 sample" },
+        TimecodeModelTestParam { TimecodeFormatType::Samples, TimecodeMode::Duration, 1001.0 / SAMPLE_RATE, "000,001,001 samples" },
+        TimecodeModelTestParam { TimecodeFormatType::HHMMSSSamples, TimecodeMode::TimePoint,
+                                 1.0 + 1.0 / SAMPLE_RATE, "00 h 00 m 01 s+00001 sample" },
+        TimecodeModelTestParam { TimecodeFormatType::FilmFrames, TimecodeMode::Duration, 1001.0 / 24.0, "001,001 frames" },
+        TimecodeModelTestParam { TimecodeFormatType::HHMMSSFilmFrames, TimecodeMode::TimePoint,
+                                 1.0 + 1.0 / 24.0, "00 h 00 m 01 s+01 frame" },
         TimecodeModelTestParam { TimecodeFormatType::BarBeat, TimecodeMode::TimePoint, 0.0, "001 bar 01 beat" },
         TimecodeModelTestParam { TimecodeFormatType::BarBeat, TimecodeMode::TimePoint,
                                  (1.0 * BEAT_DURATION + 1.0 * TICK_DURATION), "001 bar 02 beat" },
@@ -121,6 +128,21 @@ TEST_F(TimecodeModelEditTests, ValueIsModifiedWhenUpKeyIsPressed)
 
     //! [THEN] Check value
     EXPECT_EQ(m_model.valueString(), "00 h 01 m 00 s");
+}
+
+TEST_F(TimecodeModelEditTests, ChangingTheUnitKeepsTheEditedDigit)
+{
+    m_model.setCurrentFormat(static_cast<int>(TimecodeFormatType::Samples));
+    m_model.setValue(1.0 / SAMPLE_RATE);
+    const QPersistentModelIndex lastDigit = m_model.index(m_model.rowCount() - 1, 0);
+    m_model.setCurrentEditedFieldIndex(lastDigit.row());
+
+    QKeyEvent keyEvent(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+    qApp->sendEvent(qApp, &keyEvent);
+
+    EXPECT_EQ(m_model.valueString(), "000,000,002 samples");
+    EXPECT_TRUE(lastDigit.isValid());
+    EXPECT_EQ(m_model.currentEditedFieldIndex(), lastDigit.row());
 }
 
 TEST(TimecodeModelTests, BeatsFormatSurvivesZeroTimeSignature) {

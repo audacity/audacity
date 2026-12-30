@@ -25,13 +25,22 @@ QString translatedFieldLabel(QString label)
     if (unit == "s") {
         return label.replace(unit, muse::qtrc("timecode", "s"));
     }
-    if (unit == "samples") {
-        return label.replace(unit, muse::qtrc("uicomponents", "samples"));
-    }
-    if (unit == "frames") {
-        return label.replace(unit, muse::qtrc("uicomponents", "frames"));
-    }
     return label;
+}
+
+QString translatedUnit(const QString& label, int count)
+{
+    // Qt returns the plural source text when there is no translation for English.
+    if (label == " samples") {
+        const QString unit = muse::qtrc("timecode", "samples", nullptr, count);
+        return count == 1 && unit == "samples" ? QStringLiteral("sample") : unit;
+    }
+
+    if (label == " frames") {
+        const QString unit = muse::qtrc("timecode", "frames", nullptr, count);
+        return count == 1 && unit == "frames" ? QStringLiteral("frame") : unit;
+    }
+    return {};
 }
 }
 
@@ -438,7 +447,15 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
         result.fieldValueStrings.push_back(field);
 
         result.valueString += field;
-        result.valueString += m_fields[i].label;
+        const QString& label = m_fields[i].label;
+        if (i + 1 == m_fields.size()) {
+            // A grouped count uses all digits. A fractional count starts after the seconds.
+            const int count = m_fieldConfigs[i].frac ? static_cast<int>(value) : t_int;
+            result.unit = translatedUnit(label, std::max(0, count));
+        }
+        if (result.unit.isEmpty()) {
+            result.valueString += label;
+        }
     }
 
     return result;
