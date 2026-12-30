@@ -115,6 +115,7 @@ private:
     trackedit::TrackIdList tracksCoveredBySelection(const IProjectViewStatePtr& vs, double y) const;
 
     bool doOnPositionChanged(double time, double y);
+    void setSelectionFromPin(double movingTime, bool complete);
     void setSelectionTimes(double time1, double time2, bool complete);
     double snapTime(double time) const;
     void setFrequencySelectionEdge(double y, bool complete = true, uintptr_t handle = 0); // If handle is 0, sets both
@@ -135,6 +136,7 @@ private:
     bool m_selectionEditInProgress = false;
     bool m_verticalSelectionEditInProgress = false;
 
+    double m_pressTime = 0.0;
     double m_selectionStartTime = 0.0;
     double m_startY = 0.0;
     double m_autoScrollLastX = 0.0;

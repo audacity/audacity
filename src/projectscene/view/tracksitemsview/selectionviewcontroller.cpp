@@ -91,7 +91,8 @@ void SelectionViewController::onPressed(double time, double y, spectrogram::Spec
         m_selectionThresholdCrossed = modifierHeld;
         //! NOTE: do not update start point when user holds Shift or Ctrl
         if (!modifierHeld) {
-            m_selectionStartTime = time;
+            m_pressTime = time;
+            m_selectionStartTime = snapTime(time);
             m_startY = y;
         } else {
             m_selectionStartTime = farthestSelectionBoundary(selectionController()->dataSelectedStartTime(),
@@ -125,16 +126,9 @@ void SelectionViewController::onPressed(double time, double y, spectrogram::Spec
     }
 
     if (modifiers.testFlag(Qt::ShiftModifier)) {
-        double time1 = m_selectionStartTime;
-        double time2 = time;
-        if (time1 > time2) {
-            std::swap(time1, time2);
-        }
-
         setSelectionActive(true);
 
-        selectionController()->setDataSelectedStartTime(snapTime(time1), false);
-        selectionController()->setDataSelectedEndTime(snapTime(time2), false);
+        setSelectionFromPin(snapTime(time), false);
     }
 
     m_spectrogramHit.reset();
@@ -193,7 +187,7 @@ bool SelectionViewController::doOnPositionChanged(double time, double y)
     }
 
     if (!m_selectionThresholdCrossed) {
-        const double startXPx = m_context->timeToPosition(m_selectionStartTime);
+        const double startXPx = m_context->timeToPosition(m_pressTime);
         if (std::abs(m_autoScrollLastX - startXPx) < SELECTION_DRAG_THRESHOLD_PX
             && std::abs(y - m_startY) < SELECTION_DRAG_THRESHOLD_PX) {
             return false;
@@ -213,13 +207,7 @@ bool SelectionViewController::doOnPositionChanged(double time, double y)
     selectionController()->setSelectedTracks(tracks, false);
 
     // time
-    double time1 = m_selectionStartTime;
-    double time2 = time;
-    if (time1 > time2) {
-        std::swap(time1, time2);
-    }
-
-    setSelectionTimes(time1, time2, false);
+    setSelectionFromPin(snapTime(time), false);
 
     return true;
 }
@@ -284,13 +272,13 @@ void SelectionViewController::onReleased(double time, double y)
         } else {
             selectionController()->resetSelectedTracks();
         }
-        setSelectionTimes(time1, time1, true);
+        setSelectionFromPin(m_selectionStartTime, true);
         return;
     }
 
     if (tracks.empty()) {
         selectionController()->resetSelectedTracks();
-        setSelectionTimes(time1, time2, true);
+        setSelectionFromPin(snapTime(time), true);
         return;
     }
 
@@ -304,7 +292,7 @@ void SelectionViewController::onReleased(double time, double y)
     selectionController()->setSelectedTracks(tracks, true);
 
     // time
-    setSelectionTimes(time1, time2, true);
+    setSelectionFromPin(snapTime(time), true);
 }
 
 void SelectionViewController::onSelectionHorizontalResize(double anchorTime, double draggedTime, bool completed)
@@ -719,6 +707,13 @@ void SelectionViewController::setSelectionActive(bool newSelectionActive)
     }
     m_selectionActive = newSelectionActive;
     emit selectionActiveChanged();
+}
+
+void SelectionViewController::setSelectionFromPin(double movingTime, bool complete)
+{
+    const auto [start, end] = std::minmax(m_selectionStartTime, movingTime);
+    selectionController()->setDataSelectedStartTime(start, complete);
+    selectionController()->setDataSelectedEndTime(end, complete);
 }
 
 void SelectionViewController::setSelectionTimes(double time1, double time2, bool complete)

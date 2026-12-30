@@ -101,6 +101,16 @@ protected:
         m_controller->onReleased(to, TRACK_Y);
     }
 
+    void useSecondsSnap()
+    {
+        muse::ValCh<Snap> snap;
+        snap.val = { SnapType::Seconds, true, false };
+        ON_CALL(*m_viewState, isSnapEnabled())
+        .WillByDefault(Return(true));
+        ON_CALL(*m_viewState, snap())
+        .WillByDefault(Return(snap));
+    }
+
     void expectSelection(double start, double end)
     {
         EXPECT_CALL(*m_selectionController, setDataSelectedStartTime(trackedit::secs_t(start), true)).Times(1);
@@ -198,6 +208,31 @@ TEST_F(ShiftClickSelectionTests, ShiftClickAfterASelectionDraggedToTheLeftExtend
 
     //! [WHEN] Shift-click after the selection
     click(30.0, Qt::ShiftModifier);
+}
+
+TEST_F(ShiftClickSelectionTests, ShiftClickWithSnappingKeepsAnOffGridBoundary)
+{
+    //! [GIVEN] Snapping to seconds is on and Play/Stop and Set Cursor left the cursor off the grid, at 2.25s
+    useSecondsSnap();
+    reportSelection(2.25, 2.25);
+
+    //! [EXPECT] The cursor stays at 2.25s and only the click is snapped
+    expectSelection(2.25, 5.0);
+
+    //! [WHEN] Shift-click near 5s
+    click(4.9, Qt::ShiftModifier);
+}
+
+TEST_F(ShiftClickSelectionTests, DragWithSnappingSnapsBothEnds)
+{
+    //! [GIVEN] Snapping to seconds is on
+    useSecondsSnap();
+
+    //! [EXPECT] The press point and the release point are both snapped
+    expectSelection(2.0, 9.0);
+
+    //! [WHEN] Drag from 2.3s to 8.6s
+    drag(2.3, 8.6);
 }
 
 TEST_F(ShiftClickSelectionTests, CtrlClickAfterTheSelectionExtendsItToTheRight)
