@@ -84,11 +84,11 @@ jobs:
         submodules: recursive
 
     - name: Override muse_framework
-      if: inputs.framework_ref != '' || github.event_name == 'schedule'
+      if: inputs.framework_ref != ''
       uses: actions/checkout@v7
       with:
         repository: ${{ inputs.framework_repo || 'musescore/muse_framework' }}
-        ref: ${{ inputs.framework_ref || 'main' }}
+        ref: ${{ inputs.framework_ref }}
         path: muse
         submodules: recursive
 

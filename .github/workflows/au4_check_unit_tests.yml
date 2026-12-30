@@ -15,14 +15,16 @@ on:
         required: false
         default: false
   schedule:
-    - cron: "0 3 * * 4" # Every Thursday night at 03:00 for master branch
+    - cron: '0 3 * * *'  # Daily unit tests with AddressSanitizer.
+    - cron: '30 3 * * 4' # Weekly coverage on Thursday.
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.schedule || inputs.code_coverage }}
   cancel-in-progress: true
 
 env:
   CI_DIR: buildscripts/ci
+  CODE_COVERAGE: ${{ github.event.schedule == '30 3 * * 4' || inputs.code_coverage == true }}
 
 jobs:
   run_tests:
@@ -42,12 +44,14 @@ jobs:
 
     - name: Restore ccache files
       id: restore-ccache
+      if: env.CODE_COVERAGE != 'true'
       uses: actions/cache/restore@v6
       with:
         path: ${{ github.workspace }}/.ccache
         key: ${{github.workflow}}-${{runner.arch}}-ccache-
         restore-keys: ${{github.workflow}}-${{runner.arch}}-ccache-
     - name: Setup ccache
+      if: env.CODE_COVERAGE != 'true'
       run: |
         sudo apt-get update && sudo apt-get install -y ccache
         bash ./muse/buildscripts/ci/tools/setup_ccache_config.sh
@@ -80,23 +84,12 @@ jobs:
         sudo apt-get install -y --no-install-recommends ffmpeg
 
     - name: Build
-      env:
-        GITHUB_EVENT_NAME: ${{ github.event_name }}
-        CODE_COVERAGE: ${{ inputs.code_coverage }}
       run: |
-
-        ENABLE_CODE_COVERAGE='false'
-
-        if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$CODE_COVERAGE" == "true" ]]; then
-          ENABLE_CODE_COVERAGE='true'
-        else
-          ENABLE_CODE_COVERAGE='false'
-        fi
-
         source $HOME/build_tools/environment.sh
-        cmake -DBUILD_ENABLE_CODE_COVERAGE=${ENABLE_CODE_COVERAGE} -P ${CI_DIR}/linux/ci_build_utests.cmake
+        cmake -DBUILD_ENABLE_CODE_COVERAGE="$CODE_COVERAGE" -P ${CI_DIR}/linux/ci_build_utests.cmake
 
     - name: Show ccache stats
+      if: env.CODE_COVERAGE != 'true'
       uses: $/.github/actions/report-ccache
       with:
         key: ${{ steps.restore-ccache.outputs.cache-matched-key }}
@@ -111,13 +104,13 @@ jobs:
         ASAN_OPTIONS: "detect_leaks=0"
 
     - name: Code coverage
-      if: github.event_name == 'schedule' || inputs.code_coverage == true
+      if: env.CODE_COVERAGE == 'true'
       run: |
         # Writes filtered_coverage.info, coverage_badge.svg, coverage_report/ and exports COVERAGE, FUNCTIONS_COVERAGE
         cmake -P ./muse/buildscripts/ci/codecoverage/make_code_coverage.cmake --build_dir build.debug
 
     - name: Upload coverage report
-      if: github.event_name == 'schedule' || inputs.code_coverage == true
+      if: env.CODE_COVERAGE == 'true'
       uses: actions/upload-artifact@v7
       with:
         name: code_coverage_report
@@ -127,7 +120,7 @@ jobs:
           coverage_report/
 
     - name: Push to S3
-      if: github.repository == 'audacity/audacity' && ( github.event_name == 'schedule' || ( inputs.code_coverage && inputs.publish_coverage_report ) )
+      if: github.repository == 'audacity/audacity' && env.CODE_COVERAGE == 'true' && (github.event_name == 'schedule' || inputs.publish_coverage_report)
       run: |
         S3_URL='s3://extensions.musescore.org/test/code_coverage/au_coverage_badge.svg'
 
@@ -141,7 +134,7 @@ jobs:
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
       # Only the same PR can use its cache, which can displace the shared cache.
-      if: always() && github.event_name != 'pull_request'
+      if: always() && github.event_name != 'pull_request' && env.CODE_COVERAGE != 'true'
       run: |
         ccache --recompress 10
         echo "CCACHE_TIMESTAMP=$(date -u +"%F-%T")" | tee -a $GITHUB_OUTPUT
