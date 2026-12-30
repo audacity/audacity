@@ -30,17 +30,5 @@ public:
 
     std::string buildXml(const project::ProjectMeta&) const override;
     project::ProjectMeta parseXml(const std::string& xml) const override;
-
-private:
-    inline static const std::array<std::string, 7> kStdTags =
-    {
-        muse::trc("metadata", "TITLE"),
-        muse::trc("metadata", "ARTIST"),
-        muse::trc("metadata", "ALBUM"),
-        muse::trc("metadata", "TRACKNUMBER"),
-        muse::trc("metadata", "YEAR"),
-        muse::trc("metadata", "GENRE"),
-        muse::trc("metadata", "COMMENTS"),
-    };
 };
 }
