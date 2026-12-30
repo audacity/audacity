@@ -152,14 +152,14 @@ void EffectsCommandsRegister::reload()
     m_commandInfos.insert(m_commandInfos.end(), s_commandInfos.begin(), s_commandInfos.end());
 
     for (const EffectMeta& meta : effects) {
-        const muse::String title = utils::effectDisplayTitle(meta);
+        const TranslatableString title = TranslatableString::untranslatable(utils::effectDisplayTitle(meta));
         const bool usable = meta.isLoadable() && meta.isActivated;
         const Availabilities availabilities = usable ? Availabilities(Availability::All) : Availabilities(Availability::Internal);
 
         m_commandInfos.push_back(CommandInfo {
             makeEffectOpenCommand(meta.id),
-            TranslatableString::untranslatable(title),
-            TranslatableString::untranslatable(meta.description),
+            title,
+            title,
             InputSchema(),
             Decoration(),
             usable ? Availabilities(Availability::UI) : Availabilities(Availability::Internal)
