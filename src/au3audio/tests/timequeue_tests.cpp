@@ -94,4 +94,38 @@ TEST_F(TimeQueueTests, NoTimeIsLostWhereTheQueueHasToGrowAfterSomeWasConsumed)
         ASSERT_NEAR(time, (numGrainsBefore + i) * grainSeconds, 1e-9) << "grain " << i;
     }
 }
+
+TEST_F(TimeQueueTests, CatchingUpDoesNotReplayConsumedGrains)
+{
+    //! GIVEN two grains in a queue that does not need to grow
+    auto& queue = m_schedule.mTimeQueue;
+    queue.Init(4);
+    queue.Prime(0.0);
+    produce(m_schedule, 2 * TimeQueueGrainSize);
+
+    //! WHEN the consumer asks for three grains, only two are available
+    ASSERT_NEAR(queue.Consumer(3 * TimeQueueGrainSize, sampleRate), 2 * grainSeconds, 1e-9);
+
+    //! THEN the next grain advances the time from the end of the second
+    produce(m_schedule, TimeQueueGrainSize);
+    EXPECT_NEAR(queue.Consumer(TimeQueueGrainSize, sampleRate), 3 * grainSeconds, 1e-9);
+}
+
+TEST_F(TimeQueueTests, CatchingUpPreservesTheOffsetWithinAnIncompleteGrain)
+{
+    //! GIVEN half a grain already produced and consumed
+    auto& queue = m_schedule.mTimeQueue;
+    queue.Init(4);
+    queue.Prime(0.0);
+    constexpr size_t halfGrain = TimeQueueGrainSize / 2;
+    produce(m_schedule, halfGrain);
+    queue.Consumer(halfGrain, sampleRate);
+
+    //! WHEN the consumer asks for the other half too early
+    ASSERT_NEAR(queue.Consumer(halfGrain, sampleRate), 0.0, 1e-9);
+
+    //! THEN consuming the other half once available completes the grain
+    produce(m_schedule, halfGrain);
+    EXPECT_NEAR(queue.Consumer(halfGrain, sampleRate), grainSeconds, 1e-9);
+}
 }

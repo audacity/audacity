@@ -426,7 +426,6 @@ double PlaybackSchedule::TimeQueue::Consumer(size_t nSamples, double rate)
 
     if (nSamples >= available) {
         do{
-            offset = 0;
             nSamples -= available;
             if (head == tail) {
                 //Check if circular buffer was reallocated
@@ -439,13 +438,15 @@ double PlaybackSchedule::TimeQueue::Consumer(size_t nSamples, double rate)
                     tail = node->tail.load(std::memory_order_relaxed);
                     available = TimeQueueGrainSize;
                 } else {
-                    //consumer is ahead of producer...
-                    return node->records[head].timeValue;
+                    // Commit the grains consumed so far and discard the unmet request.
+                    nSamples = 0;
+                    break;
                 }
             } else {
                 head = (head + 1) % static_cast<int>(node->records.size());
                 available = TimeQueueGrainSize;
             }
+            offset = 0;
         } while (nSamples >= available);
         node->head.store(head, std::memory_order_release);
     }
