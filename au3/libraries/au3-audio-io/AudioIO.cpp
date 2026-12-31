@@ -69,6 +69,7 @@ time warp info and AudioIOListener and whether the playback is looped.
 #include "au3-math/Gain.h"
 #include "au3-audio-devices/DeviceManager.h"
 
+#include <cstdint>
 #include <cfloat>
 #include <cstring>
 #include <math.h>
@@ -79,6 +80,13 @@ time warp info and AudioIOListener and whether the playback is looped.
 
 #ifdef __WXMSW__
 #include <malloc.h>
+#endif
+
+#if defined(__SSE__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 1)
+#include <xmmintrin.h>
+#define AUDIOIO_HAS_SSE_CSR 1
+#elif defined(_M_ARM64)
+#include <float.h>
 #endif
 
 #ifdef HAVE_ALLOCA_H
@@ -118,6 +126,21 @@ time warp info and AudioIOListener and whether the playback is looped.
 #include "au3-wave-track/WaveTrack.h"
 
 namespace {
+void DisableDenormals()
+{
+#if defined(AUDIOIO_HAS_SSE_CSR)
+    _mm_setcsr(_mm_getcsr() | 0x8040);
+#elif defined(__aarch64__)
+    std::uint64_t fpcr;
+    __asm__ __volatile__("mrs %0, fpcr" : "=r"(fpcr));
+    __asm__ __volatile__("msr fpcr, %0" : : "r"(fpcr | (std::uint64_t { 1 } << 24)));
+#elif defined(_M_ARM64)
+    unsigned int current;
+    _controlfp_s(&current, _DN_FLUSH, _MCW_DN);
+#endif
+}
+#undef AUDIOIO_HAS_SSE_CSR
+
 float GetAbsValue(const float* buffer, size_t frames, size_t step)
 {
     auto sptr = buffer;
@@ -1896,6 +1919,8 @@ double AudioIO::GetTransportTime()
 //! Sits in a thread loop reading and writing audio.
 void AudioIO::AudioThread(AudioIO& audioIO, std::atomic<bool>& finish)
 {
+    DisableDenormals();
+
     enum class ProcessingState {
         eSkipProcessing, ePrimeProcessing, eCallbackProcessing
     } lastState = ProcessingState::eSkipProcessing;
