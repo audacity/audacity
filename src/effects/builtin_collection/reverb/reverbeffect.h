@@ -2,6 +2,7 @@
 
 #include "au3-effects/PerTrackEffect.h"
 #include "au3-components/SettingsVisitor.h"
+#include "effects/effects_base/numberedfactorypresets.h"
 
 namespace au::effects {
 struct ReverbSettings
@@ -42,7 +43,7 @@ struct ReverbState
     std::unique_ptr<Reverb_priv_ex[]> mP {};
 };
 
-class ReverbEffect : public EffectWithSettings<ReverbSettings, PerTrackEffect>
+class ReverbEffect : public EffectWithSettings<ReverbSettings, PerTrackEffect>, public NumberedFactoryPresets
 {
 public:
     static const ComponentInterfaceSymbol Symbol;
@@ -63,6 +64,8 @@ public:
     ::EffectType GetType() const override;
     EffectGroup GetGroup() const override { return EffectGroup::DelayAndReverb; }
     RegistryPaths GetFactoryPresets() const override;
+    std::string factorySourceName(std::size_t index) const override;
+    LegacyMatch matchLegacyFactoryPreset(const std::string& name, LegacySpelling spelling) const override;
     OptionalMessage LoadFactoryPreset(int id, EffectSettings& settings) const override;
 
     RealtimeSince RealtimeSupport() const override;

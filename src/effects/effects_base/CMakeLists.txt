@@ -24,6 +24,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/irealtimeeffectservice.h
     ${CMAKE_CURRENT_LIST_DIR}/imissingeffectchecker.h
     ${CMAKE_CURRENT_LIST_DIR}/ieffectpresetsprovider.h
+    ${CMAKE_CURRENT_LIST_DIR}/numberedfactorypresets.h
     ${CMAKE_CURRENT_LIST_DIR}/ieffectpresetsscenario.h
     ${CMAKE_CURRENT_LIST_DIR}/ieffectviewlauncher.h
     ${CMAKE_CURRENT_LIST_DIR}/ieffectviewlaunchregister.h

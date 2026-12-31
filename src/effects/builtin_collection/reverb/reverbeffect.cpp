@@ -1,5 +1,7 @@
 #include "reverbeffect.h"
 
+#include <algorithm>
+
 #include "framework/global/types/number.h"
 #include "framework/global/log.h"
 
@@ -32,6 +34,7 @@ struct Reverb_priv_ex : Reverb_priv_t
 using namespace au::effects;
 
 ReverbEffect::ReverbEffect()
+    : NumberedFactoryPresets("reverb")
 {
     SetLinearEffectFlag(true);
 }
@@ -59,6 +62,7 @@ static const struct
     const ::TranslatableString name;
     ReverbSettings preset;
 } FactoryPresets[] = {
+    // Preset IDs use these slots. Append new presets without reordering existing ones.
     //                         Room  Pre            Hf       Tone Tone  Wet   Dry
     //                         Stereo Wet
     // Name                    Size, Delay, Reverb, Damping, Low, High, Gain,
@@ -356,6 +360,29 @@ RegistryPaths ReverbEffect::GetFactoryPresets() const
     }
 
     return names;
+}
+
+std::string ReverbEffect::factorySourceName(std::size_t index) const
+{
+    return index < WXSIZEOF(FactoryPresets) ? FactoryPresets[index].name.msgid().toStdString() : std::string();
+}
+
+NumberedFactoryPresets::LegacyMatch ReverbEffect::matchLegacyFactoryPreset(const std::string& name, LegacySpelling spelling) const
+{
+    const auto value = wxString::FromUTF8(name);
+    if (value.empty() || spelling != LegacySpelling::Original) {
+        return {};
+    }
+
+    const auto names = GetFactoryPresets();
+    const auto it = std::find(names.begin(), names.end(), value);
+    if (it == names.end()) {
+        return {};
+    }
+    if (std::find(it + 1, names.end(), value) != names.end()) {
+        return { .ambiguous = true };
+    }
+    return { .index = static_cast<int>(std::distance(names.begin(), it)) };
 }
 
 OptionalMessage

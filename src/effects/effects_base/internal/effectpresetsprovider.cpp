@@ -13,6 +13,7 @@
 #include "au3wrap/internal/wxtypes_convert.h"
 
 #include "../effecterrors.h"
+#include "../numberedfactorypresets.h"
 
 #include "log.h"
 
@@ -79,8 +80,17 @@ Ret EffectPresetsProvider::applyPreset(const EffectInstanceId& effectInstanceId,
 
     // try apply factory
     if (!isApplied) {
-        PresetIdList presets = factoryPresets(effectId);
-        int idx = muse::indexOf(presets, presetId);
+        const PresetIdList presets = factoryPresets(effectId);
+        int idx = -1;
+        if (const auto* numbered = dynamic_cast<const NumberedFactoryPresets*>(effect)) {
+            const std::string id = au3::wxToStdString(presetId);
+            idx = numbered->factoryIndex(id, presets.size());
+            if (idx < 0 && id.find('/') != std::string::npos) {
+                return make_ret(Err::InternalError);
+            }
+        } else {
+            idx = muse::indexOf(presets, presetId);
+        }
         if (idx >= 0) {
             isApplied = true;
 
@@ -163,6 +173,16 @@ muse::Ret EffectPresetsProvider::deletePreset(const EffectId& effectId, const Pr
         );
 
     if (ok) {
+        if (const auto* numbered = dynamic_cast<const NumberedFactoryPresets*>(effectsProvider()->effect(effectId))) {
+            const auto stored = configuration()->lastUsedPreset(effectId);
+            const auto name = au3::wxToStdString(presetId);
+            // The untagged default was never a custom selection.
+            if (presetId != DEFAULT_PRESET || stored != name) {
+                if (const auto id = numbered->lastUsedIdAfterDeletingUser(stored, name)) {
+                    configuration()->setLastUsedPreset(effectId, *id);
+                }
+            }
+        }
         m_userPresetsChanged.send(effectId);
     }
 
