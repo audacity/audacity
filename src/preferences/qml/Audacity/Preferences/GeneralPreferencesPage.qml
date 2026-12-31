@@ -59,6 +59,7 @@ PreferencesPage {
             languages: preferencesModel.languages
             currentLanguageCode: preferencesModel.currentLanguageCode
             isNeedRestart: preferencesModel.restartRequired
+            canCheckForUpdate: preferencesModel.canUpdateCurrentLanguage
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrderStart + 1
@@ -81,7 +82,9 @@ PreferencesPage {
         NumberFormatSection {
             id: numberFormatSection
 
-            numberFormats: ["System (English)"] //! TODO AU4: implement formats model
+            //! TODO AU4: implement the formats model. This selector does nothing yet and its entry is a placeholder.
+            //! It should name the system language like the language selector does ("System: %1").
+            numberFormats: ["System (English)"]
             currentNumberFormatCode: "System (English)"
 
             navigation.section: root.navigationSection

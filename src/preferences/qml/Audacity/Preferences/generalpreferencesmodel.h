@@ -51,6 +51,7 @@ class GeneralPreferencesModel : public QObject, public muse::async::Asyncable, p
 
     Q_PROPERTY(QVariantList languages READ languages NOTIFY languagesChanged)
     Q_PROPERTY(QString currentLanguageCode READ currentLanguageCode WRITE setCurrentLanguageCode NOTIFY currentLanguageCodeChanged)
+    Q_PROPERTY(bool canUpdateCurrentLanguage READ canUpdateCurrentLanguage NOTIFY currentLanguageCodeChanged)
 
     Q_PROPERTY(QStringList keyboardLayouts READ keyboardLayouts CONSTANT)
     Q_PROPERTY(QString currentKeyboardLayout READ currentKeyboardLayout WRITE setCurrentKeyboardLayout NOTIFY currentKeyboardLayoutChanged)
@@ -76,6 +77,7 @@ public:
 
     QVariantList languages() const;
     QString currentLanguageCode() const;
+    bool canUpdateCurrentLanguage() const;
 
     QStringList keyboardLayouts() const;
     QString currentKeyboardLayout() const;
@@ -107,6 +109,8 @@ signals:
     void availableSpaceChanged();
 
 private:
+    QString systemLanguageEntryName() const;
+
     muse::Progress m_languageUpdateProgress;
 
     bool m_restartRequired = false;
