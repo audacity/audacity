@@ -10,7 +10,6 @@
 #include "framework/ui/iuistate.h"
 
 #include "context/iglobalcontext.h"
-#include "context/iuicontextresolver.h"
 #include "playback/iplaybackconfiguration.h"
 #include "playback/iplaybackuistate.h"
 #include "playback/iplaybackcontroller.h"
@@ -32,7 +31,6 @@ class PlaybackToolBarModel : public muse::uicomponents::AbstractToolBarModel
 
     muse::ContextInject<muse::ui::IUiState> uiState { this };
     muse::ContextInject<context::IGlobalContext> context{ this };
-    muse::ContextInject<context::IUiContextResolver> uicontextResolver { this };
     muse::ContextInject<playback::IPlaybackController> playbackController{ this };
     muse::ContextInject<playback::IPlaybackUiState> playbackUiState{ this };
     muse::ContextInject<record::IRecordController> recordController{ this };
@@ -64,8 +62,6 @@ signals:
 private:
     void reload();
     void setupProjectConnections(project::IAudacityProject& project);
-
-    void onCommandStateChanged(const muse::rcommand::Command& command, const muse::rcommand::CommandState& state) override;
 
     void updateStates();
     void updatePlayState();

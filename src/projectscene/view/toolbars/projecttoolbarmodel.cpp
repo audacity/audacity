@@ -77,12 +77,3 @@ void ProjectToolBarModel::setIsCompactMode(bool isCompactMode)
     m_isCompactMode = isCompactMode;
     emit isCompactModeChanged();
 }
-
-void ProjectToolBarModel::onCommandStateChanged(const Command& command, const CommandState& state)
-{
-    if (uicontextResolver()->currentUiContext() == context::UiCtxDialogOpened) {
-        return;
-    }
-
-    AbstractToolBarModel::onCommandStateChanged(command, state);
-}
