@@ -10,6 +10,7 @@ set(MODULE_TEST_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/mocks/au3projectmock.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/au3basicui_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/filenames_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/clipbufferingnode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/clipfades_tests.cpp

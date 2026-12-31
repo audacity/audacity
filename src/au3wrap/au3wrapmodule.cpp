@@ -10,12 +10,8 @@
 #include "au3-import-export/Import.h"
 #include "au3-import-export/ExportPluginRegistry.h"
 #include "au3-preferences/Prefs.h"
-#include "au3-project/Project.h"
 #include "au3-project-file-io/ProjectFileIO.h"
 #include "au3-module-manager/ModuleManager.h"
-
-#include "context/iglobalcontext.h"
-#include "project/iaudacityproject.h"
 
 #include "modularity/ioc.h"
 
@@ -73,27 +69,8 @@ void Au3WrapModule::onInit(const muse::IApplication::RunMode&)
 
     FFmpegStartup();
 
-    m_au3BasicUi = std::make_shared<Au3BasicUI>(application.get());
+    m_au3BasicUi = Au3BasicUI::create(application.get());
     (void)BasicUI::Install(m_au3BasicUi.get());
-
-    // Map AudacityProject to context for WindowPlacement
-    auto app = application.get();
-    static WindowPlacementFactory::Scope scope {
-        [app](AudacityProject& project) -> std::unique_ptr<const BasicUI::WindowPlacement> {
-            auto projectAddr = reinterpret_cast<uintptr_t>(&project);
-            for (const auto& ctx : app->contexts()) {
-                auto gc = muse::modularity::ioc(ctx)->resolve<au::context::IGlobalContext>("au3wrap");
-                if (!gc) {
-                    continue;
-                }
-                auto prj = gc->currentProject();
-                if (prj && prj->au3ProjectPtr() == projectAddr) {
-                    return std::make_unique<Au3WindowPlacement>(ctx);
-                }
-            }
-            return std::make_unique<BasicUI::WindowPlacement>();
-        }
-    };
 }
 
 void Au3WrapModule::onAllInited(const muse::IApplication::RunMode& mode)
