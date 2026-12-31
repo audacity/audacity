@@ -230,6 +230,9 @@ private:
 
     void onProjectChanged();
 
+    //! NOTE The screen that shows the timeline, or null if it is not in a window
+    const QScreen* screen() const;
+
     qreal frameCenterPosition() const;
     qreal selectionCenterPosition() const;
     qreal findZoomFocusPosition() const;

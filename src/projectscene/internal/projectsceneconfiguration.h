@@ -28,7 +28,7 @@ public:
     void setClippingInWaveformVisible(bool visible) override;
     muse::async::Channel<bool> isClippingInWaveformVisibleChanged() const override;
 
-    double zoom(const muse::modularity::ContextPtr& ctx) const override;
+    double zoom(const QScreen* screen) const override;
 
     int mouseZoomPrecision() const override;
     void setMouseZoomPrecision(int precision) override;

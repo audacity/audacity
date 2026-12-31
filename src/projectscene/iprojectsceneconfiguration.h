@@ -12,6 +12,8 @@
 #include "trackedit/dom/track.h"
 #include "types/projectscenetypes.h"
 
+class QScreen;
+
 namespace au::projectscene {
 struct ClipColorInfo {
     muse::TranslatableString title;
@@ -35,7 +37,7 @@ public:
     virtual void setClippingInWaveformVisible(bool visible) = 0;
     virtual muse::async::Channel<bool> isClippingInWaveformVisibleChanged() const = 0;
 
-    virtual double zoom(const muse::modularity::ContextPtr& ctx) const = 0;
+    virtual double zoom(const QScreen* screen) const = 0;
 
     virtual int mouseZoomPrecision() const = 0;
     virtual void setMouseZoomPrecision(int precision) = 0;

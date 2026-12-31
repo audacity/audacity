@@ -28,7 +28,6 @@
 #include "internal/framelesswindowcontroller.h"
 
 #include "modularity/ioc.h"
-#include "ui/iuicontextconfiguration.h"
 #include "ui/imainwindow.h"
 
 #include "windows.h"
@@ -36,7 +35,6 @@
 namespace au::appshell {
 class WinFramelessWindowController : public QObject, public FramelessWindowController, public muse::Contextable
 {
-    muse::ContextInject<muse::ui::IUiContextConfiguration> uiContextConfiguration = { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow { this };
 
 public:

@@ -5,7 +5,6 @@
 
 #include "framework/global/stringutils.h"
 #include "framework/global/serialization/json.h"
-#include "framework/ui/iuicontextconfiguration.h"
 
 #include "framework/global/log.h"
 
@@ -172,10 +171,9 @@ muse::async::Channel<bool> ProjectSceneConfiguration::isClippingInWaveformVisibl
     return m_isClippingInWaveformVisibleChanged;
 }
 
-double ProjectSceneConfiguration::zoom(const muse::modularity::ContextPtr& ctx) const
+double ProjectSceneConfiguration::zoom(const QScreen* screen) const
 {
-    auto uiCtxConfig = muse::modularity::ioc(ctx)->resolve<muse::ui::IUiContextConfiguration>("projectscene");
-    return uiCtxConfig ? uiCtxConfig->physicalDpi() / 4 : 96.0 / 4;
+    return uiConfiguration()->physicalDpi(screen) / 4;
 }
 
 int ProjectSceneConfiguration::mouseZoomPrecision() const
