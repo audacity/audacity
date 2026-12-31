@@ -22,7 +22,7 @@
 #ifndef AU_APPSHELL_PREFERENCESMODEL_H
 #define AU_APPSHELL_PREFERENCESMODEL_H
 
-#include <QAbstractItemModel>
+#include <QAbstractListModel>
 #include <QtQml/qqmlregistration.h>
 
 #include "appshell/iappshellconfiguration.h"
@@ -30,10 +30,11 @@
 #include "modularity/ioc.h"
 #include "ui/view/iconcodes.h"
 #include "framework/interactive/iinteractive.h"
+#include "shortcuts_v2/icommandshortcutsregister.h"
 #include "preferencepageitem.h"
 
 namespace au::appshell {
-class PreferencesModel : public QAbstractItemModel, public muse::Contextable
+class PreferencesModel : public QAbstractListModel, public muse::Contextable
 {
     Q_OBJECT
     QML_ELEMENT
@@ -42,6 +43,7 @@ class PreferencesModel : public QAbstractItemModel, public muse::Contextable
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
     muse::ContextInject<muse::IInteractive> interactive { this };
+    muse::GlobalInject<muse::shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
 
     Q_PROPERTY(QString currentPageId READ currentPageId WRITE setCurrentPageId NOTIFY currentPageIdChanged)
 
@@ -49,10 +51,7 @@ public:
     explicit PreferencesModel(QObject* parent = nullptr);
     ~PreferencesModel();
 
-    QModelIndex index(int row, int column, const QModelIndex& parent) const override;
-    QModelIndex parent(const QModelIndex& child) const override;
-    int rowCount(const QModelIndex& parent) const override;
-    int columnCount(const QModelIndex& parent) const override;
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
@@ -62,7 +61,7 @@ public:
     Q_INVOKABLE void resetFactorySettings();
     Q_INVOKABLE void apply();
     Q_INVOKABLE void cancel();
-    Q_INVOKABLE void selectRow(const QModelIndex& rowIndex);
+    Q_INVOKABLE void selectRow(int row);
 
     Q_INVOKABLE QVariantList availablePages() const;
 
@@ -78,12 +77,9 @@ private:
         ItemRole = Qt::UserRole + 1
     };
 
-    PreferencePageItem* makeItem(const QString& id, const QString& title, muse::ui::IconCode::Code icon = muse::ui::IconCode::Code::NONE,
-                                 const QString& path = "", const QList<PreferencePageItem*>& children = {}) const;
+    PreferencePageItem* makeItem(const QString& id, const QString& title, muse::ui::IconCode::Code icon, const QString& path);
 
-    PreferencePageItem* modelIndexToItem(const QModelIndex& index) const;
-
-    PreferencePageItem* m_rootItem = nullptr;
+    QList<PreferencePageItem*> m_items;
     QString m_currentPageId;
     muse::modularity::ContextPtr m_context;
     bool m_editing = false;
