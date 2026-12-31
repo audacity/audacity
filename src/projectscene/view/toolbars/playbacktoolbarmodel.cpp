@@ -116,15 +116,6 @@ void PlaybackToolBarModel::setupProjectConnections(project::IAudacityProject& pr
     vs->globalSpectrogramToggleIsOnChanged().onNotify(this, [this] { updateGlobalSpectrogramViewState(); });
 }
 
-void PlaybackToolBarModel::onCommandStateChanged(const Command& command, const CommandState& state)
-{
-    if (uicontextResolver()->currentUiContext() == context::UiCtxDialogOpened) {
-        return;
-    }
-
-    AbstractToolBarModel::onCommandStateChanged(command, state);
-}
-
 void PlaybackToolBarModel::updateStates()
 {
     updatePlayState();
