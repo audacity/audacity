@@ -34,6 +34,7 @@
 #include "view/trackspanel/paneltrackslistmodel.h"
 #include "view/trackspanel/realtimeeffectlistitemmenumodel.h"
 #include "view/trackspanel/realtimeeffectlistmodel.h"
+#include "view/trackspanel/tracksendsmodel.h"
 #include "view/trackspanel/realtimeeffectrowactionscontroller.h"
 #include "view/trackspanel/realtimeeffectsectionmodel.h"
 #include "view/trackspanel/trackcontextmenumodel.h"
@@ -68,8 +69,8 @@
 #include "view/timeline/timelinecontext.h"
 #include "view/timeline/timelineruler.h"
 #include "view/timeline/timelinecontextmenumodel.h"
-#include "view/timeline/playregioncontroller.h"
-#include "view/timeline/playregionmodel.h"
+#include "view/timeline/loopregioncontroller.h"
+#include "view/timeline/loopregionmodel.h"
 
 #include "view/timeline/gridlines.h"
 
@@ -172,6 +173,7 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<PanelTracksListModel>("Audacity.ProjectScene", 1, 0, "PanelTracksListModel");
     qmlRegisterType<AddEffectMenuModel>("Audacity.ProjectScene", 1, 0, "AddEffectMenuModel");
     qmlRegisterType<RealtimeEffectListModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectListModel");
+    qmlRegisterType<TrackSendsModel>("Audacity.ProjectScene", 1, 0, "TrackSendsModel");
     qmlRegisterType<RealtimeEffectListItemMenuModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectListItemMenuModel");
     qmlRegisterType<RealtimeEffectRowActionsController>("Audacity.ProjectScene", 1, 0, "RealtimeEffectRowActionsController");
     qmlRegisterType<RealtimeEffectSectionModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectSectionModel");
@@ -209,8 +211,8 @@ void ProjectSceneModule::registerUiTypes()
     qmlRegisterType<TimelineContext>("Audacity.ProjectScene", 1, 0, "TimelineContext");
     qmlRegisterType<TimelineRuler>("Audacity.ProjectScene", 1, 0, "TimelineRuler");
     qmlRegisterType<TimelineContextMenuModel>("Audacity.ProjectScene", 1, 0, "TimelineContextMenuModel");
-    qmlRegisterType<PlayRegionController>("Audacity.ProjectScene", 1, 0, "PlayRegionController");
-    qmlRegisterType<PlayRegionModel>("Audacity.ProjectScene", 1, 0, "PlayRegionModel");
+    qmlRegisterType<LoopRegionController>("Audacity.ProjectScene", 1, 0, "LoopRegionController");
+    qmlRegisterType<LoopRegionModel>("Audacity.ProjectScene", 1, 0, "LoopRegionModel");
 
     // gridlines
     qmlRegisterType<GridLines>("Audacity.ProjectScene", 1, 0, "GridLines");

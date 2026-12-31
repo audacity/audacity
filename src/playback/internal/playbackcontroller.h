@@ -14,6 +14,7 @@
 #include "audio/audiotypes.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudioengine.h"
+#include "audio/iaudiometers.h"
 #include "audio/iaudiostreamsuspender.h"
 #include "context/iglobalcontext.h"
 #include "playback/iplayback.h"
@@ -40,6 +41,7 @@ public:
 
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
     muse::ContextInject<IPlayback> playback { this };
+    muse::ContextInject<audio::IAudioMeters> meters { this };
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<record::IRecordController> recordController{ this };
@@ -108,7 +110,7 @@ private:
     PlaybackRegion selectionPlaybackRegion() const;
 
     void onProjectChanged();
-    void onPlaybackPositionChanged();
+    void onPlaybackEnded(PlaybackEnd end);
 
     void onSelectionChanged();
     void seekListSelection();
@@ -124,6 +126,7 @@ private:
 
     void stopAndSeekToLastSeekTime();
     void stopAndSeekToPlaybackPosition();
+    void playFrom(muse::secs_t position, const std::optional<PlaybackRegion>& selection);
 
     muse::Ret togglePlayPauseAction();
     muse::Ret togglePlayStopAction();
@@ -187,10 +190,7 @@ private:
     void updateAuxMuteStates();
 
     bool isPlaybackPositionAtOrAfter(muse::secs_t time) const;
-    bool isPlaybackPositionAfter(muse::secs_t time) const;
-    muse::secs_t playbackEndTime() const;
     muse::secs_t playableEndTime() const;
-    bool hasReachedPlaybackEnd() const;
     bool isPlaybackStartPositionValid() const;
     bool isSeekPositionValid(const muse::secs_t& seekTime) const;
     muse::secs_t playbackPosition() const;
@@ -211,15 +211,11 @@ private:
     muse::secs_t m_lastPlaybackSeekTime = 0.0;
     bool m_pauseShouldStopPlayback = false;
 
-    //! The selection a "play selection" playback was started on: it bounds that playback until
-    //! it stops, wherever the playhead is seeked meanwhile, except past its end
-    struct PlayedSelection {
-        PlaybackRegion region;
-        bool seekedPastTheEnd = false;
-    };
-    std::optional<PlayedSelection> m_playedSelection;
+    //! The selection a "play selection" playback was started on
+    std::optional<PlaybackRegion> m_playedSelection;
 
     std::optional<muse::secs_t> m_pausedResumePos;
+    std::optional<PlaybackRegion> m_pausedResumeSelection;
 
     muse::async::Channel<playback::TrackId> m_trackAdded;
     muse::async::Channel<playback::TrackId> m_trackRemoved;

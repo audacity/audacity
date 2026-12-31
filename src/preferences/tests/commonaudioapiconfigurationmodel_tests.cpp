@@ -4,6 +4,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include "audio/tests/mocks/audioconfigurationmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 
 #include "../qml/Audacity/Preferences/commonaudioapiconfigurationmodel.h"
@@ -25,6 +26,8 @@ public:
         m_model->setContext(m_context);
         m_controller = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
         m_model->audioDriverController.set(m_controller);
+        m_configuration = std::make_shared<NiceMock<audio::AudioConfigurationMock> >();
+        m_model->audioConfiguration.set(m_configuration);
 
         m_applied.api = "Core Audio";
         m_applied.outputDevice = "Built-in Output";
@@ -34,8 +37,8 @@ public:
         m_applied.defaultSampleRate = 44100;
         m_applied.defaultSampleFormat = "32-bit float";
 
-        ON_CALL(*m_controller, configuration()).WillByDefault([this]() { return m_applied; });
-        ON_CALL(*m_controller, configurationChanged())
+        m_configuration->returnFieldsOf(m_applied);
+        ON_CALL(*m_configuration, configurationChanged())
         .WillByDefault(Return(m_configurationChanged));
         ON_CALL(*m_controller, audioDeviceListChanged())
         .WillByDefault(Return(m_deviceListChanged));
@@ -70,7 +73,8 @@ public:
     std::unique_ptr<CommonAudioApiConfigurationModel> m_model;
     muse::modularity::ContextPtr m_context;
     std::shared_ptr<NiceMock<audio::AudioDriverControllerMock> > m_controller;
-    audio::AudioConfiguration m_applied;
+    std::shared_ptr<NiceMock<audio::AudioConfigurationMock> > m_configuration;
+    audio::AudioConfigurationSnapshot m_applied;
     muse::async::Channel<audio::AudioConfigurationDelta> m_configurationChanged;
     muse::async::Notification m_deviceListChanged;
 };
@@ -371,5 +375,23 @@ TEST_F(CommonAudioApiConfigurationModelTests, ExternalDeviceChangeIsForwardedAsA
 
     EXPECT_EQ(outputChangedCount, 1);
     EXPECT_EQ(inputChangedCount, 1);
+}
+
+TEST_F(CommonAudioApiConfigurationModelTests, Apply_SubmitsThePendingSoftwareBufferLength)
+{
+    constexpr double appliedLength = 50.0;
+    constexpr double selectedLength = 20.0;
+    m_applied.softwareBufferLength = appliedLength;
+    m_model->softwareBufferLengthSelected(QString::number(selectedLength));
+    EXPECT_DOUBLE_EQ(m_model->softwareBufferLength(), selectedLength);
+
+    EXPECT_CALL(*m_controller, apply(_, _))
+    .WillOnce([=](const muse::modularity::ContextPtr&, const audio::AudioConfigurationChange& change) {
+        EXPECT_EQ(change.softwareBufferLength, std::optional<double>(selectedLength));
+        EXPECT_FALSE(change.bufferLength);
+        return audio::ApplyResult { audio::ApplyStatus::Applied };
+    });
+
+    EXPECT_TRUE(m_model->apply());
 }
 }

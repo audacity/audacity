@@ -29,6 +29,8 @@ target_sources(record PRIVATE
     internal/recordcontroller.h
     internal/recordmetercontroller.cpp
     internal/recordmetercontroller.h
+    internal/recordingplaybackmapper.cpp
+    internal/recordingplaybackmapper.h
     internal/timedrecordingscenario.cpp
     internal/timedrecordingscenario.h
     internal/timedrecordingformatter.cpp
@@ -46,11 +48,11 @@ target_sources(record PRIVATE
 target_link_libraries(record PRIVATE
         au3wrap
         au3-audio-devices
-        au3-audio-io
         au3-label-track
         au3-project-file-io
         au3-project-history
         au3-project-rate
+        au3-recording
         au3-clip-processing
         au3-strings
         au3-time-frequency-selection

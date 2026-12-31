@@ -7,7 +7,7 @@
 
 #include "framework/global/modularity/ioc.h"
 
-#include "audio/driver/iaudiodrivercontroller.h"
+#include "audio/iaudioconfiguration.h"
 #include "playback/view/common/metermodel.h"
 #include "record/irecord.h"
 #include "record/irecordconfiguration.h"
@@ -30,7 +30,7 @@ class SoundActivationLevelModel : public playback::MeterModel
 
     muse::GlobalInject<IRecordConfiguration> recordConfiguration;
     muse::GlobalInject<IRecordMeterController> recordMeterController;
-    muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
     muse::ContextInject<IRecord> record{ this };
 
 public:

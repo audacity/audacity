@@ -18,7 +18,7 @@ void AudioSetupContextMenuModel::load()
 
     makeMenuItems();
 
-    audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta&) {
+    audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta&) {
         makeMenuItems();
     });
     audioDriverController()->audioDeviceListChanged().onNotify(this, [this]() {
@@ -82,7 +82,7 @@ void AudioSetupContextMenuModel::makeMenuItems()
 MenuItemList AudioSetupContextMenuModel::makeHostItems()
 {
     MenuItemList items;
-    auto currentApi = audioDriverController()->configuration().api;
+    auto currentApi = audioConfiguration()->api();
 
     const auto& apiList = audioDriverController()->apis();
     for (size_t i = 0; i < apiList.size(); ++i) {
@@ -101,14 +101,14 @@ MenuItemList AudioSetupContextMenuModel::makeHostItems()
 MenuItemList AudioSetupContextMenuModel::makePlaybackDevicesItems()
 {
     MenuItemList items;
-    auto currentOutputDevice = audioDriverController()->configuration().outputDevice;
+    auto currentOutputDevice = audioConfiguration()->outputDevice();
 
     const auto& outputDevicesList = audioDriverController()->outputDevices();
     const bool usesSystemDefaultOutput = !currentOutputDevice.has_value()
                                          || !muse::contains(outputDevicesList, currentOutputDevice.value());
     if (!outputDevicesList.empty()) {
         const std::string resolvedDevice
-            = audioDriverController()->systemDefaultOutputDevice(audioDriverController()->configuration().api);
+            = audioDriverController()->systemDefaultOutputDevice(audioConfiguration()->api());
         const muse::TranslatableString title = resolvedDevice.empty()
                                                ? muse::TranslatableString("audio setup", "System default")
                                                : muse::TranslatableString("audio setup", "System default: %1")
@@ -139,14 +139,14 @@ MenuItemList AudioSetupContextMenuModel::makePlaybackDevicesItems()
 MenuItemList AudioSetupContextMenuModel::makeRecordingDevicesItems()
 {
     MenuItemList items;
-    auto currentInputDevice = audioDriverController()->configuration().inputDevice;
+    auto currentInputDevice = audioConfiguration()->inputDevice();
 
     const auto& inputDevicesList = audioDriverController()->inputDevices();
     const bool usesSystemDefaultInput = !currentInputDevice.has_value()
                                         || !muse::contains(inputDevicesList, *currentInputDevice);
     if (!inputDevicesList.empty()) {
         const std::string resolvedDevice
-            = audioDriverController()->systemDefaultInputDevice(audioDriverController()->configuration().api);
+            = audioDriverController()->systemDefaultInputDevice(audioConfiguration()->api());
         //: %1 is the device the system default currently resolves to
         const muse::TranslatableString title = resolvedDevice.empty()
                                                ? muse::TranslatableString("audio setup", "System default")
@@ -178,7 +178,7 @@ MenuItemList AudioSetupContextMenuModel::makeRecordingDevicesItems()
 MenuItemList AudioSetupContextMenuModel::makeInputChannelsItems()
 {
     MenuItemList items;
-    int inputChannelsSelected = audioDriverController()->configuration().inputChannels;
+    int inputChannelsSelected = audioConfiguration()->inputChannels();
     int inputChannelsAvailable = audioDriverController()->inputChannelsAvailable();
 
     auto channelName = [](int channelNumber) -> QString {

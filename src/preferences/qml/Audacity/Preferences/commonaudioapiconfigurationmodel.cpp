@@ -103,7 +103,7 @@ void CommonAudioApiConfigurationModel::load()
 {
     clearPendingValues();
     setOtherSampleRate(!muse::contains(audioDriverController()->sampleRates(), defaultSampleRateValue()));
-    audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
+    audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
         if (delta.contains(audio::AudioConfigurationField::Api)
             || delta.contains(audio::AudioConfigurationField::OutputDevice)
             || delta.contains(audio::AudioConfigurationField::InputDevice)
@@ -112,6 +112,9 @@ void CommonAudioApiConfigurationModel::load()
         }
         if (delta.contains(audio::AudioConfigurationField::BufferLength)) {
             emit bufferLengthChanged();
+        }
+        if (delta.contains(audio::AudioConfigurationField::SoftwareBufferLength)) {
+            emit softwareBufferLengthChanged();
         }
         if (delta.contains(audio::AudioConfigurationField::AutomaticLatencyCompensation)) {
             emit automaticCompensationEnabledChanged();
@@ -142,6 +145,7 @@ void CommonAudioApiConfigurationModel::reset()
     setOtherSampleRate(!muse::contains(audioDriverController()->sampleRates(), defaultSampleRateValue()));
     notifyDeviceContextChanged();
     emit bufferLengthChanged();
+    emit softwareBufferLengthChanged();
     emit automaticCompensationEnabledChanged();
     emit latencyCompensationChanged();
     emit defaultSampleRateChanged();
@@ -184,17 +188,17 @@ void CommonAudioApiConfigurationModel::clearPendingValues()
 
 std::string CommonAudioApiConfigurationModel::effectiveApi() const
 {
-    return m_pending.api.value_or(audioDriverController()->configuration().api);
+    return m_pending.api.value_or(audioConfiguration()->api());
 }
 
 au::audio::AudioDeviceSelection CommonAudioApiConfigurationModel::effectiveOutputDevice() const
 {
-    return m_pending.outputDevice.value_or(audioDriverController()->configuration().outputDevice);
+    return m_pending.outputDevice.value_or(audioConfiguration()->outputDevice());
 }
 
 au::audio::AudioDeviceSelection CommonAudioApiConfigurationModel::effectiveInputDevice() const
 {
-    return m_pending.inputDevice.value_or(audioDriverController()->configuration().inputDevice);
+    return m_pending.inputDevice.value_or(audioConfiguration()->inputDevice());
 }
 
 int CommonAudioApiConfigurationModel::effectiveInputChannelsAvailable() const
@@ -207,7 +211,7 @@ int CommonAudioApiConfigurationModel::effectiveInputChannelsAvailable() const
 
 int CommonAudioApiConfigurationModel::effectiveInputChannels() const
 {
-    int channels = m_pending.inputChannels.value_or(audioDriverController()->configuration().inputChannels);
+    int channels = m_pending.inputChannels.value_or(audioConfiguration()->inputChannels());
     const int available = effectiveInputChannelsAvailable();
     return available > 0 ? std::min(channels, available) : 0;
 }
@@ -231,7 +235,7 @@ bool CommonAudioApiConfigurationModel::isAsio() const
 
 bool CommonAudioApiConfigurationModel::asioUseDeviceSampleRate() const
 {
-    return m_pending.asioUseDeviceSampleRate.value_or(audioDriverController()->configuration().asioUseDeviceSampleRate);
+    return m_pending.asioUseDeviceSampleRate.value_or(audioConfiguration()->asioUseDeviceSampleRate());
 }
 
 void CommonAudioApiConfigurationModel::setAsioUseDeviceSampleRate(bool use)
@@ -239,7 +243,7 @@ void CommonAudioApiConfigurationModel::setAsioUseDeviceSampleRate(bool use)
     if (use == asioUseDeviceSampleRate()) {
         return;
     }
-    if (use == audioDriverController()->configuration().asioUseDeviceSampleRate) {
+    if (use == audioConfiguration()->asioUseDeviceSampleRate()) {
         m_pending.asioUseDeviceSampleRate.reset();
     } else {
         m_pending.asioUseDeviceSampleRate = use;
@@ -295,7 +299,7 @@ void CommonAudioApiConfigurationModel::setCurrentAudioApiIndex(int index)
     }
 
     const std::string& api = apiList[index];
-    if (api == audioDriverController()->configuration().api) {
+    if (api == audioConfiguration()->api()) {
         m_pending.api.reset();
     } else {
         m_pending.api = api;
@@ -304,6 +308,45 @@ void CommonAudioApiConfigurationModel::setCurrentAudioApiIndex(int index)
     m_pending.inputDevice.reset();
     m_pending.inputChannels.reset();
     notifyDeviceContextChanged();
+}
+
+QStringList CommonAudioApiConfigurationModel::audioEngineList() const
+{
+    QStringList result;
+    for (const auto& id : audioBackendSelector()->backends()) {
+        result.push_back(QString::fromStdString(audioBackendSelector()->backendTitle(id)));
+    }
+    return result;
+}
+
+int CommonAudioApiConfigurationModel::currentAudioEngineIndex() const
+{
+    const auto backends = audioBackendSelector()->backends();
+    const auto idx = muse::indexOf(backends, audioBackendSelector()->activeBackend());
+    return idx == muse::nidx ? -1 : static_cast<int>(idx);
+}
+
+void CommonAudioApiConfigurationModel::audioEngineSelected(int index)
+{
+    const auto backends = audioBackendSelector()->backends();
+    if (index < 0 || index >= static_cast<int>(backends.size()) || index == currentAudioEngineIndex()) {
+        return;
+    }
+    clearPendingValues();
+    const auto result = audioBackendSelector()->setActiveBackend(backends[index]);
+    // The page shows the configuration of the engine now active: its hosts first, then their selection
+    emit currentAudioEngineIndexChanged();
+    reset();
+    if (!result.succeeded() || result.streamRestorationFailed) {
+        if (interactive()) {
+            const auto message = resultMessage(
+                result,
+                failureMessage(result.status),
+                muse::qtrc("preferences", "The audio stream could not be restored after changing the audio engine."));
+            interactive()->error(muse::qtrc("preferences", "Unable to change the audio engine").toStdString(),
+                                 message.toStdString());
+        }
+    }
 }
 
 QStringList CommonAudioApiConfigurationModel::audioApiList() const
@@ -358,7 +401,7 @@ void CommonAudioApiConfigurationModel::outputDeviceSelected(int index)
     const auto value = index == 0
                        ? audio::AudioDeviceSelection {}
     : audio::AudioDeviceSelection { devices[index - 1] };
-    if (!m_pending.api && value == audioDriverController()->configuration().outputDevice) {
+    if (!m_pending.api && value == audioConfiguration()->outputDevice()) {
         m_pending.outputDevice.reset();
     } else {
         m_pending.outputDevice = value;
@@ -408,7 +451,7 @@ void CommonAudioApiConfigurationModel::inputDeviceSelected(int index)
     const auto value = index == 0
                        ? audio::AudioDeviceSelection {}
     : audio::AudioDeviceSelection { devices[index - 1] };
-    if (!m_pending.api && value == audioDriverController()->configuration().inputDevice) {
+    if (!m_pending.api && value == audioConfiguration()->inputDevice()) {
         m_pending.inputDevice.reset();
     } else {
         m_pending.inputDevice = value;
@@ -421,7 +464,7 @@ void CommonAudioApiConfigurationModel::inputDeviceSelected(int index)
 
 double CommonAudioApiConfigurationModel::bufferLength() const
 {
-    return m_pending.bufferLength.value_or(audioDriverController()->configuration().bufferLength);
+    return m_pending.bufferLength.value_or(audioConfiguration()->bufferLength());
 }
 
 void CommonAudioApiConfigurationModel::bufferLengthSelected(const QString& bufferLengthStr)
@@ -431,7 +474,7 @@ void CommonAudioApiConfigurationModel::bufferLengthSelected(const QString& buffe
     }
 
     const double value = bufferLengthStr.toDouble();
-    if (muse::RealIsEqual(value, audioDriverController()->configuration().bufferLength)) {
+    if (muse::RealIsEqual(value, audioConfiguration()->bufferLength())) {
         m_pending.bufferLength.reset();
     } else {
         m_pending.bufferLength = value;
@@ -439,10 +482,30 @@ void CommonAudioApiConfigurationModel::bufferLengthSelected(const QString& buffe
     emit bufferLengthChanged();
 }
 
+double CommonAudioApiConfigurationModel::softwareBufferLength() const
+{
+    return m_pending.softwareBufferLength.value_or(audioConfiguration()->softwareBufferLength());
+}
+
+void CommonAudioApiConfigurationModel::softwareBufferLengthSelected(const QString& softwareBufferLengthStr)
+{
+    if (softwareBufferLengthStr == QString::number(softwareBufferLength())) {
+        return;
+    }
+
+    const double value = softwareBufferLengthStr.toDouble();
+    if (muse::RealIsEqual(value, audioConfiguration()->softwareBufferLength())) {
+        m_pending.softwareBufferLength.reset();
+    } else {
+        m_pending.softwareBufferLength = value;
+    }
+    emit softwareBufferLengthChanged();
+}
+
 bool CommonAudioApiConfigurationModel::automaticCompensationEnabled() const
 {
     return m_pending.automaticLatencyCompensation.value_or(
-        audioDriverController()->configuration().automaticLatencyCompensation);
+        audioConfiguration()->automaticLatencyCompensation());
 }
 
 void CommonAudioApiConfigurationModel::setAutomaticCompensationEnabled(bool enabled)
@@ -451,7 +514,7 @@ void CommonAudioApiConfigurationModel::setAutomaticCompensationEnabled(bool enab
         return;
     }
 
-    if (enabled == audioDriverController()->configuration().automaticLatencyCompensation) {
+    if (enabled == audioConfiguration()->automaticLatencyCompensation()) {
         m_pending.automaticLatencyCompensation.reset();
     } else {
         m_pending.automaticLatencyCompensation = enabled;
@@ -461,7 +524,7 @@ void CommonAudioApiConfigurationModel::setAutomaticCompensationEnabled(bool enab
 
 double CommonAudioApiConfigurationModel::latencyCompensation() const
 {
-    return m_pending.latencyCompensation.value_or(audioDriverController()->configuration().latencyCompensation);
+    return m_pending.latencyCompensation.value_or(audioConfiguration()->latencyCompensation());
 }
 
 void CommonAudioApiConfigurationModel::latencyCompensationSelected(
@@ -472,7 +535,7 @@ void CommonAudioApiConfigurationModel::latencyCompensationSelected(
     }
 
     const double value = latencyCompensationStr.toDouble();
-    if (muse::RealIsEqual(value, audioDriverController()->configuration().latencyCompensation)) {
+    if (muse::RealIsEqual(value, audioConfiguration()->latencyCompensation())) {
         m_pending.latencyCompensation.reset();
     } else {
         m_pending.latencyCompensation = value;
@@ -500,7 +563,7 @@ void CommonAudioApiConfigurationModel::inputChannelsSelected(const int index)
 {
     const int value = index + 1;
     if (!m_pending.api && !m_pending.inputDevice
-        && value == audioDriverController()->configuration().inputChannels) {
+        && value == audioConfiguration()->inputChannels()) {
         m_pending.inputChannels.reset();
     } else {
         m_pending.inputChannels = value;
@@ -558,7 +621,7 @@ void CommonAudioApiConfigurationModel::defaultSampleRateSelected(const QString& 
 
 uint64_t CommonAudioApiConfigurationModel::defaultSampleRateValue() const
 {
-    return m_pending.defaultSampleRate.value_or(audioDriverController()->configuration().defaultSampleRate);
+    return m_pending.defaultSampleRate.value_or(audioConfiguration()->defaultSampleRate());
 }
 
 void CommonAudioApiConfigurationModel::defaultSampleRateValueSelected(uint64_t rateValue)
@@ -575,7 +638,7 @@ void CommonAudioApiConfigurationModel::setPendingSampleRate(uint64_t rateValue)
     if (rateValue == defaultSampleRateValue()) {
         return;
     }
-    if (rateValue == audioDriverController()->configuration().defaultSampleRate) {
+    if (rateValue == audioConfiguration()->defaultSampleRate()) {
         m_pending.defaultSampleRate.reset();
     } else {
         m_pending.defaultSampleRate = rateValue;
@@ -602,7 +665,7 @@ void CommonAudioApiConfigurationModel::setOtherSampleRate(bool other)
 QString CommonAudioApiConfigurationModel::defaultSampleFormat() const
 {
     return QString::fromStdString(m_pending.defaultSampleFormat.value_or(
-                                      audioDriverController()->configuration().defaultSampleFormat));
+                                      audioConfiguration()->defaultSampleFormat()));
 }
 
 QVariantList CommonAudioApiConfigurationModel::defaultSampleFormatList() const
@@ -622,7 +685,7 @@ void CommonAudioApiConfigurationModel::defaultSampleFormatSelected(const QString
     }
 
     const auto value = format.toStdString();
-    if (value == audioDriverController()->configuration().defaultSampleFormat) {
+    if (value == audioConfiguration()->defaultSampleFormat()) {
         m_pending.defaultSampleFormat.reset();
     } else {
         m_pending.defaultSampleFormat = value;

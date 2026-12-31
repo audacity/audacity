@@ -3,6 +3,8 @@
  */
 #include <stdexcept>
 
+#include "framework/global/settings.h"
+
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
@@ -13,12 +15,13 @@
 #include "audio/iaudiostreamsuspender.h"
 #include "mocks/audioenginemock.h"
 
-#include "../internal/au3audiodrivercontroller.h"
+#include "audio/driver/au3audiodrivercontroller.h"
+#include "portaudiodevices/internal/portaudiodevices.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
 
-namespace au::au3audio {
+namespace au::audio {
 namespace {
 struct SuspensionState {
     int suspendCalls = 0;
@@ -85,13 +88,13 @@ public:
         ON_CALL(*m_application, contexts())
         .WillByDefault(Return(std::vector<muse::modularity::ContextPtr> { m_requesterContext, m_ownerContext }));
         m_controller.application.set(m_application);
-
-        m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_controller.audioEngine.set(m_audioEngine);
 
-        m_controller.m_configuration.bufferLength = 100.0;
-        m_controller.m_configuration.defaultSampleRate = 44100;
-        m_controller.m_configuration.asioUseDeviceSampleRate = true;
+        audio::AudioConfigurationSnapshot initial;
+        initial.bufferLength = 100.0;
+        initial.defaultSampleRate = 44100;
+        initial.asioUseDeviceSampleRate = true;
+        m_configuration->write(initial, {});
     }
 
     void TearDown() override
@@ -110,8 +113,9 @@ public:
         m_controller.m_applying = applying;
     }
 
-    Au3AudioDriverController m_controller;
-    std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine;
+    const std::shared_ptr<NiceMock<audio::AudioEngineMock> > m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
+    const std::shared_ptr<audio::AudioConfiguration> m_configuration = std::make_shared<audio::AudioConfiguration>();
+    Au3AudioDriverController m_controller { std::make_unique<portaudiodevices::PortAudioDevices>(), m_configuration };
     std::shared_ptr<NiceMock<muse::ApplicationMock> > m_application;
     muse::modularity::ContextPtr m_ownerContext;
     muse::modularity::ContextPtr m_requesterContext;
@@ -164,7 +168,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_CustomSampleRateIsValidAndDoesNotReo
     const auto result = m_controller.apply({}, change);
 
     EXPECT_EQ(result.status, audio::ApplyStatus::Applied);
-    EXPECT_EQ(m_controller.configuration().defaultSampleRate, 12345u);
+    EXPECT_EQ(m_configuration->defaultSampleRate(), 12345u);
     EXPECT_EQ(m_ownerSuspension.suspendCalls, 0);
 }
 
@@ -195,7 +199,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_OrphanStreamIsForceStoppedInsteadOfW
     const auto result = m_controller.apply(m_requesterContext, change);
 
     EXPECT_EQ(result.status, audio::ApplyStatus::Applied);
-    EXPECT_EQ(m_controller.configuration().bufferLength, 50.0);
+    EXPECT_EQ(m_configuration->bufferLength(), 50.0);
     EXPECT_EQ(m_ownerSuspension.suspendCalls, 0);
 }
 
@@ -210,7 +214,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_OrphanStreamThatSurvivesStopFailsBef
     const auto result = m_controller.apply(m_requesterContext, change);
 
     EXPECT_EQ(result.status, audio::ApplyStatus::OwnerUnavailable);
-    EXPECT_EQ(m_controller.configuration().bufferLength, 100.0);
+    EXPECT_EQ(m_configuration->bufferLength(), 100.0);
 }
 
 TEST_F(Au3AudioDriverControllerTests, Apply_RestoreFailureLeavesAppliedConfigurationAndReportsIt)
@@ -225,7 +229,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_RestoreFailureLeavesAppliedConfigura
     EXPECT_EQ(result.status, audio::ApplyStatus::Applied);
     EXPECT_TRUE(result.succeeded());
     EXPECT_TRUE(result.streamRestorationFailed);
-    EXPECT_EQ(m_controller.configuration().bufferLength, 50.0);
+    EXPECT_EQ(m_configuration->bufferLength(), 50.0);
 }
 
 TEST_F(Au3AudioDriverControllerTests, Apply_RecordingIsSuspendedButNeverRestoredAsRecording)
@@ -252,7 +256,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_SuspensionExceptionIsContainedAndDoe
     const auto result = m_controller.apply(m_requesterContext, change);
 
     EXPECT_EQ(result.status, audio::ApplyStatus::InternalError);
-    EXPECT_EQ(m_controller.configuration().bufferLength, 100.0);
+    EXPECT_EQ(m_configuration->bufferLength(), 100.0);
 }
 
 TEST_F(Au3AudioDriverControllerTests, Apply_ReentrantRequestIsRejectedWithoutChangingConfiguration)
@@ -264,6 +268,24 @@ TEST_F(Au3AudioDriverControllerTests, Apply_ReentrantRequestIsRejectedWithoutCha
     const auto result = m_controller.apply(m_requesterContext, change);
 
     EXPECT_EQ(result.status, audio::ApplyStatus::Busy);
-    EXPECT_EQ(m_controller.configuration().bufferLength, 100.0);
+    EXPECT_EQ(m_configuration->bufferLength(), 100.0);
+}
+
+TEST_F(Au3AudioDriverControllerTests, ConfigurationFromSettings_UnsetDefaultSampleRateIsTheDevicesOptimalRate)
+{
+    const muse::Settings::Key defaultSampleRateKey("au3audio", "SamplingRate/DefaultProjectSampleRate");
+    const muse::Val previous = muse::settings()->value(defaultSampleRateKey);
+    constexpr uint64_t optimalSampleRate = 96000;
+    constexpr uint64_t storedSampleRate = 22050;
+    audio::AudioConfiguration configuration;
+    configuration.setDeviceDefaults({}, optimalSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, muse::Val(0));
+    EXPECT_EQ(configuration.fromSettings().defaultSampleRate, optimalSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, muse::Val(static_cast<int>(storedSampleRate)));
+    EXPECT_EQ(configuration.fromSettings().defaultSampleRate, storedSampleRate);
+
+    muse::settings()->setLocalValue(defaultSampleRateKey, previous);
 }
 }

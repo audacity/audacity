@@ -96,8 +96,8 @@ Rectangle {
     }
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    PlayRegion {
-        id: playRegion
+    LoopRegion {
+        id: loopRegion
 
         context: timelineContext
     }
@@ -114,7 +114,7 @@ Rectangle {
         anchors.fill: parent
         acceptedButtons: Qt.RightButton
         // MouseArea defaults cursorShape to ArrowCursor even with acceptedButtons: Qt.RightButton.
-        // Setting undefined lets the underlying PlayRegion cursors through.
+        // Setting undefined lets the underlying LoopRegion cursors through.
         cursorShape: undefined
         onClicked: function (e) {
             contextMenuModel.load()

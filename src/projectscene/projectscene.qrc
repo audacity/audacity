@@ -7,6 +7,7 @@
         <file>qml/Audacity/ProjectScene/tracksitemsview/Timeline.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/ItemsSelection.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/TrackLabelsContainer.qml</file>
+        <file>qml/Audacity/ProjectScene/tracksitemsview/BusTrackContainer.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/TrackItemsContainer.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/LabelItem.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/LabelHeader.qml</file>
@@ -14,6 +15,7 @@
         <file>qml/Audacity/ProjectScene/tracksitemsview/LabelStalk.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/ImportDropArea.qml</file>
         <file>qml/Audacity/ProjectScene/trackspanel/AddNewTrackPopup.qml</file>
+        <file>qml/Audacity/ProjectScene/trackspanel/SendsPopup.qml</file>
         <file>qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml</file>
         <file>qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItemButtonBackground.qml</file>
         <file>qml/Audacity/ProjectScene/trackspanel/TrackItem.qml</file>
@@ -73,7 +75,7 @@
         <file>qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml</file>
         <file>qml/Audacity/ProjectScene/historypanel/HistoryPanel.qml</file>
         <file>qml/Audacity/ProjectScene/toolbars/WorkspacesToolBar.qml</file>
-        <file>qml/Audacity/ProjectScene/tracksitemsview/PlayRegion.qml</file>
+        <file>qml/Audacity/ProjectScene/tracksitemsview/LoopRegion.qml</file>
         <file>qml/Audacity/ProjectScene/tracksitemsview/LoopRegionGuideline.qml</file>
         <file>qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml</file>
         <file>qml/Audacity/ProjectScene/trackruler/WaveformRuler.qml</file>

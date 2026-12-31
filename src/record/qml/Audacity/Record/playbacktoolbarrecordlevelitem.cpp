@@ -26,7 +26,7 @@ PlaybackToolBarRecordLevelItem::PlaybackToolBarRecordLevelItem(const muse::rcomm
         emit meterStyleChanged();
     });
 
-    audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
+    audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
         if (delta.contains(audio::AudioConfigurationField::InputChannels)) {
             recordingChannelsCountChanged();
         }
@@ -191,7 +191,7 @@ void PlaybackToolBarRecordLevelItem::setRightMaxPeak(const float newRightMaxPeak
 
 int PlaybackToolBarRecordLevelItem::recordingChannelsCount() const
 {
-    return audioDriverController()->configuration().inputChannels;
+    return audioConfiguration()->inputChannels();
 }
 
 bool PlaybackToolBarRecordLevelItem::isInputMonitoringOn() const

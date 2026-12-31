@@ -8,7 +8,7 @@
 
 #include "framework/global/modularity/ioc.h"
 
-#include "audio/driver/iaudiodrivercontroller.h"
+#include "audio/iaudioconfiguration.h"
 #include "playback/iplaybackconfiguration.h"
 #include "record/irecord.h"
 #include "record/irecordconfiguration.h"
@@ -47,7 +47,7 @@ class PlaybackToolBarRecordLevelItem : public muse::uicomponents::ToolBarItem
     muse::GlobalInject<playback::IPlaybackConfiguration> playbackConfiguration;
     muse::GlobalInject<record::IRecordConfiguration> recordConfiguration;
     muse::GlobalInject<record::IRecordMeterController> recordMeterController;
-    muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
 
     muse::ContextInject<record::IRecord> record{ this };
     muse::ContextInject<record::IRecordController> recordController{ this };

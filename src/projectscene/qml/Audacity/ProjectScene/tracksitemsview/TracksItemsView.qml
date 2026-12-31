@@ -81,7 +81,7 @@ Rectangle {
     QtObject {
         id: prv
 
-        property bool playRegionActivated: false
+        property bool loopRegionActivated: false
         property bool itemHeaderPressed: false
         readonly property int headerHeight: 20
 
@@ -117,8 +117,8 @@ Rectangle {
         id: playbackState
     }
 
-    PlayRegionModel {
-        id: playRegionModel
+    LoopRegionModel {
+        id: loopRegionModel
     }
 
     LeadInRecordingIndicatorModel {
@@ -188,8 +188,8 @@ Rectangle {
         context: timeline.context
     }
 
-    PlayRegionController {
-        id: playRegionController
+    LoopRegionController {
+        id: loopRegionController
         context: timeline.context
     }
 
@@ -219,7 +219,7 @@ Rectangle {
         Qt.callLater(root.init)
 
         playbackState.init()
-        playRegionModel.init()
+        loopRegionModel.init()
         leadInIndicator.init()
         selectionViewController.load()
         selectionContextMenuModel.load()
@@ -230,7 +230,7 @@ Rectangle {
 
     function init() {
         timeline.init()
-        playRegionController.init()
+        loopRegionController.init()
         playCursorController.init()
         tracksViewState.init()
         itemsMoveController.init()
@@ -293,7 +293,7 @@ Rectangle {
             anchors.fill: parent
             hoverEnabled: true
 
-            property bool playRegionActivated: false
+            property bool loopRegionActivated: false
 
             function convertToTimelinePosition(e) {
                 let position = mapToItem(timeline, Qt.point(e.x, e.y))
@@ -305,30 +305,30 @@ Rectangle {
             onPositionChanged: function (e) {
                 let position = convertToTimelinePosition(e)
                 timeline.updateCursorPosition(position.x, position.y)
-                playRegionController.updatePosition(position.x)
+                loopRegionController.updatePosition(position.x)
             }
 
             onPressed: function (e) {
                 let position = convertToTimelinePosition(e)
                 if (timeline.isMajorSection(position.y)) {
-                    playRegionController.startInteraction(position.x, root.ctrlPressed)
-                    playRegionActivated = true
+                    loopRegionController.startInteraction(position.x, root.ctrlPressed)
+                    loopRegionActivated = true
                 }
             }
 
             onReleased: function (e) {
                 let position = convertToTimelinePosition(e)
-                playRegionController.finishInteraction(position.x)
+                loopRegionController.finishInteraction(position.x)
             }
 
             onClicked: function (e) {
                 let position = convertToTimelinePosition(e)
-                if (!playRegionActivated) {
+                if (!loopRegionActivated) {
                     let time = timeline.context.positionToTime(position.x)
                     playCursorController.seekToTime(time, playbackState.isPlaying || timeline.context.playbackOnRulerClickEnabled)
                     playCursorController.setPlaybackRegionByTime(time, time)
                 }
-                playRegionActivated = false
+                loopRegionActivated = false
             }
 
             Connections {
@@ -336,7 +336,7 @@ Rectangle {
 
                 function onCtrlPressedChanged() {
                     if (!root.ctrlPressed) {
-                        playRegionController.finishInteraction(timelineMouseArea.mouseX)
+                        loopRegionController.finishInteraction(timelineMouseArea.mouseX)
                     }
                 }
             }
@@ -457,7 +457,7 @@ Rectangle {
                         var ix = Math.max(mapToItem(timeline, e.x, e.y).x, timeline.context.timeToPosition(0.0))
                         let ixTime = timeline.context.positionToTime(ix)
                         playCursorController.seekToTime(ixTime)
-                        if (!timelineMouseArea.playRegionActivated) {
+                        if (!timelineMouseArea.loopRegionActivated) {
                             playCursorController.seekToTime(ixTime, playbackState.isPlaying || timeline.context.playbackOnRulerClickEnabled)
                             playCursorController.setPlaybackRegionByTime(ixTime, ixTime)
                         }
@@ -922,7 +922,16 @@ Rectangle {
 
                     width: tracksItemsView.width
 
-                    sourceComponent: trackType === TrackType.LABEL ? trackLabelsContainer : trackClipsContainerComp
+                    sourceComponent: {
+                        switch (trackType) {
+                        case TrackType.LABEL:
+                            return trackLabelsContainer
+                        case TrackType.BUS:
+                            return busTrackContainer
+                        default:
+                            return trackClipsContainerComp
+                        }
+                    }
 
                     onLoaded: {
                         trackItemLoader.item.init()
@@ -1127,6 +1136,33 @@ Rectangle {
                     }
 
                     Component {
+                        id: busTrackContainer
+
+                        BusTrackContainer {
+                            property var itemData: trackItemLoader.itemData
+                            property int index: trackItemLoader.index
+
+                            width: trackItemLoader.width
+
+                            context: timeline.context
+                            container: tracksItemsView
+                            canvas: content
+
+                            trackId: itemData.trackId
+                            trackTitle: itemData.trackTitle
+                            isTrackSelected: itemData.isTrackSelected
+                            isTrackFocused: itemData.isTrackFocused
+                            isTrackAudible: itemData.isTrackAudible
+
+                            selectionInProgress: selectionViewController.selectionInProgress
+                            selectionEditInProgress: selectionViewController.selectionEditInProgress
+                            verticalSelectionEditInProgress: selectionViewController.verticalSelectionEditInProgress
+
+                            navigationPanel: navPanels && navPanels[index] ? navPanels[index] : null
+                        }
+                    }
+
+                    Component {
                         id: trackLabelsContainer
 
                         TrackLabelsContainer {
@@ -1311,11 +1347,11 @@ Rectangle {
             anchors.bottom: content.bottom
 
             width: timeline.devicePixel
-            x: timeline.snapToDevicePixel(playRegionController.guidelineVisible ? playRegionController.guidelinePosition : (root.guidelineVisible ? root.guidelinePos : -1))
+            x: timeline.snapToDevicePixel(loopRegionController.guidelineVisible ? loopRegionController.guidelinePosition : (root.guidelineVisible ? root.guidelinePos : -1))
 
             color: tracksViewState.snapEnabled ? ui.theme.extra["guideline_snap_enabled_color"] : ui.theme.extra["guideline_snap_disabled_color"]
 
-            visible: root.guidelineVisible || playRegionController.guidelineVisible
+            visible: root.guidelineVisible || loopRegionController.guidelineVisible
         }
 
         Rectangle {
@@ -1357,10 +1393,10 @@ Rectangle {
         anchors.bottom: parent.bottom
         z: timelineHeader.z + 1
         context: timeline.context
-        time: playRegionModel.start
+        time: loopRegionModel.start
         contentX: content.x
         windowOriginX: timeline.windowOriginX
-        visible: playRegionModel.active
+        visible: loopRegionModel.active
     }
 
     LoopRegionGuideline {
@@ -1369,10 +1405,10 @@ Rectangle {
         anchors.bottom: parent.bottom
         z: timelineHeader.z + 1
         context: timeline.context
-        time: playRegionModel.end
+        time: loopRegionModel.end
         contentX: content.x
         windowOriginX: timeline.windowOriginX
-        visible: playRegionModel.active
+        visible: loopRegionModel.active
     }
 
     ImportDropArea {

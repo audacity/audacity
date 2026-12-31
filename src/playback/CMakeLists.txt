@@ -36,6 +36,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/api/playbackapi.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/playbackcontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/playbackcontroller.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/playbackmapper.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/playbackmapper.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/playbackmetercontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/playbackmetercontroller.h
 
@@ -91,8 +93,8 @@ set(MODULE_SRC
 
 set(MODULE_LINK
         au3wrap
-        au3-audio-io
         au3-project-rate
+        au3-bus-track
         au3-clip-processing
         au3-time-frequency-selection
         au3-track
@@ -101,6 +103,14 @@ set(MODULE_LINK
         uicomponents
         uicomponents_qml
         Qt::Quick
+)
+
+if (NOT TARGET xenium)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/thirdparty/xenium xenium)
+endif()
+
+set(MODULE_LINK_PUBLIC
+        xenium
 )
 
 set(MODULE_USE_UNITY OFF)
