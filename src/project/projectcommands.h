@@ -50,7 +50,7 @@ inline static const std::string PROJECT_FILE_PARAM("file");
 struct OpenFileCommand {
     cprop_decl id = muse::rcommand::Command("command://project/open-file");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Open file"));
+    cprop_decl title = muse::MnemonicString("command", "Open file");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Open a project or media file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::Extension;
@@ -68,7 +68,7 @@ struct OpenFileCommand {
 struct ImportFileCommand {
     cprop_decl id = muse::rcommand::Command("command://project/import-file");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Import file"));
+    cprop_decl title = muse::MnemonicString("command", "Import file");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Import a media file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::Extension;
