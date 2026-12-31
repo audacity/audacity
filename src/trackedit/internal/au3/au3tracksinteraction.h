@@ -40,6 +40,10 @@ public:
     bool trimTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool silenceTracksData(const std::vector<trackedit::TrackId>& tracksIds, secs_t begin, secs_t end) override;
     bool changeTrackTitle(const trackedit::TrackId trackId, const muse::String& title) override;
+    bool setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef) override;
+    bool createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration) override;
+    muse::RetVal<muse::String> importSoundFont(const std::string& filePath) override;
+    muse::RetVal<muse::String> createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex) override;
     bool changeTracksColor(const TrackIdList& tracksIds, ClipColorIndex colorIndex) override;
 
     muse::Ret paste(const std::vector<ITrackDataPtr>& data, secs_t begin, bool moveClips, bool moveAllTracks, bool isMultiSelectionCopy,
@@ -61,6 +65,10 @@ public:
     bool newMonoTrack() override;
     bool newStereoTrack() override;
     muse::RetVal<TrackId> newLabelTrack(const muse::String& title = muse::String()) override;
+    muse::RetVal<TrackId> newMidiTrack(const muse::String& title = muse::String()) override;
+
+    muse::RetVal<TrackId> importMidiTrack(const std::string& filePath) override;
+    muse::Ret exportMidiTrack(TrackId trackId, const std::string& filePath) override;
 
     bool deleteTracks(const TrackIdList& trackIds) override;
     bool duplicateTracks(const TrackIdList& trackIds) override;
@@ -94,7 +102,8 @@ private:
     TrackIdList pasteIntoNewTracks(const std::vector<Au3TrackDataPtr>& tracksData);
     std::shared_ptr<au3::Au3Track> createNewTrackAndPaste(std::shared_ptr<au3::Au3Track> data, au3::Au3TrackList& list, secs_t begin);
     TrackIdList determineDestinationTracksIds(const std::vector<Track>& tracks, const TrackIdList& destinationTrackIds,
-                                              const std::vector<Au3TrackDataPtr>& clipboardData, bool forLabels = false) const;
+                                              const std::vector<Au3TrackDataPtr>& clipboardData, bool forLabels = false,
+                                              bool forMidi = false) const;
 
     bool userIsOkCombineMonoToStereo() const;
     bool canMergeMonoTracksToStereo(const TrackId left, const TrackId right);
@@ -108,6 +117,8 @@ private:
                          bool isMultiSelectionCopy, bool pasteIntoExistingClip, bool& projectWasModified);
     muse::Ret pasteLabels(const std::vector<Au3TrackDataPtr>& copiedData, const TrackIdList& dstTracksIds, secs_t begin, bool moveClips,
                           bool& projectWasModified);
+    muse::Ret pasteMidi(const std::vector<Au3TrackDataPtr>& copiedData, const TrackIdList& dstTracksIds, secs_t begin, bool moveClips,
+                        bool& projectWasModified);
 
     bool mergeSelectedOnTrack(const TrackId trackId, secs_t begin, secs_t end);
     void doInsertSilence(const TrackIdList& trackIds, secs_t begin, secs_t end, secs_t duration);

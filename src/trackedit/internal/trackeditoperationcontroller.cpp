@@ -91,6 +91,34 @@ bool TrackeditOperationController::changeTrackTitle(const trackedit::TrackId tra
     return false;
 }
 
+bool TrackeditOperationController::setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef)
+{
+    if (tracksInteraction()->setTrackInstrument(trackId, instrumentRef)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Instrument"), muse::trc("trackedit", "Changed instrument"));
+        return true;
+    }
+    return false;
+}
+bool TrackeditOperationController::createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration)
+{
+    if (tracksInteraction()->createMidiRegion(trackId, startTime, duration)) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Create MIDI region"), muse::trc("trackedit", "Create MIDI region"));
+        return true;
+    }
+    return false;
+}
+
+
+muse::RetVal<muse::String> TrackeditOperationController::importSoundFont(const std::string& filePath)
+{
+    return tracksInteraction()->importSoundFont(filePath);
+}
+
+muse::RetVal<muse::String> TrackeditOperationController::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    return tracksInteraction()->createCustomTone(name, params, colorHex);
+}
+
 bool TrackeditOperationController::changeClipTitle(const ClipKey& clipKey, const muse::String& newTitle)
 {
     if (clipsInteraction()->changeClipTitle(clipKey, newTitle)) {
@@ -858,6 +886,57 @@ muse::RetVal<TrackId> TrackeditOperationController::newLabelTrack(const muse::St
         projectHistory()->pushHistoryState(muse::trc("trackedit", "Created label track"), muse::trc("trackedit", "New label track"));
     }
     return track;
+}
+
+muse::RetVal<TrackId> TrackeditOperationController::newMidiTrack(const muse::String& title)
+{
+    auto track = tracksInteraction()->newMidiTrack(title);
+    if (track.ret.success()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Created MIDI track"), muse::trc("trackedit", "New MIDI track"));
+    }
+    return track;
+}
+
+muse::RetVal<TrackId> TrackeditOperationController::importMidiTrack(const std::string& filePath)
+{
+    auto track = tracksInteraction()->importMidiTrack(filePath);
+    if (track.ret.success()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Imported MIDI"), muse::trc("trackedit", "Import MIDI"));
+    }
+    return track;
+}
+
+muse::Ret TrackeditOperationController::exportMidiTrack(TrackId trackId, const std::string& filePath)
+{
+    return tracksInteraction()->exportMidiTrack(trackId, filePath);
+}
+
+muse::RetVal<NoteKeyList> TrackeditOperationController::addNotes(TrackId trackId, const Notes& notes)
+{
+    auto retVal = notesInteraction()->addNotes(trackId, notes);
+    if (retVal.ret && !retVal.val.empty()) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Added MIDI notes"), muse::trc("trackedit", "Add notes"));
+    }
+    return retVal;
+}
+
+bool TrackeditOperationController::setNotes(const Notes& notes, bool consolidate)
+{
+    const bool success = notesInteraction()->setNotes(notes);
+    if (success) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Edited MIDI notes"), muse::trc("trackedit", "Edit notes"),
+                                           consolidate ? UndoPushType::CONSOLIDATE : UndoPushType::NONE);
+    }
+    return success;
+}
+
+bool TrackeditOperationController::removeNotes(const NoteKeyList& noteKeys)
+{
+    const bool success = notesInteraction()->removeNotes(noteKeys);
+    if (success) {
+        projectHistory()->pushHistoryState(muse::trc("trackedit", "Removed MIDI notes"), muse::trc("trackedit", "Remove notes"));
+    }
+    return success;
 }
 
 bool TrackeditOperationController::deleteTracks(const TrackIdList& trackIds)

@@ -46,6 +46,26 @@ bool TrackeditInteraction::changeTrackTitle(const trackedit::TrackId trackId, co
     return m_interaction->changeTrackTitle(trackId, title);
 }
 
+bool TrackeditInteraction::setTrackInstrument(const trackedit::TrackId trackId, const muse::String& instrumentRef)
+{
+    return m_interaction->setTrackInstrument(trackId, instrumentRef);
+}
+bool TrackeditInteraction::createMidiRegion(const trackedit::TrackId trackId, double startTime, double duration)
+{
+    return m_interaction->createMidiRegion(trackId, startTime, duration);
+}
+
+
+muse::RetVal<muse::String> TrackeditInteraction::importSoundFont(const std::string& filePath)
+{
+    return m_interaction->importSoundFont(filePath);
+}
+
+muse::RetVal<muse::String> TrackeditInteraction::createCustomTone(const std::string& name, const CustomToneParams& params, const std::string& colorHex)
+{
+    return m_interaction->createCustomTone(name, params, colorHex);
+}
+
 bool TrackeditInteraction::changeClipTitle(const trackedit::ClipKey& clipKey, const muse::String& newTitle)
 {
     return m_interaction->changeClipTitle(clipKey, newTitle);
@@ -319,6 +339,36 @@ bool TrackeditInteraction::newStereoTrack()
 muse::RetVal<TrackId> TrackeditInteraction::newLabelTrack(const muse::String& title)
 {
     return withPlaybackStopRetVal(&ITrackeditInteraction::newLabelTrack, title);
+}
+
+muse::RetVal<TrackId> TrackeditInteraction::newMidiTrack(const muse::String& title)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::newMidiTrack, title);
+}
+
+muse::RetVal<TrackId> TrackeditInteraction::importMidiTrack(const std::string& filePath)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::importMidiTrack, filePath);
+}
+
+muse::Ret TrackeditInteraction::exportMidiTrack(TrackId trackId, const std::string& filePath)
+{
+    return m_interaction->exportMidiTrack(trackId, filePath);
+}
+
+muse::RetVal<NoteKeyList> TrackeditInteraction::addNotes(TrackId trackId, const Notes& notes)
+{
+    return withPlaybackStopRetVal(&ITrackeditInteraction::addNotes, trackId, notes);
+}
+
+bool TrackeditInteraction::setNotes(const Notes& notes, bool consolidate)
+{
+    return withPlaybackStop(&ITrackeditInteraction::setNotes, notes, consolidate);
+}
+
+bool TrackeditInteraction::removeNotes(const NoteKeyList& noteKeys)
+{
+    return withPlaybackStop(&ITrackeditInteraction::removeNotes, noteKeys);
 }
 
 bool TrackeditInteraction::deleteTracks(const TrackIdList& trackIds)

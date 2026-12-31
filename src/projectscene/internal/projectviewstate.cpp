@@ -29,6 +29,7 @@ using namespace au::projectscene;
 
 constexpr int TRACK_DEFAULT_HEIGHT = 114;
 constexpr int TRACK_LABEL_DEFAULT_HEIGHT = 86;
+constexpr int TRACK_MIDI_DEFAULT_HEIGHT = 180;
 constexpr int TRACK_MIN_HEIGHT = 44;
 constexpr int TRACK_COLLAPSE_HEIGHT = 72;
 
@@ -358,7 +359,8 @@ ProjectViewState::TrackData& ProjectViewState::makeTrackData(const trackedit::Tr
         std::optional<trackedit::Track> track = trackeditPrj->track(trackId);
         if (track) {
             d.channelHeightRatio.val = track->type == trackedit::TrackType::Stereo ? 0.5 : 1.0;
-            int defaultHeight = track->type == trackedit::TrackType::Label ? TRACK_LABEL_DEFAULT_HEIGHT : TRACK_DEFAULT_HEIGHT;
+            int defaultHeight = track->type == trackedit::TrackType::Label ? TRACK_LABEL_DEFAULT_HEIGHT
+                                  : (track->type == trackedit::TrackType::Midi ? TRACK_MIDI_DEFAULT_HEIGHT : TRACK_DEFAULT_HEIGHT);
 
             int height = defaultHeight;
 
@@ -1223,6 +1225,9 @@ int ProjectViewState::trackDefaultHeight(const trackedit::TrackId& trackId) cons
     const std::optional<trackedit::Track> track = prj ? prj->track(trackId) : std::nullopt;
     if (track && track->type == trackedit::TrackType::Label) {
         return TRACK_LABEL_DEFAULT_HEIGHT;
+    }
+    if (track && track->type == trackedit::TrackType::Midi) {
+        return TRACK_MIDI_DEFAULT_HEIGHT;
     }
 
     return TRACK_DEFAULT_HEIGHT;

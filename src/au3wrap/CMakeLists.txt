@@ -67,6 +67,8 @@ include(${CMAKE_CURRENT_LIST_DIR}/au3wrapDefs.cmake)
 
 # Third-party libraries (not part of au3/libraries)
 add_subdirectory(${CMAKE_SOURCE_DIR}/thirdparty/pffft au3-pffft)
+add_subdirectory(${CMAKE_SOURCE_DIR}/thirdparty/portsmf au3-portsmf)
+add_subdirectory(${CMAKE_SOURCE_DIR}/thirdparty/fluidsynth au3-fluidsynth)
 add_subdirectory(${CMAKE_SOURCE_DIR}/thirdparty/portmixer au3-portmixer)
 tft_add_to_build()
 

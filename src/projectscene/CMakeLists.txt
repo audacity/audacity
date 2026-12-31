@@ -196,6 +196,24 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/labeleditor/addnewlabeltrackmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/tracksitemsview/labeleditor/addnewlabeltrackmodel.h
 
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianokeyboardview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianokeyboardview.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollcontextmenumodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackclipsmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/miditrackclipsmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/clipmovesnap.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/customtonemodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/customtonemodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollpanelmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/pianorollpanelmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/instrumentmenumodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/midi/instrumentmenumodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/view/trackspanel/miditrackitem.h
+
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelinecontext.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelinecontext.h
     ${CMAKE_CURRENT_LIST_DIR}/view/timeline/timelineviewcontroller.cpp
@@ -264,6 +282,7 @@ set(MODULE_LINK
         au3-realtime-effects
         au3-screen-geometry
         au3-wave-track
+        au3-midi-track
         au3-xml
         trackedit
         record_qml # PlaybackToolBarRecordLevelItem is created in C++ by PlaybackToolBarModel
@@ -275,6 +294,7 @@ set(MODULE_LINK
         au3-project
         au3-wave-track-paint
         Qt::Quick
+        Qt::Widgets
 )
 
 if(MUSE_MODULE_WORKSPACE)

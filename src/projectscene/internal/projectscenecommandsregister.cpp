@@ -151,6 +151,51 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Piano roll"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open MIDI piano roll editor"),
+        InputSchema({
+                { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM,
+                  Arg(DataType::Int, "MIDI track id; uses the focused or first MIDI track when omitted", Presence::Optional) },
+            }),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Piano roll panel"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Toggle the bottom MIDI piano roll panel"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PROJECTSCENE_IMPORT_SOUNDFONT_COMMAND,
+        TranslatableString("command", "Import SoundFont (.sf2)…"),
+        TranslatableString("command_description", "Import a SoundFont library into the MIDI instrument list"),
+        InputSchema({
+                { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM,
+                  Arg(DataType::Int, "MIDI track id to apply the imported SoundFont to", Presence::Optional) },
+            }),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        PROJECTSCENE_OPEN_CUSTOM_TONE_DIALOG_COMMAND,
+        TranslatableString("command", "Generate custom tone…"),
+        TranslatableString("command_description", "Create and audition a custom synth tone preset"),
+        InputSchema({
+                { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM,
+                  Arg(DataType::Int, "MIDI track id to apply the generated tone to", Presence::Optional) },
+            }),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
         PROJECTSCENE_ZOOM_IN_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Zoom in"),

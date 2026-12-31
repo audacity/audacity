@@ -16,6 +16,7 @@
 #include "trackedittypes.h"
 #include "dom/track.h"
 #include "dom/label.h"
+#include "dom/note.h"
 
 namespace au::au3 {
 class IAu3Project;
@@ -27,6 +28,7 @@ struct TracksAndItems
     trackedit::TrackList tracks;
     std::vector<trackedit::Clips> clips;
     std::vector<trackedit::Labels> labels;
+    std::vector<trackedit::Notes> notes;
 };
 
 class ITrackeditProject
@@ -42,8 +44,10 @@ public:
     virtual std::optional<Track> track(TrackId trackId) const = 0;
     virtual Clip clip(const ClipKey& key) const = 0;
     virtual Label label(const LabelKey& key) const = 0;
+    virtual Note note(const NoteKey& key) const = 0;
     virtual muse::async::NotifyList<Clip> clipList(const TrackId& trackId) const = 0;
     virtual muse::async::NotifyList<Label> labelList(const TrackId& trackId) const = 0;
+    virtual muse::async::NotifyList<Note> noteList(const TrackId& trackId) const = 0;
     virtual ItemTimeSpanList itemTimeSpansSorted(const TrackId& trackId) const = 0;
     virtual std::optional<TimeSpan> itemTimeSpan(const TrackItemKey& key) const = 0;
     virtual std::set<int64_t> groupsIdsList() const = 0;
@@ -66,6 +70,10 @@ public:
     virtual void notifyAboutLabelChanged(const Label& label) = 0;
     virtual void notifyAboutLabelAdded(const Label& label) = 0;
     virtual void notifyAboutLabelRemoved(const Label& label) = 0;
+
+    virtual void notifyAboutNoteChanged(const Note& note) = 0;
+    virtual void notifyAboutNoteAdded(const Note& note) = 0;
+    virtual void notifyAboutNoteRemoved(const Note& note) = 0;
 
     virtual TimeSignature timeSignature() const = 0;
     virtual void setTimeSignature(const TimeSignature& timeSignature, bool noStretch = false) = 0;

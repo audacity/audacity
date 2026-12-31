@@ -95,6 +95,7 @@ set(MODULE_LINK
         au3-project-rate
         au3-clip-processing
         au3-time-frequency-selection
+        au3-midi-track
         au3-track
         au3-utility
         au3-wave-track

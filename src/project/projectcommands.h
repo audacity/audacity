@@ -16,6 +16,7 @@ inline static const muse::rcommand::Command PROJECT_OPEN_COMMAND("command://proj
 inline static const muse::rcommand::Command PROJECT_OPEN_CLOUD_COMMAND("command://project/open-cloud");
 inline static const muse::rcommand::Command PROJECT_CLEAR_RECENT_COMMAND("command://project/clear-recent");
 inline static const muse::rcommand::Command PROJECT_IMPORT_COMMAND("command://project/import");
+inline static const muse::rcommand::Command PROJECT_IMPORT_MIDI_COMMAND("command://project/import-midi");
 inline static const muse::rcommand::Command PROJECT_IMPORT_STARTUP_MEDIA_COMMAND("command://project/import-startup-media");
 
 inline static const muse::rcommand::Command PROJECT_SAVE_COMMAND("command://project/save");

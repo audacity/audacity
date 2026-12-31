@@ -27,6 +27,7 @@ const std::vector<Command> commandsAllowedWithoutProject {
 const std::vector<Command> commandsDisabledDuringRecording {
     PROJECT_CLOSE_COMMAND,
     PROJECT_IMPORT_COMMAND,
+    PROJECT_IMPORT_MIDI_COMMAND,
     ImportFileCommand::id,
     PROJECT_SAVE_COMMAND,
     PROJECT_SAVE_TO_CLOUD_COMMAND,
@@ -51,6 +52,10 @@ const std::vector<Command> audioContentCommands {
 
 const std::vector<Command> labelsCommands {
     PROJECT_EXPORT_LABELS_COMMAND,
+};
+
+const std::vector<Command> midiCommands {
+    PROJECT_EXPORT_MIDI_COMMAND,
 };
 }
 
@@ -104,6 +109,18 @@ void ProjectCommandsState::listenProjectChanges()
         prj->hasLabels().ch.onReceive(this, [this](bool) {
             updateCommandStates(labelsCommands);
         }, muse::async::Asyncable::Mode::SetReplace);
+
+        prj->trackAdded().onReceive(this, [this](const trackedit::Track&) {
+            updateCommandStates(midiCommands);
+        }, muse::async::Asyncable::Mode::SetReplace);
+
+        prj->trackRemoved().onReceive(this, [this](const trackedit::Track&) {
+            updateCommandStates(midiCommands);
+        }, muse::async::Asyncable::Mode::SetReplace);
+
+        prj->tracksChanged().onReceive(this, [this](const trackedit::TrackList&) {
+            updateCommandStates(midiCommands);
+        }, muse::async::Asyncable::Mode::SetReplace);
     }
 
     if (const IAudacityProjectPtr prj = globalContext()->currentProject()) {
@@ -148,6 +165,23 @@ CommandState ProjectCommandsState::commandState(const Command& command) const
 
     if (muse::contains(labelsCommands, command) && (!trackeditProject || !trackeditProject->hasLabels().val)) {
         return CommandState(false);
+    }
+
+    if (muse::contains(midiCommands, command)) {
+        if (!trackeditProject) {
+            return CommandState(false);
+        }
+        const auto tracks = trackeditProject->trackList();
+        bool hasMidiTrack = false;
+        for (const auto& track : tracks) {
+            if (track.type == trackedit::TrackType::Midi) {
+                hasMidiTrack = true;
+                break;
+            }
+        }
+        if (!hasMidiTrack) {
+            return CommandState(false);
+        }
     }
 
     if (muse::contains(commandsDisabledDuringRecording, command) && recordController()->isRecording()) {

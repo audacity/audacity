@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "au3-label-track/LabelTrack.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "au3-clip-processing/ClipFades.h"
 #include "au3-time-track/TimeTrack.h"
 #include "au3-track/Track.h"
@@ -22,6 +23,10 @@ au::trackedit::TrackType trackType(const Au3Track* track)
 {
     if (dynamic_cast<const LabelTrack*>(track)) {
         return au::trackedit::TrackType::Label;
+    }
+
+    if (dynamic_cast<const MidiTrack*>(track)) {
+        return au::trackedit::TrackType::Midi;
     }
 
     if (dynamic_cast<const TimeTrack*>(track)) {
@@ -90,12 +95,14 @@ bool trackMute(const Au3Track* track)
 
 float trackPan(const Au3Track* track)
 {
-    const auto* waveTrack = dynamic_cast<const WaveTrack*>(track);
-    if (waveTrack == nullptr) {
-        return 0.0f;
+    if (const auto* waveTrack = dynamic_cast<const WaveTrack*>(track)) {
+        return waveTrack->GetPan();
+    }
+    if (const auto* midiTrack = dynamic_cast<const MidiTrack*>(track)) {
+        return midiTrack->GetPan();
     }
 
-    return waveTrack->GetPan();
+    return 0.0f;
 }
 }
 
@@ -172,7 +179,41 @@ au::trackedit::Track DomConverter::track(const Au3Track* track)
     au4t.solo = trackSolo(track);
     au4t.mute = trackMute(track);
     au4t.pan = trackPan(track);
+    if (const auto* midiTrack = dynamic_cast<const MidiTrack*>(track)) {
+        au4t.instrument = muse::String::fromStdString(midiTrack->GetInstrumentRef());
+    }
     return au4t;
+}
+
+au::trackedit::Clip DomConverter::clip(const Au3MidiTrack* midiTrack, const MidiClipSpan* span)
+{
+    trackedit::Clip clip;
+    if (!midiTrack || !span) {
+        return clip;
+    }
+    clip.key = trackedit::ClipKey { midiTrack->GetId(), span->id };
+    uint64_t contentHash = 1469598103934665603ULL;
+    for (const auto& n : midiTrack->GetNotes()) {
+        if (n.startTime >= span->startTime - 1e-6 && n.startTime < span->endTime() + 1e-6) {
+            const uint64_t vals[4] = {
+                static_cast<uint64_t>(n.pitch),
+                static_cast<uint64_t>(static_cast<long long>(n.startTime * 1e6)),
+                static_cast<uint64_t>(static_cast<long long>(n.duration * 1e6)),
+                static_cast<uint64_t>(n.velocity)
+            };
+            for (uint64_t v : vals) {
+                contentHash = (contentHash ^ v) * 1099511628211ULL;
+            }
+        }
+    }
+    clip.clipVersion = static_cast<int>(contentHash & 0x7fffffffULL);
+    clip.title = wxToString(midiTrack->GetName());
+    clip.colorIndex = TrackColor::Get(midiTrack).GetColorIndex();
+    clip.isAutoColor = true;
+    clip.startTime = span->startTime;
+    clip.endTime = span->endTime();
+    clip.stereo = false;
+    return clip;
 }
 
 au::trackedit::Track DomConverter::labelTrack(const Au3LabelTrack* labelTrack)
@@ -196,4 +237,18 @@ au::trackedit::Label DomConverter::label(const Au3LabelTrack* labelTrack, const 
     label.colorIndex = TrackColor::Get(labelTrack).GetColorIndex();
 
     return label;
+}
+
+au::trackedit::Note DomConverter::note(const Au3MidiTrack* midiTrack, const Au3MidiNote* midiNote)
+{
+    au::trackedit::Note note;
+    note.key.trackId = midiTrack->GetId();
+    note.key.itemId = midiNote->id;
+    note.pitch = midiNote->pitch;
+    note.velocity = midiNote->velocity;
+    note.startTime = midiNote->startTime;
+    note.duration = midiNote->duration;
+    note.channel = midiNote->channel;
+
+    return note;
 }

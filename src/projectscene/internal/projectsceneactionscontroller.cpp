@@ -5,7 +5,15 @@
 #include "project/iaudacityproject.h"
 
 #include "projectsceneactionscontroller.h"
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QString>
 #include "../projectscenecommands.h"
+
+#include "framework/global/types/uri.h"
+#include "framework/dockwindow/dockcommands.h"
+
+#include "../view/midi/pianorollpanelmodel.h"
 
 using namespace muse;
 using namespace au::projectscene;
@@ -92,6 +100,10 @@ void ProjectSceneActionsController::init()
     });
     cd->onRequest(this, PROJECTSCENE_CLIP_EDIT_FADES_COMMAND, [this]() { return openClipFadesEdit(); });
     cd->onRequest(this, PROJECTSCENE_OPEN_LABEL_EDITOR_COMMAND, [this]() { return openLabelEditor(); });
+    cd->onRequest(this, PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND, [this](const Params& params) { return openMidiPianoRoll(params); });
+    cd->onRequest(this, PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND, [this]() { return toggleMidiPianoRoll(); });
+    cd->onRequest(this, PROJECTSCENE_IMPORT_SOUNDFONT_COMMAND, [this](const Params& params) { return importSoundFont(params); });
+    cd->onRequest(this, PROJECTSCENE_OPEN_CUSTOM_TONE_DIALOG_COMMAND, [this](const Params& params) { return openCustomToneDialog(params); });
 }
 
 void ProjectSceneActionsController::setTimelineViewController(ITimelineViewController* controller)
@@ -281,6 +293,123 @@ muse::Ret ProjectSceneActionsController::openClipFadesEdit()
 muse::Ret ProjectSceneActionsController::openLabelEditor()
 {
     interactive()->open("audacity://projectscene/openlabeleditor");
+    return make_ok();
+}
+
+muse::Ret ProjectSceneActionsController::openMidiPianoRoll(const Params& params)
+{
+    const trackedit::TrackId trackId = resolveMidiTrackId(params);
+
+    const PianoRollOpenRequest req { trackId == trackedit::INVALID_TRACK ? -1 : trackId, -1.0, true };
+    lastPianoRollOpenRequest() = req;
+    pianoRollOpenRequests().send(req);
+
+    commandDispatcher()->dispatch(muse::dock::DOCK_SET_OPEN_COMMAND, {
+        { "dock_name", Val(PROJECTSCENE_PIANO_ROLL_DOCK_NAME) },
+        { "open", Val(true) }
+    });
+    return make_ok();
+}
+
+au::trackedit::TrackId ProjectSceneActionsController::resolveMidiTrackId(const Params& params) const
+{
+        trackedit::TrackId trackId = params.at(PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM, Val(static_cast<int64_t>(-1))).toInt64();
+
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    const auto isMidiTrack = [&prj](trackedit::TrackId id) {
+        if (id == trackedit::INVALID_TRACK || !prj) {
+            return false;
+        }
+        const auto track = prj->track(id);
+        return track && track->type == trackedit::TrackType::Midi;
+    };
+
+    if (isMidiTrack(trackId)) {
+        return trackId;
+    }
+    if (trackNavigationController()) {
+        const trackedit::TrackId focused = trackNavigationController()->focusedTrack();
+        if (isMidiTrack(focused)) {
+            return focused;
+        }
+    }
+    if (selectionController()) {
+        for (const trackedit::TrackId id : selectionController()->selectedTracks()) {
+            if (isMidiTrack(id)) {
+                return id;
+            }
+        }
+    }
+    if (prj) {
+        for (const trackedit::Track& track : prj->trackList()) {
+            if (track.type == trackedit::TrackType::Midi) {
+                return track.id;
+            }
+        }
+    }
+    return trackedit::INVALID_TRACK;
+}
+
+muse::Ret ProjectSceneActionsController::toggleMidiPianoRoll()
+{
+    // Keep the pending target track fresh so reopening from View menu follows the focused track.
+    const auto prj = globalContext() ? globalContext()->currentTrackeditProject() : nullptr;
+    if (prj) {
+        PianoRollOpenRequest req = lastPianoRollOpenRequest();
+        const trackedit::TrackId focused = trackNavigationController()->focusedTrack();
+        if (focused != trackedit::INVALID_TRACK) {
+            const auto t = prj->track(focused);
+            if (t.has_value() && t->type == trackedit::TrackType::Midi) {
+                req.trackId = focused;
+            }
+        }
+        lastPianoRollOpenRequest() = req;
+    }
+
+    commandDispatcher()->dispatch(muse::dock::DOCK_TOGGLE_COMMAND, {
+        { "dock_name", Val(PROJECTSCENE_PIANO_ROLL_DOCK_NAME) }
+    });
+    return make_ok();
+}
+
+
+muse::Ret ProjectSceneActionsController::importSoundFont(const Params& params)
+{
+    const trackedit::TrackId trackId = resolveMidiTrackId(params);
+
+    // Use Qt's non-blocking file dialog directly (Muse's FileDialog.qml selectExisting URI currently fails to open)
+    auto* dlg = new QFileDialog(nullptr, QString::fromStdString(muse::trc("projectscene", "Import SoundFont")),
+                                QString(), QStringLiteral("SoundFont libraries (*.sf2);;All files (*)"));
+    dlg->setOption(QFileDialog::DontUseNativeDialog, true);
+    dlg->setFileMode(QFileDialog::ExistingFile);
+    dlg->setWindowModality(Qt::ApplicationModal);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+
+    QObject::connect(dlg, &QFileDialog::fileSelected, dlg, [this, trackId](const QString& filePath) {
+        if (filePath.isEmpty() || !trackeditInteraction()) {
+            return;
+        }
+        const auto ret = trackeditInteraction()->importSoundFont(filePath.toStdString());
+        if (!ret.ret.success()) {
+            QMessageBox::warning(nullptr, QString::fromStdString(muse::trc("projectscene", "Import SoundFont")),
+                                 QString::fromStdString(muse::trc("projectscene", "Could not import SoundFont file.")));
+            return;
+        }
+        if (trackId != trackedit::INVALID_TRACK) {
+            trackeditInteraction()->setTrackInstrument(trackId, ret.val);
+        }
+    });
+
+    dlg->open();
+    return make_ok();
+}
+
+muse::Ret ProjectSceneActionsController::openCustomToneDialog(const Params& params)
+{
+    const trackedit::TrackId trackId = resolveMidiTrackId(params);
+    muse::UriQuery query("audacity://projectscene/customtonedialog");
+    query.addParam("trackId", Val(static_cast<int64_t>(trackId == trackedit::INVALID_TRACK ? -1 : trackId)));
+    interactive()->open(query);
     return make_ok();
 }
 

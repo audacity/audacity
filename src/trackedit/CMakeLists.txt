@@ -20,6 +20,7 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/itracksinteraction.h
     ${CMAKE_CURRENT_LIST_DIR}/iclipsinteraction.h
     ${CMAKE_CURRENT_LIST_DIR}/ilabelsinteraction.h
+    ${CMAKE_CURRENT_LIST_DIR}/inotesinteraction.h
     ${CMAKE_CURRENT_LIST_DIR}/iprojecthistory.h
     ${CMAKE_CURRENT_LIST_DIR}/itrackeditconfiguration.h
     ${CMAKE_CURRENT_LIST_DIR}/itrackeditclipboard.h
@@ -35,6 +36,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/dom/clip.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dom/clip.h
     ${CMAKE_CURRENT_LIST_DIR}/dom/label.h
+    ${CMAKE_CURRENT_LIST_DIR}/dom/note.h
+    ${CMAKE_CURRENT_LIST_DIR}/dom/instrument.h
     ${CMAKE_CURRENT_LIST_DIR}/dom/wave.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dom/wave.h
 
@@ -92,6 +95,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3clipsinteraction.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3labelsinteraction.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3labelsinteraction.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3notesinteraction.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3notesinteraction.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/iundomanager.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/undomanager.cpp
@@ -128,6 +133,7 @@ set(MODULE_LINK
         au3-label-track
         au3-math
         au3-mixer
+        au3-midi-track
         au3-numeric-formats
         au3-project
         au3-project-history

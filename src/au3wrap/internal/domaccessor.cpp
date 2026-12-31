@@ -4,6 +4,7 @@
 #include "framework/global/log.h"
 
 #include "au3-time-frequency-selection/ViewInfo.h"
+#include "au3-midi-track/MidiTrack.h"
 
 using namespace au::au3;
 using namespace au::trackedit;
@@ -183,6 +184,23 @@ Au3Label* DomAccessor::findLabel(Au3LabelTrack* track, int64_t labelId)
     }
 
     return track->GetLabelById(labelId);
+}
+
+Au3MidiTrack* DomAccessor::findMidiTrack(Au3Project& prj, const Au3TrackId& trackId)
+{
+    return const_cast<Au3MidiTrack*>(findMidiTrack(const_cast<const Au3Project&>(prj), trackId));
+}
+
+const Au3MidiTrack* DomAccessor::findMidiTrack(const Au3Project& prj, const Au3TrackId& trackId)
+{
+    const Au3TrackList& tracks = Au3TrackList::Get(prj);
+    for (const MidiTrack* mt : tracks.Any<const MidiTrack>()) {
+        if (mt->GetId() == trackId) {
+            return mt;
+        }
+    }
+
+    return nullptr;
 }
 
 TrackIdList DomAccessor::findSelectedTracks(const Au3Project& prj)

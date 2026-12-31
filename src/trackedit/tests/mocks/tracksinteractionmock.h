@@ -14,6 +14,10 @@ public:
     MOCK_METHOD(bool, trimTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, silenceTracksData, (const std::vector<TrackId>&, secs_t, secs_t), (override));
     MOCK_METHOD(bool, changeTrackTitle, (const TrackId, const muse::String&), (override));
+    MOCK_METHOD(bool, setTrackInstrument, (const TrackId, const muse::String&), (override));
+    MOCK_METHOD(bool, createMidiRegion, (TrackId, double, double), (override));
+    MOCK_METHOD(muse::RetVal<muse::String>, importSoundFont, (const std::string&), (override));
+    MOCK_METHOD(muse::RetVal<muse::String>, createCustomTone, (const std::string&, const CustomToneParams&, const std::string&), (override));
 
     MOCK_METHOD(bool, changeTracksColor, (const TrackIdList&, ClipColorIndex), (override));
 
@@ -35,6 +39,9 @@ public:
     MOCK_METHOD(bool, newMonoTrack, (), (override));
     MOCK_METHOD(bool, newStereoTrack, (), (override));
     MOCK_METHOD(muse::RetVal<TrackId>, newLabelTrack, (const muse::String&), (override));
+    MOCK_METHOD(muse::RetVal<TrackId>, newMidiTrack, (const muse::String&), (override));
+    MOCK_METHOD(muse::RetVal<TrackId>, importMidiTrack, (const std::string&), (override));
+    MOCK_METHOD(muse::Ret, exportMidiTrack, (TrackId, const std::string&), (override));
 
     MOCK_METHOD(bool, deleteTracks, (const TrackIdList&), (override));
     MOCK_METHOD(bool, duplicateTracks, (const TrackIdList&), (override));

@@ -254,6 +254,7 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeSeparator(),
 
         makeMenuItem(PROJECT_IMPORT_COMMAND),
+        makeMenuItem(PROJECT_IMPORT_MIDI_COMMAND),
 
         makeSeparator(),
 
@@ -266,6 +267,7 @@ MenuItem* AppMenuModel::makeFileMenu()
 
         makeMenuItem(PROJECT_EXPORT_AUDIO_COMMAND),
         makeMenuItem(PROJECT_EXPORT_LABELS_COMMAND),
+        makeMenuItem(PROJECT_EXPORT_MIDI_COMMAND),
         makeMenuItem(PROJECT_SHARE_AUDIO_COMMAND),
 
         makeSeparator(),
@@ -343,6 +345,7 @@ MenuItem* AppMenuModel::makeViewMenu()
 
     viewItems << makeSeparator()
               << makeMenuItem(projectscene::PROJECTSCENE_OPEN_LABEL_EDITOR_COMMAND)
+              << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_MIDI_PIANO_ROLL_COMMAND)
               << makeMenuItem(PROJECT_OPEN_METADATA_DIALOG_COMMAND)
               << makeMenuItem(APP_TOGGLE_HISTORY_PANEL_COMMAND)
               << makeSeparator()
@@ -385,6 +388,7 @@ MenuItem* AppMenuModel::makeTracksMenu()
         makeMenuItem(trackedit::TRACKEDIT_NEW_MONO_TRACK_COMMAND),
         makeMenuItem(trackedit::TRACKEDIT_NEW_STEREO_TRACK_COMMAND),
         makeMenuItem(trackedit::TRACKEDIT_NEW_LABEL_TRACK_COMMAND),
+        makeMenuItem(trackedit::TRACKEDIT_NEW_MIDI_TRACK_COMMAND),
         makeSeparator(),
         makeMenuItem(trackedit::TRACKEDIT_TRACK_DUPLICATE_COMMAND),
         // makeMenuItem("remove-tracks"),

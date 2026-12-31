@@ -12,6 +12,7 @@
 #include "au3wrap/internal/domconverter.h"
 #include "au3wrap/au3types.h"
 #include "au3wrap/internal/domaccessor.h"
+#include "au3-midi-track/MidiTrack.h"
 #include "trackedit/trackeditutils.h"
 
 #include "spectrogram/spectrogramtypes.h"
@@ -146,6 +147,16 @@ ClipKeyList Au3SelectionController::findClipsIntersectingRangeSelection() const
 
 ClipKeyList Au3SelectionController::clipKeysIntersecting(const TrackId& trackId, double startTime, double endTime) const
 {
+    if (auto* midiTrack = au3::DomAccessor::findMidiTrack(projectRef(), ::TrackId(trackId))) {
+        ClipKeyList result;
+        for (const auto& span : midiTrack->GetClipSpans()) {
+            if (span.endTime() > startTime && span.startTime < endTime) {
+                result.push_back(ClipKey { trackId, span.id });
+            }
+        }
+        return result;
+    }
+
     WaveTrack* waveTrack = au3::DomAccessor::findWaveTrack(projectRef(), ::TrackId(trackId));
     if (!waveTrack) {
         return {};
@@ -431,8 +442,13 @@ std::optional<secs_t> Au3SelectionController::selectedClipStartTime() const
 
     auto clipKey = clipKeyList.at(0);
 
+    if (auto* midiTrack = au3::DomAccessor::findMidiTrack(projectRef(), ::TrackId(clipKey.trackId))) {
+        const auto* span = midiTrack->FindClipSpan(clipKey.itemId);
+        return span ? std::optional<secs_t>(span->startTime) : std::nullopt;
+    }
+
     WaveTrack* waveTrack = au3::DomAccessor::findWaveTrack(projectRef(), ::TrackId(clipKey.trackId));
-    IF_ASSERT_FAILED(waveTrack) {
+    if (!waveTrack) {
         return std::nullopt;
     }
 
@@ -453,8 +469,13 @@ std::optional<secs_t> Au3SelectionController::selectedClipEndTime() const
 
     auto clipKey = clipKeyList.at(0);
 
+    if (auto* midiTrack = au3::DomAccessor::findMidiTrack(projectRef(), ::TrackId(clipKey.trackId))) {
+        const auto* span = midiTrack->FindClipSpan(clipKey.itemId);
+        return span ? std::optional<secs_t>(span->endTime()) : std::nullopt;
+    }
+
     WaveTrack* waveTrack = au3::DomAccessor::findWaveTrack(projectRef(), ::TrackId(clipKey.trackId));
-    IF_ASSERT_FAILED(waveTrack) {
+    if (!waveTrack) {
         return std::nullopt;
     }
 
@@ -470,23 +491,27 @@ std::optional<secs_t> Au3SelectionController::leftMostSelectedClipStartTime() co
 {
     std::optional<secs_t> startTime;
     for (const auto& selectedClip : selectedClips()) {
-        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
-        IF_ASSERT_FAILED(waveTrack) {
-            continue;
+        double clipStart = 0.0;
+        if (auto* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(selectedClip.trackId))) {
+            const auto* span = midiTrack->FindClipSpan(selectedClip.itemId);
+            if (!span) {
+                continue;
+            }
+            clipStart = span->startTime;
+        } else {
+            Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
+            if (!waveTrack) {
+                continue;
+            }
+            std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
+            if (!clip) {
+                continue;
+            }
+            clipStart = clip->GetPlayStartTime();
         }
 
-        std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
-        if (!clip) {
-            continue;
-        }
-
-        if (!startTime.has_value()) {
-            startTime = clip->GetPlayStartTime();
-            continue;
-        }
-
-        if (!muse::RealIsEqualOrMore(clip->GetPlayStartTime(), startTime.value())) {
-            startTime = clip->GetPlayStartTime();
+        if (!startTime.has_value() || !muse::RealIsEqualOrMore(clipStart, startTime.value())) {
+            startTime = clipStart;
         }
     }
 
@@ -497,23 +522,27 @@ std::optional<secs_t> Au3SelectionController::rightMostSelectedClipEndTime() con
 {
     std::optional<secs_t> endTime;
     for (const auto& selectedClip : selectedClips()) {
-        Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
-        IF_ASSERT_FAILED(waveTrack) {
-            continue;
+        double clipEnd = 0.0;
+        if (auto* midiTrack = DomAccessor::findMidiTrack(projectRef(), Au3TrackId(selectedClip.trackId))) {
+            const auto* span = midiTrack->FindClipSpan(selectedClip.itemId);
+            if (!span) {
+                continue;
+            }
+            clipEnd = span->endTime();
+        } else {
+            Au3WaveTrack* waveTrack = DomAccessor::findWaveTrack(projectRef(), Au3TrackId(selectedClip.trackId));
+            if (!waveTrack) {
+                continue;
+            }
+            std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
+            if (!clip) {
+                continue;
+            }
+            clipEnd = clip->GetPlayEndTime();
         }
 
-        std::shared_ptr<Au3WaveClip> clip = DomAccessor::findWaveClip(waveTrack, selectedClip.itemId);
-        IF_ASSERT_FAILED(clip) {
-            continue;
-        }
-
-        if (!endTime.has_value()) {
-            endTime = clip->GetPlayEndTime();
-            continue;
-        }
-
-        if (!muse::RealIsEqualOrLess(clip->GetPlayEndTime(), endTime.value())) {
-            endTime = clip->GetPlayEndTime();
+        if (!endTime.has_value() || !muse::RealIsEqualOrLess(clipEnd, endTime.value())) {
+            endTime = clipEnd;
         }
     }
 
@@ -968,8 +997,15 @@ bool au::trackedit::Au3SelectionController::timeSelectionHasAudioData() const
 
     for (const auto& trackId : m_selectedTracks.val) {
         WaveTrack* waveTrack = au3::DomAccessor::findWaveTrack(projectRef(), ::TrackId(trackId));
-        IF_ASSERT_FAILED(waveTrack) {
-            return false;
+        if (!waveTrack) {
+            if (auto* midiTrack = au3::DomAccessor::findMidiTrack(projectRef(), ::TrackId(trackId))) {
+                for (const auto& n : midiTrack->GetNotes()) {
+                    if (n.startTime < m_selectedEndTime.val && n.startTime + n.duration > m_selectedStartTime.val) {
+                        return true;
+                    }
+                }
+            }
+            continue;
         }
 
         if (!waveTrack->IsEmpty(m_selectedStartTime.val, m_selectedEndTime.val)) {

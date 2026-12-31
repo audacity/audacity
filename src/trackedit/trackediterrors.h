@@ -23,7 +23,8 @@ enum class Err {
     FailedToMakeRoomForClip,
     NotEnoughDataInClipboard,
     DisallowedDuringRecording,
-    DownmixingIsNotAllowed
+    DownmixingIsNotAllowed,
+    FileError
 };
 
 inline muse::Ret make_ret(Err e)
@@ -43,6 +44,7 @@ inline muse::Ret make_ret(Err e)
     case Err::DisallowedDuringRecording: return muse::Ret(retCode);
     case Err::NotEnoughDataInClipboard: return muse::Ret(retCode);
     case Err::DownmixingIsNotAllowed: return muse::Ret(retCode);
+    case Err::FileError: return muse::Ret(retCode, muse::trc("trackedit", "MIDI file error"));
     }
 
     return muse::Ret(static_cast<int>(e));

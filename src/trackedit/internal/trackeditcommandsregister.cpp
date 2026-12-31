@@ -233,6 +233,16 @@ const std::vector<CommandInfo> commandInfos = {
         Availability::All
     },
     CommandInfo{
+        TRACKEDIT_NEW_MIDI_TRACK_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "New MIDI track"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "New MIDI track"),
+        InputSchema(),
+        Decoration(),
+        Availability::All
+    },
+    CommandInfo{
         TRACKEDIT_TRACK_DUPLICATE_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Duplicate"),

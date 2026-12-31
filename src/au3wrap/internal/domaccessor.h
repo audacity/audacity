@@ -43,6 +43,9 @@ public:
 
     static Au3Label* findLabel(Au3LabelTrack* track, int64_t labelId);
 
+    static Au3MidiTrack* findMidiTrack(Au3Project& prj, const Au3TrackId& trackId);
+    static const Au3MidiTrack* findMidiTrack(const Au3Project& prj, const Au3TrackId& trackId);
+
     static trackedit::TrackIdList findSelectedTracks(const Au3Project& prj);
     static trackedit::TrackId findFocusedTrack(const Au3Project& prj);
     static void setTrackFocused(Au3Project& prj, const trackedit::TrackId trackId, bool focused);

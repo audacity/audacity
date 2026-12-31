@@ -11,6 +11,7 @@
 
 #include "view/trackspanel/wavetrackitem.h"
 #include "view/trackspanel/labeltrackitem.h"
+#include "view/trackspanel/miditrackitem.h"
 
 #include "trackedit/trackeditcommands.h"
 
@@ -140,6 +141,8 @@ void PanelTracksListModel::addTrack(TrackTypes::Type type)
         commandDispatcher()->dispatch(TRACKEDIT_NEW_STEREO_TRACK_COMMAND);
     } else if (type == TrackTypes::Type::LABEL) {
         commandDispatcher()->dispatch(TRACKEDIT_NEW_LABEL_TRACK_COMMAND);
+    } else if (type == TrackTypes::Type::MIDI) {
+        commandDispatcher()->dispatch(TRACKEDIT_NEW_MIDI_TRACK_COMMAND);
     }
 }
 
@@ -577,6 +580,9 @@ TrackItem* PanelTracksListModel::buildTrackItem(const Track& track)
         break;
     case trackedit::TrackType::Label:
         item = new LabelTrackItem(this);
+        break;
+    case trackedit::TrackType::Midi:
+        item = new MidiTrackItem(this);
         break;
     default:
         break;

@@ -124,6 +124,27 @@ MenuItemList TrackContextMenuModel::makeLabelTrackItems()
     };
 }
 
+MenuItemList TrackContextMenuModel::makeMidiTrackItems()
+{
+    const Params trackParams { { PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_TRACK_ID_PARAM, Val(static_cast<int64_t>(m_trackId)) } };
+
+    return {
+        makeRenameItem(),
+        makeMenuItem(make_query(PROJECTSCENE_OPEN_MIDI_PIANO_ROLL_COMMAND, trackParams), muse::TranslatableString("trackcontextmenu", "Piano roll")),
+        makeSeparator(),
+        makeMenuItem(trackedit::TRACKEDIT_TRACK_DUPLICATE_COMMAND),
+        makeMenuItem(trackedit::TRACKEDIT_TRACK_DELETE_COMMAND),
+        makeSeparator(),
+        makeMenu(muse::TranslatableString("trackcontextmenu", "Move track"), makeTrackMoveItems()),
+        makeMenu(muse::TranslatableString("trackcontextmenu", "Track color"), makeTrackColorItems(), TRACK_COLOR_MENU_ID),
+        makeMenu(muse::TranslatableString("trackcontextmenu", "Track height"), makeTrackHeightItems()),
+        makeSeparator(),
+        makeMenuItem(make_query(project::PROJECT_EXPORT_MIDI_COMMAND, {
+            { project::PROJECT_TRACK_ID_PARAM, Val(static_cast<int64_t>(m_trackId)) }
+        }))
+    };
+}
+
 void TrackContextMenuModel::load()
 {
     AbstractMenuModel::load();
@@ -169,6 +190,9 @@ void TrackContextMenuModel::load()
         break;
     case trackedit::TrackType::Label:
         setItems(makeLabelTrackItems());
+        break;
+    case trackedit::TrackType::Midi:
+        setItems(makeMidiTrackItems());
         break;
     default:
         return;

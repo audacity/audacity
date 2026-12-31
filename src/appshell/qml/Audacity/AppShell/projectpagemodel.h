@@ -46,6 +46,7 @@ public:
     Q_INVOKABLE QString historyPanelName() const;
     Q_INVOKABLE QString playbackMeterPanelName() const;
     Q_INVOKABLE QString macroManagerPanelName() const;
+    Q_INVOKABLE QString pianoRollPanelName() const;
 
     Q_INVOKABLE QString statusBarName() const;
 

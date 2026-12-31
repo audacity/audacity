@@ -200,7 +200,7 @@ Item {
 
                     width: view.width
 
-                    sourceComponent: (itemData && itemData.trackType === TrackType.LABEL) ? labelItemComp : waveItemComp
+                    sourceComponent: (itemData && itemData.trackType === TrackType.LABEL) ? labelItemComp : (itemData && itemData.trackType === TrackType.MIDI ? midiItemComp : waveItemComp)
 
                     onLoaded: {
                         trackItemLoader.item.init()
@@ -322,6 +322,65 @@ Item {
 
                             onAddLabelToSelectionRequested: {
                                 tracksModel.addLabelToSelection()
+                            }
+
+                            onMouseReleased: function (releasedItem, x, y) {
+                                root.panelActive(item.trackId)
+                            }
+
+                            Component.onCompleted: {
+                                mousePressed.connect(dragHandler.startDrag)
+                                mouseReleased.connect(dragHandler.endDrag)
+                                mouseMoved.connect(dragHandler.onMouseMove)
+                            }
+                        }
+                    }
+
+                    Component {
+                        id: midiItemComp
+
+                        MidiTrackItem {
+                            property int index: trackItemLoader.index
+
+                            item: trackItemLoader.trackItemData
+
+                            isSelected: Boolean(item) ? item.isSelected : false
+                            isFocused: Boolean(item) ? item.isFocused : false
+                            container: view
+
+                            navigation.name: Boolean(item) ? item.title + index : ""
+                            navigation.panel: root.navigationPanels && root.navigationPanels[index] ? root.navigationPanels[index] : null
+                            navigation.order: 0
+                            headerNavigationPanel: root.headerNavigationPanels && root.headerNavigationPanels[index] ? root.headerNavigationPanels[index] : null
+                            navigation.accessible.name: Boolean(item) ? (isSelected ? qsTrc("projectscene", "Track %1: %2, MIDI track, selected").arg(index + 1).arg(item.title) : qsTrc("projectscene", "Track %1: %2, MIDI track").arg(index + 1).arg(item.title)) : ""
+                            navigation.accessible.description: qsTrc("projectscene", "Press Enter to select or deselect")
+                            navigation.accessible.role: MUAccessible.Group
+                            navigation.onActiveChanged: {
+                                if (navigation.active) {
+                                    prv.currentItemNavigationName = navigation.name
+
+                                    view.ensureVerticallyVisible(this)
+                                }
+                            }
+
+                            onInteractionStarted: {
+                                tracksViewState.requestVerticalScrollLock()
+                            }
+
+                            onInteractionEnded: {
+                                tracksViewState.requestVerticalScrollUnlock()
+                            }
+
+                            onSelectionRequested: function (exclusive) {
+                                tracksModel.selectRow(index, exclusive)
+                            }
+
+                            onDataSelectionRequested: {
+                                tracksModel.selectAudioData(index)
+                            }
+
+                            onRemoveSelectionRequested: {
+                                tracksModel.removeSelection()
                             }
 
                             onMouseReleased: function (releasedItem, x, y) {

@@ -28,6 +28,7 @@ constexpr TrackId INVALID_TRACK = -1;
 using TrackItemId = int64_t;
 using ClipId = TrackItemId;
 using LabelId = TrackItemId;
+using NoteId = TrackItemId;
 constexpr TrackItemId INVALID_TRACK_ITEM = -1;
 
 constexpr int64_t NO_GROUP_ID = -1;
@@ -57,6 +58,9 @@ using ClipKeyList = TrackItemKeyList;
 
 using LabelKey = TrackItemKey;
 using LabelKeyList = TrackItemKeyList;
+
+using NoteKey = TrackItemKey;
+using NoteKeyList = TrackItemKeyList;
 
 //! NOTE: what the keyboard focus of the track view is on: a track itself, an item (clip/label)
 //! of a track or the vertical ruler of a track

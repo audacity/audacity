@@ -6,6 +6,7 @@
 #include "../internal/trackeditoperationcontroller.h"
 #include "../internal/au3/au3clipsinteraction.h"
 #include "../internal/au3/au3labelsinteraction.h"
+#include "../internal/au3/au3notesinteraction.h"
 #include "../internal/au3/au3tracksinteraction.h"
 #include "../internal/au3/au3trackdata.h"
 #include "../internal/au3/au3projecthistory.h"
@@ -55,6 +56,7 @@ public:
         ioc->registerExport<ISelectionController>("utests", m_selection);
         ioc->registerExport<IClipsInteraction>("utests", m_clips);
         ioc->registerExport<ILabelsInteraction>("utests", m_labels);
+        ioc->registerExport<INotesInteraction>("utests", std::make_shared<Au3NotesInteraction>(ctx));
         ioc->registerExport<ITracksInteraction>("utests", std::make_shared<Au3TracksInteraction>(ctx));
         m_clipboard = std::make_shared<NiceMock<ClipboardMock> >();
         ioc->registerExport<ITrackeditClipboard>("utests", m_clipboard);
