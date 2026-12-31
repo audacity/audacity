@@ -1729,16 +1729,27 @@ void AudioIO::StopTransport()
             // guarded call, relying on the guarantee that the sequence will be
             // left in a flushed state, though the append buffer may be lost.
 
-            GuardedCall([&] {
+            const bool flushed = GuardedCall<bool>([&] {
                 // use No-fail-guarantee that sequence is flushed,
                 // Partial-guarantee that some initial length of the recording
                 // is saved.
                 // See comments in SequenceBufferExchange().
+                // if Flush throws GuarderCall returns false
                 sequence->Flush();
+                return true;
             });
+            // Set the exception once, do not set it twice otherwise it affects next recordings
+            if (!flushed && !HasRecordingException()) {
+                SetRecordingException();
+            }
         }
 
-        if (!mLostCaptureIntervals.empty()) {
+        if (HasRecordingException()) {
+            // Repair stereo channels if writing failed only for one of them
+            for (auto& sequence : mCaptureSequences) {
+                sequence->RepairChannels();
+            }
+        } else if (!mLostCaptureIntervals.empty()) {
             // This scope may combine many insertions of silence
             // into one transaction, lessening the number of checkpoints
             std::optional<TransactionScope> pScope;
@@ -2399,7 +2410,7 @@ void AudioIO::DrainRecordBuffers()
         ConfigureCaptureRouting(mNumCaptureChannels);
     }
 
-    auto delayedHandler = [this] ( AudacityException* pException ) {
+    auto delayedHandler = [this, token = mStreamToken.load()] ( AudacityException* pException ) {
         // In the main thread, stop recording
         // This is one place where the application handles disk
         // exhaustion exceptions from RecordableSequence operations, without
@@ -2414,13 +2425,12 @@ void AudioIO::DrainRecordBuffers()
         // but StopStream() contains that exception, and the logic in
         // AudacityException::DelayedHandlerAction prevents redundant message
         // boxes.
-        StopTransport();
-        WaitWhileBusy();
+        if (mStreamToken == token) {
+            StopTransport();
+            WaitWhileBusy();
+        }
 
         DefaultDelayedHandlerAction(pException);
-        for (auto& pSequence: mCaptureSequences) {
-            pSequence->RepairChannels();
-        }
     };
 
     GuardedCall([&] {
