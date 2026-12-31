@@ -26,6 +26,7 @@ inline const muse::ui::ToolConfig& defaultPlaybackToolBarConfig()
             { PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND, true },
             { PROJECTSCENE_TOGGLE_SPLIT_TOOL_COMMAND, true },
             { trackedit::TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, true },
+            { playback::PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND, true },
             { PROJECTSCENE_ZOOM_IN_COMMAND, true },
             { PROJECTSCENE_ZOOM_OUT_COMMAND, true },
             { PROJECTSCENE_ZOOM_TO_SELECTION_COMMAND, true },

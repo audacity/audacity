@@ -25,6 +25,7 @@ static const muse::Settings::Key DITHERING("au3wrap", "Quality/DitherAlgorithmCh
 static const muse::Settings::Key SEEK_SHORT_PERIOD(moduleName, "playback/seekShortPeriod");
 static const muse::Settings::Key SEEK_LONG_PERIOD(moduleName, "playback/seekLongPeriod");
 static const muse::Settings::Key SELECTION_FOLLOWS_LOOP_REGION(moduleName, "playback/selectionFollowsLoopRegion");
+static const muse::Settings::Key SELECTION_PLAYHEAD_LOCK(moduleName, "playback/selectionPlayheadLock");
 static const muse::Settings::Key PLAYBACK_SPEED(moduleName, "playback/speed");
 static const muse::Settings::Key LAST_ALTERED_PLAYBACK_SPEED(moduleName, "playback/lastAlteredSpeed");
 static const muse::Settings::Key PRESERVE_PITCH_AT_SPEED(moduleName, "playback/preservePitchAtSpeed");
@@ -175,6 +176,11 @@ void PlaybackConfiguration::init()
         m_selectionFollowsLoopRegionChanged.notify();
     });
 
+    muse::settings()->setDefaultValue(SELECTION_PLAYHEAD_LOCK, muse::Val(false));
+    muse::settings()->valueChanged(SELECTION_PLAYHEAD_LOCK).onReceive(nullptr, [this](const muse::Val&) {
+        m_selectionPlayheadLockChanged.notify();
+    });
+
     muse::settings()->setDefaultValue(PLAYBACK_SPEED, muse::Val(NORMAL_PLAYBACK_SPEED));
     muse::settings()->valueChanged(PLAYBACK_SPEED).onReceive(nullptr, [this](const muse::Val&) {
         m_playbackSpeedChanged.notify();
@@ -287,6 +293,21 @@ void PlaybackConfiguration::setSelectionFollowsLoopRegion(bool follows)
 async::Notification PlaybackConfiguration::selectionFollowsLoopRegionChanged() const
 {
     return m_selectionFollowsLoopRegionChanged;
+}
+
+bool PlaybackConfiguration::selectionPlayheadLock() const
+{
+    return muse::settings()->value(SELECTION_PLAYHEAD_LOCK).toBool();
+}
+
+void PlaybackConfiguration::setSelectionPlayheadLock(bool locked)
+{
+    muse::settings()->setSharedValue(SELECTION_PLAYHEAD_LOCK, muse::Val(locked));
+}
+
+async::Notification PlaybackConfiguration::selectionPlayheadLockChanged() const
+{
+    return m_selectionPlayheadLockChanged;
 }
 
 double PlaybackConfiguration::playbackSpeed() const

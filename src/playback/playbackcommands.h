@@ -47,6 +47,8 @@ inline static const muse::rcommand::Command PLAYBACK_SET_SELECTION_TO_LOOP_COMMA
 inline static const muse::rcommand::Command PLAYBACK_SET_LOOP_REGION_IN_OUT_COMMAND("command://playback/set-loop-region-in-out");
 inline static const muse::rcommand::Command PLAYBACK_TOGGLE_SELECTION_FOLLOWS_LOOP_REGION_COMMAND(
     "command://playback/toggle-selection-follows-loop-region");
+inline static const muse::rcommand::Command PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND(
+    "command://playback/toggle-selection-playhead-lock");
 
 inline static const muse::rcommand::Command PLAYBACK_TOGGLE_MUTE_FOCUSED_TRACK_COMMAND("command://playback/toggle-mute-focused-track");
 inline static const muse::rcommand::Command PLAYBACK_TOGGLE_SOLO_FOCUSED_TRACK_COMMAND("command://playback/toggle-solo-focused-track");

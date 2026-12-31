@@ -61,6 +61,13 @@ public:
     virtual void setSelectionFollowsLoopRegion(bool follows) = 0;
     virtual muse::async::Notification selectionFollowsLoopRegionChanged() const = 0;
 
+    //! When on, and there is no time selection, the playback seek line follows the playhead
+    //! during playback, so stopping leaves it where playback stopped and the next play resumes
+    //! from there instead of from where the previous playback started
+    virtual bool selectionPlayheadLock() const = 0;
+    virtual void setSelectionPlayheadLock(bool locked) = 0;
+    virtual muse::async::Notification selectionPlayheadLockChanged() const = 0;
+
     virtual double playbackSpeed() const = 0;
     virtual void setPlaybackSpeed(double speed) = 0;
     virtual muse::async::Notification playbackSpeedChanged() const = 0;

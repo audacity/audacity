@@ -54,6 +54,10 @@ public:
     MOCK_METHOD(void, setSelectionFollowsLoopRegion, (bool follows), (override));
     MOCK_METHOD(muse::async::Notification, selectionFollowsLoopRegionChanged, (), (const, override));
 
+    MOCK_METHOD(bool, selectionPlayheadLock, (), (const, override));
+    MOCK_METHOD(void, setSelectionPlayheadLock, (bool locked), (override));
+    MOCK_METHOD(muse::async::Notification, selectionPlayheadLockChanged, (), (const, override));
+
     MOCK_METHOD(double, playbackSpeed, (), (const, override));
     MOCK_METHOD(void, setPlaybackSpeed, (double speed), (override));
     MOCK_METHOD(muse::async::Notification, playbackSpeedChanged, (), (const, override));

@@ -276,6 +276,17 @@ const std::vector<CommandInfo> s_commandInfos = {
         Availability::UI
     },
     CommandInfo{
+        PLAYBACK_TOGGLE_SELECTION_PLAYHEAD_LOCK_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Toggle selection playhead lock"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description",
+                           "When on, the cursor follows the playhead, so playback resumes from where it last stopped"),
+        InputSchema(),
+        Decoration(IconCode::Code::PLAYHEAD, rcommand::Checkable::Yes),
+        Availability::All
+    },
+    CommandInfo{
         PLAYBACK_TOGGLE_MUTE_FOCUSED_TRACK_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Mute/unmute focused track"),
