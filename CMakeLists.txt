@@ -213,6 +213,14 @@ add_subdirectory(${MUSE_FRAMEWORK_SRC_PATH})
 add_subdirectory(src)
 add_subdirectory(share)
 
+# What the app's install step copies, besides the app itself, if enabled. Used by .vscode/tasks.json
+add_custom_target(install_prerequisites)
+foreach(prerequisite museupdater audacity_lrelease)
+    if (TARGET ${prerequisite})
+        add_dependencies(install_prerequisites ${prerequisite})
+    endif()
+endforeach()
+
 if (MSVC)
     # Now that the `audacity` target is defined, we can set it as the startup project in Visual Studio.
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT audacity)

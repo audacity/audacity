@@ -2,13 +2,37 @@
     "version": "2.0.0",
     "tasks": [
         {
+            // Builds the selected launch target (app or unit test), plus what the app's install step
+            // copies: the updater and the translations. Unlike the install target, it does not build all
+            "label": "CMake: build launch target",
+            "type": "cmake",
+            "command": "build",
+            "targets": ["${command:cmake.getLaunchTargetFilename}", "install_prerequisites"],
+            "problemMatcher": []
+        },
+        {
+            // Installs, without building anything, if the launch target is the app. If an install step fails
+            // on a missing file, add the target that produces it to install_prerequisites in CMakeLists.txt
+            "label": "CMake: prepare launch target",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-DTARGET=${command:cmake.getLaunchTargetFilename}",
+                "-DBUILD_DIR=${command:cmake.buildDirectory}",
+                "-P",
+                "${workspaceFolder}/.vscode/install_if_app.cmake"
+            ],
+            "dependsOn": ["CMake: build launch target"],
+            "problemMatcher": []
+        },
+        {
             // Fresh profile for headless testflow runs, like CI's per-test sandbox.
             // Also guards against a crashed run leaving session-restore state behind,
             // which would flip the next startup into Recovery mode.
             "label": "testflow: reset headless profile",
             "type": "shell",
             "command": "rm -rf '${config:au4.testflowProfileDir}' && mkdir -p '${config:au4.testflowProfileDir}'/{config,data,cache,state}",
-            "dependsOn": ["CMake: install"],
+            "dependsOn": ["CMake: prepare launch target"],
             "problemMatcher": []
         },
         {

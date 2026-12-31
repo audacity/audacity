@@ -68,7 +68,7 @@ Double-click the `generate_sln.bat` script in the root of the repository. This w
 
 TODO: generalize to other OSes
 
-Note: the default generator is Ninja. Have it installed, or change the "cmake.generator" value in `.vscode/settings.json` to something else (eg `Visual Studio 16 2019`).
+Note: the default generator is Ninja. Have it installed, or change the "cmake.generator" value in `.vscode/settings.json` to something else (eg `Visual Studio 16 2019`). The launch configurations in `.vscode/launch.json` require Ninja, though: their build task passes the executable's file name as the build target, which the Visual Studio generators don't support.
 
 #### Open the workspace
 One way of doing this is by executing Ctrl+Shift+P and choosing "Open Workspace from File". Navigate to the root of the repository and select the `.vscode/audacity.code-workspace` file. Otherwise, you can open the folder, then the workspace file, and click the "Open Workspace" button.
