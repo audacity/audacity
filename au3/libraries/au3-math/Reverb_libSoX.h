@@ -475,6 +475,9 @@ static void reverb_process(reverb_t* p, size_t length)
 
     if (!p->initializedWithZeroDepth) {
         filter_array_process(p->chan + 1, length, (float*)fifo_read_ptr(&p->input_fifo), p->out[1], &p->feedback, &p->hf_damping, &p->gain);
+    } else {
+        // Stereo callers consume both wet buffers even when the reverb has no stereo spread.
+        memcpy(p->out[1], p->out[0], length * sizeof(*p->out[0]));
     }
 
     fifo_read(&p->input_fifo, length, NULL);

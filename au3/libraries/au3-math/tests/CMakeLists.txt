@@ -7,6 +7,8 @@ add_unit_test(
       au3-math
    SOURCES
       MathTests.cpp
+      ReverbTests.cpp
    LIBRARIES
       au3-math
+      wxBase
 )
