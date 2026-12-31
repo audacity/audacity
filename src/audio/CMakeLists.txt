@@ -15,11 +15,13 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/iaudioengine.h
     ${CMAKE_CURRENT_LIST_DIR}/iaudiometer.h
     ${CMAKE_CURRENT_LIST_DIR}/iaudiometers.h
+    ${CMAKE_CURRENT_LIST_DIR}/audiometerfeed.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/audioengineswitcher.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/audioengineswitcher.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/audiometer.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/audiometer.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/audiometerfeed.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/audiometers.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/auqttimer.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/auqttimer.h

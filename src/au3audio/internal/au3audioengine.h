@@ -6,6 +6,7 @@
 #include "framework/global/modularity/ioc.h"
 
 #include "audio/iaudioengine.h"
+#include "au3audiometersender.h"
 #include "heardframes.h"
 #include "record/irecordconfiguration.h"
 
@@ -18,8 +19,6 @@
 struct AudioIOStartTransportOptions;
 
 namespace au::au3audio {
-class Au3AudioMeterSender;
-
 class Au3AudioEngine final : public au::audio::IAudioEngine
 {
 public:
@@ -102,7 +101,7 @@ private:
     HeardFrames m_heardFrames;
     bool m_transportUsesDefaultPolicy = false;
     //! AudioIO only holds on to the meters it feeds weakly
-    std::shared_ptr<Au3AudioMeterSender> m_playbackMeterSender;
-    std::shared_ptr<Au3AudioMeterSender> m_captureMeterSender;
+    const std::shared_ptr<Au3AudioMeterSender> m_playbackMeterSender = std::make_shared<Au3AudioMeterSender>();
+    const std::shared_ptr<Au3AudioMeterSender> m_captureMeterSender = std::make_shared<Au3AudioMeterSender>();
 };
 }

@@ -204,24 +204,15 @@ std::optional<au::audio::AudioStreamDescriptor> Au3AudioEngine::currentStream() 
     };
 }
 
-namespace {
-std::shared_ptr<IMeterSender> meterSender(std::shared_ptr<Au3AudioMeterSender>& sender, const au::audio::IAudioMeterPtr& meter)
-{
-    if (!meter) {
-        return nullptr;
-    }
-    // The same, which a running monitoring may still feed
-    if (!sender || sender->audioMeter() != meter) {
-        sender = std::make_shared<Au3AudioMeterSender>(meter);
-    }
-    return sender;
-}
-}
-
 int Au3AudioEngine::startTransport(const TransportSequences& sequences, const double startTime, const double endTime,
                                    const double mixerEndTime,
                                    AudacityProject& project, const StartTransportOptions& options)
 {
+    auto& audioIO = *AudioIO::Get();
+    if (audioIO.IsBusy()) {
+        return 0;
+    }
+
     AudioIOStartTransportOptions au3Options = ProjectAudioIO::GetDefaultOptions(project, options.isDefaultPolicy);
     au3Options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
     au3Options.soundActivatedRecording = options.soundActivatedRecording;
@@ -234,12 +225,13 @@ int Au3AudioEngine::startTransport(const TransportSequences& sequences, const do
     if (options.streamStartTime.has_value()) {
         au3Options.pStartTime = *options.streamStartTime;
     }
-    au3Options.playbackMeter = meterSender(m_playbackMeterSender, options.playbackMeter);
-    au3Options.captureMeter = meterSender(m_captureMeterSender, options.captureMeter);
+    m_playbackMeterSender->setTarget(options.playbackMeter);
+    m_captureMeterSender->setTarget(options.captureMeter);
+    au3Options.playbackMeter = m_playbackMeterSender;
+    au3Options.captureMeter = m_captureMeterSender;
 
     setUpVarispeedDevice(au3Options, sequences.captureSequences.empty() /*streamOnlyPlays=*/);
 
-    auto& audioIO = *AudioIO::Get();
     const int token = audioIO.StartTransport(sequences, startTime, endTime, mixerEndTime, au3Options);
     if (token > 0) {
         m_transportUsesDefaultPolicy = options.isDefaultPolicy;
@@ -288,8 +280,14 @@ void Au3AudioEngine::seek(double time)
 
 void Au3AudioEngine::startMonitoring(AudacityProject& project, const audio::IAudioMeterPtr& captureMeter)
 {
+    // A running transport keeps its meters
+    if (AudioIO::Get()->IsBusy()) {
+        return;
+    }
+
     AudioIOStartTransportOptions options = ProjectAudioIO::GetDefaultOptions(project);
-    options.captureMeter = meterSender(m_captureMeterSender, captureMeter);
+    m_captureMeterSender->setTarget(captureMeter);
+    options.captureMeter = m_captureMeterSender;
     options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
     setUpVarispeedDevice(options, false /*streamOnlyPlays=*/);
     AudioIO::Get()->StartMonitoring(options);
