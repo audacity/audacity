@@ -118,6 +118,11 @@ muse::io::path_t ProjectConfiguration::defaultSavingFilePath(IAudacityProjectPtr
     muse::io::path_t filename;
     std::string theSuffix = suffix;
 
+    muse::io::path_t lastSavedPath = lastSavedProjectsPath();
+    if (!fileSystem()->exists(lastSavedPath)) {
+        lastSavedPath = muse::io::path_t();
+    }
+
     const muse::io::path_t projectPath = project->path();
     //! TODO AU4
     // bool isLocalProject = !project->isCloudProject();
@@ -126,11 +131,7 @@ muse::io::path_t ProjectConfiguration::defaultSavingFilePath(IAudacityProjectPtr
     // NOLINTNEXTLINE
     if (isLocalProject) {
         if (project->isNewlyCreated()) {
-            if (!lastSavedProjectsPath().empty()) {
-                folderPath = lastSavedProjectsPath();
-            } else {
-                folderPath = userProjectsPath();
-            }
+            folderPath = lastSavedPath;
         } else {
             folderPath = muse::io::dirpath(projectPath);
             filename = muse::io::filename(projectPath, false);
@@ -146,7 +147,7 @@ muse::io::path_t ProjectConfiguration::defaultSavingFilePath(IAudacityProjectPtr
     }
 
     if (folderPath.empty()) {
-        folderPath = lastSavedProjectsPath();
+        folderPath = lastSavedPath;
     }
 
     if (folderPath.empty()) {

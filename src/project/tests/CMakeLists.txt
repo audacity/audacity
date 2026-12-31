@@ -25,6 +25,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/playbackfades_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/waveformfades_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/projectactionscontroller_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/projectconfiguration_tests.cpp
 )
 
 set(MODULE_TEST_LINK
