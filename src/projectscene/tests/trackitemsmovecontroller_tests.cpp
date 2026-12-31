@@ -27,6 +27,8 @@ using namespace ::testing;
 
 namespace au::projectscene {
 namespace {
+constexpr double MIN_SCROLLABLE_DURATION = 30.0;
+
 class DragViewState : public ProjectViewState
 {
 public:
@@ -335,14 +337,14 @@ TEST_F(TrackItemsMoveControllerTests, PreviewExtendsScrollableTimelineUntilDragE
 {
     selectClip();
     m_controller->start(TrackItemKey(m_clip.key));
-    EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context.get()), 0.0);
+    EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context.get()), MIN_SCROLLABLE_DURATION);
 
     movePointer(100.0, 50.0);
     m_controller->update();
     EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context.get()), m_clip.endTime + m_controller->timeOffset());
 
     m_controller->cancel();
-    EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context.get()), 0.0);
+    EXPECT_DOUBLE_EQ(SnapTestAccess::maxFrameEndTime(m_context.get()), MIN_SCROLLABLE_DURATION);
 }
 
 TEST_F(TrackItemsMoveControllerTests, MixedSelectionClampsTogetherAtZeroAndTopAudioTrack)

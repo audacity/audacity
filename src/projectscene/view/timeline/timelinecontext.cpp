@@ -15,6 +15,7 @@
 
 static constexpr double ZOOM_MIN = 0.001;
 static constexpr double ZOOM_MAX = 6000000.0;
+static constexpr double MIN_SCROLLABLE_DURATION = 30.0;
 
 // on wheel event factor
 static constexpr int PIXELSSTEPSFACTOR = 5;
@@ -186,8 +187,6 @@ void TimelineContext::initToViewState(double frameWidth)
     m_frameStartTime = zoomState.frameStart;
     emit frameStartTimeChanged();
     m_frameEndTime = positionToTime(frameWidth);
-
-    m_lastZoomEndTime = m_frameEndTime;
 
     saveViewState();
 
@@ -489,31 +488,11 @@ void TimelineContext::shiftFrameTime(double shift)
 
     stopAnimation();
 
-    double timeShift = shift;
-    double endTimeShift = shift;
-
-    double minStartTime = 0.0;
-    double maxEndTime = maxFrameEndTime();
-
-    // do not shift to negative time values
-    if (m_frameStartTime + timeShift < minStartTime) {
-        if (muse::is_equal(m_frameStartTime, minStartTime)) {
-            return;
-        }
-        //! NOTE If we haven't reached the limit yet, then it shifts as much as possible
-        else {
-            timeShift = minStartTime - m_frameStartTime;
-        }
-    }
-
-    if (m_frameEndTime + endTimeShift > maxEndTime) {
-        if (muse::is_equal(m_frameEndTime, maxEndTime)) {
-            return;
-        }
-        //! NOTE If we haven't reached the limit yet, then it shifts as much as possible
-        else {
-            timeShift = std::min(timeShift, maxEndTime - m_frameEndTime);
-        }
+    const double minShift = -m_frameStartTime;
+    const double maxShift = std::max(maxFrameEndTime() - m_frameEndTime, 0.0);
+    const double timeShift = std::max(std::min(shift, maxShift), minShift);
+    if (muse::is_zero(timeShift)) {
+        return;
     }
 
     setFrameStartTime(m_frameStartTime + timeShift);
@@ -524,10 +503,27 @@ void TimelineContext::shiftFrameTime(double shift)
 
 double TimelineContext::maxFrameEndTime() const
 {
+    return std::max(m_frameEndTime, scrollableEndTime(m_frameEndTime - m_frameStartTime));
+}
+
+double TimelineContext::scrollableEndTime(double frameDuration) const
+{
     const auto vs = viewState();
     const double previewEndTime = vs ? vs->movePreviewEndTime() : 0.0;
-    const double totalTime = std::max(trackEditProject()->totalTime().to_double(), previewEndTime);
-    return std::max(m_lastZoomEndTime, totalTime + (m_frameEndTime - m_frameStartTime) * 3 / 4);
+    const auto project = trackEditProject();
+    const double projectEndTime = project ? project->totalTime().to_double() : 0.0;
+    const double totalTime = std::max(projectEndTime, previewEndTime);
+
+    return std::max(MIN_SCROLLABLE_DURATION, totalTime + frameDuration * 3 / 4);
+}
+
+double TimelineContext::zoomFocusEndTime() const
+{
+    const auto playback = playbackState();
+    const double playbackPosition = playback ? playback->playbackPosition().to_double() : 0.0;
+    const double selectionEndTime = m_selectionActive ? m_selectionEndTime.to_double() : 0.0;
+
+    return std::max(playbackPosition, selectionEndTime);
 }
 
 au::trackedit::ITrackeditProjectPtr TimelineContext::trackEditProject() const
@@ -984,12 +980,12 @@ void TimelineContext::setZoom(double zoom, double mouseX)
     m_zoom = newZoom;
     emit zoomChanged();
 
-    double newStartTime = std::max(mouseTime - (mouseX / m_frameWidth) * newTimeRange, 0.0);
+    const double maxEndTime = std::max(scrollableEndTime(newTimeRange), zoomFocusEndTime());
+    const double maxStartTime = std::max(maxEndTime - newTimeRange, 0.0);
+    const double newStartTime = std::clamp(mouseTime - (mouseX / m_frameWidth) * newTimeRange, 0.0, maxStartTime);
     setFrameStartTime(newStartTime);
 
-    double newEndTime = newStartTime + newTimeRange;
-    m_lastZoomEndTime = newEndTime;
-    setFrameEndTime(newEndTime);
+    setFrameEndTime(newStartTime + newTimeRange);
 
     emit verticalScrollChanged();
     emit frameTimeChanged();

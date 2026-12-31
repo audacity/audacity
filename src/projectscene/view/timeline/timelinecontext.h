@@ -246,6 +246,8 @@ private:
     void autoScrollView(double scrollStep);
     void animateToFrameTime(double targetStartTime);
     double maxFrameEndTime() const;
+    double scrollableEndTime(double frameDuration) const;
+    double zoomFocusEndTime() const;
 
     void setSelectionStartTime(double time);
     void setSelectionEndTime(double time);
@@ -274,8 +276,6 @@ private:
 
     double m_frameStartTime = 0.0;
     double m_frameEndTime = 0.0;
-
-    double m_lastZoomEndTime = 0.0;
 
     double m_zoom = 1.0; // see initToViewState
     double m_devicePixelRatio = 1.0;
