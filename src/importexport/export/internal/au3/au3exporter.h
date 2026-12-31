@@ -12,7 +12,7 @@
 #include "au3wrap/au3types.h"
 
 #include "../../iexporter.h"
-#include "internal/exportconfiguration.h"
+#include "../exportconfiguration.h"
 #include "trackedit/iselectioncontroller.h"
 #include "playback/iplaybackcontroller.h"
 
