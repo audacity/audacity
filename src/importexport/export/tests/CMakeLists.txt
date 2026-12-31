@@ -14,14 +14,17 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/exportutils_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/ffmpegmetadata_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/metadataroundtrip_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/noreencode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../../../au3wrap/tests/tracktemplatefactory.cpp
     )
 
 set(MODULE_TEST_LINK
     exporter
     au3wrap
+    au3-ffmpeg-support
     au3-import-export
     au3-import-export-modules
+    au3-label-track
     au3-mod-ffmpeg
     au3-tags
     au3-wave-track

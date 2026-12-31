@@ -24,6 +24,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3exportparameters.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3ffmpegoptionsaccessor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3ffmpegoptionsaccessor.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3noreencodeexporter.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/au3/au3noreencodeexporter.h
 
     ${CMAKE_CURRENT_LIST_DIR}/internal/exportconfiguration.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/exportconfiguration.h
@@ -35,6 +37,8 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/exportcommandsregister.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/exportstephandlers.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/exportstephandlers.h
+    ${CMAKE_CURRENT_LIST_DIR}/internal/noreencodeplan.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/internal/noreencodeplan.h
 
     ${CMAKE_CURRENT_LIST_DIR}/view/exportpreferencesmodel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/exportpreferencesmodel.h
@@ -56,6 +60,7 @@ set(MODULE_SRC
     #types
     ${CMAKE_CURRENT_LIST_DIR}/types/exportformatsettings.h
     ${CMAKE_CURRENT_LIST_DIR}/types/exporttypes.h
+    ${CMAKE_CURRENT_LIST_DIR}/types/noreencodetypes.h
 
 )
 
@@ -67,9 +72,12 @@ set(MODULE_LINK
         au3-ffmpeg-support
         au3-import-export
         au3-import-export-modules
+        au3-label-track
         au3-mod-ffmpeg
         au3-mixer
+        au3-project-history
         au3-project-rate
+        au3-realtime-effects
         au3-strings
         au3-tags
         au3-track

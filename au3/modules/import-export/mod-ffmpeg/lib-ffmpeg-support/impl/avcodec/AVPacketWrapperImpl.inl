@@ -48,12 +48,24 @@ public:
       return {};
    }
 
+   void SetPresentationTimestamp(int64_t pts) noexcept override
+   {
+      if (mAVPacket != nullptr)
+         mAVPacket->pts = pts;
+   }
+
    int64_t GetDecompressionTimestamp() const noexcept override
    {
       if (mAVPacket != nullptr)
          return mAVPacket->dts;
 
       return {};
+   }
+
+   void SetDecompressionTimestamp(int64_t dts) noexcept override
+   {
+      if (mAVPacket != nullptr)
+         mAVPacket->dts = dts;
    }
 
    uint8_t* GetData() const noexcept override
@@ -70,6 +82,19 @@ public:
          return mAVPacket->size;
 
       return {};
+   }
+
+   bool AllocateData(const uint8_t* data, int size) noexcept override
+   {
+      if (mAVPacket == nullptr || data == nullptr || size <= 0 || mFFmpeg.av_new_packet == nullptr)
+         return false;
+
+      mFFmpeg.av_packet_unref(mAVPacket);
+      if (mFFmpeg.av_new_packet(mAVPacket, size) < 0)
+         return false;
+
+      std::memcpy(mAVPacket->data, data, static_cast<size_t>(size));
+      return true;
    }
 
    bool OffsetPacket(size_t offset) noexcept override
@@ -133,6 +158,12 @@ public:
       return {};
    }
 
+   void SetFlags(int flags) noexcept override
+   {
+      if (mAVPacket != nullptr)
+         mAVPacket->flags = flags;
+   }
+
    int GetDuration() const noexcept override
    {
       if (mAVPacket != nullptr)
@@ -141,12 +172,24 @@ public:
       return {};
    }
 
+   void SetDuration(int64_t duration) noexcept override
+   {
+      if (mAVPacket != nullptr)
+         mAVPacket->duration = static_cast<decltype(mAVPacket->duration)>(duration);
+   }
+
    int64_t GetPos() const noexcept override
    {
       if (mAVPacket != nullptr)
          return mAVPacket->pos;
 
       return {};
+   }
+
+   void SetPos(int64_t pos) noexcept override
+   {
+      if (mAVPacket != nullptr)
+         mAVPacket->pos = pos;
    }
 
    int64_t GetConvergenceDuration() const noexcept override

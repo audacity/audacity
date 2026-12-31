@@ -42,6 +42,7 @@ public:
     virtual muse::async::Notification displayNameChanged() const { return muse::async::Notification(); }
     virtual muse::io::path_t path() const = 0;
     virtual muse::async::Notification pathChanged() const = 0;
+    virtual muse::io::path_t importedFilePath() const { return {}; }
     virtual muse::ValNt<bool> needSave() const = 0;
     virtual muse::Ret canSave() const = 0;
     virtual bool needAutoSave() const = 0;
