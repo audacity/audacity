@@ -133,6 +133,7 @@ StyledDialogView {
             visible: root.showElapsedTime
             horizontalAlignment: Text.AlignHCenter
 
+            //: %1 is the time since the operation started, in hours, minutes and seconds (for example, 0:03:15).
             text: qsTrc("appshell", "Elapsed time: %1").arg(root.formatElapsed(root.elapsedSeconds))
         }
 

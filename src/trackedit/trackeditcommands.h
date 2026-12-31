@@ -215,7 +215,7 @@ namespace au::trackedit {
 struct SelectTimeCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-time");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select time"));
+    cprop_decl title = muse::MnemonicString("command", "Select time");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select a time range");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -243,7 +243,7 @@ struct SelectTimeCommand {
 struct SelectTracksCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-tracks");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select tracks"));
+    cprop_decl title = muse::MnemonicString("command", "Select tracks");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select tracks by index");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -273,7 +273,7 @@ struct SelectTracksCommand {
 struct SelectCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select"));
+    cprop_decl title = muse::MnemonicString("command", "Select");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Select a time range and tracks in one step");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;
@@ -318,7 +318,7 @@ struct SelectCommand {
 struct SelectNextClipCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-next-clip");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next clip"));
+    cprop_decl title = muse::MnemonicString("command", "Select next clip");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select next clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -327,7 +327,7 @@ struct SelectNextClipCommand {
 struct SelectPreviousClipCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-previous-clip");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous clip"));
+    cprop_decl title = muse::MnemonicString("command", "Select previous clip");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select previous clip");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -336,7 +336,7 @@ struct SelectPreviousClipCommand {
 struct SelectNextLabelCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-next-label");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select next label"));
+    cprop_decl title = muse::MnemonicString("command", "Select next label");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select next label");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -345,7 +345,7 @@ struct SelectNextLabelCommand {
 struct SelectPreviousLabelCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/select-previous-label");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Select previous label"));
+    cprop_decl title = muse::MnemonicString("command", "Select previous label");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Select previous label");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -354,7 +354,7 @@ struct SelectPreviousLabelCommand {
 struct RenameSelectedTracksCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/rename-selected-tracks");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Rename tracks"));
+    cprop_decl title = muse::MnemonicString("command", "Rename tracks");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Rename selected tracks");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -372,7 +372,7 @@ struct RenameSelectedTracksCommand {
 struct RenameSelectedLabelsCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/rename-selected-labels");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Rename labels"));
+    cprop_decl title = muse::MnemonicString("command", "Rename labels");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Rename selected labels");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -390,7 +390,7 @@ struct RenameSelectedLabelsCommand {
 struct AddLabelWithTextCommand {
     cprop_decl id = muse::rcommand::Command("command://trackedit/label-add-with-text");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Add label with text"));
+    cprop_decl title = muse::MnemonicString("command", "Add label with text");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Add label with text");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;

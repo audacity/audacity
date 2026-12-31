@@ -157,7 +157,7 @@ Item {
 
                 value: root.value
                 mode: TimecodeModeSelector.TimePoint
-                currentFormatStr: qsTrc("uicomponents", "hh:mm:ss + milliseconds")
+                currentFormatStr: "hh:mm:ss + milliseconds"
                 sampleRate: prv.timecodeSampleRate
                 showMenu: false
 

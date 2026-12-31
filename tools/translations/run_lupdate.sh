@@ -51,7 +51,7 @@ SRC_DIRS=(
     muse/framework/learn
     muse/framework/multiwindows
     muse/framework/network
-    muse/framework/shortcuts_v2
+    muse/framework/shortcuts
     muse/framework/testflow
     muse/framework/toast
     muse/framework/ui
@@ -67,6 +67,7 @@ DEFAULT_LUPDATE_ARGS=(
     -tr-function-alias translate+=mtrc
     -tr-function-alias translate+=qtrc
     -tr-function-alias translate+=TranslatableString
+    -tr-function-alias translate+=MnemonicString
     -tr-function-alias qsTranslate+=qsTrc
     -tr-function-alias QT_TRANSLATE_NOOP+=QT_TRANSLATE_NOOP_U16
     -extensions cpp,h,mm,ui,qml,js,mjs

@@ -59,7 +59,6 @@ void au::effects::NyquistEffectsRepository::registerSpectralEffects()
                 spectrogram::SpectralEffect spectralEffect;
                 spectralEffect.spectralEffectId = *spectralEffectIdOpt;
                 spectralEffect.effectId = meta.id;
-                spectralEffect.title = meta.title;
                 spectralEffectsRegister()->registerSpectralEffect(spectralEffect);
             }
         }

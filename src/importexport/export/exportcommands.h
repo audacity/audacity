@@ -421,7 +421,7 @@ namespace au::importexport {
 struct ExportWavCommand {
     cprop_decl id = muse::rcommand::Command("command://importexport/export/settings/wav");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Export as WAV with settings"));
+    cprop_decl title = muse::MnemonicString("command", "Export as WAV with settings");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Export the project audio as a WAV file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;
@@ -465,7 +465,7 @@ struct ExportWavCommand {
 struct ExportMp3Command {
     cprop_decl id = muse::rcommand::Command("command://importexport/export/settings/mp3");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Export as MP3 with settings"));
+    cprop_decl title = muse::MnemonicString("command", "Export as MP3 with settings");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Export the project audio as an MP3 file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;
@@ -510,7 +510,7 @@ struct ExportMp3Command {
 struct ExportFlacCommand {
     cprop_decl id = muse::rcommand::Command("command://importexport/export/settings/flac");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Export as FLAC with settings"));
+    cprop_decl title = muse::MnemonicString("command", "Export as FLAC with settings");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Export the project audio as a FLAC file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;
@@ -560,7 +560,7 @@ struct ExportFlacCommand {
 struct ExportOggCommand {
     cprop_decl id = muse::rcommand::Command("command://importexport/export/settings/ogg");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Export as OGG with settings"));
+    cprop_decl title = muse::MnemonicString("command", "Export as OGG with settings");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Export the project audio as an Ogg Vorbis file");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::MCP;

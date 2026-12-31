@@ -35,81 +35,84 @@ using namespace au::project;
 static constexpr int RET_CODE_CHANGE_SAVE_LOCATION_TYPE = 1234;
 
 namespace {
-const char* OPEN_SYNC_ERROR_TITLE = "Cloud sync failed";
-const char* OPEN_SYNC_ERROR_MESSAGE = "Opened from local copy. Your project may not be up to date.";
-const char* OPEN_SYNC_ERROR_NO_LOCAL_FILE_MESSAGE = "No local copy is available. Could not open the project.";
+constexpr const char* OPEN_SYNC_ERROR_TITLE = QT_TRANSLATE_NOOP("project", "Cloud sync failed");
+constexpr const char* OPEN_SYNC_ERROR_MESSAGE = QT_TRANSLATE_NOOP("project", "Opened from local copy. Your project may not be up to date.");
+constexpr const char* OPEN_SYNC_ERROR_NO_LOCAL_FILE_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "No local copy is available. Could not open the project.");
 
-const char* OPEN_DEFAULT_ERROR_TITLE = "Cannot open cloud project";
-const char* OPEN_DEFAULT_ERROR_MESSAGE = "An error occurred while opening the cloud project.";
+constexpr const char* OPEN_DEFAULT_ERROR_TITLE = QT_TRANSLATE_NOOP("project", "Cannot open cloud project");
+constexpr const char* OPEN_DEFAULT_ERROR_MESSAGE = QT_TRANSLATE_NOOP("project", "An error occurred while opening the cloud project.");
 
-const char* OPEN_CONFLICT_TITLE = "Project version conflict";
-const char* OPEN_CONFLICT_MESSAGE
-    = "There is a newer version of this project on audio.com. You can open your local version or discard it and download the latest.";
-const char* OPEN_CONFLICT_LOCAL_BTN = "Open local version";
-const char* OPEN_CONFLICT_REMOTE_BTN = "Discard and open latest";
+constexpr const char* OPEN_CONFLICT_TITLE = QT_TRANSLATE_NOOP("project", "Project version conflict");
+constexpr const char* OPEN_CONFLICT_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "There is a newer version of this project on audio.com. You can open your local version or discard it and download the "
+               "latest.");
+constexpr const char* OPEN_CONFLICT_LOCAL_BTN = QT_TRANSLATE_NOOP("project", "Open local version");
+constexpr const char* OPEN_CONFLICT_REMOTE_BTN = QT_TRANSLATE_NOOP("project", "Discard and open latest");
 
-const char* OPEN_FORBIDDEN_TITLE = "Access denied";
-const char* OPEN_FORBIDDEN_MESSAGE
-    = "You don't have permission to sync this project. It may belong to a different account. Opened from local copy.";
-const char* OPEN_FORBIDDEN_NO_LOCAL_FILE_MESSAGE
-    = "You don't have access to this cloud project. It may belong to a different account.";
+constexpr const char* OPEN_FORBIDDEN_TITLE = QT_TRANSLATE_NOOP("project", "Access denied");
+constexpr const char* OPEN_FORBIDDEN_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "You don’t have permission to sync this project. It may belong to a different account. Opened from local copy.");
+constexpr const char* OPEN_FORBIDDEN_NO_LOCAL_FILE_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "You don’t have access to this cloud project. It may belong to a different account.");
 
-const char* OPEN_NOT_FOUND_ERROR_TITLE = "Cloud project unavailable";
-const char* OPEN_NOT_FOUND_ERROR_MESSAGE
-    = "Your project is no longer linked to its previous cloud save. This may happen if the cloud version was deleted.\n\n"
-      "Save to audio.com to re-upload this project to the cloud.";
-const char* OPEN_NOT_FOUND_ERROR_NO_LOCAL_FILE_MESSAGE
-    =
-        "Your project is no longer linked to its previous cloud save and no local copy is available. This may happen if the cloud version was deleted.";
+constexpr const char* OPEN_NOT_FOUND_ERROR_TITLE = QT_TRANSLATE_NOOP("project", "Cloud project unavailable");
+constexpr const char* OPEN_NOT_FOUND_ERROR_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "Your project is no longer linked to its previous cloud save. This may happen if the cloud version was deleted.\n\nSave "
+               "to audio.com to re-upload this project to the cloud.");
+constexpr const char* OPEN_NOT_FOUND_ERROR_NO_LOCAL_FILE_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "Your project is no longer linked to its previous cloud save and no local copy is available. This may happen if the "
+               "cloud version was deleted.");
 
-const char* SAVE_CONFLICT_TITLE = "Project version conflict";
-const char* SAVE_CONFLICT_MESSAGE
-    =
-        "A newer version of this project exists on audio.com. You can overwrite it with your local version or discard your changes and open the latest version.";
-const char* SAVE_CONFLICT_LOCAL_BTN = "Overwrite cloud version";
-const char* SAVE_CONFLICT_REMOTE_BTN = "Discard and open latest";
+constexpr const char* SAVE_CONFLICT_TITLE = QT_TRANSLATE_NOOP("project", "Project version conflict");
+constexpr const char* SAVE_CONFLICT_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "A newer version of this project exists on audio.com. You can overwrite it with your local version or discard your "
+               "changes and open the latest version.");
+constexpr const char* SAVE_CONFLICT_LOCAL_BTN = QT_TRANSLATE_NOOP("project", "Overwrite cloud version");
+constexpr const char* SAVE_CONFLICT_REMOTE_BTN = QT_TRANSLATE_NOOP("project", "Discard and open latest");
 
-const char* SAVE_FORBIDDEN_TITLE = "Access denied";
-const char* SAVE_FORBIDDEN_MESSAGE
-    = "You don't have permission to save this project to the cloud. It may belong to a different account.";
+constexpr const char* SAVE_FORBIDDEN_TITLE = QT_TRANSLATE_NOOP("project", "Access denied");
+constexpr const char* SAVE_FORBIDDEN_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "You don’t have permission to save this project to the cloud. It may belong to a different account.");
 
-const char* PRJ_STORAGE_LIMIT_TITLE = "Your project storage limit has been reached";
-const char* PRJ_STORAGE_LIMIT_TEXT
-    =
-        "You may need to remove your older projects to make space available. For more options, visit audio.com.\n\nYou can also save this project locally to avoid losing changes.";
+constexpr const char* PRJ_STORAGE_LIMIT_TITLE = QT_TRANSLATE_NOOP("project", "Your project storage limit has been reached");
+constexpr const char* PRJ_STORAGE_LIMIT_TEXT = QT_TRANSLATE_NOOP(
+    "project", "You may need to remove your older projects to make space available. For more options, visit audio.com.\n\nYou can also "
+               "save this project locally to avoid losing changes.");
 
-const char* PRJ_LIMIT_REACHED_TITLE = "Your project limit has been reached";
-const char* PRJ_LIMIT_REACHED_TEXT
-    =
-        "You have used up all of your available projects. Visit the project page on audio.com to make room for new creations.\n\nYou can also save this project on your computer to avoid losing changes.";
+constexpr const char* PRJ_LIMIT_REACHED_TITLE = QT_TRANSLATE_NOOP("project", "Your project limit has been reached");
+constexpr const char* PRJ_LIMIT_REACHED_TEXT = QT_TRANSLATE_NOOP(
+    "project", "You have used up all of your available projects. Visit the project page on audio.com to make room for new "
+               "creations.\n\nYou can also save this project on your computer to avoid losing changes.");
 
-const char* CLOUD_SAVE_UNAVAILABLE_TITLE = "Cloud save unavailable";
-const char* CLOUD_SAVE_UNAVAILABLE_TEXT
-    =
-        "Your project is no longer linked to its previous cloud save. This may happen if the cloud version was deleted.\n\nSave to audio.com to re-upload this project to the cloud.";
+constexpr const char* CLOUD_SAVE_UNAVAILABLE_TITLE = QT_TRANSLATE_NOOP("project", "Cloud save unavailable");
+constexpr const char* CLOUD_SAVE_UNAVAILABLE_TEXT = QT_TRANSLATE_NOOP(
+    "project", "Your project is no longer linked to its previous cloud save. This may happen if the cloud version was deleted.\n\nSave "
+               "to audio.com to re-upload this project to the cloud.");
 
-const char* SAVE_NOT_SAVED_TITLE = "Project not saved";
-const char* SAVE_NOT_SAVED_MESSAGE
-    =
-        "Audacity could not save the project to your computer, so your changes were not sent to audio.com. Check that the disk has free space and that you can write to the project folder, or save the project to a different location.";
+constexpr const char* SAVE_NOT_SAVED_TITLE = QT_TRANSLATE_NOOP("project", "Project not saved");
+constexpr const char* SAVE_NOT_SAVED_MESSAGE = QT_TRANSLATE_NOOP(
+    "project", "Audacity could not save the project to your computer, so your changes were not sent to audio.com. Check that the disk "
+               "has free space and that you can write to the project folder, or save the project to a different location.");
 
-const char* DEFAULT_SYNC_ERROR_TITLE = "We encountered an issue syncing your file";
-const char* DEFAULT_SYNC_ERROR_TEXT
-    =
-        "Don't worry, your changes will be saved to a temporary location and will be synchronized to your cloud copy when your internet connection resumes.";
+constexpr const char* DEFAULT_SYNC_ERROR_TITLE = QT_TRANSLATE_NOOP("project", "We encountered an issue syncing your file");
+constexpr const char* DEFAULT_SYNC_ERROR_TEXT = QT_TRANSLATE_NOOP(
+    "project", "Don’t worry, your changes will be saved to a temporary location and will be synchronized to your cloud copy when your "
+               "internet connection resumes.");
 
-const char* DEFAULT_CLOUD_ERROR_TITLE = "Cloud error";
-const char* DEFAULT_CLOUD_ERROR_TEXT = "An error occurred while syncing with the cloud. Please try again later.";
+constexpr const char* DEFAULT_CLOUD_ERROR_TITLE = QT_TRANSLATE_NOOP("project", "Cloud error");
+constexpr const char* DEFAULT_CLOUD_ERROR_TEXT = QT_TRANSLATE_NOOP(
+    "project", "An error occurred while syncing with the cloud. Please try again later.");
 
-const char* DOWNLOAD_CLOUD_AUDIO_ERROR_TITLE = "Couldn't download audio";
-const char* DOWNLOAD_CLOUD_AUDIO_ERROR_TEXT
-    = "Something went wrong while downloading your audio from audio.com. Please try again, or visit audio.com for help.";
+constexpr const char* DOWNLOAD_CLOUD_AUDIO_ERROR_TITLE = QT_TRANSLATE_NOOP("cloud", "Couldn’t download audio");
+constexpr const char* DOWNLOAD_CLOUD_AUDIO_ERROR_TEXT = QT_TRANSLATE_NOOP(
+    "cloud", "Something went wrong while downloading your audio from audio.com. Please try again, or visit audio.com for help.");
 
-const char* PROJECT_INCOMPLETE_TITLE = "Cloud project incomplete";
-const char* PROJECT_INCOMPLETE_TEXT
-    = "No version of this project has been fully uploaded to audio.com. It cannot be loaded.";
-const char* PROJECT_NOT_FULLY_SYNCED_TEXT
-    = "The latest version of this project was not fully uploaded to audio.com. You can load the last complete version instead.";
+constexpr const char* PROJECT_INCOMPLETE_TITLE = QT_TRANSLATE_NOOP("project", "Cloud project incomplete");
+constexpr const char* PROJECT_INCOMPLETE_TEXT = QT_TRANSLATE_NOOP(
+    "project", "No version of this project has been fully uploaded to audio.com. It cannot be loaded.");
+constexpr const char* PROJECT_NOT_FULLY_SYNCED_TEXT = QT_TRANSLATE_NOOP(
+    "project", "The latest version of this project was not fully uploaded to audio.com. You can load the last complete version instead.");
 }
 
 RetVal<SaveLocation> OpenSaveProjectScenario::askSaveLocation(IAudacityProjectPtr project, SaveMode mode,
@@ -587,7 +590,8 @@ Ret OpenSaveProjectScenario::showCloudOpenError(const Ret& error, const muse::io
                 IInteractive::ButtonData(saveToCloudBtn, trc("cloud", "Save to audio.com"), /*accent=*/ true, false,
                                          IInteractive::ButtonRole::ApplyRole),
             };
-            IInteractive::Result result = interactive()->infoSync(OPEN_NOT_FOUND_ERROR_TITLE, OPEN_NOT_FOUND_ERROR_MESSAGE,
+            IInteractive::Result result = interactive()->infoSync(trc("project", OPEN_NOT_FOUND_ERROR_TITLE),
+                                                                  trc("project", OPEN_NOT_FOUND_ERROR_MESSAGE),
                                                                   buttons, saveToCloudBtn, {},
                                                                   trc("cloud", "Save"));
             if (result.isButton(saveLocallyBtn)) {
@@ -650,7 +654,8 @@ Ret OpenSaveProjectScenario::showCloudOpenError(const Ret& error, const muse::io
                                      IInteractive::ButtonRole::ApplyRole),
         };
         IInteractive::Result result
-            = interactive()->errorSync(PROJECT_INCOMPLETE_TITLE, PROJECT_NOT_FULLY_SYNCED_TEXT, buttons,
+            = interactive()->errorSync(trc("project", PROJECT_INCOMPLETE_TITLE),
+                                       trc("project", PROJECT_NOT_FULLY_SYNCED_TEXT), buttons,
                                        static_cast<int>(IInteractive::Button::Cancel),
                                        { IInteractive::Option::WithIcon },
                                        muse::trc("project", "Project incomplete"));
@@ -669,7 +674,7 @@ Ret OpenSaveProjectScenario::showCloudOpenError(const Ret& error, const muse::io
             interactive()->buttonData(IInteractive::Button::Ok),
         };
         IInteractive::Result result
-            = interactive()->errorSync(PROJECT_INCOMPLETE_TITLE, PROJECT_INCOMPLETE_TEXT, buttons,
+            = interactive()->errorSync(trc("project", PROJECT_INCOMPLETE_TITLE), trc("project", PROJECT_INCOMPLETE_TEXT), buttons,
                                        static_cast<int>(IInteractive::Button::Ok),
                                        { IInteractive::Option::WithIcon },
                                        muse::trc("project", "Project incomplete"));
@@ -704,7 +709,7 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret) const
         };
         const char* title = err == Err::ProjectLimitReached ? PRJ_LIMIT_REACHED_TITLE : PRJ_STORAGE_LIMIT_TITLE;
         const char* text = err == Err::ProjectLimitReached ? PRJ_LIMIT_REACHED_TEXT : PRJ_STORAGE_LIMIT_TEXT;
-        IInteractive::Result result = interactive()->infoSync(title, text, buttons, saveLocallyBtn, {},
+        IInteractive::Result result = interactive()->infoSync(trc("project", title), trc("project", text), buttons, saveLocallyBtn, {},
                                                               trc("cloud", "Save to audio.com"));
         if (result.isButton(IInteractive::Button::Save)) {
             return Ret(IOpenSaveProjectScenario::RET_CODE_SAVE_LOCALLY);
@@ -721,7 +726,8 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret) const
             IInteractive::ButtonData(saveToCloudBtn, trc("cloud", "Save to audio.com"), /*accent=*/ true, false,
                                      IInteractive::ButtonRole::ApplyRole),
         };
-        IInteractive::Result result = interactive()->infoSync(CLOUD_SAVE_UNAVAILABLE_TITLE, CLOUD_SAVE_UNAVAILABLE_TEXT,
+        IInteractive::Result result = interactive()->infoSync(trc("project", CLOUD_SAVE_UNAVAILABLE_TITLE),
+                                                              trc("project", CLOUD_SAVE_UNAVAILABLE_TEXT),
                                                               buttons, saveToCloudBtn, {},
                                                               trc("cloud", "Save"));
         if (result.isButton(saveLocallyBtn)) {
@@ -794,7 +800,8 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret) const
     {
         if (cloudConfiguration()->shouldWarnOnSyncError()) {
             const IInteractive::ButtonData okBtn = interactive()->buttonData(IInteractive::Button::Ok);
-            const auto result = interactive()->infoSync(DEFAULT_SYNC_ERROR_TITLE, DEFAULT_SYNC_ERROR_TEXT, { okBtn },
+            const auto result = interactive()->infoSync(trc("project", DEFAULT_SYNC_ERROR_TITLE),
+                                                        trc("project", DEFAULT_SYNC_ERROR_TEXT), { okBtn },
                                                         static_cast<int>(IInteractive::Button::Ok),
                                                         IInteractive::Option::WithIcon | IInteractive::Option::WithDontShowAgainCheckBox,
                                                         muse::trc("project", "Network error"));
@@ -811,7 +818,7 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret) const
     case Err::Cancelled:
         break;
     default:
-        interactive()->infoSync(DEFAULT_CLOUD_ERROR_TITLE, DEFAULT_CLOUD_ERROR_TEXT);
+        interactive()->infoSync(trc("project", DEFAULT_CLOUD_ERROR_TITLE), trc("project", DEFAULT_CLOUD_ERROR_TEXT));
         break;
     }
 

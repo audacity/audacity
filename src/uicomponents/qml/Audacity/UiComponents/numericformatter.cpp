@@ -5,7 +5,54 @@
 
 #include <cstdio>
 
+#include "translation.h"
+
 using namespace au::uicomponents;
+
+namespace {
+QString translatedFieldLabel(QString label)
+{
+    const QString unit = label.trimmed().remove('+');
+    if (unit == "d") {
+        //: Abbreviation for days in a time display.
+        return label.replace(unit, muse::qtrc("timecode", "d"));
+    }
+    if (unit == "h") {
+        //: Abbreviation for hours in a time display.
+        return label.replace(unit, muse::qtrc("timecode", "h"));
+    }
+    if (unit == "m") {
+        //: Abbreviation for minutes in a time display.
+        return label.replace(unit, muse::qtrc("timecode", "m"));
+    }
+    if (unit == "s") {
+        //: Abbreviation for seconds in a time display.
+        return label.replace(unit, muse::qtrc("timecode", "s"));
+    }
+    return label;
+}
+
+QString translatedUnit(const QString& label, int count)
+{
+    if (label == " bpm") {
+        return muse::qtrc("effects/units", "bpm");
+    }
+
+    // Qt returns the plural source text when there is no translation for English.
+    if (label == " samples") {
+        //: Audio sample unit after a number. The time display supplies the digits.
+        const QString unit = muse::qtrc("timecode", "samples", nullptr, count);
+        return count == 1 && unit == "samples" ? QStringLiteral("sample") : unit;
+    }
+
+    if (label == " frames") {
+        //: Frame unit after a number. The time display supplies the digits.
+        const QString unit = muse::qtrc("timecode", "frames", nullptr, count);
+        return count == 1 && unit == "frames" ? QStringLiteral("frame") : unit;
+    }
+    return {};
+}
+}
 
 /**
 NumericConverter
@@ -287,6 +334,8 @@ void NumericFormatter::init()
     pos += m_prefix.length();
 
     for (i = 0; i < m_fields.size(); i++) {
+        // Translate only the label. The format also controls the field ranges and frame rate.
+        m_fields[i].label = translatedFieldLabel(m_fields[i].label);
         m_fields[i].pos = pos;
 
         for (size_t j = 0; j < m_fields[i].digits; j++) {
@@ -408,7 +457,15 @@ NumericFormatter::ConversionResult NumericFormatter::valueToString(double value,
         result.fieldValueStrings.push_back(field);
 
         result.valueString += field;
-        result.valueString += m_fields[i].label;
+        const QString& label = m_fields[i].label;
+        if (i + 1 == m_fields.size()) {
+            // A grouped count uses all digits. A fractional count starts after the seconds.
+            const int count = m_fieldConfigs[i].frac ? static_cast<int>(value) : t_int;
+            result.unit = translatedUnit(label, std::max(0, count));
+        }
+        if (result.unit.isEmpty()) {
+            result.valueString += label;
+        }
     }
 
     return result;

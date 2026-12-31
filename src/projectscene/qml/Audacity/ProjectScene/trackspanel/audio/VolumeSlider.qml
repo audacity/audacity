@@ -51,8 +51,8 @@ StyledSlider {
 
         parent: root.handle
 
-        unitText: "dB"
-        sizingText: "-60.0dB"
+        unitText: qsTrc("global", "dB")
+        sizingText: "-60.0" + tooltip.unitText
         value: root.value
     }
 

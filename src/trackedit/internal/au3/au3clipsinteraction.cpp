@@ -42,8 +42,6 @@ using namespace au::trackedit;
 using namespace au::au3;
 
 namespace {
-static const std::string mixingDownToMonoLabel = muse::trc("trackedit", "Mixing down to mono…");
-
 ::FadeType au3FadeType(au::trackedit::FadeType type)
 {
     switch (type) {
@@ -587,7 +585,8 @@ muse::RetVal<ClipKeyList> Au3ClipsInteraction::moveClips(const ClipKeyList& clip
     }
 
     muse::RetVal<ClipKeyList> result;
-    result.ret = utils::withProgress(*interactive(), mixingDownToMonoLabel, [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
+    result.ret = utils::withProgress(*interactive(), muse::trc("trackedit", "Mixing down to mono…"),
+                                     [&](utils::ProgressCb progressCb, utils::CancelCb cancelCb)
     {
         std::vector<std::pair<WaveTrack*, std::shared_ptr<WaveTrack> > > toReplace;
         for (Au3WaveTrack* waveTrack : tracksToConvert) {

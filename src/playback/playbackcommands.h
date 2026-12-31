@@ -73,7 +73,7 @@ inline static const muse::rcommand::Command PLAYBACK_TIME_SIGNATURE_COMMAND("com
 struct PlayFromStartCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/play-from-start");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Play from start"));
+    cprop_decl title = muse::MnemonicString("command", "Play from start");
     //: Command description: shown as a tooltip; can be a full sentence
     cprop_decl description = muse::TranslatableString("command_description", "Play the project from the start");
 };
@@ -81,7 +81,7 @@ struct PlayFromStartCommand {
 struct SetSelectedTracksVolumeCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/set-selected-tracks-volume");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Set volume"));
+    cprop_decl title = muse::MnemonicString("command", "Set volume");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Set volume of selected tracks");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -100,7 +100,7 @@ struct SetSelectedTracksVolumeCommand {
 struct SetSelectedTracksPanCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/set-selected-tracks-pan");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Set pan"));
+    cprop_decl title = muse::MnemonicString("command", "Set pan");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Set pan of selected tracks");
     cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
@@ -119,7 +119,7 @@ struct SetSelectedTracksPanCommand {
 struct PanSelectedTracksLeftCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-left");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan left"));
+    cprop_decl title = muse::MnemonicString("command", "Pan left");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks fully left");
 
@@ -129,7 +129,7 @@ struct PanSelectedTracksLeftCommand {
 struct PanSelectedTracksCenterCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-center");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan center"));
+    cprop_decl title = muse::MnemonicString("command", "Pan center");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks to the center");
 
@@ -139,7 +139,7 @@ struct PanSelectedTracksCenterCommand {
 struct PanSelectedTracksRightCommand {
     cprop_decl id = muse::rcommand::Command("command://playback/pan-selected-tracks-right");
     //: Command title: shown as a menu item or a button label; keep it short
-    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Pan right"));
+    cprop_decl title = muse::MnemonicString("command", "Pan right");
     //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
     cprop_decl description = muse::TranslatableString("command_description", "Pan selected tracks fully right");
 

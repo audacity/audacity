@@ -6,72 +6,77 @@
 #include "numericformatter.h"
 #include "beatsformatter.h"
 
-#include "translation.h"
-
 using namespace au::uicomponents;
 
 namespace {
 QList<NumericViewFormat> makeTimecodeFormats()
 {
     return {
-        // translate all
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::Seconds), muse::qtrc("uicomponents", "seconds"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::Seconds),
+                            muse::TranslatableString("uicomponents", "seconds"),
                             "01000,01000s" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::SecondsMilliseconds), muse::qtrc("uicomponents",
-                                                                                                                    "seconds + milliseconds"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::SecondsMilliseconds),
+                            muse::TranslatableString("uicomponents", "seconds + milliseconds"),
                             "01000,01000>01000 s" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSS), muse::qtrc("uicomponents", "hh:mm:ss"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSS),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss"),
                             "0100 h 060 m 060 s" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::DDHHMMSS), muse::qtrc("uicomponents", "dd:hh:mm:ss"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::DDHHMMSS),
+                            muse::TranslatableString("uicomponents", "dd:hh:mm:ss"),
                             "0100 d 024 h 060 m 060 s" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSHundredths), muse::qtrc("uicomponents",
-                                                                                                                 "hh:mm:ss + hundredths"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSHundredths),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + hundredths"),
                             "0100 h 060 m 060>0100 s" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSMilliseconds), muse::qtrc("uicomponents",
-                                                                                                                   "hh:mm:ss + milliseconds"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSMilliseconds),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + milliseconds"),
                             "0100 h 060 m 060>01000 s" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSSamples), muse::qtrc("uicomponents",
-                                                                                                              "hh:mm:ss + samples"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSSamples),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + samples"),
                             "0100 h 060 m 060 s+># samples" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::Samples), muse::qtrc("uicomponents", "samples"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::Samples),
+                            muse::TranslatableString("uicomponents", "samples"),
                             "01000,01000,01000 samples|#" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSFilmFrames), muse::qtrc("uicomponents",
-                                                                                                                 "hh:mm:ss + film frames (24 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSFilmFrames),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + film frames (24 fps)"),
                             "0100 h 060 m 060 s+>24 frames" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::FilmFrames), muse::qtrc("uicomponents",
-                                                                                                           "Film frames (24 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::FilmFrames),
+                            muse::TranslatableString("uicomponents", "Film frames (24 fps)"),
                             "01000,01000 frames|24" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSNTSCDropFrames), muse::qtrc("uicomponents",
-                                                                                                                     "hh:mm:ss + NTSC drop frames"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSNTSCDropFrames),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + NTSC drop frames"),
                             "0100 h 060 m 060 s+>30 frames|N" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSNTSCNonDropFrames), muse::qtrc("uicomponents",
-                                                                                                                        "hh:mm:ss + NTSC non-drop frames"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSNTSCNonDropFrames),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + NTSC non-drop frames"),
                             "0100 h 060 m 060 s+>030 frames| .999000999" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::NTSCFrames), muse::qtrc("uicomponents", "NTSC frames"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::NTSCFrames),
+                            muse::TranslatableString("uicomponents", "NTSC frames"),
                             "01000,01000 frames|29.97002997" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSPALFrames), muse::qtrc("uicomponents",
-                                                                                                                "hh:mm:ss + PAL frames (25 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSPALFrames),
+                            muse::TranslatableString("uicomponents", "hh:mm:ss + PAL frames (25 fps)"),
                             "0100 h 060 m 060 s+>25 frames" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::PALFrames), muse::qtrc("uicomponents",
-                                                                                                          "PAL frames (25 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::PALFrames),
+                            muse::TranslatableString("uicomponents", "PAL frames (25 fps)"),
                             "01000,01000 frames|25" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSCDDAFrames), muse::qtrc("uicomponents",
-                                                                                                                 "hh:mm:ss + CDDA frames (25 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::HHMMSSCDDAFrames),
+                            muse::TranslatableString("numeric-formats", "hh:mm:ss + CDDA frames (75 fps)"),
                             "0100 h 060 m 060 s+>75 frames" },
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::CDDAFrames), muse::qtrc("uicomponents",
-                                                                                                           "CDDA frames (75 fps)"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::CDDAFrames),
+                            muse::TranslatableString("uicomponents", "CDDA frames (75 fps)"),
                             "01000,01000 frames|75" },
 
-        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::BarBeat), muse::qtrc("uicomponents", "bar:beat"),
+        NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::BarBeat),
+                            //: Musical time in measures and beats.
+                            muse::TranslatableString("uicomponents", "bar:beat"),
                             "bar:beat" },
         NumericViewFormat { static_cast<NumericViewFormatType>(TimecodeFormatType::BarBeatTick),
-                            muse::qtrc("uicomponents", "bar:beat:tick"),
+                            //: Musical time in measures, beats and sixteenth notes.
+                            muse::TranslatableString("uicomponents", "bar:beat:tick"),
                             "bar:beat:tick" },
     };
 }

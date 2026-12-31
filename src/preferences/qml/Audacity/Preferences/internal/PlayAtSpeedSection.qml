@@ -11,6 +11,7 @@ import Audacity.UiComponents
 BaseSection {
     id: root
 
+    //: Preferences section for audio playback at speeds above or below normal.
     title: qsTrc("preferences", "Play-at-speed")
 
     property var playbackPreferencesModel: null

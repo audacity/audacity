@@ -15,46 +15,46 @@
 namespace au::spectrogram {
 namespace {
 const Table<SpectrogramAlgorithm> algorithmTable {
-    { 0, SpectrogramAlgorithm::Frequencies, muse::qtrc("spectrogram/preferences", "Frequencies") },
-    { 1, SpectrogramAlgorithm::Reassignment, muse::qtrc("spectrogram/preferences", "Reassignment") },
-    { 2, SpectrogramAlgorithm::Pitch, muse::qtrc("spectrogram/preferences", "Pitch") },
+    { 0, SpectrogramAlgorithm::Frequencies, muse::TranslatableString("spectrogram/preferences", "Frequencies") },
+    { 1, SpectrogramAlgorithm::Reassignment, muse::TranslatableString("spectrogram/preferences", "Reassignment") },
+    { 2, SpectrogramAlgorithm::Pitch, muse::TranslatableString("spectrogram/preferences", "Pitch") },
 };
 
 const Table<SpectrogramWindowType> windowTypeTable {
-    { 0, SpectrogramWindowType::Rectangular, muse::qtrc("spectrogram/preferences", "Rectangular") },
-    { 1, SpectrogramWindowType::Bartlett, muse::qtrc("spectrogram/preferences", "Bartlett") },
-    { 2, SpectrogramWindowType::Hamming, muse::qtrc("spectrogram/preferences", "Hamming") },
-    { 3, SpectrogramWindowType::Hann, muse::qtrc("spectrogram/preferences", "Hann") },
-    { 4, SpectrogramWindowType::Blackman, muse::qtrc("spectrogram/preferences", "Blackman") },
-    { 5, SpectrogramWindowType::BlackmanHarris, muse::qtrc("spectrogram/preferences", "Blackman-Harris") },
-    { 6, SpectrogramWindowType::Welch, muse::qtrc("spectrogram/preferences", "Welch") },
-    { 7, SpectrogramWindowType::Gaussian25, muse::qtrc("spectrogram/preferences", "Gaussian (a=0.25)") },
-    { 8, SpectrogramWindowType::Gaussian35, muse::qtrc("spectrogram/preferences", "Gaussian (a=0.35)") },
-    { 9, SpectrogramWindowType::Gaussian45, muse::qtrc("spectrogram/preferences", "Gaussian (a=0.45)") },
+    { 0, SpectrogramWindowType::Rectangular, muse::TranslatableString("spectrogram/preferences", "Rectangular") },
+    { 1, SpectrogramWindowType::Bartlett, muse::TranslatableString("spectrogram/preferences", "Bartlett") },
+    { 2, SpectrogramWindowType::Hamming, muse::TranslatableString("spectrogram/preferences", "Hamming") },
+    { 3, SpectrogramWindowType::Hann, muse::TranslatableString("spectrogram/preferences", "Hann") },
+    { 4, SpectrogramWindowType::Blackman, muse::TranslatableString("spectrogram/preferences", "Blackman") },
+    { 5, SpectrogramWindowType::BlackmanHarris, muse::TranslatableString("spectrogram/preferences", "Blackman-Harris") },
+    { 6, SpectrogramWindowType::Welch, muse::TranslatableString("spectrogram/preferences", "Welch") },
+    { 7, SpectrogramWindowType::Gaussian25, muse::TranslatableString("spectrogram/preferences", "Gaussian (a=0.25)") },
+    { 8, SpectrogramWindowType::Gaussian35, muse::TranslatableString("spectrogram/preferences", "Gaussian (a=0.35)") },
+    { 9, SpectrogramWindowType::Gaussian45, muse::TranslatableString("spectrogram/preferences", "Gaussian (a=0.45)") },
 };
 
 const Table<int> windowSizeTable {
-    { 0, 8, muse::qtrc("spectrogram/preferences", "8 - most wideband") },
-    { 1, 16, "16" },
-    { 2, 32, "32" },
-    { 3, 64, "64" },
-    { 4, 128, "128" },
-    { 5, 256, "256" },
-    { 6, 512, "512" },
-    { 7, 1024, "1024" },
-    { 8, 2048, "2048" },
-    { 9, 4096, "4096" },
-    { 10, 8192, "8192" },
-    { 11, 16384, "16384" },
-    { 12, 32768, muse::qtrc("spectrogram/preferences", "32768 - most narrowband") },
+    { 0, 8, muse::TranslatableString("spectrogram/preferences", "8 - most wideband") },
+    { 1, 16, muse::TranslatableString::untranslatable("16") },
+    { 2, 32, muse::TranslatableString::untranslatable("32") },
+    { 3, 64, muse::TranslatableString::untranslatable("64") },
+    { 4, 128, muse::TranslatableString::untranslatable("128") },
+    { 5, 256, muse::TranslatableString::untranslatable("256") },
+    { 6, 512, muse::TranslatableString::untranslatable("512") },
+    { 7, 1024, muse::TranslatableString::untranslatable("1024") },
+    { 8, 2048, muse::TranslatableString::untranslatable("2048") },
+    { 9, 4096, muse::TranslatableString::untranslatable("4096") },
+    { 10, 8192, muse::TranslatableString::untranslatable("8192") },
+    { 11, 16384, muse::TranslatableString::untranslatable("16384") },
+    { 12, 32768, muse::TranslatableString("spectrogram/preferences", "32768 - most narrowband") },
 };
 
 const Table<int> zeroPaddingFactorTable {
-    { 0, 1, "1" },
-    { 1, 2, "2" },
-    { 2, 4, "4" },
-    { 3, 8, "8" },
-    { 4, 16, "16" },
+    { 0, 1, muse::TranslatableString::untranslatable("1") },
+    { 1, 2, muse::TranslatableString::untranslatable("2") },
+    { 2, 4, muse::TranslatableString::untranslatable("4") },
+    { 3, 8, muse::TranslatableString::untranslatable("8") },
+    { 4, 16, muse::TranslatableString::untranslatable("16") },
 };
 } // namespace
 

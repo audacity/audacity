@@ -81,8 +81,14 @@ PreferencesPage {
         NumberFormatSection {
             id: numberFormatSection
 
-            numberFormats: ["System (English)"] //! TODO AU4: implement formats model
-            currentNumberFormatCode: "System (English)"
+            // TODO AU4: implement the number format model.
+            numberFormats: [
+                {
+                    name: qsTrc("preferences", "System default"),
+                    code: "system"
+                }
+            ]
+            currentNumberFormatCode: "system"
 
             navigation.section: root.navigationSection
             navigation.order: root.navigationOrderStart + 2
