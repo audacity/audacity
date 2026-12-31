@@ -6,6 +6,8 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
+#include <QCoreApplication>
+
 #include "global/tests/mocks/applicationmock.h"
 #include "interactive/tests/mocks/interactivemock.h"
 #include "rcommand/tests/mocks/commanddispatchermock.h"
@@ -239,6 +241,7 @@ TEST_F(FactoryResetActionTests, ConfirmWarning_CancelRestart_NoRestart)
     triggerRevertToFactory();
     confirmWarningDialog();
     cancelRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
@@ -264,22 +267,25 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_SingleWindow_Restarts)
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
- * @brief Audacity closes both projects before restart.
+ * @brief Audacity waits for the restart dialog to close before it closes either project.
  */
-TEST_F(FactoryResetActionTests, ConfirmRestart_ClosesActiveProjectThenOtherProjectBeforeRestart)
+TEST_F(FactoryResetActionTests, ConfirmRestart_ClosesBothProjectsAfterDialogCallbackReturns)
 {
     //! [GIVEN] Restart dialog will appear
     setupRestartDialog();
 
     //! [GIVEN] Two project windows are open
     auto otherController = addOtherWindow();
+    ::testing::MockFunction<void()> dialogCallbackReturned;
 
     //! [THEN] Settings are reset
     InSequence order;
     EXPECT_CALL(*m_configuration, revertToFactorySettings(false, false, false));
+    EXPECT_CALL(dialogCallbackReturned, Call());
 
     //! [THEN] Audacity closes the active project first and restarts after both projects close
     EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false)).WillOnce(Return(true));
@@ -290,6 +296,8 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_ClosesActiveProjectThenOtherProje
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    dialogCallbackReturned.Call();
+    QCoreApplication::processEvents();
 }
 
 /**
@@ -313,6 +321,7 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_OtherProjectCloseRejected_NoResta
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
@@ -340,5 +349,6 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_ProjectCloseRejected_NoRestart)
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 }

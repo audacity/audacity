@@ -30,6 +30,7 @@
 #include <QMimeData>
 
 #include "framework/global/async/async.h"
+#include "framework/global/async/unblock.h"
 #include "framework/global/defer.h"
 #include "framework/global/log.h"
 #include "framework/global/translation.h"
@@ -513,7 +514,8 @@ muse::Ret ApplicationActionController::revertToFactorySettings()
 
         promise.onResolve(this, [this](const muse::IInteractive::Result& res) {
             if (!res.isButton(muse::IInteractive::Button::Cancel)) {
-                restart();
+                // Let the dialog finish closing before shutdown
+                muse::async::Unblock::call(this, [this]() { restart(); });
             }
         });
     });
