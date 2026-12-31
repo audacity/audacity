@@ -8,10 +8,14 @@
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <sqlite3.h>
 
 #include "../internal/au3/au3record.h"
 
+#include "global/defer.h"
+#include "interactive/tests/mocks/interactivemock.h"
 #include "rcommand/tests/mocks/commanddispatchermock.h"
+#include "testing/testcontext.h"
 #include "context/tests/mocks/globalcontextmock.h"
 #include "context/tests/mocks/playbackstatemock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
@@ -33,6 +37,8 @@
 #include "playback/playbackcommands.h"
 
 #include "au3-mixer/AudioIOSequences.h"
+#include "au3-project-file-io/DBConnection.h"
+#include "au3-project-file-io/ProjectFileIO.h"
 #include "au3-project-history/UndoManager.h"
 #include "au3-track/PendingTracks.h"
 #include "au3-wave-track/WaveTrack.h"
@@ -173,6 +179,28 @@ public:
     Au3Project& projectRef() const
     {
         return *reinterpret_cast<Au3Project*>(m_au3ProjectAccessor->au3ProjectPtr());
+    }
+
+    //! Sets the mock that receives the message of a failed autosave
+    std::shared_ptr<NiceMock<muse::InteractiveMock> > expectAutoSaveError()
+    {
+        auto interactive = std::make_shared<NiceMock<muse::InteractiveMock> >();
+        m_record->interactive.set(interactive);
+        EXPECT_CALL(*interactive, error(_, _, _, _, _, _))
+        .WillOnce(Return(muse::async::make_promise<muse::IInteractive::Result>(
+                             [](const auto& resolve) { return resolve(muse::IInteractive::Result {}); },
+                             muse::async::PromiseType::AsyncByBody)));
+        return interactive;
+    }
+
+    void initRecordingCallbacks()
+    {
+        m_record->init();
+    }
+
+    void commitRecording()
+    {
+        m_record->commitRecording();
     }
 
     Au3WaveTrack* addMonoTrack(bool selected)
@@ -335,6 +363,60 @@ TEST_F(Au3RecordTests, RecordingToNewTrackUsesConfiguredTrackName)
     ASSERT_EQ(tracks.size(), 1u);
     EXPECT_EQ((*tracks.begin())->NChannels(), 2u);
     EXPECT_EQ((*tracks.begin())->GetName(), wxString("MyTake_1"));
+}
+
+TEST_F(Au3RecordTests, FailedAutosaveStopsRecordingAndKeepsPreviousAutosave)
+{
+    const auto ctx = testutils::makeTestContext();
+    m_record->setContext(ctx);
+    muse::modularity::ioc(ctx)->registerExport<context::IGlobalContext>("record_tests", m_globalContext);
+    DEFER {
+        m_record.reset();
+        muse::modularity::removeIoC(ctx);
+    };
+
+    //! [GIVEN] A recording, and a project database that refuses the next autosave
+    muse::async::Notification newBlocks;
+    ON_CALL(*m_audioEngine, recordingNewBlocks()).WillByDefault(Return(newBlocks));
+    ON_CALL(*m_audioEngine, canStopTransport(::testing::Ref(projectRef()))).WillByDefault(Return(true));
+    const auto interactive = expectAutoSaveError();
+    initRecordingCallbacks();
+
+    auto& fileIO = ProjectFileIO::Get(projectRef());
+    ASSERT_TRUE(fileIO.AutoSave());
+    std::vector<uint8_t> dict, previous, current;
+    ASSERT_TRUE(fileIO.ReadDoc("autosave", dict, previous));
+    ASSERT_TRUE(m_record->start());
+    ASSERT_FALSE(m_record->recordingClipKeys().empty());
+    auto db = fileIO.GetConnection().DB();
+    ASSERT_EQ(sqlite3_exec(db, "CREATE TEMP TRIGGER fail_autosave BEFORE INSERT ON autosave"
+                               " BEGIN SELECT RAISE(ABORT, 'Autosave failed'); END;", nullptr, nullptr, nullptr), SQLITE_OK);
+
+    //! [THEN] The recording stops, and the undo entry is added without a second autosave
+    EXPECT_CALL(*m_currentProject, autoSave()).WillOnce([this]() -> muse::Ret { return m_au3ProjectAccessor->autoSave(); });
+    EXPECT_CALL(*m_audioEngine, stopTransport());
+    EXPECT_CALL(*m_projectHistory, pushHistoryState(_, _, trackedit::UndoPushType::NOAUTOSAVE));
+
+    //! [WHEN] The engine reports new blocks, and then the recording is committed
+    newBlocks.notify();
+    commitRecording();
+
+    //! [THEN] The previous autosave is unchanged
+    ASSERT_TRUE(fileIO.ReadDoc("autosave", dict, current));
+    EXPECT_EQ(current, previous);
+}
+
+TEST_F(Au3RecordTests, FailedFinalAutosaveKeepsTheUndoEntry)
+{
+    //! [GIVEN] The autosave fails for the first time when the recording is committed
+    const auto interactive = expectAutoSaveError();
+    EXPECT_CALL(*m_currentProject, autoSave()).WillOnce(Return(muse::Ret(false)));
+
+    //! [THEN] The undo entry is still added
+    EXPECT_CALL(*m_projectHistory, pushHistoryState(_, _, trackedit::UndoPushType::NOAUTOSAVE));
+
+    //! [WHEN] The recording is committed
+    commitRecording();
 }
 
 TEST_F(Au3RecordTests, RecordingWithBusyEngineStartsUnpausedAtPlayhead)

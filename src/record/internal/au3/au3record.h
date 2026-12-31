@@ -68,7 +68,7 @@ public:
     const std::vector<trackedit::ClipKey>& recordingClipKeys() const override;
     std::vector<trackedit::TrackId> recordingTrackIds() const override;
 
-    muse::async::Notification recordingFinished() const override;
+    muse::async::Channel<bool> recordingFinished() const override;
 
 private:
     au3::Au3Project& projectRef() const;
@@ -82,6 +82,8 @@ private:
     muse::RetVal<WritableSampleTrackArray> chooseRecordingTracks(au3::Au3Project& project) const;
     muse::Ret stopTransportAndMonitoring();
     void cancelRecording();
+    bool recordingFailed() const;
+    bool autoSaveRecording();
     void commitRecording();
     bool labelDropouts();
     void showDropoutsWarning();
@@ -94,11 +96,12 @@ private:
     mutable muse::async::Channel<float> m_playbackVolumeChanged;
 
     IAudioInputPtr m_audioInput;
+    bool m_recordingWriteFailed = false;
     std::vector<trackedit::ClipKey> m_recordingClipKeys;
     std::vector<trackedit::TrackId> m_recordingTrackIds;
 
     muse::ValCh<muse::secs_t> m_recordPosition;
-    muse::async::Notification m_recordingFinished;
+    muse::async::Channel<bool> m_recordingFinished;
 
     context::IPlaybackStatePtr playbackState() const;
 };

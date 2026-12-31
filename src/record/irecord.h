@@ -7,7 +7,7 @@
 #include <memory>
 #include <vector>
 
-#include "async/notification.h"
+#include "async/channel.h"
 #include "global/types/ret.h"
 
 #include "modularity/imoduleinterface.h"
@@ -35,7 +35,8 @@ public:
     virtual const std::vector<trackedit::ClipKey>& recordingClipKeys() const = 0;
     virtual std::vector<trackedit::TrackId> recordingTrackIds() const = 0;
 
-    virtual muse::async::Notification recordingFinished() const = 0;
+    //! True if recording finished without errors
+    virtual muse::async::Channel<bool> recordingFinished() const = 0;
 };
 
 using IAudioRecordPtr = std::shared_ptr<IRecord>;
