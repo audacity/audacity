@@ -81,7 +81,8 @@ struct SnapTestAccess {
                               const std::shared_ptr<trackedit::ITrackNavigationController>& trackNavigationController,
                               const std::shared_ptr<spectrogram::IGlobalSpectrogramConfiguration>& spectrogramConfiguration,
                               const std::shared_ptr<spectrogram::IFrequencySelectionController>& frequencySelectionController,
-                              const std::shared_ptr<muse::IApplication>& application)
+                              const std::shared_ptr<muse::IApplication>& application,
+                              const std::shared_ptr<playback::IPlaybackController>& playbackController = nullptr)
     {
         controller->globalContext.set(globalContext);
         controller->selectionController.set(selectionController);
@@ -89,6 +90,9 @@ struct SnapTestAccess {
         controller->spectrogramConfiguration.set(spectrogramConfiguration);
         controller->frequencySelectionController.set(frequencySelectionController);
         controller->application.set(application);
+        if (playbackController) {
+            controller->playbackController.set(playbackController);
+        }
     }
 
     static double maxFrameEndTime(const TimelineContext* ctx)
