@@ -116,6 +116,7 @@ private:
     bool shouldRetryLoadAfterError(const muse::Ret& ret, const muse::io::path_t& filepath);
     void warnProjectCannotBeOpened(const muse::Ret& ret, const muse::io::path_t& filepath) const;
 
+    void bringProjectWindowToFront() const;
     muse::IInteractive::Button askAboutSavingProject(IAudacityProjectPtr project);
     bool confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project);
     bool stopOngoingRecording();
