@@ -102,9 +102,6 @@ public:
     muse::async::Channel<trackedit::secs_t> dataSelectedEndTimeChanged() const override;
     muse::async::Channel<trackedit::secs_t> dataSelectedEndTimeSelected() const override;
 
-    trackedit::secs_t selectionStartTime() const override;
-    void setSelectionStartTime(trackedit::secs_t time) override;
-
     void initSelectionAtPlayhead() override;
 
     void resetTimeSelection() override;
@@ -181,8 +178,6 @@ private:
     Val<trackedit::secs_t> m_selectedEndTime;
     Val<ClipKeyList> m_clipsIntersectingRangeSelection;
     Val<LabelKeyList> m_labelsIntersectingRangeSelection;
-
-    Val<trackedit::secs_t> m_selectionStartTime; // indicates where user started selection
 
     // track focus state
     Val<TrackId> m_focusedTrack = Val<TrackId> { TrackId(-1) };

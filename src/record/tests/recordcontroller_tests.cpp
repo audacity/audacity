@@ -124,12 +124,9 @@ public:
 
 TEST_F(RecordControllerTests, LeadInRecordingStartsFromPlayheadNotSelectionStart)
 {
-    //! [GIVEN] The playhead is at 8s while the last selection (e.g. from a previous
-    //! recording) started at 5s
+    //! [GIVEN] The playhead is at 8s
     ON_CALL(*m_playbackState, playbackPosition())
     .WillByDefault(Return(muse::secs_t(8.0)));
-    ON_CALL(*m_selectionController, selectionStartTime())
-    .WillByDefault(Return(trackedit::secs_t(5.0)));
 
     //! [WHEN] Lead-in recording is initiated
     leadInRecording();
