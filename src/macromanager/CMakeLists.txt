@@ -10,6 +10,8 @@ target_sources(macromanager PRIVATE
     macromanagercommands.cpp
     macromanagercommands.h
     macromanagertypes.h
+    macroserialization.cpp
+    macroserialization.h
     imacroarguiregister.h
     imacrosrepository.h
     imacrorunner.h
@@ -29,8 +31,6 @@ target_sources(macromanager PRIVATE
     internal/macroscommandsstate.h
     internal/macrorunner.cpp
     internal/macrorunner.h
-    internal/macroserialization.cpp
-    internal/macroserialization.h
     internal/macrosrepository.cpp
     internal/macrosrepository.h
     internal/macrostephandlersregister.cpp

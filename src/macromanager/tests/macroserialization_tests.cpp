@@ -7,7 +7,7 @@
 
 #include "global/serialization/json.h"
 
-#include "macromanager/internal/macroserialization.h"
+#include "macromanager/macroserialization.h"
 
 using namespace muse;
 using namespace muse::rcommand;

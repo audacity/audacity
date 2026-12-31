@@ -13,7 +13,7 @@
 #include "framework/global/translation.h"
 #include "framework/global/log.h"
 
-#include "macroserialization.h"
+#include "macromanager/macroserialization.h"
 
 using namespace au::macromanager;
 using namespace muse;
