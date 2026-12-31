@@ -9,6 +9,8 @@
 
 #include "effects/effects_base/effectscommands.h"
 
+#include "macromanager/macroserialization.h"
+
 using namespace au::macromanager;
 using namespace muse;
 using namespace muse::rcommand;
@@ -379,7 +381,11 @@ void MacroCommandsModel::notifyStepsChanged(int fromRow, int toRow)
 bool MacroCommandsModel::isModified() const
 {
     const std::optional<Macro> saved = repository()->macro(*m_macroId);
-    return saved && saved->steps != m_macro.steps;
+    const auto stepsJson = [](const Macro& macro) {
+        return JsonDocument(toJson(macro).value("steps").toArray()).toJson(JsonDocument::Format::Compact);
+    };
+
+    return saved && stepsJson(*saved) != stepsJson(m_macro);
 }
 
 void MacroCommandsModel::onMacroRemoved(const std::string& name)

@@ -33,21 +33,15 @@ private:
 struct CommandStep {
     muse::rcommand::Command command;
     muse::rcommand::Params params;
-
-    bool operator==(const CommandStep&) const = default;
 };
 
 struct MacroReference {
     std::string name;
-
-    bool operator==(const MacroReference&) const = default;
 };
 
 struct CustomStep {
     std::string handlerId;
     muse::Val data;
-
-    bool operator==(const CustomStep&) const = default;
 };
 
 using MacroStep = std::variant<CommandStep, MacroReference, CustomStep>;
