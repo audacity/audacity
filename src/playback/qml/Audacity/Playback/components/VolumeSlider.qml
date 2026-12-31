@@ -74,10 +74,12 @@ Slider {
 
         parent: root.handle
 
-        decimalPlaces: root.meterModel ? (root.meterModel.meterType === PlaybackMeterType.Linear ? 2 : 1) : 1
-        unitText: root.meterModel ? (root.meterModel.meterType === PlaybackMeterType.Linear ? "" : "dB") : ""
-        sizingText: root.meterModel ? (root.meterModel.meterType === PlaybackMeterType.Linear ? "1.00" : root.meterModel.dbRange.toFixed(1) + "dB") : "0.0"
-        value: root.meterModel ? (root.meterModel.meterType === PlaybackMeterType.Linear ? root.meterModel.position : root.volumeLevel) : 0
+        readonly property bool isLinear: Boolean(root.meterModel) && root.meterModel.meterType === PlaybackMeterType.Linear
+
+        decimalPlaces: tooltip.isLinear ? 2 : 1
+        unitText: root.meterModel && !tooltip.isLinear ? qsTrc("global", "dB") : ""
+        sizingText: root.meterModel ? (tooltip.isLinear ? "1.00" : root.meterModel.dbRange.toFixed(1) + tooltip.unitText) : "0.0"
+        value: root.meterModel ? (tooltip.isLinear ? root.meterModel.position : root.volumeLevel) : 0
     }
 
     NavigationControl {
