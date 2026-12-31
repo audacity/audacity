@@ -56,6 +56,9 @@ public:
     bool isRunning() const;
 
     Q_INVOKABLE void load(const QString& macroId);
+    Q_INVOKABLE bool save();
+    Q_INVOKABLE void discardChanges();
+    Q_INVOKABLE bool confirmClose();
     Q_INVOKABLE void add(const QString& code);
     Q_INVOKABLE void insert(int row, const QString& code);
     Q_INVOKABLE void addMacro(const QString& name);
@@ -95,11 +98,13 @@ private:
     QString subtitleOf(const CommandStep& step) const;
     bool hasParams(const muse::rcommand::Command& command) const;
     void notifyStepsChanged(int fromRow, int toRow);
-    void syncFromRepository();
+    bool isModified() const;
+    void onMacroRemoved(const std::string& name);
+    void onMacroRenamed(const std::string& oldName, const std::string& newName);
+    void setSteps(std::vector<MacroStep> steps);
     void insertStep(int row, const MacroStep& item);
     void setStepParams(int row, const muse::rcommand::Params& params);
     void setStepData(int row, const muse::Val& data);
-    void persist();
     void requestParams(const muse::rcommand::Command& command, const muse::rcommand::Params& current, const OnParams& onParams);
     void requestEffectParams(const muse::rcommand::Command& command, const muse::rcommand::Params& current, const OnParams& onParams);
     void requestSchemaParams(const muse::rcommand::Command& command, const muse::rcommand::Params& current, const OnParams& onParams);
@@ -107,7 +112,6 @@ private:
 
     std::optional<MacroId> m_macroId;
     Macro m_macro;
-    bool m_saving = false;
     MacroActions m_actions;
     RunOnFilesLauncher m_runOnFilesLauncher;
 };

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "framework/global/modularity/imoduleinterface.h"
+#include "framework/global/async/channel.h"
 #include "framework/global/async/notification.h"
 #include "framework/global/io/path.h"
 #include "framework/global/types/ret.h"
@@ -40,5 +41,7 @@ public:
 
     virtual muse::async::Notification macrosChanged() const = 0;
     virtual muse::async::Notification macroListChanged() const = 0;
+    virtual muse::async::Channel<std::string> macroRemoved() const = 0;
+    virtual muse::async::Channel<std::string, std::string> macroRenamed() const = 0;
 };
 }

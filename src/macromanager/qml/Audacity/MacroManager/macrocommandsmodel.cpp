@@ -9,6 +9,8 @@
 
 #include "effects/effects_base/effectscommands.h"
 
+#include "macromanager/macroserialization.h"
+
 using namespace au::macromanager;
 using namespace muse;
 using namespace muse::rcommand;
@@ -126,11 +128,59 @@ void MacroCommandsModel::load(const QString& macroId)
         emit isRunningChanged();
     });
 
-    repository()->macrosChanged().onNotify(this, [this]() {
-        if (!m_saving) {
-            syncFromRepository();
-        }
+    repository()->macroRemoved().onReceive(this, [this](const std::string& name) {
+        onMacroRemoved(name);
     });
+
+    repository()->macroRenamed().onReceive(this, [this](const std::string& oldName, const std::string& newName) {
+        onMacroRenamed(oldName, newName);
+    });
+}
+
+bool MacroCommandsModel::save()
+{
+    if (!isModified()) {
+        return true;
+    }
+
+    const Ret ret = repository()->save(m_macro);
+    if (!ret) {
+        interactive()->error(trc("macromanager", "The macro could not be saved"), ret.text());
+        return false;
+    }
+
+    return true;
+}
+
+void MacroCommandsModel::discardChanges()
+{
+    if (const std::optional<Macro> saved = repository()->macro(*m_macroId)) {
+        setSteps(saved->steps);
+    }
+}
+
+bool MacroCommandsModel::confirmClose()
+{
+    if (!isModified()) {
+        return true;
+    }
+
+    const std::string title = qtrc("macromanager", "Do you want to save changes to the macro “%1” before closing?")
+                              .arg(name()).toStdString();
+    const std::string body = trc("macromanager", "Your changes will be lost if you don’t save them.");
+
+    const IInteractive::Result result = interactive()->warningSync(title, body, interactive()->buttonDataList({
+        IInteractive::Button::DontSave,
+        IInteractive::Button::Cancel,
+        IInteractive::Button::Save
+    }), int(IInteractive::Button::Save), { IInteractive::Option::WithIcon },
+                                                                   trc("macromanager", "Unsaved changes"));
+
+    if (result.isButton(IInteractive::Button::Save)) {
+        return save();
+    }
+
+    return result.isButton(IInteractive::Button::DontSave);
 }
 
 void MacroCommandsModel::add(const QString& code)
@@ -197,7 +247,6 @@ void MacroCommandsModel::move(int from, int to)
     endMoveRows();
 
     notifyStepsChanged(std::min(from, to), std::max(from, to));
-    persist();
 }
 
 void MacroCommandsModel::remove(int row)
@@ -212,7 +261,6 @@ void MacroCommandsModel::remove(int row)
 
     notifyStepsChanged(row, rowCount() - 1);
     emit isEmptyChanged();
-    persist();
 }
 
 void MacroCommandsModel::editParams(int row)
@@ -261,7 +309,6 @@ void MacroCommandsModel::removeAllSteps()
     endResetModel();
 
     emit isEmptyChanged();
-    persist();
 }
 
 void MacroCommandsModel::rename()
@@ -331,31 +378,65 @@ void MacroCommandsModel::notifyStepsChanged(int fromRow, int toRow)
     emit dataChanged(index(fromRow), index(toRow), { StepRole });
 }
 
-void MacroCommandsModel::syncFromRepository()
+bool MacroCommandsModel::isModified() const
 {
-    std::optional<Macro> macro = repository()->macro(*m_macroId);
-    if (!macro) {
+    const std::optional<Macro> saved = repository()->macro(*m_macroId);
+    const auto stepsJson = [](const Macro& macro) {
+        return JsonDocument(toJson(macro).value("steps").toArray()).toJson(JsonDocument::Format::Compact);
+    };
+
+    return saved && stepsJson(*saved) != stepsJson(m_macro);
+}
+
+void MacroCommandsModel::onMacroRemoved(const std::string& name)
+{
+    if (name == m_macro.name) {
         emit macroDeleted();
         return;
     }
 
-    const bool renamed = macro->name != m_macro.name;
+    std::vector<MacroStep> steps = m_macro.steps;
+    std::erase_if(steps, [&name](const MacroStep& step) {
+        const MacroReference* reference = std::get_if<MacroReference>(&step);
+        return reference && reference->name == name;
+    });
 
-    if (macro->steps.size() == m_macro.steps.size()) {
-        m_macro = std::move(*macro);
+    setSteps(std::move(steps));
+}
+
+void MacroCommandsModel::onMacroRenamed(const std::string& oldName, const std::string& newName)
+{
+    if (oldName == m_macro.name) {
+        m_macro.name = newName;
+        emit nameChanged();
+        return;
+    }
+
+    std::vector<MacroStep> steps = m_macro.steps;
+    for (MacroStep& step : steps) {
+        MacroReference* reference = std::get_if<MacroReference>(&step);
+        if (reference && reference->name == oldName) {
+            reference->name = newName;
+        }
+    }
+
+    setSteps(std::move(steps));
+}
+
+void MacroCommandsModel::setSteps(std::vector<MacroStep> steps)
+{
+    if (steps.size() == m_macro.steps.size()) {
+        m_macro.steps = std::move(steps);
         if (rowCount() > 0) {
             emit dataChanged(index(0), index(rowCount() - 1));
         }
-    } else {
-        beginResetModel();
-        m_macro = std::move(*macro);
-        endResetModel();
-        emit isEmptyChanged();
+        return;
     }
 
-    if (renamed) {
-        emit nameChanged();
-    }
+    beginResetModel();
+    m_macro.steps = std::move(steps);
+    endResetModel();
+    emit isEmptyChanged();
 }
 
 void MacroCommandsModel::insertStep(int row, const MacroStep& item)
@@ -368,7 +449,6 @@ void MacroCommandsModel::insertStep(int row, const MacroStep& item)
 
     notifyStepsChanged(row + 1, rowCount() - 1);
     emit isEmptyChanged();
-    persist();
 }
 
 void MacroCommandsModel::setStepParams(int row, const Params& params)
@@ -384,7 +464,6 @@ void MacroCommandsModel::setStepParams(int row, const Params& params)
 
     step->params = params;
     emit dataChanged(index(row), index(row), { SubtitleRole });
-    persist();
 }
 
 void MacroCommandsModel::setStepData(int row, const Val& data)
@@ -400,18 +479,6 @@ void MacroCommandsModel::setStepData(int row, const Val& data)
 
     custom->data = data;
     emit dataChanged(index(row), index(row), { SubtitleRole });
-    persist();
-}
-
-void MacroCommandsModel::persist()
-{
-    m_saving = true;
-    const Ret ret = repository()->save(m_macro);
-    m_saving = false;
-
-    if (!ret) {
-        interactive()->error(trc("macromanager", "The macro could not be saved"), ret.text());
-    }
 }
 
 void MacroCommandsModel::requestParams(const Command& command, const Params& current, const OnParams& onParams)

@@ -7,6 +7,7 @@
 #include <QFile>
 #include <QTemporaryDir>
 
+#include "global/async/asyncable.h"
 #include "global/modularity/ioc.h"
 #include "global/iapplication.h"
 #include "global/iglobalconfiguration.h"
@@ -224,4 +225,44 @@ TEST_F(MacroManager_MacrosRepositoryTests, SaveKeepsCreatedAndUpdatesEdited)
     EXPECT_EQ(macro->metadata->created, created);
     EXPECT_NE(macro->metadata->edited, created);
     EXPECT_EQ(macro->metadata->audacityVersion, "4.1.0");
+}
+
+TEST_F(MacroManager_MacrosRepositoryTests, RenamedEventKeepsOldNameWhenAReceiverChangesTheCallerName)
+{
+    ASSERT_TRUE(m_repository->save(Macro { "old", {} }));
+
+    std::string callerName = "old";
+    std::string received;
+    async::Asyncable first;
+    async::Asyncable second;
+    m_repository->macroRenamed().onReceive(&first, [&callerName](const std::string&, const std::string& newName) {
+        callerName = newName;
+    });
+    m_repository->macroRenamed().onReceive(&second, [&received](const std::string& oldName, const std::string&) {
+        received = oldName;
+    });
+
+    ASSERT_TRUE(m_repository->rename(callerName, "new"));
+
+    EXPECT_EQ(received, "old");
+}
+
+TEST_F(MacroManager_MacrosRepositoryTests, RemovedEventKeepsNameWhenAReceiverChangesTheCallerName)
+{
+    ASSERT_TRUE(m_repository->save(Macro { "gone", {} }));
+
+    std::string callerName = "gone";
+    std::string received;
+    async::Asyncable first;
+    async::Asyncable second;
+    m_repository->macroRemoved().onReceive(&first, [&callerName](const std::string&) {
+        callerName = "changed";
+    });
+    m_repository->macroRemoved().onReceive(&second, [&received](const std::string& name) {
+        received = name;
+    });
+
+    ASSERT_TRUE(m_repository->remove(callerName));
+
+    EXPECT_EQ(received, "gone");
 }
