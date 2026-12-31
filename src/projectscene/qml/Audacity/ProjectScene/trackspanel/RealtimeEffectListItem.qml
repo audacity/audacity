@@ -302,7 +302,6 @@ ListItemBlank {
             //: Tooltip of the effect power button; %1 is an effect name
             toolTipTitle: qsTrc("projectscene", "Bypass %1").arg(prv.title)
 
-            isMasterEffect: item && item.isMasterEffect
             accentButton: item && item.isActive
 
             onClicked: {
