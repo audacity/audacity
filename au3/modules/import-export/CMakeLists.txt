@@ -21,6 +21,7 @@ add_subdirectory( mod-mp3 au3-mod-mp3 )
 add_subdirectory( mod-mpg123 au3-mod-mpg123 )
 add_subdirectory( mod-wavpack au3-mod-wavpack )
 add_subdirectory( mod-pcm au3-mod-pcm )
+add_subdirectory( mod-cvsd au3-mod-cvsd )
 add_subdirectory( mod-ogg au3-mod-ogg )
 add_subdirectory( mod-flac au3-mod-flac )
 add_subdirectory( mod-opus au3-mod-opus )
@@ -42,6 +43,7 @@ PRIVATE
    au3-mod-mpg123
    au3-mod-wavpack
    au3-mod-pcm
+   au3-mod-cvsd
    au3-mod-ogg
    au3-mod-flac
    au3-mod-opus
