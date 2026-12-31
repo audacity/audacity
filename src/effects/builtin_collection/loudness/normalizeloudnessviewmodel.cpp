@@ -55,7 +55,7 @@ QString NormalizeLoudnessViewModel::toLabel() const
 
 QString NormalizeLoudnessViewModel::currentMeasureUnitsSymbol() const
 {
-    return useRmsAlgorithm() ? "dB" : "LUFS";
+    return useRmsAlgorithm() ? muse::qtrc("global", "dB") : QStringLiteral("LUFS");
 }
 
 double NormalizeLoudnessViewModel::perceivedLoudnessTarget() const

@@ -1285,8 +1285,8 @@ Rectangle {
                         ValueTooltip {
                             id: tooltip
 
-                            unitText: "dB"
-                            sizingText: "-60.0dB"
+                            unitText: qsTrc("global", "dB")
+                            sizingText: "-60.0" + tooltip.unitText
                         }
                     }
 
