@@ -1,0 +1,5 @@
+module Audacity.Video
+VideoPanel 1.0 VideoPanel.qml
+VideoFullScreenWindow 1.0 VideoFullScreenWindow.qml
+VideoToolBar 1.0 VideoToolBar.qml
+VideoOffsetDialog 1.0 VideoOffsetDialog.qml
