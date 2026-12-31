@@ -88,6 +88,10 @@ public:
     void SetBypass(bool bypass);
     bool ShouldBypass();
 
+    //! While the last autosave failed, the one on disk may still use blocks
+    //! that are no longer in memory, so ShouldBypass() is true
+    void SetAutoSaveStale(bool stale);
+
     //! Just set stored errors
     void SetError(
         const TranslatableString& msg, const TranslatableString& libraryError = {}, int errorCode = {});
@@ -126,6 +130,7 @@ private:
 
     // Bypass transactions if database will be deleted after close
     bool mBypass;
+    bool mAutoSaveStale{ false };
 };
 
 using Connection = std::unique_ptr<DBConnection>;

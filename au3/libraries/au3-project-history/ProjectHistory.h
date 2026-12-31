@@ -23,8 +23,8 @@ enum class UndoPush : unsigned char;
 class PROJECT_HISTORY_API ProjectHistory final : public ClientData::Base
 {
 public:
-    //! Type of function that saves project state to the database,
-    //! or throws an exception on failure
+    //! Type of function that saves project state to the database.
+    //! It reports a failure itself and does not throw
     /*!
      Invoked when undo states are added or modified, or when the
      current state changes because of undo or redo

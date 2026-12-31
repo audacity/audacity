@@ -44,6 +44,7 @@ set(MODULE_TEST_LINK
         au3-realtime-effects
         au3-time-frequency-selection
         au3-wave-track
+        sqlite
 
         muse::ui
         muse::ui_qml
