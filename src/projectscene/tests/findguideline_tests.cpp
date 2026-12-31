@@ -10,7 +10,7 @@
 #include "testing/testcontext.h"
 
 #include "projectscene/view/timeline/timelinecontext.h"
-#include "projectscene/view/timeline/playregioncontroller.h"
+#include "projectscene/view/timeline/loopregioncontroller.h"
 #include "projectscene/view/tracksitemsview/trackclipslistmodel.h"
 #include "projectscene/view/tracksitemsview/viewtrackitem.h"
 #include "projectscene/internal/projectviewstate.h"
@@ -103,11 +103,11 @@ TEST_F(TimelineContextFindGuidelineTests, SamplesSnapBeforeInit)
     m_context->setContext(ctx);
     useGridSnapOn(SnapType::Samples);
 
-    // QML assigns the play region context before it calls TimelineContext::init().
-    PlayRegionController playRegion;
-    playRegion.setContext(m_context);
+    // QML assigns the loop region context before it calls TimelineContext::init().
+    LoopRegionController loopRegion;
+    loopRegion.setContext(m_context);
 
-    EXPECT_FALSE(playRegion.guidelineVisible());
+    EXPECT_FALSE(loopRegion.guidelineVisible());
     EXPECT_DOUBLE_EQ(m_context->positionToTime(1.6 / 44100.0, true), 2.0 / 44100.0);
     EXPECT_DOUBLE_EQ(m_context->singleStepToTime(0.0, Direction::Right, m_viewState->snap().val), 1.0 / 44100.0);
 }

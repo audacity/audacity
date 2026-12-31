@@ -53,9 +53,11 @@ we can afford even smaller times.
 #endif
 }
 
-bool PlaybackPolicy::AllowSeek(PlaybackSchedule&)
+void PlaybackPolicy::Flush(PlaybackSchedule&) {}
+
+bool PlaybackPolicy::HasPendingSeek(PlaybackSchedule&)
 {
-    return true;
+    return false;
 }
 
 bool PlaybackPolicy::Done(PlaybackSchedule& schedule,
@@ -71,13 +73,14 @@ bool PlaybackPolicy::Done(PlaybackSchedule& schedule,
            outputFrames == 0;
 }
 
-double PlaybackPolicy::OffsetSequenceTime(
-    PlaybackSchedule& schedule, double offset)
+PlaybackPolicy::Repositioned PlaybackPolicy::Reposition(PlaybackSchedule& schedule)
 {
-    auto time = schedule.GetSequenceTime() + offset;
-    time = std::clamp(time, schedule.mT0, schedule.mT1);
-    schedule.RealTimeInit(time);
-    return time;
+    return { schedule.GetSequenceTime(), schedule.mT1 };
+}
+
+PlaybackPolicy::Repositioned PlaybackPolicy::ApplyPendingSeek(PlaybackSchedule& schedule)
+{
+    return { schedule.GetSequenceTime(), schedule.mT1 };
 }
 
 std::chrono::milliseconds PlaybackPolicy::SleepInterval(PlaybackSchedule&)
@@ -137,11 +140,6 @@ bool PlaybackPolicy::RepositionPlayback(
     PlaybackSchedule&, const Mixers&, size_t, size_t)
 {
     return true;
-}
-
-bool PlaybackPolicy::Looping(const PlaybackSchedule&) const
-{
-    return false;
 }
 
 namespace {

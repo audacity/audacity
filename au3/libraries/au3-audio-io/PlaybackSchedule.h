@@ -99,18 +99,28 @@ public:
 
     //! @section Called by the PortAudio callback thread
 
-    //! Whether repositioning commands are allowed during playback
-    virtual bool AllowSeek(PlaybackSchedule& schedule);
+    //! Whether a seek was requested that ApplyPendingSeek() has not applied yet
+    virtual bool HasPendingSeek(PlaybackSchedule& schedule);
 
     //! Returns true if schedule.GetSequenceTime() has reached the end of playback
     virtual bool Done(PlaybackSchedule& schedule, unsigned long outputFrames //!< how many playback frames were taken from RingBuffers
                       );
 
-    //! Called when the playhead needs to jump a certain distance
-    /*! @param offset signed amount requested to be added to schedule::GetSequenceTime()
-       @return the new value that will be set as the schedule's track time
+    //! Called when what the ring buffers held was discarded, before ApplyPendingSeek
+    virtual void Flush(PlaybackSchedule& schedule);
+
+    struct Repositioned {
+        double time; //!< The schedule's new sequence time
+        double end; //!< Where the mixers stop
+    };
+
+    //! Called as the stream starts; sets the schedule's sequence time
+    /*! @return where the mixers go
      */
-    virtual double OffsetSequenceTime(PlaybackSchedule& schedule, double offset);
+    virtual Repositioned Reposition(PlaybackSchedule& schedule);
+
+    //! Called once what the ring buffers held was discarded; sets the schedule's sequence time
+    virtual Repositioned ApplyPendingSeek(PlaybackSchedule& schedule);
 
     //! @section Called by the AudioIO::SequenceBufferExchange thread
 
@@ -146,10 +156,6 @@ public:
         PlaybackSchedule& schedule, const Mixers& playbackMixers, size_t frames, //!< how many samples were just now buffered for play
         size_t available //!< how many more samples may be buffered
         );
-
-    //! @section To be removed
-
-    virtual bool Looping(const PlaybackSchedule& schedule) const;
 
 protected:
     double mRate = 0;

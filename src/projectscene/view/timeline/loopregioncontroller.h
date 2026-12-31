@@ -14,7 +14,7 @@
 #include "timelinecontext.h"
 
 namespace au::projectscene {
-class PlayRegionController : public QObject, public muse::async::Asyncable, public muse::Contextable
+class LoopRegionController : public QObject, public muse::async::Asyncable, public muse::Contextable
 {
     Q_OBJECT
 
@@ -35,7 +35,7 @@ class PlayRegionController : public QObject, public muse::async::Asyncable, publ
     };
 
 public:
-    PlayRegionController(QObject* parent = nullptr);
+    LoopRegionController(QObject* parent = nullptr);
 
     Q_INVOKABLE void init();
 

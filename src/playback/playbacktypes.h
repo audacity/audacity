@@ -8,6 +8,7 @@
 #include "framework/global/types/secs.h" // IWYU pragma: export
 
 #include "audio/audiotypes.h"
+#include "audio/iplaybackmapper.h"
 
 namespace au::playback {
 using msecs_t = int64_t; //! TODO need to remove
@@ -28,6 +29,12 @@ enum class PlaybackStatus {
     Running
 };
 
+//! Where a playback ran to, when it ended on its own
+enum class PlaybackEnd {
+    PlayableEnd,
+    SelectionEnd
+};
+
 struct PlaybackRegion
 {
     muse::secs_t start;
@@ -45,8 +52,8 @@ static constexpr audio::volume_dbfs_t MIN_DISPLAYED_DBFS = -145.f; // 0%
 struct PlayTracksOptions {
     bool selectedOnly = false;
     double mixerEndTime = -1.0;  // Time at which mixer stops producing, maybe > endTime, if not set then == endTime
-    bool isDefaultPolicy = true;
     std::optional<double> streamStartTime;
+    std::shared_ptr<audio::IPlaybackMapper> playbackMapper;
 };
 
 class DitherTypePrefs

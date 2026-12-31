@@ -22,6 +22,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/recordcontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3record_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3audioinput_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/recordingplaybackmapper_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/timedrecordingformatter_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/timedrecordingschedule_tests.cpp
     )

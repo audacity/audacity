@@ -19,10 +19,12 @@ public:
 
     virtual bool isBusy() const = 0;
 
-    //! `startTime` does not change the current playback region.
+    //! Plays from `startTime`, or from the playback position, to the playable end, or loops the loop region.
     virtual void play(std::optional<muse::secs_t> startTime = std::nullopt) = 0;
-    //! Plays the given time range once, regardless of the play region and loop region.
-    virtual void playRange(const PlaybackRegion& range) = 0;
+    //! Plays `selection` from `startTime`, or from its start. It wins over the loop region, unless playback is seeked past its end.
+    virtual void playSelection(const PlaybackRegion& selection, std::optional<muse::secs_t> startTime = std::nullopt) = 0;
+    //! Moves the bounds of the selection being played, or drops it: only for a playback started with playSelection.
+    virtual void setPlayedSelection(const std::optional<PlaybackRegion>& selection) = 0;
     virtual void seek(const muse::secs_t newPosition, bool applyIfPlaying = false) = 0;
     virtual void rewind() = 0;
     virtual void stop() = 0;
@@ -32,12 +34,9 @@ public:
     virtual bool isRunning() const = 0;
     virtual PlaybackStatus playbackStatus() const = 0;
     virtual muse::async::Channel<PlaybackStatus> playbackStatusChanged() const = 0;
-    virtual muse::ValNt<bool> reachedEnd() const = 0;
+    //! The playback ran to its end and stopped on its own
+    virtual muse::async::Channel<PlaybackEnd> playbackEnded() const = 0;
 
-    virtual bool isPlayingWithDefaultPolicy() const = 0;
-
-    virtual PlaybackRegion playbackRegion() const = 0;
-    virtual void setPlaybackRegion(const PlaybackRegion& region) = 0;
     //! The end of the last clip, or the end of the loop region (active or not) when it lies past it
     virtual muse::secs_t playableEndTime() const = 0;
 
@@ -67,7 +66,7 @@ public:
     virtual muse::async::Channel<muse::secs_t> playbackPositionChanged() const = 0;
 
     // tracks
-    virtual muse::Ret playTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options = {}) = 0;
+    virtual muse::Ret playTracks(TrackList& trackList, double startTime, double endTime, const PlayTracksOptions& options) = 0;
 };
 
 using IPlayerPtr = std::shared_ptr<IPlayer>;
