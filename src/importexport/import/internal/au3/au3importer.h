@@ -31,16 +31,16 @@ public:
 
     FileInfo fileInfo(const muse::io::path_t& filePath) override;
 
-    bool import(const muse::io::path_t& filePath) override;
+    muse::Ret import(const muse::io::path_t& filePath) override;
     bool importIntoTrack(const muse::io::path_t& filePath, trackedit::TrackId dstTrackId, muse::secs_t startTime) override;
     bool importFromSystemClipboard(const std::vector<muse::io::path_t>& filePaths, muse::secs_t startTime) override;
     std::vector<std::string> supportedExtensions() const override;
 
 private:
     bool isProjectEmpty() const;
-    bool importLegacyAup(const muse::io::path_t& filePath);
-    bool importIntoTrackInternal(const muse::io::path_t& filePath, trackedit::TrackId dstTrackId, muse::secs_t startTime,
-                                 bool applyProjectTitle, bool runTempoDetection);
+    muse::Ret importLegacyAup(const muse::io::path_t& filePath);
+    muse::Ret importIntoTrackInternal(const muse::io::path_t& filePath, trackedit::TrackId dstTrackId, muse::secs_t startTime,
+                                      bool applyProjectTitle, bool runTempoDetection);
     void applyImportedProjectTitleIfNeeded(const muse::io::path_t& filePath);
     void addImportedTracks(const muse::io::path_t& fileName, TrackHolders&& newTracks, std::vector<WaveTrack*>* outWaveTracks = nullptr);
 
