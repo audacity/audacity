@@ -13,6 +13,7 @@
 #include "mocks/playbackmock.h"
 #include "mocks/playermock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
+#include "audio/tests/mocks/audiometersmock.h"
 #include "record/recordcommands.h"
 #include "record/tests/mocks/recordcontrollermock.h"
 #include "record/tests/mocks/recordmock.h"
@@ -69,6 +70,7 @@ public:
 
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_controller->audioEngine.set(m_audioEngine);
+        m_controller->meters.set(std::make_shared<NiceMock<audio::AudioMetersMock> >());
 
         m_playbackConfiguration = std::make_shared<NiceMock<PlaybackConfigurationMock> >();
         m_controller->playbackConfiguration.set(m_playbackConfiguration);
@@ -3548,7 +3550,7 @@ TEST_F(PlaybackControllerTests, SuspendMonitoring_RestoresTheOwningProject)
     auto restoreStream = suspend(audio::AudioStreamKind::Monitoring);
 
     ASSERT_TRUE(restoreStream);
-    EXPECT_CALL(*m_audioEngine, startMonitoring(_)).Times(1);
+    EXPECT_CALL(*m_audioEngine, startMonitoring(_, _)).Times(1);
     EXPECT_TRUE(restoreStream());
 }
 
@@ -3565,7 +3567,7 @@ TEST_F(PlaybackControllerTests, SuspendMonitoring_WithoutRecordDevice_DoesNotRes
     auto restoreStream = suspend(audio::AudioStreamKind::Monitoring);
 
     ASSERT_TRUE(restoreStream);
-    EXPECT_CALL(*m_audioEngine, startMonitoring(_)).Times(0);
+    EXPECT_CALL(*m_audioEngine, startMonitoring(_, _)).Times(0);
     EXPECT_TRUE(restoreStream());
 }
 

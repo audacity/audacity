@@ -14,7 +14,7 @@
 #include "context/iglobalcontext.h"
 #include "audio/iaudioengine.h"
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometer.h"
+#include "audio/iaudiometers.h"
 
 namespace au::playback {
 class Au3AudioOutput : public IAudioOutput, public muse::async::Asyncable, public muse::Contextable
@@ -22,6 +22,7 @@ class Au3AudioOutput : public IAudioOutput, public muse::async::Asyncable, publi
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
+    muse::ContextInject<au::audio::IAudioMeters> meters{ this };
 
 public:
     Au3AudioOutput(const muse::modularity::ContextPtr& ctx);
@@ -39,13 +40,9 @@ public:
 private:
     au3::Au3Project* projectRef() const;
 
-    void initMeter();
-
     void notifyAboutSampleRateChanged();
 
     muse::async::Channel<float> m_playbackVolumeChanged;
     muse::async::Channel<audio::sample_rate_t> m_sampleRateChanged;
-
-    const std::shared_ptr<au::au3::Au3AudioMeter> m_outputMeter;
 };
 }

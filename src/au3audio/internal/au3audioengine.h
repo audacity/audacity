@@ -18,15 +18,19 @@
 struct AudioIOStartTransportOptions;
 
 namespace au::au3audio {
+class Au3AudioMeter;
+
 class Au3AudioEngine final : public au::audio::IAudioEngine
 {
 public:
-    Au3AudioEngine() = default;
+    //! NOTE: initAudioIO() must have been called
+    Au3AudioEngine();
+    ~Au3AudioEngine() override;
 
     muse::GlobalInject<au::record::IRecordConfiguration> recordConfiguration;
 
-    void init();
-    void deinit();
+    static void initAudioIO();
+    static void deinitAudioIO();
 
     //! The AudioIO transport options of a project (the ProjectAudioIO::DefaultOptions hook).
     //! With `newDefault` the stream is driven by a DefaultPlaybackPolicy
@@ -55,7 +59,7 @@ public:
     std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group, size_t effectListIndex,
                                                                     const std::string& newEffectId) override;
 
-    void startMonitoring(AudacityProject& project) override;
+    void startMonitoring(AudacityProject& project, const audio::IAudioMeterPtr& captureMeter) override;
     void stopMonitoring() override;
     void setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks) override;
 
@@ -71,6 +75,7 @@ public:
 
     void handleDeviceChange() override;
     muse::String lastErrorString() const override;
+    std::vector<std::pair<double, double> > lostCaptureIntervals() const override;
     double getPlaybackSampleRate() const override;
     void updateTimePosition(unsigned long newlyConsumedSamples) override;
     std::optional<au::audio::AudioCallbackInfo> consumeNextCallbackInfo() override;
@@ -96,5 +101,8 @@ private:
      */
     HeardFrames m_heardFrames;
     bool m_transportUsesDefaultPolicy = false;
+    //! AudioIO only holds on to the meters it feeds weakly
+    std::shared_ptr<Au3AudioMeter> m_playbackMeterSender;
+    std::shared_ptr<Au3AudioMeter> m_captureMeterSender;
 };
 }
