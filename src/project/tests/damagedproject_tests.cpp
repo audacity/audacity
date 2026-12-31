@@ -16,6 +16,7 @@
 #include "au3-project-file-io/ProjectSerializer.h"
 #include "au3-xml/XMLFileReader.h"
 #include "au3-track/Track.h"
+#include "au3-wave-track/WaveTrack.h"
 #include "au3-xml/XMLTagHandler.h"
 #include "au3wrap/internal/au3project.h"
 #include "project/projecterrors.h"
@@ -80,10 +81,10 @@ wxString storedClipXml(const std::vector<int>& blockIds)
         int(blockIds.size()) * BLOCK_SAMPLES, blocks);
 }
 
-wxString trackXml(const wxString& clip, int channel = 0, int linked = 0)
+wxString trackXml(const wxString& clip, int channel = 0, int linked = 0, int rate = RATE)
 {
     return wxString::Format("<wavetrack name=\"track\" channel=\"%d\" linked=\"%d\" rate=\"%d\" sampleformat=\"262159\">%s</wavetrack>",
-                            channel, linked, RATE, clip);
+                            channel, linked, rate, clip);
 }
 
 wxString projectXml(const wxString& tracks)
@@ -218,6 +219,26 @@ TEST_F(DamagedProjectTests, ClipOfOneSampleStillOpens)
 
     //! [THEN] The project opens
     EXPECT_TRUE(load());
+}
+
+TEST_F(DamagedProjectTests, TrackRateAboveOneMHzStillOpens)
+{
+    //! [GIVEN] A track recorded above the former 1 MHz deserialization limit
+    constexpr int rate = 1000001;
+    insertBlock(1);
+    setDocument(projectXml(trackXml(storedClipXml({ 1 }), 0, 0, rate)));
+
+    //! [WHEN] The project is opened
+    au3::Au3ProjectAccessor project(testutils::makeTestContext());
+    ASSERT_TRUE(project.load(m_path.toStdString(), false));
+
+    //! [THEN] Its rate and audio survive deserialization
+    const auto tracks = TrackList::Get(*reinterpret_cast<AudacityProject*>(project.au3ProjectPtr())).Any<WaveTrack>();
+    ASSERT_EQ(tracks.size(), 1);
+    const auto track = *tracks.begin();
+    EXPECT_DOUBLE_EQ(track->GetRate(), rate);
+    EXPECT_EQ(track->GetVisibleSampleCount(), sampleCount(BLOCK_SAMPLES));
+    project.close();
 }
 
 TEST_F(DamagedProjectTests, MissingRightChannelIsRefused)

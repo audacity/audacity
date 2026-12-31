@@ -6,7 +6,6 @@
 
 #include <algorithm>
 #include <exception>
-#include <limits>
 #include <stdexcept>
 
 #include "framework/global/containers.h"
@@ -25,6 +24,7 @@
 #include "au3-audio-devices/DeviceManager.h"
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-project-rate/QualitySettings.h"
+#include "au3-project-rate/SampleRate.h"
 
 using namespace muse;
 using namespace au::audio;
@@ -397,7 +397,7 @@ std::optional<AudioConfiguration> Au3AudioDriverController::normalizedConfigurat
     if (change.defaultSampleRate) {
         // Custom rates are valid, but the legacy setting is an int.
         if (*change.defaultSampleRate == 0
-            || *change.defaultSampleRate > static_cast<uint64_t>(std::numeric_limits<int>::max())) {
+            || *change.defaultSampleRate > static_cast<uint64_t>(SampleRate::Max)) {
             return std::nullopt;
         }
         result.defaultSampleRate = *change.defaultSampleRate;

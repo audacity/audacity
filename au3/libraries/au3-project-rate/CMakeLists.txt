@@ -14,6 +14,7 @@ set( SOURCES
    Decibels.h
    ProjectRate.cpp
    ProjectRate.h
+   SampleRate.h
    QualitySettings.cpp
    QualitySettings.h
 )
