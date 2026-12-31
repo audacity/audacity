@@ -18,13 +18,14 @@ Rectangle {
     property color classicThemeBackground: ui.theme.extra["classic_clip_background_color"]
     property color classicThemeHeader: ui.theme.extra["classic_clip_header_color"]
 
-    readonly property color whiteOverlay: ui.blendColors("transparent", ui.theme.extra["white_color"], 0.3)
-    readonly property color transparentWhite: ui.colorWithAlphaF(ui.theme.extra["white_color"], 0)
+    readonly property color blendBaseColor: ui.theme.isDark ? ui.theme.backgroundPrimaryColor : ui.theme.extra["white_color"]
+    readonly property color whiteOverlay: ui.blendColors("transparent", root.blendBaseColor, 0.3)
+    readonly property color transparentWhite: ui.colorWithAlphaF(root.blendBaseColor, 0)
     property color classicThemeGradient: ui.blendColors(root.whiteOverlay, ui.blendColors("transparent", root.classicThemeBackground, 0.4), 0.5)
     property color colorfulThemeGradient: ui.blendColors(root.whiteOverlay, ui.blendColors("transparent", root.clipColor, 0.4), 0.5)
 
-    readonly property color colorfulHeaderColor: ui.blendColors(ui.theme.extra["white_color"], root.clipColor, 0.3)
-    readonly property color classicHeaderColor: ui.blendColors(ui.theme.extra["white_color"], root.classicThemeHeader, 0.3)
+    readonly property color colorfulHeaderColor: ui.blendColors(root.blendBaseColor, root.clipColor, 0.3)
+    readonly property color classicHeaderColor: ui.blendColors(root.blendBaseColor, root.classicThemeHeader, 0.3)
     readonly property color headerColor: root.currentClipStyle == ClipStyle.COLORFUL ? root.colorfulHeaderColor : root.classicHeaderColor
 
     width: desiredWidth <= 0 ? titleLabel.implicitWidth + 20 : desiredWidth
