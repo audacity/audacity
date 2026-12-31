@@ -100,7 +100,7 @@ private:
 
     void setupConnections();
 
-    bool quit(const muse::io::path_t& installerPath = "");
+    bool quit(muse::IApplication::FinishMode mode = muse::IApplication::FinishMode::Default, const muse::io::path_t& installerPath = "");
     muse::Ret restart();
 
     muse::Ret toggleFullScreen();

@@ -23,8 +23,6 @@
 
 #include "framework/ui/navigationcommands.h"
 
-#include <algorithm>
-
 #include <QApplication>
 #include <QCloseEvent>
 #include <QFileOpenEvent>
@@ -32,6 +30,7 @@
 #include <QMimeData>
 
 #include "framework/global/async/async.h"
+#include "framework/global/async/unblock.h"
 #include "framework/global/defer.h"
 #include "framework/global/log.h"
 #include "framework/global/translation.h"
@@ -76,7 +75,7 @@ void ApplicationActionController::init()
     auto cd = commandDispatcher();
     cd->onRequest(this, APP_QUIT_COMMAND, [this](const Params& params) {
         const muse::io::path_t installerPath = params.at(INSTALLER_PATH_PARAM).toString();
-        return quit(installerPath) ? make_ok() : make_ret(Ret::Code::Cancel);
+        return quit(IApplication::FinishMode::Default, installerPath) ? make_ok() : make_ret(Ret::Code::Cancel);
     });
     cd->onRequest(this, APP_RESTART_COMMAND, [this]() { return restart(); });
     cd->onRequest(this, APP_TOGGLE_FULLSCREEN_COMMAND, [this]() { return toggleFullScreen(); });
@@ -308,7 +307,7 @@ void ApplicationActionController::handleFileOpenEvent(const QFileOpenEvent* even
     }
 }
 
-bool ApplicationActionController::quit(const muse::io::path_t& installerPath)
+bool ApplicationActionController::quit(IApplication::FinishMode mode, const muse::io::path_t& installerPath)
 {
     if (m_quiting) {
         return false;
@@ -319,18 +318,26 @@ bool ApplicationActionController::quit(const muse::io::path_t& installerPath)
         m_quiting = false;
     };
 
-    auto allContexts = application()->contexts();
+    // First ask about project close in the active window
+    // Other windows will be closed later
+    if (!projectFilesController()->closeOpenedProject()) {
+        return false;
+    }
 
-    // Close the current window first, then others
-    auto thisCtx = iocContext();
-    std::stable_partition(allContexts.begin(), allContexts.end(),
-                          [&thisCtx](const auto& ctx) { return ctx == thisCtx; });
+    for (const auto& ctx : application()->contexts()) {
+        if (ctx == iocContext()) {
+            continue;
+        }
 
-    for (const auto& ctx : allContexts) {
         auto pfc = muse::modularity::ioc(ctx)->resolve<project::IProjectFilesController>("appshell");
         if (pfc && !pfc->closeOpenedProject()) {
             return false;
         }
+    }
+
+    if (mode == IApplication::FinishMode::Restart) {
+        application()->restart();
+        return true;
     }
 
     if (!installerPath.empty()) {
@@ -356,19 +363,7 @@ bool ApplicationActionController::quit(const muse::io::path_t& installerPath)
 
 muse::Ret ApplicationActionController::restart()
 {
-    if (!projectFilesController()->closeOpenedProject(false)) {
-        return make_ret(Ret::Code::Cancel);
-    }
-
-    if (multiwindowsProvider()->windowCount() == 1) {
-        application()->restart();
-    } else {
-        multiwindowsProvider()->quitAllAndRestartLast();
-
-        QCoreApplication::exit();
-    }
-
-    return make_ok();
+    return quit(IApplication::FinishMode::Restart) ? make_ok() : make_ret(Ret::Code::Cancel);
 }
 
 muse::Ret ApplicationActionController::toggleFullScreen()
@@ -519,7 +514,8 @@ muse::Ret ApplicationActionController::revertToFactorySettings()
 
         promise.onResolve(this, [this](const muse::IInteractive::Result& res) {
             if (!res.isButton(muse::IInteractive::Button::Cancel)) {
-                restart();
+                // Let the dialog finish closing before shutdown
+                muse::async::Unblock::call(this, [this]() { restart(); });
             }
         });
     });

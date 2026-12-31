@@ -1,8 +1,12 @@
 /*
 * Audacity: A Digital Audio Editor
 */
+#include <vector>
+
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+
+#include <QCoreApplication>
 
 #include "global/tests/mocks/applicationmock.h"
 #include "interactive/tests/mocks/interactivemock.h"
@@ -10,7 +14,6 @@
 
 #include "mocks/appshellconfigurationmock.h"
 #include "project/tests/mocks/projectfilescontrollermock.h"
-#include "multiwindows/tests/mocks/multiwindowsprovidermock.h"
 
 #include "../appshellcommands.h"
 #include "../internal/applicationactioncontroller.h"
@@ -19,6 +22,7 @@ using ::testing::_;
 using ::testing::Return;
 using ::testing::NiceMock;
 using ::testing::HasSubstr;
+using ::testing::InSequence;
 
 using namespace muse;
 using namespace au::appshell;
@@ -28,12 +32,13 @@ class FactoryResetActionTests : public ::testing::Test
 {
 public:
     using CommandCB = muse::rcommand::ICommandDispatcher::CallBack;
+    using ProjectController = NiceMock<au::project::ProjectFilesControllerMock>;
     using WarningPromise = muse::async::Promise<IInteractive::Result>;
     using QuestionPromise = muse::async::Promise<IInteractive::Result>;
 
     void SetUp() override
     {
-        m_controller = new ApplicationActionController(muse::modularity::globalCtx());
+        m_controller = new ApplicationActionController(m_activeContext);
 
         m_commandDispatcher = std::make_shared<NiceMock<muse::rcommand::CommandDispatcherMock> >();
         m_controller->commandDispatcher.set(m_commandDispatcher);
@@ -68,11 +73,8 @@ public:
         m_configuration = std::make_shared<NiceMock<AppShellConfigurationMock> >();
         m_controller->configuration.set(m_configuration);
 
-        m_projectFilesController = std::make_shared<NiceMock<au::project::ProjectFilesControllerMock> >();
-        m_controller->projectFilesController.set(m_projectFilesController);
-
-        m_multiWindowsProvider = std::make_shared<NiceMock<muse::mi::MultiWindowsProviderMock> >();
-        m_controller->multiwindowsProvider.set(m_multiWindowsProvider);
+        m_projectFilesController = registerProjectController(m_activeContext);
+        ON_CALL(*m_application, contexts()).WillByDefault(Return(std::vector { m_activeContext }));
 
         setupWarningDialog();
 
@@ -82,6 +84,22 @@ public:
     void TearDown() override
     {
         delete m_controller;
+        modularity::removeIoC(m_activeContext);
+        modularity::removeIoC(m_otherContext);
+    }
+
+    std::shared_ptr<ProjectController> registerProjectController(const modularity::ContextPtr& ctx)
+    {
+        auto controller = std::make_shared<ProjectController>();
+        modularity::ioc(ctx)->registerExport<au::project::IProjectFilesController>("project", controller);
+        return controller;
+    }
+
+    std::shared_ptr<ProjectController> addOtherWindow()
+    {
+        // The active window must close its project first, regardless of the context order.
+        ON_CALL(*m_application, contexts()).WillByDefault(Return(std::vector { m_otherContext, m_activeContext }));
+        return registerProjectController(m_otherContext);
     }
 
     void setupWarningDialog()
@@ -154,14 +172,15 @@ public:
     }
 
 protected:
+    const modularity::ContextPtr m_activeContext = std::make_shared<modularity::Context>(101);
+    const modularity::ContextPtr m_otherContext = std::make_shared<modularity::Context>(102);
     ApplicationActionController* m_controller = nullptr;
 
     std::shared_ptr<NiceMock<muse::rcommand::CommandDispatcherMock> > m_commandDispatcher;
     std::shared_ptr<NiceMock<InteractiveMock> > m_interactive;
     std::shared_ptr<NiceMock<ApplicationMock> > m_application;
     std::shared_ptr<NiceMock<AppShellConfigurationMock> > m_configuration;
-    std::shared_ptr<NiceMock<au::project::ProjectFilesControllerMock> > m_projectFilesController;
-    std::shared_ptr<NiceMock<muse::mi::MultiWindowsProviderMock> > m_multiWindowsProvider;
+    std::shared_ptr<ProjectController> m_projectFilesController;
 
     std::map<muse::rcommand::Command, CommandCB> m_registeredCommands;
     WarningPromise::Resolve m_warningResolve;
@@ -222,6 +241,7 @@ TEST_F(FactoryResetActionTests, ConfirmWarning_CancelRestart_NoRestart)
     triggerRevertToFactory();
     confirmWarningDialog();
     cancelRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
@@ -233,9 +253,6 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_SingleWindow_Restarts)
     setupRestartDialog();
 
     //! [GIVEN] Single window, project closes successfully
-    ON_CALL(*m_multiWindowsProvider, windowCount())
-    .WillByDefault(Return(size_t(1)));
-
     EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false))
     .WillOnce(Return(true));
 
@@ -250,37 +267,61 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_SingleWindow_Restarts)
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
- * @brief Confirm both dialogs, multi-window — uses quitAllAndRestartLast().
+ * @brief Audacity waits for the restart dialog to close before it closes either project.
  */
-TEST_F(FactoryResetActionTests, ConfirmRestart_MultiWindow_QuitsAll)
+TEST_F(FactoryResetActionTests, ConfirmRestart_ClosesBothProjectsAfterDialogCallbackReturns)
 {
     //! [GIVEN] Restart dialog will appear
     setupRestartDialog();
 
-    //! [GIVEN] Multiple windows, project closes successfully
-    ON_CALL(*m_multiWindowsProvider, windowCount())
-    .WillByDefault(Return(size_t(3)));
-
-    EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false))
-    .WillOnce(Return(true));
+    //! [GIVEN] Two project windows are open
+    auto otherController = addOtherWindow();
+    ::testing::MockFunction<void()> dialogCallbackReturned;
 
     //! [THEN] Settings are reset
-    EXPECT_CALL(*m_configuration, revertToFactorySettings(false, false, false))
-    .Times(1);
+    InSequence order;
+    EXPECT_CALL(*m_configuration, revertToFactorySettings(false, false, false));
+    EXPECT_CALL(dialogCallbackReturned, Call());
 
-    //! [THEN] quitAllAndRestartLast is called (not application()->restart())
-    EXPECT_CALL(*m_multiWindowsProvider, quitAllAndRestartLast())
-    .Times(1);
-
-    EXPECT_CALL(*m_application, restart()).Times(0);
+    //! [THEN] Audacity closes the active project first and restarts after both projects close
+    EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false)).WillOnce(Return(true));
+    EXPECT_CALL(*otherController, closeOpenedProject(false)).WillOnce(Return(true));
+    EXPECT_CALL(*m_application, restart());
 
     //! [WHEN] User confirms both dialogs
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    dialogCallbackReturned.Call();
+    QCoreApplication::processEvents();
+}
+
+/**
+ * @brief The user cancels when Audacity asks to close the second project.
+ */
+TEST_F(FactoryResetActionTests, ConfirmRestart_OtherProjectCloseRejected_NoRestart)
+{
+    //! [GIVEN] Two project windows are open
+    setupRestartDialog();
+    auto otherController = addOtherWindow();
+
+    //! [THEN] No restart occurs
+    EXPECT_CALL(*m_application, restart()).Times(0);
+
+    //! [THEN] The active project closes and the other project stays open
+    InSequence order;
+    EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false)).WillOnce(Return(true));
+    EXPECT_CALL(*otherController, closeOpenedProject(false)).WillOnce(Return(false));
+
+    //! [WHEN] User confirms both dialogs
+    triggerRevertToFactory();
+    confirmWarningDialog();
+    confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 
 /**
@@ -290,6 +331,7 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_ProjectCloseRejected_NoRestart)
 {
     //! [GIVEN] Restart dialog will appear
     setupRestartDialog();
+    auto otherController = addOtherWindow();
 
     //! [GIVEN] Project close is rejected by user
     EXPECT_CALL(*m_projectFilesController, closeOpenedProject(false))
@@ -299,13 +341,14 @@ TEST_F(FactoryResetActionTests, ConfirmRestart_ProjectCloseRejected_NoRestart)
     EXPECT_CALL(*m_configuration, revertToFactorySettings(false, false, false))
     .Times(1);
 
-    //! [THEN] No restart occurs
+    //! [THEN] Audacity does not restart or ask to close the other project
     EXPECT_CALL(*m_application, restart()).Times(0);
-    EXPECT_CALL(*m_multiWindowsProvider, quitAllAndRestartLast()).Times(0);
+    EXPECT_CALL(*otherController, closeOpenedProject(_)).Times(0);
 
     //! [WHEN] User confirms both dialogs
     triggerRevertToFactory();
     confirmWarningDialog();
     confirmRestartDialog();
+    QCoreApplication::processEvents();
 }
 }

@@ -525,12 +525,25 @@ bool ProjectActionsController::quitDiscardingUnsavedChanges()
     return true;
 }
 
+void ProjectActionsController::bringProjectWindowToFront() const
+{
+    if (!iocContext()) {
+        return;
+    }
+
+    const QWindow* window = mainWindow()->qWindow();
+    if (window && !window->isActive()) {
+        mainWindow()->requestShowOnFront();
+    }
+}
+
 bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project)
 {
     if (!project->hasUnsavedChanges()) {
         return true;
     }
 
+    bringProjectWindowToFront();
     const IInteractive::Button btn = askAboutSavingProject(project);
 
     if (btn == IInteractive::Button::Cancel) {
@@ -610,6 +623,7 @@ bool ProjectActionsController::askAboutStoppingCloudSync()
 
     static const Uri CLOUD_PROJECT_SYNC_URI("audacity://project/cloudprojectsyncing");
 
+    bringProjectWindowToFront();
     RetVal<Val> rv = interactive()->openSync(UriQuery(CLOUD_PROJECT_SYNC_URI));
     std::string status = rv.val.toString();
     return status == "stopped" || status == "synced";
