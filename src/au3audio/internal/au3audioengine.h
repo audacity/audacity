@@ -18,7 +18,7 @@
 struct AudioIOStartTransportOptions;
 
 namespace au::au3audio {
-class Au3AudioMeter;
+class Au3AudioMeterSender;
 
 class Au3AudioEngine final : public au::audio::IAudioEngine
 {
@@ -102,7 +102,7 @@ private:
     HeardFrames m_heardFrames;
     bool m_transportUsesDefaultPolicy = false;
     //! AudioIO only holds on to the meters it feeds weakly
-    std::shared_ptr<Au3AudioMeter> m_playbackMeterSender;
-    std::shared_ptr<Au3AudioMeter> m_captureMeterSender;
+    std::shared_ptr<Au3AudioMeterSender> m_playbackMeterSender;
+    std::shared_ptr<Au3AudioMeterSender> m_captureMeterSender;
 };
 }

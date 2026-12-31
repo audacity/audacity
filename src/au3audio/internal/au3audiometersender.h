@@ -11,10 +11,10 @@ namespace au::au3audio {
 /**
  * @brief Adapter class to wrap an IAudioMeter as an IMeterSender
  */
-class Au3AudioMeter : public IMeterSender
+class Au3AudioMeterSender : public IMeterSender
 {
 public:
-    explicit Au3AudioMeter(audio::IAudioMeterPtr audioMeter);
+    explicit Au3AudioMeterSender(audio::IAudioMeterPtr audioMeter);
 
     void push(uint8_t channel, const InterleavedSampleData& sampleData, const std::optional<TrackId>&) override;
     void start(double sampleRate) override;

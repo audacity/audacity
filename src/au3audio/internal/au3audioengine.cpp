@@ -14,7 +14,7 @@
 #include "au3wrap/internal/domaccessor.h"
 #include "au3wrap/internal/wxtypes_convert.h"
 
-#include "au3audiometer.h"
+#include "au3audiometersender.h"
 #include "defaultplaybackpolicy.h"
 #include "au3audioiolistener.h"
 
@@ -205,14 +205,14 @@ std::optional<au::audio::AudioStreamDescriptor> Au3AudioEngine::currentStream() 
 }
 
 namespace {
-std::shared_ptr<IMeterSender> meterSender(std::shared_ptr<Au3AudioMeter>& sender, const au::audio::IAudioMeterPtr& meter)
+std::shared_ptr<IMeterSender> meterSender(std::shared_ptr<Au3AudioMeterSender>& sender, const au::audio::IAudioMeterPtr& meter)
 {
     if (!meter) {
         return nullptr;
     }
     // The same, which a running monitoring may still feed
     if (!sender || sender->audioMeter() != meter) {
-        sender = std::make_shared<Au3AudioMeter>(meter);
+        sender = std::make_shared<Au3AudioMeterSender>(meter);
     }
     return sender;
 }

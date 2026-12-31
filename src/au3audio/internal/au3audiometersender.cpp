@@ -1,15 +1,15 @@
 /*
  * Audacity: A Digital Audio Editor
  */
-#include "au3audiometer.h"
+#include "au3audiometersender.h"
 
 namespace au::au3audio {
-Au3AudioMeter::Au3AudioMeter(audio::IAudioMeterPtr audioMeter)
+Au3AudioMeterSender::Au3AudioMeterSender(audio::IAudioMeterPtr audioMeter)
     : m_audioMeter{std::move(audioMeter)}
 {
 }
 
-void Au3AudioMeter::push(uint8_t channel, const InterleavedSampleData& au3SampleData, const std::optional<TrackId>& trackId)
+void Au3AudioMeterSender::push(uint8_t channel, const InterleavedSampleData& au3SampleData, const std::optional<TrackId>& trackId)
 {
     audio::IAudioMeter::InterleavedSampleData sampleData {
         au3SampleData.buffer,
@@ -21,12 +21,12 @@ void Au3AudioMeter::push(uint8_t channel, const InterleavedSampleData& au3Sample
                            trackId->value) : std::nullopt);
 }
 
-void Au3AudioMeter::start(double sampleRate)
+void Au3AudioMeterSender::start(double sampleRate)
 {
     m_audioMeter->start(sampleRate);
 }
 
-void Au3AudioMeter::stop()
+void Au3AudioMeterSender::stop()
 {
     m_audioMeter->stop();
 }
