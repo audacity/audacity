@@ -32,6 +32,8 @@ public:
     virtual muse::async::Channel<SpectrogramWindowType> windowTypeChanged() const = 0;
     virtual muse::async::Channel<int> winSizeLog2Changed() const = 0;
     virtual muse::async::Channel<int> zeroPaddingFactorChanged() const = 0;
+    virtual muse::async::Channel<SpectrogramBandwidthMode> bandwidthModeChanged() const = 0;
+    virtual muse::async::Channel<SpectrogramQfactor> qfactorChanged() const = 0;
     virtual muse::async::Notification someSettingChanged() const = 0;
 };
 } // namespace au::spectrogram

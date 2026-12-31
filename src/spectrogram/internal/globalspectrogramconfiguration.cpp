@@ -21,6 +21,8 @@ static const muse::Settings::Key ALGORITHM(moduleName, "spectrogram/algorithm");
 static const muse::Settings::Key WINDOW_TYPE(moduleName, "spectrogram/windowType");
 static const muse::Settings::Key WIN_SIZE_LOG2(moduleName, "spectrogram/winSizeLog2");
 static const muse::Settings::Key ZERO_PADDING_FACTOR(moduleName, "spectrogram/zeroPaddingFactor");
+static const muse::Settings::Key BANDWIDTH_MODE(moduleName, "spectrogram/bandwidthMode");
+static const muse::Settings::Key Q_FACTOR(moduleName, "spectrogram/qfactor");
 }
 
 void GlobalSpectrogramConfiguration::init()
@@ -94,6 +96,18 @@ void GlobalSpectrogramConfiguration::init()
     muse::settings()->setDefaultValue(ZERO_PADDING_FACTOR, muse::Val(2));
     muse::settings()->valueChanged(ZERO_PADDING_FACTOR).onReceive(this, [this](const muse::Val& val) {
         m_zeroPaddingFactorChanged.send(val.toInt());
+        m_someSettingChanged.notify();
+    });
+
+    muse::settings()->setDefaultValue(BANDWIDTH_MODE, muse::Val(0));
+    muse::settings()->valueChanged(BANDWIDTH_MODE).onReceive(this, [this](const muse::Val& val) {
+        m_bandwidthModeChanged.send(val.toEnum<SpectrogramBandwidthMode>());
+        m_someSettingChanged.notify();
+    });
+
+    muse::settings()->setDefaultValue(Q_FACTOR, muse::Val(4));
+    muse::settings()->valueChanged(Q_FACTOR).onReceive(this, [this](const muse::Val& val) {
+        m_qfactorChanged.send(val.toEnum<SpectrogramQfactor>());
         m_someSettingChanged.notify();
     });
 }
@@ -312,6 +326,42 @@ void GlobalSpectrogramConfiguration::setZeroPaddingFactor(int value)
 muse::async::Channel<int> GlobalSpectrogramConfiguration::zeroPaddingFactorChanged() const
 {
     return m_zeroPaddingFactorChanged;
+}
+
+SpectrogramBandwidthMode GlobalSpectrogramConfiguration::bandwidthMode()
+{
+    return muse::settings()->value(BANDWIDTH_MODE).toEnum<SpectrogramBandwidthMode>();
+}
+
+void GlobalSpectrogramConfiguration::setBandwidthMode(SpectrogramBandwidthMode value)
+{
+    if (bandwidthMode() == value) {
+        return;
+    }
+    muse::settings()->setSharedValue(BANDWIDTH_MODE, muse::Val(value));
+}
+
+muse::async::Channel<SpectrogramBandwidthMode> GlobalSpectrogramConfiguration::bandwidthModeChanged() const
+{
+    return m_bandwidthModeChanged;
+}
+
+SpectrogramQfactor GlobalSpectrogramConfiguration::qfactor()
+{
+    return muse::settings()->value(Q_FACTOR).toEnum<SpectrogramQfactor>();
+}
+
+void GlobalSpectrogramConfiguration::setQfactor(SpectrogramQfactor value)
+{
+    if (qfactor() == value) {
+        return;
+    }
+    muse::settings()->setSharedValue(Q_FACTOR, muse::Val(value));
+}
+
+muse::async::Channel<SpectrogramQfactor> GlobalSpectrogramConfiguration::qfactorChanged() const
+{
+    return m_qfactorChanged;
 }
 
 muse::async::Notification GlobalSpectrogramConfiguration::someSettingChanged() const
