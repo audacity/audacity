@@ -39,7 +39,7 @@ void BPMModel::setValue(double value)
 
 void BPMModel::reloadFormatter()
 {
-    static const QString FORMAT = "1000bpm"; // translate
+    static const QString FORMAT = "1000 bpm";
 
     m_formatter = std::make_shared<NumericFormatter>(FORMAT);
 

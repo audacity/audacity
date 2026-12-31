@@ -34,6 +34,10 @@ QString translatedFieldLabel(QString label)
 
 QString translatedUnit(const QString& label, int count)
 {
+    if (label == " bpm") {
+        return muse::qtrc("effects/units", "bpm");
+    }
+
     // Qt returns the plural source text when there is no translation for English.
     if (label == " samples") {
         //: Audio sample unit after a number. The time display supplies the digits.
