@@ -22,7 +22,7 @@ execute_process(
     COMMAND cmake --fresh --preset ${PRESET}
         -DAU4_BUILD_MODE=${APP_BUILD_MODE}
         -DCMAKE_BUILD_NUMBER=${BUILD_NUMBER}
-        -DAU4_REVISION=${BUILD_REVISION}
+        -DMUSE_APP_REVISION=${BUILD_REVISION}
     COMMAND_ERROR_IS_FATAL ANY
 )
 execute_process(

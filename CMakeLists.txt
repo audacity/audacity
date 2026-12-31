@@ -61,7 +61,7 @@ set(AU4_BUILD_MODE "dev" CACHE STRING "Build mode")
 # - testing - for testing versions (alpha, beta, RC)
 # - release - for stable release builds
 
-set(AU4_REVISION "" CACHE STRING "Build revision")
+set(MUSE_APP_REVISION "" CACHE STRING "Build revision")
 
 # Modules (alphabetical order please)
 option(AU_BUILD_APPSHELL_MODULE "Build appshell module" ON)
