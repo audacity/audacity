@@ -175,6 +175,7 @@ BuiltinEffectBase {
 
                         minValue: 1
                         maxValue: 1000000
+                        decimals: 6
 
                         //: Abbreviation of hertz, used as a unit suffix
                         measureUnitsSymbol: qsTrc("global", "Hz")
@@ -197,6 +198,7 @@ BuiltinEffectBase {
 
                         minValue: 1
                         maxValue: 1000000
+                        decimals: 6
 
                         measureUnitsSymbol: qsTrc("global", "Hz")
 
