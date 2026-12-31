@@ -38,7 +38,17 @@ Spec repeats(QString title)
 }
 }
 
-std::vector<Spec> DistortionSettingSpecs::specs(int tableType)
+std::vector<Spec> DistortionSettingSpecs::specs()
+{
+    return {
+        { DistortionEffect::DCBlock,
+          //: Label of the Distortion effect checkbox that removes the DC offset (a constant shift away from zero) from the result
+          muse::qtrc("effects/distortion", "DC blocking filter"),
+          units::none() },
+    };
+}
+
+std::vector<Spec> DistortionSettingSpecs::knobSpecs(int tableType)
 {
     //: Label of the Distortion effect knob that sets how strong the distortion is
     const QString distortionAmount = muse::qtrc("effects/distortion", "Distortion amount");
