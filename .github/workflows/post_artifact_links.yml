@@ -1,0 +1,37 @@
+name: '[AU4] Update artifact links'
+
+# Posts urls to build artifacts in a PR comments
+
+on:
+  workflow_run:
+    workflows: ['\[AU4\] Build: Linux', '\[AU4\] Build: macOS', '\[AU4\] Build: Windows']
+    types: [requested, completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+concurrency:
+  # One update at a time for a commit: each update writes the links of all its builds
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+
+env:
+  CI_DIR: buildscripts/ci
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Clone repository
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+        sparse-checkout: buildscripts/ci/tools
+
+    - name: Update the comment
+      env:
+        GH_TOKEN: ${{ github.token }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: bash ${CI_DIR}/tools/comment_build_links.sh "$HEAD_SHA"
