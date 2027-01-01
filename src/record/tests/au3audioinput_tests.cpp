@@ -5,7 +5,13 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
+#include <QGuiApplication>
+#include <QWindow>
+
 #include "../internal/au3/au3audioinput.h"
+
+#include "global/tests/mocks/applicationmock.h"
+#include "ui/tests/mocks/mainwindowmock.h"
 
 #include "context/tests/mocks/globalcontextmock.h"
 #include "project/tests/mocks/audacityprojectmock.h"
@@ -15,6 +21,8 @@
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
 
 #include "au3audio/tests/mocks/audioenginemock.h"
+#include "audio/tests/mocks/audiometersmock.h"
+#include "audio/tests/mocks/audioconfigurationmock.h"
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 #include "playback/tests/mocks/playbackcontrollermock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -58,6 +66,7 @@ public:
         m_audioEngine = std::make_shared<NiceMock<audio::AudioEngineMock> >();
         m_meterController = std::make_shared<NiceMock<RecordMeterControllerMock> >();
         m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
+        m_audioConfiguration = std::make_shared<NiceMock<audio::AudioConfigurationMock> >();
 
         ON_CALL(*m_globalContext, currentProjectChanged()).WillByDefault(Return(m_projectChanged));
         ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_currentProject));
@@ -77,22 +86,34 @@ public:
         ON_CALL(*m_audioDriverController, inputDevices())
         .WillByDefault(Return(std::vector<std::string> { "Test Input Device" }));
         ON_CALL(*m_audioDriverController, inputChannelsAvailable()).WillByDefault(Return(2));
-        audio::AudioConfiguration audioConfiguration;
-        audioConfiguration.inputChannels = 2;
-        ON_CALL(*m_audioDriverController, configuration()).WillByDefault(Return(audioConfiguration));
+        ON_CALL(*m_audioConfiguration, inputChannels()).WillByDefault(Invoke([this]() { return m_inputChannels; }));
+        ON_CALL(*m_audioConfiguration, configurationChanged()).WillByDefault(Return(m_configurationChanged));
+
+        m_otherContext = std::make_shared<muse::modularity::Context>(302);
+        m_application = std::make_shared<NiceMock<muse::ApplicationMock> >();
+        ON_CALL(*m_application, contexts())
+        .WillByDefault(Return(std::vector<muse::modularity::ContextPtr> { m_context, m_otherContext }));
+        auto mainWindow = std::make_shared<NiceMock<muse::ui::MainWindowMock> >();
+        ON_CALL(*mainWindow, qWindow()).WillByDefault(Return(&m_window));
+        auto otherMainWindow = std::make_shared<NiceMock<muse::ui::MainWindowMock> >();
+        ON_CALL(*otherMainWindow, qWindow()).WillByDefault(Return(&m_otherWindow));
+        muse::modularity::ioc(m_otherContext)->registerExport<muse::ui::IMainWindow>(MODULE_NAME, otherMainWindow);
 
         auto ioc = muse::modularity::ioc(m_context);
         ioc->registerExport<context::IGlobalContext>(MODULE_NAME, m_globalContext);
+        ioc->registerExport<audio::IAudioMeters>(MODULE_NAME, std::make_shared<NiceMock<audio::AudioMetersMock> >());
         ioc->registerExport<playback::IPlaybackController>(MODULE_NAME, m_playbackController);
         ioc->registerExport<IRecordController>(MODULE_NAME, m_recordController);
         ioc->registerExport<trackedit::ISelectionController>(MODULE_NAME, m_selectionController);
         ioc->registerExport<trackedit::ITrackNavigationController>(MODULE_NAME, m_trackNavigationController);
+        ioc->registerExport<muse::ui::IMainWindow>(MODULE_NAME, mainWindow);
 
         auto globalIoc = muse::modularity::globalIoc();
         globalIoc->registerExport<IRecordConfiguration>(MODULE_NAME, m_recordConfiguration);
         globalIoc->registerExport<audio::IAudioEngine>(MODULE_NAME, m_audioEngine);
         globalIoc->registerExport<IRecordMeterController>(MODULE_NAME, m_meterController);
         globalIoc->registerExport<audio::IAudioDriverController>(MODULE_NAME, m_audioDriverController);
+        globalIoc->registerExport<audio::IAudioConfiguration>(MODULE_NAME, m_audioConfiguration);
 
         initTestProject();
     }
@@ -114,7 +135,9 @@ public:
         globalIoc->unregister<audio::IAudioEngine>(MODULE_NAME);
         globalIoc->unregister<IRecordMeterController>(MODULE_NAME);
         globalIoc->unregister<audio::IAudioDriverController>(MODULE_NAME);
+        globalIoc->unregister<audio::IAudioConfiguration>(MODULE_NAME);
         muse::modularity::removeIoC(m_context);
+        muse::modularity::removeIoC(m_otherContext);
     }
 
     void initTestProject()
@@ -150,7 +173,21 @@ public:
     void openProject()
     {
         m_input = std::make_shared<Au3AudioInput>(m_context);
+        m_input->application.set(m_application);
         m_projectChanged.notify();
+    }
+
+    static void focus(QWindow& window)
+    {
+        emit qGuiApp->focusWindowChanged(&window);
+    }
+
+    void changeInputChannels(int channels)
+    {
+        m_inputChannels = channels;
+        audio::AudioConfigurationDelta delta;
+        delta.fields = audio::fieldMask(audio::AudioConfigurationField::InputChannels);
+        m_configurationChanged.send(delta);
     }
 
     static audio::MonitoredTrack monitored(const Au3WaveTrack* track)
@@ -163,6 +200,11 @@ public:
     std::shared_ptr<Au3AudioInput> m_input;
 
     muse::modularity::ContextPtr m_context;
+    muse::modularity::ContextPtr m_otherContext;
+    std::shared_ptr<muse::ApplicationMock> m_application;
+    QWindow m_window;
+    QWindow m_otherWindow;
+    QWindow m_dialog;
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
     std::shared_ptr<project::AudacityProjectMock> m_currentProject;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
@@ -174,10 +216,13 @@ public:
     std::shared_ptr<audio::AudioEngineMock> m_audioEngine;
     std::shared_ptr<RecordMeterControllerMock> m_meterController;
     std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
+    std::shared_ptr<audio::AudioConfigurationMock> m_audioConfiguration;
 
     muse::async::Notification m_projectChanged;
     muse::async::Notification m_playingChanged;
     muse::async::Notification m_recordingChanged;
+    muse::async::Channel<audio::AudioConfigurationDelta> m_configurationChanged;
+    int m_inputChannels = 2;
     muse::async::Channel<trackedit::Track, int> m_trackMoved;
     bool m_playing = false;
     MonitoredTracks m_monitoredTracks;
@@ -294,5 +339,52 @@ TEST_F(Au3AudioInputTests, NoTrackIsMonitoredWhileRecording)
 
     //! [THEN] No track is monitored
     EXPECT_TRUE(m_monitoredTracks.empty());
+}
+
+TEST_F(Au3AudioInputTests, MonitoringFollowsTheFocusedProjectWindow)
+{
+    //! [GIVEN] A monitored track, and another project's window focused, which took the monitoring over
+    Au3WaveTrack* track = addTrack(1, true);
+    openProject();
+    focus(m_otherWindow);
+    m_monitoredTracks.clear();
+
+    //! [WHEN] This project's window is focused again
+    focus(m_window);
+
+    //! [THEN] The track is monitored again
+    EXPECT_EQ(m_monitoredTracks, (MonitoredTracks { monitored(track) }));
+}
+
+TEST_F(Au3AudioInputTests, ProjectInTheBackgroundLeavesMonitoringAlone)
+{
+    //! [GIVEN] Two monitored tracks, and another project's window focused
+    addTrack(1, true);
+    addTrack(1, true);
+    openProject();
+    focus(m_otherWindow);
+    const int calls = m_setMonitoredTracksCalls;
+
+    //! [WHEN] The input channels change, which every project hears of
+    changeInputChannels(1);
+
+    //! [THEN] This project doesn't touch the monitoring
+    EXPECT_EQ(m_setMonitoredTracksCalls, calls);
+}
+
+TEST_F(Au3AudioInputTests, FocusingADialogKeepsTheMonitoring)
+{
+    //! [GIVEN] Two monitored tracks, and a dialog focused
+    addTrack(1, true);
+    addTrack(1, true);
+    openProject();
+    const MonitoredTracks before = m_monitoredTracks;
+    focus(m_dialog);
+
+    //! [WHEN] The input channels change
+    changeInputChannels(1);
+
+    //! [THEN] This project still updates the monitoring
+    EXPECT_NE(m_monitoredTracks, before);
 }
 }

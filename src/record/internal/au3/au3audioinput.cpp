@@ -4,13 +4,12 @@
 
 #include "au3audioinput.h"
 
-#include "global/async/async.h"
+#include <QGuiApplication>
 
-#include "au3-audio-io/ProjectAudioIO.h"
+#include "global/async/async.h"
 #include "au3-wave-track/WaveTrack.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometerfactory.h"
 
 #include "au3recordingtracks.h"
 
@@ -24,8 +23,12 @@ using namespace au::playback;
 using namespace au::au3;
 
 Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
-    : muse::Contextable(ctx), m_inputMeter{au::au3::createAudioMeter()}
+    : muse::Contextable(ctx)
 {
+    m_focusWindowChangedConnection = QObject::connect(qGuiApp, &QGuiApplication::focusWindowChanged, [this](QWindow* window) {
+        onFocusWindowChanged(window);
+    });
+
     globalContext()->currentProjectChanged().onNotify(this, [this](){
         m_monitoredTracks.clear();
         audioEngine()->setMonitoredTracks(m_monitoredTracks);
@@ -35,9 +38,9 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
             return;
         }
 
-        m_inputChannelsCount = audioDriverController()->configuration().inputChannels;
-
-        initMeter();
+        // A project opens in front
+        m_isActiveProject = true;
+        m_inputChannelsCount = audioConfiguration()->inputChannels();
 
         updateMonitoredTracks();
         updateAudioEngineMonitoring();
@@ -65,9 +68,15 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
             updateAudioEngineMonitoring();
         }, muse::async::Asyncable::Mode::SetReplace);
 
-        audioDriverController()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
+        audioEngine()->streamStopped().onNotify(this, [this]() {
+            // the transport of another project may have ended
+            updateMonitoredTracks();
+            updateAudioEngineMonitoring();
+        }, muse::async::Asyncable::Mode::SetReplace);
+
+        audioConfiguration()->configurationChanged().onReceive(this, [this](const audio::AudioConfigurationDelta& delta) {
             if (delta.contains(audio::AudioConfigurationField::InputChannels)) {
-                m_inputChannelsCount = audioDriverController()->configuration().inputChannels;
+                m_inputChannelsCount = audioConfiguration()->inputChannels();
                 updateMonitoredTracks();
                 updateAudioEngineMonitoring();
             }
@@ -84,6 +93,51 @@ Au3AudioInput::Au3AudioInput(const muse::modularity::ContextPtr& ctx)
             updateAudioEngineMonitoring();
         }, muse::async::Asyncable::Mode::SetReplace);
     });
+}
+
+Au3AudioInput::~Au3AudioInput()
+{
+    QObject::disconnect(m_focusWindowChangedConnection);
+}
+
+void Au3AudioInput::onFocusWindowChanged(const QWindow* window)
+{
+    const QWindow* ownWindow = mainWindow() ? mainWindow()->qWindow() : nullptr;
+    if (!window || !ownWindow) {
+        return;
+    }
+
+    if (window != ownWindow) {
+        if (isProjectWindow(window)) {
+            m_isActiveProject = false;
+        }
+        return;
+    }
+
+    if (m_isActiveProject || !globalContext()->currentProject()) {
+        return;
+    }
+
+    m_isActiveProject = true;
+    // the previously active project's
+    m_monitoredTracks.clear();
+    audioEngine()->setMonitoredTracks(m_monitoredTracks);
+    updateMonitoredTracks();
+    updateAudioEngineMonitoring();
+}
+
+bool Au3AudioInput::isProjectWindow(const QWindow* window) const
+{
+    if (!application()) {
+        return false;
+    }
+    for (const auto& ctx : application()->contexts()) {
+        const auto projectWindow = muse::modularity::ioc(ctx)->resolve<muse::ui::IMainWindow>("record");
+        if (projectWindow && projectWindow->qWindow() == window) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void Au3AudioInput::subscribeToTrackChanges()
@@ -126,6 +180,10 @@ void Au3AudioInput::onRecordingTracksChanged()
 
 bool Au3AudioInput::updateMonitoredTracks()
 {
+    if (!m_isActiveProject) {
+        return false;
+    }
+
     std::vector<audio::MonitoredTrack> tracks;
     Au3Project* project = isTransportActive() ? nullptr : projectRef();
     if (project) {
@@ -141,17 +199,6 @@ bool Au3AudioInput::updateMonitoredTracks()
     m_monitoredTracks = std::move(tracks);
     audioEngine()->setMonitoredTracks(m_monitoredTracks);
     return true;
-}
-
-void Au3AudioInput::initMeter()
-{
-    Au3Project* project = projectRef();
-    if (!project) {
-        return;
-    }
-
-    auto& projectAudioIO = ProjectAudioIO::Get(*project);
-    projectAudioIO.SetCaptureMeter(m_inputMeter);
 }
 
 float Au3AudioInput::recordVolume() const
@@ -174,13 +221,13 @@ muse::async::Channel<float> Au3AudioInput::recordVolumeChanged() const
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioInput::recordSignalChanges() const
 {
-    return m_inputMeter->dataChanged();
+    return meters()->captureMeter()->dataChanged();
 }
 
 muse::async::Channel<au::audio::audioch_t, au::audio::MeterSignal> Au3AudioInput::recordTrackSignalChanges(
     int64_t key) const
 {
-    return m_inputMeter->dataChanged(audio::IAudioMeter::TrackId { key });
+    return meters()->captureMeter()->dataChanged(audio::IAudioMeter::TrackId { key });
 }
 
 void Au3AudioInput::startAudioEngineMonitoring() const
@@ -190,7 +237,7 @@ void Au3AudioInput::startAudioEngineMonitoring() const
         if (!project) {
             return;
         }
-        audioEngine()->startMonitoring(*project);
+        audioEngine()->startMonitoring(*project, meters()->captureMeter());
     });
 }
 
@@ -203,6 +250,10 @@ void Au3AudioInput::stopAudioEngineMonitoring() const
 
 void Au3AudioInput::updateAudioEngineMonitoring() const
 {
+    if (!m_isActiveProject) {
+        return;
+    }
+
     if (audioEngineShouldBeMonitoring()) {
         startAudioEngineMonitoring();
     } else {

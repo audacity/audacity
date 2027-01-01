@@ -3,7 +3,7 @@
  */
 #include <gtest/gtest.h>
 
-#include "au3-audio-devices/AudioIOBase.h"
+#include "au3-audio-io/AudioIOBase.h"
 #include "au3-audio-io/PlaybackSchedule.h"
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-track/Track.h"

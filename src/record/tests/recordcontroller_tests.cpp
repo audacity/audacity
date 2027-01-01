@@ -15,7 +15,7 @@
 #include "trackedit/tests/mocks/trackeditinteractionmock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
 #include "trackedit/tests/mocks/tracknavigationcontrollermock.h"
-#include "audio/tests/mocks/audiodrivercontrollermock.h"
+#include "audio/tests/mocks/audioconfigurationmock.h"
 
 #include "mocks/recordmock.h"
 #include "mocks/recordconfigurationmock.h"
@@ -44,7 +44,7 @@ public:
         m_trackNavigationController = std::make_shared<NiceMock<trackedit::TrackNavigationControllerMock> >();
         m_trackeditInteraction = std::make_shared<NiceMock<trackedit::TrackeditInteractionMock> >();
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
-        m_audioDriverController = std::make_shared<NiceMock<audio::AudioDriverControllerMock> >();
+        m_audioConfiguration = std::make_shared<NiceMock<audio::AudioConfigurationMock> >();
 
         m_controller->globalContext.set(m_globalContext);
         m_controller->playbackController.set(m_playbackController);
@@ -55,12 +55,10 @@ public:
         m_controller->tracksInteraction.set(m_tracksInteraction);
         m_controller->trackNavigationController.set(m_trackNavigationController);
         m_controller->trackeditInteraction.set(m_trackeditInteraction);
-        m_controller->audioDriverController.set(m_audioDriverController);
+        m_controller->audioConfiguration.set(m_audioConfiguration);
 
-        audio::AudioConfiguration audioConfiguration;
-        audioConfiguration.inputChannels = 2;
-        ON_CALL(*m_audioDriverController, configuration())
-        .WillByDefault(Return(audioConfiguration));
+        ON_CALL(*m_audioConfiguration, inputChannels())
+        .WillByDefault(Return(2));
 
         ON_CALL(*m_globalContext, playbackState())
         .WillByDefault(Return(m_playbackState));
@@ -119,7 +117,7 @@ public:
     std::shared_ptr<trackedit::TrackNavigationControllerMock> m_trackNavigationController;
     std::shared_ptr<trackedit::TrackeditInteractionMock> m_trackeditInteraction;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
-    std::shared_ptr<audio::AudioDriverControllerMock> m_audioDriverController;
+    std::shared_ptr<audio::AudioConfigurationMock> m_audioConfiguration;
 };
 
 TEST_F(RecordControllerTests, LeadInRecordingStartsFromPlayheadNotSelectionStart)

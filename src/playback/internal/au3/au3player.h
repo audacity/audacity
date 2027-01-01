@@ -12,6 +12,7 @@
 #include "trackedit/iselectioncontroller.h"
 #include "context/iglobalcontext.h"
 #include "audio/iaudioengine.h"
+#include "audio/iaudiometers.h"
 
 #include "au3wrap/au3types.h"
 
@@ -28,6 +29,7 @@ class Au3Player : public IPlayer, public muse::async::Asyncable, public muse::Co
 
     muse::ContextInject<context::IGlobalContext> globalContext{ this };
     muse::ContextInject<au::trackedit::ISelectionController> selectionController{ this };
+    muse::ContextInject<audio::IAudioMeters> meters{ this };
 
 public:
 

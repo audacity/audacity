@@ -20,6 +20,8 @@
 #include "trackedit/iselectioncontroller.h"
 #include "trackedit/internal/itracknavigationcontroller.h"
 #include "audio/iaudioengine.h"
+#include "audio/iaudiometers.h"
+#include "audio/iaudioconfiguration.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "au3wrap/au3types.h"
 #include "playback/iplaybackconfiguration.h"
@@ -29,17 +31,18 @@
 #include "au3recordingtracks.h"
 
 struct TransportSequences;
-struct AudioIOStartTransportOptions;
 
 namespace au::record {
 class Au3Record : public IRecord, public muse::async::Asyncable, public muse::Contextable
 {
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
     muse::GlobalInject<record::IRecordConfiguration> recordConfiguration;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
     muse::GlobalInject<playback::IPlaybackConfiguration> playbackConfiguration;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
+    muse::ContextInject<audio::IAudioMeters> meters{ this };
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher{ this };
     muse::ContextInject<muse::IInteractive> interactive{ this };
     muse::ContextInject<au::trackedit::IProjectHistory> projectHistory{ this };

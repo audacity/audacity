@@ -6,11 +6,16 @@
 
 #include <vector>
 
+#include <QMetaObject>
+
 #include "framework/global/async/asyncable.h"
+#include "framework/global/iapplication.h"
 #include "framework/global/modularity/ioc.h"
+#include "framework/ui/imainwindow.h"
 
 #include "au3wrap/au3types.h"
-#include "au3wrap/internal/au3audiometer.h"
+#include "audio/iaudiometers.h"
+#include "audio/iaudioconfiguration.h"
 #include "audio/driver/iaudiodrivercontroller.h"
 #include "audio/iaudioengine.h"
 #include "context/iglobalcontext.h"
@@ -25,19 +30,26 @@
 namespace au::record {
 class Au3AudioInput : public IAudioInput, public muse::async::Asyncable, public muse::Contextable
 {
+    friend class Au3AudioInputTests;
+
     muse::GlobalInject<record::IRecordConfiguration> configuration;
     muse::GlobalInject<au::audio::IAudioEngine> audioEngine;
     muse::GlobalInject<record::IRecordMeterController> meterController;
+    muse::GlobalInject<audio::IAudioConfiguration> audioConfiguration;
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<muse::IApplication> application;
 
     muse::ContextInject<au::context::IGlobalContext> globalContext{ this };
+    muse::ContextInject<au::audio::IAudioMeters> meters{ this };
     muse::ContextInject<playback::IPlaybackController> playbackController{ this };
     muse::ContextInject<record::IRecordController> controller{ this };
     muse::ContextInject<trackedit::ISelectionController> selectionController{ this };
     muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController{ this };
+    muse::ContextInject<muse::ui::IMainWindow> mainWindow{ this };
 
 public:
     Au3AudioInput(const muse::modularity::ContextPtr& ctx);
+    ~Au3AudioInput() override;
 
     float recordVolume() const override;
     void setRecordVolume(float volume) override;
@@ -49,7 +61,9 @@ public:
 private:
     au3::Au3Project* projectRef() const;
 
-    void initMeter();
+    void onFocusWindowChanged(const QWindow* window);
+    bool isProjectWindow(const QWindow* window) const;
+
     bool isTrackMeterMonitoring() const;
     void subscribeToTrackChanges();
     void onRecordingTracksChanged();
@@ -63,8 +77,10 @@ private:
     bool audioEngineShouldBeMonitoring() const;
 
     mutable muse::async::Channel<float> m_recordVolumeChanged;
-    const std::shared_ptr<au::au3::Au3AudioMeter> m_inputMeter;
     int m_inputChannelsCount{};
     std::vector<audio::MonitoredTrack> m_monitoredTracks;
+    //! The monitoring is that of the project whose window was focused last
+    bool m_isActiveProject = false;
+    QMetaObject::Connection m_focusWindowChangedConnection;
 };
 }

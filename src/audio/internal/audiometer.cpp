@@ -8,7 +8,6 @@
 #include "audiometer.h"
 #include "auqttimer.h"
 
-#include "global/log.h"
 #include "global/types/ratio.h" // muse::linear_to_db
 
 namespace au::audio {
@@ -71,17 +70,22 @@ AudioMeter::AudioMeter(std::unique_ptr<ITimer> playingTimer, std::unique_ptr<ITi
             }
         }
 
-        QueueItem item;
-        while (m_lockFreeQueue.Get(item)) {
-            m_mainThreadQueue.emplace(item);
+        Level level;
+        while (m_source && m_source->pop(level)) {
+            if (static_cast<int>(level.frames) > m_maxFramesPerPush) {
+                m_maxFramesPerPush = static_cast<int>(level.frames);
+                const auto hangoverTime = m_maxFramesPerPush / m_sampleRate;
+                m_hangoverCount = std::ceil(hangoverTime / updatePeriod);
+            }
+            m_mainThreadQueue.emplace(level);
         }
 
         const auto now = std::chrono::steady_clock::now();
         while (!m_mainThreadQueue.empty() && now >= m_mainThreadQueue.front().dacTime) {
-            const QueueItem& item = m_mainThreadQueue.front();
+            const Level& item = m_mainThreadQueue.front();
             auto& levels = m_trackData[item.trackId].channelLevels[item.channel];
-            maybeBumpUp(levels.peak, item.sample.peak, m_hangoverCount.load());
-            maybeBumpUp(levels.rms, item.sample.rms, m_hangoverCount.load());
+            maybeBumpUp(levels.peak, item.peak, m_hangoverCount);
+            maybeBumpUp(levels.rms, item.rms, m_hangoverCount);
             m_mainThreadQueue.pop();
         }
 
@@ -101,56 +105,19 @@ AudioMeter::AudioMeter(std::unique_ptr<ITimer> playingTimer, std::unique_ptr<ITi
     });
 }
 
-AudioMeter::QueueSample AudioMeter::getSamplesMaxValue(const float* buffer, size_t frames, size_t step)
-{
-    const auto* sptr = buffer;
-    float peak = 0.0f;
-    float rms = 0.0f;
-
-    for (unsigned long i = 0; i < frames; i++) {
-        peak = std::max(peak, std::fabs(*sptr));
-        rms += (*sptr) * (*sptr);
-        sptr += step;
-    }
-
-    rms = std::sqrt(rms / static_cast<float>(frames));
-
-    return AudioMeter::QueueSample{ std::min(peak, 1.0f), std::min(rms, 1.0f) };
-}
-
-void AudioMeter::push(uint8_t channel, const InterleavedSampleData& sampleData, const std::optional<TrackId>& trackId)
-{
-    if (!m_running.load()) {
-        if (!m_warningIssued) {
-            m_warningIssued = true;
-            LOGW() << "AudioMeter::push called while not running";
-        }
-        return;
-    }
-    if (static_cast<int>(sampleData.frames) > m_maxFramesPerPush) {
-        m_maxFramesPerPush = static_cast<int>(sampleData.frames);
-        const auto hangoverTime = m_maxFramesPerPush / m_sampleRate;
-        m_hangoverCount.store(std::ceil(hangoverTime / updatePeriod));
-    }
-    const QueueSample value = getSamplesMaxValue(sampleData.buffer, sampleData.frames, sampleData.nChannels);
-    m_lockFreeQueue.Put(QueueItem { trackId.value_or(TrackId { MainMeterTrackId }), channel, value, sampleData.dacTime });
-}
-
-void AudioMeter::start(double sampleRate)
+void AudioMeter::start(double sampleRate, IAudioMeterSource& source)
 {
     // Levels left from the previous stream keep decaying, so that meters no longer fed fall to silence
     m_stoppingTimer->stop();
     m_playingTimer->start();
     m_sampleRate = sampleRate;
-    m_running.store(true);
+    m_source = &source;
     m_maxFramesPerPush = 0;
 }
 
 void AudioMeter::stop()
 {
-    m_warningIssued = false;
-    m_running.store(false);
-    m_lockFreeQueue.Clear();
+    m_source = nullptr;
     decltype(m_mainThreadQueue) emptyQueue;
     m_mainThreadQueue.swap(emptyQueue);
     m_stoppingTimer->start();

@@ -13,8 +13,6 @@
 #include "framework/global/log.h"
 #include "framework/global/containers.h"
 
-#include "au3-audio-io/AudioIO.h"
-#include "au3-audio-io/ProjectAudioIO.h"
 #include "au3-label-track/LabelTrack.h"
 #include "au3-mixer/Envelope.h"
 #include "au3-time-frequency-selection/ViewInfo.h"
@@ -277,7 +275,7 @@ RetVal<WritableSampleTrackArray> Au3Record::chooseRecordingTracks(Au3Project& pr
         return make_ret(Err::MismatchedSamplingRatesError);
     }
 
-    const int recordingChannels = std::max(0, audioDriverController()->configuration().inputChannels);
+    const int recordingChannels = std::max(0, audioConfiguration()->inputChannels());
     return RetVal<WritableSampleTrackArray>::make_ok(
         ChooseRecordingTracks(project, selectedTracks, trackNavigationController()->focusedTrack(), recordingChannels));
 }
@@ -327,20 +325,6 @@ muse::Ret Au3Record::stop()
     audioEngine()->stopTransport();
     //Make sure to unpause
     audioEngine()->pauseTransport(false);
-
-    // So that we continue monitoring after playing or recording.
-    // also clean the MeterQueues
-    Au3Project& project = projectRef();
-    auto& projectAudioIO = ProjectAudioIO::Get(project);
-    auto playbackMeter = projectAudioIO.GetPlaybackMeter();
-    if (playbackMeter) {
-        playbackMeter->stop();
-    }
-
-    auto captureMeter = projectAudioIO.GetCaptureMeter();
-    if (captureMeter) {
-        captureMeter->stop();
-    }
 
     return make_ok();
 }
@@ -608,7 +592,7 @@ Ret Au3Record::doRecord(Au3Project& project,
         // Count the tracks.
         auto numTracks = trackList.Any<const Au3WaveTrack>().size();
 
-        const auto recordingChannels = std::max(1, audioDriverController()->configuration().inputChannels);
+        const auto recordingChannels = std::max(1, audioConfiguration()->inputChannels());
 
         const RecordingTrackNameOptions nameOptions = recordConfiguration()->recordingTrackNameOptions();
         const wxString defaultTrackName = trackList.MakeUniqueTrackName(Au3WaveTrack::GetDefaultAudioTrackNamePreference());
@@ -702,6 +686,8 @@ Ret Au3Record::doRecord(Au3Project& project,
     options.soundActivationLevelDb = std::max(recordConfiguration()->soundActivationLevel(),
                                               playback::meterLowerBoundDb(playbackConfiguration()->playbackMeterType(),
                                                                           playbackConfiguration()->playbackMeterDbRange()));
+    options.playbackMeter = meters()->playbackMeter();
+    options.captureMeter = meters()->captureMeter();
 
     int token = audioEngine()->startTransport(transportSequences, t0, t1, t1, project, options);
 
@@ -757,7 +743,7 @@ void Au3Record::cancelRecording()
 
 bool Au3Record::labelDropouts()
 {
-    const auto& intervals = AudioIO::Get()->LostCaptureIntervals();
+    const auto intervals = audioEngine()->lostCaptureIntervals();
     if (intervals.empty()) {
         return false;
     }

@@ -794,7 +794,7 @@ AudioStreamRestorer PlaybackController::suspendForAudioConfiguration(AudioStream
                     return true;
                 }
 
-                audioEngine()->startMonitoring(*au3Project);
+                audioEngine()->startMonitoring(*au3Project, meters()->captureMeter());
                 return audioEngine()->isMonitoring();
             };
     }
