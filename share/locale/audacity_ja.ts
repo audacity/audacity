@@ -36,36 +36,36 @@
 <context>
     <name>action</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="197"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="58"/>
         <source>Undo</source>
         <translation>取り消す</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="203"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="66"/>
         <source>Redo</source>
         <translation>やり直す</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="199"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="59"/>
         <source>Undo ‘%1’</source>
-        <translation>‘%1’を取り消す</translation>
+        <translation>“%1”を取り消す</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="205"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="67"/>
         <source>Redo ‘%1’</source>
-        <translation>‘%1’をやり直す</translation>
+        <translation>“%1”をやり直す</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="230"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="231"/>
         <source>Repeat %1</source>
         <translation>%1を繰り返す</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="302"/>
         <source>Silence audio</source>
         <translation>オーディオを無音化</translation>
     </message>
@@ -75,12 +75,12 @@
         <translation>開く</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="589"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="592"/>
         <source>Manage labels</source>
         <translation>ラベルを管理</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="303"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="304"/>
         <source>Metadata editor</source>
         <translation>メタデータエディタ</translation>
     </message>
@@ -345,15 +345,16 @@ This action will not delete any of your projects.</source>
         <translation>アカウント</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="137"/>
         <source>Elapsed time: %1</source>
+        <extracomment>%1 is the time since the operation started, in hours, minutes and seconds (for example, 0:03:15).</extracomment>
         <translation>経過時間: %1</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-analyze</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="410"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="411"/>
         <source>&amp;Analyze</source>
         <translation>解析(&amp;A)</translation>
     </message>
@@ -361,12 +362,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-clip</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="299"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
         <source>Clip</source>
         <translation>クリップ</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="559"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="562"/>
         <source>Rename clip</source>
         <translation>クリップを名称変更</translation>
     </message>
@@ -374,27 +375,27 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-diagnostics</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="490"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="493"/>
         <source>&amp;System</source>
         <translation>システム(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="512"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="515"/>
         <source>A&amp;ctions</source>
         <translation>アクション(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="513"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="516"/>
         <source>&amp;Accessibility</source>
         <translation>アクセシビリティ(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="514"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="517"/>
         <source>E&amp;xtensions</source>
         <translation>拡張機能(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="520"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="523"/>
         <source>&amp;Diagnostics</source>
         <translation>診断(&amp;D)</translation>
     </message>
@@ -402,7 +403,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-edit</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="310"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="311"/>
         <source>&amp;Edit</source>
         <translation>編集(&amp;E)</translation>
     </message>
@@ -410,12 +411,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-effect</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="405"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="406"/>
         <source>&amp;Effect</source>
         <translation>エフェクト(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="675"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="678"/>
         <source>Add track effects</source>
         <translation>トラックエフェクトを追加</translation>
     </message>
@@ -423,12 +424,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-file</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="252"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="253"/>
         <source>Open &amp;recent</source>
         <translation>最近使った項目を開く(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="277"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="278"/>
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
@@ -436,7 +437,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-generate</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="400"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="401"/>
         <source>&amp;Generate</source>
         <translation>生成(&amp;G)</translation>
     </message>
@@ -444,7 +445,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-help</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="477"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="480"/>
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
@@ -452,12 +453,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-label</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
         <source>Label</source>
         <translation>ラベル</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="581"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="584"/>
         <source>Rename label</source>
         <translation>ラベルを名称変更</translation>
     </message>
@@ -465,12 +466,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-mix</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="392"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="393"/>
         <source>Mix</source>
         <translation>ミックス</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="656"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="659"/>
         <source>Mix and render to new track</source>
         <translation>ミックスして新規トラックにレンダリング</translation>
     </message>
@@ -478,7 +479,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-record</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="379"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="380"/>
         <source>&amp;Record</source>
         <translation>録音(&amp;R)</translation>
     </message>
@@ -486,17 +487,17 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-select</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="322"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="323"/>
         <source>Region</source>
         <translation>領域</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="324"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="325"/>
         <source>Looping</source>
         <translation>ループ</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="328"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="329"/>
         <source>&amp;Select</source>
         <translation>選択(&amp;S)</translation>
     </message>
@@ -504,7 +505,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-tools</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="415"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="416"/>
         <source>&amp;Tools</source>
         <translation>ツール(&amp;T)</translation>
     </message>
@@ -512,7 +513,7 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-tracks</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="395"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="396"/>
         <source>&amp;Tracks</source>
         <translation>トラック(&amp;T)</translation>
     </message>
@@ -520,12 +521,12 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-view</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="350"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="351"/>
         <source>W&amp;orkspaces</source>
         <translation>ワークスペース(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="364"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="365"/>
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
@@ -533,20 +534,28 @@ This action will not delete any of your projects.</source>
 <context>
     <name>appshell-menu-window</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="70"/>
+        <source>&amp;Window</source>
+        <extracomment>Title of the macOS menu that lists the open windows.</extracomment>
+        <translation>ウインドウ(&amp;W)</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="454"/>
         <source>&amp;Minimize</source>
+        <extracomment>Use the macOS Window menu command that minimizes the active window to the Dock.</extracomment>
         <translation>しまう(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="456"/>
         <source>&amp;Zoom</source>
+        <extracomment>Use the macOS Window menu command that maximizes the window or restores its previous size.</extracomment>
         <translation>拡大/縮小(&amp;Z)</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-zoom</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="336"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="337"/>
         <source>Zoom</source>
         <translation>拡大/縮小</translation>
     </message>
@@ -810,7 +819,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
         <source>Don’t turn on</source>
-        <extracomment>This button completes setup without sharing anonymous usage information in the Getting Started dialog.</extracomment>
+        <extracomment>This button completes setup with anonymous usage sharing off. It leaves update and crash report settings unchanged.</extracomment>
         <translation>オンにしない</translation>
     </message>
     <message>
@@ -954,7 +963,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="32"/>
         <source>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
 (Video tutorials require an internet connection)</source>
-        <translation>このダイアログには‘学習’セクションがあり、使い方を学ぶためのチュートリアルが用意されています。
+        <translation>このダイアログには“学習”セクションがあり、使い方を学ぶためのチュートリアルが用意されています。
 （チュートリアルビデオの視聴にはインターネット接続が必要です）</translation>
     </message>
     <message>
@@ -1061,7 +1070,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
         <source>Turn on</source>
-        <extracomment>This button enables sharing of anonymous usage information and completes setup.</extracomment>
+        <extracomment>This button completes setup with anonymous usage sharing on. It leaves update and crash report settings unchanged.</extracomment>
         <translation>オンにする</translation>
     </message>
     <message>
@@ -1229,7 +1238,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="154"/>
         <source>You can change between these layouts at any time using our new ‘workspaces’ feature.</source>
-        <translation>新機能の‘ワークスペース’を使って、いつでもこれらのレイアウトを変更できます。</translation>
+        <translation>新機能の“ワークスペース”を使って、いつでもこれらのレイアウトを変更できます。</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="159"/>
@@ -1536,7 +1545,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="247"/>
         <source>Zoom to Selection</source>
-        <translation>選択範囲を画面に合わせる</translation>
+        <translation>選択部分を画面に合わせる</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="248"/>
@@ -1742,29 +1751,34 @@ After recovery, save the projects to ensure changes are written to disk.</source
         <translation>拍子: %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="71"/>
         <source>Playback speed options</source>
+        <extracomment>Screen reader name for the Speed button, which opens the option to preserve pitch at different playback speeds.</extracomment>
         <translation>再生速度のオプション</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="80"/>
         <source>Speed</source>
+        <extracomment>Short button label beside the playback speed percentage on the toolbar.</extracomment>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="155"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="262"/>
         <source>Playback speed</source>
+        <extracomment>Screen reader label for the speed display and input field. The display adds the percentage, for example 100%.</extracomment>
         <translation>再生速度</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="189"/>
         <source>Increase playback speed</source>
+        <extracomment>Screen reader name for the up arrow button. It selects the next higher playback speed preset.</extracomment>
         <translation>再生速度を上げる</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="209"/>
         <source>Decrease playback speed</source>
+        <extracomment>Screen reader name for the down arrow button. It selects the next lower playback speed preset.</extracomment>
         <translation>再生速度を下げる</translation>
     </message>
 </context>
@@ -2308,7 +2322,7 @@ After recovery, save the projects to ensure changes are written to disk.</source
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeTempoBase.cpp" line="63"/>
         <source>Changes the tempo of a selection without changing its pitch</source>
-        <translation>ピッチを変えずに選択範囲のテンポを変更します</translation>
+        <translation>ピッチを変えずに選択部分のテンポを変更します</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeTempoBase.cpp" line="114"/>
@@ -2622,7 +2636,7 @@ Error message says:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp" line="280"/>
         <source>Requested curve not found, using ‘unnamed’</source>
-        <translation>指定された曲線が見つからないので、‘名称未設定’を使用します</translation>
+        <translation>指定された曲線が見つからないので、“名称未設定”を使用します</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationParameters.cpp" line="21"/>
@@ -2717,7 +2731,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/RepeatBase.cpp" line="35"/>
         <source>Repeats the selection the specified number of times</source>
-        <translation>指定された回数だけ選択範囲を繰り返します</translation>
+        <translation>指定された回数だけ選択部分を繰り返します</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/SBSMSBase.h" line="48"/>
@@ -2874,32 +2888,32 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="43"/>
         <source>Cut and leave gap</source>
-        <translation>カット（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="45"/>
         <source>Cut and close gap on this track</source>
-        <translation>カット（ギャップを閉じる:このトラック）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="47"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>カット（ギャップを閉じる:すべてのトラック）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="52"/>
         <source>Delete and leave gap</source>
-        <translation>削除（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="54"/>
         <source>Delete and close gap on this track</source>
-        <translation>削除（ギャップを閉じる:このトラック）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="56"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>削除（ギャップを閉じる:すべてのトラック）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="60"/>
@@ -3310,7 +3324,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="63"/>
         <source>Zoom window</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the macOS Zoom command. It maximizes the active window or restores its previous size.</extracomment>
         <translation>ウインドウを拡大/縮小</translation>
     </message>
     <message>
@@ -3364,7 +3378,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="153"/>
         <source>Editing</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the command that opens the Audio editing page in Preferences.</extracomment>
         <translation>編集</translation>
     </message>
     <message>
@@ -3692,7 +3706,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="186"/>
         <source>Zoom to selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲に合わせて拡大/縮小</translation>
+        <translation>選択部分に合わせて拡大/縮小</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="196"/>
@@ -3854,37 +3868,37 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="471"/>
         <source>Extend selection left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲の左側を拡大</translation>
+        <translation>選択部分の左側を拡大</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="481"/>
         <source>Extend selection right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲の右側を拡大</translation>
+        <translation>選択部分の右側を拡大</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="491"/>
         <source>Contract selection from left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲の左側を縮小</translation>
+        <translation>選択部分の左側を縮小</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="501"/>
         <source>Contract selection from right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲の右側を縮小</translation>
+        <translation>選択部分の右側を縮小</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="511"/>
         <source>Move playhead to selection start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生ヘッドを選択範囲の先頭に移動</translation>
+        <translation>再生ヘッドを選択部分の先頭に移動</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="521"/>
         <source>Move playhead to selection end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>再生へッドを選択範囲の末尾に移動</translation>
+        <translation>再生へッドを選択部分の末尾に移動</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="531"/>
@@ -3968,7 +3982,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="51"/>
         <source>Play selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲を再生</translation>
+        <translation>選択部分を再生</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="61"/>
@@ -4072,13 +4086,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="241"/>
         <source>Set loop region to selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>ループ領域を選択範囲に設定</translation>
+        <translation>ループ領域を選択部分に設定</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="251"/>
         <source>Set selection to loop</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲をループに設定</translation>
+        <translation>選択部分をループに設定</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="261"/>
@@ -4161,19 +4175,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="396"/>
         <source>Increase playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the command that selects the next higher playback speed preset.</extracomment>
         <translation>再生速度を上げる</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="406"/>
         <source>Decrease playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the command that selects the next lower playback speed preset.</extracomment>
         <translation>再生速度を下げる</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="416"/>
         <source>Toggle normal playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for switching between 100% playback speed and the last speed above or below 100%.</extracomment>
         <translation>通常の再生速度と切り替え</translation>
     </message>
     <message>
@@ -4185,7 +4199,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="436"/>
         <source>Speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the playback speed control on the toolbar.</extracomment>
         <translation>速度</translation>
     </message>
     <message>
@@ -4493,7 +4507,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="461"/>
         <source>Track start to cursor</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>トラックの先頭からカーソルまで</translation>
+        <translation>トラック先頭からカーソルまで</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="471"/>
@@ -4511,7 +4525,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="491"/>
         <source>Set selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲を設定</translation>
+        <translation>選択部分を設定</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="510"/>
@@ -4649,7 +4663,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="776"/>
         <source>Duplicate selected</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>選択範囲を複製</translation>
+        <translation>選択部分を複製</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="790"/>
@@ -4781,7 +4795,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1053"/>
         <source>Add track or track item to selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>トラックまたはトラック項目を選択範囲に追加</translation>
+        <translation>トラックまたはトラック項目を選択部分に追加</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1063"/>
@@ -5035,7 +5049,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="65"/>
         <source>Make the window fill the screen, or restore its size</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>The Zoom command maximizes or restores the window. Full screen is a separate command.</extracomment>
         <translation>ウインドウを画面全体に広げる、または元のサイズに戻す</translation>
     </message>
     <message>
@@ -5089,7 +5103,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="155"/>
         <source>Open editing preferences</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>The Audio editing page controls what happens when users delete or paste audio or apply effects.</extracomment>
         <translation>編集の設定を開く</translation>
     </message>
     <message>
@@ -5222,7 +5236,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="778"/>
         <source>Duplicate selected range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>選択範囲を複製</translation>
+        <translation>選択部分を複製</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="822"/>
@@ -5486,7 +5500,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="188"/>
         <source>Zoom to selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲に合わせて拡大/縮小する</translation>
+        <translation>選択部分に合わせて拡大/縮小する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="198"/>
@@ -5648,37 +5662,37 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="473"/>
         <source>Extend selection left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲の左側を拡大する</translation>
+        <translation>選択部分の左側を拡大する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="483"/>
         <source>Extend selection right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲の右側を拡大する</translation>
+        <translation>選択部分の右側を拡大する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="493"/>
         <source>Contract selection from left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲の左側を縮小する</translation>
+        <translation>選択部分の左側を縮小する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="503"/>
         <source>Contract selection from right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲の右側を縮小する</translation>
+        <translation>選択部分の右側を縮小する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="513"/>
         <source>Move playhead to selection start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>再生ヘッドを選択範囲の先頭に移動する</translation>
+        <translation>再生ヘッドを選択部分の先頭に移動する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="523"/>
         <source>Move playhead to selection end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>再生へッドを選択範囲の末尾に移動する</translation>
+        <translation>再生へッドを選択部分の末尾に移動する</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="533"/>
@@ -5762,7 +5776,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="53"/>
         <source>Play selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲を再生する</translation>
+        <translation>選択部分を再生する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="63"/>
@@ -5852,7 +5866,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="223"/>
         <source>Toggle ‘Loop playback’</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>‘ループ再生’を切り替える</translation>
+        <translation>“ループ再生”を切り替える</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="233"/>
@@ -5864,13 +5878,13 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="243"/>
         <source>Set loop region to selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>ループ領域を選択範囲に設定する</translation>
+        <translation>ループ領域を選択部分に設定する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="253"/>
         <source>Set selection to loop</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>選択範囲をループに設定する</translation>
+        <translation>選択部分をループに設定する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="263"/>
@@ -5953,19 +5967,19 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="398"/>
         <source>Play at the next faster speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>This command selects the next faster preset, for example from 100% to 125%.</extracomment>
         <translation>再生速度を1段階上げて再生する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="408"/>
         <source>Play at the next slower speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>This command selects the next slower preset, for example from 100% to 75%.</extracomment>
         <translation>再生速度を1段階下げて再生する</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="418"/>
         <source>Switch between the normal speed and the last speed that was set</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>For example, the first use changes the speed from 75% to 100%. The second use restores 75%.</extracomment>
         <translation>標準速度と最後に設定した速度とを切り替える</translation>
     </message>
     <message>
@@ -5977,7 +5991,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="438"/>
         <source>Set playback speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
+        <extracomment>The playback speed control shows a percentage. At 100%, audio plays at normal speed.</extracomment>
         <translation>再生速度を設定する</translation>
     </message>
     <message>
@@ -6002,7 +6016,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="55"/>
         <source>Pause recording</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>録音を一時停止</translation>
+        <translation>録音を一時停止する</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="65"/>
@@ -6224,7 +6238,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="852"/>
         <source>Split selection into new track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>選択範囲を新規トラックに分割</translation>
+        <translation>選択部分を新規トラックに分割する</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="373"/>
@@ -6290,7 +6304,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="493"/>
         <source>Set the time selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>時間の選択範囲を設定する</translation>
+        <translation>時間の選択部分を設定する</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="512"/>
@@ -6524,7 +6538,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1055"/>
         <source>Add track or track item to selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>トラックまたはトラック項目を選択範囲に追加する</translation>
+        <translation>トラックまたはトラック項目を選択部分に追加する</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1065"/>
@@ -8052,7 +8066,7 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp" line="143"/>
         <source>Selection must be larger than 4096 samples.</source>
-        <translation>選択範囲は4096サンプル以上である必要があります。</translation>
+        <translation>選択部分は4096サンプル以上である必要があります。</translation>
     </message>
 </context>
 <context>
@@ -8389,8 +8403,8 @@ Try resetting any stretched clips, or mixing and rendering the tracks before ana
         <source>To use ‘Spectral effects’, enable ‘Spectral Selection’
 in the track Spectrogram settings and select the
 frequency range for the effect to act on.</source>
-        <translation>’スペクトルエフェクト’を使用するには、トラックの
-スペクトログラム設定で’スペクトル選択’を有効にし、
+        <translation>“スペクトルエフェクト”を使用するには、トラックの
+スペクトログラム設定で“スペクトル選択”を有効にし、
 エフェクトを適用する周波数範囲を選択してください。</translation>
     </message>
     <message>
@@ -8416,7 +8430,7 @@ frequency range for the effect to act on.</source>
         <source>‘;type tool’ effects cannot return audio from Nyquist.
 </source>
         <extracomment>Don't translate ';type tool'.</extracomment>
-        <translation>’;type tool’エフェクトは、Nyquistからオーディオを返すことはできません。
+        <translation>‘;type tool’エフェクトは、Nyquistからオーディオを返すことはできません。
 </translation>
     </message>
     <message>
@@ -8502,7 +8516,7 @@ For SAL, use a return statement such as:
 or for LISP, begin with an open parenthesis such as:
 	(mult *track* 0.1)
  .</source>
-        <translation>コードはSAL構文と思われますが、’return’ステートメントがありません。
+        <translation>コードはSAL構文と思われますが、‘return’ステートメントがありません。
 SALの場合には、次のようなreturnステートメントを使用してください:
 	return *track* * 0.1
 LISPの場合には、次のように開き括弧から始めてください:
@@ -8562,7 +8576,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="17"/>
         <source>Delete selection center frequency</source>
-        <translation>選択範囲の中心周波数を削除</translation>
+        <translation>選択部分の中心周波数を削除</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="18"/>
@@ -8590,7 +8604,7 @@ LISPの場合には、次のように開き括弧から始めてください:
                       or reduce the filter ‘Width’.</source>
         <translation>~aノッチフィルタのパラメータを適用できません。~%~
                       低域周波数の境界値を上げるか~%~
-                      フィルタの’帯域幅’を狭くしてください。</translation>
+                      フィルタの“帯域幅”を狭くしてください。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="22"/>
@@ -8600,7 +8614,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="23"/>
         <source>Amplify selection center frequency</source>
-        <translation>選択範囲の中心周波数を増幅</translation>
+        <translation>選択部分の中心周波数を増幅</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="24"/>
@@ -8643,7 +8657,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="30"/>
         <source>Amplify selection</source>
-        <translation>選択範囲を増幅</translation>
+        <translation>選択部分を増幅</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="31"/>
@@ -8658,7 +8672,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="33"/>
         <source>Selection too short.~%It must be more than 2 samples.</source>
-        <translation>選択範囲が短すぎます。2サンプルより多く選択する必要があります。</translation>
+        <translation>選択部分が短すぎます。2サンプルより多く選択する必要があります。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="34"/>
@@ -8857,7 +8871,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="73"/>
         <source>Error.~%Invalid selection.~%Empty space at start/ end of the selection.</source>
-        <translation>エラー。~%選択が正しくありません。~%開始点/終了点の選択範囲に空白があります。</translation>
+        <translation>エラー。~%選択が正しくありません。~%開始点/終了点の選択部分に空白があります。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="74"/>
@@ -9162,7 +9176,7 @@ LISPの場合には、次のように開き括弧から始めてください:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="134"/>
         <source>Roll-off (dB per octave)</source>
-        <translation>ロールオフ（減衰量: dB/オクターブ）</translation>
+        <translation>ロールオフ（dB/オクターブ）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="135"/>
@@ -9298,7 +9312,7 @@ LISPの場合には、次のように開き括弧から始めてください:
         <source>No sounds found.~%~
                  Try lowering ‘Threshold level (dB)’.</source>
         <translation>サウンドが検出されません。~%~
-                 しきい値（dB）’を小さくしてください。</translation>
+                 “しきい値（dB）”を小さくしてください。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="161"/>
@@ -9450,7 +9464,7 @@ Right channel</source>
                             Insufficient audio selected.~%~
                             Make the selection longer than ~a ms.</source>
         <translation>エラー。~%~
-                            選択範囲が短かすぎます。~%~
+                            選択部分が短かすぎます。~%~
                             ~aミリ秒より長く選択してください。</translation>
     </message>
     <message>
@@ -9597,7 +9611,7 @@ Right channel</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="214"/>
         <source>Files already installed (‘Allow Overwriting’ disabled):</source>
-        <translation>ファイルはすでにインストールされています（’上書きを許可’が無効です）:</translation>
+        <translation>ファイルはすでにインストールされています（“上書きを許可”が無効です）:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="215"/>
@@ -9682,7 +9696,7 @@ Right channel</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="232"/>
         <source>Set ‘Number of bars’ to zero to enable the ‘Rhythm track duration’.</source>
-        <translation>’小節数’を0にすると、’リズムトラックの継続時間’が有効になります。</translation>
+        <translation>“小節数”を0にすると、“リズムトラックの継続時間”が有効になります。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="233"/>
@@ -9702,7 +9716,7 @@ Right channel</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="236"/>
         <source>Used if ‘Number of bars’ = 0</source>
-        <translation>‘小節数’ = 0の場合に有効</translation>
+        <translation>“小節数” = 0の場合に有効</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="237"/>
@@ -9778,7 +9792,7 @@ Right channel</source>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="251"/>
         <source>Set either ‘Number of bars’ or~%~
                     ‘Rhythm track duration’ to greater than zero.</source>
-        <translation>‘小節数’または‘リズムトラックの継続時間’を~%~
+        <translation>“小節数”または“リズムトラックの継続時間”を~%~
                     0以上に設定します。</translation>
     </message>
     <message>
@@ -10205,7 +10219,7 @@ Daulton</source>
                         ‘~a’ could not be opened.~%~
                         Check that file exists.</source>
         <translation>エラー~%~
-                        ‘~a’を開くことができませんでした。~%~
+                        “~a”を開くことができませんでした。~%~
                         ファイルが存在するかを確認してください。</translation>
     </message>
     <message>
@@ -10215,7 +10229,7 @@ Daulton</source>
               (Invalid byte ‘~a’ at byte number: ~a)</source>
         <translation>エラー:~%~
               ファイルはASCIIプレーンテキストである必要があります。~%~
-              （無効なバイト値‘~a’が次のバイト番号に見つかりました: ~a）</translation>
+              （無効なバイト値“~a”が次のバイト番号に見つかりました: ~a）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="336"/>
@@ -10224,7 +10238,7 @@ Daulton</source>
               ‘~a’ is not a numeric value.</source>
         <translation>エラー~%~
               データはASCIIプレーンテキストの数値である必要があります。~%~
-              ‘~a’は数値ではありません。</translation>
+              “~a”は数値ではありません。</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="337"/>
@@ -10234,7 +10248,7 @@ Daulton</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="338"/>
         <source>Delete selection</source>
-        <translation>選択範囲を削除</translation>
+        <translation>選択部分を削除</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="339"/>
@@ -10299,7 +10313,7 @@ Daulton</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="351"/>
         <source>Distance: (1 to 120, default = 20)</source>
-        <translation>距離:（1～120、デフォルトは20）</translation>
+        <translation>距離（1～120、デフォルト20）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="352"/>
@@ -10319,27 +10333,27 @@ Daulton</source>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="355"/>
         <source>Number of vocoder bands</source>
-        <translation>ボコーダーバンドの数</translation>
+        <translation>ボコーダーバンド数</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="356"/>
         <source>Amplitude of carrier wave (percent)</source>
-        <translation>キャリア波の振幅（パーセント）</translation>
+        <translation>キャリア波の振幅（%）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="357"/>
         <source>Amplitude of white noise (percent)</source>
-        <translation>ホワイトノイズの振幅（パーセント）</translation>
+        <translation>ホワイトノイズの振幅（%）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="358"/>
         <source>Amplitude of Radar Needles (percent)</source>
-        <translation>（キャリアとなる）パルス列の振幅（パーセント）</translation>
+        <translation>キャリアパルス列の振幅（%）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="359"/>
         <source>Frequency of Radar Needles (Hz)</source>
-        <translation>（キャリアとなる）パルス列の周波数（Hz）</translation>
+        <translation>キャリアパルス列の周波数（Hz）</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="360"/>
@@ -10371,7 +10385,7 @@ Daulton</source>
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>オーディオ選択範囲が短すぎるためプレビューできません。
+        <translation>オーディオ選択部分が短すぎるためプレビューできません。
 
 オーディオ選択時間を%1秒以上にするか、
 “時間解像度”を%2秒未満にしてください。</translation>
@@ -10385,7 +10399,7 @@ For the current audio selection, the maximum
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
         <translation>プレビューできません。
 
-現在のオーディオ選択範囲では
+現在のオーディオ選択部分では
 “時間解像度”の最大値は%1秒です。</translation>
     </message>
     <message>
@@ -10395,9 +10409,9 @@ For the current audio selection, the maximum
 Try increasing the audio selection to at least %1 seconds,
 or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>選択範囲に対して“時間解像度”が長すぎます。
+        <translation>選択部分に対して“時間解像度”が長すぎます。
 
-オーディオ選択範囲を%1秒以上にするか、
+オーディオ選択部分を%1秒以上にするか、
 “時間解像度”を%2秒未満にしてください。</translation>
     </message>
 </context>
@@ -11120,7 +11134,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="127"/>
         <source>Invert</source>
-        <translation>インバート（位相反転）</translation>
+        <translation>上下反転</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="143"/>
@@ -11150,7 +11164,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqView.qml" line="96"/>
         <source>Invert</source>
-        <translation>位相反転</translation>
+        <translation>上下反転</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="205"/>
@@ -11723,7 +11737,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="36"/>
         <source>s</source>
         <extracomment>Abbreviation of &quot;seconds&quot;</extracomment>
-        <translation>s</translation>
+        <translation>秒</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="37"/>
@@ -11748,6 +11762,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <translation>サンプル</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="31"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="63"/>
         <source>Hz</source>
         <extracomment>Abbreviation of &quot;hertz&quot;</extracomment>
@@ -11759,6 +11774,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <translation>ヘルツ</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="20"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="72"/>
         <source>kHz</source>
         <extracomment>Abbreviation of &quot;kilohertz&quot;</extracomment>
@@ -11799,6 +11815,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="111"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="38"/>
         <source>bpm</source>
         <extracomment>Abbreviation of &quot;beats per minute&quot;</extracomment>
         <translation>bpm</translation>
@@ -11920,8 +11937,8 @@ Audacityチーム（https://forum.audacityteam.org/）に報告してくださ�
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="19"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="727"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="888"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="732"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="890"/>
         <source>Export audio</source>
         <translation>オーディオを書き出す</translation>
     </message>
@@ -12346,121 +12363,121 @@ Some codecs may only accept specific values (128k, 192k, 256k, etc.)
         <translation>書き出すトラックがありません</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="45"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
         <source>Other…</source>
         <translation>その他…</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
         <source>%1 Hz (custom)</source>
         <translation>%1 Hz（カスタム）</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="237"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="242"/>
         <source>No loop region</source>
         <translation>ループ領域がありません</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="238"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="243"/>
         <source>Export audio in loop region requires a loop in the project. Please go back, create a loop and try again.</source>
         <translation>ループ領域のオーディオを書き出すには、プロジェクト内にループが必要です。ループを作成してやり直してください。</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="249"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="254"/>
         <source>No selected audio</source>
         <translation>選択したオーディオがありません</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="250"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="255"/>
         <source>Export selected audio requires a selection of audio data in the project. Please return to the project, make a selection and then try again.</source>
         <translation>選択したオーディオを書き出すには、プロジェクト内でオーディオデータを選択する必要があります。プロジェクトに戻ってオーディオデータを選択し、やり直してください。</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="256"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="261"/>
         <source>No labels</source>
         <translation>ラベルなし</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="257"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="262"/>
         <source>Exporting labeled regions as separate audio files requires at least one label on the first label track. Please return to the project, add labels and then try again.</source>
         <translation>ラベル領域を個別のオーディオファイルとして書き出すには、最初のラベルトラックに少なくとも1つのラベルが必要です。プロジェクトに戻ってラベルを追加し、やり直してください。</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="355"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="360"/>
         <source>LabelName</source>
         <extracomment>Placeholder for a label's name in the export file name preview</extracomment>
         <translation>ラベル名</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="357"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="362"/>
         <source>TrackName</source>
         <extracomment>Placeholder for a track's name in the export file name preview</extracomment>
         <translation>トラック名</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="578"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="583"/>
         <source>Set sample rate</source>
         <translation>サンプルレートを設定</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="728"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="733"/>
         <source>Could not export to “%1”: the destination folder could not be created. Check that the path is valid and that you have permission to write to it.</source>
         <translation>“%1”に書き出すことができませんでした: 書き出し先のフォルダを作成することができませんでした。パスが正しいかや書き込み権限があるかを確認してください。</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="777"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="779"/>
         <source>Export failed</source>
         <translation>書き出せませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="789"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="791"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="234"/>
         <source>Do you want to overwrite?</source>
         <translation>上書きしてもよろしいですか?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="810"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="812"/>
         <source>Some of the files already exist. Do you want to overwrite them?</source>
         <translation>一部のファイルはすでに存在します。上書きしてもよろしいですか?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="820"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="822"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="232"/>
         <source>Overwrite</source>
         <translation>上書き</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="778"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="780"/>
         <source>Export error</source>
         <translation>書き出しエラー</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="60"/>
         <source>Full project audio</source>
         <translation>プロジェクトのオーディオ全体</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="56"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="61"/>
         <source>Selected audio</source>
         <translation>選択したオーディオ</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="57"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="62"/>
         <source>Audio in loop region</source>
         <translation>ループ領域のオーディオ</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="58"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="63"/>
         <source>Tracks as separate audio files</source>
         <translation>トラックを個別のオーディオファイルとして</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="59"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="64"/>
         <source>Labeled regions as separate audio files</source>
         <translation>ラベル領域を個別のオーディオファイルとして</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="889"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="891"/>
         <source>To export with custom channel mapping, master effects must be turned off temporarily.
 
 Master effects will be turned back on after export.</source>
@@ -12954,14 +12971,23 @@ For tips on suitable drives, click the help button.</source>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckGraph.qml" line="67"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="78"/>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="43"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="81"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqFader.qml" line="100"/>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="162"/>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="70"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="80"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1288"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/VolumeSlider.qml" line="54"/>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="167"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="64"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="112"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="71"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="91"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="110"/>
+        <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="58"/>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="110"/>
         <source>dB</source>
         <extracomment>Abbreviation of &quot;decibels&quot;, used as a unit suffix
 ----------
@@ -12979,7 +13005,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="146"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="349"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="105"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="155"/>
@@ -14884,7 +14910,7 @@ format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
         <translation>“%1”はMusepackオーディオファイルです。
 Audacityではこの種類のファイルを開くことはできません。
-mp3ファイルの可能性がある場合は、”.mp3”で終わるよう名称変更し、
+mp3ファイルの可能性がある場合は、“.mp3”で終わるよう名称変更し、
 読み込み直してください。そうでない場合は、WAVやAIFFのような
 対応しているオーディオフォーマットに変換する必要があります。</translation>
     </message>
@@ -15676,7 +15702,7 @@ Status: %1</source>
 Please download the latest version of ‘LAME for Audacity’.</source>
         <extracomment>%1.%2 is the lame_enc.dll version, %3.%4.%5 is the Audacity version</extracomment>
         <translation>lame_enc.dll v%1.%2が参照されています。このバージョンはAudacity %3.%4.%5との互換性がありません。
-’LAME for Audacity’の最新版をダウンロードしてください。</translation>
+“LAME for Audacity”の最新版をダウンロードしてください。</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1284"/>
@@ -16258,47 +16284,47 @@ Libsndfileは“%2”を返しています</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="19"/>
         <source>Cut and leave gap</source>
-        <translation>カット（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="21"/>
         <source>Cut and close gap on this track</source>
-        <translation>カット（このトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="23"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>カット（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="28"/>
         <source>Paste and overlap</source>
-        <translation>ペースト（オーバーラップ）</translation>
+        <translation>オーバーラップ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="30"/>
         <source>Paste and make room on this track</source>
-        <translation>ペースト（このトラックに空きを確保）</translation>
+        <translation>このトラックに空きを確保</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="32"/>
         <source>Paste and make room on all tracks</source>
-        <translation>ペースト（すべてのトラックに空きを確保）</translation>
+        <translation>すべてのトラックに空きを確保</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="37"/>
         <source>Delete and leave gap</source>
-        <translation>削除（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>削除（このトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>削除（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="45"/>
@@ -17115,113 +17141,71 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
         <translation>値</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="119"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="148"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
         <source>XML files</source>
         <translation>XMLファイル</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="143"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="172"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="164"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="176"/>
         <source>Error saving template</source>
         <translation>テンプレート保存エラー</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="165"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="177"/>
         <source>Unable to save metadata template into given file.</source>
         <translation>指定ファイルにメタデータテンプレートを保存できません。</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="67"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="37"/>
-        <source>TITLE</source>
-        <translation>タイトル</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="68"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="38"/>
-        <source>ARTIST</source>
-        <translation>アーティスト</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="69"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="39"/>
-        <source>ALBUM</source>
-        <translation>アルバム</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="70"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="40"/>
-        <source>TRACKNUMBER</source>
-        <translation>トラック番号</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="71"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="41"/>
-        <source>YEAR</source>
-        <translation>年</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="72"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="42"/>
-        <source>GENRE</source>
-        <translation>ジャンル</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="73"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="43"/>
-        <source>COMMENTS</source>
-        <translation>コメント</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="131"/>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="170"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="132"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="171"/>
         <source>Error loading template</source>
         <translation>テンプレート読み込みエラー</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="132"/>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="171"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="133"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="172"/>
         <source>Unable to load metadata template from given file.</source>
         <translation>指定ファイルからメタデータテンプレートを読み込めません。</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="99"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="40"/>
         <source>Artist name</source>
         <translation>アーティスト名</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="100"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="39"/>
         <source>Track title</source>
         <translation>トラックタイトル</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="101"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="41"/>
         <source>Album title</source>
         <translation>アルバムタイトル</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="102"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="42"/>
         <source>Track number</source>
         <translation>トラック番号</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="103"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="44"/>
         <source>Genre</source>
         <translation>ジャンル</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="104"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="43"/>
         <source>Year</source>
         <translation>年</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="105"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="45"/>
         <source>Comments</source>
         <translation>コメント</translation>
     </message>
@@ -17357,32 +17341,32 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="28"/>
         <source>Cut and leave gap</source>
-        <translation>カット（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="30"/>
         <source>Cut and close gap on this track</source>
-        <translation>カット（このトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="32"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>カット（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラックの）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="37"/>
         <source>Delete and leave gap</source>
-        <translation>削除（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>削除（このトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>削除（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="49"/>
@@ -17810,6 +17794,7 @@ It will not be loaded.</source>
         <translation>0100万010000フレーム|25</translation>
     </message>
     <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="870"/>
         <source>hh:mm:ss + CDDA frames (75 fps)</source>
         <extracomment>Name of time display format that shows time in hours, minutes, * seconds and frames at CD Audio frame rate (75 frames per second)</extracomment>
@@ -18078,7 +18063,7 @@ It will not be loaded.</source>
         <translation>音量スライダの移動</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="89"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="91"/>
         <location filename="../../src/playback/internal/au3/au3trackplaybackcontrol.cpp" line="40"/>
         <source>Volume</source>
         <translation>音量</translation>
@@ -18095,7 +18080,7 @@ It will not be loaded.</source>
         <translation>パン</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="81"/>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="137"/>
         <source>Playback volume</source>
         <translation>再生音量</translation>
@@ -18560,7 +18545,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramSelectionSection.qml" line="17"/>
         <source>Selection</source>
-        <translation>選択範囲</translation>
+        <translation>選択部分</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TemporaryFilesSection.qml" line="46"/>
@@ -18580,7 +18565,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="40"/>
         <source>Invert project</source>
-        <translation>プロジェクトを反転</translation>
+        <translation>プロジェクト画面を反転</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
@@ -18801,6 +18786,7 @@ It will not be loaded.</source>
         <translation>このバージョン“%1”は最新の状態です。</translation>
     </message>
     <message>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/GeneralPreferencesPage.qml" line="87"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="101"/>
         <source>System default</source>
@@ -18993,7 +18979,7 @@ It will not be loaded.</source>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ExportBehaviorSection.qml" line="25"/>
         <source>Show ‘How would you like to export?’ dialog</source>
-        <translation>’どのように書き出ししますか?’ダイアログを表示</translation>
+        <translation>“どのように書き出ししますか?”ダイアログを表示</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="15"/>
@@ -19062,28 +19048,33 @@ It will not be loaded.</source>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="75"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="247"/>
         <source>Linear (amp)</source>
         <translation>リニア（振幅）</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="76"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="245"/>
         <source>Logarithmic (dB)</source>
         <translation>対数（dB）</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="77"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="246"/>
         <source>Linear (dB)</source>
         <translation>リニア（dB）</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="15"/>
         <source>Play-at-speed</source>
+        <extracomment>Preferences section for audio playback at speeds above or below normal.</extracomment>
         <translation>速度指定再生</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="22"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="33"/>
         <source>Preserve pitch when playing at speed</source>
+        <extracomment>Checkbox in the Speed menu and Preferences. When selected, the pitch stays the same during faster or slower playback.</extracomment>
         <translation>速度指定再生時にピッチを維持</translation>
     </message>
 </context>
@@ -19403,7 +19394,7 @@ It will not be loaded.</source>
         <translation>プロジェクトを読み込めませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="741"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="746"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="796"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
         <source>All supported files</source>
@@ -20418,7 +20409,7 @@ You need to run that version of Audacity to recover the project.</source>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="185"/>
         <source>selection</source>
         <extracomment>used to form a filename suggestion, like &quot;originalFile - selection&quot;</extracomment>
-        <translation>選択範囲</translation>
+        <translation>選択部分</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="223"/>
@@ -20960,17 +20951,17 @@ Please try again and select an original name.</source>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="38"/>
         <source>Selection</source>
-        <translation>選択範囲</translation>
+        <translation>選択部分</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="61"/>
         <source>Selection start</source>
-        <translation>選択範囲の先頭</translation>
+        <translation>選択部分の先頭</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="62"/>
         <source>Selection end</source>
-        <translation>選択範囲の末尾</translation>
+        <translation>選択部分の末尾</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="82"/>
@@ -22175,57 +22166,57 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="27"/>
         <source>Cut and leave gap</source>
-        <translation>カット（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="29"/>
         <source>Cut and close gap</source>
-        <translation>カット（ギャップを閉じる）</translation>
+        <translation>ギャップを閉じる</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="31"/>
         <source>Cut and close gap on this track</source>
-        <translation>カット（このトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="33"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>カット（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="38"/>
         <source>Paste and overlap</source>
-        <translation>ペースト（オーバーラップ）</translation>
+        <translation>オーバーラップ</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="40"/>
         <source>Paste and make room on this track</source>
-        <translation>ペースト（このトラックに空きを確保）</translation>
+        <translation>空きを確保（このトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="42"/>
         <source>Paste and make room on all tracks</source>
-        <translation>ペースト（すべてのトラックに空きを確保）</translation>
+        <translation>空きを確保（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="47"/>
         <source>Delete and leave gap</source>
-        <translation>削除（ギャップを残す）</translation>
+        <translation>ギャップを残す</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="49"/>
         <source>Delete and close gap</source>
-        <translation>削除（ギャップを閉じる）</translation>
+        <translation>ギャップを閉じる</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="51"/>
         <source>Delete and close gap on this track</source>
-        <translation>削除（このトラックのギャップを閉じる)</translation>
+        <translation>ギャップを閉じる（このトラック)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="53"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>削除（すべてのトラックのギャップを閉じる）</translation>
+        <translation>ギャップを閉じる（すべてのトラック）</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="63"/>
@@ -22751,6 +22742,11 @@ Do you want to overwrite them?</source>
         <translation>高音域を増強</translation>
     </message>
     <message>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="112"/>
+        <source>dB/dec</source>
+        <translation>dB/dec</translation>
+    </message>
+    <message>
         <location filename="../../src/spectrogram/view/scalesectionparameterlistmodel.cpp" line="51"/>
         <source>Hz</source>
         <translation>Hz</translation>
@@ -23117,6 +23113,45 @@ Do you want to overwrite them?</source>
     </message>
 </context>
 <context>
+    <name>timecode</name>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="18"/>
+        <source>d</source>
+        <extracomment>Abbreviation for days in a time display.</extracomment>
+        <translation>d</translation>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="22"/>
+        <source>h</source>
+        <extracomment>Abbreviation for hours in a time display.</extracomment>
+        <translation>h</translation>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="26"/>
+        <source>m</source>
+        <extracomment>Abbreviation for minutes in a time display.</extracomment>
+        <translation>m</translation>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="30"/>
+        <source>s</source>
+        <extracomment>Abbreviation for seconds in a time display.</extracomment>
+        <translation>秒</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="44"/>
+        <source>samples</source>
+        <extracomment>Audio sample unit after a number. The time display supplies the digits.</extracomment>
+        <translation><numerusform>サンプル</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="50"/>
+        <source>frames</source>
+        <extracomment>Frame unit after a number. The time display supplies the digits.</extracomment>
+        <translation><numerusform>フレーム</numerusform></translation>
+    </message>
+</context>
+<context>
     <name>toast</name>
     <message numerus="yes">
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastProgressBar.qml" line="69"/>
@@ -23313,48 +23348,49 @@ Do you want to overwrite them?</source>
         <translation>ループ領域にイン/アウトを設定</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="45"/>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="48"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="588"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="332"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1193"/>
         <source>Mixing down to mono…</source>
         <translation>モノラルにミックスダウン…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="395"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="393"/>
         <source>Rendering pitch and speed…</source>
         <translation>ピッチと速度をレンダリング…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1491"/>
         <source>Mix down to mono</source>
         <translation>モノラルにミックスダウン</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1493"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
         <source>This action requires one or more clips to be converted to mono. Would you like to proceed?</source>
         <translation>この操作では、クリップをモノラルに変換します。続けてもよろしいですか?</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1237"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1234"/>
         <source>Could not mix down to mono</source>
         <translation>モノラルにミックスダウンできませんでした</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1238"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1235"/>
         <source>The audio of the tracks could not be read or written. The tracks were left as they were.</source>
         <translation>トラックのオーディオを読み書きできませんでした。トラックは元の状態のままです。</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1393"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1390"/>
         <source>Mix</source>
         <translation>ミックス</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1688"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1685"/>
         <source>Combine mono tracks to stereo</source>
         <translation>モノラルトラックををステレオに結合</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1689"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1686"/>
         <source>The tracks you are attempting to merge to stereo contain clips at different positions, or otherwise mismatching clips. Merging them will render the tracks.
 
 This causes any realtime effects to be applied to the waveform and hidden data to be removed. Additionally, the entire track will become one large clip.
@@ -23838,7 +23874,7 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1043"/>
         <source>Rendered all audio in track ‘%1’</source>
-        <translation>トラック&apos;%1&apos;のすべての音声をレンダリング</translation>
+        <translation>トラック“%1”のすべての音声をレンダリング</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1049"/>
@@ -24172,12 +24208,12 @@ Do you wish to continue?</source>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="29"/>
         <source>Selection start</source>
-        <translation>選択範囲の先頭</translation>
+        <translation>選択部分の先頭</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="30"/>
         <source>Selection end</source>
-        <translation>選択範囲の末尾</translation>
+        <translation>選択部分の末尾</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="44"/>
@@ -24621,37 +24657,39 @@ Do you wish to continue?</source>
 <context>
     <name>uicomponents</name>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="17"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="14"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="19"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="16"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="45"/>
         <source>bar</source>
+        <extracomment>A musical measure in the time display.</extracomment>
         <translation>小節</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="49"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="51"/>
         <source>beat</source>
+        <extracomment>One beat within a musical measure.</extracomment>
         <translation>ビート</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="18"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="16"/>
         <source>seconds</source>
         <translation>秒</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="20"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="19"/>
         <source>seconds + milliseconds</source>
         <translation>秒 + ミリ秒</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="23"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="22"/>
         <source>hh:mm:ss</source>
         <translation>時:分:秒</translation>
     </message>
@@ -24661,79 +24699,75 @@ Do you wish to continue?</source>
         <translation>日:時:分:秒</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="28"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="29"/>
         <source>hh:mm:ss + hundredths</source>
         <translation>時:分:秒 + 1/100 秒</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="159"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="31"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="32"/>
         <source>hh:mm:ss + milliseconds</source>
         <translation>時:分:秒 + ミリ秒</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="35"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="36"/>
         <source>hh:mm:ss + samples</source>
         <translation>時:分:秒 + サンプル</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="38"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="39"/>
         <source>samples</source>
         <translation>サンプル</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="41"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="43"/>
         <source>hh:mm:ss + film frames (24 fps)</source>
         <translation>時:分:秒 + フィルムフレーム（24 fps）</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="46"/>
         <source>Film frames (24 fps)</source>
         <translation>フィルムフレーム（24 fps）</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="48"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="50"/>
         <source>hh:mm:ss + NTSC drop frames</source>
         <translation>時:分:秒 + NTSCドロップフレーム</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="51"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="53"/>
         <source>hh:mm:ss + NTSC non-drop frames</source>
         <translation>時:分:秒 + NTSCノンドロップフレーム</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="54"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="56"/>
         <source>NTSC frames</source>
         <translation>NTSCフレーム</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="57"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
         <source>hh:mm:ss + PAL frames (25 fps)</source>
         <translation>時:分:秒 + PALフレーム（25 fps）</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="63"/>
         <source>PAL frames (25 fps)</source>
         <translation>PALフレーム（25 fps）</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="64"/>
-        <source>hh:mm:ss + CDDA frames (25 fps)</source>
-        <translation>時:分:秒 + CDDAフレーム（75 fps）</translation>
-    </message>
-    <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="70"/>
         <source>CDDA frames (75 fps)</source>
         <translation>CDDAフレーム（75 fps）</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="71"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="75"/>
         <source>bar:beat</source>
+        <extracomment>Musical time in measures and beats.</extracomment>
         <translation>小節:ビート</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="74"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="79"/>
         <source>bar:beat:tick</source>
+        <extracomment>Musical time in measures, beats and sixteenth notes.</extracomment>
         <translation>小節:ビート:ティック</translation>
     </message>
     <message>
