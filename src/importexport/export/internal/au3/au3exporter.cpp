@@ -6,11 +6,20 @@
 #include "au3exportparameters.h"
 
 #include <algorithm>
+#include <filesystem>
 #include <optional>
+#include <system_error>
 #include <utility>
+
+#include <QFile>
+#include <QFileInfo>
+
+#include <wx/file.h>
 
 #include "framework/global/async/asyncable.h"
 
+#include "au3-files/FileException.h"
+#include "au3-import-export/ExportPluginHelpers.h"
 #include "au3-import-export/ExportPluginRegistry.h"
 #include "au3-import-export/ExportUtils.h"
 #include "au3-mixer/MixerOptions.h"
@@ -21,6 +30,7 @@
 #include "au3-strings/TranslatableString.h"
 
 #include "RegisterExportPlugins.h"
+#include "mod-ffmpeg/FFmpegDefines.h"
 
 #include "au3wrap/au3types.h"
 #include "au3wrap/internal/progressdialog.h"
@@ -94,6 +104,70 @@ public:
 private:
     std::vector<std::pair<Track*, bool> > m_previous;
 };
+
+//! Creates a file to export to if the target exists, because the old file has to stay until the new one is complete.
+//! Returns nothing if the export has to write straight to the target
+std::optional<wxFileName> createTemporaryFile(const wxFileName& target, double maxSize)
+{
+    // Replacing a read-only file, a link, or a WavPack file with a correction file (.wvc) is not the same as writing to it
+    const QFileInfo oldInfo(wxToString(target.GetFullPath()).toQString());
+    if (!target.FileExists() || !target.IsFileWritable() || oldInfo.isSymLink() || ::wxFileExists(target.GetFullPath() + wxT("c"))) {
+        return std::nullopt;
+    }
+
+    // There may be room for the new file only in place of the old one
+    std::error_code error;
+    const auto space = std::filesystem::space(oldInfo.filesystemPath(), error);
+    if (error || space.available < maxSize) {
+        return std::nullopt;
+    }
+
+    // Keep the extension, FFmpeg takes it into account
+    wxFileName temporary = target;
+    for (int i = 0; temporary.FileExists() || ::wxFileExists(temporary.GetFullPath() + wxT("c")); ++i) {
+        temporary.SetName(target.GetName() + wxString::Format(wxT(".tmp%d"), i));
+    }
+
+    // Others may not be allowed to read the old file, so they can't read this one either
+    constexpr bool overwrite = false;
+    if (!wxFile().Create(temporary.GetFullPath(), overwrite, wxS_IRUSR | wxS_IWUSR)) {
+        return std::nullopt;
+    }
+
+    // Replacing the old file must not change its owner
+    const QFileInfo newInfo(wxToString(temporary.GetFullPath()).toQString());
+    if (oldInfo.ownerId() != newInfo.ownerId() || oldInfo.groupId() != newInfo.groupId()) {
+        ::wxRemoveFile(temporary.GetFullPath());
+        return std::nullopt;
+    }
+
+    return temporary;
+}
+
+//! Puts the new file in place of the old one
+void replaceFile(const wxFileName& temporary, const wxFileName& target)
+{
+    const QFileInfo oldInfo(wxToString(target.GetFullPath()).toQString());
+    const QFileInfo newInfo(wxToString(temporary.GetFullPath()).toQString());
+    if (oldInfo.exists()) {
+        QFile::setPermissions(newInfo.filePath(), oldInfo.permissions());
+    }
+
+    // Windows doesn't rename over a file that another program has open. Then wxRenameFile copies the contents
+    std::error_code error;
+    std::filesystem::rename(newInfo.filesystemFilePath(), oldInfo.filesystemFilePath(), error);
+    if (error && !::wxRenameFile(temporary.GetFullPath(), target.GetFullPath())) {
+        //: %1 is the original file path, %2 is the file name it was being renamed to
+        const auto message = ::TranslatableString("files", "Audacity successfully wrote a file in %1 but failed to rename it as %2.")
+                             .arg(temporary.GetFullPath(), target.GetFullName());
+        throw ExportException(message.Translation());
+    }
+
+    // WavPack may have written a correction file
+    if (::wxFileExists(temporary.GetFullPath() + wxT("c"))) {
+        replaceFile(temporary.GetFullPath() + wxT("c"), target.GetFullPath() + wxT("c"));
+    }
+}
 }
 
 class ProgressDelegate : public ExportProcessorDelegate, public muse::async::Asyncable
@@ -255,38 +329,35 @@ std::string Au3Exporter::formatExtension(const Options& options) const
 muse::Ret Au3Exporter::runExport(Au3Project& project, const wxFileName& wxfilename, muse::ProgressPtr progress)
 {
     try {
+        // Samples take 64 bits at most. FFmpeg may raise a low sample rate to 48 kHz, and its custom export has one of its own.
+        // The rest is for the header and the tags
+        const double ffmpegSampleRate = ExportPluginHelpers::GetParameterValue(m_parameters, FESampleRateID, 0);
+        const double maxSize = (m_t1 - m_t0) * std::max({ m_sampleRate, ffmpegSampleRate, 48000. }) * m_numChannels * sizeof(double) + 1e6;
+        const std::optional<wxFileName> temporary = createTemporaryFile(wxfilename, maxSize);
+        const wxFileName& actualFilename = temporary ? *temporary : wxfilename;
+
         auto processor = m_plugin->CreateProcessor(m_format);
+        bool removeFile = temporary.has_value(); // Not the target: if the exporter can't open it, it is still intact
+        auto cleanup = finally([&] {
+            processor.reset(); // Windows doesn't remove open files
+            if (removeFile) {
+                ::wxRemoveFile(actualFilename.GetFullPath());
+            }
+        });
+
         if (!processor->Initialize(project,
                                    m_parameters,
-                                   wxfilename.GetFullPath(),
+                                   actualFilename.GetFullPath(),
                                    m_t0, m_t1, m_selectedOnly,
                                    m_sampleRate, m_numChannels,
                                    m_mixerSpec,
                                    m_tags)) {
             return muse::make_ret(muse::Ret::Code::InternalError);
         }
+        removeFile = true;
 
-        auto exportTask = ExportTask([actualFilename = wxfilename,
-                                      targetFilename = wxfilename,
-                                      processor = std::shared_ptr<ExportProcessor>(processor.release())]
-                                     (ExportProcessorDelegate& delegate)
-        {
-            auto result = ExportResult::Error;
-            auto cleanup = finally([&] {
-                if (result == ExportResult::Success || result == ExportResult::Stopped) {
-                    if (actualFilename != targetFilename) {
-                        //may fail...
-                        ::wxRenameFile(actualFilename.GetFullPath(),
-                                       targetFilename.GetFullPath(),
-                                       true);
-                    }
-                } else {
-                    ::wxRemoveFile(actualFilename.GetFullPath());
-                }
-            });
-
-            result = processor->Process(delegate);
-            return result;
+        auto exportTask = ExportTask([&processor](ExportProcessorDelegate& delegate) {
+            return processor->Process(delegate);
         });
 
         auto f = exportTask.get_future();
@@ -306,6 +377,14 @@ muse::Ret Au3Exporter::runExport(Au3Project& project, const wxFileName& wxfilena
             result = f.get();
         }
 
+        if (result == ExportResult::Success || result == ExportResult::Stopped) {
+            processor.reset();
+            removeFile = false;
+            if (temporary) {
+                replaceFile(*temporary, wxfilename);
+            }
+        }
+
         if (result == ExportResult::Cancelled || result == ExportResult::Stopped) {
             return muse::make_ret(muse::Ret::Code::Cancel);
         }
@@ -315,6 +394,11 @@ muse::Ret Au3Exporter::runExport(Au3Project& project, const wxFileName& wxfilena
         }
     } catch (const ExportException& e) {
         return muse::make_ret(muse::Ret::Code::InternalError, wxToStdString(e.What()));
+    } catch (const ExportErrorException& e) {
+        return muse::make_ret(muse::Ret::Code::InternalError, wxToStdString(e.GetMessage().Translation()));
+    } catch (const ExportDiskFullError& e) {
+        return muse::make_ret(muse::Ret::Code::InternalError,
+                              wxToStdString(FileException::WriteFailureMessage(e.GetFileName()).Translation()));
     }
 
     return muse::make_ret(muse::Ret::Code::Ok);
