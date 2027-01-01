@@ -36,36 +36,36 @@
 <context>
     <name>action</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="197"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="58"/>
         <source>Undo</source>
         <translation>Fortryd</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="203"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="66"/>
         <source>Redo</source>
         <translation>Gendan</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="199"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="59"/>
         <source>Undo ‘%1’</source>
         <translation>Fortryd &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="205"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="67"/>
         <source>Redo ‘%1’</source>
         <translation>Gendan &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="230"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="231"/>
         <source>Repeat %1</source>
-        <translation type="unfinished"/>
+        <translation>Gentag %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="302"/>
         <source>Silence audio</source>
         <translation>Gør lydløs</translation>
     </message>
@@ -75,12 +75,12 @@
         <translation>Åbn</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="589"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="592"/>
         <source>Manage labels</source>
         <translation>Håndtér etiketter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="303"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="304"/>
         <source>Metadata editor</source>
         <translation>Redigering af metadata</translation>
     </message>
@@ -206,7 +206,7 @@
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="434"/>
         <source>Macro manager</source>
-        <translation type="unfinished"/>
+        <translation>Makrostyring</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="476"/>
@@ -345,15 +345,16 @@ Ingen af dine projekter vil dog blive slettet.</translation>
         <translation>Konti</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="137"/>
         <source>Elapsed time: %1</source>
-        <translation type="unfinished"/>
+        <extracomment>%1 is the time since the operation started, in hours, minutes and seconds (for example, 0:03:15).</extracomment>
+        <translation>Forventet tid: %1</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-analyze</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="410"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="411"/>
         <source>&amp;Analyze</source>
         <translation>&amp;Analysér</translation>
     </message>
@@ -361,12 +362,12 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-clip</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="299"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
         <source>Clip</source>
         <translation>Klip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="559"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="562"/>
         <source>Rename clip</source>
         <translation>Omdøb klip</translation>
     </message>
@@ -374,27 +375,27 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-diagnostics</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="490"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="493"/>
         <source>&amp;System</source>
         <translation>&amp;System</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="512"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="515"/>
         <source>A&amp;ctions</source>
         <translation>H&amp;andlinger</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="513"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="516"/>
         <source>&amp;Accessibility</source>
         <translation>&amp;Tilgængelighed</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="514"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="517"/>
         <source>E&amp;xtensions</source>
         <translation>&amp;Udvidelser</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="520"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="523"/>
         <source>&amp;Diagnostics</source>
         <translation>&amp;Diagnostik</translation>
     </message>
@@ -402,7 +403,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-edit</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="310"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="311"/>
         <source>&amp;Edit</source>
         <translation>&amp;Redigér</translation>
     </message>
@@ -410,12 +411,12 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-effect</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="405"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="406"/>
         <source>&amp;Effect</source>
         <translation>&amp;Effekter</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="675"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="678"/>
         <source>Add track effects</source>
         <translation>Tilføj effekter til spor</translation>
     </message>
@@ -423,12 +424,12 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-file</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="252"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="253"/>
         <source>Open &amp;recent</source>
         <translation>Åbn &amp;nylige</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="277"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="278"/>
         <source>&amp;File</source>
         <translation>&amp;Fil</translation>
     </message>
@@ -436,7 +437,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-generate</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="400"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="401"/>
         <source>&amp;Generate</source>
         <translation>&amp;Generér</translation>
     </message>
@@ -444,7 +445,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-help</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="477"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="480"/>
         <source>&amp;Help</source>
         <translation>&amp;Hjælp</translation>
     </message>
@@ -452,12 +453,12 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-label</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
         <source>Label</source>
         <translation>Etiket</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="581"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="584"/>
         <source>Rename label</source>
         <translation>Omdøb etiket</translation>
     </message>
@@ -465,20 +466,20 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-mix</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="392"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="393"/>
         <source>Mix</source>
         <translation>Mix</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="656"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="659"/>
         <source>Mix and render to new track</source>
-        <translation type="unfinished"/>
+        <translation>Mix og genberegn til et nyt spor</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-record</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="379"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="380"/>
         <source>&amp;Record</source>
         <translation>&amp;Optag</translation>
     </message>
@@ -486,17 +487,17 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-select</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="322"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="323"/>
         <source>Region</source>
         <translation>Område</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="324"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="325"/>
         <source>Looping</source>
         <translation>Sløjfe</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="328"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="329"/>
         <source>&amp;Select</source>
         <translation>&amp;Markér</translation>
     </message>
@@ -504,7 +505,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-tools</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="415"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="416"/>
         <source>&amp;Tools</source>
         <translation>&amp;Værktøjer</translation>
     </message>
@@ -512,7 +513,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-tracks</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="395"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="396"/>
         <source>&amp;Tracks</source>
         <translation>&amp;Spor</translation>
     </message>
@@ -520,12 +521,12 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-view</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="350"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="351"/>
         <source>W&amp;orkspaces</source>
         <translation>&amp;Arbejdsområder</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="364"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="365"/>
         <source>&amp;View</source>
         <translation>&amp;Vis</translation>
     </message>
@@ -533,20 +534,28 @@ Ingen af dine projekter vil dog blive slettet.</translation>
 <context>
     <name>appshell-menu-window</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
-        <source>&amp;Minimize</source>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="70"/>
+        <source>&amp;Window</source>
+        <extracomment>Title of the macOS menu that lists the open windows.</extracomment>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="454"/>
+        <source>&amp;Minimize</source>
+        <extracomment>Use the macOS Window menu command that minimizes the active window to the Dock.</extracomment>
+        <translation>&amp;Minimér</translation>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="456"/>
         <source>&amp;Zoom</source>
+        <extracomment>Use the macOS Window menu command that maximizes the window or restores its previous size.</extracomment>
         <translation>&amp;Zoom</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-zoom</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="336"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="337"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
@@ -675,7 +684,7 @@ Ingen af dine projekter vil dog blive slettet.</translation>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="17"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="168"/>
         <source>Automatic crash recovery</source>
-        <translation type="unfinished"/>
+        <translation>Automatisk genskabelse efter nedbrud</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="62"/>
@@ -694,12 +703,12 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
         <source>Not selected</source>
-        <translation type="unfinished"/>
+        <translation>Ikke valgt</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="157"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Afslut Audacity</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="176"/>
@@ -709,12 +718,12 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="192"/>
         <source>Discard selected</source>
-        <translation type="unfinished"/>
+        <translation>Kassér det valgte</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="209"/>
         <source>Recover selected</source>
-        <translation type="unfinished"/>
+        <translation>Genskab det valgte</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="30"/>
@@ -731,12 +740,12 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="164"/>
         <source>Are you sure you want to discard the selected projects?</source>
-        <translation type="unfinished"/>
+        <translation>Er du sikker på, at du vil kassere de valgte projekter?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="165"/>
         <source>Choosing “Yes” permanently deletes the selected projects immediately.</source>
-        <translation type="unfinished"/>
+        <translation>Vælger du &quot;Ja&quot;, slettes de valgte projekter straks og permanent.</translation>
     </message>
 </context>
 <context>
@@ -776,7 +785,7 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
         <extracomment>Link to the General page in Preferences in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Indstillinger &gt; Generelt</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="40"/>
@@ -805,14 +814,14 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
         <source>Don’t turn on</source>
-        <extracomment>This button completes setup without sharing anonymous usage information in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This button completes setup with anonymous usage sharing off. It leaves update and crash report settings unchanged.</extracomment>
+        <translation>Slå ikke til</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="90"/>
         <source>UpdatesUsage. %1</source>
         <extracomment>Screen readers announce the updates and usage information page. %1 is the active button label in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <translation>UpdatesUsage. %1</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/DoublePage.qml" line="48"/>
@@ -1056,8 +1065,8 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
         <source>Turn on</source>
-        <extracomment>This button enables sharing of anonymous usage information and completes setup.</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This button completes setup with anonymous usage sharing on. It leaves update and crash report settings unchanged.</extracomment>
+        <translation>Slå til</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="153"/>
@@ -1643,7 +1652,7 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/UsageInfoDescription.qml" line="16"/>
         <source>To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This UUID does not contain any personally identifiable information. If you’ve enabled this in an earlier version of Audacity, we’ll use the same ID instead of creating a new one. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <extracomment>UUID means universally unique identifier. %1 is the privacy policy URL. Keep the HTML link around the translated link text.</extracomment>
-        <translation type="unfinished"/>
+        <translation>For at hjælpe os til at forstå, hvor ofte Audacity bruges, genereres der en tilfældig ID (UUID) for hver installation. Denne UUID rummer ingen oplysninger, der kan identificere personer. Hvis du slog dette til i en tidligere udgave af Audacity, anvender vi den samme ID i stedet for at oprette en ny. Ønsker du at vide mere? Læs vores &lt;a href=&quot;%1&quot;&gt;privatlivspolitik&lt;/a&gt;.</translation>
     </message>
 </context>
 <context>
@@ -1734,33 +1743,38 @@ Gem projekterne efter gendannelsen for at sikre ændringerne.</translation>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/TimeSignature.qml" line="26"/>
         <source>Time Signature: %1/%2</source>
-        <translation type="unfinished"/>
+        <translation>Taktart: %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="71"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the Speed button, which opens the option to preserve pitch at different playback speeds.</extracomment>
+        <translation>Muligheder for afspilningshastighed</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="80"/>
         <source>Speed</source>
+        <extracomment>Short button label beside the playback speed percentage on the toolbar.</extracomment>
         <translation>Hastighed</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="155"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="262"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader label for the speed display and input field. The display adds the percentage, for example 100%.</extracomment>
+        <translation>Afspilningshastighed</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="189"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the up arrow button. It selects the next higher playback speed preset.</extracomment>
+        <translation>Forøg afspilningshastigheden</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="209"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the down arrow button. It selects the next lower playback speed preset.</extracomment>
+        <translation>Sænk afspilningshastigheden</translation>
     </message>
 </context>
 <context>
@@ -3059,7 +3073,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="928"/>
         <source>Upload succeeded but payload is missing</source>
-        <translation type="unfinished"/>
+        <translation>Upload lykkedes, men nyttelast mangler</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="955"/>
@@ -3089,7 +3103,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1461"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afbryd upload</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="728"/>
@@ -3097,7 +3111,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1468"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Upload afbrudt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1400"/>
@@ -3300,13 +3314,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="53"/>
         <source>Minimize window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimér vindue</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="63"/>
         <source>Zoom window</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the macOS Zoom command. It maximizes the active window or restores its previous size.</extracomment>
+        <translation>Zoom vindue ud/ind</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="73"/>
@@ -3359,8 +3373,8 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="153"/>
         <source>Editing</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that opens the Audio editing page in Preferences.</extracomment>
+        <translation>Redigerer</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="163"/>
@@ -3391,7 +3405,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="213"/>
         <source>&amp;Macro manager</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>&amp;Makrostyring</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="223"/>
@@ -3446,7 +3460,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="18"/>
         <source>Show audio.com tour</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis rundtur på Audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="28"/>
@@ -3464,13 +3478,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="52"/>
         <source>View profile on audio.com</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vil profil på Audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="62"/>
         <source>Open audacity URL</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn audacity-netadresse</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="21"/>
@@ -3507,7 +3521,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="83"/>
         <source>Import startup media</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importér medier ved opstart</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="96"/>
@@ -3585,7 +3599,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="232"/>
         <source>Custom channel mapping</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpasset kanalparring</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="21"/>
@@ -3657,7 +3671,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Redigér op-/udtoning</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3705,37 +3719,37 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="216"/>
         <source>Increase track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="228"/>
         <source>Decrease track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="240"/>
         <source>Increase all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="250"/>
         <source>Decrease all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="260"/>
         <source>Collapse tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold alle spor sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="272"/>
         <source>Expand tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold spor ud</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="284"/>
@@ -3747,79 +3761,79 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="294"/>
         <source>Expand collapsed tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold sammenfoldede spor ud</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="304"/>
         <source>Fit tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas spor til højden</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="316"/>
         <source>Fit all tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas alle spor til højden</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="326"/>
         <source>Reset track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan højden på spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="338"/>
         <source>Reset all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="348"/>
         <source>Increase selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="358"/>
         <source>Decrease selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="368"/>
         <source>Collapse selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="378"/>
         <source>Expand selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor ud</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="388"/>
         <source>Fit selected tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas de valgte spor til højden</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="398"/>
         <source>Reset selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan højden på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="408"/>
         <source>Scroll timeline left one page</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rul tidslinjen en side til venstre</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="418"/>
         <source>Scroll timeline right one page</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rul tidslinjen en side til højre</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="428"/>
@@ -3831,7 +3845,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="441"/>
         <source>Timeline context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kontekstmenu for tidslinje</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="451"/>
@@ -3885,13 +3899,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="531"/>
         <source>Move playhead to track start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Flyt afspilningspunkt til begyndelsen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="541"/>
         <source>Move playhead to track end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Flyt afspilningspunkt til slutningen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="551"/>
@@ -3969,7 +3983,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="61"/>
         <source>Play tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspil spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="71"/>
@@ -4001,13 +4015,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="112"/>
         <source>Seek</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Søg</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="128"/>
         <source>Change play region</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ændr afspilningsområde</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="141"/>
@@ -4127,13 +4141,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="341"/>
         <source>Solo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå solo til på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="351"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå solo fra på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="366"/>
@@ -4156,20 +4170,20 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="396"/>
         <source>Increase playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that selects the next higher playback speed preset.</extracomment>
+        <translation>Sæt afspilningshastigheden op</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="406"/>
         <source>Decrease playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that selects the next lower playback speed preset.</extracomment>
+        <translation>Sæt afspilningshastigheden ned</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="416"/>
         <source>Toggle normal playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for switching between 100% playback speed and the last speed above or below 100%.</extracomment>
+        <translation>Slå normal afspilningshastighed til/fra</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="426"/>
@@ -4180,7 +4194,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="436"/>
         <source>Speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the playback speed control on the toolbar.</extracomment>
         <translation>Hastighed</translation>
     </message>
     <message>
@@ -4199,7 +4213,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="42"/>
         <source>Record (second choice)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. Records the other way than Record: on a new track, or on the current track when &quot;Record on a new track&quot; is turned on</extracomment>
-        <translation type="unfinished"/>
+        <translation>Optag (andet valg)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="73"/>
@@ -4229,19 +4243,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="113"/>
         <source>Timed recording</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tidsindstillet optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="123"/>
         <source>Turn on sound activated recording</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå lydaktiveret optagelse til</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="133"/>
         <source>Set sound activation level…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg lydaktiveringsniveau…</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="23"/>
@@ -4277,31 +4291,31 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="81"/>
         <source>Cut clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fjern klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="94"/>
         <source>Copy clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kopiér klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="107"/>
         <source>Delete clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slet klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="120"/>
         <source>Split cut clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del det fjernede klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="133"/>
         <source>Split delete clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del det slettede klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="146"/>
@@ -4331,7 +4345,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="195"/>
         <source>Split tracks at</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del spor ved</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="208"/>
@@ -4404,7 +4418,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="318"/>
         <source>Mix stereo down to mono</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mix stereo ned til mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="328"/>
@@ -4428,13 +4442,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="358"/>
         <source>Mix and render</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mix og genberegn</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="371"/>
         <source>Trim</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Trim</translation>
+        <translation>Beskær</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="381"/>
@@ -4446,13 +4460,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="391"/>
         <source>Group</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gruppér</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="401"/>
         <source>Ungroup</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ophæv gruppering</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="411"/>
@@ -4506,19 +4520,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="491"/>
         <source>Set selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg markering</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="510"/>
         <source>Select track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="532"/>
         <source>At zero crossings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ved nulpunkter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="542"/>
@@ -4680,7 +4694,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="890"/>
         <source>Split track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="902"/>
@@ -4800,7 +4814,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1103"/>
         <source>Open ruler context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn kontekstmenu for lineal</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="22"/>
@@ -4854,85 +4868,85 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="171"/>
         <source>Apply %1</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Anvend %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="182"/>
         <source>Configure %1</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Opsæt %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="424"/>
         <source>Export as WAV with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér som WAV med indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="468"/>
         <source>Export as MP3 with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér som MP3 med indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="513"/>
         <source>Export as FLAC with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér som FLAC med indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="563"/>
         <source>Export as OGG with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér som OGG med indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="76"/>
         <source>Play from start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspil fra begyndelsen</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="84"/>
         <source>Set volume</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Lydstyrke</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="103"/>
         <source>Set pan</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg panorering</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="122"/>
         <source>Pan left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér til venstre</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="132"/>
         <source>Pan center</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér til midten</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="142"/>
         <source>Pan right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér til højre</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="218"/>
         <source>Select time</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg tid</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="246"/>
         <source>Select tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="276"/>
@@ -4944,61 +4958,61 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/trackeditcommands.h" line="321"/>
         <source>Select next clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg næste klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="330"/>
         <source>Select previous clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg forrige klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="339"/>
         <source>Select next label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg næste etiket</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="348"/>
         <source>Select previous label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg forrige etiket</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="357"/>
         <source>Rename tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Omdøb spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="375"/>
         <source>Rename labels</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Omdøb etiketter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="393"/>
         <source>Add label with text</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilføj etiket med tekst</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="27"/>
         <source>&amp;Project recovery…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>&amp;Projektgendannelse…</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="53"/>
         <source>Open file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn fil</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="71"/>
         <source>Import file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importér fil</translation>
     </message>
 </context>
 <context>
@@ -5025,13 +5039,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="55"/>
         <source>Minimize the window</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimér vindue</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="65"/>
         <source>Make the window fill the screen, or restore its size</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The Zoom command maximizes or restores the window. Full screen is a separate command.</extracomment>
+        <translation>Lad vindue fylde skærmen ud, eller genskab dets størrelse</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="75"/>
@@ -5043,7 +5057,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="85"/>
         <source>About Qt</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Om Qt</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="95"/>
@@ -5055,13 +5069,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="105"/>
         <source>Ask for help</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Bed om hjælp</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="115"/>
         <source>Open preferences</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="125"/>
@@ -5079,19 +5093,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="145"/>
         <source>Open shortcuts preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn indstillinger for genveje</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="155"/>
         <source>Open editing preferences</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The Audio editing page controls what happens when users delete or paste audio or apply effects.</extracomment>
+        <translation>Åbn indstillinger for redigering</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="165"/>
         <source>Open spectrogram preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn indstillinger for spektrogram</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="185"/>
@@ -5115,7 +5129,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="215"/>
         <source>Show/hide macro manager</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis/skjul makrostyring</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="225"/>
@@ -5163,49 +5177,49 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="360"/>
         <source>Mix and render selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mix og genberegn de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="443"/>
         <source>Select left of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg mod venstre fra afspilningspunkt</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="453"/>
         <source>Select right of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg mod højre fra afspilningspunkt</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="534"/>
         <source>Move cursor to nearest zero crossings</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Flyt markør til nærmeste nulpunkt</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="544"/>
         <source>Set clip color same as track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gør klipfarve ens med spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="628"/>
         <source>Show track as waveform</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis spor i bølgeform</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="640"/>
         <source>Show track as spectrogram</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis spor som spektrogram</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="652"/>
         <source>Show track as multi-view</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis spor som multivisning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="764"/>
@@ -5217,7 +5231,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="778"/>
         <source>Duplicate selected range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Dublér det valgte spænd</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="822"/>
@@ -5235,7 +5249,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="20"/>
         <source>Open the audio.com tour page, signing in first if needed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn rundturssiden på Audio.com og log ind først, hvis det er nødvendigt</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="30"/>
@@ -5253,19 +5267,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="54"/>
         <source>Open the signed in user’s audio.com profile page</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn den indloggede brugers profilside på Audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="64"/>
         <source>Handle an audacity:// URL</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Håndtér en audacity://-netadresse</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="48"/>
         <source>Open cloud project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn projekt fra netdrevet</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="61"/>
@@ -5277,7 +5291,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="85"/>
         <source>Import media files into a new project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importér mediefiler til et nyt projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="98"/>
@@ -5295,25 +5309,25 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="33"/>
         <source>Open project or file</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn projekt eller fil</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="71"/>
         <source>Import files</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importér filer</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="108"/>
         <source>Save project as</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gem projekt som</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="118"/>
         <source>Save project to cloud</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gem projekt på netdrev</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="128"/>
@@ -5331,7 +5345,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="148"/>
         <source>Open cloud audio file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn lydfil fra netdrevet</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="160"/>
@@ -5373,25 +5387,25 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="224"/>
         <source>Open the custom FFmpeg export options</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn tilpasningsmuligheder for FFmpeg-eksport</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="234"/>
         <source>Open the custom export channel mapping</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn eksport af den tilpassede kanalparring</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="23"/>
         <source>Show time in minutes and seconds</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis tid i minutter og sekunder</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="33"/>
         <source>Show time in beats and measures</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vis tid i taktslag og takter</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="43"/>
@@ -5451,7 +5465,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="138"/>
         <source>Edit the fades of the selected clips</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Redigér op-/udtoning på de valgte klip</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="148"/>
@@ -5499,97 +5513,97 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="218"/>
         <source>Increase track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="230"/>
         <source>Decrease track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="242"/>
         <source>Increase all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="252"/>
         <source>Decrease all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="318"/>
         <source>Fit all tracks to view height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas alle spor til højden i visningen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="340"/>
         <source>Reset all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan højden på alle spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="350"/>
         <source>Increase the height of the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forøg højden på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="360"/>
         <source>Decrease the height of the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Formindsk højden på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="370"/>
         <source>Collapse the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="380"/>
         <source>Expand the selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor ud igen til den hidtidige højde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="390"/>
         <source>Fit the selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas de valgte spor til højden i visningen, og fold de øvrige sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="400"/>
         <source>Reset the selected tracks to their default height</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan de valgte spor til deres standardhøjde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="410"/>
         <source>Scroll timeline left one page</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rul tidslinjen en side til venstre</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="420"/>
         <source>Scroll timeline right one page</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rul tidslinjen en side til højre</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="262"/>
         <source>Collapse the focused or selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="274"/>
         <source>Expand the focused or selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold de valgte spor ud igen til den hidtidige højde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="286"/>
@@ -5601,19 +5615,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="296"/>
         <source>Expand all collapsed tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fold alle sammenfoldede spor ud igen til den hidtidige højde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="306"/>
         <source>Fit the focused or selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilpas de valgte spor til højden i visningen, og fold de øvrige sammen</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="328"/>
         <source>Reset the focused or selected tracks to their default height</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gendan de valgte spor til deres standardhøjde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="430"/>
@@ -5625,7 +5639,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="443"/>
         <source>Open the timeline context menu</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn kontekstmenu for tidslinje</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="453"/>
@@ -5679,13 +5693,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="533"/>
         <source>Move playhead to track start</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Flyt afspilningspunktet til begyndelsen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="543"/>
         <source>Move playhead to track end</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Flyt afspilningspunktet til slutningen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="553"/>
@@ -5763,7 +5777,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="63"/>
         <source>Play the given tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspil de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="83"/>
@@ -5787,19 +5801,19 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="73"/>
         <source>Pause playback</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Sæt afspilning på pause</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="114"/>
         <source>Seek to a given time</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Søg frem mod et bestemt tidspunkt</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="130"/>
         <source>Change the playback region</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ændr afspilningsområdet</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="143"/>
@@ -5919,13 +5933,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="343"/>
         <source>Solo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå solo til på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="353"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå solo fra på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="368"/>
@@ -5948,20 +5962,20 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="398"/>
         <source>Play at the next faster speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This command selects the next faster preset, for example from 100% to 125%.</extracomment>
+        <translation>Afspil i næste, hurtigere hastighed</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="408"/>
         <source>Play at the next slower speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This command selects the next slower preset, for example from 100% to 75%.</extracomment>
+        <translation>Afspil i næste, langsommere hastighed</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="418"/>
         <source>Switch between the normal speed and the last speed that was set</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>For example, the first use changes the speed from 75% to 100%. The second use restores 75%.</extracomment>
+        <translation>Skift mellem normal hastighed og den senest fastsatte hastighed</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="428"/>
@@ -5972,8 +5986,8 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="438"/>
         <source>Set playback speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The playback speed control shows a percentage. At 100%, audio plays at normal speed.</extracomment>
+        <translation>Vælg afspilningshastighed</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="448"/>
@@ -5991,13 +6005,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="44"/>
         <source>Record on a new track, or on the current track when “Record on a new track” is turned on in Preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Indspil på et nyt spor eller på det nuværende spor, når &quot;Indspil på et nyt spor&quot; er slået til i Indstillinger</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="55"/>
         <source>Pause recording</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Sæt optagelse på pause</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="65"/>
@@ -6033,13 +6047,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="115"/>
         <source>Set up a timed recording</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gør klar til tidsindstillet optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="125"/>
         <source>Turn on sound activated recording</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slå lydaktiveret optagelse til</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="135"/>
@@ -6051,7 +6065,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="43"/>
         <source>Cancel the current interaction or clear the selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afbryd den nuværende interaktion, eller ryd det valgte</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="53"/>
@@ -6075,31 +6089,31 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="83"/>
         <source>Cut the given clip into the clipboard</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Læg det valgte klip i klippebordet, og fjern det</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="96"/>
         <source>Copy the given clip into the clipboard</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kopiér det valgte klip til klippebordet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="109"/>
         <source>Delete the given clip</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slet det valgte klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="122"/>
         <source>Cut the given clip into the clipboard and leave a gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Læg det valgte klip i klippebordet, og efterlad et hul</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="135"/>
         <source>Delete the given clip and leave a gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slet det valgte klip, og efterlad et hul</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="148"/>
@@ -6129,7 +6143,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="197"/>
         <source>Split the given tracks at the given positions</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del de valgte spor på de angivne positioner</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="210"/>
@@ -6201,13 +6215,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="320"/>
         <source>Mix the two channels of the selected stereo tracks into one</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mix de to kanaler af de valgte stereospor ned til én</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="330"/>
         <source>Set a custom track sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fastsæt en selvvalgt lydsamplingshastighed for sporet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="340"/>
@@ -6219,7 +6233,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="852"/>
         <source>Split selection into new track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del det valgte til nye spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="373"/>
@@ -6237,13 +6251,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="393"/>
         <source>Group the selected clips and labels</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gruppér de valgte klip og etiketter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="403"/>
         <source>Ungroup the selected clips and labels</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Ophæv gruppering af de valgte klip og etiketter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="413"/>
@@ -6267,31 +6281,31 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="463"/>
         <source>Select from the track start to the cursor</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg fra begyndelsen af sporet og til markøren</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="473"/>
         <source>Select from the cursor to the track end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg fra markøren til slutningen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="483"/>
         <source>Select from the track start to the track end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg fra begyndelsen af sporet til slutningen af sporet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="493"/>
         <source>Set the time selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg et tidsrum</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="512"/>
         <source>Select the track at the given index</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg sporet fra et givent indeks</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="554"/>
@@ -6321,7 +6335,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="602"/>
         <source>Resample the selected tracks to a new sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Genberegn de valgte spor med en ny lydsamplingshastighed</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="618"/>
@@ -6423,7 +6437,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="892"/>
         <source>Split the given track at the playback position</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Del det valgte spor, hvor det er klar til afspilning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="904"/>
@@ -6543,13 +6557,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1095"/>
         <source>Open the context menu of the focused track item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn kontekstmenu for element på det fokuserede spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1105"/>
         <source>Open the context menu of the focused ruler</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn kontekstmenu for linealen i fokus</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="24"/>
@@ -6567,7 +6581,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="56"/>
         <source>Apply preset</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Anvend forudindstilling</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="69"/>
@@ -6579,7 +6593,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="82"/>
         <source>Save preset as</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Gem forudindstilling som</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="94"/>
@@ -6603,151 +6617,151 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="173"/>
         <source>Apply %1 with the given parameters</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Anvend %1 med de valgte parametre</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="184"/>
         <source>Choose the parameters of %1 without applying it</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg parametrene på %1 uden at anvende dem</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="426"/>
         <source>Export the project audio as a WAV file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér projektlyden som en WAV-fil</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="470"/>
         <source>Export the project audio as an MP3 file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér projektlyden som en MP3-fil</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="515"/>
         <source>Export the project audio as a FLAC file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér projektlyden som en FLAC-fil</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="565"/>
         <source>Export the project audio as an Ogg Vorbis file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Eksportér projektlyden som en Ogg Vorbis-fil</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="78"/>
         <source>Play the project from the start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspil projektet fra begyndelsen</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="86"/>
         <source>Set volume of selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Stil lydstyrken på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="105"/>
         <source>Set pan of selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg panorering på de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="124"/>
         <source>Pan selected tracks fully left</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér de valgte spor helt til venstre</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="134"/>
         <source>Pan selected tracks to the center</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér de valgte spor til midten</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="144"/>
         <source>Pan selected tracks fully right</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Panorér de valgte spor helt til højre</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="220"/>
         <source>Select a time range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg tidsinterval</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="248"/>
         <source>Select tracks by index</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg spor ud fra indeks</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="278"/>
         <source>Select a time range and tracks in one step</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg tidsinterval og spor i ét trin</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="323"/>
         <source>Select next clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg næste klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="332"/>
         <source>Select previous clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg forrige klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="341"/>
         <source>Select next label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg næste etiket</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="350"/>
         <source>Select previous label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vælg forrige etiket</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="359"/>
         <source>Rename selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Omdøb de valgte spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="377"/>
         <source>Rename selected labels</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Omdøb de valgte etiketter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="395"/>
         <source>Add label with text</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilføj etiket med tekst</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="29"/>
         <source>Recover a corrupted project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Genskab et ødelagt projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="55"/>
         <source>Open a project or media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Åbn en projekt- eller mediefil</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="73"/>
         <source>Import a media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importér mediefil</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="25"/>
@@ -6811,7 +6825,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/importexport/export/exportcommands.h" line="528"/>
         <source>Bit depth</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Antal bit</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="533"/>
@@ -6824,21 +6838,21 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/trackeditcommands.h" line="291"/>
         <source>Start (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Start (sekunder)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="234"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="295"/>
         <source>End (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slut (sekunder)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="238"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="299"/>
         <source>Relative to</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>I forhold til</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="258"/>
@@ -6852,14 +6866,14 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/trackeditcommands.h" line="308"/>
         <source>Track count</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Sportælling</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="268"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="313"/>
         <source>Mode</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilstand</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="367"/>
@@ -6872,7 +6886,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/trackeditcommands.h" line="403"/>
         <source>Text</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tekst</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="497"/>
@@ -6891,7 +6905,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="607"/>
         <source>Sample rate in Hz</source>
         <extracomment>Command parameter label: shown in the command parameters dialog and in the macro step summary</extracomment>
-        <translation type="unfinished"/>
+        <translation>Lydsamplingshastighed i Hz</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="118"/>
@@ -6903,7 +6917,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/playback/playbackcommands.h" line="94"/>
         <source>Volume (dB)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Lydstyrke (dB)</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="113"/>
@@ -6915,13 +6929,13 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/project/projectcommands.h" line="63"/>
         <source>File to open</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Fil, der skal åbnes</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="81"/>
         <source>Media file to import</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mediefil, der skal importeres</translation>
     </message>
 </context>
 <context>
@@ -6934,7 +6948,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../muse/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="44"/>
         <source>This will create a .zip file with information about your %1 setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
-        <translation type="unfinished"/>
+        <translation>Dette vil oprette en .zip-fil med oplysninger om din %1-opsætning for at hjælpe udviklere med at løse de problemer, som du har. Du kan se indholdet af denne fil, før den sendes til nogen.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="37"/>
@@ -7035,32 +7049,32 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="37"/>
         <source>Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Indstil til Åben</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="38"/>
         <source>Dock: Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Forankring: Indstil til Åben</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="48"/>
         <source>Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Fastgør/frigør</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="49"/>
         <source>Dock: Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Forankring: Fastgør/frigør</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="56"/>
         <source>Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Fastgør/frigør flydende forankring</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="57"/>
         <source>Dock: Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Forankring: Fastgør/frigør flydende forankring</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="64"/>
@@ -7380,7 +7394,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="20"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Compressor effect knob that sets the gain added after the compression, to make up for the lost volume, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Korrigér forstærkning</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="24"/>
@@ -8006,7 +8020,7 @@ Forsøg at nulstille udstrakte klip, eller mix sporene, før de analyseres</tran
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="31"/>
         <source>Auto duck</source>
-        <translation type="unfinished"/>
+        <translation>Automatisk dyk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="85"/>
@@ -10661,18 +10675,18 @@ Vælg venligst et område med nogen lyd på mindst en af siderne (jo mere, jo be
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="13"/>
         <source>Auto duck</source>
-        <translation type="unfinished"/>
+        <translation>Automatisk dyk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="103"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="112"/>
         <source>Control track</source>
-        <translation type="unfinished"/>
+        <translation>Kontrolspor</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="117"/>
         <source>No available track</source>
-        <translation type="unfinished"/>
+        <translation>Intet tilgængeligt spor</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="145"/>
@@ -10682,37 +10696,37 @@ Vælg venligst et område med nogen lyd på mindst en af siderne (jo mere, jo be
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="192"/>
         <source>Duck start</source>
-        <translation type="unfinished"/>
+        <translation>Begyndelse på dyk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="233"/>
         <source>Recovery end</source>
-        <translation type="unfinished"/>
+        <translation>Slutning på genskabelse</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="259"/>
         <source>Duck end</source>
-        <translation type="unfinished"/>
+        <translation>Slutning på dyk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="285"/>
         <source>Gain reduction</source>
-        <translation type="unfinished"/>
+        <translation>Nedsat forstærkning</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="311"/>
         <source>Recovery start</source>
-        <translation type="unfinished"/>
+        <translation>Begyndelse på genskabelse</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="340"/>
         <source>Hold</source>
-        <translation type="unfinished"/>
+        <translation>Fasthold</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="371"/>
         <source>Auto duck needs a second audio track to trigger the ducking. Add one to your project to continue.</source>
-        <translation type="unfinished"/>
+        <translation>Automatisk dyk skal bruge et andet lydspor for at kunne udløse dyk. Tilføj et til projektet for at fortsætte.</translation>
     </message>
 </context>
 <context>
@@ -10912,7 +10926,7 @@ Vælg venligst et område med nogen lyd på mindst en af siderne (jo mere, jo be
         <extracomment>Label of the Distortion effect dropdown that selects the kind of distortion
 ----------
 Accessible name of the Distortion effect dropdown that selects the kind of distortion</extracomment>
-        <translation type="unfinished"/>
+        <translation>Type af forvrængning</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/DistortionView.qml" line="93"/>
@@ -10936,7 +10950,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="48"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Distortion effect knob that sets how much the volume is raised again after clipping</extracomment>
-        <translation type="unfinished"/>
+        <translation>Korrigér forstærkning</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="54"/>
@@ -10978,7 +10992,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="91"/>
         <source>Noise floor</source>
         <extracomment>Label of the Distortion effect knob that sets the level below which the sound is treated as silence, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Grundstøj</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="93"/>
@@ -10990,13 +11004,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="95"/>
         <source>Degree of levelling</source>
         <extracomment>Label of the Distortion effect knob that sets how strongly the levels are made equal, from 0 to 5</extracomment>
-        <translation type="unfinished"/>
+        <translation>Udjævningsgrad</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="104"/>
         <source>Limit</source>
         <extracomment>Label of the Distortion effect knob that sets the level that the sound cannot go above, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Grænse</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="106"/>
@@ -11082,13 +11096,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="17"/>
         <source>Delay time</source>
         <extracomment>Label of the Echo effect control that sets the time between the original sound and each echo, in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forsinkelse</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="21"/>
         <source>Decay factor</source>
         <extracomment>Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Udklingning</translation>
     </message>
 </context>
 <context>
@@ -11172,7 +11186,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="21"/>
         <source>Noise floor</source>
         <extracomment>Label of the Legacy Compressor effect knob that sets the level below which the sound is not made louder, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Grundstøj</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="25"/>
@@ -11196,13 +11210,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
         <source>Make-up gain for 0 dB after compressing</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the result is made louder so that its peak is at 0 dB. &quot;Make-up&quot; means to correct for the reduction.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Korrigér forstærkning til 0 dB efter komprimering</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="41"/>
         <source>Compress based on peaks</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the compression uses the peak levels of the sound, not the average (RMS) levels.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Komprimering ud fra spidsværdier</translation>
     </message>
 </context>
 <context>
@@ -11448,13 +11462,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="19"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Phaser effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvens, lavfrekvensoscillator</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="23"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Phaser effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Startfase, lavfrekvensoscillator</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="27"/>
@@ -11466,25 +11480,25 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="32"/>
         <source>Depth</source>
         <extracomment>Label of the Phaser effect knob that sets how far the filter frequency moves</extracomment>
-        <translation type="unfinished"/>
+        <translation>Dybde</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="36"/>
         <source>Feedback</source>
         <extracomment>Label of the Phaser effect knob that sets how much of the output goes back into the input, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tilbagekobling</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="40"/>
         <source>Dry/wet</source>
         <extracomment>Label of the Phaser effect knob that sets the mix between the original sound (dry) and the processed sound (wet)</extracomment>
-        <translation type="unfinished"/>
+        <translation>Tør/våd</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="44"/>
         <source>Output gain</source>
         <extracomment>Label of the Phaser effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forstærkning af output</translation>
     </message>
 </context>
 <context>
@@ -11743,6 +11757,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <translation>datapunkter</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="31"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="63"/>
         <source>Hz</source>
         <extracomment>Abbreviation of &quot;hertz&quot;</extracomment>
@@ -11754,6 +11769,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <translation>hertz</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="20"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="72"/>
         <source>kHz</source>
         <extracomment>Abbreviation of &quot;kilohertz&quot;</extracomment>
@@ -11794,6 +11810,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="111"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="38"/>
         <source>bpm</source>
         <extracomment>Abbreviation of &quot;beats per minute&quot;</extracomment>
         <translation>taktslag i minuttet</translation>
@@ -11827,19 +11844,19 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="17"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Wahwah effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvens, lavfrekvensoscillator</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="21"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Wahwah effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Startfase, lavfrekvensoscillator</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="25"/>
         <source>Depth</source>
         <extracomment>Label of the Wahwah effect knob that sets how far the filter frequency moves, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Dybde</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="29"/>
@@ -11851,13 +11868,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="33"/>
         <source>Wah frequency offset</source>
         <extracomment>Label of the Wahwah effect knob that moves the whole filter sweep up or down in frequency, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forskydning, Wah-frekvens</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="37"/>
         <source>Output gain</source>
         <extracomment>Label of the Wahwah effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Forstærkning af output</translation>
     </message>
 </context>
 <context>
@@ -11915,8 +11932,8 @@ Informér venligst Audacity-teamet via https://forum.audacityteam.org/.</transla
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="19"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="727"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="888"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="732"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="890"/>
         <source>Export audio</source>
         <translation>Eksportér lyd</translation>
     </message>
@@ -12046,7 +12063,7 @@ Informér venligst Audacity-teamet via https://forum.audacityteam.org/.</transla
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="671"/>
         <source>Trim blank space before first clip</source>
-        <translation>Fjern tom plads før første klip</translation>
+        <translation>Beskær tom plads før første klip</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/FLACOptionsSection.qml" line="36"/>
@@ -12322,7 +12339,7 @@ Nogle codec accepterer kun specifikke værdier (128k, 192k, 256k o.s.v.)
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="425"/>
         <source>There is no audio to export</source>
-        <translation type="unfinished"/>
+        <translation>Der er ingen lyd at eksportere</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="472"/>
@@ -12341,121 +12358,121 @@ Nogle codec accepterer kun specifikke værdier (128k, 192k, 256k o.s.v.)
         <translation>Der er ingen spor at eksportere</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="45"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
         <source>Other…</source>
         <translation>Andet…</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
         <source>%1 Hz (custom)</source>
         <translation>%1 Hz (tilpasset)</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="237"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="242"/>
         <source>No loop region</source>
         <translation>Der er intet sløjfeområde</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="238"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="243"/>
         <source>Export audio in loop region requires a loop in the project. Please go back, create a loop and try again.</source>
         <translation>Lydeksport fra sløjfeområde kræver en sløjfe i projektet. Gå venligst tilbage, opret en sløjfe, og forsøg igen.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="249"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="254"/>
         <source>No selected audio</source>
         <translation>Ingen valgt lyd</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="250"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="255"/>
         <source>Export selected audio requires a selection of audio data in the project. Please return to the project, make a selection and then try again.</source>
         <translation>Eksportér valgt lyd kræver, at der er valgt lyddata i projektet. Gå venligst tilbage til projektet, foretag en markering, og forsøg igen.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="256"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="261"/>
         <source>No labels</source>
         <translation>Ingen etiketter</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="257"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="262"/>
         <source>Exporting labeled regions as separate audio files requires at least one label on the first label track. Please return to the project, add labels and then try again.</source>
         <translation>Eksport af etiketområder som separate lydfiler kræver mindst én etiket på det første etiketspor. Vend tilbage til projektet, tilføj etiketter og prøv igen.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="355"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="360"/>
         <source>LabelName</source>
         <extracomment>Placeholder for a label's name in the export file name preview</extracomment>
         <translation>EtiketNavn</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="357"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="362"/>
         <source>TrackName</source>
         <extracomment>Placeholder for a track's name in the export file name preview</extracomment>
         <translation>SporNavn</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="578"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="583"/>
         <source>Set sample rate</source>
         <translation>Angiv lydsamplingshastighed</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="728"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="733"/>
         <source>Could not export to “%1”: the destination folder could not be created. Check that the path is valid and that you have permission to write to it.</source>
         <translation>Kunne ikke eksportere til &quot;%1&quot;: Mappen kunne ikke oprettes. Kontrollér, at stien er gyldig, og at du har tilladelse til at skrive til den.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="777"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="779"/>
         <source>Export failed</source>
         <translation>Eksport mislykkedes</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="789"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="791"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="234"/>
         <source>Do you want to overwrite?</source>
         <translation>Ønsker du at overskrive?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="810"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="812"/>
         <source>Some of the files already exist. Do you want to overwrite them?</source>
         <translation>Nogle af filerne findes allerede. Vil du overskrive dem?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="820"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="822"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="232"/>
         <source>Overwrite</source>
         <translation>Overskriv</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="778"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="780"/>
         <source>Export error</source>
         <translation>Fejl ved eksport</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="60"/>
         <source>Full project audio</source>
         <translation>Lyd for det fulde projekt</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="56"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="61"/>
         <source>Selected audio</source>
         <translation>Valgt lyd</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="57"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="62"/>
         <source>Audio in loop region</source>
         <translation>Lyd fra sløjfeområde</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="58"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="63"/>
         <source>Tracks as separate audio files</source>
         <translation>Spor som separate lydfiler</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="59"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="64"/>
         <source>Labeled regions as separate audio files</source>
         <translation>Etiketområder som separate lydfiler</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="889"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="891"/>
         <source>To export with custom channel mapping, master effects must be turned off temporarily.
 
 Master effects will be turned back on after export.</source>
@@ -12466,7 +12483,7 @@ Mastereffekter vil blive slået til igen efter eksporten.</translation>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="31"/>
         <source>Choose the output folder</source>
-        <translation type="unfinished"/>
+        <translation>Vælg mappe</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="132"/>
@@ -12483,57 +12500,57 @@ Mastereffekter vil blive slået til igen efter eksporten.</translation>
         <location filename="../../src/importexport/export/exportcommands.h" line="91"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="95"/>
         <source>Project rate</source>
-        <translation type="unfinished"/>
+        <translation>Projekthastighed</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="40"/>
         <source>Preset: %1</source>
-        <translation type="unfinished"/>
+        <translation>Forudindstilling: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="41"/>
         <source>Variable: %1</source>
-        <translation type="unfinished"/>
+        <translation>Variabel: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="42"/>
         <source>Average: %1</source>
-        <translation type="unfinished"/>
+        <translation>Gennemsnit: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="43"/>
         <source>Constant: %1</source>
-        <translation type="unfinished"/>
+        <translation>Konstant: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="179"/>
         <source>Unknown export format: %1</source>
-        <translation type="unfinished"/>
+        <translation>Ukendt eksportformat: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="225"/>
         <source>The export file name must contain %1 when the macro runs on files</source>
-        <translation type="unfinished"/>
+        <translation>Navnet på den eksporterede fil skal indeholde %1, når makroen køres på filerne</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="36"/>
         <source>WAV</source>
-        <translation type="unfinished"/>
+        <translation>WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="37"/>
         <source>MP3</source>
-        <translation type="unfinished"/>
+        <translation>MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="38"/>
         <source>FLAC</source>
-        <translation type="unfinished"/>
+        <translation>FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="39"/>
         <source>Ogg Vorbis</source>
-        <translation type="unfinished"/>
+        <translation>Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="43"/>
@@ -12563,7 +12580,7 @@ Mastereffekter vil blive slået til igen efter eksporten.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="319"/>
         <source>Bit rate mode</source>
-        <translation type="unfinished"/>
+        <translation>Bithastighed</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="325"/>
@@ -12573,7 +12590,7 @@ Mastereffekter vil blive slået til igen efter eksporten.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="359"/>
         <source>Bit depth</source>
-        <translation type="unfinished"/>
+        <translation>Bitdybde</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="361"/>
@@ -12583,12 +12600,12 @@ Mastereffekter vil blive slået til igen efter eksporten.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="27"/>
         <source>The output path is not valid. Use a full folder path. It can start with {ProjectDir} when the project is saved.</source>
-        <translation type="unfinished"/>
+        <translation>Outputstien er ikke gyldig. Anvend den fulde sti. Den kan begynde med {ProjectDir} , når projektet er gemt.</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="40"/>
         <source>Add %1 to the file name to run the macro on files</source>
-        <translation type="unfinished"/>
+        <translation>Føj %1 til filnavnet for at køre makroen på filerne</translation>
     </message>
 </context>
 <context>
@@ -12949,14 +12966,23 @@ Klik på knappen Hjælp for at få tips til egnede drev.</translation>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckGraph.qml" line="67"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="78"/>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="43"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="81"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqFader.qml" line="100"/>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="162"/>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="70"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="80"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1288"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/VolumeSlider.qml" line="54"/>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="167"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="64"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="112"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="71"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="91"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="110"/>
+        <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="58"/>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="110"/>
         <source>dB</source>
         <extracomment>Abbreviation of &quot;decibels&quot;, used as a unit suffix
 ----------
@@ -12974,7 +13000,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="146"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="349"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="105"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="155"/>
@@ -15799,7 +15825,7 @@ Hent venligst den seneste udgave af &apos;LAME til Audacity&apos;.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="99"/>
         <source>Quality %1 (~%2 kbit/s)</source>
-        <translation type="unfinished"/>
+        <translation>Kvalitet %1 (~%2 kbit/s)</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="204"/>
@@ -16491,12 +16517,12 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="21"/>
         <source>Edit macro</source>
-        <translation type="unfinished"/>
+        <translation>Redigér makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="105"/>
         <source>Search commands</source>
-        <translation type="unfinished"/>
+        <translation>Søgekommandoer</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="261"/>
@@ -16508,7 +16534,7 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="275"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="150"/>
         <source>Run on files…</source>
-        <translation type="unfinished"/>
+        <translation>Kør på filer…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="293"/>
@@ -16518,42 +16544,42 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/AvailableCommandsList.qml" line="34"/>
         <source>Available commands</source>
-        <translation type="unfinished"/>
+        <translation>Tilgængelige kommandoer</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Moving %1. Use the up and down arrows to move it. Press Escape to stop.</source>
-        <translation type="unfinished"/>
+        <translation>Flytter %1. Anvend pil op og pil ned for at flytte den. Tryk Escape for at standse.</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Move %1</source>
-        <translation type="unfinished"/>
+        <translation>Flyt %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="248"/>
         <source>Step %1</source>
-        <translation type="unfinished"/>
+        <translation>Trin %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="354"/>
         <source>Actions for %1</source>
-        <translation type="unfinished"/>
+        <translation>Handlinger for %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="396"/>
         <source>Edit command</source>
-        <translation type="unfinished"/>
+        <translation>Redigér kommando</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="412"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Flyt opad</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="417"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Flyt nedad</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="423"/>
@@ -16564,17 +16590,17 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="430"/>
         <source>Command menu</source>
-        <translation type="unfinished"/>
+        <translation>Kommandomenu</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="27"/>
         <source>Macro commands</source>
-        <translation type="unfinished"/>
+        <translation>Makrokommandoer</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="96"/>
         <source>Step</source>
-        <translation type="unfinished"/>
+        <translation>Trin</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="128"/>
@@ -16584,17 +16610,17 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="160"/>
         <source>Actions</source>
-        <translation type="unfinished"/>
+        <translation>Handlinger</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="258"/>
         <source>Double-click a command, or drag it, to add it to your macro</source>
-        <translation type="unfinished"/>
+        <translation>Dobbeltklik på en kommando (eller træk den) for at føje den til din makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="107"/>
         <source>Run macro “%1”</source>
-        <translation type="unfinished"/>
+        <translation>Kør makroen &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="142"/>
@@ -16609,62 +16635,62 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="154"/>
         <source>Export…</source>
-        <translation type="unfinished"/>
+        <translation>Eksportér…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="167"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="89"/>
         <source>Macro menu</source>
-        <translation type="unfinished"/>
+        <translation>Makromenu</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="46"/>
         <source>Macros</source>
-        <translation type="unfinished"/>
+        <translation>Makroer</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="64"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="18"/>
         <source>New macro</source>
-        <translation type="unfinished"/>
+        <translation>Ny makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="69"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="29"/>
         <source>Rename macro</source>
-        <translation type="unfinished"/>
+        <translation>Omdøb makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="73"/>
         <source>Export macro…</source>
-        <translation type="unfinished"/>
+        <translation>Eksportér makro…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="78"/>
         <source>Remove all steps</source>
-        <translation type="unfinished"/>
+        <translation>Fjern alle trin</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="82"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="88"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="94"/>
         <source>Delete macro</source>
-        <translation type="unfinished"/>
+        <translation>Slet makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="26"/>
         <source>Queued</source>
-        <translation type="unfinished"/>
+        <translation>Sat i kø</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="28"/>
         <source>Processing</source>
-        <translation type="unfinished"/>
+        <translation>Arbejder</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="30"/>
         <source>Complete</source>
-        <translation type="unfinished"/>
+        <translation>Fuldført</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="32"/>
@@ -16679,7 +16705,7 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="43"/>
         <source>File path</source>
-        <translation type="unfinished"/>
+        <translation>Sti til fil</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="55"/>
@@ -16689,22 +16715,22 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroManagerPanel.qml" line="89"/>
         <source>You don’t have any macros yet</source>
-        <translation type="unfinished"/>
+        <translation>Du har endnu ikke nogen makroer</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="76"/>
         <source>Macro name</source>
-        <translation type="unfinished"/>
+        <translation>Makronavn</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="124"/>
         <source>A macro with this name already exists</source>
-        <translation type="unfinished"/>
+        <translation>En makro med dette navn findes allerede</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="22"/>
         <source>Run on files</source>
-        <translation type="unfinished"/>
+        <translation>Kør på filerne</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="103"/>
@@ -16714,162 +16740,163 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="160"/>
         <source>Step %1 of “%2”: %3</source>
-        <translation type="unfinished"/>
+        <translation>Trin %1 af &quot;%2&quot;: %3</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="165"/>
         <source>The macro uses steps that do not exist:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Makroen anvender trin, som ikke findes:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="197"/>
         <source>macro “%1”</source>
-        <translation type="unfinished"/>
+        <translation>makro &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="292"/>
         <source>The remaining steps need an open project</source>
-        <translation type="unfinished"/>
+        <translation>De tilbageværende trin kræver, at et projekt er åbnet</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="328"/>
         <source>The step type “%1” is not available</source>
-        <translation type="unfinished"/>
+        <translation>Trintype &quot;%1&quot; er ikke tilgængelig</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="339"/>
         <source>Macro “%1” not found</source>
-        <translation type="unfinished"/>
+        <translation>Makroen &quot;%1&quot; blev ikke fundet</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="377"/>
         <source>“%1” ran successfully</source>
-        <translation type="unfinished"/>
+        <translation>&quot;%1&quot; kørte og blev fuldført</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="378"/>
         <source>%n step(s) applied to the project</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n trin føjet til projektet</numerusform><numerusform>%n trin føjet til projektet</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="381"/>
         <source>Macro completed</source>
-        <translation type="unfinished"/>
+        <translation>Makro fuldført</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="393"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="17"/>
         <source>The macro could not be completed</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke fuldføres</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="90"/>
         <source>macro has no name</source>
-        <translation type="unfinished"/>
+        <translation>makro har intet navn</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="104"/>
         <source>macro step has no macro name</source>
-        <translation type="unfinished"/>
+        <translation>makrotrin har intet makronavn</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="114"/>
         <source>custom macro step has no id</source>
-        <translation type="unfinished"/>
+        <translation>brugervalgt makrotrin har ingen ID</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="123"/>
         <source>macro step has an invalid command</source>
-        <translation type="unfinished"/>
+        <translation>makrotrin rummer en ugyldig kommando</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="125"/>
         <source>Macro “%1” calls itself</source>
-        <translation type="unfinished"/>
+        <translation>Makroen &quot;%1&quot; kalder sig selv</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="126"/>
         <source>Macro “%1” calls itself through “%2”</source>
-        <translation type="unfinished"/>
+        <translation>Makroen &quot;%1&quot; kalder sig selv via &quot;%2&quot;</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="338"/>
         <source>Invalid macro file</source>
-        <translation type="unfinished"/>
+        <translation>Ugyldig makrofil</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="41"/>
         <source>The macro could not be renamed</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke omdøbes</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="83"/>
         <source>“%1” will be deleted</source>
-        <translation type="unfinished"/>
+        <translation>&quot;%1&quot; vil blive slettet</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="84"/>
         <source>“%1” is used by other macros. Deleting it will also remove it from: %2</source>
-        <translation type="unfinished"/>
+        <translation>&quot;%1&quot; anvendes af andre makroer. Slettes den, vil den også blive fjernet fra: %2</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="104"/>
         <source>The macro could not be deleted</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke slettes</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="114"/>
         <source>Export macro</source>
-        <translation type="unfinished"/>
+        <translation>Eksportér makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="121"/>
         <source>The macro could not be exported</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke eksporteres</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="104"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="109"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="127"/>
         <source>Import macro</source>
-        <translation type="unfinished"/>
+        <translation>Importér makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="155"/>
         <source>Macro files</source>
-        <translation type="unfinished"/>
+        <translation>Makrofiler</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macrocommandsmodel.cpp" line="413"/>
         <source>The macro could not be saved</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke gemmes</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="131"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="145"/>
         <source>The macro could not be imported</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kunne ikke importeres</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="195"/>
         <source>Some commands of this macro are not available</source>
-        <translation type="unfinished"/>
+        <translation>Visse makrokommandoer er ikke tilgængelige</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="196"/>
         <source>The macro can be imported, but it will fail at these steps:</source>
-        <translation type="unfinished"/>
+        <translation>Makroen kan importeres, men den vil fejle ved disse trin:</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="206"/>
         <source>Replace macro?</source>
-        <translation type="unfinished"/>
+        <translation>Erstat makro?</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="207"/>
         <source>A macro named “%1” already exists. Do you want to replace it?</source>
-        <translation type="unfinished"/>
+        <translation>En makro med navnet &quot;%1&quot; findes allerede. Ønsker du at erstatte den?</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="48"/>
@@ -16879,7 +16906,7 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="56"/>
         <source>Select files</source>
-        <translation type="unfinished"/>
+        <translation>Vælg filer</translation>
     </message>
 </context>
 <context>
@@ -17108,113 +17135,71 @@ Derudover byder &quot;Lær at mestre MuseScore&quot; på et støttende fællessk
         <translation>oplysning</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="119"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="148"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
         <source>XML files</source>
         <translation>XML-filer</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="143"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="172"/>
         <source>Save</source>
         <translation>Gem</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="164"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="176"/>
         <source>Error saving template</source>
         <translation>Fejl ved forsøg på at gemme skabelon</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="165"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="177"/>
         <source>Unable to save metadata template into given file.</source>
         <translation>Kunne ikke gemme metadataskabelon til filen.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="67"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="37"/>
-        <source>TITLE</source>
-        <translation>TITEL</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="68"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="38"/>
-        <source>ARTIST</source>
-        <translation>KUNSTNER</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="69"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="39"/>
-        <source>ALBUM</source>
-        <translation>ALBUM</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="70"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="40"/>
-        <source>TRACKNUMBER</source>
-        <translation>SPORNUMMER</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="71"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="41"/>
-        <source>YEAR</source>
-        <translation>ÅR</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="72"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="42"/>
-        <source>GENRE</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="73"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="43"/>
-        <source>COMMENTS</source>
-        <translation>KOMMENTARER</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="131"/>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="170"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="132"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="171"/>
         <source>Error loading template</source>
         <translation>Fejl ved indlæsning af skabelon</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="132"/>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="171"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="133"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="172"/>
         <source>Unable to load metadata template from given file.</source>
         <translation>Kunne ikke indlæse metadataskabelon fra filen.</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="99"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="40"/>
         <source>Artist name</source>
         <translation>Navn på kunstner</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="100"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="39"/>
         <source>Track title</source>
         <translation>Titel på spor</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="101"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="41"/>
         <source>Album title</source>
         <translation>Titel på album</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="102"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="42"/>
         <source>Track number</source>
         <translation>Spornummer</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="103"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="44"/>
         <source>Genre</source>
         <translation>Genre</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="104"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="43"/>
         <source>Year</source>
         <translation>År</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="105"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="45"/>
         <source>Comments</source>
         <translation>Kommentarer</translation>
     </message>
@@ -17804,6 +17789,7 @@ Det vil ikke blive indlæst.</translation>
         <translation>01000,01000 billedrammer|25</translation>
     </message>
     <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="870"/>
         <source>hh:mm:ss + CDDA frames (75 fps)</source>
         <extracomment>Name of time display format that shows time in hours, minutes, * seconds and frames at CD Audio frame rate (75 frames per second)</extracomment>
@@ -18072,7 +18058,7 @@ Det vil ikke blive indlæst.</translation>
         <translation>Lydstyrkeknappen er rykket</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="89"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="91"/>
         <location filename="../../src/playback/internal/au3/au3trackplaybackcontrol.cpp" line="40"/>
         <source>Volume</source>
         <translation>Lydstyrke</translation>
@@ -18089,7 +18075,7 @@ Det vil ikke blive indlæst.</translation>
         <translation>Balance</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="81"/>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="137"/>
         <source>Playback volume</source>
         <translation>Afspilningsstyrke</translation>
@@ -18221,12 +18207,12 @@ Det vil ikke blive indlæst.</translation>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="48"/>
         <source>Playing at %1%</source>
         <extracomment>%1 is the playback speed, as a percentage of the normal speed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Afspiller ved %1%</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="52"/>
         <source>Paused</source>
-        <translation type="unfinished"/>
+        <translation>Sat på pause</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="55"/>
@@ -18503,7 +18489,7 @@ Det vil ikke blive indlæst.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
         <source>Hear other tracks while recording (overdub)</source>
-        <translation type="unfinished"/>
+        <translation>Hør andre spor under optagelse (&apos;overdub&apos;)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
@@ -18795,6 +18781,7 @@ Det vil ikke blive indlæst.</translation>
         <translation>Din udgave af &quot;%1&quot; er opdateret.</translation>
     </message>
     <message>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/GeneralPreferencesPage.qml" line="87"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="101"/>
         <source>System default</source>
@@ -19012,12 +18999,12 @@ Det vil ikke blive indlæst.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="15"/>
         <source>Sound activated recording</source>
-        <translation type="unfinished"/>
+        <translation>Lydaktiveret optagelse</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="22"/>
         <source>Turn on sound activated recording</source>
-        <translation type="unfinished"/>
+        <translation>Slå lydaktiveret optagelse til</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="14"/>
@@ -19027,17 +19014,17 @@ Det vil ikke blive indlæst.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="33"/>
         <source>Default track visualization</source>
-        <translation type="unfinished"/>
+        <translation>Standardvisualisering af spor</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="56"/>
         <source>Default ruler format</source>
-        <translation type="unfinished"/>
+        <translation>Standardformat på lineal</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="85"/>
         <source>Default audio track name</source>
-        <translation type="unfinished"/>
+        <translation>Standardnavn på lydspor</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="65"/>
@@ -19056,29 +19043,34 @@ Det vil ikke blive indlæst.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="75"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="247"/>
         <source>Linear (amp)</source>
         <translation>Lineær (amp)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="76"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="245"/>
         <source>Logarithmic (dB)</source>
         <translation>Logaritmisk (dB)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="77"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="246"/>
         <source>Linear (dB)</source>
         <translation>Lineær (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="15"/>
         <source>Play-at-speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Preferences section for audio playback at speeds above or below normal.</extracomment>
+        <translation>Afspilningshastighed</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="22"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="33"/>
         <source>Preserve pitch when playing at speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Checkbox in the Speed menu and Preferences. When selected, the pitch stays the same during faster or slower playback.</extracomment>
+        <translation>Bevar tonehøjde under afspilning ved hastighed</translation>
     </message>
 </context>
 <context>
@@ -19397,7 +19389,7 @@ Det vil ikke blive indlæst.</translation>
         <translation>Kunne ikke indlæse projektet</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="741"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="746"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="796"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
         <source>All supported files</source>
@@ -19509,7 +19501,7 @@ Det vil ikke blive indlæst.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="783"/>
         <source>Project not saved</source>
-        <translation type="unfinished"/>
+        <translation>Projektet er ikke gemt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="800"/>
@@ -19589,25 +19581,27 @@ Du kan arbejde med denne fil fra din opdaterede projektside på Audio.com</trans
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1068"/>
         <source>Use default location</source>
-        <translation type="unfinished"/>
+        <translation>Anvend standardplacering</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1071"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1086"/>
         <source>Could not create a new project</source>
-        <translation type="unfinished"/>
+        <translation>Kunne ikke oprette et nyt projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1072"/>
         <source>The temporary files location is not accessible: %1
 
 Use the default location instead? It can be changed later in Preferences.</source>
-        <translation type="unfinished"/>
+        <translation>Placering til midlertidige filer er ikke tilgængelig: %1
+
+Anvend standardplaceringen i stedet? Dette kan ændres senere i Indstillinger.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1087"/>
         <source>Make sure the temporary files location is accessible: %1</source>
-        <translation type="unfinished"/>
+        <translation>Vær sikker på, at placeringen til midlertidige filer er tilgængelig: %1</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1183"/>
@@ -19635,12 +19629,12 @@ Use the default location instead? It can be changed later in Preferences.</sourc
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1379"/>
         <source>Recover…</source>
-        <translation type="unfinished"/>
+        <translation>Genskab…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1382"/>
         <source>Open the project recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Åbn værktøjet til genskabelse af projekter</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="585"/>
@@ -19721,7 +19715,7 @@ skal skrivebeskyttelsen fjernes ved at åbne filens egenskaber, sikre, at den ik
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="70"/>
         <source>“%1” contains audio but no project document.</source>
-        <translation type="unfinished"/>
+        <translation>&quot;%1&quot; rummer lyd men intet projektdokument.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
@@ -19731,17 +19725,17 @@ skal skrivebeskyttelsen fjernes ved at åbne filens egenskaber, sikre, at den ik
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
         <source>A channel of a stereo track is missing.</source>
-        <translation type="unfinished"/>
+        <translation>En kanal af stereosporet mangler.</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
         <source>A clip has negative length after trimming</source>
-        <translation type="unfinished"/>
+        <translation>Et klip har negativ længde efter beskæring</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
         <source>“%1” is damaged: %2</source>
-        <translation type="unfinished"/>
+        <translation>“%1” er beskadiget: %2</translation>
     </message>
 </context>
 <context>
@@ -20053,7 +20047,7 @@ The following command failed:
 
 %1</source>
         <extracomment>%1 is the SQL command that failed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kunne ikke læse projektfilen. Den følgende kommando mislykkedes: %1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2009"/>
@@ -20061,7 +20055,7 @@ The following command failed:
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2069"/>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2082"/>
         <source>Unable to bind to blob</source>
-        <translation>Kan ikke kædes sammen med binært stort objekt (blob: billede, lyd, medie)</translation>
+        <translation>Kan ikke kædes sammen med binært stort objekt (&apos;blob&apos;: billede, lyd, medie)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2182"/>
@@ -20550,107 +20544,107 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelse af projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
         <source>Another program changed the project at the same time</source>
-        <translation type="unfinished"/>
+        <translation>Et andet program ændrede projektet på samme tid</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
         <source>There is not enough free disk space or no write permission</source>
-        <translation type="unfinished"/>
+        <translation>Der er ikke tilstrækkelig ledig diskplads, eller der er ikke givet skrivetilladelse</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
         <source>A newer version of Audacity saved this project</source>
-        <translation type="unfinished"/>
+        <translation>En nyere udgave af Audacity gemte dette projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
         <source>This file is not a readable Audacity project</source>
-        <translation type="unfinished"/>
+        <translation>Filen er ikke et læsbart Audacity-projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
         <source>This tool cannot repair this damage yet</source>
-        <translation type="unfinished"/>
+        <translation>Værktøjet kan endnu ikke reparere denne skade</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
         <source>The recovered project failed its final check and was deleted</source>
-        <translation type="unfinished"/>
+        <translation>Den endelige kontrol af det genskabte projekt mislykkedes - det blev slettet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
         <source>An internal error stopped the recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>En intern fejl standsede genskabelsesværktøjet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
         <source>1. Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>1. Genskabelse uden tab</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
         <source>Best case, restores the full project with no quality loss</source>
-        <translation type="unfinished"/>
+        <translation>Bedste tilfælde - genskaber hele projektet uden kvalitetstab</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
         <source>2. Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>2. Genskabelse med mangler</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
         <source>Replaces missing audio with silence of the same length</source>
-        <translation type="unfinished"/>
+        <translation>Erstatter manglende lyd med stilhed af samme længde</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
         <source>3. Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Genskabelse af database</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
         <source>Last resort for severely corrupted files</source>
-        <translation type="unfinished"/>
+        <translation>Sidste mulighed for svært ødelagte filer</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
         <source>Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelse uden tab</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
         <source>Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelse med mangler</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
         <source>Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelse af database</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
         <source>PASSED</source>
-        <translation type="unfinished"/>
+        <translation>LYKKEDES</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
         <source>FAILED</source>
-        <translation type="unfinished"/>
+        <translation>MISLYKKEDES</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
         <source>NOT CHECKED</source>
-        <translation type="unfinished"/>
+        <translation>IKKE KONTROLLERET</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
         <source>Your original file was not changed</source>
-        <translation type="unfinished"/>
+        <translation>Originalfilen blev ikke ændret</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
@@ -20671,39 +20665,39 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
         <source>“%1”, clip “%2”: %3 s to %4 s</source>
         <extracomment>A missing piece of audio: the track name, the clip name, then its start and end in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>“%1”, klip “%2”: %3 sek. til %4 sek.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
         <source>Send diagnostics report</source>
-        <translation type="unfinished"/>
+        <translation>Send diagnoserapport</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
         <source>Run lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Kør genskabelse med mangler</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
         <source>Open project</source>
-        <translation type="unfinished"/>
+        <translation>Åbn projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
         <source>Select a project to recover</source>
-        <translation type="unfinished"/>
+        <translation>Vælg et projekt, der skal genskabes</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
         <source>Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</source>
-        <translation type="unfinished"/>
+        <translation>Vælg en Audacity-projektfil (.aup4). Den vil blive analyseret for at hjælpe dig til at forstå, hvilke genskabelsesmuligheder der er tilgængelige.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
         <source>Project file path</source>
-        <translation type="unfinished"/>
+        <translation>Sti til projektfil</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
@@ -20713,57 +20707,57 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
         <source>Audacity projects</source>
-        <translation type="unfinished"/>
+        <translation>Audacity-projekter</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
         <source>This project is open in Audacity. Close it, then try again.</source>
-        <translation type="unfinished"/>
+        <translation>Projektet er åbnet i Audacity. Luk det, og forsøg igen.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Running project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Kører genskabelse af projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Analyzing your project</source>
-        <translation type="unfinished"/>
+        <translation>Analyserer projektet</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Replacing %n missing block(s) with silence…</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Erstatter %n manglende blok med stilhed…</numerusform><numerusform>Erstatter %n manglende blok med stilhed…</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Checking database integrity and scanning blocks…</source>
-        <translation type="unfinished"/>
+        <translation>Undersøger databasens afhængighed og scanner blokke…</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis complete</source>
-        <translation type="unfinished"/>
+        <translation>Analysen er afsluttet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis failed</source>
-        <translation type="unfinished"/>
+        <translation>Analysen mislykkedes</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
         <source>Your project has been analyzed. Review the issues below and proceed to recovery.</source>
-        <translation type="unfinished"/>
+        <translation>Projektet er blevet analyseret. Gennemse punkterne herunder, og fortsæt med at genskabe.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
         <source>%n Track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n spor</numerusform><numerusform>%n spor</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
         <source>%n Clip(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n klip</numerusform><numerusform>%n klip</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
@@ -20779,48 +20773,48 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Hide advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Skjul avancerede detaljer</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Show advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Vis avancerede detaljer</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
         <source>Summary</source>
-        <translation type="unfinished"/>
+        <translation>Resumé</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
         <source>Missing blocks</source>
-        <translation type="unfinished"/>
+        <translation>Manglende blokke</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
         <source>Database status</source>
-        <translation type="unfinished"/>
+        <translation>Databasestatus</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
         <source>Integrity check:</source>
-        <translation type="unfinished"/>
+        <translation>Afhængighedskontrol:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
         <source>Project state</source>
-        <translation type="unfinished"/>
+        <translation>Projektstatus</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
         <source>Autosave data:</source>
-        <translation type="unfinished"/>
+        <translation>Gem data automatisk:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>Present</source>
-        <translation type="unfinished"/>
+        <translation>Nuværende</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
@@ -20830,22 +20824,22 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
         <source>Missing blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Manglende blokke:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
         <source>Orphan blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Herreløse blokke:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
         <source>Statistics</source>
-        <translation type="unfinished"/>
+        <translation>Statistik</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
         <source>Project version:</source>
-        <translation type="unfinished"/>
+        <translation>Projektversion:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
@@ -20855,92 +20849,92 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
         <source>Tracks:</source>
-        <translation type="unfinished"/>
+        <translation>Spor:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
         <source>Clips:</source>
-        <translation type="unfinished"/>
+        <translation>Klip:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
         <source>Sample blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Datapunktsblokke:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
         <source>Advanced tools</source>
-        <translation type="unfinished"/>
+        <translation>Avancerede værktøjer</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
         <source>Choose a recovery method</source>
-        <translation type="unfinished"/>
+        <translation>Vælg en genskabelsesmetode</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
         <source>These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</source>
-        <translation type="unfinished"/>
+        <translation>Disse vil måske ikke altid virke. De er ting, som du kan forsøge. Begynd med den første metode. Hvis det ikke genskaber projektet fuldt ud, så vend tilbage hertil, og forsøg med den næste.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
         <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
-        <translation type="unfinished"/>
+        <translation>Gendannelse opretter en ny fil. Den originale fil forbliver urørt, så det er sikkert at forsøge forskellige metoder.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
         <source>Missing audio is replaced with silence of the same length. All other audio stays as it is.</source>
-        <translation type="unfinished"/>
+        <translation>Manglende lyd erstattes med stilhed af samme længde. Al øvrig lyd forbliver, som den er.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
         <source>What we found in your project</source>
-        <translation type="unfinished"/>
+        <translation>Dette blev fundet i projektet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
         <source>Sample blocks</source>
-        <translation type="unfinished"/>
+        <translation>Datapunktsblokke</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
         <source>Orphan blocks</source>
-        <translation type="unfinished"/>
+        <translation>Herreløse blokke</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery failed</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelse mislykkedes</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery attempt finished</source>
-        <translation type="unfinished"/>
+        <translation>Forsøg på genskabelse afsluttet</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
         <source>The recovery process has run. Open your project to check if it worked.</source>
-        <translation type="unfinished"/>
+        <translation>Genskabelsesprocessen er kørt igennem. Åbn dit projekt og kontrollér, om det fungerede.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
         <source>Method used</source>
-        <translation type="unfinished"/>
+        <translation>Anvendt metode</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
         <source>Recovered file</source>
-        <translation type="unfinished"/>
+        <translation>Genskabt fil</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
         <source>Open the project to check what’s missing. If important content didn’t come back, you can try another method.</source>
-        <translation type="unfinished"/>
+        <translation>Åbn projektet og kontrollér, hvad der mangler. Hvis vigtigt indhold ikke er kommet tilbage, kan du forsøge med en anden metode.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
         <source>Recovered</source>
-        <translation type="unfinished"/>
+        <translation>Genskabt</translation>
     </message>
 </context>
 <context>
@@ -21547,7 +21541,7 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/VerticalRulersPanel.qml" line="93"/>
         <source>Track %1: %2, vertical ruler</source>
-        <translation type="unfinished"/>
+        <translation>Spor %1: %2, lodret lineal</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/PanKnob.qml" line="29"/>
@@ -21557,47 +21551,47 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-in length…</source>
-        <translation type="unfinished"/>
+        <translation>Redigér længde for optoning…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-out length…</source>
-        <translation type="unfinished"/>
+        <translation>Redigér længde for udtoning…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Fjern optoning</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Fjern udtoning</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>Edit fades - %1</source>
-        <translation type="unfinished"/>
+        <translation>Redigér op-/udtoning - %1</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>%n clips</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n klip</numerusform><numerusform>%n klip</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="72"/>
         <source>Fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Optoning</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="93"/>
         <source>Fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Udtoning</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
         <source>Mixed</source>
-        <translation type="unfinished"/>
+        <translation>Blandet</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
@@ -21607,12 +21601,12 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="131"/>
         <source>Shape</source>
-        <translation type="unfinished"/>
+        <translation>Form</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="14"/>
         <source>S-curve</source>
-        <translation type="unfinished"/>
+        <translation>S-kurve</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="18"/>
@@ -21622,7 +21616,7 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="22"/>
         <source>Exponential</source>
-        <translation type="unfinished"/>
+        <translation>Eksponentiel</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="26"/>
@@ -21632,18 +21626,18 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
         <source>Square root</source>
-        <translation type="unfinished"/>
+        <translation>Kvadratrod</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
         <source>Equal power</source>
-        <translation type="unfinished"/>
+        <translation>Udjævn styrke</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="68"/>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="69"/>
         <source>Edited fades</source>
-        <translation type="unfinished"/>
+        <translation>Rediger op-/udtoning</translation>
     </message>
 </context>
 <context>
@@ -21718,12 +21712,15 @@ Forsøg venligst igen, og giv det et andet navn.</translation>
 
 • Other applications are competing with Audacity for processor time
 • You are saving directly to a slow external storage device</source>
-        <translation type="unfinished"/>
+        <translation>Den indspillede lyd gik tabt på de angivne placeringer. Mulige årsager:
+
+• Andre programmer konkurrerer med Audacity om processortid
+• Du er ved at gemme direkte på et langsomt, eksterne drev</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="792"/>
         <source>Recorded audio was lost</source>
-        <translation type="unfinished"/>
+        <translation>Optaget lyd blev mistet</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="804"/>
@@ -21800,7 +21797,7 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="70"/>
         <source>Activation level</source>
-        <translation type="unfinished"/>
+        <translation>Aktiveringsniveau</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="15"/>
@@ -21811,7 +21808,7 @@ Kobl venligst en lydenhed til, og genscan.</translation>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="16"/>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="15"/>
         <source>Timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Tidsindstillet optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="33"/>
@@ -21823,7 +21820,7 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="170"/>
         <source>Date</source>
-        <translation type="unfinished"/>
+        <translation>Dato</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="187"/>
@@ -21833,33 +21830,33 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="318"/>
         <source>Start recording</source>
-        <translation type="unfinished"/>
+        <translation>Begynd optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="325"/>
         <source>Now</source>
-        <translation type="unfinished"/>
+        <translation>Nu</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="337"/>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="396"/>
         <source>At a time</source>
-        <translation type="unfinished"/>
+        <translation>På et tidspunkt</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="377"/>
         <source>End recording</source>
-        <translation type="unfinished"/>
+        <translation>Afslut optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="384"/>
         <source>For a duration</source>
-        <translation type="unfinished"/>
+        <translation>Varighed</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="474"/>
         <source>When recording is done</source>
-        <translation type="unfinished"/>
+        <translation>Når optagelsen er færdig</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="480"/>
@@ -21880,12 +21877,12 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="524"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Afslut Audacity</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="563"/>
         <source>Start timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Begynd tidsindstillet optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="116"/>
@@ -21896,45 +21893,45 @@ Kobl venligst en lydenhed til, og genscan.</translation>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="30"/>
         <source>%1d</source>
         <extracomment>Abbreviated number of days in a duration, e.g. &quot;2d&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 dag(e)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="34"/>
         <source>%1h</source>
         <extracomment>Abbreviated number of hours in a duration, e.g. &quot;1h&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 time(r)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="38"/>
         <source>%1m</source>
         <extracomment>Abbreviated number of minutes in a duration, e.g. &quot;30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 min.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="42"/>
         <source>%1s</source>
         <extracomment>Abbreviated number of seconds in a duration, e.g. &quot;45s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 sek.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="159"/>
         <source>The end time has already passed.</source>
-        <translation type="unfinished"/>
+        <translation>Sluttidspunktet er allerede passeret.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="198"/>
         <source>Audacity was already recording.</source>
-        <translation type="unfinished"/>
+        <translation>Audacity er allerede i gang med at optage.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="208"/>
         <source>Recording couldn’t be started.</source>
-        <translation type="unfinished"/>
+        <translation>Optagelsen kunne ikke påbegyndes.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="222"/>
         <source>Timed recording couldn’t start</source>
-        <translation type="unfinished"/>
+        <translation>Tidsindstillet optagelse kunne ikke påbegyndes</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="246"/>
@@ -21944,28 +21941,28 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="249"/>
         <source>Stop timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Stands tidsindstillet optagelse</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="250"/>
         <source>Your timed recording will be stopped.</source>
-        <translation type="unfinished"/>
+        <translation>Den tidsindstillede optagelse vil blive standset.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="287"/>
         <source>Timed recording complete</source>
-        <translation type="unfinished"/>
+        <translation>Tidsindstillet optagelse komplet</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="289"/>
         <source>Recorded for %1</source>
         <extracomment>%1 is how long the timed recording lasted, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Optog i %1</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="293"/>
         <source>Timed recording stopped</source>
-        <translation type="unfinished"/>
+        <translation>Tidsindstillet optagelse er standset</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="328"/>
@@ -21975,53 +21972,53 @@ Kobl venligst en lydenhed til, og genscan.</translation>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="330"/>
         <source>Couldn’t save the project</source>
-        <translation type="unfinished"/>
+        <translation>Kunne ikke gemme projektet</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="353"/>
         <source>Couldn’t export the audio</source>
-        <translation type="unfinished"/>
+        <translation>Kunne ikke eksportere lyden</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="357"/>
         <source>Audio exported</source>
-        <translation type="unfinished"/>
+        <translation>Lyd eksporteret</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="95"/>
         <source>Audacity will quit in %1</source>
         <extracomment>%1 is the time left until Audacity quits, e.g. &quot;59s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Audacity vil stoppe om %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="99"/>
         <source>Recording ends in %1</source>
         <extracomment>%1 is the time left until the timed recording ends, e.g. &quot;59m 50s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Optagelsen standser om %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="102"/>
         <source>Started: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Begyndte: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="106"/>
         <source>Recording starts in %1</source>
         <extracomment>%1 is the time left until the timed recording starts, e.g. &quot;5m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Optagelsen begynder om %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="109"/>
         <source>Starts: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Begynder: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="112"/>
         <source>Ends: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 13:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Slutter: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="159"/>
@@ -22029,7 +22026,7 @@ Kobl venligst en lydenhed til, og genscan.</translation>
 %1
 
 Do you want to overwrite it?</source>
-        <translation type="unfinished"/>
+        <translation>Filen findes allerede: %1. Ønsker du at overskrive den?</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="161"/>
@@ -22037,7 +22034,7 @@ Do you want to overwrite it?</source>
 %1
 
 Do you want to overwrite them?</source>
-        <translation type="unfinished"/>
+        <translation>Disse filer findes allerede: %1. Ønsker du at overskrive dem?</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="166"/>
@@ -22047,72 +22044,72 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="182"/>
         <source>Save project as</source>
-        <translation type="unfinished"/>
+        <translation>Gem projektet som</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="46"/>
         <source>%1 at %2</source>
         <extracomment>A date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 klokken %2</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="58"/>
         <source>Starts when you press Start timed recording and ends %1 (%2).</source>
         <extracomment>%1 is when the recording ends, e.g. &quot;today at 16:28:20&quot;, and %2 its duration, e.g. &quot;1h&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Begynder, når du trykker Begynd tidsindstillet optagelse og slutter %1 (%2).</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="63"/>
         <source>Starts when you press Start timed recording and records for %1.</source>
         <extracomment>%1 is the duration of the recording, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Begynder, når du trykker Begynd tidsindstillet optagelse og optager i %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="67"/>
         <source>Starts %1 and records for %2.</source>
         <extracomment>%1 is when the recording starts, e.g. &quot;today at 12:23:30&quot; or &quot;in 43m 30s&quot;, and %2 its duration, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Begynder %1 og optager i %2.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="73"/>
         <source>Start time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Starttidspunktet er overskredet. Vælg et tidspunkt efter %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="79"/>
         <source>End time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Sluttidspunktet er overskredet. Vælg et tidspunkt efter %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="84"/>
         <source>End time must be after the start time.</source>
-        <translation type="unfinished"/>
+        <translation>Sluttidspunktet skal være efter starttidspunktet.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="102"/>
         <source>in %1</source>
         <extracomment>%1 is how long until the recording starts, e.g. &quot;43m 30s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>om %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="113"/>
         <source>today at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>i dag klokken %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="118"/>
         <source>tomorrow at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>i morgen klokken %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="122"/>
         <source>on %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sun 25 Oct 2026 at 16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1</translation>
     </message>
 </context>
 <context>
@@ -22288,7 +22285,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="72"/>
         <source>Presets:</source>
-        <translation type="unfinished"/>
+        <translation>Forudinstillinger:</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="97"/>
@@ -22348,7 +22345,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="360"/>
         <source>(edited)</source>
-        <translation type="unfinished"/>
+        <translation>(redigeret)</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="366"/>
@@ -22359,13 +22356,13 @@ Do you want to overwrite them?</source>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="32"/>
         <source>Navigation</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that move the keyboard focus between panels and controls</extracomment>
-        <translation type="unfinished"/>
+        <translation>Navigation</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="34"/>
         <source>Project page</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work while a project is open: playback, recording, editing, view and effects</extracomment>
-        <translation type="unfinished"/>
+        <translation>Projektside</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="37"/>
@@ -22377,13 +22374,13 @@ Do you want to overwrite them?</source>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="40"/>
         <source>Track view</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work only while a track or a track item has the keyboard focus</extracomment>
-        <translation type="unfinished"/>
+        <translation>Sporvisning</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="44"/>
         <source>App</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work on the home page and on the project page: new, open, preferences, updates</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hurtige kommandoer</translation>
     </message>
 </context>
 <context>
@@ -22730,6 +22727,11 @@ Do you want to overwrite them?</source>
         <translation>Høj boost</translation>
     </message>
     <message>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="112"/>
+        <source>dB/dec</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../../src/spectrogram/view/scalesectionparameterlistmodel.cpp" line="51"/>
         <source>Hz</source>
         <translation>Hz</translation>
@@ -23062,7 +23064,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/tests/commandparamsmodel_tests.cpp" line="159"/>
         <source>Start (seconds)</source>
-        <translation type="unfinished"/>
+        <translation>Starter (sekunder)</translation>
     </message>
 </context>
 <context>
@@ -23070,7 +23072,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/testflow/internal/testflowcommandsregister.cpp" line="36"/>
         <source>Show scripts</source>
-        <translation>Vis scripts…</translation>
+        <translation>Vis script</translation>
     </message>
     <message>
         <location filename="../../muse/framework/testflow/internal/testflowcommandsregister.cpp" line="37"/>
@@ -23093,6 +23095,45 @@ Do you want to overwrite them?</source>
         <location filename="../../au3/libraries/au3-time-track/TimeTrack.cpp" line="145"/>
         <source>Time Track</source>
         <translation>Tidsspor</translation>
+    </message>
+</context>
+<context>
+    <name>timecode</name>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="18"/>
+        <source>d</source>
+        <extracomment>Abbreviation for days in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="22"/>
+        <source>h</source>
+        <extracomment>Abbreviation for hours in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="26"/>
+        <source>m</source>
+        <extracomment>Abbreviation for minutes in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="30"/>
+        <source>s</source>
+        <extracomment>Abbreviation for seconds in a time display.</extracomment>
+        <translation>s</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="44"/>
+        <source>samples</source>
+        <extracomment>Audio sample unit after a number. The time display supplies the digits.</extracomment>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="50"/>
+        <source>frames</source>
+        <extracomment>Frame unit after a number. The time display supplies the digits.</extracomment>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
 </context>
 <context>
@@ -23186,7 +23227,7 @@ Do you want to overwrite them?</source>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="96"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="119"/>
         <source>Track height</source>
-        <translation type="unfinished"/>
+        <translation>Sporhøjde</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="72"/>
@@ -23236,12 +23277,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="523"/>
         <source>Fit to height</source>
-        <translation type="unfinished"/>
+        <translation>Tilpas til højden</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="525"/>
         <source>Reset height</source>
-        <translation type="unfinished"/>
+        <translation>Gendan højden</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/dom/track.h" line="52"/>
@@ -23292,48 +23333,49 @@ Do you want to overwrite them?</source>
         <translation>Angiv start/slut for område med sløjfe</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="45"/>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="48"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="588"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="332"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1193"/>
         <source>Mixing down to mono…</source>
         <translation>Mixer ned til mono…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="395"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="393"/>
         <source>Rendering pitch and speed…</source>
         <translation>Ændrer tonehøjde og hastighed…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1491"/>
         <source>Mix down to mono</source>
         <translation>Redigér ned til mono</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1493"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
         <source>This action requires one or more clips to be converted to mono. Would you like to proceed?</source>
         <translation>Denne handling kræver, at et eller flere lydklip ændres til mono. Ønsker du at fortsætte?</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1237"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1234"/>
         <source>Could not mix down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Kunne ikke mixe ned til mono</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1238"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1235"/>
         <source>The audio of the tracks could not be read or written. The tracks were left as they were.</source>
-        <translation type="unfinished"/>
+        <translation>Lyden fra sporene kunne ikke læses eller skrives. Sporene er ikke ændret.</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1393"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1390"/>
         <source>Mix</source>
         <translation>Mix</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1688"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1685"/>
         <source>Combine mono tracks to stereo</source>
         <translation>Kombinér monospor med stereo</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1689"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1686"/>
         <source>The tracks you are attempting to merge to stereo contain clips at different positions, or otherwise mismatching clips. Merging them will render the tracks.
 
 This causes any realtime effects to be applied to the waveform and hidden data to be removed. Additionally, the entire track will become one large clip.
@@ -23574,25 +23616,25 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="150"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="151"/>
         <source>Changed fade in</source>
-        <translation type="unfinished"/>
+        <translation>Ændrede optoning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="162"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="163"/>
         <source>Changed fade out</source>
-        <translation type="unfinished"/>
+        <translation>Ændrede udtoning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="174"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="175"/>
         <source>Changed fade in type</source>
-        <translation type="unfinished"/>
+        <translation>Ændrede type af optoning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="186"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="187"/>
         <source>Changed fade out type</source>
-        <translation type="unfinished"/>
+        <translation>Ændrede type af udtoning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="473"/>
@@ -23646,29 +23688,29 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="727"/>
         <source>Trim items left</source>
-        <translation>Trim tilbageværende elementer</translation>
+        <translation>Beskær tilbageværende elementer</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="727"/>
         <source>Trim clip left</source>
-        <translation>Trim tilbageværende klip</translation>
+        <translation>Beskær tilbageværende klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="729"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="751"/>
         <source>Trim</source>
         <extracomment>Undo history entry name; shown after Undo and Redo in the Edit menu</extracomment>
-        <translation>Trim</translation>
+        <translation>Beskær</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="750"/>
         <source>Trim items right</source>
-        <translation>Trim elementer til højre</translation>
+        <translation>Beskær elementer til højre</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="750"/>
         <source>Trim clip right</source>
-        <translation>Trim klip til højre</translation>
+        <translation>Beskær klip til højre</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="811"/>
@@ -23796,12 +23838,12 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1000"/>
         <source>Mixed stereo tracks down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Mixede stereospor ned til mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1001"/>
         <source>Mix stereo down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Mix stereo ned til mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1010"/>
@@ -23812,27 +23854,27 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1020"/>
         <source>Resampled audio track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Genberegnet lydspor</numerusform><numerusform>Genberegnede lydspor</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1043"/>
         <source>Rendered all audio in track ‘%1’</source>
-        <translation type="unfinished"/>
+        <translation>Genberegnede al lyd til sporet &apos;%1&apos;</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1049"/>
         <source>Mixed and rendered %n tracks into one new stereo track</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Mixede og genberegnede %n spor til et nyt stereospor</numerusform><numerusform>Mixede og genberegnede %n spor til et nyt stereospor</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1050"/>
         <source>Mixed and rendered %n tracks into one new mono track</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Mixede og genberegnede %n spor til et nyt monospor</numerusform><numerusform>Mixede og genberegnede %n spor til et nyt monospor</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1051"/>
         <source>Mix and render</source>
-        <translation type="unfinished"/>
+        <translation>Mix og genberegn</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1061"/>
@@ -23936,29 +23978,29 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1319"/>
         <source>Cut multiple items</source>
-        <translation type="unfinished"/>
+        <translation>Beskær flere elementer</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1321"/>
         <source>Cut multiple clips</source>
-        <translation type="unfinished"/>
+        <translation>Beskær flere klip</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1323"/>
         <source>Cut multiple labels</source>
-        <translation type="unfinished"/>
+        <translation>Beskær flere etiketter</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1407"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1407"/>
         <source>Items grouped</source>
-        <translation type="unfinished"/>
+        <translation>Grupperede elementer</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1416"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1416"/>
         <source>Items ungrouped</source>
-        <translation type="unfinished"/>
+        <translation>Elementer, hvor gruppering er ophævet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1434"/>
@@ -24027,12 +24069,12 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/au3/au3interactionutils.cpp" line="320"/>
         <source>Resampling…</source>
-        <translation type="unfinished"/>
+        <translation>Genberegner…</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="162"/>
         <source>offset</source>
-        <translation type="unfinished"/>
+        <translation>forskydning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="216"/>
@@ -24048,12 +24090,12 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="239"/>
         <source>From</source>
-        <translation type="unfinished"/>
+        <translation>Fra</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="257"/>
         <source>To</source>
-        <translation type="unfinished"/>
+        <translation>Til</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="280"/>
@@ -24068,12 +24110,12 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="314"/>
         <source>Track count</source>
-        <translation type="unfinished"/>
+        <translation>Sportælling</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="327"/>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>Tilstand</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="346"/>
@@ -24083,54 +24125,54 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="148"/>
         <source>%1 + %2 s</source>
-        <translation type="unfinished"/>
+        <translation>%1 + %2 sek.</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="150"/>
         <source>%1 - %2 s</source>
         <extracomment>Part of a macro step summary: a time before a time point. %1 is the time point, for example &quot;Project end&quot;. %2 is a number of seconds. &quot;s&quot; is the abbreviation for seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 + %2 sek.</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="156"/>
         <location filename="../../src/trackedit/internal/selectstep.h" line="43"/>
         <source>Whole project</source>
-        <translation type="unfinished"/>
+        <translation>Hele projektet</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="159"/>
         <source>%1 to %2</source>
         <extracomment>Part of a macro step summary: a time range. %1 is the start time, %2 is the end time, for example &quot;Selection start + 1.000 s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 til %2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="168"/>
         <source>all tracks</source>
-        <translation type="unfinished"/>
+        <translation>alle spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="172"/>
         <source>track %1</source>
         <extracomment>Part of a macro step summary: one track to select. %1 is the track number</extracomment>
-        <translation type="unfinished"/>
+        <translation>spor %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="174"/>
         <source>tracks %1-%2</source>
         <extracomment>Part of a macro step summary: a range of tracks to select. %1 is the first track number, %2 is the last track number</extracomment>
-        <translation type="unfinished"/>
+        <translation>spor %1-%2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="177"/>
         <source>add %1</source>
         <extracomment>Part of a macro step summary: add tracks to the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>tilføj %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="179"/>
         <source>remove %1</source>
         <extracomment>Part of a macro step summary: remove tracks from the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>fjern %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="295"/>
@@ -24141,12 +24183,12 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="27"/>
         <source>Project start</source>
-        <translation type="unfinished"/>
+        <translation>Projektstart</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="28"/>
         <source>Project end</source>
-        <translation type="unfinished"/>
+        <translation>Projektslutning</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="29"/>
@@ -24161,17 +24203,17 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="44"/>
         <source>Custom range</source>
-        <translation type="unfinished"/>
+        <translation>Brugervalgt interval</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="57"/>
         <source>All tracks</source>
-        <translation type="unfinished"/>
+        <translation>Alle spor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="58"/>
         <source>Track range</source>
-        <translation type="unfinished"/>
+        <translation>Sporinterval</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="202"/>
@@ -24366,7 +24408,7 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackspanelcontextmenumodel.cpp" line="28"/>
         <source>Fit tracks to height</source>
-        <translation type="unfinished"/>
+        <translation>Tilpas spor til højden</translation>
     </message>
 </context>
 <context>
@@ -24600,37 +24642,39 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
 <context>
     <name>uicomponents</name>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="17"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="14"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="19"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="16"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="45"/>
         <source>bar</source>
+        <extracomment>A musical measure in the time display.</extracomment>
         <translation>takt</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="49"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="51"/>
         <source>beat</source>
+        <extracomment>One beat within a musical measure.</extracomment>
         <translation>taktslag</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="18"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="16"/>
         <source>seconds</source>
         <translation>sekunder</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="20"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="19"/>
         <source>seconds + milliseconds</source>
         <translation>sekunder + millisekunder</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="23"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="22"/>
         <source>hh:mm:ss</source>
         <translation>tt:mm:ss</translation>
     </message>
@@ -24640,79 +24684,75 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
         <translation>dd:tt:mm:ss</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="28"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="29"/>
         <source>hh:mm:ss + hundredths</source>
         <translation>tt:mm:ss + hundrededele</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="159"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="31"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="32"/>
         <source>hh:mm:ss + milliseconds</source>
         <translation>tt:mm:ss + millisekunder</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="35"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="36"/>
         <source>hh:mm:ss + samples</source>
         <translation>tt:mm:ss + datapunkter</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="38"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="39"/>
         <source>samples</source>
         <translation>datapunkter</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="41"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="43"/>
         <source>hh:mm:ss + film frames (24 fps)</source>
         <translation>tt:mm:ss + filmbilledrammer (24 billeder i sekundet)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="46"/>
         <source>Film frames (24 fps)</source>
         <translation>Filmbilledrammer (24 billeder i sekundet)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="48"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="50"/>
         <source>hh:mm:ss + NTSC drop frames</source>
         <translation>tt:mm:ss + mistede NTSC-billedrammer</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="51"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="53"/>
         <source>hh:mm:ss + NTSC non-drop frames</source>
         <translation>tt:mm:ss + NTSC uden mistede billedrammer</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="54"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="56"/>
         <source>NTSC frames</source>
         <translation>NTSC-billedrammer</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="57"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
         <source>hh:mm:ss + PAL frames (25 fps)</source>
         <translation>tt:mm:ss + PAL-billedrammer (25 billeder i sekundet)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="63"/>
         <source>PAL frames (25 fps)</source>
         <translation>PAL-billedrammer (25 billeder i sekundet)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="64"/>
-        <source>hh:mm:ss + CDDA frames (25 fps)</source>
-        <translation>tt:mm:ss + CDDA-rammer (25 fps)</translation>
-    </message>
-    <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="70"/>
         <source>CDDA frames (75 fps)</source>
         <translation>CDDA-billedrammer (75 billeder i sekundet)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="71"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="75"/>
         <source>bar:beat</source>
+        <extracomment>Musical time in measures and beats.</extracomment>
         <translation>takt:taktslag</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="74"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="79"/>
         <source>bar:beat:tick</source>
+        <extracomment>Musical time in measures, beats and sixteenth notes.</extracomment>
         <translation>takt:taktslag:16-delsnode</translation>
     </message>
     <message>
@@ -24848,7 +24888,7 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
         <source>Step %1 of %2</source>
-        <translation type="unfinished"/>
+        <translation>Trin %1 af %2</translation>
     </message>
 </context>
 <context>
@@ -24856,7 +24896,7 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="104"/>
         <source>%1 %2 is available!</source>
-        <translation type="unfinished"/>
+        <translation>%1 %2 er tilgængelig!</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="120"/>
@@ -24883,7 +24923,7 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="90"/>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="229"/>
         <source>Restart &amp; update</source>
-        <translation type="unfinished"/>
+        <translation>Genstart og opdatér</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/ReleaseNotesView.qml" line="80"/>
@@ -24903,17 +24943,17 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="210"/>
         <source>Updated to %1 %2</source>
-        <translation type="unfinished"/>
+        <translation>Opdaterede til %1 %2</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="222"/>
         <source>%1 %2 is now ready to install.</source>
-        <translation type="unfinished"/>
+        <translation>%1 %2 er klar til at blive installeret.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="225"/>
         <source>New update available</source>
-        <translation type="unfinished"/>
+        <translation>Ny opdatering er tilgængelig</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="228"/>
@@ -24946,7 +24986,7 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="316"/>
         <source>Restart to finish updating</source>
-        <translation type="unfinished"/>
+        <translation>Genstart for at afslutte opdatering</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="317"/>
@@ -24972,17 +25012,17 @@ Derved vil alle realtidseffekter, som er brugt i bølgeform, samt skjulte data b
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AutoUpdateSetting.qml" line="46"/>
         <source>Download and install future %1 updates automatically</source>
-        <translation type="unfinished"/>
+        <translation>Hent og installér fremtidige opdateringer til %1 automatisk</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AutoUpdateSetting.qml" line="60"/>
         <source>You can change this anytime in &lt;b&gt;Preferences &gt; General&lt;/b&gt;.</source>
-        <translation type="unfinished"/>
+        <translation>Dette kan til enhver tid ændres under &lt;b&gt;Indstillinger &gt; Generelt&lt;/b&gt;.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdateservice.cpp" line="401"/>
         <source>Preparing %1 %2</source>
-        <translation type="unfinished"/>
+        <translation>Forbereder %1 %2</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdateservice.cpp" line="505"/>
@@ -25322,7 +25362,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
     <message>
         <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="46"/>
         <source>Edit workspaces…</source>
-        <translation>Redigér arbejdsområder...</translation>
+        <translation>Redigér arbejdsområder…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/internal/workspacecommandsregister.cpp" line="54"/>

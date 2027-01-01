@@ -36,36 +36,36 @@
 <context>
     <name>action</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="197"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="58"/>
         <source>Undo</source>
         <translation>Späť</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="203"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="66"/>
         <source>Redo</source>
         <translation>Vpred</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="199"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="59"/>
         <source>Undo ‘%1’</source>
         <translation>Späť ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="205"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="67"/>
         <source>Redo ‘%1’</source>
-        <translation>Znova ‘%1’</translation>
+        <translation>Vpred ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="230"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="231"/>
         <source>Repeat %1</source>
         <translation>Opakovať %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="302"/>
         <source>Silence audio</source>
         <translation>Stíšiť audio</translation>
     </message>
@@ -75,14 +75,14 @@
         <translation>Otvoriť</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="589"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="592"/>
         <source>Manage labels</source>
         <translation>Spravovať popisky</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="303"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="304"/>
         <source>Metadata editor</source>
-        <translation>Editor metadát</translation>
+        <translation>Editor metaúdajov</translation>
     </message>
     <message>
         <location filename="../../src/project/view/cloudprojectcontextmenumodel.cpp" line="20"/>
@@ -186,7 +186,7 @@
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="218"/>
         <source>Undo/redo toolbar</source>
-        <translation>Panel nástrojov späť/znovu</translation>
+        <translation>Panel nástrojov späť/vpred</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="240"/>
@@ -223,7 +223,8 @@
         <source>This action will reset all your app preferences and custom UI configurations. It also deletes your custom workspaces and shortcuts. You will also need to scan all third party plugins again.
 
 This action will not delete any of your projects.</source>
-        <translation>Táto akcia obnoví všetky nastavenia aplikácie a vlastné konfigurácie rozhrania. Taktiež odstráni vaše vlastné pracovné priestory a klávesové skratky. Budete tiež musieť znova preskenovať všetky zásuvné moduly tretích strán.
+        <translation>Táto akcia obnoví všetky nastavenia aplikácie a vlastné konfigurácie rozhrania. Taktiež odstráni vaše vlastné pracovné priestory a klávesové skratky. Budete tiež musieť znova preskenovať všetky pluginy tretích strán.
+
 Táto akcia neodstráni žiadne vaše projekty.</translation>
     </message>
     <message>
@@ -239,22 +240,22 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="505"/>
         <source>Would you like to restart Audacity now?</source>
-        <translation>Chcete teraz obnoviť Audacity?</translation>
+        <translation>Chcete teraz reštartovať Audacity?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="506"/>
         <source>Audacity needs to be restarted for these changes to take effect.</source>
-        <translation>Audacity sa potrebuje obnoviť, aby sa zmeny prejavily.</translation>
+        <translation>Aby sa zmeny prejavili, Audacity sa potrebuje reštartovať.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="512"/>
         <source>Restart</source>
-        <translation>Obnoviť</translation>
+        <translation>Reštartovať</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="514"/>
         <source>Restart Audacity</source>
-        <translation>Obnoviť Audacity</translation>
+        <translation>Reštartovať Audacity</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/splashscreen/loadingscreenview.cpp" line="54"/>
@@ -274,17 +275,17 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
     <message>
         <location filename="../../src/appshell/internal/splashscreen/newinstanceloadingscreenview.cpp" line="45"/>
         <source>Loading “%1”…‎</source>
-        <translation>Načítavam “%1”…‎</translation>
+        <translation>Načítavam “%1”…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/splashscreen/newinstanceloadingscreenview.cpp" line="51"/>
         <source>Loading project…‎</source>
-        <translation>Načítavam projekt…‎</translation>
+        <translation>Načítavanie projektu…‎</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="49"/>
         <source>Validate audio plugins</source>
-        <translation>Otestovať audio pluginy</translation>
+        <translation>Overiť audio pluginy</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="50"/>
@@ -299,12 +300,12 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="58"/>
         <source>Validate</source>
-        <translation>Otestovať</translation>
+        <translation>Overiť</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="62"/>
         <source>Audio plugin validation</source>
-        <translation>Testovanie audio pluginov</translation>
+        <translation>Overovanie audio pluginov</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/maintoolbarmodel.cpp" line="94"/>
@@ -344,15 +345,16 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
         <translation>Účty</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="137"/>
         <source>Elapsed time: %1</source>
+        <extracomment>%1 is the time since the operation started, in hours, minutes and seconds (for example, 0:03:15).</extracomment>
         <translation>Uplynulý čas: %1</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-analyze</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="410"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="411"/>
         <source>&amp;Analyze</source>
         <translation>&amp;Analyzovať</translation>
     </message>
@@ -360,12 +362,12 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-clip</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="299"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
         <source>Clip</source>
         <translation>Strih</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="559"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="562"/>
         <source>Rename clip</source>
         <translation>Premenovať strih</translation>
     </message>
@@ -373,27 +375,27 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-diagnostics</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="490"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="493"/>
         <source>&amp;System</source>
         <translation>&amp;Systém</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="512"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="515"/>
         <source>A&amp;ctions</source>
         <translation>A&amp;kcie</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="513"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="516"/>
         <source>&amp;Accessibility</source>
         <translation>&amp;Prístupnosť</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="514"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="517"/>
         <source>E&amp;xtensions</source>
-        <translation>D&amp;oplnky</translation>
+        <translation>R&amp;ozšírenia</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="520"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="523"/>
         <source>&amp;Diagnostics</source>
         <translation>&amp;Diagnostika</translation>
     </message>
@@ -401,7 +403,7 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-edit</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="310"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="311"/>
         <source>&amp;Edit</source>
         <translation>&amp;Upraviť</translation>
     </message>
@@ -409,12 +411,12 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-effect</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="405"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="406"/>
         <source>&amp;Effect</source>
         <translation>&amp;Efekt</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="675"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="678"/>
         <source>Add track effects</source>
         <translation>Pridať efekty do stopy</translation>
     </message>
@@ -422,12 +424,12 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-file</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="252"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="253"/>
         <source>Open &amp;recent</source>
-        <translation>Otvoriť &amp;naposledy použité</translation>
+        <translation>Otvoriť &amp;nedávne</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="277"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="278"/>
         <source>&amp;File</source>
         <translation>&amp;Súbor</translation>
     </message>
@@ -435,7 +437,7 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-generate</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="400"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="401"/>
         <source>&amp;Generate</source>
         <translation>Vy&amp;generovať</translation>
     </message>
@@ -443,20 +445,20 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-help</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="477"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="480"/>
         <source>&amp;Help</source>
-        <translation>Nápove&amp;da</translation>
+        <translation>Po&amp;moc</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-label</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
         <source>Label</source>
         <translation>Popisok</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="581"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="584"/>
         <source>Rename label</source>
         <translation>Premenovať popisok</translation>
     </message>
@@ -464,20 +466,20 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-mix</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="392"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="393"/>
         <source>Mix</source>
-        <translation>Zmiešavanie</translation>
+        <translation>Zmiešať</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="656"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="659"/>
         <source>Mix and render to new track</source>
-        <translation>Zmiešať a vykonať prekreslenie do novej stopy</translation>
+        <translation>Zmiešať a prekresliť do novej stopy</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-record</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="379"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="380"/>
         <source>&amp;Record</source>
         <translation>&amp;Nahrať</translation>
     </message>
@@ -485,17 +487,17 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-select</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="322"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="323"/>
         <source>Region</source>
         <translation>Oblasť</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="324"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="325"/>
         <source>Looping</source>
-        <translation>Slučka</translation>
+        <translation>Slučkovanie</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="328"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="329"/>
         <source>&amp;Select</source>
         <translation>&amp;Vybrať</translation>
     </message>
@@ -503,7 +505,7 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-tools</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="415"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="416"/>
         <source>&amp;Tools</source>
         <translation>&amp;Nástroje</translation>
     </message>
@@ -511,7 +513,7 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-tracks</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="395"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="396"/>
         <source>&amp;Tracks</source>
         <translation>Sto&amp;py</translation>
     </message>
@@ -519,12 +521,12 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-view</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="350"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="351"/>
         <source>W&amp;orkspaces</source>
         <translation>Pracovné &amp;priestory</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="364"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="365"/>
         <source>&amp;View</source>
         <translation>&amp;Zobraziť</translation>
     </message>
@@ -532,22 +534,30 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
 <context>
     <name>appshell-menu-window</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="70"/>
+        <source>&amp;Window</source>
+        <extracomment>Title of the macOS menu that lists the open windows.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="454"/>
         <source>&amp;Minimize</source>
+        <extracomment>Use the macOS Window menu command that minimizes the active window to the Dock.</extracomment>
         <translation>&amp;Minimalizovať</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="456"/>
         <source>&amp;Zoom</source>
-        <translation>Pri&amp;blíženie</translation>
+        <extracomment>Use the macOS Window menu command that maximizes the window or restores its previous size.</extracomment>
+        <translation>Pri&amp;blížiť</translation>
     </message>
 </context>
 <context>
     <name>appshell-menu-zoom</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="336"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="337"/>
         <source>Zoom</source>
-        <translation>Priblíženie</translation>
+        <translation>Priblížiť</translation>
     </message>
 </context>
 <context>
@@ -590,7 +600,7 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="341"/>
         <source>translator_credits</source>
-        <translation>slovenský preklad pripravil Jozef Matta</translation>
+        <translation>Slovenský preklad pripravil Jozef Matta</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="343"/>
@@ -681,9 +691,9 @@ Táto akcia neodstráni žiadne vaše projekty.</translation>
         <source>The following projects were not saved properly the last time Audacity was run and can be automatically recovered.
 
 After recovery, save the projects to ensure changes are written to disk.</source>
-        <translation>Nasledujúce projekty neboli pri poslednom spustení programu Audacity správne uložené a možno ich automaticky obnoviť.
+        <translation>Nasledujúce projekty neboli pri poslednom spustení programu Audacity správne uložené a možno ich automaticky zoraviť.
 
-Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk.</translation>
+Po zotavení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
@@ -693,12 +703,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
         <source>Not selected</source>
-        <translation type="unfinished"/>
+        <translation>Nevybrané</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="157"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Ukončiť Audacity</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="176"/>
@@ -708,12 +718,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="192"/>
         <source>Discard selected</source>
-        <translation type="unfinished"/>
+        <translation>Zrušiť vybrané</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="209"/>
         <source>Recover selected</source>
-        <translation type="unfinished"/>
+        <translation>Zotaviť vybrané</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="30"/>
@@ -730,12 +740,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="164"/>
         <source>Are you sure you want to discard the selected projects?</source>
-        <translation type="unfinished"/>
+        <translation>Naozaj chcete zrušiť vybrané projekty?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="165"/>
         <source>Choosing “Yes” permanently deletes the selected projects immediately.</source>
-        <translation type="unfinished"/>
+        <translation>Ak zvolíte možnosť „Áno“, vybrané projekty sa okamžite a natrvalo zmažú.</translation>
     </message>
 </context>
 <context>
@@ -743,17 +753,17 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="64"/>
         <source>Close</source>
-        <translation>Zatvoriť</translation>
+        <translation>Zavrieť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
         <source>Dock</source>
-        <translation>Pripojiť</translation>
+        <translation>Ukotviť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/qml/Muse/Dock/dockpanelview.cpp" line="120"/>
         <source>Undock</source>
-        <translation>Odpojiť</translation>
+        <translation>Zrušiť ukotvenie</translation>
     </message>
 </context>
 <context>
@@ -775,7 +785,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
         <extracomment>Link to the General page in Preferences in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Predvoľby &gt; Všeobecné</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="40"/>
@@ -787,13 +797,13 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="47"/>
         <source>Crash reports</source>
         <extracomment>Heading for automatic crash reporting in the Getting Started dialog.</extracomment>
-        <translation>Chybové hlásenia</translation>
+        <translation>Hlásenia pádu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="49"/>
         <source>Audacity automatically sends crash reports to help us improve product quality.</source>
         <extracomment>This message explains why Audacity sends a report after a crash in the Getting Started dialog.</extracomment>
-        <translation>Audacity automaticky odosiela hlásenia o zlyhaní, aby nám pomohol zlepšiť kvalitu produktu.</translation>
+        <translation>Audacity automaticky odosiela hlásenia o páde, aby nám pomohol zlepšiť kvalitu produktu.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="54"/>
@@ -804,8 +814,8 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
         <source>Don’t turn on</source>
-        <extracomment>This button completes setup without sharing anonymous usage information in the Getting Started dialog.</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This button completes setup with anonymous usage sharing off. It leaves update and crash report settings unchanged.</extracomment>
+        <translation>Nezapínať</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="90"/>
@@ -840,12 +850,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="36"/>
         <source>Watch video</source>
-        <translation>Pozrite si video</translation>
+        <translation>Sledovať video</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="16"/>
         <source>Connect to your audio.com account</source>
-        <translation>Pripojiť sa do vášho účtu Audio.com účtu</translation>
+        <translation>Pripojiť sa do vášho účtu audio.com účtu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="29"/>
@@ -855,12 +865,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="30"/>
         <source>Or use email and password</source>
-        <translation>Pokračovať pre cloudové úložisko</translation>
+        <translation>Alebo použite e-mailovú adresu a heslo</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="36"/>
         <source>Email</source>
-        <translation>Email</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="37"/>
@@ -891,12 +901,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="43"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="47"/>
         <source>Sign in</source>
-        <translation>Prihlásiť</translation>
+        <translation>Prihlásiť sa</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="46"/>
         <source>Loading…</source>
-        <translation>Načítavam…</translation>
+        <translation>Načítavanie…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="48"/>
@@ -927,7 +937,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="311"/>
         <source>Form action</source>
-        <translation>Odoslať formulár</translation>
+        <translation>Akcia formulára</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
@@ -948,13 +958,13 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="32"/>
         <source>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
 (Video tutorials require an internet connection)</source>
-        <translation>Za týmto oknom sa nachádza sekcia „Spoznajte Audacity“, kde nájdete návody pre začínajúcich používateľov.
+        <translation>Za týmto oknom sa nachádza sekcia „Spoznajte Audacity“, kde nájdete návody pre začínajúcich užívateľov.
 (Video návody vyžadujú pripojenie k internetu)</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="12"/>
         <source>Pre-alpha build</source>
-        <translation>Pre-alpha build</translation>
+        <translation>Zostava Predbežná alfa</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="13"/>
@@ -965,24 +975,24 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="91"/>
         <source>%1 theme</source>
         <extracomment>%1 is the theme name (e.g. &quot;Light&quot;, &quot;Dark&quot;)</extracomment>
-        <translation>%1 téma</translation>
+        <translation>%1 motív</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="94"/>
         <source>Select %1 theme</source>
         <extracomment>%1 is the theme name (e.g. &quot;Light&quot;, &quot;Dark&quot;)</extracomment>
-        <translation>Vybrať tému %1</translation>
+        <translation>Vybrať %1 motív</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="97"/>
         <source>%1. Currently selected</source>
         <extracomment>%1 is the base description with theme selection</extracomment>
-        <translation>%1. teraz vybratá</translation>
+        <translation>%1. teraz vybraný</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="26"/>
         <source>Colorful</source>
-        <translation>Farebná</translation>
+        <translation>Farebný</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="27"/>
@@ -993,7 +1003,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="34"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="45"/>
         <source>Classic</source>
-        <translation>Klasická</translation>
+        <translation>Klasický</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="35"/>
@@ -1034,7 +1044,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="115"/>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="139"/>
         <source>Currently selected</source>
-        <translation>Práve vybratá</translation>
+        <translation>Súčasne vybrané</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="120"/>
@@ -1055,8 +1065,8 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
         <source>Turn on</source>
-        <extracomment>This button enables sharing of anonymous usage information and completes setup.</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This button completes setup with anonymous usage sharing on. It leaves update and crash report settings unchanged.</extracomment>
+        <translation>Zapnúť</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="153"/>
@@ -1073,42 +1083,42 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="164"/>
         <source>Select a theme</source>
-        <translation>Vybrať tému</translation>
+        <translation>Vybrať motív</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="169"/>
         <source>Choose your preferred theme, follow system theme option, and accent color</source>
-        <translation>Vyberte si preferovanú tému, postupujte podľa možnosti témy systému a farby zvýraznenia</translation>
+        <translation>Vyberte si preferovaný motív, postupujte podľa možnosti motívu systému a farby zvýraznenia</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="174"/>
         <source>Theme options</source>
-        <translation>Možnosti témy</translation>
+        <translation>Možnosti motívu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="179"/>
         <source>Additional theme configuration options</source>
-        <translation>Ďalšie možnosti konfigurácie témy</translation>
+        <translation>Ďalšie možnosti konfigurácie motívu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="184"/>
         <source>Theme selection</source>
-        <translation>Výber témy</translation>
+        <translation>Výber motívu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="189"/>
         <source>Choose between light, dark, or system theme</source>
-        <translation>Vyber si medzi svetlou, tmavou a systémovou témou</translation>
+        <translation>Vyber si medzi svetlým, tmavým a systémovým motívom</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="194"/>
         <source>Follow system theme</source>
-        <translation>Nasledovať systémovú tému</translation>
+        <translation>Nasledovať systémový motív</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="199"/>
         <source>When enabled, the theme will automatically match your system’s theme setting</source>
-        <translation>Keď je táto možnosť povolená, téma sa automaticky zhoduje s nastavením témy vášho systému</translation>
+        <translation>Keď je povolené, motív sa automaticky zhoduje s nastavením motívu vášho systému</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="204"/>
@@ -1129,22 +1139,22 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="225"/>
         <source>Further options for high contrast mode can be found in Preferences</source>
-        <translation>Ďalšie možnosti režimu vysokého kontrastu nájdete v časti Nastavenia</translation>
+        <translation>Ďalšie možnosti režimu vysokého kontrastu nájdete v ponuke Predvoľby</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="230"/>
         <source>Theme configuration</source>
-        <translation>Konfigurácia témy</translation>
+        <translation>Konfigurácia motívu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="237"/>
         <source>Light</source>
-        <translation>Svetlá</translation>
+        <translation>Svetlý</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="239"/>
         <source>Dark</source>
-        <translation>Tmavá</translation>
+        <translation>Tmavý</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="241"/>
@@ -1155,13 +1165,13 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="245"/>
         <source>Current theme: %1</source>
         <extracomment>%1 is the current theme name (Light, Dark, or System)</extracomment>
-        <translation>Aktuálna téma: %1</translation>
+        <translation>Súčasný motív: %1</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="249"/>
         <source>%1. Following system theme</source>
         <extracomment>%1 is the base description with current theme</extracomment>
-        <translation>%1. nasleduje systémovú tému</translation>
+        <translation>%1. nasleduje systémový motív</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="254"/>
@@ -1183,7 +1193,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="35"/>
         <source>A clearer interface. Ideal for new users</source>
-        <translation>Prehľadnejšie rozhranie. Ideálne pre nových používateľov</translation>
+        <translation>Prehľadnejšie rozhranie. Ideálne pre nových užívateľov</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="46"/>
@@ -1193,7 +1203,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="99"/>
         <source>What UI layout (workspace) do you want?</source>
-        <translation>Aké rozloženie používateľského rozhrania (pracovný priestor) chcete?</translation>
+        <translation>Aké rozloženie užívateľského rozhrania (pracovný priestor) chcete?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="124"/>
@@ -1223,7 +1233,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="154"/>
         <source>You can change between these layouts at any time using our new ‘workspaces’ feature.</source>
-        <translation>Medzi týmito rozloženiami môžete kedykoľvek prepínať pomocou našej novej funkcie „pracovných priestorov“.</translation>
+        <translation>Medzi týmito rozloženiami môžete kedykoľvek prepínať použitím našej novej funkcie „pracovných priestorov“.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="159"/>
@@ -1243,7 +1253,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="131"/>
         <source>Authorization failed</source>
-        <translation>Autorizácia zlihala</translation>
+        <translation>Autorizácia zlyhala</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="42"/>
@@ -1253,13 +1263,13 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="90"/>
         <source>Not authorized</source>
-        <translation>Neautorizovaný</translation>
+        <translation>Neautorizované</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="152"/>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="159"/>
         <source>Registration failed. Please try again.</source>
-        <translation>Registrácia zlihala. Prosím, skúste to znovu.</translation>
+        <translation>Registrácia zlyhala. Prosím, skúste to znovu.</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3cloudservice.cpp" line="173"/>
@@ -1282,7 +1292,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="718"/>
         <source>Edit metadata</source>
-        <translation>Upraviť metadata</translation>
+        <translation>Upraviť metadúdaje</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/FLACOptionsSection.qml" line="309"/>
@@ -1292,7 +1302,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="279"/>
         <source>Bit reservoir</source>
-        <translation>Bitový zásobník</translation>
+        <translation>Zásobník bitov</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="294"/>
@@ -1302,7 +1312,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioEngineSection.qml" line="33"/>
         <source>Audio engine</source>
-        <translation>Zvukový systém</translation>
+        <translation>Mechanizmus zvuku</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioEngineSection.qml" line="36"/>
@@ -1327,12 +1337,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="32"/>
         <source>Auto save</source>
-        <translation>Automaticky ukladaťAutomatické ukladanie</translation>
+        <translation>Automatické ukladanie</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="51"/>
         <source>Auto save every</source>
-        <translation>Automaticky ukladať vždy</translation>
+        <translation>Vždy automaticky ukladať</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="78"/>
@@ -1403,7 +1413,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MiscellaneousSection.qml" line="41"/>
         <source>Proximity for selecting elements:</source>
-        <translation>Tolerancia pre výber prvkov:</translation>
+        <translation>Príbuznosť pre výber prvkov:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MixerSection.qml" line="34"/>
@@ -1418,7 +1428,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PreferencesButtonsPanel.qml" line="50"/>
         <source>Reset preferences</source>
-        <translation>Obnoviť nastavenia</translation>
+        <translation>Resetovať nastavenia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ProgramStartSection.qml" line="32"/>
@@ -1428,7 +1438,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ProgramStartSection.qml" line="80"/>
         <source>Choose starting project</source>
-        <translation>Vyber si projekt na začiatok</translation>
+        <translation>Vyberte si počiatočný projekt</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RemoteControlSection.qml" line="33"/>
@@ -1458,17 +1468,17 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="51"/>
         <source>Horizontal</source>
-        <translation>Horizontálna</translation>
+        <translation>Horizontálne</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="55"/>
         <source>Vertical</source>
-        <translation>Vertikálna</translation>
+        <translation>Vertikálne</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="88"/>
         <source>Limit scroll area to page borders</source>
-        <translation>Obmedziť oblasť posunu na okraje stránky</translation>
+        <translation>Obmedziť oblasť posuvu na okraje stránky</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="32"/>
@@ -1478,12 +1488,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="50"/>
         <source>Default zoom:</source>
-        <translation>Predvolená veľkosť:</translation>
+        <translation>Predvolené priblíženie:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="96"/>
         <source>Mouse zoom precision:</source>
-        <translation>Presnosť zväčšovania myšou:</translation>
+        <translation>Presnosť približovania myšou:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AccentColorsSection.qml" line="64"/>
@@ -1505,22 +1515,22 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="14"/>
         <source>Zoom toggle (magnifying glass)</source>
-        <translation>Prepnúť zväčšovanie (zväčšovacie sklo)</translation>
+        <translation>Prepnúť priblíženie (lupa)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="26"/>
         <source>A special tool in the top bar that toggles between two different zoom states.</source>
-        <translation>Špeciálny nástroj v hornej lište, ktorý prepína medzi dvoma rôznymi stavmi zväčšovania.</translation>
+        <translation>Špeciálny nástroj v hornej lište, ktorý prepína medzi dvoma rôznymi stavmi približovania.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="34"/>
         <source>Zoom state 1:</source>
-        <translation>Stav zväčšenia1:</translation>
+        <translation>Stav priblíženia 1:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="55"/>
         <source>Zoom state 2:</source>
-        <translation>Stav zväčšenia2:</translation>
+        <translation>Stav priblíženia 2:</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="246"/>
@@ -1585,12 +1595,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="258"/>
         <source>Samples</source>
-        <translation>Vzorky</translation>
+        <translation>Snímky</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="259"/>
         <source>4 Pixels per Sample</source>
-        <translation>4 pixely za vzorku</translation>
+        <translation>4 pixely za snímku</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="260"/>
@@ -1605,7 +1615,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CrashReportsSection.qml" line="25"/>
         <source>Send crash reports</source>
-        <translation>Poslať hlásenia o pádoch</translation>
+        <translation>Posielať hlásenia o pádoch</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CrashReportsSection.qml" line="39"/>
@@ -1642,7 +1652,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/appshell/qml/Audacity/AppShell/shared/UsageInfoDescription.qml" line="16"/>
         <source>To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This UUID does not contain any personally identifiable information. If you’ve enabled this in an earlier version of Audacity, we’ll use the same ID instead of creating a new one. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <extracomment>UUID means universally unique identifier. %1 is the privacy policy URL. Keep the HTML link around the translated link text.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Aby sme lepšie pochopili, ako často ľudia používajú Audacity, pre každú inštaláciu generujeme náhodné identifikačné číslo (UUID). Toto UUID neobsahuje žiadne osobné údaje, na základe ktorých by bolo možné identifikovať konkrétnu osobu. Ak ste túto funkciu povolili v predošlej verzii Audacity, použijeme to isté identifikačné číslo namiesto vytvorenia nového. Chcete sa dozvedieť viac? Prečítajte si naše &lt;a href=&quot;%1&quot;&gt;zásady ochrany osobných údajov&lt;/a&gt;.</translation>
     </message>
 </context>
 <context>
@@ -1655,7 +1665,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="115"/>
         <source>Previous item</source>
-        <translation>Predchádzajúca položka</translation>
+        <translation>Predošlá položka</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="165"/>
@@ -1675,12 +1685,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="52"/>
         <source>Watch video</source>
-        <translation>Pozrite si video</translation>
+        <translation>Sledovať video</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="58"/>
         <source>Complete your Audacity cloud setup with Audio.com</source>
-        <translation>Dokončite nastavenie cloudu Audacity s Audio.com</translation>
+        <translation>Dokončite nastavenie cloudu Audacity s audio.com</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="83"/>
@@ -1695,7 +1705,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="92"/>
         <source>Soap Voice Cleaner: studio-quality voice-over sound</source>
-        <translation>Soap Voice Cleaner: zvuk hlasu v štúdiu</translation>
+        <translation>Soap Voice Cleaner: hlasový komentár v štúdiovej kvalite</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="95"/>
@@ -1733,33 +1743,38 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/TimeSignature.qml" line="26"/>
         <source>Time Signature: %1/%2</source>
-        <translation>Časové predznamenanie: %1/%2</translation>
+        <translation>Taktový predpis: %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="71"/>
         <source>Playback speed options</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the Speed button, which opens the option to preserve pitch at different playback speeds.</extracomment>
+        <translation>Možnosti rýchlosti prehrávania</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="80"/>
         <source>Speed</source>
+        <extracomment>Short button label beside the playback speed percentage on the toolbar.</extracomment>
         <translation>Rýchlosť</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="155"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="262"/>
         <source>Playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader label for the speed display and input field. The display adds the percentage, for example 100%.</extracomment>
+        <translation>Rýchlosť prehrávania</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="189"/>
         <source>Increase playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the up arrow button. It selects the next higher playback speed preset.</extracomment>
+        <translation>Zvýšiť rýchlosť prehrávania</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="209"/>
         <source>Decrease playback speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Screen reader name for the down arrow button. It selects the next lower playback speed preset.</extracomment>
+        <translation>Znížiť rýchlosť prehrávania</translation>
     </message>
 </context>
 <context>
@@ -1777,7 +1792,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="88"/>
         <source>Audio plugins scan completed</source>
-        <translation>Skenovanie zvukových pluginov bolo dokončené</translation>
+        <translation>Skenovanie audio pluginov bolo dokončené</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsprovider.cpp" line="88"/>
@@ -1789,7 +1804,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../muse/framework/audioplugins/internal/registeraudiopluginsscenario.cpp" line="321"/>
         <location filename="../../muse/framework/audioplugins/tests/registeraudiopluginsscenariotest.cpp" line="210"/>
         <source>Validating audio plugins</source>
-        <translation>Overovanie zvukových pluginov</translation>
+        <translation>Overovanie audio pluginov</translation>
     </message>
 </context>
 <context>
@@ -1819,13 +1834,13 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp" line="152"/>
         <source>System default</source>
         <extracomment>%1 is the device the system default currently resolves to</extracomment>
-        <translation>Systémové predvolené</translation>
+        <translation>Predvolené systémom</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp" line="114"/>
         <location filename="../../src/projectscene/view/toolbars/audiosetupcontextmenumodel.cpp" line="153"/>
         <source>System default: %1</source>
-        <translation>Systémové predvolené: %1</translation>
+        <translation>Predvolené systémom: %1</translation>
     </message>
 </context>
 <context>
@@ -1834,7 +1849,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-devices/AudioIOBase.cpp" line="838"/>
         <source>Stream is active … unable to gather information.
 </source>
-        <translation>Stream je aktívny... nedokáže zhromažďovať informácie.
+        <translation>Stream je aktívny… nedokáže zhromažďovať informácie.
 </translation>
     </message>
     <message>
@@ -1848,7 +1863,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-devices/AudioIOBase.cpp" line="852"/>
         <source>Default playback device number: %1
 </source>
-        <translation>Základné číslo prehrávacieho zariadenia: %1
+        <translation>Predvolené číslo prehrávacieho zariadenia: %1
 </translation>
     </message>
     <message>
@@ -1863,7 +1878,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <source>Device info unavailable for: %1
 </source>
         <extracomment>%1 is the device index number</extracomment>
-        <translation>Informácia o zariadení nie je k dispozícii pre: %1
+        <translation>Informácia o zariadení je nedostupná pre: %1
 </translation>
     </message>
     <message>
@@ -1934,7 +1949,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <source>Supported Playback Rates:
 </source>
         <extracomment>Supported, meaning made available by the system</extracomment>
-        <translation>Podporované hodnoty prehrávania:
+        <translation>Podporované rýchlosti prehrávania:
 </translation>
     </message>
     <message>
@@ -1942,7 +1957,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <source>Supported Capture Rates:
 </source>
         <extracomment>Supported, meaning made available by the system</extracomment>
-        <translation>Podporované hodnoty nahrávania:
+        <translation>Podporované rýchlosti nahrávania:
 </translation>
     </message>
     <message>
@@ -1986,7 +2001,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-devices/AudioIOBase.cpp" line="953"/>
         <source>Cannot check mutual sample rates without both devices.
 </source>
-        <translation>Nemožno skontrolovať vzájomné vzorkové rýchlosti bez oboch zariadení.
+        <translation>Nemožno skontrolovať vzájomné snímkové frekvencie bez oboch zariadení.
 </translation>
     </message>
     <message>
@@ -2043,14 +2058,14 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-devices/AudioIOBase.cpp" line="1071"/>
         <source>Recording volume is emulated
 </source>
-        <translation>Nahrávacia hlasitosť je emulovaná
+        <translation>Hlasitosť nahrávania je emulovaná
 </translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-devices/AudioIOBase.cpp" line="1072"/>
         <source>Recording volume is native
 </source>
-        <translation>Nahrávacia hlasitosť je skutočná
+        <translation>Nahrávacia hlasitosť je prirodzená
 </translation>
     </message>
 </context>
@@ -2100,7 +2115,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp" line="56"/>
         <source>Failed to encode preset from “%1”</source>
         <extracomment>%1 is the preset file path</extracomment>
-        <translation>Nepodarilo sa zakódovať predvoľbu z „%1“</translation>
+        <translation>Zlyhanie pri kódovaní predvoľby z „%1“</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp" line="61"/>
@@ -2130,7 +2145,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.cpp" line="555"/>
         <source>Unable to read the preset from “%1”</source>
         <extracomment>%1 is the preset file path</extracomment>
-        <translation>Nie je možné prečítať predvoľbu z „%1“</translation>
+        <translation>Nemožno prečítať predvoľbu z „%1“</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectBase.h" line="24"/>
@@ -2173,7 +2188,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectsModule.cpp" line="198"/>
         <source>Audio Unit Panners</source>
-        <translation>Audio Unit Vyvážovače</translation>
+        <translation>Audio Unit Vyvažovače</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitEffectsModule.cpp" line="223"/>
@@ -2188,7 +2203,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp" line="352"/>
         <source>Failed to decode “%1” preset</source>
-        <translation>Nepodarilo sa dekódovať predvoľbu „%1“</translation>
+        <translation>Zlyhanie pri dekódovaní predvoľby „%1“</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitWrapper.cpp" line="361"/>
@@ -2228,12 +2243,12 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="210"/>
         <source>The plugin “%1” does not support the required block size</source>
-        <translation type="unfinished"/>
+        <translation>Plugin „%1“ nepodporuje požadovanú veľkosť bloku</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="316"/>
         <source>The plugin “%1” has crashed while processing audio</source>
-        <translation type="unfinished"/>
+        <translation>Plugin „%1“ sa počas spracovávania zvuku zasekol</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-audio-unit/AudioUnitInstance.cpp" line="482"/>
@@ -2272,27 +2287,27 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangePitchBase.cpp" line="52"/>
         <source>Change pitch</source>
-        <translation>Zmeniť výšku</translation>
+        <translation>Zmeniť výšku tónu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangePitchBase.cpp" line="80"/>
         <source>Changes the pitch of a track without changing its tempo</source>
-        <translation>Zmení výšku stopy bez zmeny tempa</translation>
+        <translation>Zmení výšku tónu stopy bez zmeny tempa</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangePitchBase.cpp" line="117"/>
         <source>High Quality Pitch Change</source>
-        <translation>Vysoko kvalitná zmena výšok</translation>
+        <translation>Vysokokvalitná zmena výšok tónu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp" line="22"/>
         <source>Change Speed and Pitch</source>
-        <translation>Zmeniť rýchlosť a výšku</translation>
+        <translation>Zmeniť rýchlosť a výšku tónu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeSpeedBase.cpp" line="49"/>
         <source>Changes the speed of a track, also changing its pitch</source>
-        <translation>Zmení rýchlosť stopy, taktiež zmení jej výšku</translation>
+        <translation>Zmení rýchlosť stopy, taktiež zmení jej výšku tónu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeTempoBase.cpp" line="33"/>
@@ -2307,7 +2322,7 @@ Po obnovení projekty uložte, aby ste sa uistili, že sa zmeny zapíšu na disk
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ChangeTempoBase.cpp" line="114"/>
         <source>High Quality Tempo Change</source>
-        <translation>Zmena tempa vysokej kvality</translation>
+        <translation>Vysokokvalitná zmena tempa</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ContrastBase.cpp" line="29"/>
@@ -2330,33 +2345,33 @@ Ubezpečte sa, prosím, že audio je vybrané.</translation>
         <location filename="../../au3/libraries/au3-builtin-effects/ContrastBase.cpp" line="59"/>
         <source>Nothing to measure.
 Please select a section of a track.</source>
-        <translation>Nie je čo merať
+        <translation>Niet čo merať
 Vyberte sekciu stopy.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="29"/>
         <source>Hard Clipping</source>
-        <translation>Tvrdé prebudenie</translation>
+        <translation>Tvrdé orezanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="29"/>
         <source>Soft Clipping</source>
-        <translation>Jemné prebudenie</translation>
+        <translation>Jemné orezanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="30"/>
         <source>Soft Overdrive</source>
-        <translation>Jemné prebudenie</translation>
+        <translation>Jemné vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="30"/>
         <source>Medium Overdrive</source>
-        <translation>Stredné prebudenie</translation>
+        <translation>Stredné vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="31"/>
         <source>Hard Overdrive</source>
-        <translation>Tvrdé prebudenie</translation>
+        <translation>Tvrdé vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="31"/>
@@ -2366,7 +2381,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="32"/>
         <source>Even Harmonics</source>
-        <translation>Parná harmónia</translation>
+        <translation>Párna harmónická</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="32"/>
@@ -2391,17 +2406,17 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="60"/>
         <source>Hard clip -12dB, 80% make-up gain</source>
-        <translation>Tvrdé orezanie - 12dB, 80% hlasitosti</translation>
+        <translation>Tvrdý strih - 12dB, 80% hlasitosti</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="62"/>
         <source>Soft clip -12dB, 80% make-up gain</source>
-        <translation>Jemné orezanie -12dB, 80% hlasitosti</translation>
+        <translation>Jemný strih -12dB, 80% hlasitosti</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="63"/>
         <source>Fuzz Box</source>
-        <translation>Fuzzy box</translation>
+        <translation>Fuzz box</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="64"/>
@@ -2412,32 +2427,32 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="65"/>
         <source>Blues drive sustain</source>
-        <translation>Udržiavanie blues prevodu</translation>
+        <translation>Dozvuk pri blues</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="66"/>
         <source>Light Crunch Overdrive</source>
-        <translation>Jemná chrapľavosť</translation>
+        <translation>Jemné vŕzgavé vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="67"/>
         <source>Heavy Overdrive</source>
-        <translation>Ťažká chrapľavosť</translation>
+        <translation>Ťažké vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="68"/>
         <source>3rd Harmonic (Perfect Fifth)</source>
-        <translation>Tretia harmónia (čistá kvinta)</translation>
+        <translation>Tretia harmonická (čistá kvinta)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="69"/>
         <source>Valve Overdrive</source>
-        <translation>Klapkový chrapot</translation>
+        <translation>Klapkové vybudenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="70"/>
         <source>2nd Harmonic (Octave)</source>
-        <translation>Druhá harmónia (oktáva)</translation>
+        <translation>Druhá harmonická (oktáva)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="71"/>
@@ -2447,27 +2462,27 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="72"/>
         <source>Leveller, Light, -70dB noise floor</source>
-        <translation>Vyrovnávač, jemný, hranica hluku -70dB</translation>
+        <translation>Vyrovnávač, jemné, dolná úroveň šumu -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="73"/>
         <source>Leveller, Moderate, -70dB noise floor</source>
-        <translation>Vyrovnávač, stredný, hranica hluku -70dB</translation>
+        <translation>Vyrovnávač, stredné, dolná úroveň šumu -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="74"/>
         <source>Leveller, Heavy, -70dB noise floor</source>
-        <translation>Vyrovnávač, ťažký, hranica hluku -70dB</translation>
+        <translation>Vyrovnávač, ťažké, dolná úroveň šumu -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="75"/>
         <source>Leveller, Heavier, -70dB noise floor</source>
-        <translation>Vyrovnávač, tažší, hranica hluku -70dB</translation>
+        <translation>Vyrovnávač, ťažké, dolná úroveň šumu -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="76"/>
         <source>Leveller, Heaviest, -70dB noise floor</source>
-        <translation>Vyrovnávač, najťažší, hranica hluku -70dB</translation>
+        <translation>Vyrovnávač, najťažšie, dolná úroveň šumu -70dB</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="77"/>
@@ -2487,7 +2502,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="80"/>
         <source>Percussion Limiter</source>
-        <translation>Perkusný limitér</translation>
+        <translation>Perkusný obmedzovač</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="84"/>
@@ -2497,7 +2512,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/DistortionBase.cpp" line="111"/>
         <source>Waveshaping distortion effect</source>
-        <translation>Efekt skreslenia tvarovania vlny</translation>
+        <translation>Efekt skreslenia tvarovaním vlny</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EchoBase.cpp" line="21"/>
@@ -2523,12 +2538,12 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="81"/>
         <source>Adjusts the volume levels of particular frequencies</source>
-        <translation>Upravuje hlasitosť úrovní určitých frekvencií</translation>
+        <translation>Upravuje hlasitosť úrovní príslušných frekvencií</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="181"/>
         <source>100Hz Rumble</source>
-        <translation>100 Hz dunenie</translation>
+        <translation>100Hz dunenie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="184"/>
@@ -2548,7 +2563,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="191"/>
         <source>Low rolloff for speech</source>
-        <translation>Nízke rozvinutie frekvencií (roll-off) pre reč</translation>
+        <translation>Nízke postupné stíšenie frekvencií (roll-off) pre reč</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="194"/>
@@ -2573,7 +2588,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="276"/>
         <source>To apply Equalization, all selected tracks must have the same sample rate.</source>
-        <translation>Pre použitie ekvalizácie, musia mať všetky vybrané stopy rovnakú vzorkovaciu rýchlosť.</translation>
+        <translation>Pre použitie ekvalizácie, musia mať všetky vybrané stopy rovnakú snímkovú frekvenciu.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="281"/>
@@ -2583,7 +2598,7 @@ Vyberte sekciu stopy.</translation>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationBase.cpp" line="292"/>
         <source>Track sample rate is too low for this effect.</source>
-        <translation>Vzorkovacia rýchlosť stopy je príliš nízka pre tento efekt.</translation>
+        <translation>Snímková frekvencia stopy je príliš nízka pre tento efekt.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationCurves.cpp" line="81"/>
@@ -2611,7 +2626,7 @@ Chybová správa hovorí:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationCurves.cpp" line="301"/>
         <source>Error Saving Equalization Curves</source>
-        <translation>Chyba uloženia kriviek ekvalizácie</translation>
+        <translation>Chyba uloženia ekvalizačných kriviek</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/EqualizationCurvesList.cpp" line="280"/>
@@ -2637,17 +2652,17 @@ Chybová správa hovorí:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="29"/>
         <source>Find Clipping</source>
-        <translation>Vyhľadať prebudenie</translation>
+        <translation>Nájsť orezanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="49"/>
         <source>Creates labels where clipping is detected</source>
-        <translation>Vytvorí popisky tam, kde je zistené prebudenie</translation>
+        <translation>Vytvorí popisky tam, kde je zistené orezanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="70"/>
         <source>Clipping</source>
-        <translation>Prebudenie</translation>
+        <translation>Orezanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/FindClippingBase.cpp" line="186"/>
@@ -2658,7 +2673,7 @@ Chybová správa hovorí:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/Generator.cpp" line="54"/>
         <source>There is not enough room available to generate the audio</source>
-        <translation>Nie je dosť miesta pre vygenerovanie audia</translation>
+        <translation>Niet dosť miesta pre vygenerovanie audia</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/LegacyCompressorBase.cpp" line="42"/>
@@ -2683,7 +2698,7 @@ Chybová správa hovorí:
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/PlotSpectrumBase.cpp" line="65"/>
         <source>To plot the spectrum, all selected tracks must have the same sample rate.</source>
-        <translation>Pre vykreslenie spektra, všetky vybrané stopy musia mať rovnakú vzorkovaciu frekvenciu.</translation>
+        <translation>Pre vykreslenie spektra, všetky vybrané stopy musia mať rovnakú snímkovú frekvenciu.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/PlotSpectrumBase.cpp" line="66"/>
@@ -2696,12 +2711,12 @@ Chybová správa hovorí:
         <source>Audio could not be analyzed. This may be due to a stretched or pitch-shifted clip.
 Try resetting any stretched clips, or mixing and rendering the tracks before analyzing</source>
         <translation>Audio nebolo možné analyzovať. Príčinou môže byť roztiahnutý strih alebo strih s posunutou výškou tónu.
-Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmiešajte a vykreslite</translation>
+Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmiešajte a prekreslite</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/PlotSpectrumBase.cpp" line="110"/>
         <source>Too much audio was selected. Only the first %1 seconds of audio will be analyzed.</source>
-        <translation>Vybraných príliš veľká dĺžka audia. Bude analyzovaných len prvých %1 sekúnd audia.</translation>
+        <translation>Vybraná príliš veľká dĺžka audia. Bude analyzovaných len prvých %1 sekúnd audia.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/RepeatBase.cpp" line="14"/>
@@ -2716,7 +2731,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/SBSMSBase.h" line="48"/>
         <source>SBSMS Time / Pitch Stretch</source>
-        <translation>SBSMS časové/výškové predĺženie</translation>
+        <translation>SBSMS natiahnutie času/výšky tónu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ScienFilterBase.cpp" line="40"/>
@@ -2760,7 +2775,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ScienFilterBase.cpp" line="174"/>
         <source>To apply a filter, all selected tracks must have the same sample rate.</source>
-        <translation>Pre aplikovanie filtra, všetky vybrané stopy musia mať rovnakú vzorkovaciu rýchlosť.</translation>
+        <translation>Pre aplikovanie filtra, všetky vybrané stopy musia mať rovnakú snímkovú frekvenciu.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/SilenceBase.cpp" line="20"/>
@@ -2781,17 +2796,17 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="29"/>
         <source>Logarithmic</source>
-        <translation>Logaritmická</translation>
+        <translation>Logaritmický</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="33"/>
         <source>Sine</source>
-        <translation>Sínusová</translation>
+        <translation>Sínusový</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="34"/>
         <source>Square</source>
-        <translation>Štvorcová</translation>
+        <translation>Štvorcový</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="35"/>
@@ -2801,23 +2816,23 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="36"/>
         <source>Square, no alias</source>
-        <translation>Štvorcová, nie &apos;alias&apos;</translation>
+        <translation>Štvorcový, nie &apos;alias&apos;</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/ToneGenBase.cpp" line="37"/>
         <source>Triangle</source>
         <comment>waveform</comment>
-        <translation>Trojuholník</translation>
+        <translation>Trojuholníkový</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/TruncSilenceBase.cpp" line="61"/>
         <source>Truncate Detected Silence</source>
-        <translation>Skrátiť zistené ticho</translation>
+        <translation>Orezať zistené ticho</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/TruncSilenceBase.cpp" line="61"/>
         <source>Compress Excess Silence</source>
-        <translation>Stlačiť nadmerné ticho</translation>
+        <translation>Stlačiť nadbytočné ticho</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-builtin-effects/TruncSilenceBase.cpp" line="90"/>
@@ -2850,12 +2865,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="29"/>
         <source>Paste and make room on this track</source>
-        <translation>Prilepiť a spraviť miesto na tejto stope</translation>
+        <translation>Prilepiť a vytvoriť miesto na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="31"/>
         <source>Paste and make room on all tracks</source>
-        <translation>Prilepiť a spraviť miesto na všetkých stopách</translation>
+        <translation>Prilepiť a vytvoriť miesto vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/canvascontextmenumodel.cpp" line="36"/>
@@ -2883,17 +2898,17 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="52"/>
         <source>Delete and leave gap</source>
-        <translation>Vymazať a nechať medzeru</translation>
+        <translation>Zmazať a nechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="54"/>
         <source>Delete and close gap on this track</source>
-        <translation>Vymazať a zavrieť medzeru na tejto stope</translation>
+        <translation>Zmazať a zavrieť medzeru na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="56"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Vymazať a zavrieť medzeru vo všetkých stopách</translation>
+        <translation>Zmazať a zavrieť medzeru vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="60"/>
@@ -2913,17 +2928,17 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="69"/>
         <source>Delete and…</source>
-        <translation>Vymazať a…</translation>
+        <translation>Zmazať a…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="74"/>
         <source>Split at silences</source>
-        <translation>Rozdeliť na tichých miestach</translation>
+        <translation>Rozdeliť podľa ticha</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipcontextmenumodel.cpp" line="227"/>
         <source>Same as track color</source>
-        <translation type="unfinished"/>
+        <translation>Rovnaká ako farba stopy</translation>
     </message>
 </context>
 <context>
@@ -2944,7 +2959,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/AccountPage.qml" line="18"/>
         <source>Audio.com</source>
-        <translation>Audio.com</translation>
+        <translation>audio.com</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="51"/>
@@ -2966,7 +2981,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="258"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="159"/>
         <source>Sign in</source>
-        <translation>Prihlásiť</translation>
+        <translation>Prihlásiť sa</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="164"/>
@@ -2987,7 +3002,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="21"/>
         <source>Project name</source>
-        <translation>Meno projektu</translation>
+        <translation>Názov projektu</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="22"/>
@@ -3000,7 +3015,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="36"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="69"/>
         <source>You are not signed in</source>
-        <translation>Nie ste prihlásený/á</translation>
+        <translation>Nie ste prihlásený</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="357"/>
@@ -3011,13 +3026,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="861"/>
         <source>Invalid project</source>
         <extracomment>Error message of a failed cloud operation</extracomment>
-        <translation>Nesprávny projekt</translation>
+        <translation>Neplatný projekt</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="477"/>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="844"/>
         <source>Service destroyed</source>
-        <translation>Služba zničená</translation>
+        <translation>Služba zrušená</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="372"/>
@@ -3038,32 +3053,32 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="552"/>
         <source>Failed to get audio preview upload URLs</source>
-        <translation>Nepodarilo sa získať webové adresy na nahranie ukážky zvuku</translation>
+        <translation>Zlyhanie pri získavaní webovej adresy na nahranie ukážky zvuku</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="668"/>
         <source>Invalid audio ID</source>
-        <translation>Nesprávne audio ID</translation>
+        <translation>Neplatné ID audia</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="739"/>
         <source>Project not found in cloud database</source>
-        <translation>Projekt nebol nájdený v cloudovej databáze</translation>
+        <translation>Projekt v cloudovej databáze nebol nájdený</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="856"/>
         <source>No valid current project</source>
-        <translation>Nie je správny aktuálny projekt</translation>
+        <translation>Neplatný aktuálny projekt</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="928"/>
         <source>Upload succeeded but payload is missing</source>
-        <translation>Nahrávanie bolo úspešne dokončené, ale chýba obsah</translation>
+        <translation>Nahratie prebehlo úspešne, ale chýba obsah súboru</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/au3audiocomservice.cpp" line="955"/>
         <source>Failed to delete cloud project from database</source>
-        <translation>Nepodarilo sa vymazať projekt z cloudovej databázy</translation>
+        <translation>Zlyhanie pri zmazávaní projektu z cloudovej databázy</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/oauthhttpserverreplyhandler.cpp" line="188"/>
@@ -3073,14 +3088,14 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/au3cloud/internal/oauthhttpserverreplyhandler.cpp" line="200"/>
         <source>Sign in failed. Please return to Audacity and try again.</source>
-        <translation>Nepodarilo sa prihlásiť. Prosím vráťte sa späť do Audacity a skúste to znovu.</translation>
+        <translation>Prihlásenie zlyhalo. Prosím vráťte sa späť do Audacity a skúste to znovu.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="696"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1171"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1438"/>
         <source>View on audio.com</source>
-        <translation>Zobraziť na Audio.com</translation>
+        <translation>Zobraziť na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="720"/>
@@ -3088,7 +3103,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1461"/>
         <source>Cancel upload</source>
         <extracomment>Label of the button that cancels an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zrušiť nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="728"/>
@@ -3096,7 +3111,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1468"/>
         <source>Upload cancelled</source>
         <extracomment>Notification shown after the user cancelled an upload to audio.com</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrávanie zrušené</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1400"/>
@@ -3116,12 +3131,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1433"/>
         <source>Audio shared to audio.com</source>
-        <translation>Audio je zdieľané na Audio.com</translation>
+        <translation>Audio je zdieľané na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1453"/>
         <source>Sharing audio to audio.com…</source>
-        <translation>Zdieľanie audia na Audio.com…</translation>
+        <translation>Zdieľanie audia na audio.com…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1525"/>
@@ -3136,7 +3151,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1566"/>
         <source>Save your changes to continue, or cancel the update.</source>
-        <translation>Uložte vaše zmeny pre pokračovanie, alebo zrušte aktualizáciu.</translation>
+        <translation>Uložte svoje zmeny pre pokračovanie, alebo zrušte aktualizáciu.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1570"/>
@@ -3172,7 +3187,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1661"/>
         <source>Could not determine the local path of the downloaded project</source>
-        <translation>Nepodarilo sa určiť miestnu cestu prevzatého projektu</translation>
+        <translation>Nepodarilo sa určiť miestnu cestu stiahnutého projektu</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="587"/>
@@ -3184,7 +3199,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="832"/>
         <source>Audio download failed</source>
-        <translation>Nepodarilo sa stiahnuť audio</translation>
+        <translation>Stiahnutie audia zlyhalo</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="840"/>
@@ -3194,12 +3209,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/SigninAudiocomDialog.qml" line="16"/>
         <source>Create an account on audio.com</source>
-        <translation>Vytvoriť účet na Audio.com</translation>
+        <translation>Vytvoriť účet na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/Audacity/AppShell/SigninAudiocomDialog.qml" line="16"/>
         <source>Sign in to audio.com</source>
-        <translation>Prihlásiť sa na Audio.com</translation>
+        <translation>Prihlásiť sa na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="537"/>
@@ -3239,7 +3254,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp" line="178"/>
         <location filename="../../au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp" line="189"/>
         <source>Export failed</source>
-        <translation>Nepodaril sa export</translation>
+        <translation>Export zlyhal</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-cloud-audiocom/sync/MixdownUploader.cpp" line="196"/>
@@ -3249,7 +3264,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-cloud-audiocom/sync/RemoteProjectSnapshot.cpp" line="169"/>
         <source>Failed to attach to the Cloud project database</source>
-        <translation>Nepodarilo sa pripojiť k databáze cloudového projektu</translation>
+        <translation>Zlyhanie pri pripájaní sa k databáze cloudového projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-cloud-audiocom/sync/RemoteProjectSnapshot.cpp" line="554"/>
@@ -3287,7 +3302,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="33"/>
         <source>Restart</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Obnoviť</translation>
+        <translation>Reštartovať</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="43"/>
@@ -3299,13 +3314,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="53"/>
         <source>Minimize window</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimalizovať okno</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="63"/>
         <source>Zoom window</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the macOS Zoom command. It maximizes the active window or restores its previous size.</extracomment>
+        <translation>Priblížiť okno</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="73"/>
@@ -3329,13 +3344,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="103"/>
         <source>As&amp;k for help</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Opýt&amp;ať sa pre pomoc</translation>
+        <translation>Požia&amp;dať o pomoc</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="113"/>
         <source>&amp;Preferences</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>&amp;Nastavenia</translation>
+        <translation>Pred&amp;voľby</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="123"/>
@@ -3347,7 +3362,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="133"/>
         <source>Audio settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Nastavenia zvuku</translation>
+        <translation>Audio nastavenia</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="143"/>
@@ -3358,8 +3373,8 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="153"/>
         <source>Editing</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that opens the Audio editing page in Preferences.</extracomment>
+        <translation>Úprava</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="163"/>
@@ -3390,7 +3405,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="213"/>
         <source>&amp;Macro manager</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Správ&amp;ca makier</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="223"/>
@@ -3445,31 +3460,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="18"/>
         <source>Show audio.com tour</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehliadka stránky audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="28"/>
         <source>View project on audio.com</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zobraziť projekt na Audio.com</translation>
+        <translation>Zobraziť projekt na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="40"/>
         <source>View on audio.com</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zobraziť na Audio.com</translation>
+        <translation>Zobraziť na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="52"/>
         <source>View profile on audio.com</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť profil na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="62"/>
         <source>Open audacity URL</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť webovú adresu Audacity</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="21"/>
@@ -3488,13 +3503,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="146"/>
         <source>Open</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Otvorená</translation>
+        <translation>Otvoriť</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="59"/>
         <source>&amp;Clear recent files</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>&amp;Vymazať naposledy použité súbory</translation>
+        <translation>&amp;Zmazať nedávne súbory</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="69"/>
@@ -3506,7 +3521,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="83"/>
         <source>Import startup media</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importovať spúšťacie médium</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="96"/>
@@ -3572,7 +3587,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="212"/>
         <source>Show metadata editor</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zobraziť editor metadát</translation>
+        <translation>Zobraziť editor metaúdajov</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="222"/>
@@ -3584,19 +3599,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="232"/>
         <source>Custom channel mapping</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vlastné priradenie kanálov</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="21"/>
         <source>Minutes &amp;&amp; seconds</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Minuty &amp;&amp; sekundy</translation>
+        <translation>Minúty a sekundy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="31"/>
         <source>Beats &amp;&amp; measures</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Doby &amp;&amp;takty</translation>
+        <translation>Rytmy a takty</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="41"/>
@@ -3608,13 +3623,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="51"/>
         <source>Show RMS in waveform</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zobraziť RMS na krivke</translation>
+        <translation>Zobraziť RMS na zvukovej vlne</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="61"/>
         <source>Show clipping in waveform</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zobraziť prebudenia na krivke</translation>
+        <translation>Zobraziť orezanie na zvukovej vlne</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="71"/>
@@ -3626,13 +3641,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="81"/>
         <source>Pinned playhead</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Pripnutá hlavička prehrávania</translation>
+        <translation>Pripnutá prehrávacia hlava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="91"/>
         <source>Click ruler to start playback</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Klikni na pravítko pre začatie prehrávania</translation>
+        <translation>Kliknite na pravítko pre začatie prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="101"/>
@@ -3644,19 +3659,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="113"/>
         <source>Clip gain</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Hlasitosť strihu</translation>
+        <translation>Zisk strihu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="123"/>
         <source>Pitch and speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Rýchlosť a výška</translation>
+        <translation>Výška tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="136"/>
         <source>Edit fades</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Úprava slabnutia</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="146"/>
@@ -3668,181 +3683,181 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="156"/>
         <source>Zoom in</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zmenšiť</translation>
+        <translation>Priblížiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="166"/>
         <source>Zoom out</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zväčšiť</translation>
+        <translation>Oddialiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="176"/>
         <source>Zoom default</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Predvolená veľkosť</translation>
+        <translation>Predvolené priblíženie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="186"/>
         <source>Zoom to selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Veľkosť podľa výberu</translation>
+        <translation>Priblížiť na výber</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="196"/>
         <source>Zoom to fit project</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zmenšiť alebo zväčšiť pre zdravý projekt</translation>
+        <translation>Prispôsobiť priblíženie projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="206"/>
         <source>Zoom toggle</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prepnúť veľkosť</translation>
+        <translation>Prepnúť priblíženie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="216"/>
         <source>Increase track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšku stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="228"/>
         <source>Decrease track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšku stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="240"/>
         <source>Increase all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="250"/>
         <source>Decrease all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="260"/>
         <source>Collapse tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvinúť stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="272"/>
         <source>Expand tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozvinúť stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="284"/>
         <source>Collapse all tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zbaliť všetky stopy</translation>
+        <translation>Zvinúť všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="294"/>
         <source>Expand collapsed tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozšíriť zvinuté stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="304"/>
         <source>Fit tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť stopy na výšku</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="316"/>
         <source>Fit all tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť všetky stopy na výšku</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="326"/>
         <source>Reset track height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať výšku stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="338"/>
         <source>Reset all track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="348"/>
         <source>Increase selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšky vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="358"/>
         <source>Decrease selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšky vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="368"/>
         <source>Collapse selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvinúť vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="378"/>
         <source>Expand selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozvinúť vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="388"/>
         <source>Fit selected tracks to height</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť vybrané stopy na výšku</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="398"/>
         <source>Reset selected track heights</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať výšku vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="408"/>
         <source>Scroll timeline left one page</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posuúť časovú os o jednu stránku doľava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="418"/>
         <source>Scroll timeline right one page</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posuúť časovú os o jednu stránku doprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="428"/>
         <source>Center view on playhead</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Centrované zobrazenie hlavičky prehrávania</translation>
+        <translation>Vycentrovať pohľad na prehrávaciu hlavu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="441"/>
         <source>Timeline context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kontextová ponuka časovej osi</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="451"/>
         <source>Move playhead left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Posunúť hlavičku prehrávania doľava</translation>
+        <translation>Posunúť prehrávaciu hlavu doľava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="461"/>
         <source>Move playhead right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Posunúť hlavičku prehrávania doprava</translation>
+        <translation>Posunúť prehrávaciu hlavu doprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="471"/>
@@ -3866,31 +3881,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="501"/>
         <source>Contract selection from right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zúžiť výber zprava</translation>
+        <translation>Zúžiť výber sprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="511"/>
         <source>Move playhead to selection start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Presunúť hlavičku prehrávania na začiatok výberu</translation>
+        <translation>Presunúť prehrávaciu hlavu na začiatok výberu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="521"/>
         <source>Move playhead to selection end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Presunúť hlavičku prehrávania na koniec výberu</translation>
+        <translation>Presunúť prehrávaciu hlavu na koniec výberu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="531"/>
         <source>Move playhead to track start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunúť prehrávaciu hlavu na začiatok stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="541"/>
         <source>Move playhead to track end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunúť prehrávaciu hlavu na koniec stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="551"/>
@@ -3902,7 +3917,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="601"/>
         <source>Snapping</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zachytávanie</translation>
+        <translation>Prichytávanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="561"/>
@@ -3944,19 +3959,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="21"/>
         <source>Play/Pause</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prehrať/pozastaviť</translation>
+        <translation>Prehrať/Pauza</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="31"/>
         <source>Play/Stop</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prehrať/zastaviť</translation>
+        <translation>Prehrať/Zastaviť</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="41"/>
         <source>Play/Stop and set cursor</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prehrať/zastaviť a nastaviť kurzor</translation>
+        <translation>Prehrať/Zastaviť a nastaviť kurzor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="51"/>
@@ -3968,7 +3983,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="61"/>
         <source>Play tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehrať stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="71"/>
@@ -4000,13 +4015,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="112"/>
         <source>Seek</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vyhľadať</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="128"/>
         <source>Change play region</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmeniť oblasť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="141"/>
@@ -4024,7 +4039,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="166"/>
         <source>Change recording device</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zmeniť zariadenie prehrávania</translation>
+        <translation>Zmeniť zariadenie nahrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="179"/>
@@ -4042,25 +4057,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="201"/>
         <source>Play repeats</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Opakované prehrávanie</translation>
+        <translation>Prehrávať opakovane</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="211"/>
         <source>Pan automatically</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vyvážiť automaticky</translation>
+        <translation>Automatické vyváženie</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="221"/>
         <source>Loop playback</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prehrávanie v slučke</translation>
+        <translation>Prehrávať v slučke</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="231"/>
         <source>Clear loop region</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vymazať oblasť slučky</translation>
+        <translation>Zmazať oblasť slučky</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="241"/>
@@ -4078,19 +4093,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="261"/>
         <source>Set loop region in out</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Nastaviť začiatok a koniec oblasti slučky</translation>
+        <translation>Nastaviť oblasť slučky na von</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="271"/>
         <source>Creating a loop also selects audio</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vytvorenie slučky tiež vyberie audio</translation>
+        <translation>Vytvorenie slučky vyberie tiež audio</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="281"/>
         <source>Mute/unmute focused track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Stlmiť/zrušiť stlmenie zameranej stopy</translation>
+        <translation>Umlčať/zrušiť umlčanie zameranej stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="291"/>
@@ -4102,37 +4117,37 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="301"/>
         <source>Mute all tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Stlmiť všetky stopy</translation>
+        <translation>Umlčať všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="311"/>
         <source>Unmute all tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zrušiť stlmenie všetkých stôp</translation>
+        <translation>Zrušiť umlčanie všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="321"/>
         <source>Mute selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Stlmiť vybrané stopy</translation>
+        <translation>Umlčať vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="331"/>
         <source>Unmute selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zrušiť stlmenie vybraných stôp</translation>
+        <translation>Zrušiť umlčanie vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="341"/>
         <source>Solo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrané stopy sólo</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="351"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrané stopy nesólolové</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="366"/>
@@ -4155,20 +4170,20 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="396"/>
         <source>Increase playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that selects the next higher playback speed preset.</extracomment>
+        <translation>Zvýšiť rýchlosť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="406"/>
         <source>Decrease playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for the command that selects the next lower playback speed preset.</extracomment>
+        <translation>Znížiť rýchlosť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="416"/>
         <source>Toggle normal playback speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Short title for switching between 100% playback speed and the last speed above or below 100%.</extracomment>
+        <translation>Prepnúť na normálnu rýchlosť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="426"/>
@@ -4179,14 +4194,14 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="436"/>
         <source>Speed</source>
-        <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
+        <extracomment>Short title for the playback speed control on the toolbar.</extracomment>
         <translation>Rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="446"/>
         <source>Time signature</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Časové predznamenanie</translation>
+        <translation>Taktový predpis</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="21"/>
@@ -4198,7 +4213,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="42"/>
         <source>Record (second choice)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. Records the other way than Record: on a new track, or on the current track when &quot;Record on a new track&quot; is turned on</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrať (druhá voľba)</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="73"/>
@@ -4216,31 +4231,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="93"/>
         <source>Turn on input monitoring</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zapnuť monitorovanie vstupu</translation>
+        <translation>Zapnúť monitorovanie vstupu</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="103"/>
         <source>Lead-in Recording</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Úvodné nahrávanie</translation>
+        <translation>Úvodná nahrávka</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="113"/>
         <source>Timed recording</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Časované nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="123"/>
         <source>Turn on sound activated recording</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zapnúť nahrávanie aktivované zvukom</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="133"/>
         <source>Set sound activation level…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť úroveň aktivácie zvukom…</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="23"/>
@@ -4264,7 +4279,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="61"/>
         <source>Paste (overlaps other clips)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prilepiť (zakryje ostatné strihy)</translation>
+        <translation>Prilepiť (prekryje ostatné strihy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="71"/>
@@ -4276,61 +4291,61 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="81"/>
         <source>Cut clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="94"/>
         <source>Copy clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kopírovať strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="107"/>
         <source>Delete clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Odstrániť strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="120"/>
         <source>Split cut clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť vytrihnutý strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="133"/>
         <source>Split delete clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť odstránený strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="146"/>
         <source>Open pitch and speed dialog</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Otvoriť dialóg na zmenu výšky a rýchlosti</translation>
+        <translation>Otvoriť dialóg výšky tónu a rýchlosti</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="156"/>
         <source>Render pitch and speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vykresliť výšku a rýchlosť</translation>
+        <translation>Prekresliť výšku tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="169"/>
         <source>Reset pitch and speed</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Obnoviť výšku a rýchlosť</translation>
+        <translation>Resetovať výšku tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="182"/>
         <source>Stretch with tempo changes</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Predĺžiť so zmenou tempa</translation>
+        <translation>Natiahnuť so zmenou tempa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="195"/>
         <source>Split tracks at</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť stopy na</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="208"/>
@@ -4355,7 +4370,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="880"/>
         <source>Duplicate</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Duplikovať</translation>
+        <translation>Vytvoriť kópiu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="248"/>
@@ -4391,7 +4406,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="298"/>
         <source>Split stereo to L/R mono</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Rozdeliť stereo na ľ/p mono</translation>
+        <translation>Rozdeliť stereo na Ľ/P mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="308"/>
@@ -4403,7 +4418,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="318"/>
         <source>Mix stereo down to mono</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmiešať stereo signál do mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="328"/>
@@ -4421,13 +4436,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="348"/>
         <source>Resample track…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prevzorkovať stopu…</translation>
+        <translation>Presnímať stopu…</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="358"/>
         <source>Mix and render</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmiešať a prekresliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="371"/>
@@ -4445,13 +4460,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="391"/>
         <source>Group</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zoskupiť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="401"/>
         <source>Ungroup</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zrušiť zoskupenie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="411"/>
@@ -4463,7 +4478,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="421"/>
         <source>Clear selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zmaže výber</translation>
+        <translation>Zmazať výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="431"/>
@@ -4499,31 +4514,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="481"/>
         <source>Track start to end</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Od začiatku po koniec stopy</translation>
+        <translation>Stopa od začiatku po koniec</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="491"/>
         <source>Set selection</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="510"/>
         <source>Select track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="532"/>
         <source>At zero crossings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pri prechode nulou</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="542"/>
         <source>Same as track color</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rovnaká ako farba stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="552"/>
@@ -4547,13 +4562,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="588"/>
         <source>Change track sample rate</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zmeniť vzorkovanie stopy</translation>
+        <translation>Zmeniť snímkovú frekvenciu stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="600"/>
         <source>Resample track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Prevzorkovať stopu</translation>
+        <translation>Presnímať stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="616"/>
@@ -4565,7 +4580,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="626"/>
         <source>Waveform</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Krivka</translation>
+        <translation>Zvuková vlna</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="650"/>
@@ -4583,7 +4598,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="672"/>
         <source>Rename item (clip/label)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Premenovať položku, strih alebo popisok</translation>
+        <translation>Premenovať položku (strih/popisok)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="682"/>
@@ -4631,7 +4646,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="752"/>
         <source>Reduce item right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Zúžiť položku zprava</translation>
+        <translation>Zúžiť položku sprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="762"/>
@@ -4643,7 +4658,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="776"/>
         <source>Duplicate selected</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Duplikovať vybraté</translation>
+        <translation>Vytvoriť kópiu vybratých</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="790"/>
@@ -4655,7 +4670,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="840"/>
         <source>Split</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Oddeliť</translation>
+        <translation>Rozdeliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="850"/>
@@ -4679,7 +4694,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="890"/>
         <source>Split track</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="902"/>
@@ -4697,7 +4712,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="922"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Cystrihnúť a zavrieť medzeru (pre stopu)</translation>
+        <translation>Vystrihnúť a zavrieť medzeru (pre stopu)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="932"/>
@@ -4709,25 +4724,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="942"/>
         <source>Delete and leave gap</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vymazať a zanechať medzeru</translation>
+        <translation>Zmazať a nechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="952"/>
         <source>Delete and close gap (per clip)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vymazať a zavrieť medzeru (pre strih)</translation>
+        <translation>Zmazať a zavrieť medzeru (pre strih)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="962"/>
         <source>Delete and close gap (per track)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vymazať a zavrieť medzeru (pre stopu)</translation>
+        <translation>Zmazať a zavrieť medzeru (pre stopu)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="972"/>
         <source>Delete and close gap (all tracks)</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Vymazať a zavrieť medzeru (všetky stopy)</translation>
+        <translation>Zmazať a zavrieť medzeru (všetky stopy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="983"/>
@@ -4739,7 +4754,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="993"/>
         <source>Previous panel</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Predchádzajúci panel</translation>
+        <translation>Predošlý panel</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1003"/>
@@ -4787,7 +4802,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1073"/>
         <source>Multi track selection previous</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Predchádzajúci viacstopový výber</translation>
+        <translation>Predošlý viacstopový výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1083"/>
@@ -4799,7 +4814,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1103"/>
         <source>Open ruler context menu</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť kontextovú ponuku pravítka</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="22"/>
@@ -4835,7 +4850,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="92"/>
         <source>&amp;Delete preset</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>&amp;Vymazať predvoľbu</translation>
+        <translation>&amp;Zmazať predvoľbu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="105"/>
@@ -4853,85 +4868,85 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="171"/>
         <source>Apply %1</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Použiť %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="182"/>
         <source>Configure %1</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Konfiguroavť %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="424"/>
         <source>Export as WAV with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať ako WAV s nastaveniami</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="468"/>
         <source>Export as MP3 with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať ako MP3 s nastaveniami</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="513"/>
         <source>Export as FLAC with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať ako FLAC s nastaveniami</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="563"/>
         <source>Export as OGG with settings</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať ako OGG s nastaveniami</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="76"/>
         <source>Play from start</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehrať od začiatku</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="84"/>
         <source>Set volume</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť hlasitosť</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="103"/>
         <source>Set pan</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť posuv</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="122"/>
         <source>Pan left</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posunúť doľava</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="132"/>
         <source>Pan center</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Stred posuvu</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="142"/>
         <source>Pan right</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posunúť doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="218"/>
         <source>Select time</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať čas</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="246"/>
         <source>Select tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="276"/>
@@ -4943,61 +4958,61 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/trackeditcommands.h" line="321"/>
         <source>Select next clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať ďalší strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="330"/>
         <source>Select previous clip</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať predošlý strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="339"/>
         <source>Select next label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať ďalší popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="348"/>
         <source>Select previous label</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať predošlý popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="357"/>
         <source>Rename tracks</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Premenovať stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="375"/>
         <source>Rename labels</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Premenovať popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="393"/>
         <source>Add label with text</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pridať popisok s textom</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="27"/>
         <source>&amp;Project recovery…</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>&amp;Zotaviť projekt…</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="53"/>
         <source>Open file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť súbor</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="71"/>
         <source>Import file</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importovať súbor</translation>
     </message>
 </context>
 <context>
@@ -5012,7 +5027,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="35"/>
         <source>Restart</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Obnoviť</translation>
+        <translation>Reštartovať</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="45"/>
@@ -5024,13 +5039,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="55"/>
         <source>Minimize the window</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Minimalizovať okno</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="65"/>
         <source>Make the window fill the screen, or restore its size</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The Zoom command maximizes or restores the window. Full screen is a separate command.</extracomment>
+        <translation>Vytvorí okno vyplnením celej obrazovky, alebo obnoví jeho pôvodnú veľkosť</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="75"/>
@@ -5042,7 +5057,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="85"/>
         <source>About Qt</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>O programe Qt</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="95"/>
@@ -5054,19 +5069,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="105"/>
         <source>Ask for help</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Opýtať sa pre pomoc</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="115"/>
         <source>Open preferences</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť predvoľby</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="125"/>
         <source>Revert to factory settings</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vrátiť sa k predvoleným nastaveniam</translation>
+        <translation>Vrátiť sa k továrenským nastaveniam</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="135"/>
@@ -5078,19 +5093,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="145"/>
         <source>Open shortcuts preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť predvoľby skratiek</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="155"/>
         <source>Open editing preferences</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The Audio editing page controls what happens when users delete or paste audio or apply effects.</extracomment>
+        <translation>Otvoriť úpravu predvolieb</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="165"/>
         <source>Open spectrogram preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť predvoľby spektrogramu</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="185"/>
@@ -5114,7 +5129,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="215"/>
         <source>Show/hide macro manager</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť/skryť správcu makier</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/appshellcommandsregister.cpp" line="225"/>
@@ -5156,67 +5171,67 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="350"/>
         <source>Resample track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>Prevzorkovať stopu</translation>
+        <translation>Presnímať stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="360"/>
         <source>Mix and render selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmiešať a prekresliť vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="443"/>
         <source>Select left of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať oblasť vľavo od pozície prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="453"/>
         <source>Select right of playback position</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať oblasť vpravo od pozície prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="534"/>
         <source>Move cursor to nearest zero crossings</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presuňte kurzor na najbližšie body prechodu nulou</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="544"/>
         <source>Set clip color same as track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť rovnakú farbu strihu ako stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="628"/>
         <source>Show track as waveform</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť stopu ako zvukovej vlne</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="640"/>
         <source>Show track as spectrogram</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť stopu ako spektogram</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="652"/>
         <source>Show track as multi-view</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť stopu ako viacnásobné zobrazenie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="764"/>
         <source>Merge selected clips</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation>Zarovnať vybraté strihy</translation>
+        <translation>Zlúčiť vybraté strihy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="778"/>
         <source>Duplicate selected range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vytvoriť kópiu vybraného rozsahu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="822"/>
@@ -5234,49 +5249,49 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="20"/>
         <source>Open the audio.com tour page, signing in first if needed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvorte stránku s prehliadkou audio.com a v prípade potreby sa najskôr prihláste</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="30"/>
         <source>View project on audio.com</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zobraziť projekt na Audio.com</translation>
+        <translation>Zobraziť projekt na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="42"/>
         <source>View on audio.com</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zobraziť na Audio.com</translation>
+        <translation>Zobraziť na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="54"/>
         <source>Open the signed in user’s audio.com profile page</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvorte profilovú stránku audio.com prihláseného užívateľa</translation>
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="64"/>
         <source>Handle an audacity:// URL</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spracovať audacity://URL</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="48"/>
         <source>Open cloud project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť projekt z cloudu</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="61"/>
         <source>Clear recent files</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať naposledy použité súbory</translation>
+        <translation>Zmazať nedávne súbory</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="85"/>
         <source>Import media files into a new project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importovať mediálne súbory do nového projektu</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="98"/>
@@ -5294,25 +5309,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="33"/>
         <source>Open project or file</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť projekt alebo súbor</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="71"/>
         <source>Import files</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importovať súbory</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="108"/>
         <source>Save project as</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Uložiť projekt ako</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="118"/>
         <source>Save project to cloud</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Uložiť projekt na cloud</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="128"/>
@@ -5366,31 +5381,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="214"/>
         <source>Show metadata editor</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zobraziť editor metadát</translation>
+        <translation>Zobraziť editor metaúdajov</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="224"/>
         <source>Open the custom FFmpeg export options</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť vlastné možnosti exportu FFmpeg</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="234"/>
         <source>Open the custom export channel mapping</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť vlastné priradenie kanálov pre export</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="23"/>
         <source>Show time in minutes and seconds</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť čas v minútach a sekundách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="33"/>
         <source>Show time in beats and measures</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť čas v dobách a taktoch</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="43"/>
@@ -5402,13 +5417,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="53"/>
         <source>Show RMS in waveform</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zobraziť RMS na krivke</translation>
+        <translation>Zobraziť RMS na zvukovej vlne</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="63"/>
         <source>Show clipping in waveform</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zobraziť prebudenia na krivke</translation>
+        <translation>Zobraziť orezanie na zvukovej vlne</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="73"/>
@@ -5420,13 +5435,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="83"/>
         <source>Pinned playhead</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Pripnutá hlavička prehrávania</translation>
+        <translation>Pripnutá prehrávacia hlava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="93"/>
         <source>Click ruler to start playback</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Klikni na pravítko pre začatie prehrávania</translation>
+        <translation>Kliknite na pravítko pre začatie prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="103"/>
@@ -5438,19 +5453,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="115"/>
         <source>Clip gain</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Hlasitosť strihu</translation>
+        <translation>Zisk strihu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="125"/>
         <source>Pitch and speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Rýchlosť a výška</translation>
+        <translation>Výška tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="138"/>
         <source>Edit the fades of the selected clips</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Upraviť prechody vybraných strihov</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="148"/>
@@ -5462,181 +5477,181 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="158"/>
         <source>Zoom in</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zmenšiť</translation>
+        <translation>Priblížiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="168"/>
         <source>Zoom out</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zväčšiť</translation>
+        <translation>Oddialiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="178"/>
         <source>Zoom default</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Predvolená veľkosť</translation>
+        <translation>Predvolené priblíženie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="188"/>
         <source>Zoom to selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Veľkosť podľa výberu</translation>
+        <translation>Priblížiť na výber</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="198"/>
         <source>Zoom to fit project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zmenšiť alebo zväčšiť pre zdravý projekt</translation>
+        <translation>Prispôsobiť priblíženie projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="208"/>
         <source>Zoom toggle</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prepnúť veľkosť</translation>
+        <translation>Prepnúť priblíženie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="218"/>
         <source>Increase track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšku stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="230"/>
         <source>Decrease track height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšku stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="242"/>
         <source>Increase all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="252"/>
         <source>Decrease all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="318"/>
         <source>Fit all tracks to view height</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť všetky stopy výške zobrazenia</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="340"/>
         <source>Reset all track heights</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať výšku všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="350"/>
         <source>Increase the height of the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvýšiť výšku vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="360"/>
         <source>Decrease the height of the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Znížiť výšku vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="370"/>
         <source>Collapse the selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvinúť vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="380"/>
         <source>Expand the selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozvinúť vybrané stopy späť na ich pôvodnú výšku pred zvinutím</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="390"/>
         <source>Fit the selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť vybrané stopy výške zobrazenia a ostatné skryť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="400"/>
         <source>Reset the selected tracks to their default height</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať vybrané stopy na ich pôvodnú výšku</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="410"/>
         <source>Scroll timeline left one page</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posunúť časovú os o jednu stránku doľava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="420"/>
         <source>Scroll timeline right one page</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posunúť časovú os o jednu stránku doprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="262"/>
         <source>Collapse the focused or selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zvinúť zamerané alebo vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="274"/>
         <source>Expand the focused or selected tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozvinúť zamerané alebo vybrané stopy späť na ich pôvodnú výšku pred ich zvinutím</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="286"/>
         <source>Collapse all tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zbaliť všetky stopy</translation>
+        <translation>Zvinúť všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="296"/>
         <source>Expand all collapsed tracks back to their height before collapsing</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozvinúť všetky zvinuté stopy späť na ich výšku pred zvinutím</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="306"/>
         <source>Fit the focused or selected tracks to the height of the view and collapse the others</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť zamerané alebo vybrané stopy výške zobrazenia a ostatné skryť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="328"/>
         <source>Reset the focused or selected tracks to their default height</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Resetovať pôvodnú výšku zameraných alebo vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="430"/>
         <source>Center view on playhead</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Centrované zobrazenie hlavičky prehrávania</translation>
+        <translation>Centrovať zobrazenie prehrávacej hlavy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="443"/>
         <source>Open the timeline context menu</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť kontextovú ponuku časovej osi</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="453"/>
         <source>Move playhead left</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Posunúť hlavičku prehrávania doľava</translation>
+        <translation>Posunúť prehrávaciu hlavu doľava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="463"/>
         <source>Move playhead right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Posunúť hlavičku prehrávania doprava</translation>
+        <translation>Posunúť prehrávaciu hlavu doprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="473"/>
@@ -5660,31 +5675,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="503"/>
         <source>Contract selection from right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zúžiť výber zprava</translation>
+        <translation>Zúžiť výber sprava</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="513"/>
         <source>Move playhead to selection start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Presunúť hlavičku prehrávania na začiatok výberu</translation>
+        <translation>Presunúť prehrávaciu hlavu na začiatok výberu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="523"/>
         <source>Move playhead to selection end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Presunúť hlavičku prehrávania na koniec výberu</translation>
+        <translation>Presunúť prehrávaciu hlavu na koniec výberu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="533"/>
         <source>Move playhead to track start</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunúť prehrávaciu hlavu na začiatok stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="543"/>
         <source>Move playhead to track end</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunúť prehrávaciu hlavu na koniec stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="553"/>
@@ -5696,7 +5711,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="603"/>
         <source>Snapping</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zachytávanie</translation>
+        <translation>Prichytávanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="563"/>
@@ -5708,7 +5723,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/musehub/internal/musehubcommandsregister.cpp" line="33"/>
         <source>Open Get effects dialog</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Otvoriť dialóg na stiahnutie efektov</translation>
+        <translation>Otvoriť dialóg na získanie efektov</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectscenecommandsregister.cpp" line="573"/>
@@ -5738,19 +5753,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="23"/>
         <source>Play/Pause</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prehrať/pozastaviť</translation>
+        <translation>Prehrať/Pauza</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="33"/>
         <source>Play/Stop</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prehrať/zastaviť</translation>
+        <translation>Prehrať/Zastaviť</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="43"/>
         <source>Play/Stop and set cursor</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prehrať/zastaviť a nastaviť kurzor</translation>
+        <translation>Prehrať/Zastaviť a nastaviť kurzor</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="53"/>
@@ -5762,7 +5777,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="63"/>
         <source>Play the given tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehrávaj uvedené skladby</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="83"/>
@@ -5786,19 +5801,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="73"/>
         <source>Pause playback</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pozastaviť prehrávanie</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="114"/>
         <source>Seek to a given time</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vyhľadať v danom čase</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="130"/>
         <source>Change the playback region</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmeniť oblasť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="143"/>
@@ -5834,25 +5849,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="203"/>
         <source>Play repeats</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Opakované prehrávanie</translation>
+        <translation>Prehrávať opakovane</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="213"/>
         <source>Pan automatically during playback</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vyvážiť automaticky počas prehrávania</translation>
+        <translation>Automatické vyváženie obrazu počas prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="223"/>
         <source>Toggle ‘Loop playback’</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prepnúť prehrávanie v slučke</translation>
+        <translation>Prepnúť prehrávanie slučky</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="233"/>
         <source>Clear loop region</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať oblasť slučky</translation>
+        <translation>Zmazať oblasť slučky</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="243"/>
@@ -5870,19 +5885,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="263"/>
         <source>Set loop region in out</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Nastaviť začiatok a koniec oblasti slučky</translation>
+        <translation>Nastaviť oblasť slučky na výstup</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="273"/>
         <source>Creating a loop also selects audio</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vytvorenie slučky tiež vyberie audio</translation>
+        <translation>Vytvorenie slučky vyberie tiež audio</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="283"/>
         <source>Mute/unmute focused track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Stlmiť/zrušiť stlmenie zameranej stopy</translation>
+        <translation>Umlčať/zrušiť umlčanie zameranej stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="293"/>
@@ -5894,43 +5909,43 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="303"/>
         <source>Mute all tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Stlmiť všetky stopy</translation>
+        <translation>Umlčať všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="313"/>
         <source>Unmute all tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zrušiť stlmenie všetkých stôp</translation>
+        <translation>Zrušiť umlčanie všetkých stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="323"/>
         <source>Mute selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Stlmiť vybrané stopy</translation>
+        <translation>Umlčať vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="333"/>
         <source>Unmute selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zrušiť stlmenie vybraných stôp</translation>
+        <translation>Zrušiť umlčanie vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="343"/>
         <source>Solo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrané stopy sólo</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="353"/>
         <source>Unsolo selected tracks</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrané stopy nesólolové</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="368"/>
         <source>Set playback level</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Nastaviť level prehrávania</translation>
+        <translation>Nastaviť úroveň prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="378"/>
@@ -5947,20 +5962,20 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="398"/>
         <source>Play at the next faster speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This command selects the next faster preset, for example from 100% to 125%.</extracomment>
+        <translation>Prehrávať o stupeň vyššou rýchlosťou</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="408"/>
         <source>Play at the next slower speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>This command selects the next slower preset, for example from 100% to 75%.</extracomment>
+        <translation>Prehrávať o stupeň nižšou rýchlosťou</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="418"/>
         <source>Switch between the normal speed and the last speed that was set</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>For example, the first use changes the speed from 75% to 100%. The second use restores 75%.</extracomment>
+        <translation>Prepnúť medzi bežnou rýchlosťou a poslednou nastavenou rýchlosťou</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="428"/>
@@ -5971,14 +5986,14 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="438"/>
         <source>Set playback speed</source>
-        <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>The playback speed control shows a percentage. At 100%, audio plays at normal speed.</extracomment>
+        <translation>Nastaviť rýchlosť prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="448"/>
         <source>Set playback time signature</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Nastaviť časové predznamenanie prehrávania</translation>
+        <translation>Nastaviť taktový predpis prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="23"/>
@@ -5990,13 +6005,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="44"/>
         <source>Record on a new track, or on the current track when “Record on a new track” is turned on in Preferences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrávať na novú stopu alebo na aktuálnu stopu, ak je v ponuke Predvoľby zapnutá možnosť „Nahrávať na novú stopu“</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="55"/>
         <source>Pause recording</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pozastaviť nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="65"/>
@@ -6032,25 +6047,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="115"/>
         <source>Set up a timed recording</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť nahrávanie s časovačom</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="125"/>
         <source>Turn on sound activated recording</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zapnúť nahrávanie aktivované zvukom</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/recordcommandsregister.cpp" line="135"/>
         <source>Set sound activation level</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Nastaviť úroveň zvukovej činnosti</translation>
+        <translation>Nastaviť úroveň aktivácie zvukom</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="43"/>
         <source>Cancel the current interaction or clear the selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zrušiť aktuálnu interakciu alebo zmazať výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="53"/>
@@ -6062,7 +6077,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="63"/>
         <source>Paste (overlaps other clips)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prilepiť (zakryje ostatné strihy)</translation>
+        <translation>Prilepiť (prekryje ostatné strihy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="73"/>
@@ -6074,61 +6089,61 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="83"/>
         <source>Cut the given clip into the clipboard</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vystrihúť uvedený strih a vložiť ho do schránky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="96"/>
         <source>Copy the given clip into the clipboard</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kopírovať uvedený strih do schránky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="109"/>
         <source>Delete the given clip</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Odstrániť uvedený strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="122"/>
         <source>Cut the given clip into the clipboard and leave a gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť uvedený strih do schránky a ponechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="135"/>
         <source>Delete the given clip and leave a gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Odstrániť uvedený klip a ponechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="148"/>
         <source>Open pitch and speed dialog</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Otvoriť dialóg na zmenu výšky a rýchlosti</translation>
+        <translation>Otvoriť dialóg na zmenu výšky tónu a rýchlosti</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="158"/>
         <source>Render pitch and speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vykresliť výšku a rýchlosť</translation>
+        <translation>Prekresliť výšku tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="171"/>
         <source>Reset pitch and speed</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Obnoviť výšku a rýchlosť</translation>
+        <translation>Resetovať výšku tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="184"/>
         <source>Stretch with tempo changes</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Predĺžiť so zmenou tempa</translation>
+        <translation>Natiahnuť so zmenou tempa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="197"/>
         <source>Split the given tracks at the given positions</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť uvedené stopy na daných pozíciách</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="210"/>
@@ -6152,7 +6167,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="240"/>
         <source>Duplicate track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Duplikovať stopu</translation>
+        <translation>Vytvoriť kópiu stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="250"/>
@@ -6188,7 +6203,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="300"/>
         <source>Split stereo to L/R mono</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Rozdeliť stereo na ľ/p mono</translation>
+        <translation>Rozdeliť stereo na Ľ/P mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="310"/>
@@ -6200,13 +6215,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="320"/>
         <source>Mix the two channels of the selected stereo tracks into one</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmiešať oba kanály vybraných stereofónnych stôp do jedného</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="330"/>
         <source>Set a custom track sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť vlastnú snímkovú frekvenciu stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="340"/>
@@ -6218,7 +6233,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="852"/>
         <source>Split selection into new track</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť výber do novej stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="373"/>
@@ -6230,19 +6245,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="383"/>
         <source>Silence audio selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Stlmiť výber audio</translation>
+        <translation>Stíšiť výber audia</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="393"/>
         <source>Group the selected clips and labels</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zoskupiť vybrané strihy a popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="403"/>
         <source>Ungroup the selected clips and labels</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zrušiť zoskupenie vybraných strihov a popiskov</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="413"/>
@@ -6254,7 +6269,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="423"/>
         <source>Clear selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zmaže výber</translation>
+        <translation>Zmazať výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="433"/>
@@ -6266,31 +6281,31 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="463"/>
         <source>Select from the track start to the cursor</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať úsek od začiatku stopy po kurzor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="473"/>
         <source>Select from the cursor to the track end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať úsek od kurzora až po koniec stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="483"/>
         <source>Select from the track start to the track end</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať úsek od začiatku stopy po jej koniec</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="493"/>
         <source>Set the time selection</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť čas výberu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="512"/>
         <source>Select the track at the given index</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať stopu na danom indexe</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="554"/>
@@ -6314,13 +6329,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="590"/>
         <source>Change track sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zmeniť vzorkovanie stopy</translation>
+        <translation>Zmeniť snímkovú frekvenciu stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="602"/>
         <source>Resample the selected tracks to a new sample rate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presnímať vybrané stopy na novú snímkovú frekvenciu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="618"/>
@@ -6338,7 +6353,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="674"/>
         <source>Rename item (clip/label)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Premenovať položku, strih alebo popisok</translation>
+        <translation>Premenovať položku (strih/popisok)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="684"/>
@@ -6386,19 +6401,19 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="754"/>
         <source>Reduce item right</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Zúžiť položku zprava</translation>
+        <translation>Zúžiť položku sprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="792"/>
         <source>Delete track</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať stopu</translation>
+        <translation>Odstrániť stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="842"/>
         <source>Split</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Oddeliť</translation>
+        <translation>Rozdeliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="862"/>
@@ -6410,25 +6425,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="872"/>
         <source>Split clips at silences</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Rozdeliť strihy pri tichu</translation>
+        <translation>Rozdeliť strihy na tichu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="882"/>
         <source>Duplicate</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Duplikovať</translation>
+        <translation>Vytvoriť kópiu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="892"/>
         <source>Split the given track at the playback position</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť danú stopu v mieste prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="904"/>
         <source>Cut and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vystrihnúť a nechať medzeru</translation>
+        <translation>Vystrihnúť a ponechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="914"/>
@@ -6440,7 +6455,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="924"/>
         <source>Cut and close gap (per track)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Cystrihnúť a zavrieť medzeru (pre stopu)</translation>
+        <translation>Vystrihnúť a zavrieť medzeru (pre stopu)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="934"/>
@@ -6452,25 +6467,25 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="944"/>
         <source>Delete and leave gap</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať a zanechať medzeru</translation>
+        <translation>Zmazať a ponechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="954"/>
         <source>Delete and close gap (per clip)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať a zavrieť medzeru (pre strih)</translation>
+        <translation>Zmazať a zavrieť medzeru (pre strih)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="964"/>
         <source>Delete and close gap (per track)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať a zavrieť medzeru (pre stopu)</translation>
+        <translation>Zmazať a zavrieť medzeru (pre stopu)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="974"/>
         <source>Delete and close gap (all tracks)</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať a zavrieť medzeru (všetky stopy)</translation>
+        <translation>Zmazať a zavrieť medzeru (všetky stopy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="985"/>
@@ -6482,7 +6497,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="995"/>
         <source>Previous panel</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Predchádzajúci panel</translation>
+        <translation>Predošlý panel</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1005"/>
@@ -6530,7 +6545,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1075"/>
         <source>Multi track selection previous</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Predchádzajúci viacstopový výber</translation>
+        <translation>Predošlý viacstopový výber</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1085"/>
@@ -6542,13 +6557,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1095"/>
         <source>Open the context menu of the focused track item</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť kontextovú ponuku položky stopy, na ktorej je kurzor</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="1105"/>
         <source>Open the context menu of the focused ruler</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť kontextovú ponuku zameraného pravítka</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="24"/>
@@ -6566,7 +6581,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="56"/>
         <source>Apply preset</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Použiť predvoľbu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="69"/>
@@ -6578,13 +6593,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="82"/>
         <source>Save preset as</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Uložiť predvoľbu ako</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="94"/>
         <source>Delete preset</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Vymazať predvoľbu</translation>
+        <translation>Zmazať predvoľbu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="107"/>
@@ -6602,151 +6617,151 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="173"/>
         <source>Apply %1 with the given parameters</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Použiť %1 s danými parametrami</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="184"/>
         <source>Choose the parameters of %1 without applying it</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence. %1 is the effect name</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať parametre %1 bez ich použitia</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="426"/>
         <source>Export the project audio as a WAV file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať audio projekt ako súbor WAV</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="470"/>
         <source>Export the project audio as an MP3 file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať audio projekt ako súbor MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="515"/>
         <source>Export the project audio as a FLAC file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať audio projekt ako súbor FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="565"/>
         <source>Export the project audio as an Ogg Vorbis file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Exportovať audio projekt ako súbor Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="78"/>
         <source>Play the project from the start</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehrať projekt od začiatku</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="86"/>
         <source>Set volume of selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť hlasitosť vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="105"/>
         <source>Set pan of selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nastaviť posuv vybraných stôp</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="124"/>
         <source>Pan selected tracks fully left</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posuv vybraných stôp úplne vľavo</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="134"/>
         <source>Pan selected tracks to the center</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posuv vybraných stôp na stred</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="144"/>
         <source>Pan selected tracks fully right</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Posuv vybraných stôp úplne vpravo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="220"/>
         <source>Select a time range</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať časový rozsah</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="248"/>
         <source>Select tracks by index</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať stopy podľa indexu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="278"/>
         <source>Select a time range and tracks in one step</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať časový rozsah a stopy v jednom kroku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="323"/>
         <source>Select next clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať ďalší strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="332"/>
         <source>Select previous clip</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať predošlý strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="341"/>
         <source>Select next label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať ďalší popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="350"/>
         <source>Select previous label</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Vybrať predošlý popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="359"/>
         <source>Rename selected tracks</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Premenovať vybrané stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="377"/>
         <source>Rename selected labels</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Premenovať vybrané popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="395"/>
         <source>Add label with text</source>
         <extracomment>Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pridať popisok s textom</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/internal/projectrecoverycommandsregister.cpp" line="29"/>
         <source>Recover a corrupted project</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zotaviť poškodený projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="55"/>
         <source>Open a project or media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Otvoriť súbor projektu alebo média</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="73"/>
         <source>Import a media file</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation type="unfinished"/>
+        <translation>Importovať súbor média</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/internal/spectrogramcommandsregister.cpp" line="25"/>
@@ -6770,7 +6785,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/importexport/export/exportcommands.h" line="582"/>
         <source>Sample rate</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation>Frekvencia vzorkovania</translation>
+        <translation>Snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="448"/>
@@ -6810,7 +6825,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/importexport/export/exportcommands.h" line="528"/>
         <source>Bit depth</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Bitová hĺbka</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="533"/>
@@ -6823,21 +6838,21 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/trackeditcommands.h" line="291"/>
         <source>Start (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Začiatok (sekundy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="234"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="295"/>
         <source>End (seconds)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Koniec (sekundy)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="238"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="299"/>
         <source>Relative to</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Relatívne k</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="258"/>
@@ -6851,14 +6866,14 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/trackeditcommands.h" line="308"/>
         <source>Track count</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Počet stôp</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="268"/>
         <location filename="../../src/trackedit/trackeditcommands.h" line="313"/>
         <source>Mode</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Režim</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="367"/>
@@ -6871,7 +6886,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/trackeditcommands.h" line="403"/>
         <source>Text</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Text</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="497"/>
@@ -6890,7 +6905,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/trackedit/internal/trackeditcommandsregister.cpp" line="607"/>
         <source>Sample rate in Hz</source>
         <extracomment>Command parameter label: shown in the command parameters dialog and in the macro step summary</extracomment>
-        <translation type="unfinished"/>
+        <translation>Snímková frekvencia v Hz</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcommandsregister.cpp" line="118"/>
@@ -6902,7 +6917,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/playback/playbackcommands.h" line="94"/>
         <source>Volume (dB)</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hlasitosť (dB)</translation>
     </message>
     <message>
         <location filename="../../src/playback/playbackcommands.h" line="113"/>
@@ -6914,13 +6929,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/project/projectcommands.h" line="63"/>
         <source>File to open</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Súbor na otvorenie</translation>
     </message>
     <message>
         <location filename="../../src/project/projectcommands.h" line="81"/>
         <source>Media file to import</source>
         <extracomment>Command param label: shown next to the field in the command params dialog</extracomment>
-        <translation type="unfinished"/>
+        <translation>Mediálny súbor na import</translation>
     </message>
 </context>
 <context>
@@ -6933,7 +6948,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="44"/>
         <source>This will create a .zip file with information about your %1 setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
-        <translation type="unfinished"/>
+        <translation>Týmto sa vytvorí .zip súbor s informáciami o vašej inštalácii %1, ktoré pomôžu vývojárom diagnostikovať akékoľvek problémy, s ktorými sa stretávate. Obsah tohto súboru si môžete skontrolovať, než ho niekomu pošlete.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="37"/>
@@ -6945,7 +6960,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="45"/>
         <source>Show paths…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť cesty…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="46"/>
@@ -6955,7 +6970,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="53"/>
         <source>Show profiler…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť profilovač…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="54"/>
@@ -6965,7 +6980,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="61"/>
         <source>Show graphics info…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť informácie o grafike…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="62"/>
@@ -6975,7 +6990,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="69"/>
         <source>Show navigation tree…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť strom navigácie…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="70"/>
@@ -6985,18 +7000,18 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="77"/>
         <source>Show accessibility tree…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť strom prístupnosti…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="78"/>
         <source>Show accessibility tree</source>
-        <translation>Zobraziť prístupný strom</translation>
+        <translation>Zobraziť strom prístupnosti</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="85"/>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="86"/>
         <source>Dump accessibility tree to console</source>
-        <translation>Uložiť prístupný strom do konzoly</translation>
+        <translation>Vypísať strom prístupnosti na konzolu</translation>
     </message>
     <message>
         <location filename="../../muse/framework/diagnostics/internal/diagnosticscommandsregister.cpp" line="93"/>
@@ -7034,32 +7049,32 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="37"/>
         <source>Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Nastaviť ako otvorené</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="38"/>
         <source>Dock: Set Open</source>
-        <translation type="unfinished"/>
+        <translation>Ukotviť: Nastaviť na otvorené</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="48"/>
         <source>Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Prepnúť ukotvenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="49"/>
         <source>Dock: Toggle dock</source>
-        <translation type="unfinished"/>
+        <translation>Ukotviť: Prepnúť ukotvenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="56"/>
         <source>Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Prepnúť plávajúce ukotvenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="57"/>
         <source>Dock: Toggle dock floating</source>
-        <translation type="unfinished"/>
+        <translation>Ukotviť: Prepnúť plávajúce ukotvenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/dockwindow/internal/dockcommandsregister.cpp" line="64"/>
@@ -7085,85 +7100,85 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="47"/>
         <source>Glue Compressor</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Lepiaci kompresor</translation>
+        <translation>Kompresor Lepidlo</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="50"/>
         <source>Gentle</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Jemný</translation>
+        <translation>Mierne</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="53"/>
         <source>Beat Booster</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Zvýrazňovanie doby</translation>
+        <translation>Zvýrazňovanie úderru</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="57"/>
         <source>Deep Dive Master</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Hlboký ponor master</translation>
+        <translation>Hlavné Hlboký ponor</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="60"/>
         <source>Beefy Master</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Beefy Master</translation>
+        <translation>Hlavné Býčí</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="63"/>
         <source>Make It Right Master</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Urobte to správne Master</translation>
+        <translation>Hlavné Urobte to správne</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="66"/>
         <source>Brick Wall Master</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Tehlová stena Master</translation>
+        <translation>Hlavné Tehlová stena</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="70"/>
         <source>Lead Vocals</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Hlavné vokály</translation>
+        <translation>Hlavný hlas</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="73"/>
         <source>Fat Vocals</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Vedľajšie vokály</translation>
+        <translation>Mohutný hlas</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="76"/>
         <source>Power Vocals</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Energické vokály</translation>
+        <translation>Výrazný hlas</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="79"/>
         <source>Vocal Control</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Ovládanie vokálov</translation>
+        <translation>Ovládanie hlasov</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="82"/>
         <source>Vocal Touch-Up</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Úprava hlasu</translation>
+        <translation>Doladenie hlasu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="85"/>
         <source>Voice Memos Balancer</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Balancer hlasovej poznámky</translation>
+        <translation>Vyvažovač hlasovej poznámky</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="88"/>
         <source>Podcast/Radio</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Podcast/Radio</translation>
+        <translation>Podcast/Rádio</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="92"/>
@@ -7205,73 +7220,73 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="111"/>
         <source>Climax Impulser SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Climax Impulser SFX</translation>
+        <translation>SFX impulzér vyvrcholenia</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="114"/>
         <source>Engine Breathing SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Engine Breathing SFX</translation>
+        <translation>SFX mechanizmus dýchania</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="117"/>
         <source>Great Impact SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Great Impact SFX</translation>
+        <translation>SFX Veľký dopad</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="120"/>
         <source>Great Body SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Great Body SFX</translation>
+        <translation>SFX Skvelé telo</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="123"/>
         <source>Great Tail SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Great Tail SFX</translation>
+        <translation>SFX Veľký chvost</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="126"/>
         <source>Smack Explosion SFX</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Smack Explosion SFX</translation>
+        <translation>SFX Veľký výbuch</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="132"/>
         <source>Master Limiter</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Master Limitér</translation>
+        <translation>Hlavné Obmedzovač</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="135"/>
         <source>SFX Limiter</source>
         <extracomment>This is the name of an effect preset. SFX means sound effects.</extracomment>
-        <translation>Limitér zvukových efektov</translation>
+        <translation>SFX obmedzovač</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="138"/>
         <source>VO Limiter</source>
         <extracomment>This is the name of an effect preset. VO means Voiceover.</extracomment>
-        <translation>VO Limitér</translation>
+        <translation>VO Obmedzovač</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="144"/>
         <source>Modern Punch</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Modern Punch</translation>
+        <translation>Moderný úder</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="147"/>
         <source>Modern Punch 2</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Modern Punch 2</translation>
+        <translation>Moderný úder 2</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-dynamic-range-processor/DynamicRangeProcessorUtils.h" line="150"/>
         <source>Play it Loud</source>
         <extracomment>This is the name of an effect preset.</extracomment>
-        <translation>Prehrať zosílene</translation>
+        <translation>Prehrať to nahlas</translation>
     </message>
 </context>
 <context>
@@ -7339,7 +7354,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="69"/>
         <source>Preset name</source>
         <extracomment>Placeholder text of the preset name input field</extracomment>
-        <translation>Meno predvoľby</translation>
+        <translation>Názov predvoľby</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/NyquistPromptView.qml" line="63"/>
@@ -7379,7 +7394,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="20"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Compressor effect knob that sets the gain added after the compression, to make up for the lost volume, in decibels</extracomment>
-        <translation>Vyrovnávacie zosilnenie</translation>
+        <translation>Kompenzačný zisk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressorsettingspecs.cpp" line="24"/>
@@ -7412,7 +7427,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="32"/>
         <source>Release</source>
         <extracomment>Label of the Compressor and Limiter effect knob that sets how quickly the effect stops acting once the level falls back below the threshold, in milliseconds</extracomment>
-        <translation>Dojazd</translation>
+        <translation>Vypustenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitersettingspecs.cpp" line="20"/>
@@ -7423,7 +7438,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="39"/>
         <source>Effect load failed</source>
-        <translation>Načítanie efektu zlihalo</translation>
+        <translation>Načítanie efektu zlyhalo</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="41"/>
@@ -7448,17 +7463,17 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="49"/>
         <source>Multiple-clip selection not supported</source>
-        <translation>Výber viacero strihov nie je podporovaný</translation>
+        <translation>Výber viacerých strihov nie je podporovaný</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="51"/>
         <source>Applying effect failed</source>
-        <translation>Použitie efektu zlihalo</translation>
+        <translation>Použitie efektu zlyhalo</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="53"/>
         <source>Not valid presets file</source>
-        <translation>Nesprávny súbor predvolieb</translation>
+        <translation>Neplatný súbor predvolieb</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/effecterrors.h" line="55"/>
@@ -7480,13 +7495,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="89"/>
         <source>Delete preset</source>
         <extracomment>Tooltip of a button in the effect presets bar</extracomment>
-        <translation>Vymazať predvoľbu</translation>
+        <translation>Zmazať predvoľbu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="91"/>
         <source>Are you sure you want to delete “%1”?</source>
         <extracomment>%1 is the name of the preset to delete</extracomment>
-        <translation>Naozaj chcete vymazať “%1”?</translation>
+        <translation>Naozaj chcete zmazať “%1”?</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="108"/>
@@ -7518,7 +7533,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/internal/effectexecutionscenario.cpp" line="762"/>
         <source>Generating %1…</source>
-        <translation>Vytváram  %1…</translation>
+        <translation>Generovanie %1…</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectexecutionscenario.cpp" line="762"/>
@@ -7530,54 +7545,54 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/internal/effectexecutionscenario.cpp" line="1001"/>
         <source>Effect preview</source>
-        <translation type="unfinished"/>
+        <translation>Náhľad efektu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="42"/>
         <source>Use vendor UI</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
-        <translation>Použiť používateľské rozhranie dodávateľa</translation>
+        <translation>Použiť užívateľské rozhranie dodávateľa</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectscommandsregister.cpp" line="44"/>
         <source>Toggle between vendor UI and fallback UI</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Prepínať medzi rozhraním výrobcu a náhradným rozhraním</translation>
+        <translation>Prepínať medzi rozhraním výrobcu a záložným rozhraním</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="242"/>
         <source>Master</source>
-        <translation>Master</translation>
+        <translation>Hlavné</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="281"/>
         <source>Added %1 to %2</source>
         <extracomment>History entry. %1 is an effect name, %2 is a track name, e.g. &quot;Added Compressor to Track 1&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pridané %1 do %2</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="284"/>
         <source>Add %1</source>
         <extracomment>Undo entry name. %1 is an effect name, e.g. &quot;Add Compressor&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Pridať %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="322"/>
         <source>Removed %1 from %2</source>
         <extracomment>History entry. %1 is an effect name, %2 is a track name, e.g. &quot;Removed Compressor from Track 1&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Odstránené %1 z %2</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="325"/>
         <source>Remove %1</source>
         <extracomment>Undo entry name. %1 is an effect name, e.g. &quot;Remove Compressor&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Odstrániť %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="347"/>
         <source>Replaced %1 with %2</source>
         <extracomment>History entry. %1 and %2 are effect names, e.g. &quot;Replaced Compressor with Limiter&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahradené %1 - %2</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="350"/>
@@ -7589,13 +7604,13 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="386"/>
         <source>Moved %1 up in %2</source>
         <extracomment>History entry. %1 is an effect name, %2 is a track name, e.g. &quot;Moved Compressor up in Track 1&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunuté %1 nahor v %2</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="390"/>
         <source>Moved %1 down in %2</source>
         <extracomment>History entry. %1 is an effect name, %2 is a track name, e.g. &quot;Moved Compressor down in Track 1&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Presunuté %1 nadol v %2</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/realtimeeffectservice.cpp" line="394"/>
@@ -7606,7 +7621,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/effects_base/view/effectpresetsbarmodel.cpp" line="106"/>
         <location filename="../../src/effects/effects_base/view/effectpresetsbarmodel.cpp" line="108"/>
         <source>Default preset</source>
-        <translation>Predvolená predvoľba</translation>
+        <translation>Pôvodná predvoľba</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/view/effectpresetsbarmodel.cpp" line="578"/>
@@ -7632,7 +7647,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistpromptviewmodel.cpp" line="42"/>
         <location filename="../../au3/libraries/au3-effects/EffectBase.h" line="24"/>
         <source>Nyquist prompt</source>
-        <translation>Príkazový riadok Nyquistu</translation>
+        <translation>Výzva Nyquistu</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistpromptviewmodel.cpp" line="48"/>
@@ -7709,7 +7724,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="157"/>
         <source>Plugin details</source>
-        <translation>Pdrobnosti pluginu</translation>
+        <translation>Podrobnosti pluginu</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="199"/>
@@ -7835,7 +7850,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-effects/Effect.cpp" line="72"/>
         <source>Built-in</source>
-        <translation>Vstavané</translation>
+        <translation>Zabudované</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-effects/Effect.cpp" line="274"/>
@@ -7843,7 +7858,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
 
 %2</source>
         <extracomment>%1 is the effect name, %2 is the preset name</extracomment>
-        <translation>%1: Nemožno načítať nastavenia uvedené nižšie. Budú použité predvolené nastavenia.
+        <translation>%1: Nemožno načítať nastavenia uvedené nižšie. Budú použité pôvodné nastavenia.
 
 %2</translation>
     </message>
@@ -7856,7 +7871,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-effects/LoadEffects.cpp" line="88"/>
         <source>Builtin Effects</source>
-        <translation>Vstavané efekty</translation>
+        <translation>Zabudované efekty</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-effects/LoadEffects.cpp" line="93"/>
@@ -7866,40 +7881,40 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-effects/LoadEffects.cpp" line="104"/>
         <source>Provides builtin effects to Audacity</source>
-        <translation>Poskytuje vstavané efekty v Audacity</translation>
+        <translation>Poskytuje zabudované efekty v Audacity</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-effects/LoadEffects.cpp" line="185"/>
         <source>Unknown built-in effect name</source>
-        <translation>Neznámy názov vstavaného efektu</translation>
+        <translation>Neznámy názov zabudovaného efektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-effects/MixAndRender.cpp" line="132"/>
         <source>Mix and Render</source>
-        <translation>Zmiešať a vykresliť</translation>
+        <translation>Zmiešať a prekresliť</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-effects/MixAndRender.cpp" line="133"/>
         <source>Mixing and rendering tracks</source>
-        <translation>Zmiešavanie a vykreslovanie stôp</translation>
+        <translation>Zmiešavanie a prekresľovanie stôp</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/BypassEffectButton.qml" line="19"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml" line="188"/>
         <source>Bypass effect</source>
         <extracomment>Tooltip of the effect power button</extracomment>
-        <translation>Premostiť efekt</translation>
+        <translation>Efekt premostenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="55"/>
         <location filename="../../src/effects/extensions/internal/extensioneffect.cpp" line="387"/>
         <source>Extension</source>
-        <translation>Doplnok</translation>
+        <translation>Rozšírenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="341"/>
         <source>Volume and compression</source>
-        <translation type="unfinished"/>
+        <translation>Hlasitosť a kompresia</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="343"/>
@@ -7909,27 +7924,27 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="345"/>
         <source>Pitch and tempo</source>
-        <translation type="unfinished"/>
+        <translation>Výška tónu a tempo</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="347"/>
         <source>EQ and filters</source>
-        <translation type="unfinished"/>
+        <translation>Ekvalizér a filtre</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="349"/>
         <source>Noise removal and repair</source>
-        <translation type="unfinished"/>
+        <translation>Odstránenie šumu a oprava</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="351"/>
         <source>Delay and reverb</source>
-        <translation type="unfinished"/>
+        <translation>Oneskorenie a dozvuk</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="353"/>
         <source>Distortion and modulation</source>
-        <translation type="unfinished"/>
+        <translation>Skreslenie a modulácia</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="355"/>
@@ -7939,7 +7954,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="357"/>
         <source>Spectral tools</source>
-        <translation type="unfinished"/>
+        <translation>Spektrálne nástroje</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="359"/>
@@ -7949,7 +7964,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="361"/>
         <source>Third-party</source>
-        <translation type="unfinished"/>
+        <translation>Tretia strana</translation>
     </message>
     <message>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="385"/>
@@ -7992,12 +8007,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyeffect.cpp" line="204"/>
         <source>No audio selected</source>
-        <translation>Nie je vybraté žiadne audio</translation>
+        <translation>Nie je vybraté žiadné audio</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyeffect.cpp" line="224"/>
         <source>The selected audio is silent, so there is nothing to amplify.</source>
-        <translation>Vybrané audio je tiché, takže nie je čo zosilňovať.</translation>
+        <translation>Vybrané audio je tiché, takže niet čo zosilňovať.</translation>
     </message>
 </context>
 <context>
@@ -8005,7 +8020,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="31"/>
         <source>Auto duck</source>
-        <translation type="unfinished"/>
+        <translation>Automatické stíšenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="85"/>
@@ -8015,7 +8030,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/autoduckeffect.cpp" line="212"/>
         <source>Rendering Control-Track Time-Stretched Audio</source>
-        <translation>Vykresľovanie natiahnutého audia na ovládajúcej stope</translation>
+        <translation>Prekresľovanie natiahnutého audia na ovládajúcej stope</translation>
     </message>
 </context>
 <context>
@@ -8023,7 +8038,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitcheffect.cpp" line="10"/>
         <source>Change pitch</source>
-        <translation>Zmeniť výšku</translation>
+        <translation>Zmeniť výšku tónu</translation>
     </message>
 </context>
 <context>
@@ -8031,7 +8046,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp" line="51"/>
         <source>Click removal</source>
-        <translation>Odstránenie praskania</translation>
+        <translation>Odstrániť praskanie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp" line="75"/>
@@ -8041,12 +8056,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp" line="126"/>
         <source>Algorithm not effective on this audio. Nothing changed.</source>
-        <translation>Algoritmus nie je efektívny na tomto audiu. Nič sa nezmenilo.</translation>
+        <translation>Algoritmus na tomto audiu nie je efektívny. Nič sa nezmenilo.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/clickremoval/clickremovaleffect.cpp" line="143"/>
         <source>Selection must be larger than 4096 samples.</source>
-        <translation>Výber musí byť väčší než 4096 vzoriek.</translation>
+        <translation>Výber musí byť väčší než 4096 snímok.</translation>
     </message>
 </context>
 <context>
@@ -8072,12 +8087,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/compressor/compressoreffect.cpp" line="58"/>
         <source>Reduces “dynamic range”, or differences between loud and quiet parts.</source>
-        <translation>Znižuje „dynamický rozsah“ alebo rozdiely medzi hlasnými a tichými.</translation>
+        <translation>Redukuje „dynamický rozsah“ alebo rozdiely medzi hlasnými a tichými časťami.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp" line="13"/>
         <source>Limiter</source>
-        <translation>Limitér</translation>
+        <translation>Obmedzovač</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/limitereffect.cpp" line="51"/>
@@ -8098,22 +8113,22 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="64"/>
         <source>Fade In</source>
-        <translation>Zosilňovanie (Fade in)</translation>
+        <translation>Zosilnenie (Fade in)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="78"/>
         <source>Applies a linear fade-in to the selected audio</source>
-        <translation>Na vybrané audio použije lineárny postupný nábeh</translation>
+        <translation>Na vybrané audio použije lineárne postupné zosilnenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="81"/>
         <source>Fade Out</source>
-        <translation>Zoslabovanie (Fade out)</translation>
+        <translation>Zanikanie (Fade out)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/fade/fadeeffect.cpp" line="95"/>
         <source>Applies a linear fade-out to the selected audio</source>
-        <translation>Na vybrané audio použije lineárne zoslabenie</translation>
+        <translation>Na vybrané audio použije lineárne zanikanie</translation>
     </message>
 </context>
 <context>
@@ -8121,7 +8136,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/filtercurveeq.cpp" line="9"/>
         <source>Filter Curve EQ</source>
-        <translation>Filtračná krivka EQ</translation>
+        <translation>Filtračná krivka ekvalizéra</translation>
     </message>
 </context>
 <context>
@@ -8142,7 +8157,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/invert/inverteffect.cpp" line="26"/>
         <source>Flips the audio samples upside-down, reversing their polarity</source>
-        <translation>Prehodí audio vzorky zhora-nadol, prevrátením ich polarity</translation>
+        <translation>Prehodí audio snímky zhora-nadol, prevrátením ich polarity</translation>
     </message>
 </context>
 <context>
@@ -8161,14 +8176,14 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="88"/>
         <source>Normalizing Loudness…
 </source>
-        <translation>Normalizovanie hlasitosti
+        <translation>Normalizovanie hlasitosti…
 </translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="113"/>
         <source>Analyzing: %1</source>
         <extracomment>%1 is the name of the track being analyzed</extracomment>
-        <translation>Analyzujem: %1</translation>
+        <translation>Analýza: %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnesseffect.cpp" line="181"/>
@@ -8225,17 +8240,17 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="377"/>
         <source>All noise profile data must have the same sample rate.</source>
-        <translation>Všetky údaje profilu hluku musia mať rovnakú rýchlosť vzorkovania.</translation>
+        <translation>Všetky údaje profilu šumu musia mať rovnakú snímkovú frekvenciu.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="381"/>
         <source>The sample rate of the noise profile must match that of the sound to be processed.</source>
-        <translation>Vzorkovacia rýchlosť profilu šumu sa musí zhodovať so zvukom, ktorý sa bude spracovávať.</translation>
+        <translation>Snímková frekvencia profilu šumu sa musí zhodovať so zvukom, ktorý sa bude spracovávať.</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/noisereduction/noisereductioneffect.cpp" line="448"/>
         <source>Selected noise profile is too short.</source>
-        <translation>Vybraný profil hluku je príliš krátky.</translation>
+        <translation>Vybraný profil šumu je príliš krátky.</translation>
     </message>
 </context>
 <context>
@@ -8255,21 +8270,21 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/builtin_collection/normalize/normalizeeffect.cpp" line="97"/>
         <source>Removing DC offset and Normalizing…
 </source>
-        <translation>Odstránenie dc posunu a normalizovanie
+        <translation>Odstránenie jednosmerného posuvu a normalizovanie…
 </translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/normalizeeffect.cpp" line="99"/>
         <source>Removing DC offset…
 </source>
-        <translation>Odstrániť DC posun…
+        <translation>Odstrániť jednosmerný posuv…
 </translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/normalizeeffect.cpp" line="101"/>
         <source>Normalizing without removing DC offset…
 </source>
-        <translation>Normalizovanie bez odstránenia DC posunu…
+        <translation>Normalizovanie bez odstránenia jednosmerného posuvu…
 </translation>
     </message>
     <message>
@@ -8283,7 +8298,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
         <location filename="../../src/effects/builtin_collection/normalize/normalizeeffect.cpp" line="129"/>
         <source>Analyzing: %1</source>
         <extracomment>%1 is the name of the track being analyzed</extracomment>
-        <translation>Analyzujem: %1</translation>
+        <translation>Analýza: %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/normalizeeffect.cpp" line="133"/>
@@ -8327,12 +8342,12 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/NyquistPromptView.qml" line="17"/>
         <source>Nyquist prompt</source>
-        <translation>Príkazový riadok Nyquistu</translation>
+        <translation>Výzva Nyquistu</translation>
     </message>
     <message>
         <location filename="../../src/effects/nyquist/nyquistprompt/nyquistprompteffect.cpp" line="23"/>
         <source>Built-in</source>
-        <translation>Vstavané</translation>
+        <translation>Zabudované</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/LoadNyquist.cpp" line="106"/>
@@ -8370,7 +8385,7 @@ Skúste vynulovať všetky roztiahnuté strihy alebo pred analýzou stopy zmieš
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="112"/>
         <source>Ill-formed Nyquist plug-in header</source>
-        <translation>III-formovaná hlavička rozšírenia Nyquist</translation>
+        <translation>III-formovaná hlavička pluginu Nyquist</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="139"/>
@@ -8432,7 +8447,7 @@ frekvenčný rozsah aby efekt fungoval.</translation>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="1412"/>
         <source>plug-in</source>
-        <translation>rozšírenie</translation>
+        <translation>plugin</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="1427"/>
@@ -8481,7 +8496,7 @@ frekvenčný rozsah aby efekt fungoval.</translation>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="2063"/>
         <source>This version of Audacity does not support Nyquist plug-in version %1</source>
-        <translation>Táto verzia Audacity nepodporuje rozšírenia Nyquistu verzie %1</translation>
+        <translation>Táto verzia Audacity nepodporuje pluginy Nyquistu verzie %1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="2314"/>
@@ -8500,7 +8515,8 @@ or for LISP, begin with an open parenthesis such as:
 Pre SAL použite príkaz return, ako napríklad:
 return track * 0.1
 alebo pre LISP začnite otváracou zátvorkou, ako napríklad:
-(mult track 0.1)</translation>
+(mult track 0.1)
+.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-nyquist-effects/NyquistBase.cpp" line="2624"/>
@@ -8510,7 +8526,7 @@ alebo pre LISP začnite otváracou zátvorkou, ako napríklad:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="8"/>
         <source>Shelf filter</source>
-        <translation>Policový filter</translation>
+        <translation>Šelfový filter</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="9"/>
@@ -8530,12 +8546,12 @@ alebo pre LISP začnite otváracou zátvorkou, ako napríklad:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="12"/>
         <source>Low-shelf</source>
-        <translation>Nízky shelf</translation>
+        <translation>Dolný šelf</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="13"/>
         <source>High-shelf</source>
-        <translation>Vysoký shelf</translation>
+        <translation>Horný šelf</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="14"/>
@@ -8555,7 +8571,7 @@ alebo pre LISP začnite otváracou zátvorkou, ako napríklad:
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="17"/>
         <source>Delete selection center frequency</source>
-        <translation>Vymazať stredovú frekvenciu výberu</translation>
+        <translation>Zmazať stredovú frekvenciu výberu</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="18"/>
@@ -8598,7 +8614,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="24"/>
         <source>Gain (dB)</source>
-        <translation>Hlasitosť (dB)</translation>
+        <translation>Zisk (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="25"/>
@@ -8646,32 +8662,32 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="32"/>
         <source>Studio fade out</source>
-        <translation>Štúdiové zoslabenie</translation>
+        <translation>Štúdiové zanikanie</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="33"/>
         <source>Selection too short.~%It must be more than 2 samples.</source>
-        <translation>Výber príliš krátky.~%Musí to byť viac než 2 vzorky.</translation>
+        <translation>Výber príliš krátky.~%Musí to byť viac než 2 snímky.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="34"/>
         <source>Adjustable fade</source>
-        <translation>Nastaviteľné prelínanie</translation>
+        <translation>Nastaviteľné zanikanie</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="35"/>
         <source>Fade Type</source>
-        <translation>Typ zoslabenia</translation>
+        <translation>Typ zanikania</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="36"/>
         <source>Fade Up</source>
-        <translation>Zoslabiť hore</translation>
+        <translation>Zosilovať</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="37"/>
         <source>Fade Down</source>
-        <translation>Zoslabiť nole</translation>
+        <translation>Zanikať</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="38"/>
@@ -8686,7 +8702,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="40"/>
         <source>Mid-fade Adjust (%)</source>
-        <translation>Prispôsobiť stredné zoslabenie (%)</translation>
+        <translation>Prispôsobiť stredné zanikanie (%)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="41"/>
@@ -8701,7 +8717,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="43"/>
         <source>dB Gain</source>
-        <translation>hlasitosť v decibeloch</translation>
+        <translation>Zisk v decibeloch</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="44"/>
@@ -8761,7 +8777,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="55"/>
         <source>Rounded Out</source>
-        <translation>Od zaobleného</translation>
+        <translation>Mimo zaoblené</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="56"/>
@@ -8820,7 +8836,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="67"/>
         <source>Clip fix</source>
-        <translation>Uprava strihu</translation>
+        <translation>Úprava strihu</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="68"/>
@@ -8830,12 +8846,12 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="69"/>
         <source>Threshold of Clipping (%)</source>
-        <translation>Prah strihu (%)</translation>
+        <translation>Prah orezania (%)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="70"/>
         <source>Reduce amplitude to allow for restored peaks (dB)</source>
-        <translation>Skráti amplitúdu na povolenie pre obnovené vrcholy (dB)</translation>
+        <translation>Skráti amplitúdu na povolené pre obnovené vrcholy (dB)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="71"/>
@@ -8865,22 +8881,22 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="76"/>
         <source>Fade TYPE</source>
-        <translation>Typ zoslabenia</translation>
+        <translation>Typ zanikania</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="77"/>
         <source>Constant Gain</source>
-        <translation>Konštantná hlasitosť</translation>
+        <translation>Konštantný zisk</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="78"/>
         <source>Constant Power 1</source>
-        <translation>Konštantná sila 1</translation>
+        <translation>Konštantný výkon 1</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="79"/>
         <source>Constant Power 2</source>
-        <translation>Konštantná sila 2</translation>
+        <translation>Konštantný výkon 2</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="80"/>
@@ -8895,7 +8911,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="82"/>
         <source>Fade direction</source>
-        <translation>Smer zoslabenia</translation>
+        <translation>Smer zanikania</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="83"/>
@@ -8905,12 +8921,12 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="84"/>
         <source>Alternating Out / In</source>
-        <translation>Striedanie od/po</translation>
+        <translation>Striedanie od / do</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="85"/>
         <source>Alternating In / Out</source>
-        <translation>Striedanie po/od</translation>
+        <translation>Striedanie do / od</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="86"/>
@@ -8920,17 +8936,17 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="87"/>
         <source>Delay</source>
-        <translation>Delay</translation>
+        <translation>Oneskorenie</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="88"/>
         <source>Delay type</source>
-        <translation>Typ efektu Delay</translation>
+        <translation>Typ oneskorenia</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="89"/>
         <source>Regular</source>
-        <translation>Bežný</translation>
+        <translation>Bežné</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="90"/>
@@ -8965,17 +8981,17 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="96"/>
         <source>Low-quality Pitch Shift</source>
-        <translation>Posun nízkej kvality výšky tónu</translation>
+        <translation>Posun nízkokvalitnej výšky tónu</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="97"/>
         <source>High-quality Pitch Shift</source>
-        <translation>Vysokokvalitná výška tónu</translation>
+        <translation>Posun vysokokvalitnej výšky tónu</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="98"/>
         <source>Pitch change per echo (semitones)</source>
-        <translation>Zmena výšky tónu počaz ozveny (poltóny)</translation>
+        <translation>Zmena výšky tónu počas ozveny (poltóny)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="99"/>
@@ -9015,7 +9031,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="106"/>
         <source>Number of Labels</source>
-        <translation>Počtu popiskov</translation>
+        <translation>Počet popiskov</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="107"/>
@@ -9030,7 +9046,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="109"/>
         <source>Label interval (seconds)</source>
-        <translation>Intervalu popisku (sekundy)</translation>
+        <translation>Interval popisku (sekundy)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="110"/>
@@ -9130,7 +9146,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="129"/>
         <source>point labels</source>
-        <translation>bodové popisky</translation>
+        <translation>popisky bodov</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="130"/>
@@ -9192,14 +9208,14 @@ alebo zmenšiť „Šírku“ filtra.</translation>
         <source>Error:~%~%Frequency (~a Hz) is too high for track sample rate.~%~%~
                  Track sample rate is ~a Hz~%~
                  Frequency must be less than ~a Hz.</source>
-        <translation>Chyba:~%~%Frekvencia (~a Hz) je príliš vysoká pre vzorkovaciu frekvenciu stopy.~%~%~
-                 Vzorkovacia frekvencia stopy je ~a Hz~%~
+        <translation>Chyba:~%~%Frekvencia (~a Hz) je príliš vysoká pre snímkovú frekvenciu stopy.~%~%~
+                 Snímková frekvencia stopy je ~a Hz~%~
                  Frekvencia musí byť nižšia ako ~a Hz.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="142"/>
         <source>Label sounds</source>
-        <translation>Popiskové zvuky</translation>
+        <translation>Popisky zvukov</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="143"/>
@@ -9224,7 +9240,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="147"/>
         <source>RMS level</source>
-        <translation>úroveň Koreňa strednej kvadratúry</translation>
+        <translation>Efektívna úroveň hlasitosti</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="148"/>
@@ -9264,12 +9280,12 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="155"/>
         <source>Maximum leading silence</source>
-        <translation>Maximálne vodiace ticho</translation>
+        <translation>Maximálne závadzacie ticho</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="156"/>
         <source>Maximum trailing silence</source>
-        <translation>Maximálne ticho na konci</translation>
+        <translation>Maximálne ukončovacie ticho</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="157"/>
@@ -9284,7 +9300,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="159"/>
         <source>Too many silences detected.~%Only the first 10000 labels added.</source>
-        <translation>Zistených príliš veľa ticha.~%Pridaných len prvých 10000 popiskov.</translation>
+        <translation>Zistené príliš dlhé ticho.~%Pridaných len prvých 10000 popiskov.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="160"/>
@@ -9305,7 +9321,7 @@ alebo zmenšiť „Šírku“ filtra.</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="162"/>
         <source>Legacy limiter</source>
-        <translation>Pôvodný limiter</translation>
+        <translation>Pôvodný obmedzovač</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="163"/>
@@ -9336,14 +9352,14 @@ alebo zmenšiť „Šírku“ filtra.</translation>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="168"/>
         <source>Input Gain (dB)
 mono/Left</source>
-        <translation>Hlasitosť vstupu (dB)
+        <translation>Zisk vstupu (dB)
 mono/ľavý</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="169"/>
         <source>Input Gain (dB)
 Right channel</source>
-        <translation>Hlasitosť vstupu (dB)
+        <translation>Zisk vstupu (dB)
 pravý kanál</translation>
     </message>
     <message>
@@ -9354,12 +9370,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="171"/>
         <source>Hold (ms)</source>
-        <translation>Zdržanie (ms)</translation>
+        <translation>Pridržanie (ms)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="172"/>
         <source>Apply Make-up Gain</source>
-        <translation>Upravovať hlasitosť</translation>
+        <translation>Použiť zdokonalenie zisku</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="173"/>
@@ -9478,8 +9494,8 @@ pravý kanál</translation>
         <source>Error:~%~%Frequency (~a Hz) is too high for track sample rate.~%~%~
                Track sample rate is ~a Hz.~%~
                Frequency must be less than ~a Hz.</source>
-        <translation>Chyba:~%~%Frekvencia (~a Hz) je príliš vysoká pre vzorkovaciu frekvenciu stopy.~%~%~
-               Vzorkovacia frekvencia stopy je ~a Hz.~%~
+        <translation>Chyba:~%~%Frekvencia (~a Hz) je príliš vysoká pre snímkovú frekvenciu stopy.~%~%~
+               Snímková frekvencia stopy je ~a Hz.~%~
                Frekvencia musí byť nižšia ako ~a Hz.</translation>
     </message>
     <message>
@@ -9500,7 +9516,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="197"/>
         <source>Plug-in</source>
-        <translation>Rozšírenie</translation>
+        <translation>Plugin</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="198"/>
@@ -9535,7 +9551,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="204"/>
         <source>Disallow</source>
-        <translation>Zakázať</translation>
+        <translation>Zrušiť povolenie</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="205"/>
@@ -9550,7 +9566,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="207"/>
         <source>Success~%Files written to:~%~s~%</source>
-        <translation>Úspešne~%Súbory načítané do:~%~s~%</translation>
+        <translation>Úspešne~%Súbory zapísané do:~%~s~%</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="208"/>
@@ -9570,12 +9586,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="210"/>
         <source>Plug-ins updated:</source>
-        <translation>Aktualizované rozšírenia:</translation>
+        <translation>Aktualizované pluginy:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="211"/>
         <source>Files copied to plug-ins folder:</source>
-        <translation>Súbory skopírované do priečinka rozšírení:</translation>
+        <translation>Súbory skopírované do priečinka pluginov:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="212"/>
@@ -9595,7 +9611,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="215"/>
         <source>Cannot be written to plug-ins folder:</source>
-        <translation>Nemožno zapisovať do priečinka rozšírení:</translation>
+        <translation>Nemožno zapisovať do priečinka pluginov:</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="217"/>
@@ -9615,7 +9631,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="220"/>
         <source>Fade-out type</source>
-        <translation>Typ zoslabenia</translation>
+        <translation>Typ zanikania</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="221"/>
@@ -9650,7 +9666,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="227"/>
         <source>30 - 300 beats/minute</source>
-        <translation>30 - 300 úderov/minúta</translation>
+        <translation>30 - 300 dôb/minúta</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="228"/>
@@ -9660,12 +9676,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="229"/>
         <source>1 - 20 beats/measure</source>
-        <translation>1 - 20 úderov/takt</translation>
+        <translation>1 - 20 dôb/takt</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="230"/>
         <source>Swing amount</source>
-        <translation>Množstvo švihu</translation>
+        <translation>Rozsah kolísania</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="231"/>
@@ -9705,7 +9721,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="238"/>
         <source>Silence before first beat</source>
-        <translation>Ticho pred prvým úderom</translation>
+        <translation>Ticho pred prvou dobou</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="239"/>
@@ -9715,12 +9731,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="240"/>
         <source>Metronome Tick</source>
-        <translation>Tik metronómu</translation>
+        <translation>Tikot metronómu</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="241"/>
         <source>Ping (short)</source>
-        <translation>Ping (krátky)</translation>
+        <translation>Cinknutie (krátke)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="242"/>
@@ -9745,12 +9761,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="246"/>
         <source>Drip (short)</source>
-        <translation>Kvapkanie (krátke)</translation>
+        <translation>Kvapnutie (krátke)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="247"/>
         <source>Drip (long)</source>
-        <translation>Kvapkanie (dlhé)</translation>
+        <translation>Kvapnutie (dlhé)</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="248"/>
@@ -9812,7 +9828,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="259"/>
         <source>Measure RMS</source>
-        <translation type="unfinished"/>
+        <translation>Zmeranie efektívnej úrovne hlasitosti</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="260"/>
@@ -9842,7 +9858,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="265"/>
         <source>Sample data export</source>
-        <translation>Export údajov vzoriek</translation>
+        <translation>Export údajov snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="266"/>
@@ -9852,7 +9868,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="267"/>
         <source>samples</source>
-        <translation>vzorky</translation>
+        <translation>snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="268"/>
@@ -9892,7 +9908,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="275"/>
         <source>Sample Count</source>
-        <translation>Počet vzoriek</translation>
+        <translation>Počet snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="276"/>
@@ -9912,12 +9928,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="279"/>
         <source>Standard</source>
-        <translation>Štandardná</translation>
+        <translation>Štandardné</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="280"/>
         <source>All</source>
-        <translation>Všetky</translation>
+        <translation>Všetko</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="281"/>
@@ -9977,27 +9993,27 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="292"/>
         <source>Sample Rate: ~a Hz.  Sample values on ~a scale.~%~a~%~a</source>
-        <translation>Vzorkovacia frekvencia: ~a Hz.  Hodnoty vzorky na ~a stupnici.~%~a~%~a</translation>
+        <translation>Snímková frekvencia: ~a Hz.  Hodnoty snímky na ~a stupnici.~%~a~%~a</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="293"/>
         <source>~a   ~a~%~aSample Rate: ~a Hz.~%Length processed: ~a samples ~a seconds.~a</source>
-        <translation>~a   ~a~%~aVzorkovacia frekvencia: ~a Hz.~%Dĺžka spracovania: ~a vzorky ~a sekundy.~a</translation>
+        <translation>~a   ~a~%~aSnímková frekvencia: ~a Hz.~%Dĺžka spracovania: ~a snímky ~a sekundy.~a</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="294"/>
         <source>~a   ~a~%~aSample Rate: ~a Hz. Sample values on ~a scale.~%~
                      Length processed: ~a samples ~a seconds.~a</source>
-        <translation>~a   ~a~%~aVzorkovacia frekvencia: ~a Hz. Hodnoty vzorky na ~a stupnici.~%~
-                     Dĺžka spracovania: ~a vzorky ~a sekundy.~a</translation>
+        <translation>~a   ~a~%~aVzorkovacia frekvencia: ~a Hz. Hodnoty snímky na ~a stupnici.~%~
+                     Dĺžka spracovania: ~a snímky ~a sekundy.~a</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="295"/>
         <source>~a~%Sample Rate: ~a Hz. Sample values on ~a scale. ~a.~%~aLength processed: ~a ~
                   samples, ~a seconds.~%Peak amplitude: ~a (linear) ~a dB.  Unweighted RMS: ~a dB.~%~
                   DC offset: ~a~a</source>
-        <translation>~a~%Vzorkovacia frekvencia: ~a Hz. Hodnoty vzorky na ~a stupnici. ~a.~%~aDĺžka spracovania: ~a ~
-                  vzorky, ~a sekundy.~%Amplitúda špičky: ~a (lineárna) ~a dB.  Nezvážené RMS: ~a dB.~%~
+        <translation>~a~%Snímková frekvencia: ~a Hz. Hodnoty snímky na ~a stupnici. ~a.~%~aDĺžka spracovania: ~a ~
+                  snímky, ~a sekundy.~%Amplitúda špičky: ~a (lineárna) ~a dB.  Nezvážené RMS: ~a dB.~%~
                   Jednosmerný posuv: ~a~a</translation>
     </message>
     <message>
@@ -10013,12 +10029,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="298"/>
         <source>Sample Data Export</source>
-        <translation>Export údajov vzoriek</translation>
+        <translation>Export údajov snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="299"/>
         <source>~a samples.</source>
-        <translation>~a vzoriek.</translation>
+        <translation>~a snímok.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="300"/>
@@ -10033,7 +10049,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="302"/>
         <source>&lt;b&gt;Sample Rate:&lt;/b&gt; &amp;nbsp;&amp;nbsp;~a Hz.</source>
-        <translation>&lt;b&gt;Vzorkovacia frekvencia:&lt;/b&gt; &amp;nbsp;&amp;nbsp;~a Hz.</translation>
+        <translation>&lt;b&gt;Snímková frekvencia:&lt;/b&gt; &amp;nbsp;&amp;nbsp;~a Hz.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="303"/>
@@ -10063,12 +10079,12 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="308"/>
         <source>sample data</source>
-        <translation>údaje vzoriek</translation>
+        <translation>údaje snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="309"/>
         <source>Sample #</source>
-        <translation>Vzorka #</translation>
+        <translation>Snímka #</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="310"/>
@@ -10088,7 +10104,7 @@ pravý kanál</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="313"/>
         <source>audio sample value analysis</source>
-        <translation>analýza hodnôt vzoriek audio</translation>
+        <translation>analýza hodnôt snímok audia</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="314"/>
@@ -10115,7 +10131,7 @@ pravý kanál</translation>
         <source>Produced with &lt;span&gt;Sample Data Export&lt;/span&gt; for
 &lt;a href=&quot;~a&quot;&gt;Audacity&lt;/a&gt; by Steve
 Daulton</source>
-        <translation>Vytvorený &lt;span&gt;Exportom údajov vzoriek&lt;/span&gt; pre
+        <translation>Vytvorený &lt;span&gt;Exportom údajov snímok&lt;/span&gt; pre
 &lt;a href=&quot;~a&quot;&gt;Audacity&lt;/a&gt; od Steva
 Daultona</translation>
     </message>
@@ -10172,7 +10188,7 @@ Daultona</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="329"/>
         <source>Sample data Import</source>
-        <translation>Import údajov vzoriek</translation>
+        <translation>Import údajov snímok</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="330"/>
@@ -10229,12 +10245,12 @@ Daultona</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="338"/>
         <source>Delete selection</source>
-        <translation>Vymazať výber</translation>
+        <translation>Zmazať výber</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="339"/>
         <source>Error.~%Track sample rate below 100 Hz is not supported.</source>
-        <translation>Chyba.~%Vzorkovacia frekvencia stopy pod 100 Hz nie je podporovaná.</translation>
+        <translation>Chyba.~%Snímková frekvencia stopy pod 100 Hz nie je podporovaná.</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="340"/>
@@ -10254,17 +10270,17 @@ Daultona</translation>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="343"/>
         <source>Triangle</source>
-        <translation>Trojuholník</translation>
+        <translation>Trojuholníková</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="344"/>
         <source>Sawtooth</source>
-        <translation>Pílový zub</translation>
+        <translation>Pílovitá</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="345"/>
         <source>Inverse Sawtooth</source>
-        <translation>Prevrátený pílový zub</translation>
+        <translation>Prevrátená pílovitá</translation>
     </message>
     <message>
         <location filename="../../tools/translations/nyquist_strings.cpp.generated" line="346"/>
@@ -10352,7 +10368,7 @@ Daultona</translation>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretcheffect.cpp" line="103"/>
         <source>Paulstretch is only for an extreme time-stretch or “stasis” effect</source>
-        <translation>Paulstretch slúži len na extrémne časové roztiahnutie alebo na efekt „stagnácie“~%~
+        <translation>Paulstretch slúži len na extrémne časové natiahnutie alebo na efekt „stagnácie“~%~
 (statického zvuku)</translation>
     </message>
     <message>
@@ -10379,7 +10395,7 @@ alebo zníženie „Časového rozlíšenia“ na menej ako %2 sekúnd.</transla
 For the current audio selection, the maximum
 ‘Time Resolution’ is %1 seconds.</source>
         <extracomment>'Time Resolution' is the name of a control in the Paulstretch effect.</extracomment>
-        <translation>Nie je možné prehrať ukážku.
+        <translation>Nemožno prehrať ukážku.
 
 Pre aktuálny výber zvuku je maximum
 „Časové rozlíšenie“ je %1 sekúnd.</translation>
@@ -10394,7 +10410,7 @@ or reducing the ‘Time Resolution’ to less than %2 seconds.</source>
         <translation>Časové rozlíšenie je na výber príliš dlhé.
 
 Skúste rozšíriť výber zvuku aspoň na %1 sekúnd,
-alebo znížiť „Časový rozlíšenie“ na menej ako %2 sekúnd.</translation>
+alebo znížiť „Časové rozlíšenie“ na menej ako %2 sekúnd.</translation>
     </message>
 </context>
 <context>
@@ -10402,25 +10418,25 @@ alebo znížiť „Časový rozlíšenie“ na menej ako %2 sekúnd.</translatio
     <message>
         <location filename="../../src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp" line="30"/>
         <source>Remove DC offset</source>
-        <translation>Odstrániť DC posun</translation>
+        <translation>Odstrániť jednosmerný posuv</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp" line="49"/>
         <source>Removes DC offset (centers audio on 0.0 vertically)</source>
-        <translation>Odstraňuje DC posun (vertikálne vycentruje zvuk na 0,0)</translation>
+        <translation>Odstraňuje jednosmerný posuv (vertikálne vycentruje zvuk na 0,0)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp" line="67"/>
         <source>Removing DC offset…
 </source>
-        <translation>Odstránenie DC posunu…
+        <translation>Odstrániť jednosmerný posuv…
 </translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp" line="82"/>
         <source>Analyzing: %1</source>
         <extracomment>%1 is the name of the track being analyzed</extracomment>
-        <translation>Analyzujem: %1</translation>
+        <translation>Analýza: %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/removedcoffset/removedcoffseteffect.cpp" line="100"/>
@@ -10451,7 +10467,7 @@ alebo znížiť „Časový rozlíšenie“ na menej ako %2 sekúnd.</translatio
         <source>The Repair effect is intended to be used on very short sections of damaged audio (up to 128 samples).
 
 Zoom in and select a tiny fraction of a second to repair.</source>
-        <translation>Efekt Oprava je určený na použitie na veľmi krátkych úsekoch poškodeného audia (až do 128 vzoriek).
+        <translation>Efekt Oprava je určený na použitie na veľmi krátkych úsekoch poškodeného audia (až do 128 snímok).
 
 Priblížte a vyberte malú časť sekundy na opravu.</translation>
     </message>
@@ -10477,7 +10493,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="70"/>
         <source>Ambience</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Atmosféra</translation>
+        <translation>Atmosférický</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="72"/>
@@ -10489,7 +10505,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="74"/>
         <source>Clean</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Zmazať</translation>
+        <translation>Čistý</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="76"/>
@@ -10501,25 +10517,25 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="79"/>
         <source>Vocal I</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Vokál I</translation>
+        <translation>Hlas I</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="81"/>
         <source>Vocal II</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Vokál II</translation>
+        <translation>Hlas II</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="83"/>
         <source>Dance Vocal</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Tanečný vokál</translation>
+        <translation>Tanečný hlas</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="85"/>
         <source>Modern Vocal</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Moderný vokál</translation>
+        <translation>Moderný hlas</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="87"/>
@@ -10561,7 +10577,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="100"/>
         <source>Church Hall</source>
         <extracomment>This is the name of an effect preset</extracomment>
-        <translation>Kostolná hala</translation>
+        <translation>Kostolná sieň</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="102"/>
@@ -10583,7 +10599,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbeffect.cpp" line="120"/>
         <source>Adds ambience or a “hall effect”</source>
-        <translation>Pridá atmosférový efekt alebo “efekt chodby”</translation>
+        <translation>Pridá efekt okolia alebo “efekt chodby”</translation>
     </message>
 </context>
 <context>
@@ -10596,7 +10612,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/reverse/reverseeffect.cpp" line="30"/>
         <source>Reverses the selected audio</source>
-        <translation>Preklopí vybrané audio</translation>
+        <translation>Obráti vybrané audio</translation>
     </message>
 </context>
 <context>
@@ -10604,12 +10620,12 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretcheffect.cpp" line="43"/>
         <source>Sliding stretch</source>
-        <translation>Posúvajúce predĺženie</translation>
+        <translation>Posúvajúce naťahovanie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretcheffect.cpp" line="68"/>
         <source>Allows continuous changes to the tempo and/or pitch</source>
-        <translation>Povolí neustále zmeny tempa a/alebo výšok</translation>
+        <translation>Povolí neustále zmeny tempa a/alebo výšok tónu</translation>
     </message>
 </context>
 <context>
@@ -10638,22 +10654,22 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="26"/>
         <source>Amplify</source>
-        <translation>Zosilnenie</translation>
+        <translation>Zosilniť</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="31"/>
         <source>Amplification</source>
-        <translation>Zosilnenie</translation>
+        <translation>Zosilňovanie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="79"/>
         <source>New peak amplitude</source>
-        <translation>Nová vrcholová amplitúda</translation>
+        <translation>Nová amplitúda špičky</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="127"/>
         <source>Allow clipping</source>
-        <translation>Povoliť prebudenie</translation>
+        <translation>Povoliť orezanie</translation>
     </message>
 </context>
 <context>
@@ -10661,18 +10677,18 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="13"/>
         <source>Auto duck</source>
-        <translation type="unfinished"/>
+        <translation>Automatické stíšenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="103"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="112"/>
         <source>Control track</source>
-        <translation type="unfinished"/>
+        <translation>Riadiaca stopa</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="117"/>
         <source>No available track</source>
-        <translation type="unfinished"/>
+        <translation>Nedostupná stopa</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="145"/>
@@ -10682,37 +10698,37 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="192"/>
         <source>Duck start</source>
-        <translation type="unfinished"/>
+        <translation>Začiatok stíšenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="233"/>
         <source>Recovery end</source>
-        <translation type="unfinished"/>
+        <translation>Koniec zotavenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="259"/>
         <source>Duck end</source>
-        <translation type="unfinished"/>
+        <translation>Koniec stíšenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="285"/>
         <source>Gain reduction</source>
-        <translation type="unfinished"/>
+        <translation>Redukcia zisku</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="311"/>
         <source>Recovery start</source>
-        <translation type="unfinished"/>
+        <translation>Začiatok zotavenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="340"/>
         <source>Hold</source>
-        <translation type="unfinished"/>
+        <translation>Pridržanie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="371"/>
         <source>Auto duck needs a second audio track to trigger the ducking. Add one to your project to continue.</source>
-        <translation type="unfinished"/>
+        <translation>Automatické stíšenie vyžaduje druhú zvukovú stopu na spustenie stíšenia. Ak chcete pokračovať, pridajte ju do svojho projektu.</translation>
     </message>
 </context>
 <context>
@@ -10748,7 +10764,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="22"/>
         <source>Change pitch</source>
-        <translation>Zmeniť výšku</translation>
+        <translation>Zmeniť výšku tónu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="34"/>
@@ -10759,12 +10775,12 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="43"/>
         <source>From pitch</source>
-        <translation>Z výšky</translation>
+        <translation>Z výšky tónu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="210"/>
         <source>To pitch</source>
-        <translation>Na výšku</translation>
+        <translation>Na výšku tónu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="320"/>
@@ -10794,7 +10810,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/changepitch/changepitchviewmodel.cpp" line="681"/>
         <source>Use high quality stretching (slow)</source>
-        <translation>Použiť vysokokvalitné predĺženie (pomaly)</translation>
+        <translation>Použiť vysokokvalitné predĺženie (pomalé)</translation>
     </message>
 </context>
 <context>
@@ -10812,7 +10828,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/ChirpView.qml" line="128"/>
         <source>Linear</source>
-        <translation>Lineárny</translation>
+        <translation>Lineárna</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/ChirpView.qml" line="144"/>
@@ -10912,7 +10928,7 @@ Vyberte oblasť na opravu s audiom aspoň na jednej strane (čím viac, tým lep
         <extracomment>Label of the Distortion effect dropdown that selects the kind of distortion
 ----------
 Accessible name of the Distortion effect dropdown that selects the kind of distortion</extracomment>
-        <translation type="unfinished"/>
+        <translation>Typ skreslenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/DistortionView.qml" line="93"/>
@@ -10936,13 +10952,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="48"/>
         <source>Make-up gain</source>
         <extracomment>Label of the Distortion effect knob that sets how much the volume is raised again after clipping</extracomment>
-        <translation>Vyrovnávacie zosilnenie</translation>
+        <translation>Kompenzačný zisk</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="54"/>
         <source>Clipping level</source>
         <extracomment>Label of the Distortion effect knob that sets the level above which the sound is clipped, in decibels</extracomment>
-        <translation>Úroveň prebudenia</translation>
+        <translation>Úroveň orezania</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="56"/>
@@ -10954,7 +10970,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="62"/>
         <source>Clipping threshold</source>
         <extracomment>Label of the Distortion effect knob that sets the level above which the sound is softly clipped, in decibels</extracomment>
-        <translation>Prah prebudenia</translation>
+        <translation>Prah orezania</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="64"/>
@@ -10978,7 +10994,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="91"/>
         <source>Noise floor</source>
         <extracomment>Label of the Distortion effect knob that sets the level below which the sound is treated as silence, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hladina šumu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="93"/>
@@ -10990,19 +11006,19 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="95"/>
         <source>Degree of levelling</source>
         <extracomment>Label of the Distortion effect knob that sets how strongly the levels are made equal, from 0 to 5</extracomment>
-        <translation type="unfinished"/>
+        <translation>Stupeň vyrovnania</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="104"/>
         <source>Limit</source>
         <extracomment>Label of the Distortion effect knob that sets the level that the sound cannot go above, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Limit</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="106"/>
         <source>Wet level</source>
         <extracomment>Label of the Distortion effect knob that sets how much of the limited sound is in the result</extracomment>
-        <translation>Úroveň efektu</translation>
+        <translation>Úroveň mokra</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/distortion/distortionsettingspecs.cpp" line="108"/>
@@ -11041,12 +11057,12 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="181"/>
         <source>Tone/silence ratio</source>
-        <translation>Pomer tónu a ticha</translation>
+        <translation>Pomer tón/ticho</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="230"/>
         <source>Duty cycle</source>
-        <translation>Strieda</translation>
+        <translation>Pracovný cyklus</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="234"/>
@@ -11056,7 +11072,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="244"/>
         <source>Tone duration</source>
-        <translation>Dĺžka tónu</translation>
+        <translation>Trvanie tónu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="248"/>
@@ -11067,7 +11083,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/dtmfgen/DtmfView.qml" line="258"/>
         <source>Silence duration</source>
-        <translation>Dĺžka ticha</translation>
+        <translation>Trvanie ticha</translation>
     </message>
 </context>
 <context>
@@ -11082,13 +11098,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="17"/>
         <source>Delay time</source>
         <extracomment>Label of the Echo effect control that sets the time between the original sound and each echo, in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Doba oneskorenia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/echo/echosettingspecs.cpp" line="21"/>
         <source>Decay factor</source>
         <extracomment>Label of the Echo effect control that sets how much quieter each echo is than the previous one. A factor, not a time.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Faktor oneskorenia</translation>
     </message>
 </context>
 <context>
@@ -11096,22 +11112,22 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="13"/>
         <source>Filter Curve EQ</source>
-        <translation>Filtračná krivka EQ</translation>
+        <translation>Filtračná krivka ekvalizéra</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="70"/>
         <source>Linear frequency scale</source>
-        <translation>Lineárna frekvenčná stupnica</translation>
+        <translation>Lineárna mierka frekvencie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="85"/>
         <source>Grid lines</source>
-        <translation>Mriežkové čiary</translation>
+        <translation>Čiary mriežky</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="113"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="127"/>
@@ -11122,13 +11138,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="143"/>
         <source>Zoom in</source>
         <extracomment>Tooltip of a zoom button in the EQ curve view</extracomment>
-        <translation>Zmenšiť</translation>
+        <translation>Priblížiť</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqView.qml" line="160"/>
         <source>Zoom out</source>
         <extracomment>Tooltip of a zoom button in the EQ curve view</extracomment>
-        <translation>Zväčšiť</translation>
+        <translation>Oddialiť</translation>
     </message>
 </context>
 <context>
@@ -11141,7 +11157,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqView.qml" line="82"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqView.qml" line="96"/>
@@ -11172,7 +11188,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="21"/>
         <source>Noise floor</source>
         <extracomment>Label of the Legacy Compressor effect knob that sets the level below which the sound is not made louder, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hladina šumu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="25"/>
@@ -11196,13 +11212,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="37"/>
         <source>Make-up gain for 0 dB after compressing</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the result is made louder so that its peak is at 0 dB. &quot;Make-up&quot; means to correct for the reduction.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kompenzačný zisk na úroveň 0 dB po kompresii</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/legacycompressor/legacycompressorsettingspecs.cpp" line="41"/>
         <source>Compress based on peaks</source>
         <extracomment>Label of the Legacy Compressor effect checkbox. When it is on, the compression uses the peak levels of the sound, not the average (RMS) levels.</extracomment>
-        <translation type="unfinished"/>
+        <translation>Kompresia na základe špičiek</translation>
     </message>
 </context>
 <context>
@@ -11210,7 +11226,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/dynamics/limiter/LimiterView.qml" line="18"/>
         <source>Limiter</source>
-        <translation>Limitér</translation>
+        <translation>Obmedzovač</translation>
     </message>
 </context>
 <context>
@@ -11223,7 +11239,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="33"/>
         <source>RMS</source>
-        <translation>RMS</translation>
+        <translation>RMS (efektívna hodnota signálu)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="34"/>
@@ -11258,28 +11274,28 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/lv2/qml/Audacity/Lv2/Lv2Viewer.qml" line="97"/>
         <source>No available UI:
 %1</source>
-        <translation>Žiadne dostupné používateľské rozhranie:
+        <translation>Žiadne dostupné užívateľské rozhranie:
 %1</translation>
     </message>
     <message>
         <location filename="../../src/effects/lv2/view/lv2viewmodel.cpp" line="197"/>
         <source>No UI provided by the plugin (Please report if AU3 provides a UI for this plugin)</source>
-        <translation>Plugin neposkytuje žiadne používateľské rozhranie (nahláste, ak AU3 poskytuje používateľské rozhranie pre tento doplnok)</translation>
+        <translation>Plugin neposkytuje žiadne užívateľské rozhranie (nahláste, ak AU3 poskytuje užívateľské rozhranie pre tento doplnok)</translation>
     </message>
     <message>
         <location filename="../../src/effects/lv2/view/lv2viewmodel.cpp" line="241"/>
         <source>X11 UI refusing to be externalized</source>
-        <translation>Používateľské rozhranie X11 odmieta byť externalizované</translation>
+        <translation>Užívateľské rozhranie X11 odmieta byť externalizované</translation>
     </message>
     <message>
         <location filename="../../src/effects/lv2/view/lv2viewmodel.cpp" line="242"/>
         <source>Unknown reason (please report)</source>
-        <translation>Neznámy dôvod (prosím nahláste)</translation>
+        <translation>Neznámy dôvod (prosím nahláste to)</translation>
     </message>
     <message>
         <location filename="../../src/effects/lv2/view/lv2viewmodel.cpp" line="256"/>
         <source>Idle UI creation failed</source>
-        <translation>Vytvorenie nečinného používateľského rozhrania zlyhalo</translation>
+        <translation>Vytvorenie nečinného užívateľského rozhrania zlyhalo</translation>
     </message>
 </context>
 <context>
@@ -11406,12 +11422,12 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="42"/>
         <source>Remove DC offset (center on 0.0 vertically)</source>
-        <translation>Odstrániť posun DC (vertikálne vycentrujte na 0,0)</translation>
+        <translation>Odstrániť jednosmerný posun (vertikálne vycentrujte na 0,0)</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="63"/>
         <source>Normalize peak amplitude to</source>
-        <translation>Normalizovať maximálnu amplitúdu na</translation>
+        <translation>Normalizovať amplitúdu špičky na</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="99"/>
@@ -11429,7 +11445,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="62"/>
         <source>Stretch factor</source>
-        <translation>Faktor predĺženia</translation>
+        <translation>Faktor natiahnutia</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="87"/>
@@ -11449,13 +11465,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="19"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Phaser effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvencia LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="23"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Phaser effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Počiatočná fáza LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="27"/>
@@ -11467,25 +11483,25 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="32"/>
         <source>Depth</source>
         <extracomment>Label of the Phaser effect knob that sets how far the filter frequency moves</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hĺbka</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="36"/>
         <source>Feedback</source>
         <extracomment>Label of the Phaser effect knob that sets how much of the output goes back into the input, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spätná väzba</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="40"/>
         <source>Dry/wet</source>
         <extracomment>Label of the Phaser effect knob that sets the mix between the original sound (dry) and the processed sound (wet)</extracomment>
-        <translation type="unfinished"/>
+        <translation>Suché/mokré</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/phaser/phasersettingspecs.cpp" line="44"/>
         <source>Output gain</source>
         <extracomment>Label of the Phaser effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Výstupný zisk</translation>
     </message>
 </context>
 <context>
@@ -11499,7 +11515,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="52"/>
         <source>Wet only</source>
         <extracomment>Label of the Reverb effect checkbox that outputs only the reverberation, without the original sound</extracomment>
-        <translation>Iba efekt</translation>
+        <translation>Iba mokrý</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="16"/>
@@ -11511,7 +11527,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="20"/>
         <source>Pre-delay</source>
         <extracomment>Label of the Reverb effect knob that sets the time before the reverberation starts, in milliseconds</extracomment>
-        <translation>Predopozdenie</translation>
+        <translation>Predbežné oneskorenie</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="24"/>
@@ -11523,7 +11539,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="28"/>
         <source>Damping</source>
         <extracomment>Label of the Reverb effect knob that sets how quickly the high frequencies of the reverberation fade out, in percent</extracomment>
-        <translation>Tlmenie</translation>
+        <translation>Útlm</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="32"/>
@@ -11541,13 +11557,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="40"/>
         <source>Wet gain</source>
         <extracomment>Label of the Reverb effect knob that sets the volume of the reverberation (the &quot;wet&quot; sound), in decibels</extracomment>
-        <translation>Hlasitosť efektu</translation>
+        <translation>Zisk mokrého (upraveného efektom) zvuku</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="44"/>
         <source>Dry gain</source>
         <extracomment>Label of the Reverb effect knob that sets the volume of the original sound (the &quot;dry&quot; sound), in decibels</extracomment>
-        <translation>Hlasitosť samostatného zvuku</translation>
+        <translation>Zisk suchého (neupraveného) zvuku</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/reverb/reverbsettingspecs.cpp" line="48"/>
@@ -11573,13 +11589,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/SlidingStretchView.qml" line="10"/>
         <source>Sliding stretch</source>
-        <translation>Posúvajúce predĺženie</translation>
+        <translation>Posúvanie naťahovania</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="16"/>
         <source>Initial tempo change</source>
         <extracomment>Title of the Sliding stretch effect card that sets the tempo change at the start of the selection, in percent</extracomment>
-        <translation>Počiatočná zmena tempa</translation>
+        <translation>Začiatočná zmena tempa</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="20"/>
@@ -11592,7 +11608,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="32"/>
         <source>Initial pitch shift</source>
         <extracomment>Title of the Sliding stretch effect card that sets the pitch shift at the start of the selection</extracomment>
-        <translation>Počiatočná zmena výšky tónu</translation>
+        <translation>Začiatočná zmena výšky</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/slidingstretch/slidingstretchsettingspecs.cpp" line="28"/>
@@ -11612,7 +11628,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/ToneView.qml" line="54"/>
         <source>Waveform</source>
-        <translation>Krivka</translation>
+        <translation>Zvuková vlna</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/ToneView.qml" line="78"/>
@@ -11637,12 +11653,12 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
         <source>Square</source>
-        <translation>Štvorcová</translation>
+        <translation>Štvorcova</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
         <source>Sawtooth</source>
-        <translation>Pílový zub</translation>
+        <translation>Pílovitá</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="35"/>
@@ -11652,7 +11668,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/tonegen/toneviewmodel.cpp" line="36"/>
         <source>Triangle</source>
-        <translation>Trojuholník</translation>
+        <translation>Trojuholníková</translation>
     </message>
 </context>
 <context>
@@ -11724,7 +11740,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="37"/>
         <source>seconds</source>
-        <translation>sekundy</translation>
+        <translation>sekúnd</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="45"/>
@@ -11741,9 +11757,10 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="53"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="54"/>
         <source>samples</source>
-        <translation>vzorky</translation>
+        <translation>snímok</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="31"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="63"/>
         <source>Hz</source>
         <extracomment>Abbreviation of &quot;hertz&quot;</extracomment>
@@ -11752,9 +11769,10 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="64"/>
         <source>hertz</source>
-        <translation>hertze</translation>
+        <translation>hertzov</translation>
     </message>
     <message>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="20"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="72"/>
         <source>kHz</source>
         <extracomment>Abbreviation of &quot;kilohertz&quot;</extracomment>
@@ -11763,7 +11781,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="73"/>
         <source>kilohertz</source>
-        <translation>kilohertze</translation>
+        <translation>kilohertzov</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="82"/>
@@ -11774,7 +11792,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="83"/>
         <source>decibels</source>
-        <translation>decibely</translation>
+        <translation>decibelov</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="92"/>
@@ -11791,18 +11809,19 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="101"/>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="102"/>
         <source>semitones</source>
-        <translation>poltóny</translation>
+        <translation>poltónov</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="111"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="38"/>
         <source>bpm</source>
         <extracomment>Abbreviation of &quot;beats per minute&quot;</extracomment>
-        <translation>bpm</translation>
+        <translation>dôb/m</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="112"/>
         <source>beats per minute</source>
-        <translation>údery za minútu</translation>
+        <translation>dôb za minútu</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="121"/>
@@ -11813,7 +11832,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
     <message>
         <location filename="../../src/effects/builtin_collection/common/measureunits.h" line="122"/>
         <source>degrees</source>
-        <translation>stupne</translation>
+        <translation>stupňov</translation>
     </message>
 </context>
 <context>
@@ -11828,19 +11847,19 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="17"/>
         <source>LFO frequency</source>
         <extracomment>Label of the Wahwah effect knob that sets the speed of the low-frequency oscillator (LFO), in hertz</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvencia LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="21"/>
         <source>LFO start phase</source>
         <extracomment>Label of the Wahwah effect knob that sets the start position of the low-frequency oscillator (LFO) cycle, in degrees</extracomment>
-        <translation type="unfinished"/>
+        <translation>Počiatočná fáza LFO</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="25"/>
         <source>Depth</source>
         <extracomment>Label of the Wahwah effect knob that sets how far the filter frequency moves, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Hĺbka</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="29"/>
@@ -11852,13 +11871,13 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="33"/>
         <source>Wah frequency offset</source>
         <extracomment>Label of the Wahwah effect knob that moves the whole filter sweep up or down in frequency, in percent</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvenčný posuv signálu „Kvá“</translation>
     </message>
     <message>
         <location filename="../../src/effects/builtin_collection/wahwah/wahwahsettingspecs.cpp" line="37"/>
         <source>Output gain</source>
         <extracomment>Label of the Wahwah effect knob that sets the volume of the result, in decibels</extracomment>
-        <translation type="unfinished"/>
+        <translation>Výstupný zisk</translation>
     </message>
 </context>
 <context>
@@ -11916,8 +11935,8 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="19"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="727"/>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="888"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="732"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="890"/>
         <source>Export audio</source>
         <translation>Exportovať audio</translation>
     </message>
@@ -11943,7 +11962,7 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="160"/>
         <source>File name preview</source>
-        <translation>Ukážka názvu súboru</translation>
+        <translation>Náhľad názvu súboru</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="185"/>
@@ -12017,7 +12036,7 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="220"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="380"/>
         <source>Sample rate</source>
-        <translation>Vzorkovacia frekvencia</translation>
+        <translation>Snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="523"/>
@@ -12042,7 +12061,7 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="657"/>
         <source>Rendering</source>
-        <translation>Vykresľovanie</translation>
+        <translation>Prekresľovanie</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="671"/>
@@ -12165,7 +12184,7 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="83"/>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="97"/>
         <source>Tag</source>
-        <translation>Značka</translation>
+        <translation>Príznak</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="109"/>
@@ -12183,24 +12202,24 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="141"/>
         <source>Cutoff</source>
-        <translation>Deliaca frekvencia</translation>
+        <translation>Odstrihnutie</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="160"/>
         <source>Cutoff %1</source>
-        <translation>Deliaca frekvencia %1</translation>
+        <translation>Odstrihnúť %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="184"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="346"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="353"/>
         <source>Bit rate</source>
-        <translation>(Bitový tok</translation>
+        <translation>Prenosová rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="203"/>
         <source>Bit rate %1</source>
-        <translation>Bitový tok %1</translation>
+        <translation>Prenosová rýchlosť %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="213"/>
@@ -12208,7 +12227,7 @@ Informujte, prosím, Audacity tím na https://forum.audacityteam.org/.</translat
 Some codecs may only accept specific values (128k, 192k, 256k, etc.)
 0 - automatic
 192000 - recommended</source>
-        <translation>Bitový tok (bity/sekunda) – ovplyvňuje výslednú veľkosť a kvalitu súboru
+        <translation>Prenosová rýchlosť (bity/sekunda) – ovplyvňuje výslednú veľkosť a kvalitu súboru
 Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď.)
 0 – automaticky
 192000 – odporúčané</translation>
@@ -12216,7 +12235,7 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="239"/>
         <source>Sample rate %1</source>
-        <translation>Vzorkovacia frekvencia %1</translation>
+        <translation>Snímková frekvencia %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/GeneralOptionsSection.qml" line="249"/>
@@ -12232,7 +12251,7 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
         <location filename="../../src/importexport/export/qml/Export/internal/MetadataControlPanel.qml" line="30"/>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="17"/>
         <source>Metadata editor</source>
-        <translation>Editor metadát</translation>
+        <translation>Editor metaúdajov</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/MetadataControlPanel.qml" line="46"/>
@@ -12258,7 +12277,7 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/MetadataControlPanel.qml" line="111"/>
         <source>Add tag</source>
-        <translation>Pridať značku</translation>
+        <translation>Pridať príznak</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/MPEGOptionsSection.qml" line="37"/>
@@ -12298,12 +12317,12 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
     <message>
         <location filename="../../src/importexport/labels/qml/Export/ExportLabelsDialog.qml" line="182"/>
         <source>Label tracks</source>
-        <translation>Stopy s popiskami</translation>
+        <translation>Stopy popisov</translation>
     </message>
     <message>
         <location filename="../../src/importexport/labels/qml/Export/ExportLabelsDialog.qml" line="191"/>
         <source>Included label tracks</source>
-        <translation>Zahrnuté stopy s popiskami</translation>
+        <translation>Zahrnuté stopy popiskov</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="60"/>
@@ -12318,18 +12337,18 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="336"/>
         <source>All selected audio is muted</source>
-        <translation>Všetko vybraté audio je stlmené</translation>
+        <translation>Všetko vybraté audio je umlčané</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="425"/>
         <source>There is no audio to export</source>
-        <translation type="unfinished"/>
+        <translation>Toto nie je audio na export</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="472"/>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="548"/>
         <source>untitled</source>
-        <translation>nepomenovaný</translation>
+        <translation>nepomenované</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="591"/>
@@ -12339,124 +12358,124 @@ Niektoré kodeky môžu prijímať iba konkrétne hodnoty (128k, 192k, 256k atď
     <message>
         <location filename="../../src/importexport/export/internal/au3/au3exporter.cpp" line="596"/>
         <source>There are no tracks to export</source>
-        <translation>Nie sú žiadne stopy na export</translation>
+        <translation>Toto nie sú stopy na export</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="45"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
         <source>Other…</source>
         <translation>Ostatné…</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="50"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
         <source>%1 Hz (custom)</source>
         <translation>%1 Hz (vlastné)</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="237"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="242"/>
         <source>No loop region</source>
         <translation>Žiadna oblasť slučky</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="238"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="243"/>
         <source>Export audio in loop region requires a loop in the project. Please go back, create a loop and try again.</source>
         <translation>Export audia v oblasti slučky vyžaduje slučku v projekte. Vráťte sa späť, vytvorte slučku a skúste to znova.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="249"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="254"/>
         <source>No selected audio</source>
-        <translation>Žiadne vybraté audio</translation>
+        <translation>Žiadne vybrané audio</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="250"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="255"/>
         <source>Export selected audio requires a selection of audio data in the project. Please return to the project, make a selection and then try again.</source>
         <translation>Export vybraného audia vyžaduje výber audio údajov v projekte. Vráťte sa k projektu, vyberte audio a skúste to znova.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="256"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="261"/>
         <source>No labels</source>
         <translation>Žiadne popisky</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="257"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="262"/>
         <source>Exporting labeled regions as separate audio files requires at least one label on the first label track. Please return to the project, add labels and then try again.</source>
         <translation>Export oblastí s popiskami ako samostatných zvukových súborov vyžaduje aspoň jeden popisok na prvej stope popiskov. Vráťte sa do projektu, pridajte popisky a skúste to znova.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="355"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="360"/>
         <source>LabelName</source>
         <extracomment>Placeholder for a label's name in the export file name preview</extracomment>
         <translation>NázovPopisku</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="357"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="362"/>
         <source>TrackName</source>
         <extracomment>Placeholder for a track's name in the export file name preview</extracomment>
         <translation>NázovStopy</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="578"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="583"/>
         <source>Set sample rate</source>
-        <translation>Nastaviť vzorkovaciu frekvenciu</translation>
+        <translation>Nastaviť snímkovú frekvenciu</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="728"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="733"/>
         <source>Could not export to “%1”: the destination folder could not be created. Check that the path is valid and that you have permission to write to it.</source>
         <translation>Nepodarilo sa exportovať do „%1“: cieľový priečinok sa nepodarilo vytvoriť. Skontrolujte, či je cesta platná a či máte povolenie do nej zapisovať.</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="777"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="779"/>
         <source>Export failed</source>
         <translation>Export zlyhal</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="789"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="791"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="234"/>
         <source>Do you want to overwrite?</source>
-        <translation>Chcete prepísať?</translation>
+        <translation>Chcete to prepísať?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="810"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="812"/>
         <source>Some of the files already exist. Do you want to overwrite them?</source>
         <translation>Niektoré súbory už existujú. Chcete ich prepísať?</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="820"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="822"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="232"/>
         <source>Overwrite</source>
         <translation>Prepísať</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="778"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="780"/>
         <source>Export error</source>
         <translation>Chyba exportu</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="55"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="60"/>
         <source>Full project audio</source>
         <translation>Celé audio projektu</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="56"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="61"/>
         <source>Selected audio</source>
         <translation>Vybraté audio</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="57"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="62"/>
         <source>Audio in loop region</source>
         <translation>Audio v oblasti slučky</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="58"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="63"/>
         <source>Tracks as separate audio files</source>
         <translation>Stopy ako samostatné zvukové súbory</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="59"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="64"/>
         <source>Labeled regions as separate audio files</source>
         <translation>Oblasti s popiskami ako samostatné zvukové súbory</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="889"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="891"/>
         <source>To export with custom channel mapping, master effects must be turned off temporarily.
 
 Master effects will be turned back on after export.</source>
@@ -12467,74 +12486,74 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="31"/>
         <source>Choose the output folder</source>
-        <translation type="unfinished"/>
+        <translation>Vybrať výstupný priečinok</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="132"/>
         <source>Preview</source>
-        <translation>Ukážka</translation>
+        <translation>Náhľad</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="30"/>
         <source>Auto</source>
-        <translation>Automatický</translation>
+        <translation>Automaticky</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/exportcommands.h" line="57"/>
         <location filename="../../src/importexport/export/exportcommands.h" line="91"/>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="95"/>
         <source>Project rate</source>
-        <translation type="unfinished"/>
+        <translation>Frekvencia projektu</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="40"/>
         <source>Preset: %1</source>
-        <translation type="unfinished"/>
+        <translation>Predvoľba: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="41"/>
         <source>Variable: %1</source>
-        <translation type="unfinished"/>
+        <translation>Premenlivá: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="42"/>
         <source>Average: %1</source>
-        <translation type="unfinished"/>
+        <translation>Priemerná: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="43"/>
         <source>Constant: %1</source>
-        <translation type="unfinished"/>
+        <translation>Konštantná: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="179"/>
         <source>Unknown export format: %1</source>
-        <translation type="unfinished"/>
+        <translation>Neznámy formát exportu: %1</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/internal/exportcommandoptions.cpp" line="225"/>
         <source>The export file name must contain %1 when the macro runs on files</source>
-        <translation type="unfinished"/>
+        <translation>Názov exportovaného súboru musí obsahovať %1, ak sa makro spúšťa na súboroch</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="36"/>
         <source>WAV</source>
-        <translation type="unfinished"/>
+        <translation>WAW</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="37"/>
         <source>MP3</source>
-        <translation type="unfinished"/>
+        <translation>MP3</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="38"/>
         <source>FLAC</source>
-        <translation type="unfinished"/>
+        <translation>FLAC</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="39"/>
         <source>Ogg Vorbis</source>
-        <translation type="unfinished"/>
+        <translation>Ogg Vorbis</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="43"/>
@@ -12564,7 +12583,7 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="319"/>
         <source>Bit rate mode</source>
-        <translation type="unfinished"/>
+        <translation>Režim prenosovej rýchlosti</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="325"/>
@@ -12574,7 +12593,7 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="359"/>
         <source>Bit depth</source>
-        <translation type="unfinished"/>
+        <translation>Bitová hĺbka</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportaudiostepmodel.cpp" line="361"/>
@@ -12584,12 +12603,12 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="27"/>
         <source>The output path is not valid. Use a full folder path. It can start with {ProjectDir} when the project is saved.</source>
-        <translation type="unfinished"/>
+        <translation>Cesta k výstupu nie je platná. Použite úplnú cestu k priečinku. Ak je projekt uložený, môže začínať znakom {ProjectDir}.</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/exportstepoutput.cpp" line="40"/>
         <source>Add %1 to the file name to run the macro on files</source>
-        <translation type="unfinished"/>
+        <translation>K názvu súboru pridajte %1, aby sa makro na týchto súboroch spustilo</translation>
     </message>
 </context>
 <context>
@@ -12644,7 +12663,7 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../muse/framework/extensions/extensionserrors.h" line="47"/>
         <source>Could not load plugin</source>
-        <translation>Doplnok sa nepodarilo načítať</translation>
+        <translation>Plugin sa nepodarilo načítať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/extensionserrors.h" line="48"/>
@@ -12655,22 +12674,22 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="34"/>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="100"/>
         <source>Failed to install extension</source>
-        <translation>Nepodarilo sa nainštalovať doplnok</translation>
+        <translation>Nepodarilo sa nainštalovať rozšírenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="35"/>
         <source>The extension does not contain a valid manifest file.</source>
-        <translation>Doplnok neobsahuje platný súbor manifestu.</translation>
+        <translation>Rozšírenie neobsahuje platný súbor manifestu.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="59"/>
         <source>The extension is already installed.</source>
-        <translation>Doplnok je už nainštalovaný.</translation>
+        <translation>Rozšírenie je už nainštalované.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="66"/>
         <source>This extension cannot be updated.</source>
-        <translation>Tento doplnok nemôže byť aktualizovaný.</translation>
+        <translation>Toto rozšírenie nemôže byť aktualizované.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="67"/>
@@ -12680,12 +12699,12 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="73"/>
         <source>Another version of the extension “%1” is already installed (version %2). Do you want to replace it with version %3?</source>
-        <translation>Druhá verzia doplnku “%1” je už nainštalovaná (verzia %2). Chcete ju nahradiť s verziou %3?</translation>
+        <translation>Iná verzia rozšírenia “%1” je už nainštalovaná (verzia %2). Chcete ju nahradiť s verziou %3?</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="77"/>
         <source>Update extension</source>
-        <translation>Aktualizovať doplnok</translation>
+        <translation>Aktualizovať rozšírenie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/extensions/internal/extensioninstaller.cpp" line="101"/>
@@ -12781,7 +12800,7 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
         <location filename="../../au3/libraries/au3-fft/FFT.cpp" line="366"/>
         <source>Welch</source>
         <extracomment>a proper name</extracomment>
-        <translation>Vyhýbavé</translation>
+        <translation>Welch</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-fft/FFT.cpp" line="369"/>
@@ -12837,7 +12856,7 @@ Hlavné efekty sa po exporte znova zapnú.</translation>
 Perhaps %1 is not writable or the disk is full.</source>
         <extracomment>%1 is a path where the project is about to be saved</extracomment>
         <translation>Audacity sa nepodarilo zapísať do súboru.
-Možno %1 nie je možné zapísať alebo je disk plný.</translation>
+Možno %1 nemožno zapísať alebo je disk plný.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-files/FileException.h" line="31"/>
@@ -12950,14 +12969,23 @@ Pre návrhy pre vhodné ovládače, kliknite na tlačidlo pomoc.</translation>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckGraph.qml" line="67"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="78"/>
+        <location filename="../../src/effects/builtin_collection/filtercurveeq/FilterCurveEqTooltip.qml" line="43"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqBoard.qml" line="81"/>
+        <location filename="../../src/effects/builtin_collection/graphiceq/GraphicEqFader.qml" line="100"/>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="162"/>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="70"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="80"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1288"/>
+        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/VolumeSlider.qml" line="54"/>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="167"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="64"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="112"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="71"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="91"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="110"/>
+        <location filename="../../src/effects/builtin_collection/loudness/normalizeloudnessviewmodel.cpp" line="58"/>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="110"/>
         <source>dB</source>
         <extracomment>Abbreviation of &quot;decibels&quot;, used as a unit suffix
 ----------
@@ -12975,7 +13003,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="145"/>
+        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="146"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="349"/>
         <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="105"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="155"/>
@@ -13289,7 +13317,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="106"/>
         <source>Collapse</source>
         <extracomment>Collapse a tree item</extracomment>
-        <translation>Zbaliť</translation>
+        <translation>Zvinúť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/VisibilityControls.qml" line="108"/>
@@ -13366,7 +13394,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <source>%1 KB</source>
         <comment>kilobyte</comment>
         <extracomment>Abbreviation of &quot;kilobyte&quot;, used to indicate file size</extracomment>
-        <translation>%1 KB</translation>
+        <translation>%1 kB</translation>
     </message>
     <message numerus="yes">
         <location filename="../../muse/framework/global/dataformatter.cpp" line="104"/>
@@ -13412,7 +13440,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     <message>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="132"/>
         <source>Retry</source>
-        <translation>Skúsiť znova</translation>
+        <translation>Opakovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="133"/>
@@ -13432,7 +13460,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     <message>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="139"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="140"/>
@@ -13527,7 +13555,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../muse/framework/global/utils.cpp" line="278"/>
         <location filename="../../muse/framework/global/utils.cpp" line="293"/>
         <source>B</source>
-        <translation>H</translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../../muse/framework/global/utils.cpp" line="283"/>
@@ -13552,7 +13580,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     <message>
         <location filename="../../muse/framework/global/utils.cpp" line="292"/>
         <source>B♭</source>
-        <translation>B</translation>
+        <translation>Hes</translation>
     </message>
 </context>
 <context>
@@ -14741,7 +14769,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../au3/libraries/au3-import-export/ExportPlugin.cpp" line="43"/>
         <source>Unable to export.
 Error %1</source>
-        <translation>Nie je možné exportovať.
+        <translation>Nemožno exportovať.
 Chyba %1</translation>
     </message>
     <message>
@@ -14799,7 +14827,7 @@ Audacity cannot open audio CDs directly.
 Extract (rip) the CD tracks to an audio format that 
 Audacity can import, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>“%1” je audio cd stopa. 
+        <translation>“%1” je audio CD stopa. 
 Audacity priamo neotvára audio cédečká. 
 Skonverujte tento súbor do formátu, ktorý 
 Audacity môže importovať, ako napríklad WAV alebo AIFF.</translation>
@@ -14822,7 +14850,7 @@ You need to convert it to a supported audio format, such as WAV or AIFF.</source
         <extracomment>%s will be the filename</extracomment>
         <translation>„%1“ je súbor Windows Media Audio. 
 Audacity nemôže otvoriť tento typ súboru kvôli patentovým obmedzeniam. 
-Musíte ho previesť do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
+Musíte ho konvertovať do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="722"/>
@@ -14832,7 +14860,7 @@ Otherwise, you need to convert it to a supported audio format, such as WAV or AI
         <extracomment>%s will be the filename</extracomment>
         <translation>„%1“ je súbor rozšíreného kódovania zvuku.
 Bez voliteľnej knižnice FFmpeg nemôže Audacity otvoriť tento typ súboru.
-V opačnom prípade ho musíte previesť do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
+V opačnom prípade ho musíte konvertovať do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="729"/>
@@ -14855,8 +14883,8 @@ Audacity cannot open this proprietary format.
 You need to convert it to a supported audio format, such as WAV or AIFF.</source>
         <extracomment>%s will be the filename</extracomment>
         <translation>„%1“ je mediálny súbor RealPlayer. 
-Audacity nemôže otvoriť tento proprietárny formát. 
-Musíte ho previesť do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
+Audacity nemôže otvoriť tento autorizovaný formát. 
+Musíte ho konvertovať do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="744"/>
@@ -14865,9 +14893,9 @@ Audacity cannot open this type of file.
 Try converting it to an audio file such as WAV or AIFF and 
 then import it, or record it into Audacity.</source>
         <extracomment>%s will be the filename</extracomment>
-        <translation>„%1“ je notačný súbor, nie zvukový súbor. 
+        <translation>„%1“ je notový súbor, nie zvukový súbor. 
 Audacity nedokáže otvoriť tento typ súboru. 
-Skúste ho skonvertovať na zvukový súbor, ako napríklad WAV alebo AIFF a 
+Skúste ho konvertovať na zvukový súbor, ako napríklad WAV alebo AIFF a 
 potom ho importujte alebo nahrajte do Audacity.</translation>
     </message>
     <message>
@@ -14881,7 +14909,7 @@ format, such as WAV or AIFF.</source>
         <translation>„%1“ je zvukový súbor Musepack. 
 Audacity nedokáže otvoriť tento typ súboru. 
 Ak si myslíte, že by to mohol byť súbor mp3, premenujte ho na koniec „.mp3“ 
-a skúste ho importovať znova. V opačnom prípade ho musíte previesť na podporovaný zvuk 
+a skúste ho importovať znova. V opačnom prípade ho musíte konvertovať na podporovaný zvuk 
 vo formáte WAV alebo AIFF.</translation>
     </message>
     <message>
@@ -14892,7 +14920,7 @@ You need to convert it to a supported audio format, such as WAV or AIFF.</source
         <extracomment>%s will be the filename</extracomment>
         <translation>„%1“ je zvukový súbor Wavpack. 
 Audacity nedokáže otvoriť tento typ súboru. 
-Musíte ho previesť do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
+Musíte ho konvertovať do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="768"/>
@@ -14902,7 +14930,7 @@ You need to convert it to a supported audio format, such as WAV or AIFF.</source
         <extracomment>%s will be the filename</extracomment>
         <translation>„%1“ je zvukový súbor Dolby Digital. 
 Audacity momentálne nemôže otvoriť tento typ súboru. 
-Musíte ho previesť do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
+Musíte ho konvertovať do podporovaného zvukového formátu, napríklad WAV alebo AIFF.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="776"/>
@@ -14927,7 +14955,7 @@ Musíte extrahovať zvuk do podporovaného formátu, ako je WAV alebo AIFF.</tra
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="795"/>
         <source>File “%1” not found.</source>
-        <translation>Súbor „%1“ sa nenašiel.</translation>
+        <translation>Súbor „%1“ nenájdený.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-import-export/Import.cpp" line="810"/>
@@ -15055,7 +15083,7 @@ ale žiadne z nich tomuto formátu súboru neporozumelo.</translation>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ImportFFmpeg.cpp" line="404"/>
         <source>Index[%1] Codec[%2], Language[%3], Bitrate[%4], Channels[%5], Duration[%6]</source>
         <extracomment>&quot;codec&quot; is short for a &quot;coder-decoder&quot; algorithm</extracomment>
-        <translation>Index[%1] kodek[%2], jazyk[%3], bitová rýchlosť[%4], kanály[%5], trvanie[%6]</translation>
+        <translation>Index[%1] kodek[%2], jazyk[%3], prenosová rýchlosť[%4], kanály[%5], trvanie[%6]</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="97"/>
@@ -15066,7 +15094,7 @@ ale žiadne z nich tomuto formátu súboru neporozumelo.</translation>
         <extracomment>kbps abbreviates &quot;thousands of bits per second&quot;
 ----------
 kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
-        <translation>%1 kbit/s</translation>
+        <translation>%1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="109"/>
@@ -15077,7 +15105,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="125"/>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="100"/>
         <source>Bit Rate</source>
-        <translation>Bitová rýchlosť</translation>
+        <translation>Prenosová rýchlosť</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="167"/>
@@ -15141,7 +15169,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="299"/>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="378"/>
         <source>Off</source>
-        <translation>Vypnuté</translation>
+        <translation>Vypnúť</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="299"/>
@@ -15182,7 +15210,7 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="316"/>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="392"/>
         <source>Cutoff</source>
-        <translation>Úroveň odrezania</translation>
+        <translation>Odstrihnutie</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="328"/>
@@ -15217,13 +15245,13 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="333"/>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="409"/>
         <source>Fullband</source>
-        <translation>Celé pásmo</translation>
+        <translation>Celopásmové</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="699"/>
         <source>FFmpeg : ERROR - Can’t determine format description for file “%1”.</source>
         <extracomment>%1 is the file path</extracomment>
-        <translation>FFmpeg : CHYBA - Nie je možné určiť popis formátu pre súbor „%1“.</translation>
+        <translation>FFmpeg : CHYBA - Nemožné určiť popis formátu pre súbor „%1“.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="707"/>
@@ -15234,19 +15262,19 @@ kbps is the bitrate of the MP3 file, kilobits per second</extracomment>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="718"/>
         <source>FFmpeg : ERROR - Can’t add audio stream to output file “%1”.</source>
         <extracomment>%1 is the file path</extracomment>
-        <translation>FFmpeg : CHYBA - Nie je možné pridať audio stream do výstupného súboru „%1“.</translation>
+        <translation>FFmpeg : CHYBA - Nemožno pridať audio stream do výstupného súboru „%1“.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="745"/>
         <source>FFmpeg : ERROR - Can’t open output file “%1” to write. Error code is %2.</source>
         <extracomment>%1 is the file path, %2 is the error code</extracomment>
-        <translation>FFmpeg: CHYBA - Nie je možné otvoriť výstupný súbor „%1“ na zápis. Kód chyby je %2.</translation>
+        <translation>FFmpeg: CHYBA - Nemožno otvoriť výstupný súbor „%1“ pre zápis. Kód chyby je %2.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="780"/>
         <source>FFmpeg : ERROR - Can’t write headers to output file “%1”. Error code is %2.</source>
         <extracomment>%1 is the file path, %2 is the error code</extracomment>
-        <translation>FFmpeg : CHYBA - Nie je možné zapísať hlavičky do výstupného súboru „%1“. Kód chyby je %2.</translation>
+        <translation>FFmpeg : CHYBA - Nemožno zapísať hlavičky do výstupného súboru „%1“. Kód chyby je %2.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1001"/>
@@ -15289,12 +15317,12 @@ Podpora tohto kodeku pravdepodobne nebola skompilovaná.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1173"/>
         <source>FFmpeg : ERROR - Could not get sample buffer size</source>
-        <translation>FFmpeg : CHYBA - Nemožno získať veľkosť zásobníka vzorky</translation>
+        <translation>FFmpeg : CHYBA - Nemožno získať veľkosť zásobníka snímky</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1180"/>
         <source>FFmpeg : ERROR - Could not allocate bytes for samples buffer</source>
-        <translation>FFmpeg : CHYBA - Nemožno priradiť bajty pre zásobník vzoriek</translation>
+        <translation>FFmpeg : CHYBA - Nemožno priradiť bajty pre zásobník snímok</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1189"/>
@@ -15321,7 +15349,7 @@ Podpora tohto kodeku pravdepodobne nebola skompilovaná.</translation>
         <source>Properly configured FFmpeg is required to proceed.
 You can configure it at Preferences &gt; General.</source>
         <translation>Na pokračovanie je potrebný správne nakonfigurovaný FFmpeg.
-Môžete ho nakonfigurovať v časti Nastavenia &gt; Všeobecné.</translation>
+Môžete ho nakonfigurovať cez ponuku Predvoľby &gt; Všeobecné.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1418"/>
@@ -15333,7 +15361,7 @@ Môžete ho nakonfigurovať v časti Nastavenia &gt; Všeobecné.</translation>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1452"/>
         <source>Exporting selected audio as %1</source>
         <extracomment>%1 is format description</extracomment>
-        <translation>Exportovanie vybraného audio ako %1</translation>
+        <translation>Exportovanie vybraného audia ako %1</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1455"/>
@@ -15347,36 +15375,36 @@ Môžete ho nakonfigurovať v časti Nastavenia &gt; Všeobecné.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1552"/>
         <source>Invalid sample rate</source>
-        <translation>Neplatná vzorkovacia frekvencia</translation>
+        <translation>Neplatná snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1562"/>
         <source>Resample</source>
-        <translation>Prevzorkovať</translation>
+        <translation>Presnímať</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1568"/>
         <source>The project sample rate (%1) is not supported by the current output
 file format. </source>
-        <translation>Vzorkovacia frekvencia projektu (%1) nie je podporovaná aktuálnym formátom
+        <translation>Snímková frekvencia projektu (%1) nie je podporovaná aktuálnym formátom
 výstupného súboru. </translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1571"/>
         <source>The project sample rate (%1) and bit rate (%2 kbps) combination is not
 supported by the current output file format. </source>
-        <translation>Kombinácia vzorkovacej frekvencie projektu (%1) a bitovej rýchlosti (%2 kbit/s) nie je
+        <translation>Kombinácia snímkovej frekvencie projektu (%1) a prenosovej rýchlosti (%2 kb/s) nie je
 podporovaná aktuálnym formátom výstupného súboru. </translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1574"/>
         <source>You may resample to one of the rates below.</source>
-        <translation>Môžete je prevzorkovať na jednu z frekvencií uvedených nižšie.</translation>
+        <translation>Môžete je presnímkovať na jednu z frekvencií uvedených nižšie.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/ExportFFmpeg.cpp" line="1581"/>
         <source>Sample Rates</source>
-        <translation>Vzorkovacie frekvencie</translation>
+        <translation>Snímkové frekvencie</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ffmpeg/FFmpeg.cpp" line="74"/>
@@ -15483,7 +15511,7 @@ Stav: %1</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-flac/ExportFLAC.cpp" line="378"/>
         <source>Exporting the selected audio as FLAC</source>
-        <translation>Exportovanie vybraného audio ako FLAC</translation>
+        <translation>Exportovanie vybraného audia ako FLAC</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-flac/ExportFLAC.cpp" line="379"/>
@@ -15503,7 +15531,7 @@ Stav: %1</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="356"/>
         <source>Cannot export MP2 with this sample rate and bit rate</source>
-        <translation>Nemožno exportovať MP2 s touto vzorkovacou frekvenciou a bitovou rýchlosťou</translation>
+        <translation>Nemožno exportovať MP2 s touto snímkovou frekvenciou a prenosovou rýchlosťou</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="366"/>
@@ -15517,12 +15545,12 @@ Stav: %1</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="381"/>
         <source>Exporting selected audio at %1 kbps</source>
-        <translation>Exportovanie vybraného audia pri %1 kbit/s</translation>
+        <translation>Exportovanie vybraného audia pri %1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="383"/>
         <source>Exporting the audio at %1 kbps</source>
-        <translation>Exportovanie audia pri %1 kbit/s</translation>
+        <translation>Exportovanie audia pri %1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp2/ExportMP2.cpp" line="111"/>
@@ -15592,32 +15620,32 @@ Stav: %1</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="443"/>
         <source>Excessive, 320 kbps</source>
-        <translation>Nadmerné, 320 kbps</translation>
+        <translation>Nadbytočná, 320 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="444"/>
         <source>Extreme, 220-260 kbps</source>
-        <translation>Extrémna, 220-260 kbit/s</translation>
+        <translation>Extrémna, 220-260 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="445"/>
         <source>Standard, 170-210 kbps</source>
-        <translation>Štandardná, 170-210 kbit/s</translation>
+        <translation>Štandardná, 170-210 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="446"/>
         <source>Medium, 145-185 kbps</source>
-        <translation>Stredná, 145-185 kbit/s</translation>
+        <translation>Stredná, 145-185 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="450"/>
         <source>Excessive</source>
-        <translation>Nadmerné</translation>
+        <translation>Nadbytočné</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="451"/>
         <source>Extreme</source>
-        <translation>Extrémny</translation>
+        <translation>Extrémna</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="452"/>
@@ -15632,7 +15660,7 @@ Stav: %1</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="479"/>
         <source>Bit Rate Mode</source>
-        <translation>Režim bitovej rýchlosti</translation>
+        <translation>Režim prenosovej rýchlosti</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="491"/>
@@ -15729,7 +15757,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1627"/>
         <source>Could not initialize MP3 encoding library!</source>
-        <translation>Nemožno inicializovať MP3 enkódovaciu knižnicu!</translation>
+        <translation>Nemožno inicializovať MP3 knižnicu kódovania!</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1639"/>
@@ -15739,7 +15767,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1724"/>
         <source>Unable to initialize MP3 stream</source>
-        <translation>Nemožno inicializovať MP3 tok</translation>
+        <translation>Nemožno inicializovať MP3 stream</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1758"/>
@@ -15764,12 +15792,12 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1768"/>
         <source>Exporting selected audio at %1 Kbps</source>
-        <translation>Exportovanie vybraného audia pri %1 kbit/s</translation>
+        <translation>Exportovanie vybraného audia pri %1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1769"/>
         <source>Exporting the audio at %1 Kbps</source>
-        <translation>Exportovanie audia pri %1 kbit/s</translation>
+        <translation>Exportovanie audia pri %1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="1816"/>
@@ -15784,7 +15812,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="2003"/>
         <source>(Built-in)</source>
-        <translation>(vstavané)</translation>
+        <translation>(Zabudované)</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-mpg123/ImportMP3_MPG123.cpp" line="21"/>
@@ -15795,12 +15823,12 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="284"/>
         <source>%1 kbit/s</source>
         <extracomment>kbit/s abbreviates &quot;kilobits per second&quot;</extracomment>
-        <translation>%1 kilobajt za sekundu</translation>
+        <translation>%1 kb/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="99"/>
         <source>Quality %1 (~%2 kbit/s)</source>
-        <translation type="unfinished"/>
+        <translation>Kvalita %1 (~%2 kbit/s)</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="204"/>
@@ -15820,7 +15848,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="274"/>
         <source>Unable to export - problem creating stream</source>
-        <translation>Nemožno exportovať - problém vytvárania toku</translation>
+        <translation>Nemožno exportovať - problém vytvárania streamu</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ExportOGG.cpp" line="295"/>
@@ -15865,7 +15893,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ImportOGG.cpp" line="398"/>
         <source>Invalid Vorbis bitstream header</source>
-        <translation>Neplatná hlavička bitového toku Vorbis</translation>
+        <translation>Neplatná hlavička bitového streamu Vorbis</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-ogg/ImportOGG.cpp" line="401"/>
@@ -15881,7 +15909,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="344"/>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="404"/>
         <source>Auto</source>
-        <translation>Automatický</translation>
+        <translation>Automaticky</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="345"/>
@@ -15911,7 +15939,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="578"/>
         <source>Unsupported sample rate</source>
-        <translation>Nepodporovaná vzorkovacia frekvencia</translation>
+        <translation>Nepodporovaná snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="605"/>
@@ -15926,48 +15954,48 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="638"/>
         <source>Unable to create Opus encoder</source>
-        <translation>Nie je možné vytvoriť kodér Opus</translation>
+        <translation>Nemožno vytvoriť kódovač Opus</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="645"/>
         <source>Unable to set bitrate</source>
-        <translation>Nie je možné nastaviť formát vzorkovania</translation>
+        <translation>Nemožno nastaviť formát vzorkovania</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="652"/>
         <source>Unable to set complexity</source>
-        <translation>Nie je možné nastaviť zložitosť</translation>
+        <translation>Nemožno nastaviť zložitosť</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="659"/>
         <source>Unable to set bandwidth</source>
-        <translation>Nie je možné nastaviť šírku pásma</translation>
+        <translation>Nemožno nastaviť šírku pásma</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="666"/>
         <source>Unable to set VBR mode</source>
-        <translation>Nie je možné nastaviť režim VBR</translation>
+        <translation>Nemožno nastaviť režim VBR</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="674"/>
         <source>Unable to set CVBR mode</source>
-        <translation>Nie je možné nastaviť režim CVBR</translation>
+        <translation>Nemožno nastaviť režim CVBR</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="685"/>
         <source>Unable to get lookahead</source>
-        <translation>Nie je možné získať náhľad</translation>
+        <translation>Nemožno získať náhľad</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="693"/>
         <source>Failed to calculate correct preskip</source>
-        <translation>Nepodarilo sa vypočítať správny preskok</translation>
+        <translation>Zlyhanie pri výpočte správneho preskoku</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="783"/>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="825"/>
         <source>Failed to encode input buffer</source>
-        <translation>Nepodarilo sa zakódovať vstupný buffer</translation>
+        <translation>Zlyhanie pri kódovaní vstupného zásobníky</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="37"/>
@@ -15983,7 +16011,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="41"/>
         <source>buffer too small</source>
-        <translation>príliš malá vyrovnávacia pamäť</translation>
+        <translation>príliš malý zásobník</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="43"/>
@@ -16021,17 +16049,17 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="123"/>
         <source>Buffer overflow in OGG packet</source>
-        <translation>Preplnenie vyrovnávacej pamäte v pakete OGG</translation>
+        <translation>Preplnenie zásobníka v pakete OGG</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="253"/>
         <source>Unable to write OGG page header</source>
-        <translation>Nie je možné zapísať hlavičku stránky OGG</translation>
+        <translation>Nemožno zapísať hlavičku stránky OGG</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ExportOpus.cpp" line="257"/>
         <source>Unable to write OGG page</source>
-        <translation>Nie je možné zapísať stránku OGG</translation>
+        <translation>Nemožno zapísať stránku OGG</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ImportOpus.cpp" line="22"/>
@@ -16066,12 +16094,12 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ImportOpus.cpp" line="360"/>
         <source>invalid stream structure</source>
-        <translation>neplatná štruktúra toku</translation>
+        <translation>neplatná štruktúra streamu</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ImportOpus.cpp" line="362"/>
         <source>stream is not seekable</source>
-        <translation>nie je možné preskočiť tok</translation>
+        <translation>v streame nemožno vyhľadávať</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-opus/ImportOpus.cpp" line="364"/>
@@ -16082,7 +16110,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
         <location filename="../../au3/modules/import-export/mod-opus/ImportOpus.cpp" line="394"/>
         <source>Failed to decode Opus file: %1</source>
         <extracomment>%1 is the error message</extracomment>
-        <translation>Nepodarilo sa dekódovať súbor Opus: %1</translation>
+        <translation>Zlyhanie pri dekódovaní súboru Opus: %1</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-pcm/ExportPCM.cpp" line="141"/>
@@ -16123,7 +16151,7 @@ Stiahnite si najnovšiu verziu „LAME for Audacity“.</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-pcm/ExportPCM.cpp" line="618"/>
         <source>Cannot export audio in this format.</source>
-        <translation>Audio nie je možné exportovať v tomto formáte.</translation>
+        <translation>Audio nemožno exportovať v tomto formáte.</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-pcm/ExportPCM.cpp" line="632"/>
@@ -16165,7 +16193,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="450"/>
         <source>Unable to create target file for writing</source>
-        <translation>Nie je možné vytvoriť cieľový súbor na zápis</translation>
+        <translation>Nemožno vytvoriť cieľový súbor na zápis</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="468"/>
@@ -16180,7 +16208,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="46"/>
         <source>Low Quality (Fast)</source>
-        <translation>Nízka kvalita (Rýchlo)</translation>
+        <translation>Nízka kvalita (Rýchle)</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="47"/>
@@ -16190,7 +16218,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="48"/>
         <source>High Quality (Slow)</source>
-        <translation>Vysoká kvalita (Pomaly)</translation>
+        <translation>Vysoká kvalita (Pomalé)</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="49"/>
@@ -16206,7 +16234,7 @@ Libsndfile hovorí „%2“</translation>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="59"/>
         <source>%1 bps</source>
         <extracomment>bps abbreviates &quot;bits per sample&quot;</extracomment>
-        <translation>%1 bps</translation>
+        <translation>%1 b/s</translation>
     </message>
     <message>
         <location filename="../../au3/modules/import-export/mod-wavpack/ExportWavPack.cpp" line="90"/>
@@ -16263,7 +16291,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="23"/>
         <source>Cut and close gap on all tracks</source>
-        <translation>Vystrihnúť a zavrieť medzeru na všetkých stopách</translation>
+        <translation>Vystrihnúť a zavrieť medzeru vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="28"/>
@@ -16273,27 +16301,27 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="30"/>
         <source>Paste and make room on this track</source>
-        <translation>Prilepiť a spraviť miesto na tejto stope</translation>
+        <translation>Prilepiť a vytvoriť miesto na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="32"/>
         <source>Paste and make room on all tracks</source>
-        <translation>Prilepiť a spraviť miesto vo všetkých stopách</translation>
+        <translation>Prilepiť a vytvoriť miesto vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="37"/>
         <source>Delete and leave gap</source>
-        <translation>Vymazať a zanechať medzeru</translation>
+        <translation>Zmazať a nechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>Vymazať a zavrieť medzeru na tejto stope</translation>
+        <translation>Zmazať a zavrieť medzeru na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Vymazať a zavrieť medzeru na všetkých stopách</translation>
+        <translation>Zmazať a zavrieť medzeru vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="45"/>
@@ -16313,7 +16341,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labelcontextmenumodel.cpp" line="53"/>
         <source>Delete and…</source>
-        <translation>Vymazať a…</translation>
+        <translation>Zmazať a…</translation>
     </message>
 </context>
 <context>
@@ -16356,7 +16384,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../au3/libraries/au3-label-track/LabelTrack.cpp" line="798"/>
         <source>One or more saved labels could not be read.</source>
-        <translation>Jeden alebo viac uložených nápisov nemožno prečítať.</translation>
+        <translation>Jeden alebo viac uložených popiskov nemožno prečítať.</translation>
     </message>
 </context>
 <context>
@@ -16389,7 +16417,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../muse/framework/languages/languageserrors.h" line="55"/>
         <source>Error while removing language directory</source>
-        <translation>Chyba pri odstraňovaní jazykového adresára</translation>
+        <translation>Chyba pri odstraňovaní priečinka jazyka</translation>
     </message>
     <message>
         <location filename="../../muse/framework/languages/languageserrors.h" line="57"/>
@@ -16412,7 +16440,7 @@ Libsndfile hovorí „%2“</translation>
     <message>
         <location filename="../../muse/framework/learn/qml/Muse/Learn/internal/Playlist.qml" line="148"/>
         <source>Sorry, we are unable to load these videos right now</source>
-        <translation>Toto video momentálne nie je možné načítať</translation>
+        <translation>Prepáčte, toto video momentálne nemožno načítať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/learn/qml/Muse/Learn/LearnPage.qml" line="96"/>
@@ -16492,12 +16520,12 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="21"/>
         <source>Edit macro</source>
-        <translation type="unfinished"/>
+        <translation>Upraviť makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="105"/>
         <source>Search commands</source>
-        <translation type="unfinished"/>
+        <translation>Vyhľadať príkaz</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="261"/>
@@ -16509,7 +16537,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="275"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="150"/>
         <source>Run on files…</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť na súboroch…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="293"/>
@@ -16519,42 +16547,42 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/AvailableCommandsList.qml" line="34"/>
         <source>Available commands</source>
-        <translation type="unfinished"/>
+        <translation>Dostupné príkazy</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Moving %1. Use the up and down arrows to move it. Press Escape to stop.</source>
-        <translation type="unfinished"/>
+        <translation>Posun %1. Na posun používajte šípky nahor a nadol. Stlačením klávesy Escape zastavíte.</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Move %1</source>
-        <translation type="unfinished"/>
+        <translation>Posunúť %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="248"/>
         <source>Step %1</source>
-        <translation type="unfinished"/>
+        <translation>Krok %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="354"/>
         <source>Actions for %1</source>
-        <translation type="unfinished"/>
+        <translation>Akcie pre %1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="396"/>
         <source>Edit command</source>
-        <translation type="unfinished"/>
+        <translation>Upraviť príkaz</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="412"/>
         <source>Move up</source>
-        <translation type="unfinished"/>
+        <translation>Posunúť hore</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="417"/>
         <source>Move down</source>
-        <translation type="unfinished"/>
+        <translation>Posunúť dole</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="423"/>
@@ -16565,17 +16593,17 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="430"/>
         <source>Command menu</source>
-        <translation type="unfinished"/>
+        <translation>Ponuka príkazu</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="27"/>
         <source>Macro commands</source>
-        <translation type="unfinished"/>
+        <translation>Príkazy makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="96"/>
         <source>Step</source>
-        <translation type="unfinished"/>
+        <translation>Krok</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="128"/>
@@ -16585,17 +16613,17 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="160"/>
         <source>Actions</source>
-        <translation type="unfinished"/>
+        <translation>Akcie</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="258"/>
         <source>Double-click a command, or drag it, to add it to your macro</source>
-        <translation type="unfinished"/>
+        <translation>Dvojitým kliknutím na príkaz alebo jeho pretiahnutím ho pridáte do svojho makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="107"/>
         <source>Run macro “%1”</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť makro „%1“</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="142"/>
@@ -16610,67 +16638,67 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="154"/>
         <source>Export…</source>
-        <translation type="unfinished"/>
+        <translation>Exportovať…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="167"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="89"/>
         <source>Macro menu</source>
-        <translation type="unfinished"/>
+        <translation>Ponuka makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="46"/>
         <source>Macros</source>
-        <translation type="unfinished"/>
+        <translation>Makrá</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="64"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="18"/>
         <source>New macro</source>
-        <translation type="unfinished"/>
+        <translation>Nové makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="69"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="29"/>
         <source>Rename macro</source>
-        <translation type="unfinished"/>
+        <translation>Premenovať makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="73"/>
         <source>Export macro…</source>
-        <translation type="unfinished"/>
+        <translation>Exportovať makro…</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="78"/>
         <source>Remove all steps</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="82"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="88"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="94"/>
         <source>Delete macro</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="26"/>
         <source>Queued</source>
-        <translation type="unfinished"/>
+        <translation>V poradí</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="28"/>
         <source>Processing</source>
-        <translation type="unfinished"/>
+        <translation>Spracovávanie</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="30"/>
         <source>Complete</source>
-        <translation type="unfinished"/>
+        <translation>Kompletné</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="32"/>
         <source>Failed</source>
-        <translation>Zlyhal</translation>
+        <translation>Zlyhalo</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="34"/>
@@ -16680,7 +16708,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="43"/>
         <source>File path</source>
-        <translation type="unfinished"/>
+        <translation>Cesta k súboru</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="55"/>
@@ -16690,22 +16718,22 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroManagerPanel.qml" line="89"/>
         <source>You don’t have any macros yet</source>
-        <translation type="unfinished"/>
+        <translation>Zatiaľ nemáte žiadne makrá</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="76"/>
         <source>Macro name</source>
-        <translation type="unfinished"/>
+        <translation>Názov makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="124"/>
         <source>A macro with this name already exists</source>
-        <translation type="unfinished"/>
+        <translation>Makro s týmto názvom už existuje</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="22"/>
         <source>Run on files</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť na súboroch</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="103"/>
@@ -16715,162 +16743,163 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="160"/>
         <source>Step %1 of “%2”: %3</source>
-        <translation type="unfinished"/>
+        <translation>Krok %1 of “%2”: %3</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="165"/>
         <source>The macro uses steps that do not exist:
 %1</source>
-        <translation type="unfinished"/>
+        <translation>Makro používa kroky, ktoré neexistujú:
+%1</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="197"/>
         <source>macro “%1”</source>
-        <translation type="unfinished"/>
+        <translation>makro „%1“</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="292"/>
         <source>The remaining steps need an open project</source>
-        <translation type="unfinished"/>
+        <translation>Na vykonanie zostávajúcich krokov je potrebný otvorený projekt</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="328"/>
         <source>The step type “%1” is not available</source>
-        <translation type="unfinished"/>
+        <translation>Typ kroku „%1“ nie je k dispozícii</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="339"/>
         <source>Macro “%1” not found</source>
-        <translation type="unfinished"/>
+        <translation>Makro „%1“ nebolo nájdené</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="377"/>
         <source>“%1” ran successfully</source>
-        <translation type="unfinished"/>
+        <translation>„%1“ prebehlo úspešne</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="378"/>
         <source>%n step(s) applied to the project</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n krok uplatnený v projekte</numerusform><numerusform>%n kroky uplatnené v projekte</numerusform><numerusform>%n krokov uplatnených v projekte</numerusform><numerusform>%n krokov uplatnených v projekte</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="381"/>
         <source>Macro completed</source>
-        <translation type="unfinished"/>
+        <translation>Makro dokončené</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="393"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="17"/>
         <source>The macro could not be completed</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo dokončiť</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="90"/>
         <source>macro has no name</source>
-        <translation type="unfinished"/>
+        <translation>makro nemá názov</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="104"/>
         <source>macro step has no macro name</source>
-        <translation type="unfinished"/>
+        <translation>krok makra nemá názov makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="114"/>
         <source>custom macro step has no id</source>
-        <translation type="unfinished"/>
+        <translation>vlastný krok makra nemá ID</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macroserialization.cpp" line="123"/>
         <source>macro step has an invalid command</source>
-        <translation type="unfinished"/>
+        <translation>krok makra obsahuje neplatný príkaz</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="125"/>
         <source>Macro “%1” calls itself</source>
-        <translation type="unfinished"/>
+        <translation>Makro „%1“ volá samo seba</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="126"/>
         <source>Macro “%1” calls itself through “%2”</source>
-        <translation type="unfinished"/>
+        <translation>Makro „%1“ sa volá prostredníctvom „%2“</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrosrepository.cpp" line="338"/>
         <source>Invalid macro file</source>
-        <translation type="unfinished"/>
+        <translation>Neplatný súbor makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="41"/>
         <source>The macro could not be renamed</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo premenovať</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="83"/>
         <source>“%1” will be deleted</source>
-        <translation type="unfinished"/>
+        <translation>„%1“ bude odstránené</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="84"/>
         <source>“%1” is used by other macros. Deleting it will also remove it from: %2</source>
-        <translation type="unfinished"/>
+        <translation>„%1“ sa používa v iných makrách. Jeho vymazaním sa odstráni aj z: %2</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="104"/>
         <source>The macro could not be deleted</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo odstrániť</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="114"/>
         <source>Export macro</source>
-        <translation type="unfinished"/>
+        <translation>Exportovať makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="121"/>
         <source>The macro could not be exported</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo exportovať</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="104"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="109"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="127"/>
         <source>Import macro</source>
-        <translation type="unfinished"/>
+        <translation>Importovať makro</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="155"/>
         <source>Macro files</source>
-        <translation type="unfinished"/>
+        <translation>Súbory makra</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macrocommandsmodel.cpp" line="413"/>
         <source>The macro could not be saved</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo uložiť</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="131"/>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="145"/>
         <source>The macro could not be imported</source>
-        <translation type="unfinished"/>
+        <translation>Makro sa nepodarilo importovať</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="195"/>
         <source>Some commands of this macro are not available</source>
-        <translation type="unfinished"/>
+        <translation>Niektoré príkazy tohto makra nie sú k dispozícii</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="196"/>
         <source>The macro can be imported, but it will fail at these steps:</source>
-        <translation type="unfinished"/>
+        <translation>Makro je možné importovať, avšak v týchto krokoch dôjde k chybe:</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="206"/>
         <source>Replace macro?</source>
-        <translation type="unfinished"/>
+        <translation>Nahradiť makro?</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="207"/>
         <source>A macro named “%1” already exists. Do you want to replace it?</source>
-        <translation type="unfinished"/>
+        <translation>Makro s názvom „%1“ už existuje. Chcete ho nahradiť?</translation>
     </message>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="48"/>
@@ -16880,7 +16909,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="56"/>
         <source>Select files</source>
-        <translation type="unfinished"/>
+        <translation>Vybrať súbor</translation>
     </message>
 </context>
 <context>
@@ -16899,7 +16928,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/Dither.cpp" line="371"/>
         <source>Triangle</source>
         <comment>dither</comment>
-        <translation>Trojuholník</translation>
+        <translation>Trojuholníkové</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/Dither.cpp" line="372"/>
@@ -16918,7 +16947,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="60"/>
         <source>C♯</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>C♯</translation>
+        <translation>Cis</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="62"/>
@@ -16932,7 +16961,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="64"/>
         <source>D♯</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>D♯</translation>
+        <translation>Dis</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="66"/>
@@ -16954,7 +16983,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="70"/>
         <source>F♯</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>F♯</translation>
+        <translation>Fis</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="72"/>
@@ -16968,7 +16997,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="74"/>
         <source>G♯</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>G♯</translation>
+        <translation>Gis</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="76"/>
@@ -16982,7 +17011,7 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="78"/>
         <source>A♯</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>A♯</translation>
+        <translation>Ais</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="80"/>
@@ -16990,37 +17019,37 @@ Mastering MuseScore navyše obsahuje podpornú komunitu hudobníkov s diskusným
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="134"/>
         <source>B</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>B</translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="87"/>
         <source>D♭</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>D♭</translation>
+        <translation>Des</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="91"/>
         <source>E♭</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>E♭</translation>
+        <translation>Es</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="97"/>
         <source>G♭</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>G♭</translation>
+        <translation>Ges</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="101"/>
         <source>A♭</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>A♭</translation>
+        <translation>As</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="105"/>
         <source>B♭</source>
         <extracomment>Name of a musical note in the 12-tone chromatic scale</extracomment>
-        <translation>B♭</translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-math/PitchName.cpp" line="114"/>
@@ -17102,7 +17131,7 @@ pohyblivej čiarke</translation>
     <message>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="70"/>
         <source>tag</source>
-        <translation>značka</translation>
+        <translation>príznak</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="72"/>
@@ -17110,113 +17139,71 @@ pohyblivej čiarke</translation>
         <translation>hodnota</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="119"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="148"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
         <source>XML files</source>
         <translation>Súbory XML</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="131"/>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="160"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="143"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="172"/>
         <source>Save</source>
         <translation>Uložiť</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="164"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="176"/>
         <source>Error saving template</source>
         <translation>Chyba pri ukladaní šablóny</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="165"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="177"/>
         <source>Unable to save metadata template into given file.</source>
-        <translation>Nie je možné uložiť šablónu metadát do daného súboru.</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="67"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="37"/>
-        <source>TITLE</source>
-        <translation>Názov</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="68"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="38"/>
-        <source>ARTIST</source>
-        <translation>Interpret</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="69"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="39"/>
-        <source>ALBUM</source>
-        <translation>Album</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="70"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="40"/>
-        <source>TRACKNUMBER</source>
-        <translation>Číslo stopy</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="71"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="41"/>
-        <source>YEAR</source>
-        <translation>Rok</translation>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="72"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="42"/>
-        <source>GENRE</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location filename="../../src/importexport/export/view/metadatamodel.h" line="73"/>
-        <location filename="../../src/project/internal/au3/au3metadata.h" line="43"/>
-        <source>COMMENTS</source>
-        <translation>Poznámky</translation>
-    </message>
-    <message>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="131"/>
-        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="170"/>
-        <source>Error loading template</source>
-        <translation>Chyba pri načítavaní šablóny</translation>
+        <translation>Nemožno uložiť šablónu metaúdajov do daného súboru.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/au3/au3metadata.cpp" line="132"/>
         <location filename="../../src/project/internal/au3/au3metadata.cpp" line="171"/>
+        <source>Error loading template</source>
+        <translation>Chyba pri načítavaní šablóny</translation>
+    </message>
+    <message>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="133"/>
+        <location filename="../../src/project/internal/au3/au3metadata.cpp" line="172"/>
         <source>Unable to load metadata template from given file.</source>
-        <translation>Nie je možné načítať šablónu metadát z daného súboru.</translation>
+        <translation>Nemožno načítať šablónu metaúdajov z daného súboru.</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="99"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="40"/>
         <source>Artist name</source>
-        <translation>Meno interpreta</translation>
+        <translation>Meno interpréta</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="100"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="39"/>
         <source>Track title</source>
         <translation>Názov stopy</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="101"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="41"/>
         <source>Album title</source>
         <translation>Názov albumu</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="102"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="42"/>
         <source>Track number</source>
         <translation>Číslo stopy</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="103"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="44"/>
         <source>Genre</source>
         <translation>Žáner</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="104"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="43"/>
         <source>Year</source>
         <translation>Rok</translation>
     </message>
     <message>
-        <location filename="../../src/project/types/projectmeta.h" line="105"/>
+        <location filename="../../src/importexport/export/view/metadatamodel.cpp" line="45"/>
         <source>Comments</source>
         <translation>Komentáre</translation>
     </message>
@@ -17234,7 +17221,7 @@ pohyblivej čiarke</translation>
 
 Error: %2</source>
         <extracomment>%1 is the module name, %2 is the system error message</extracomment>
-        <translation>Nie je možné načítať modul „%1“.
+        <translation>Nemožno načítať modul „%1“.
 
 Chyba: %2</translation>
     </message>
@@ -17312,17 +17299,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="414"/>
         <source>Overwrite the plug-in file %1?</source>
-        <translation>Prepísať súbor rozšírenia %1?</translation>
+        <translation>Prepísať súbor pluginu %1?</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="417"/>
         <source>Plug-in already exists</source>
-        <translation>Rozšírenie už existuje</translation>
+        <translation>Plugin už existuje</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="440"/>
         <source>Plug-in file is in use. Failed to overwrite</source>
-        <translation>Súbor rozšírenia sa používa. Zlyhalo jeho prepísanie</translation>
+        <translation>Súbor pluginu sa používa. Zlyhalo jeho prepísanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-module-manager/PluginManager.cpp" line="462"/>
@@ -17366,17 +17353,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="37"/>
         <source>Delete and leave gap</source>
-        <translation>Vymazať a nechať medzeru</translation>
+        <translation>Zmazať a nechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="39"/>
         <source>Delete and close gap on this track</source>
-        <translation>Vymazať a zavrieť medzeru na tejto stope</translation>
+        <translation>Zmazať a zavrieť medzeru na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="41"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Vymazať a zavrieť medzeru vo všetkých stopách</translation>
+        <translation>Zmazať a zavrieť medzeru vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="49"/>
@@ -17386,7 +17373,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="50"/>
         <source>Delete and…</source>
-        <translation>Vymazať a…</translation>
+        <translation>Zmazať a…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/multiclipcontextmenumodel.cpp" line="56"/>
@@ -17400,12 +17387,12 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../muse/framework/multiwindows/internal/multiwindowscommandsregister.cpp" line="36"/>
         <source>Multiinstances</source>
-        <translation type="unfinished"/>
+        <translation>Viacnásobné inštancie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/multiwindows/internal/multiwindowscommandsregister.cpp" line="37"/>
         <source>Show multiwindows info</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť viacoknové info</translation>
     </message>
 </context>
 <context>
@@ -17433,7 +17420,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="51"/>
         <source>Previous section</source>
-        <translation>Predchádzajúca sekcia</translation>
+        <translation>Predošlá sekcia</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="52"/>
@@ -17453,7 +17440,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="67"/>
         <source>Previous panel</source>
-        <translation>Predchádzajúci panel</translation>
+        <translation>Predošlý panel</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="68"/>
@@ -17568,7 +17555,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../muse/framework/ui/internal/navigationcommandsregister.cpp" line="156"/>
         <source>Navigate trigger control</source>
-        <translation>Prejsť na späšťací ovládací prvok</translation>
+        <translation>Prejsť na spúšťací ovládací prvok</translation>
     </message>
 </context>
 <context>
@@ -17682,7 +17669,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="723"/>
         <source>0100 days 024 h 060 m 060 s</source>
         <extracomment>Format string for displaying time in days, hours, minutes and * seconds. Change the 'days' to the word for days, 'h' to the abbreviation * for hours, 'm' to the abbreviation for minutes and 's' to the * abbreviation for seconds. Don't change the numbers unless there aren't * 24 hours in a day in your locale</extracomment>
-        <translation>0100 dni 024 h 060 m 060 s</translation>
+        <translation>0100 dní 024 h 060 m 060 s</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="735"/>
@@ -17693,7 +17680,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="736"/>
         <source>centiseconds</source>
-        <translation>stotiny</translation>
+        <translation>stotiny sekúnd</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="748"/>
@@ -17705,25 +17692,25 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="761"/>
         <source>0100 h 060 m 060 s+&gt;# samples</source>
         <extracomment>Format string for displaying time in hours, minutes, seconds * and samples. Change the 'h' to the abbreviation for hours, 'm' to the * abbreviation for minutes, 's' to the abbreviation for seconds and * translate samples . Don't change the numbers * unless there aren't 60 seconds in a minute in your locale. * The decimal separator is specified using '&lt;' if your language uses a ',' or * to '&gt;' if your language uses a '.'.</extracomment>
-        <translation>0100 h 060 m 060 s+&gt;# vzorky</translation>
+        <translation>0100 h 060 m 060 s+&gt;# snímky</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="769"/>
         <source>samples</source>
         <extracomment>Name of time display format that shows time in samples (at the * current project sample rate). For example the number of a sample at 1 * second into a recording at 44.1KHz would be 44,100.</extracomment>
-        <translation>vzorky</translation>
+        <translation>snímok</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="774"/>
         <source>01000,01000,01000 samples|#</source>
         <extracomment>Format string for displaying time in samples (lots of samples). * Change the ',' to the 1000s separator for your locale, and translate * samples. If 1000s aren't a base multiple for your number system, then you * can change the numbers to an appropriate one, and put a 0 on the front</extracomment>
-        <translation>01000,01000,01000 vzoriek|#</translation>
+        <translation>01000,01000,01000 snímok|#</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="780"/>
         <source>hh:mm:ss + film frames (24 fps)</source>
         <extracomment>Name of time display format that shows time in hours, minutes, * seconds and frames at 24 frames per second (commonly used for films)</extracomment>
-        <translation>hh:mm:ss + filmových snímok (24 fps)</translation>
+        <translation>hh:mm:ss + filmových snímok (24 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="788"/>
@@ -17735,7 +17722,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="794"/>
         <source>film frames (24 fps)</source>
         <extracomment>Name of time display format that shows time in frames (lots of * frames) at 24 frames per second (commonly used for films)</extracomment>
-        <translation>filmové snímky (24 fps)</translation>
+        <translation>filmové snímky (24 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="799"/>
@@ -17783,7 +17770,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="846"/>
         <source>hh:mm:ss + PAL frames (25 fps)</source>
         <extracomment>Name of time display format that shows time in hours, minutes, * seconds and frames at PAL TV frame rate (used for European TV)</extracomment>
-        <translation>hh:mm:ss + PAL snímky (25 fps)</translation>
+        <translation>hh:mm:ss + PAL snímky (25 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="853"/>
@@ -17795,7 +17782,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="859"/>
         <source>PAL frames (25 fps)</source>
         <extracomment>Name of time display format that shows time in frames at PAL * TV frame rate (used for European TV)</extracomment>
-        <translation>PAL snímky (25 fps)</translation>
+        <translation>PAL snímky (25 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="864"/>
@@ -17804,10 +17791,11 @@ Nenačíta sa.</translation>
         <translation>01000,01000 snímky|25</translation>
     </message>
     <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="870"/>
         <source>hh:mm:ss + CDDA frames (75 fps)</source>
         <extracomment>Name of time display format that shows time in hours, minutes, * seconds and frames at CD Audio frame rate (75 frames per second)</extracomment>
-        <translation>hh:mm:ss + CDDA snímky (75 fps)</translation>
+        <translation>hh:mm:ss + CDDA snímky (75 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="877"/>
@@ -17819,7 +17807,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="883"/>
         <source>CDDA frames (75 fps)</source>
         <extracomment>Name of time display format that shows time in frames at CD * Audio frame rate (75 frames per second)</extracomment>
-        <translation>CDDA snímky (75 fps)</translation>
+        <translation>CDDA snímky (75 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="888"/>
@@ -17836,7 +17824,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="909"/>
         <source>centihertz</source>
-        <translation>centihertz</translation>
+        <translation>stotiny hertzov</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="915"/>
@@ -17853,7 +17841,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="922"/>
         <source>hertz</source>
-        <translation>hertz</translation>
+        <translation>hertzov</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/formatters/ParsedNumericConverterFormatter.cpp" line="943"/>
@@ -17907,7 +17895,7 @@ Nenačíta sa.</translation>
         <location filename="../../au3/libraries/au3-numeric-formats/NumericConverterFormats.cpp" line="86"/>
         <source>hh:mm:ss + samples</source>
         <extracomment>Name of time display format that shows time in hours, * minutes, seconds and samples (at the current project sample rate)</extracomment>
-        <translation>hh:mm:ss + vzorky</translation>
+        <translation>hh:mm:ss + snímky</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-numeric-formats/NumericConverterFormats.cpp" line="92"/>
@@ -17994,7 +17982,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="89"/>
         <source>RMS</source>
-        <translation>RMS</translation>
+        <translation>RMS (efektívna hodnota signálu)</translation>
     </message>
     <message>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="93"/>
@@ -18054,7 +18042,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
         <source>Triangle</source>
-        <translation>Trojuholník</translation>
+        <translation>Trojuholníkové</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
@@ -18064,15 +18052,15 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/TimeSignaturePopup.qml" line="44"/>
         <source>Time signature</source>
-        <translation>Časové predznamenanie</translation>
+        <translation>Taktový predpis</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/au3/au3trackplaybackcontrol.cpp" line="39"/>
         <source>Moved volume slider</source>
-        <translation>Posunutý posuvník hlasitosti</translation>
+        <translation>Posunutý posúvač hlasitosti</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="89"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="91"/>
         <location filename="../../src/playback/internal/au3/au3trackplaybackcontrol.cpp" line="40"/>
         <source>Volume</source>
         <translation>Hlasitosť</translation>
@@ -18089,7 +18077,7 @@ Nenačíta sa.</translation>
         <translation>Vyváženie</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="79"/>
+        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="81"/>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="137"/>
         <source>Playback volume</source>
         <translation>Hlasitosť prehrávania</translation>
@@ -18104,7 +18092,7 @@ Nenačíta sa.</translation>
         <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="61"/>
         <source>Playback meter settings</source>
         <extracomment>Tooltip of the playback meter settings button</extracomment>
-        <translation>Nastavenia metra prehrávania</translation>
+        <translation>Nastavenia merača prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="30"/>
@@ -18180,7 +18168,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1230"/>
         <source>Unable to rescan audio devices</source>
-        <translation>Nedá sa znova preskenovať zvukové zariadenia</translation>
+        <translation>Nemožno znova preskenovať zvukové zariadenia</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1239"/>
@@ -18195,17 +18183,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1255"/>
         <source>Unable to change audio settings</source>
-        <translation>Nie je možné zmeniť nastavenia zvuku</translation>
+        <translation>Nemožno zmeniť nastavenia zvuku</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1264"/>
         <source>The audio stream could not be restored after changing the audio settings.</source>
-        <translation>Po zmene nastavení zvuku nebolo možné obnoviť tok zvuku.</translation>
+        <translation>Po zmene nastavení zvuku nebolo možné obnoviť stream zvuku.</translation>
     </message>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1266"/>
         <source>Audio settings</source>
-        <translation>Nastavenia zvuku</translation>
+        <translation>Audio nastavenia</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="39"/>
@@ -18221,12 +18209,12 @@ Nenačíta sa.</translation>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="48"/>
         <source>Playing at %1%</source>
         <extracomment>%1 is the playback speed, as a percentage of the normal speed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Prehrávanie na %1%</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="52"/>
         <source>Paused</source>
-        <translation type="unfinished"/>
+        <translation>Pozastavené</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/playbackstatusmodel.cpp" line="55"/>
@@ -18258,7 +18246,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/AdvancedPreferencesPage.qml" line="72"/>
         <source>Preference</source>
-        <translation>Nastavenie</translation>
+        <translation>Preferencia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/AdvancedPreferencesPage.qml" line="74"/>
@@ -18318,17 +18306,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="32"/>
         <source>Buffer and latency</source>
-        <translation>Vyrovnávacia pamäť a latencia</translation>
+        <translation>Zásobník a oneskorenie</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="45"/>
         <source>Buffer length</source>
-        <translation>Dĺžka vyrovnávacej pamäte</translation>
+        <translation>Dĺžka zásobníka</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="71"/>
         <source>Latency compensation</source>
-        <translation>Kompenzácia latencie</translation>
+        <translation>Kompenzácia omeškania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="105"/>
@@ -18343,7 +18331,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ClipStyleSection.qml" line="69"/>
         <source>Colorful</source>
-        <translation>Farebný</translation>
+        <translation>Farebná</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ClipStyleSection.qml" line="100"/>
@@ -18353,17 +18341,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="88"/>
         <source>Playback device</source>
-        <translation>Prehrávacie zariadenie</translation>
+        <translation>Zariadenie prehrávania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="66"/>
         <source>Recording device</source>
-        <translation>Zariadenie prehrávania</translation>
+        <translation>Zariadenie nahrávania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="105"/>
         <source>Recording channels</source>
-        <translation>Nahrávacie kanály</translation>
+        <translation>Kanály nahrávania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="15"/>
@@ -18438,7 +18426,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LanguagesSection.qml" line="80"/>
         <source>Restart required</source>
-        <translation>Je potrebný reštart</translation>
+        <translation>Vyžaduje sa reštart</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeterDbRangeSection.qml" line="15"/>
@@ -18503,7 +18491,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
         <source>Hear other tracks while recording (overdub)</source>
-        <translation type="unfinished"/>
+        <translation>Počas nahrávania počúvať ďalšie skladby (prehrávanie)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
@@ -18529,27 +18517,27 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="32"/>
         <source>Sample rate</source>
-        <translation>Frekvencia vzorkovania</translation>
+        <translation>Snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="46"/>
         <source>Default sample rate</source>
-        <translation>Predvolená frekvencia vzorkovania</translation>
+        <translation>Predvolená snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="66"/>
         <source>Default sample format</source>
-        <translation>Predvolený formát vzorkovania</translation>
+        <translation>Predvolený formát snímania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="89"/>
         <source>Custom sample rate</source>
-        <translation>Vlastná frekvencia vzorkovania</translation>
+        <translation>Vlastná snímková frekvencia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="110"/>
         <source>Default sample rates and formats apply to newly created tracks only. Recording into existing tracks will use the track’s sample rate and format instead.</source>
-        <translation>Predvolené vzorkovacie frekvencie a formáty sa vzťahujú iba na novovytvorené stopy. Nahrávanie do existujúcich stôp bude namiesto toho používať vzorkovaciu frekvenciu a formát stopy.</translation>
+        <translation>Predvolené snímkové frekvencie a formáty sa vzťahujú iba na novovytvorené stopy. Nahrávanie do existujúcich stôp bude namiesto toho používať snímkovú frekvenciu a formát stopy.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramSelectionSection.qml" line="17"/>
@@ -18579,17 +18567,17 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>High-contrast theme</source>
-        <translation>Téma vysokého kontrastu</translation>
+        <translation>Motív vysokého kontrastu</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>Theme</source>
-        <translation>Téma</translation>
+        <translation>Motív</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="80"/>
         <source>Follow system theme</source>
-        <translation>Nasledovať systémovú tému</translation>
+        <translation>Nasledovať systémový motív</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="95"/>
@@ -18599,7 +18587,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="34"/>
         <source>UI colors</source>
-        <translation>UI farby</translation>
+        <translation>Farby užívateľského rozhrania</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="50"/>
@@ -18640,7 +18628,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/PreferencesDialog.qml" line="31"/>
         <source>Preferences</source>
-        <translation>Nastavenia</translation>
+        <translation>Predvoľby</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="129"/>
@@ -18699,7 +18687,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/importexport/export/view/customffmpegpreferencesmodel.cpp" line="189"/>
         <source>Locate %1</source>
-        <translation>Nájsť %1</translation>
+        <translation>Lokalizovať %1</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="44"/>
@@ -18717,22 +18705,22 @@ Nenačíta sa.</translation>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="55"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="39"/>
         <source>Audio settings are already being changed.</source>
-        <translation>Nastavenia zvuku sa už zmenili.</translation>
+        <translation>Nastavenia audia už boli zmenené.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="57"/>
         <source>The selected audio settings are invalid.</source>
-        <translation>Vybraté nastavenia zvuku sú neplatné.</translation>
+        <translation>Vybraté nastavenia audia sú neplatné.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="59"/>
         <source>The selected audio routing is invalid.</source>
-        <translation>Vybrané smerovanie zvuku je neplatné.</translation>
+        <translation>Vybrané smerovanie audia je neplatné.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="61"/>
         <source>No usable audio API is available.</source>
-        <translation>Nie je k dispozícii žiadne použiteľné zvukové rozhranie API.</translation>
+        <translation>Nie je k dispozícii žiadne použiteľné audio rozhranie API.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="63"/>
@@ -18743,7 +18731,7 @@ Nenačíta sa.</translation>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="65"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="43"/>
         <source>The active audio stream could not be stopped.</source>
-        <translation>Aktívny zvukový tok sa nepodarilo zastaviť.</translation>
+        <translation>Aktívny stream audia sa nepodarilo zastaviť.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="67"/>
@@ -18753,40 +18741,40 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="93"/>
         <source>System default: %1</source>
-        <translation>Predvolené nastavenie systému: %1</translation>
+        <translation>Predvolené systémom: %1</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="161"/>
         <source>The audio stream could not be restored after changing the audio settings.</source>
-        <translation>Po zmene nastavení zvuku nebolo možné obnoviť tok zvuku.</translation>
+        <translation>Po zmene nastavení audia nebolo možné obnoviť stream audia.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="173"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="274"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="256"/>
         <source>The previous audio state could not be restored.</source>
-        <translation>Predošlý stav zvuku sa nepodarilo obnoviť.</translation>
+        <translation>Predošlý stav audia sa nepodarilo obnoviť.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="174"/>
         <source>Unable to apply audio settings</source>
-        <translation>Nie je možné použiť nastavenia zvuku</translation>
+        <translation>Nemožno použiť nastavenia zvuku</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="265"/>
         <source>The audio stream could not be restored after closing the ASIO settings.</source>
-        <translation>Po zatvorení nastavení ASIO nebolo možné obnoviť tok zvuku.</translation>
+        <translation>Po zatvorení nastavení ASIO nebolo možné obnoviť stream audia.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="275"/>
         <source>Unable to open ASIO settings</source>
-        <translation>Nie je možné otvoriť nastavenia ASIO</translation>
+        <translation>Nemožno otvoriť nastavenia ASIO</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="522"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="535"/>
         <source>Other</source>
-        <translation>Ostatné</translation>
+        <translation>Iné</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="68"/>
@@ -18795,10 +18783,11 @@ Nenačíta sa.</translation>
         <translation>Vaša verzia „%1“ je aktuálna.</translation>
     </message>
     <message>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/GeneralPreferencesPage.qml" line="87"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="101"/>
         <source>System default</source>
-        <translation>Predvolené nastavenie systému</translation>
+        <translation>Predvolené systémom</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="184"/>
@@ -18827,12 +18816,12 @@ Nenačíta sa.</translation>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="270"/>
         <source>Audio settings</source>
         <extracomment>Used as the title of the Audio settings preferences page and of related warning dialogs</extracomment>
-        <translation>Nastavenia zvuku</translation>
+        <translation>Audio nastavenia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="41"/>
         <source>The default audio settings are invalid.</source>
-        <translation>Predvolené nastavenia zvuku sú neplatné.</translation>
+        <translation>Predvolené nastavenia audia sú neplatné.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="48"/>
@@ -18867,7 +18856,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="223"/>
         <source>Export</source>
-        <translation>Export</translation>
+        <translation>Exportovať</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="229"/>
@@ -18882,12 +18871,12 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="258"/>
         <source>Unable to reset audio settings</source>
-        <translation>Nie je možné obnoviť nastavenia zvuku</translation>
+        <translation>Nemožno obnoviť nastavenia zvuku</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="265"/>
         <source>The audio stream could not be restored after resetting the audio settings.</source>
-        <translation>Po resetovaní nastavení zvuku nebolo možné obnoviť tok zvuku.</translation>
+        <translation>Po resetovaní nastavení audia nebolo možné obnoviť stream audia.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="14"/>
@@ -18902,12 +18891,12 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="47"/>
         <source>Crossfade</source>
-        <translation>Prelínanie</translation>
+        <translation>Krížové prelínanie</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="29"/>
         <source>Music imports</source>
-        <translation>Importovanie hudby</translation>
+        <translation>Importy hudby</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="45"/>
@@ -18942,7 +18931,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="100"/>
         <source>The directory does not exist</source>
-        <translation>Adresár neexistuje</translation>
+        <translation>Priečinok neexistuje</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="111"/>
@@ -18957,7 +18946,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="53"/>
         <source>Choose custom LV2 plugins location</source>
-        <translation>Zvoľte  vlastné umiestnenie pluginov LV2</translation>
+        <translation>Zvoľte vlastné umiestnenie pluginov LV2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="87"/>
@@ -18972,7 +18961,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="27"/>
         <source>Use device sample rate</source>
-        <translation>Použiť vzorkovaciu frekvenciu zariadenia</translation>
+        <translation>Použiť snímkovú frekvenciu zariadenia</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="42"/>
@@ -18987,7 +18976,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ExportBehaviorSection.qml" line="25"/>
         <source>Show ‘How would you like to export?’ dialog</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť dialógové okno „Ako chcete exportovať?“</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="15"/>
@@ -19002,22 +18991,22 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="42"/>
         <source>Always save to cloud</source>
-        <translation type="unfinished"/>
+        <translation>Vždy ukladať do cloudu</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="55"/>
         <source>Always save to computer</source>
-        <translation type="unfinished"/>
+        <translation>Vždy ukladať do počítača</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="15"/>
         <source>Sound activated recording</source>
-        <translation type="unfinished"/>
+        <translation>Nahrávanie aktivované zvukom</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="22"/>
         <source>Turn on sound activated recording</source>
-        <translation type="unfinished"/>
+        <translation>Zapnúť nahrávanie aktivované zvukom</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="14"/>
@@ -19027,22 +19016,22 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="33"/>
         <source>Default track visualization</source>
-        <translation type="unfinished"/>
+        <translation>Pôvodná vizualizácia stopy</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="56"/>
         <source>Default ruler format</source>
-        <translation type="unfinished"/>
+        <translation>Pôvodný formát pravítka</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="85"/>
         <source>Default audio track name</source>
-        <translation type="unfinished"/>
+        <translation>Pôvodný názov zvukovej stopy</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="65"/>
         <source>Waveform</source>
-        <translation>Krivka</translation>
+        <translation>Zvuková vlna</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="66"/>
@@ -19056,29 +19045,34 @@ Nenačíta sa.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="75"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="247"/>
         <source>Linear (amp)</source>
         <translation>Lineárna (amp)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="76"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="245"/>
         <source>Logarithmic (dB)</source>
         <translation>Logaritmická (dB)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="77"/>
+        <location filename="../../src/projectscene/view/trackruler/trackrulermodel.cpp" line="246"/>
         <source>Linear (dB)</source>
         <translation>Lineárna (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="15"/>
         <source>Play-at-speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Preferences section for audio playback at speeds above or below normal.</extracomment>
+        <translation>Prehrávanie normálnou rýchlosťou</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="22"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="33"/>
         <source>Preserve pitch when playing at speed</source>
-        <translation type="unfinished"/>
+        <extracomment>Checkbox in the Speed menu and Preferences. When selected, the pitch stays the same during faster or slower playback.</extracomment>
+        <translation>Pri rýchlom prehrávaní zachovať výšku tónu</translation>
     </message>
 </context>
 <context>
@@ -19123,7 +19117,7 @@ Nenačíta sa.</translation>
         <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="70"/>
         <location filename="../../src/project/internal/audacityproject.cpp" line="17"/>
         <source>Untitled project</source>
-        <translation>Projekt bez názvu</translation>
+        <translation>Nepomenovaný projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="82"/>
@@ -19173,7 +19167,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="477"/>
         <source>Unable to load online files</source>
-        <translation>Nie je možné načítať online súbory</translation>
+        <translation>Nemožno načítať online súbory</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="497"/>
@@ -19189,7 +19183,7 @@ Nenačíta sa.</translation>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="522"/>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="236"/>
         <source>You are not signed in</source>
-        <translation>Nie ste prihlásený/á</translation>
+        <translation>Nie ste prihlásený</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="523"/>
@@ -19219,7 +19213,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="191"/>
         <source>Unable to load online projects</source>
-        <translation>Nie je možné načítať online projekty</translation>
+        <translation>Nemožno načítať online projekty</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="211"/>
@@ -19344,7 +19338,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="447"/>
         <source>Open other…</source>
-        <translation>Otvoriť ostatné…</translation>
+        <translation>Otvoriť iné…</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="116"/>
@@ -19354,7 +19348,7 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="158"/>
         <source>Publish your finished projects on Audio.com</source>
-        <translation>Uverejniť vaše hotové projekty na Audio.com</translation>
+        <translation>Uverejniť vaše hotové projekty na audio.com</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
@@ -19397,7 +19391,7 @@ Nenačíta sa.</translation>
         <translation>Načítanie projektu zlyhalo</translation>
     </message>
     <message>
-        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="741"/>
+        <location filename="../../src/importexport/export/view/exportpreferencesmodel.cpp" line="746"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="796"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="845"/>
         <source>All supported files</source>
@@ -19446,12 +19440,12 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="712"/>
         <source>Upload project to audio.com…</source>
-        <translation>Nahrať projekt na Audio.com…</translation>
+        <translation>Nahrať projekt na audio.com…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="797"/>
         <source>Audacity project files</source>
-        <translation>Audacity projektové súbory</translation>
+        <translation>Projektové súbory Audacity</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="798"/>
@@ -19509,12 +19503,12 @@ Nenačíta sa.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="783"/>
         <source>Project not saved</source>
-        <translation type="unfinished"/>
+        <translation>Projekt nebol uložený</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="800"/>
         <source>Network error</source>
-        <translation>Network error</translation>
+        <translation>Chyba siete</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="689"/>
@@ -19554,7 +19548,7 @@ Tento súbor môžete spravovať z vašej aktualizovanej stránky projektov na a
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="849"/>
         <source>Streaming files</source>
-        <translation>Vysielajúce súbory</translation>
+        <translation>Streamovanie súborov</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="850"/>
@@ -19589,25 +19583,27 @@ Tento súbor môžete spravovať z vašej aktualizovanej stránky projektov na a
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1068"/>
         <source>Use default location</source>
-        <translation type="unfinished"/>
+        <translation>Použiť pôvodné umiestnenie</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1071"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1086"/>
         <source>Could not create a new project</source>
-        <translation type="unfinished"/>
+        <translation>Nepodarilo sa vytvoriť nový projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1072"/>
         <source>The temporary files location is not accessible: %1
 
 Use the default location instead? It can be changed later in Preferences.</source>
-        <translation type="unfinished"/>
+        <translation>K umiestneniu dočasných súborov nie je možné získať prístup: %1
+
+Chcete namiesto toho použiť predvolené umiestnenie? Neskôr ho môžete zmeniť v ponuke Predvoľby.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1087"/>
         <source>Make sure the temporary files location is accessible: %1</source>
-        <translation type="unfinished"/>
+        <translation>Uistite sa, že je umiestnenie dočasných súborov prístupné: %1</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1183"/>
@@ -19635,12 +19631,12 @@ Use the default location instead? It can be changed later in Preferences.</sourc
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1379"/>
         <source>Recover…</source>
-        <translation type="unfinished"/>
+        <translation>Zotavenie…</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1382"/>
         <source>Open the project recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Spustite nástroj na obnovu projektu</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="585"/>
@@ -19655,7 +19651,7 @@ Use the default location instead? It can be changed later in Preferences.</sourc
     <message>
         <location filename="../../src/project/internal/projectconfiguration.cpp" line="161"/>
         <source>Untitled</source>
-        <translation>Nepomenovaný</translation>
+        <translation>Nepomenované</translation>
     </message>
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="40"/>
@@ -19693,7 +19689,7 @@ Na tomto mieste sa nedá nájsť ani sa k nemu nedá získať prístup. Ak je ul
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="57"/>
         <source>This file cannot be opened due to access restrictions</source>
-        <translation>Tento súbor nie je možné otvoriť z dôvodu obmedzení prístupu</translation>
+        <translation>Tento súbor nemožno otvoriť z dôvodu obmedzení prístupu</translation>
     </message>
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="58"/>
@@ -19721,7 +19717,7 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
     <message>
         <location filename="../../src/project/projecterrors.cpp" line="70"/>
         <source>“%1” contains audio but no project document.</source>
-        <translation type="unfinished"/>
+        <translation>„%1“ obsahuje audio, ale žiadny projektový dokument.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
@@ -19731,17 +19727,17 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="203"/>
         <source>A channel of a stereo track is missing.</source>
-        <translation type="unfinished"/>
+        <translation>Chýba jeden kanál stereofónnej stopy.</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="216"/>
         <source>A clip has negative length after trimming</source>
-        <translation type="unfinished"/>
+        <translation>Po orezaní má strih zápornú dĺžku</translation>
     </message>
     <message>
         <location filename="../../src/au3wrap/internal/au3project.cpp" line="223"/>
         <source>“%1” is damaged: %2</source>
-        <translation type="unfinished"/>
+        <translation>„%1“ je poškodený: %2</translation>
     </message>
 </context>
 <context>
@@ -19771,7 +19767,7 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/SqliteSampleBlock.cpp" line="1079"/>
         <source>Discarding undo/redo history</source>
-        <translation>Vymazať históriu návratu a obnovy</translation>
+        <translation>Zmazať históriu krokov späť/vpred</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/DBConnection.cpp" line="92"/>
@@ -19798,7 +19794,7 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/DBConnection.cpp" line="243"/>
         <source>Checkpointing project</source>
-        <translation>Projekt kontrolného bodu</translation>
+        <translation>Vytvorenie kontrolných bodov projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/DBConnection.cpp" line="249"/>
@@ -19818,7 +19814,7 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
         <source>Could not write to %1.
 </source>
         <extracomment>%1 is the file path</extracomment>
-        <translation>Nemožno zapisovať do %1
+        <translation>Nemožno zapisovať do %1.
 </translation>
     </message>
     <message>
@@ -19835,7 +19831,7 @@ Odstráňte ochranu proti zápisu skontrolovaním vlastností súboru, uistením
 
 %1</source>
         <extracomment>%1 is the name of the savepoint</extracomment>
-        <translation>Nepodarilo sa vytvoriť bod uloženia:
+        <translation>Zlyhanie pri vytváraní bodu uloženia:
 
 %1</translation>
     </message>
@@ -19858,12 +19854,12 @@ Directories Preferences.</source>
         <extracomment>%1 is the drive or volume name</extracomment>
         <translation>Na jednotke %1 je veľmi málo voľného miesta.
 Zvoľte prosím iný dočasný priečinok v
-nastaveniach priečinkov.</translation>
+priečinku predvolieb.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="493"/>
         <source>Failed to open the project’s database</source>
-        <translation>Nepodarilo sa otvoriť databázu projektu</translation>
+        <translation>Zlyhanie pri otváraní databázy projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="553"/>
@@ -19871,19 +19867,19 @@ nastaveniach priečinkov.</translation>
 
 %1</source>
         <extracomment>%1 is the database file path</extracomment>
-        <translation>Nepodarilo sa otvoriť databázový súbor:
+        <translation>Zlyhanie pri otváraní databázového súboru:
 
 %1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="612"/>
         <source>Failed to discard connection</source>
-        <translation>Nepodarilo sa prerušiť spojenie</translation>
+        <translation>Zlyhanie pri prerušovaní spojenia</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="642"/>
         <source>Failed to restore connection</source>
-        <translation>Nepodarilo sa obnoviť pripojenie</translation>
+        <translation>Zlyhanie pri obnove pripojenia</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="687"/>
@@ -19891,7 +19887,7 @@ nastaveniach priečinkov.</translation>
 
 %1</source>
         <extracomment>%1 is the SQL command that failed to execute</extracomment>
-        <translation>Nepodarilo sa vykonať príkaz projektového súboru:
+        <translation>Zlyhanie pri vykonávaní príkazu projektového súboru:
 
 %1</translation>
     </message>
@@ -19901,12 +19897,12 @@ nastaveniach priečinkov.</translation>
 (Unable to create the required temporary files)</source>
         <extracomment>An error message.</extracomment>
         <translation>Projekt je v priečinku, ktorý je iba na čítanie.
-Nie je možné vytvoriť požadované dočasné súbory.</translation>
+(Nemožno vytvoriť požadované dočasné súbory)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="801"/>
         <source>This is not an Audacity project file</source>
-        <translation>Toto nie je projektový súbor Audacity</translation>
+        <translation>Toto nie je súbor projektu Audacity</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="817"/>
@@ -19927,22 +19923,22 @@ Súbor môže byť poškodený alebo len na čítanie.</translation>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="853"/>
         <source>Unable to initialize the project file</source>
-        <translation>Nie je možné spustiť projektový súbor</translation>
+        <translation>Nemožno spustiť súbor projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="987"/>
         <source>Failed to rollback transaction during import</source>
-        <translation>Návrat transakcie počas importu sa nepodaril</translation>
+        <translation>Zlyhanie pri návrate transakcie počas importu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1011"/>
         <source>Unable to attach destination database</source>
-        <translation>Nie je možné pripojiť cieľovú databázu</translation>
+        <translation>Nemožno pripojiť cieľovú databázu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1022"/>
         <source>Unable to switch to fast journaling mode</source>
-        <translation>Nie je možné prepnúť do režimu rýchleho zápisu</translation>
+        <translation>Nemožno prepnúť do režimu rýchleho zápisu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1068"/>
@@ -19952,7 +19948,7 @@ Súbor môže byť poškodený alebo len na čítanie.</translation>
 
 %1</source>
         <extracomment>%1 is the SQL command that could not be prepared</extracomment>
-        <translation>Nie je možné pripraviť príkaz pre projektový súbor:
+        <translation>Nemožno pripraviť príkaz pre súbor projektu:
 
 %1</translation>
     </message>
@@ -19970,15 +19966,15 @@ The following command failed:
 
 %1</source>
         <extracomment>%1 is the SQL command that failed</extracomment>
-        <translation>Aktualizácia projektového súboru zlihala.
-Nasledujúci príkaz zlihal:
+        <translation>Aktualizácia projektového súboru zlyhala.
+Nasledujúci príkaz zlyhal:
 
 %1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1148"/>
         <source>Failed to copy the project history.</source>
-        <translation>Skopírovanie histórie projektu zlyhalo.</translation>
+        <translation>Zlyhanie pri kopírovaní histórie projektu.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1182"/>
@@ -20008,7 +20004,7 @@ Tipy na uvoľnenie miesta získate kliknutím na tlačidlo Pomocník.</translati
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1550"/>
         <source>Compacting project</source>
-        <translation>Údržba projektu</translation>
+        <translation>Zhutňovanie projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1648"/>
@@ -20025,7 +20021,7 @@ Tipy na uvoľnenie miesta získate kliknutím na tlačidlo Pomocník.</translati
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1662"/>
         <source>(Recovered)</source>
         <extracomment>E.g this is recovered audio that had been lost.</extracomment>
-        <translation>(Obnovené)</translation>
+        <translation>(Zotavené)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1762"/>
@@ -20038,12 +20034,12 @@ Používate Audacity %2. Pokiaľ tento súbor chcete otvoriť, mali by ste prejs
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1767"/>
         <source>Can’t open project file</source>
-        <translation>Nie je možné otvoriť súbor projektu</translation>
+        <translation>Nemožno otvoriť súbor projektu</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1886"/>
         <source>Failed to remove the autosave information from the project file.</source>
-        <translation>Nepodarilo sa odstrániť automaticky uložené údaje z projektového súboru.</translation>
+        <translation>Zlyhanie pri odstraňovaní automaticky uložených údajov zo súboru projektu.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1939"/>
@@ -20052,7 +20048,10 @@ The following command failed:
 
 %1</source>
         <extracomment>%1 is the SQL command that failed</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zlyhanie pri načítaní súboru projektu.
+Zlyhal nasledujúci príkaz:
+
+%1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2009"/>
@@ -20060,7 +20059,7 @@ The following command failed:
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2069"/>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2082"/>
         <source>Unable to bind to blob</source>
-        <translation>Nie je možné vytvoriť väzbu na blob</translation>
+        <translation>Nemožno sa naviazať na Blob</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2182"/>
@@ -20070,7 +20069,7 @@ The following command failed:
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2221"/>
         <source>Unable to parse project information.</source>
-        <translation>Nie je možné analyzovať informácie o projekte.</translation>
+        <translation>Nemožno analyzovať informácie o projekte.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="2321"/>
@@ -20103,7 +20102,7 @@ on the storage device.
 
 %1</source>
         <extracomment>%1 is the underlying error message</extracomment>
-        <translation>Zlihalo otvorenie projektu. Možno je to kvôli nedostatku miesta na vašom úložisku.
+        <translation>Zlyhanie pri otváraní projektu. Možno je to kvôli nedostatku miesta na vašom úložisku.
 
 %1</translation>
     </message>
@@ -20114,7 +20113,7 @@ on the storage device.
 
 %1</source>
         <extracomment>%1 is the underlying error message</extracomment>
-        <translation>Zlihalo načítanie uložených automatických údajov. Môže to byť kvôli miestu na vašom úložisku.
+        <translation>Zlyhalo načítanie uložených automatických údajov. Môže to byť kvôli miestu na vašom úložisku.
 
 %1</translation>
     </message>
@@ -20168,7 +20167,7 @@ pohyblivej čiarke</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="117"/>
         <source>Would you also like to share your music on Audio.com?</source>
-        <translation>Napriek tomu chcete zdieľať svoju hudbu na Audio.com?</translation>
+        <translation>Napriek tomu chcete zdieľať svoju hudbu na audio.com?</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="126"/>
@@ -20178,7 +20177,7 @@ pohyblivej čiarke</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="145"/>
         <source>You can change this setting in Preferences at any time.</source>
-        <translation>Toto nastavenie môžete kedykoľvek zmeniť v nastaveniach.</translation>
+        <translation>Toto nastavenie môžete kedykoľvek zmeniť v ponuke Predvoľby.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="165"/>
@@ -20227,7 +20226,7 @@ pohyblivej čiarke</translation>
     <message>
         <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="106"/>
         <source>Export to computer</source>
-        <translation type="unfinished"/>
+        <translation>Exportovať do počítača</translation>
     </message>
 </context>
 <context>
@@ -20276,7 +20275,7 @@ pohyblivej čiarke</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="470"/>
         <source>Legacy project</source>
-        <translation>Starý projekt</translation>
+        <translation>Zataralý projekt</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="495"/>
@@ -20445,7 +20444,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="548"/>
         <source>Unable to connect to Audio.com</source>
-        <translation>Nedá sa pripojiť na Audio.com</translation>
+        <translation>Nedá sa pripojiť na audio.com</translation>
     </message>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="162"/>
@@ -20481,7 +20480,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="199"/>
         <source>Share on Audio.com</source>
-        <translation>Zdieľať na Audio.com</translation>
+        <translation>Zdieľať na audio.com</translation>
     </message>
     <message>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="203"/>
@@ -20516,12 +20515,12 @@ Skúste to znova a vyberte pôvodný názov.</translation>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="863"/>
         <source>Audio.com returned an unknown error code: %1.</source>
         <extracomment>%1 will be replaced with the error code that audio.com returned, which is a number.</extracomment>
-        <translation>Audio.com vrátil neznámy kód chyby: %1.</translation>
+        <translation>Stránka audio.com vrátila neznámy kód chyby: %1.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="866"/>
         <source>Audio.com returned an unknown error code.</source>
-        <translation>Audio.com vrátil neznámy kód chyby.</translation>
+        <translation>Stránka audio.com vrátila neznámy kód chyby.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="868"/>
@@ -20540,7 +20539,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/realtimeeffectlistmodel.cpp" line="294"/>
         <source>Master</source>
-        <translation>Master</translation>
+        <translation>Hlavné</translation>
     </message>
 </context>
 <context>
@@ -20548,107 +20547,107 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Zotavenie projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
         <source>Another program changed the project at the same time</source>
-        <translation type="unfinished"/>
+        <translation>V tom istom čase projekt upravil aj iný program</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
         <source>There is not enough free disk space or no write permission</source>
-        <translation type="unfinished"/>
+        <translation>Nie je dostatok voľného miesta na disku alebo chýba oprávnenie na zápis</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
         <source>A newer version of Audacity saved this project</source>
-        <translation type="unfinished"/>
+        <translation>Tento projekt bol uložený v novšej verzii Audacity</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
         <source>This file is not a readable Audacity project</source>
-        <translation type="unfinished"/>
+        <translation>Tento súbor nie je čitateľným projektom Audacity</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
         <source>This tool cannot repair this damage yet</source>
-        <translation type="unfinished"/>
+        <translation>Tento nástroj zatiaľ nedokáže toto poškodenie opraviť</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
         <source>The recovered project failed its final check and was deleted</source>
-        <translation type="unfinished"/>
+        <translation>Obnovený projekt neprešiel záverečnou kontrolou a bol odstránený</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
         <source>An internal error stopped the recovery tool</source>
-        <translation type="unfinished"/>
+        <translation>Vnútorná chyba spôsobila zastavenie nástroja zotavenia</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
         <source>1. Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Bezstratové zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
         <source>Best case, restores the full project with no quality loss</source>
-        <translation type="unfinished"/>
+        <translation>V najlepšom prípade sa obnoví celý projekt bez straty kvality</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
         <source>2. Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Stratové zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
         <source>Replaces missing audio with silence of the same length</source>
-        <translation type="unfinished"/>
+        <translation>Chýbajúci zvuk nahradí tichom rovnakej dĺžky</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
         <source>3. Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>3. Zotavenie databázy</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
         <source>Last resort for severely corrupted files</source>
-        <translation type="unfinished"/>
+        <translation>Posledná možnosť v prípade vážne poškodených súborov</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
         <source>Lossless recovery</source>
-        <translation type="unfinished"/>
+        <translation>Bezstratové zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
         <source>Lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Stratové zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
         <source>Database recovery</source>
-        <translation type="unfinished"/>
+        <translation>Zotavenie databázy</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
         <source>PASSED</source>
-        <translation type="unfinished"/>
+        <translation>SCHVÁLENÉ</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
         <source>FAILED</source>
-        <translation type="unfinished"/>
+        <translation>ZLYHALO</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
         <source>NOT CHECKED</source>
-        <translation type="unfinished"/>
+        <translation>NEZAŠKRTNUTÉ</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
         <source>Your original file was not changed</source>
-        <translation type="unfinished"/>
+        <translation>Váš pôvodný súbor nebol zmenený</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
@@ -20669,99 +20668,99 @@ Skúste to znova a vyberte pôvodný názov.</translation>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
         <source>“%1”, clip “%2”: %3 s to %4 s</source>
         <extracomment>A missing piece of audio: the track name, the clip name, then its start and end in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>„%1“, strih „%2“: %3 s až %4 s</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
         <source>Send diagnostics report</source>
-        <translation type="unfinished"/>
+        <translation>Odoslať diagnostickú správu</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
         <source>Run lossy recovery</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť stratové zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
         <source>Open project</source>
-        <translation type="unfinished"/>
+        <translation>Otvoriť projekt</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
         <source>Select a project to recover</source>
-        <translation type="unfinished"/>
+        <translation>Vyberte projekt na zotavenie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
         <source>Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</source>
-        <translation type="unfinished"/>
+        <translation>Vyberte súbor projektu Audacity (.aup4) a my ho analyzujeme, aby sme vám pomohli zistiť, aké možnosti obnovy sú k dispozícii.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
         <source>Project file path</source>
-        <translation type="unfinished"/>
+        <translation>Cesta k súboru projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
         <source>Browse</source>
-        <translation>Prechádzať</translation>
+        <translation>Prehľadávať</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
         <source>Audacity projects</source>
-        <translation type="unfinished"/>
+        <translation>Projekt Audacity</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
         <source>This project is open in Audacity. Close it, then try again.</source>
-        <translation type="unfinished"/>
+        <translation>Tento projekt je otvorený v Audacity. Zatvorte ho a skúste to znova.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Running project recovery</source>
-        <translation type="unfinished"/>
+        <translation>Spustené zotavenie projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Analyzing your project</source>
-        <translation type="unfinished"/>
+        <translation>Analýza vášho projektu</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Replacing %n missing block(s) with silence…</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Nahradenie %n chýbajúceho bloku tichom…</numerusform><numerusform>Nahradenie %n chýbajúcich blokov tichom…</numerusform><numerusform>Nahradenie %n chýbajúcich blokov tichom…</numerusform><numerusform>Nahradenie %n chýbajúcich blokov tichom…</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Checking database integrity and scanning blocks…</source>
-        <translation type="unfinished"/>
+        <translation>Kontrola integrity databázy a skenovanie blokov…</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis complete</source>
-        <translation type="unfinished"/>
+        <translation>Analýza ukončená</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis failed</source>
-        <translation type="unfinished"/>
+        <translation>Analýza zlyhala</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
         <source>Your project has been analyzed. Review the issues below and proceed to recovery.</source>
-        <translation type="unfinished"/>
+        <translation>Váš projekt bol analyzovaný. Prezrite si nižšie uvedené problémy a pokračujte v zotavovaní.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
         <source>%n Track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n stopa</numerusform><numerusform>%n stopy</numerusform><numerusform>%n stôp</numerusform><numerusform>%n stôp</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
         <source>%n Clip(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n strih</numerusform><numerusform>%n strihy</numerusform><numerusform>%n strihov</numerusform><numerusform>%n strihov</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
@@ -20777,168 +20776,168 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Hide advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Skryť podrobné informácie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Show advanced details</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť podrobné informácie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
         <source>Summary</source>
-        <translation type="unfinished"/>
+        <translation>Zhrnutie</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
         <source>Missing blocks</source>
-        <translation type="unfinished"/>
+        <translation>Chýbajúce bloky</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
         <source>Database status</source>
-        <translation type="unfinished"/>
+        <translation>Stav databázy</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
         <source>Integrity check:</source>
-        <translation type="unfinished"/>
+        <translation>Kontrola integrity:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
         <source>Project state</source>
-        <translation type="unfinished"/>
+        <translation>Stav projektu</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
         <source>Autosave data:</source>
-        <translation type="unfinished"/>
+        <translation>Automaticky ukladať údaje:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>Present</source>
-        <translation type="unfinished"/>
+        <translation>Prezentovať</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>None</source>
-        <translation>Žiaden</translation>
+        <translation>Žiadne</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
         <source>Missing blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Chýbajúce bloky:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
         <source>Orphan blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Orphan bloky:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
         <source>Statistics</source>
-        <translation type="unfinished"/>
+        <translation>Štatistiky</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
         <source>Project version:</source>
-        <translation type="unfinished"/>
+        <translation>Verzia projektu:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
         <source>Sample rate:</source>
-        <translation>Vzorkovacia frekvencia:</translation>
+        <translation>Snímková frekvencia:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
         <source>Tracks:</source>
-        <translation type="unfinished"/>
+        <translation>Stopy:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
         <source>Clips:</source>
-        <translation type="unfinished"/>
+        <translation>Strihy:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
         <source>Sample blocks:</source>
-        <translation type="unfinished"/>
+        <translation>Bloky snímok:</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
         <source>Advanced tools</source>
-        <translation type="unfinished"/>
+        <translation>Pokročilé nástroje</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
         <source>Choose a recovery method</source>
-        <translation type="unfinished"/>
+        <translation>Vyberať metódu zotavenia</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
         <source>These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</source>
-        <translation type="unfinished"/>
+        <translation>Tieto postupy nemusia vždy fungovať, ale sú to veci, ktoré môžete vyskúšať. Začnite s prvou metódou a ak sa vám projekt nepodarí úplne obnoviť, vráťte sa sem a vyskúšajte ďalšiu.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
         <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
-        <translation type="unfinished"/>
+        <translation>Zotavenie vytvorí nový súbor. Váš pôvodný súbor zostane nedotknutý, takže môžete bez obáv vyskúšať rôzne metódy.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
         <source>Missing audio is replaced with silence of the same length. All other audio stays as it is.</source>
-        <translation type="unfinished"/>
+        <translation>Chýbajúci zvuk sa nahradí tichom rovnakej dĺžky. Všetok ostatný zvuk zostane bez zmien.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
         <source>What we found in your project</source>
-        <translation type="unfinished"/>
+        <translation>Čo sme zistili vo vašom projekte</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
         <source>Sample blocks</source>
-        <translation type="unfinished"/>
+        <translation>Bloky snímok</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
         <source>Orphan blocks</source>
-        <translation type="unfinished"/>
+        <translation>Orphan bloky</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery failed</source>
-        <translation type="unfinished"/>
+        <translation>Zotavenie zlyhalo</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery attempt finished</source>
-        <translation type="unfinished"/>
+        <translation>Pokus zotavenia ukončený</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
         <source>The recovery process has run. Open your project to check if it worked.</source>
-        <translation type="unfinished"/>
+        <translation>Proces zotavenia prebehol. Otvorte svoj projekt a skontrolujte, či to fungovalo.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
         <source>Method used</source>
-        <translation type="unfinished"/>
+        <translation>Použitá metóda</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
         <source>Recovered file</source>
-        <translation type="unfinished"/>
+        <translation>Zotavený súbor</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
         <source>Open the project to check what’s missing. If important content didn’t come back, you can try another method.</source>
-        <translation type="unfinished"/>
+        <translation>Otvorte projekt a skontrolujte, čo chýba. Ak sa dôležitý obsah neobnovil, môžete vyskúšať inú metódu.</translation>
     </message>
     <message>
         <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
         <source>Recovered</source>
-        <translation type="unfinished"/>
+        <translation>Zotavené</translation>
     </message>
 </context>
 <context>
@@ -21020,17 +21019,17 @@ Skúste to znova a vyberte pôvodný názov.</translation>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="361"/>
         <source>Snap</source>
         <extracomment>Noun: label of the snapping control in the playback toolbar</extracomment>
-        <translation>Zachytávanie</translation>
+        <translation>Prichytiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="362"/>
         <source>Snapping</source>
-        <translation>Zachytávanie</translation>
+        <translation>Prichytávanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="363"/>
         <source>Snap to</source>
-        <translation>Zachytávať na</translation>
+        <translation>Prichytiť na</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="398"/>
@@ -21056,7 +21055,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="66"/>
         <source>Label track name</source>
-        <translation>Meno stopy s popiskami</translation>
+        <translation>Názov stopy popiskov</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="112"/>
@@ -21110,12 +21109,12 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml" line="17"/>
         <source>Pitch and speed</source>
-        <translation>Rýchlosť a výška</translation>
+        <translation>Výška tónu a rýchlosť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="46"/>
         <source>Clip pitch</source>
-        <translation>Výška strihu</translation>
+        <translation>Strihu výšky tónu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="61"/>
@@ -21178,7 +21177,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="162"/>
         <source>Realtime effects are non-destructive and can be changed at any time.</source>
-        <translation>Efekty v reálnom čase nie sú poškoďujúce a kedykoľvek môžu byť zmenené.</translation>
+        <translation>Efekty v reálnom čase nie sú poškodzujúce a kedykoľvek môžu byť zmenené.</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="163"/>
@@ -21233,7 +21232,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="251"/>
         <source>Mute</source>
         <extracomment>Accessibility name of the mute button</extracomment>
-        <translation>Stlmiť</translation>
+        <translation>Umlčať</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="273"/>
@@ -21299,12 +21298,12 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="197"/>
         <source>Deciseconds</source>
-        <translation>Desatiny</translation>
+        <translation>Desetiny sekundy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="198"/>
         <source>Centiseconds</source>
-        <translation>Stotiny</translation>
+        <translation>Stotiny skúnd</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="199"/>
@@ -21314,37 +21313,37 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="200"/>
         <source>Samples</source>
-        <translation>Vzorky</translation>
+        <translation>Snímky</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="203"/>
         <source>Seconds &amp; samples</source>
-        <translation>Sekundy a vzorky</translation>
+        <translation>Sekundy a snímky</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="209"/>
         <source>Video frames (24 fps)</source>
-        <translation>Video snímky (24 fps)</translation>
+        <translation>Video snímky (24 sním/s)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="210"/>
         <source>NTSC frames (29.97 fps)</source>
-        <translation>NTSC snímky (29.97 fps)</translation>
+        <translation>NTSC snímky (29.97 sním/s)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="211"/>
         <source>NTSC frames (30 fps)</source>
-        <translation>NTSC snímky (30 fps)</translation>
+        <translation>NTSC snímky (30 sním/s)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="212"/>
         <source>PAL frames (25 fps)</source>
-        <translation>PAL snímky (25 fps)</translation>
+        <translation>PAL snímky (25 sním/s)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="221"/>
         <source>CDDA frames (75 fps)</source>
-        <translation>CDDA snímky (75 fps)</translation>
+        <translation>CDDA snímky (75 sním/s)</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/toolbars/snaptoolbaritem.cpp" line="215"/>
@@ -21374,7 +21373,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="90"/>
         <source>End time</source>
-        <translation>Konečný čas</translation>
+        <translation>Čas konca</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="101"/>
@@ -21399,7 +21398,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/UndoRedoToolBar.qml" line="14"/>
         <source>Undo and redo</source>
-        <translation>Späť a znovu</translation>
+        <translation>Späť a vpred</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="234"/>
@@ -21409,7 +21408,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="902"/>
         <source>Clip name: %1</source>
-        <translation>Meno strihu: %1</translation>
+        <translation>Názov strihu: %1</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1061"/>
@@ -21430,7 +21429,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="253"/>
         <source>Reorder effect</source>
         <extracomment>Tooltip of the drag handle used to reorder effects</extracomment>
-        <translation>Usporiadať efekt</translation>
+        <translation>Zoradiť efekt</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="303"/>
@@ -21458,12 +21457,12 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
         <source>Track %1: %2, audio track, selected</source>
-        <translation>Stopa %1: %2, zvuková stopa, vybraná</translation>
+        <translation>Stopa %1: %2, audio stopa, vybraná</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
         <source>Track %1: %2, audio track</source>
-        <translation>Stopa %1: %2, zvuková stopa</translation>
+        <translation>Stopa %1: %2, audio stopa</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="226"/>
@@ -21484,57 +21483,57 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/waveview.cpp" line="805"/>
         <source>Moved Samples</source>
-        <translation>Posunuté vzorky</translation>
+        <translation>Posunuté snímky</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/waveview.cpp" line="805"/>
         <source>Sample Edit</source>
-        <translation>Úprava vzoriek</translation>
+        <translation>Úprava snímok</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="209"/>
         <source>Blue</source>
-        <translation>Modré</translation>
+        <translation>Modrá</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="210"/>
         <source>Violet</source>
-        <translation type="unfinished"/>
+        <translation>Fialová</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="211"/>
         <source>Magenta</source>
-        <translation type="unfinished"/>
+        <translation>Purpurová</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="212"/>
         <source>Red</source>
-        <translation>Červené</translation>
+        <translation>Červená</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="213"/>
         <source>Orange</source>
-        <translation type="unfinished"/>
+        <translation>Oranžová</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="214"/>
         <source>Yellow</source>
-        <translation type="unfinished"/>
+        <translation>Žltá</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="215"/>
         <source>Green</source>
-        <translation>Zelené</translation>
+        <translation>Zelená</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="216"/>
         <source>Turquoise</source>
-        <translation type="unfinished"/>
+        <translation>Tyrkysová</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/internal/projectsceneconfiguration.cpp" line="217"/>
         <source>Cyan</source>
-        <translation type="unfinished"/>
+        <translation>Azúrová</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/Timeline.qml" line="55"/>
@@ -21545,7 +21544,7 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/VerticalRulersPanel.qml" line="93"/>
         <source>Track %1: %2, vertical ruler</source>
-        <translation type="unfinished"/>
+        <translation>Stopa %1: %2, zvislé pravítko</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/PanKnob.qml" line="29"/>
@@ -21555,47 +21554,47 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-in length…</source>
-        <translation type="unfinished"/>
+        <translation>Úprava dĺžky zosiľovania…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-out length…</source>
-        <translation type="unfinished"/>
+        <translation>Úprava dĺžky zanikania…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť zosilovanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť zanikanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>Edit fades - %1</source>
-        <translation type="unfinished"/>
+        <translation>Úprava zanikania - %1</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>%n clips</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n strih</numerusform><numerusform>%n strihy</numerusform><numerusform>%n strihov</numerusform><numerusform>%n strihov</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="72"/>
         <source>Fade-in</source>
-        <translation type="unfinished"/>
+        <translation>Zosilovať</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="93"/>
         <source>Fade-out</source>
-        <translation type="unfinished"/>
+        <translation>Zanikať</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
         <source>Mixed</source>
-        <translation type="unfinished"/>
+        <translation>Zmiešané</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
@@ -21605,22 +21604,22 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="131"/>
         <source>Shape</source>
-        <translation type="unfinished"/>
+        <translation>Tvar</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="14"/>
         <source>S-curve</source>
-        <translation type="unfinished"/>
+        <translation>S-krivka</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="18"/>
         <source>Linear</source>
-        <translation>Lineárny</translation>
+        <translation>Lineárna</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="22"/>
         <source>Exponential</source>
-        <translation type="unfinished"/>
+        <translation>Exponenciálne</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="26"/>
@@ -21630,18 +21629,18 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
         <source>Square root</source>
-        <translation type="unfinished"/>
+        <translation>Druhá odmocnina</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
         <source>Equal power</source>
-        <translation type="unfinished"/>
+        <translation>Rovnaký výkon</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="68"/>
         <location filename="../../src/projectscene/view/tracksitemsview/clipfadeseditmodel.cpp" line="69"/>
         <source>Edited fades</source>
-        <translation type="unfinished"/>
+        <translation>Upravené zanikania</translation>
     </message>
 </context>
 <context>
@@ -21692,12 +21691,12 @@ Skúste to znova a vyberte pôvodný názov.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="213"/>
         <source>Turn on input monitoring (hear yourself while recording)</source>
-        <translation>Zapnúť monitorovanie vstupu (počúvajte sa počas nahrávania)</translation>
+        <translation>Zapnúť monitorovanie vstupu (počúvať sa počas nahrávania)</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="230"/>
         <source>Show mic metering when not recording</source>
-        <translation>Zobraziť meranie mikrofónu, keď sa nenahráva</translation>
+        <translation>Zobraziť meranie mikrofónu, keď nenahrávate</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="768"/>
@@ -21716,12 +21715,15 @@ Skúste to znova a vyberte pôvodný názov.</translation>
 
 • Other applications are competing with Audacity for processor time
 • You are saving directly to a slow external storage device</source>
-        <translation type="unfinished"/>
+        <translation>V označených miestach došlo k strate nahratého zvuku. Možné príčiny:
+
+• Iné aplikácie súperia s Audacity o čas procesora
+• Ukladáte priamo na pomalé externé pamäťové zariadenie</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="792"/>
         <source>Recorded audio was lost</source>
-        <translation type="unfinished"/>
+        <translation>Nahrané audio sa stratilo</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="804"/>
@@ -21769,14 +21771,14 @@ Kód chyby: %1</translation>
     <message>
         <location filename="../../src/record/recorderrors.h" line="41"/>
         <source>The tracks selected for recording must all have the same sampling rate</source>
-        <translation>Stopy vybrané na nahrávanie musia mať rovnakú vzorkovaciu frekvenciu</translation>
+        <translation>Stopy vybrané na nahrávanie musia mať rovnakú snímkovú frekvenciu</translation>
     </message>
     <message>
         <location filename="../../src/record/recorderrors.h" line="44"/>
         <source>Too few tracks are selected for recording at this sample rate.
 (Audacity requires two channels at the same sample rate foreach stereo track)</source>
-        <translation>Na nahrávanie pri tejto vzorkovacej frekvencii je vybratých príliš málo stôp.\n
-(Audacity vyžaduje dva kanály s rovnakou vzorkovacou frekvenciou pre každú stereo stopu)</translation>
+        <translation>Na nahrávanie pri tejto snímkovej frekvencii je vybratých príliš málo stôp.\n
+(Audacity vyžaduje dva kanály s rovnakou snímkovou frekvenciou pre každú stereo stopu)</translation>
     </message>
     <message>
         <location filename="../../src/record/recorderrors.h" line="48"/>
@@ -21798,7 +21800,7 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="70"/>
         <source>Activation level</source>
-        <translation type="unfinished"/>
+        <translation>Úroveň aktivácie</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="15"/>
@@ -21809,7 +21811,7 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="16"/>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="15"/>
         <source>Timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Časované nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="33"/>
@@ -21821,7 +21823,7 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="170"/>
         <source>Date</source>
-        <translation type="unfinished"/>
+        <translation>Dátum</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="187"/>
@@ -21831,33 +21833,33 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="318"/>
         <source>Start recording</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="325"/>
         <source>Now</source>
-        <translation type="unfinished"/>
+        <translation>Teraz</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="337"/>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="396"/>
         <source>At a time</source>
-        <translation type="unfinished"/>
+        <translation>V čase</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="377"/>
         <source>End recording</source>
-        <translation type="unfinished"/>
+        <translation>Koniec nahrávania</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="384"/>
         <source>For a duration</source>
-        <translation type="unfinished"/>
+        <translation>Po dobu</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="474"/>
         <source>When recording is done</source>
-        <translation type="unfinished"/>
+        <translation>Po dokončení nahrávania</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="480"/>
@@ -21878,12 +21880,12 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="524"/>
         <source>Quit Audacity</source>
-        <translation type="unfinished"/>
+        <translation>Ukončiť Audacity</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="563"/>
         <source>Start timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Spustiť časované nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="116"/>
@@ -21894,45 +21896,45 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="30"/>
         <source>%1d</source>
         <extracomment>Abbreviated number of days in a duration, e.g. &quot;2d&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1d</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="34"/>
         <source>%1h</source>
         <extracomment>Abbreviated number of hours in a duration, e.g. &quot;1h&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1h</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="38"/>
         <source>%1m</source>
         <extracomment>Abbreviated number of minutes in a duration, e.g. &quot;30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1m</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingformatter.cpp" line="42"/>
         <source>%1s</source>
         <extracomment>Abbreviated number of seconds in a duration, e.g. &quot;45s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1s</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="159"/>
         <source>The end time has already passed.</source>
-        <translation type="unfinished"/>
+        <translation>Čas konca už uplynul.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="198"/>
         <source>Audacity was already recording.</source>
-        <translation type="unfinished"/>
+        <translation>Audacity už nahralo.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="208"/>
         <source>Recording couldn’t be started.</source>
-        <translation type="unfinished"/>
+        <translation>Nahrávanie sa nepodarilo spustiť.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="222"/>
         <source>Timed recording couldn’t start</source>
-        <translation type="unfinished"/>
+        <translation>Časované nahrávanie sa nepodarilo spustiť</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="246"/>
@@ -21942,28 +21944,28 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="249"/>
         <source>Stop timed recording</source>
-        <translation type="unfinished"/>
+        <translation>Zastaviť časové nahrávanie</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="250"/>
         <source>Your timed recording will be stopped.</source>
-        <translation type="unfinished"/>
+        <translation>Vaše nahrávanie s časovým limitom bude zastavené.</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="287"/>
         <source>Timed recording complete</source>
-        <translation type="unfinished"/>
+        <translation>Časované nahrávanie dokončené</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="289"/>
         <source>Recorded for %1</source>
         <extracomment>%1 is how long the timed recording lasted, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrané na %1</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="293"/>
         <source>Timed recording stopped</source>
-        <translation type="unfinished"/>
+        <translation>Časované nahrávanie zastavené</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="328"/>
@@ -21973,53 +21975,53 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="330"/>
         <source>Couldn’t save the project</source>
-        <translation type="unfinished"/>
+        <translation>Projekt sa nepodarilo uložiť</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="353"/>
         <source>Couldn’t export the audio</source>
-        <translation type="unfinished"/>
+        <translation>Nepodarilo sa exportovať zvuk</translation>
     </message>
     <message>
         <location filename="../../src/record/internal/timedrecordingscenario.cpp" line="357"/>
         <source>Audio exported</source>
-        <translation type="unfinished"/>
+        <translation>Audio exportované</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="95"/>
         <source>Audacity will quit in %1</source>
         <extracomment>%1 is the time left until Audacity quits, e.g. &quot;59s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Audacity sa ukončí za %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="99"/>
         <source>Recording ends in %1</source>
         <extracomment>%1 is the time left until the timed recording ends, e.g. &quot;59m 50s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrávanie sa skončí za %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="102"/>
         <source>Started: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spustené: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="106"/>
         <source>Recording starts in %1</source>
         <extracomment>%1 is the time left until the timed recording starts, e.g. &quot;5m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Nahrávanie sa začne o %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="109"/>
         <source>Starts: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spustiť: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="112"/>
         <source>Ends: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 13:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Končí: %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="159"/>
@@ -22027,7 +22029,10 @@ Pripojte vstupné zariadenie a znova preskenujte.</translation>
 %1
 
 Do you want to overwrite it?</source>
-        <translation type="unfinished"/>
+        <translation>Tento súbor už existuje:
+%1
+
+Chcete ho prepísať?</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="161"/>
@@ -22035,7 +22040,10 @@ Do you want to overwrite it?</source>
 %1
 
 Do you want to overwrite them?</source>
-        <translation type="unfinished"/>
+        <translation>Tiento súbory už existujú:
+%1
+
+Chcete ich prepísať?</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="166"/>
@@ -22045,72 +22053,72 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="182"/>
         <source>Save project as</source>
-        <translation type="unfinished"/>
+        <translation>Uložiť projekt ako</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="46"/>
         <source>%1 at %2</source>
         <extracomment>A date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 v %2</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="58"/>
         <source>Starts when you press Start timed recording and ends %1 (%2).</source>
         <extracomment>%1 is when the recording ends, e.g. &quot;today at 16:28:20&quot;, and %2 its duration, e.g. &quot;1h&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spustí sa po stlačení „Spustiť časované nahrávanie“ a skončí sa v %1 (%2).</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="63"/>
         <source>Starts when you press Start timed recording and records for %1.</source>
         <extracomment>%1 is the duration of the recording, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spustí sa po stlačení „Spustiť časované nahrávanie“ a nahráva po dobu %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="67"/>
         <source>Starts %1 and records for %2.</source>
         <extracomment>%1 is when the recording starts, e.g. &quot;today at 12:23:30&quot; or &quot;in 43m 30s&quot;, and %2 its duration, e.g. &quot;1h 30m&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Začne v %1 a nahráva po dobu %2.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="73"/>
         <source>Start time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Čas spustenia už uplynul. Vyberte čas po %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="79"/>
         <source>End time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Čas vypršal. Zvoľte čas po %1.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="84"/>
         <source>End time must be after the start time.</source>
-        <translation type="unfinished"/>
+        <translation>Čas ukončenia musí byť neskôr ako čas začiatku.</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="102"/>
         <source>in %1</source>
         <extracomment>%1 is how long until the recording starts, e.g. &quot;43m 30s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>od %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="113"/>
         <source>today at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>dnes o %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="118"/>
         <source>tomorrow at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>zajtra o %1</translation>
     </message>
     <message>
         <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="122"/>
         <source>on %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sun 25 Oct 2026 at 16:28:20&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>na %1</translation>
     </message>
 </context>
 <context>
@@ -22119,19 +22127,19 @@ Do you want to overwrite them?</source>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="189"/>
         <source>Plug-in group at %1 was merged with a previously defined group</source>
         <extracomment>%1 is the registry path of the merged plug-in group</extracomment>
-        <translation>Skupina rozšírení v %1 bola zlúčená s predtým definovanou skupinou</translation>
+        <translation>Skupina pluginu v %1 bola zlúčená s predtým definovanou skupinou</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="197"/>
         <source>Plug-in item at %1 conflicts with a previously defined item and was discarded</source>
         <extracomment>%1 is the registry path of the conflicting plug-in item</extracomment>
-        <translation>Položka rozšírenia v %1 je v konflikte s predtým definovanou položkou a bola zahodená</translation>
+        <translation>Položka pluginu v %1 je v konflikte s predtým definovanou položkou a bola zahodená</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-registries/Registry.cpp" line="205"/>
         <source>Plug-in items at %1 specify conflicting placements</source>
         <extracomment>%1 is the registry path of the conflicting plug-in items</extracomment>
-        <translation>Položky rozšírenia v %1 určujú konfliktné umiestnenia</translation>
+        <translation>Položky pluginu v %1 určujú konfliktné umiestnenia</translation>
     </message>
 </context>
 <context>
@@ -22139,12 +22147,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-sample-track/SampleTrack.cpp" line="27"/>
         <source>Sample Track</source>
-        <translation>Vzorka Stopy</translation>
+        <translation>Stopa snímok</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-sample-track/SampleTrack.cpp" line="55"/>
         <source>Writable Sample Track</source>
-        <translation>Vzorka stopi na zapísanie</translation>
+        <translation>Stopa snímkok na zápis</translation>
     </message>
 </context>
 <context>
@@ -22187,22 +22195,22 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="47"/>
         <source>Delete and leave gap</source>
-        <translation>Vymazať a nechať medzeru</translation>
+        <translation>Zmazať a nechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="49"/>
         <source>Delete and close gap</source>
-        <translation>Vymazať a zavrieť medzeru</translation>
+        <translation>Zmazať a zavrieť medzeru</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="51"/>
         <source>Delete and close gap on this track</source>
-        <translation>Vymazať a zavrieť medzeru na tejto stope</translation>
+        <translation>Zmazať a zavrieť medzeru na tejto stope</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="53"/>
         <source>Delete and close gap on all tracks</source>
-        <translation>Vymazať a zavrieť medzeru vo všetkých stopách</translation>
+        <translation>Zmazať a zavrieť medzeru vo všetkých stopách</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="63"/>
@@ -22217,12 +22225,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="65"/>
         <source>Delete and…</source>
-        <translation>Vymazať a…</translation>
+        <translation>Zmazať a…</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="69"/>
         <source>Split at silences</source>
-        <translation>Rozdeliť podľa ticha</translation>
+        <translation>Rozdeliť na tichu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/tracksitemsview/selectioncontextmenumodel.cpp" line="72"/>
@@ -22246,27 +22254,27 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/EditShortcutDialogContent.qml" line="122"/>
         <source>Type to set shortcut</source>
-        <translation>Píšte klávesovú skratku</translation>
+        <translation>Napíšte text na nastavenie skratky</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsBottomPanel.qml" line="45"/>
         <source>Shortcuts bottom panel</source>
-        <translation>Spodný panel so skratkami</translation>
+        <translation>Panel so skratkami na spodku</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsBottomPanel.qml" line="57"/>
         <source>Import</source>
-        <translation>Import</translation>
+        <translation>Importovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsBottomPanel.qml" line="71"/>
         <source>Export</source>
-        <translation>Export</translation>
+        <translation>Exportovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsBottomPanel.qml" line="89"/>
         <source>Reset to default</source>
-        <translation>Obnoviť predvolené</translation>
+        <translation>Obnoviť pôvodné</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsList.qml" line="32"/>
@@ -22281,22 +22289,22 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="55"/>
         <source>Shortcuts top panel</source>
-        <translation>Paniel so skratkami na vrchu</translation>
+        <translation>Panel so skratkami na vrchu</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="72"/>
         <source>Presets:</source>
-        <translation type="unfinished"/>
+        <translation>Predvoľby:</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="97"/>
         <source>Reset preset</source>
-        <translation>Obnoviť predvoľbu</translation>
+        <translation>Resetovať predvoľbu</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="135"/>
         <source>Define…</source>
-        <translation>Zadať…</translation>
+        <translation>Definovať…</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/internal/ShortcutsTopPanel.qml" line="169"/>
@@ -22306,7 +22314,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/StandardEditShortcutDialog.qml" line="31"/>
         <source>Enter shortcut sequence</source>
-        <translation>Zadajte skratku</translation>
+        <translation>Zadajte sekvenciu skratky</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/StandardEditShortcutDialog.qml" line="63"/>
@@ -22316,7 +22324,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="221"/>
         <source>This shortcut is already assigned to: &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Táto skratka je už nastavená na: &lt;b&gt;%1&lt;/b&gt;</translation>
+        <translation>Táto skratka je už priradená ku: &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="240"/>
@@ -22326,7 +22334,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="245"/>
         <source>Reassign shortcut</source>
-        <translation>Prestaviť skratku</translation>
+        <translation>Zmeniť priradenie skratky</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="40"/>
@@ -22336,7 +22344,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="204"/>
         <source>Import shortcuts</source>
-        <translation>Načítať skratky</translation>
+        <translation>Importovať skratky</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="217"/>
@@ -22346,24 +22354,24 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="360"/>
         <source>(edited)</source>
-        <translation type="unfinished"/>
+        <translation>(upravená)</translation>
     </message>
     <message>
         <location filename="../../muse/framework/shortcuts_v2/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="366"/>
         <source>Default</source>
-        <translation>Predvolený</translation>
+        <translation>Pôvodná</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="32"/>
         <source>Navigation</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that move the keyboard focus between panels and controls</extracomment>
-        <translation type="unfinished"/>
+        <translation>Navigácia</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="34"/>
         <source>Project page</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work while a project is open: playback, recording, editing, view and effects</extracomment>
-        <translation type="unfinished"/>
+        <translation>Stránka projektu</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="37"/>
@@ -22375,13 +22383,13 @@ Do you want to overwrite them?</source>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="40"/>
         <source>Track view</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work only while a track or a track item has the keyboard focus</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zobraziť stopu</translation>
     </message>
     <message>
         <location filename="../../src/context/internal/appshortcutsscopes.cpp" line="44"/>
         <source>App</source>
         <extracomment>Group heading in Preferences &gt; Shortcuts for shortcuts that work on the home page and on the project page: new, open, preferences, updates</extracomment>
-        <translation type="unfinished"/>
+        <translation>Aplikácia</translation>
     </message>
 </context>
 <context>
@@ -22482,22 +22490,22 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="20"/>
         <source>Film frames (24 fps)</source>
-        <translation>Filmové snímky (24 fps)</translation>
+        <translation>Filmové snímky (24 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="22"/>
         <source>NTSC frames (29.97 fps)</source>
-        <translation>NTSC snímky (29.97 fps)</translation>
+        <translation>NTSC snímky (29,97 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="24"/>
         <source>NTSC frames (30 fps)</source>
-        <translation>NTSC snímky (30 fps)</translation>
+        <translation>NTSC snímky (30 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="25"/>
         <source>PAL frames (25 fps)</source>
-        <translation>PAL snímky (25 fps)</translation>
+        <translation>PAL snímky (25 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="27"/>
@@ -22507,12 +22515,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/FrameSnapFunctions.cpp" line="28"/>
         <source>CDDA frames (75 fps)</source>
-        <translation>CDDA snímky (75 fps)</translation>
+        <translation>CDDA snímky (75 sním/s)</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="24"/>
         <source>Seconds &amp;&amp; samples</source>
-        <translation>Sekundy &amp;&amp; vzorky</translation>
+        <translation>Sekundy a snímky</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="25"/>
@@ -22522,12 +22530,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="26"/>
         <source>Deciseconds</source>
-        <translation>Desatiny</translation>
+        <translation>Desatiny sekúnd</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="27"/>
         <source>Centiseconds</source>
-        <translation>Stotiny</translation>
+        <translation>Stotiny sekúnd</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="28"/>
@@ -22537,7 +22545,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-snapping/details/TimeSnapFunctions.cpp" line="29"/>
         <source>Samples</source>
-        <translation>Vzorky</translation>
+        <translation>Snímky</translation>
     </message>
 </context>
 <context>
@@ -22545,7 +22553,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="108"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="124"/>
@@ -22573,12 +22581,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/spectrogram/view/abstractspectrogramsettingsmodel.cpp" line="40"/>
         <source>Grayscale</source>
-        <translation>Sivý podklad</translation>
+        <translation>Stupne sivej</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/abstractspectrogramsettingsmodel.cpp" line="42"/>
         <source>Inverse grayscale</source>
-        <translation>Obrátený sivý podklad</translation>
+        <translation>Inverzné stupne sivej</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/abstractspectrogramsettingsmodel.cpp" line="45"/>
@@ -22589,7 +22597,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/spectrogram/view/abstractspectrogramsettingsmodel.cpp" line="64"/>
         <source>Linear</source>
-        <translation>Lineárny</translation>
+        <translation>Lineárna</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/abstractspectrogramsettingsmodel.cpp" line="66"/>
@@ -22715,7 +22723,7 @@ Do you want to overwrite them?</source>
         <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="94"/>
         <source>Gain</source>
         <extracomment>Noun: label of the spectrogram color gain slider</extracomment>
-        <translation>Hlasitosť</translation>
+        <translation>Zisk</translation>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="96"/>
@@ -22725,7 +22733,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="98"/>
         <source>High boost</source>
-        <translation>Vysoké zvýraznenie</translation>
+        <translation>Zvýraznenie vysokých frekvencií</translation>
+    </message>
+    <message>
+        <location filename="../../src/spectrogram/view/colorsectionparameterlistmodel.cpp" line="112"/>
+        <source>dB/dec</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/spectrogram/view/scalesectionparameterlistmodel.cpp" line="51"/>
@@ -22833,7 +22846,7 @@ Do you want to overwrite them?</source>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="80"/>
         <source>A malloc() failed</source>
         <extracomment>database operation has failed due to the lack of memory</extracomment>
-        <translation>A malloc() zlihalo</translation>
+        <translation>A malloc() zlyhalo</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="83"/>
@@ -22851,7 +22864,7 @@ Do you want to overwrite them?</source>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="89"/>
         <source>I/O error occurred</source>
         <extracomment>database operation has failed due to the I/O failure</extracomment>
-        <translation>vyskytla sa chyba I/O</translation>
+        <translation>Vyskytla sa chyba I/O</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="92"/>
@@ -22869,13 +22882,13 @@ Do you want to overwrite them?</source>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="98"/>
         <source>Insertion failed because the drive is full</source>
         <extracomment>database operation has failed because the drive is full</extracomment>
-        <translation>Vkladanie zlihalo pre nedostatok miesta na disku</translation>
+        <translation>Vkladanie zlyhalo pre nedostatok miesta na disku</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="101"/>
         <source>Unable to open the database file</source>
         <extracomment>database operation has failed because the file cannot be opened</extracomment>
-        <translation>Nie je možné otvoriť databázový súbor</translation>
+        <translation>Nemožno otvoriť databázový súbor</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-sqlite-helpers/sqlite/Error.cpp" line="104"/>
@@ -22961,7 +22974,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-strings/FutureStrings.h" line="99"/>
         <source>&amp;Cut/Copy/Paste Toolbar</source>
-        <translation>panel nástrojov &amp;vystrihnutia/kopírovania/prilepenia</translation>
+        <translation>Panel nástrojov &amp;Vystrihnúť/kopírovať/prilepiť</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-strings/Internat.cpp" line="190"/>
@@ -23022,12 +23035,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="57"/>
         <source>The directory is not empty</source>
-        <translation>Adresár nie je prázdny</translation>
+        <translation>Priečinok nie je prázdny</translation>
     </message>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="58"/>
         <source>The directory could not be cleared</source>
-        <translation>Adresár nemohol byť vymazaný</translation>
+        <translation>Priečinok nemohol byť vymazaný</translation>
     </message>
     <message>
         <location filename="../../muse/framework/global/io/ioretcodes.h" line="59"/>
@@ -23060,7 +23073,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/macromanager/qml/Audacity/MacroManager/tests/commandparamsmodel_tests.cpp" line="159"/>
         <source>Start (seconds)</source>
-        <translation type="unfinished"/>
+        <translation>Spustenie (sekundy)</translation>
     </message>
 </context>
 <context>
@@ -23073,7 +23086,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/testflow/internal/testflowcommandsregister.cpp" line="37"/>
         <source>Show scripts…</source>
-        <translation type="unfinished"/>
+        <translation>Zobraziť sktripty…</translation>
     </message>
 </context>
 <context>
@@ -23094,24 +23107,63 @@ Do you want to overwrite them?</source>
     </message>
 </context>
 <context>
+    <name>timecode</name>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="18"/>
+        <source>d</source>
+        <extracomment>Abbreviation for days in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="22"/>
+        <source>h</source>
+        <extracomment>Abbreviation for hours in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="26"/>
+        <source>m</source>
+        <extracomment>Abbreviation for minutes in a time display.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="30"/>
+        <source>s</source>
+        <extracomment>Abbreviation for seconds in a time display.</extracomment>
+        <translation>s</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="44"/>
+        <source>samples</source>
+        <extracomment>Audio sample unit after a number. The time display supplies the digits.</extracomment>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/numericformatter.cpp" line="50"/>
+        <source>frames</source>
+        <extracomment>Frame unit after a number. The time display supplies the digits.</extracomment>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+    </message>
+</context>
+<context>
     <name>toast</name>
     <message numerus="yes">
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastProgressBar.qml" line="69"/>
         <source>%n hour(s) remaining</source>
         <comment>amount of time left until the requested operation is finished</comment>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Zostáva %n hodina </numerusform><numerusform>Zostávajú %n hodiny </numerusform><numerusform>Zostáva %n hodín </numerusform><numerusform>Zostáva %n hodín </numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastProgressBar.qml" line="72"/>
         <source>%n minute(s) remaining</source>
         <comment>amount of time left until the requested operation is finished</comment>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Zostáva %n minúta</numerusform><numerusform>Zostávajú %n minúty</numerusform><numerusform>Zostáva %n minút</numerusform><numerusform>Zostáva %n minút</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastProgressBar.qml" line="75"/>
         <source>%n second(s) remaining</source>
         <comment>amount of time left until the requested operation is finished</comment>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Zostáva %n sekunda</numerusform><numerusform>Zostávajú %n sekundy</numerusform><numerusform>Zostáva %n sekúnd</numerusform><numerusform>Zostáva %n sekúnd</numerusform></translation>
     </message>
     <message>
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastItem.qml" line="98"/>
@@ -23121,7 +23173,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../muse/framework/toast/qml/Muse/Toast/ToastItem.qml" line="264"/>
         <source>Dismiss</source>
-        <translation>Zavrieť</translation>
+        <translation>Odmietnuť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/toast/qml/Muse/Toast/toastlistmodel.cpp" line="43"/>
@@ -23154,7 +23206,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../au3/libraries/au3-track/Track.cpp" line="887"/>
         <source>Generic Track</source>
-        <translation>Všeobecná Stopa</translation>
+        <translation>Všeobecná stopa</translation>
     </message>
 </context>
 <context>
@@ -23164,33 +23216,33 @@ Do you want to overwrite them?</source>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="93"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="117"/>
         <source>Move track</source>
-        <translation type="unfinished"/>
+        <translation>Presunúť stopu</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="68"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="94"/>
         <source>Track visualization</source>
-        <translation type="unfinished"/>
+        <translation>Vizualizácia stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="69"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="95"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="118"/>
         <source>Track color</source>
-        <translation type="unfinished"/>
+        <translation>Farba stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="70"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="96"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="119"/>
         <source>Track height</source>
-        <translation type="unfinished"/>
+        <translation>Výška stopy</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="72"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="98"/>
         <source>Meters &amp;&amp; monitoring</source>
-        <translation type="unfinished"/>
+        <translation>Merače a monitorovanie</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="78"/>
@@ -23202,18 +23254,18 @@ Do you want to overwrite them?</source>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="79"/>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="103"/>
         <source>Rate:</source>
-        <translation>Intenzita:</translation>
+        <translation>Frekvencia:</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="349"/>
         <source>Format: %1</source>
-        <translation type="unfinished"/>
+        <translation>Formát: %1</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="383"/>
         <source>Rate: %1 Hz</source>
         <extracomment>%1 is a sample rate in hertz, e.g. &quot;44100 Hz&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>Frekvencia: %1 Hz</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="502"/>
@@ -23224,7 +23276,7 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="521"/>
         <source>Collapse</source>
-        <translation>Zbaliť</translation>
+        <translation>Zúžiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="522"/>
@@ -23234,12 +23286,12 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="523"/>
         <source>Fit to height</source>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť výške</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackcontextmenumodel.cpp" line="525"/>
         <source>Reset height</source>
-        <translation type="unfinished"/>
+        <translation>Restovať výšku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/dom/track.h" line="52"/>
@@ -23257,7 +23309,7 @@ Do you want to overwrite them?</source>
         <location filename="../../src/trackedit/dom/track.h" line="56"/>
         <source>32-bit Float</source>
         <extracomment>The format of the audio samples on a track</extracomment>
-        <translation type="unfinished"/>
+        <translation>32-bit na pohyblivej čiarke</translation>
     </message>
 </context>
 <context>
@@ -23287,57 +23339,58 @@ Do you want to overwrite them?</source>
     <message>
         <location filename="../../src/playback/internal/playbackcontroller.cpp" line="1099"/>
         <source>Set looping region in/out</source>
-        <translation>Nastaviť oblasť slučky in/out</translation>
+        <translation>Nastaviť oblasť slučky dnu/von</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="45"/>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="48"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="588"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="332"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1193"/>
         <source>Mixing down to mono…</source>
         <translation>Zmiešavanie na mono…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="395"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="393"/>
         <source>Rendering pitch and speed…</source>
-        <translation>Vykresľovanie výšky a rýchlosti…</translation>
+        <translation>Prekresľovanie výšky tónu a rýchlosti…</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1491"/>
         <source>Mix down to mono</source>
         <translation>Zmiešať na mono</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1493"/>
+        <location filename="../../src/trackedit/internal/au3/au3clipsinteraction.cpp" line="1492"/>
         <source>This action requires one or more clips to be converted to mono. Would you like to proceed?</source>
         <translation>Táto akcia vyžaduje konverziu jedného alebo viacerých strihov na mono. Chcete pokračovať?</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1237"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1234"/>
         <source>Could not mix down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Nepodarilo sa zmiešať na mono</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1238"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1235"/>
         <source>The audio of the tracks could not be read or written. The tracks were left as they were.</source>
-        <translation type="unfinished"/>
+        <translation>Audio stopy nebolo možné prečítať ani zapísať. Stopy zostali v pôvodnom stave.</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1393"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1390"/>
         <source>Mix</source>
         <translation>Zmiešavanie</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1688"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1685"/>
         <source>Combine mono tracks to stereo</source>
-        <translation>Spojiť mono stopy do stereo stopy</translation>
+        <translation>Kombinovať mono stopy do stereo stopy</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1689"/>
+        <location filename="../../src/trackedit/internal/au3/au3tracksinteraction.cpp" line="1686"/>
         <source>The tracks you are attempting to merge to stereo contain clips at different positions, or otherwise mismatching clips. Merging them will render the tracks.
 
 This causes any realtime effects to be applied to the waveform and hidden data to be removed. Additionally, the entire track will become one large clip.
 
 Do you wish to continue?</source>
-        <translation>Stopy, ktoré sa pokúšate zlúčiť do sterea, obsahujú strihy na rôznych pozíciách alebo inak sa nezhodujúce strihy. Ich zlúčením sa vykreslia stopy.\n
+        <translation>Stopy, ktoré sa pokúšate zlúčiť do sterea, obsahujú strihy na rôznych pozíciách alebo inak sa nezhodujúce strihy. Ich zlúčením sa prekreslia stopy.\n
 \n
 To spôsobí, že na priebeh sa aplikujú akékoľvek efekty v reálnom čase a skryté údaje sa odstránia. Okrem toho sa z celej stopy stane jeden veľký strih.\n
 \n
@@ -23356,7 +23409,7 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="847"/>
         <source>No audio selected</source>
         <extracomment>Title of an error dialog shown when an action requires selected audio</extracomment>
-        <translation>Nie je vybrané žiadne audio</translation>
+        <translation>Nie je vybraté žiadne audio</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="616"/>
@@ -23373,24 +23426,24 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1159"/>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="1176"/>
         <source>Paste error</source>
-        <translation>Chybné prilepenie</translation>
+        <translation>Chyba prilepenia</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="2035"/>
         <source>Set rate</source>
-        <translation>Nastaviť frekvenciu vzorkovania</translation>
+        <translation>Nastaviť frekvenciu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditactionscontroller.cpp" line="2208"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1021"/>
         <source>Resample track</source>
-        <translation>Prevzorkovať stopu</translation>
+        <translation>Presnímať stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="47"/>
         <source>Trim selected audio tracks from %1 seconds to %2 seconds</source>
         <extracomment>History entry. %1 and %2 are positions in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Skrátiť vybrané audio stopy z %1 sekúnd na %2 sekúnd</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="49"/>
@@ -23401,18 +23454,18 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="60"/>
         <source>Silenced selected tracks from %1 seconds to %2 seconds</source>
         <extracomment>History entry. %1 and %2 are positions in seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>Umlčané vybrané stopy od %1 sekundy do %2 sekúnd</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="62"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="80"/>
         <source>Silence</source>
-        <translation>Ticho</translation>
+        <translation>Umlčať</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="80"/>
         <source>Silenced selected clips</source>
-        <translation type="unfinished"/>
+        <translation>Umlčané vybrané strihy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="88"/>
@@ -23422,33 +23475,33 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="88"/>
         <source>Changed Track Title</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený názov stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="97"/>
         <source>Clip Title</source>
-        <translation type="unfinished"/>
+        <translation>Názov strihu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="97"/>
         <source>Changed clip title</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený názov strihu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="106"/>
         <source>Pitch Shift</source>
-        <translation>Výška tónu</translation>
+        <translation>Posun výšky tónu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="106"/>
         <source>Changed Pitch Shift</source>
-        <translation>Zmenená výška tónu</translation>
+        <translation>Zmenený posuv výšky tónu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="115"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="115"/>
         <source>Reset Clip Pitch</source>
-        <translation>Vynulovať výšku strihu</translation>
+        <translation>Resetovať výšku tónu strihu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="124"/>
@@ -23461,35 +23514,35 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="133"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="133"/>
         <source>Reset Clip Speed</source>
-        <translation>Vynulovať rýchlosť strihu</translation>
+        <translation>Resetovať rýchlosť strihu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="195"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="195"/>
         <source>Changed track color</source>
-        <translation type="unfinished"/>
+        <translation>Zmenená farba stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="211"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="212"/>
         <source>Reset Clip Pitch and Speed</source>
-        <translation type="unfinished"/>
+        <translation>Resetovať výšku tónu a rýchlosť klipov</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="221"/>
         <source>Rendered time-stretched audio</source>
-        <translation>Vykreslené natiahnuté audio</translation>
+        <translation>Prekreslené natiahnuté audio</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="221"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1044"/>
         <source>Render</source>
-        <translation>Vykonať prevod</translation>
+        <translation>Prekresliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="261"/>
         <source>Pasted from the clipboard</source>
-        <translation>Vložené zo schránky</translation>
+        <translation>Prilepené zo schránky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="261"/>
@@ -23516,12 +23569,12 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="363"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1145"/>
         <source>Remove multiple items</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť viaceré položky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="363"/>
         <source>Remove multiple clips</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť viaceré strihy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="364"/>
@@ -23538,59 +23591,59 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1459"/>
         <source>Delete</source>
         <extracomment>Undo history entry name; shown after Undo and Redo in the Edit menu</extracomment>
-        <translation>Odstrániť</translation>
+        <translation>Zmazať</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="374"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="388"/>
         <source>Delete and close gap</source>
-        <translation>Vymazať a zavrieť medzeru</translation>
+        <translation>Zmazať a zavrieť medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="467"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="502"/>
         <source>Items moved</source>
-        <translation type="unfinished"/>
+        <translation>Presunuté položky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="470"/>
         <source>Clip moved</source>
-        <translation type="unfinished"/>
+        <translation>Presunutý strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="471"/>
         <source>Move clip</source>
-        <translation type="unfinished"/>
+        <translation>Presunúť strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="468"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="502"/>
         <source>Move items</source>
-        <translation type="unfinished"/>
+        <translation>Presunúť položky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="150"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="151"/>
         <source>Changed fade in</source>
-        <translation type="unfinished"/>
+        <translation>Zmenené zosilnenie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="162"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="163"/>
         <source>Changed fade out</source>
-        <translation type="unfinished"/>
+        <translation>Zmenené zanikanie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="174"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="175"/>
         <source>Changed fade in type</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený typ zosilnenia</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="186"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="187"/>
         <source>Changed fade out type</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený typ zanikania</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="473"/>
@@ -23607,19 +23660,19 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="583"/>
         <source>Split</source>
         <extracomment>Undo history entry name; shown after Undo and Redo in the Edit menu</extracomment>
-        <translation>Oddeliť</translation>
+        <translation>Rozdeliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="592"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="601"/>
         <source>Split clips at silence</source>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť strihy na tichu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="592"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="601"/>
         <source>Split at silence</source>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť na tichu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="610"/>
@@ -23639,50 +23692,50 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="665"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="688"/>
         <source>Split cut</source>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť rozdelenie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="727"/>
         <source>Trim items left</source>
-        <translation type="unfinished"/>
+        <translation>Orezať položky vľavo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="727"/>
         <source>Trim clip left</source>
-        <translation type="unfinished"/>
+        <translation>Orezať strih vľavo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="729"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="751"/>
         <source>Trim</source>
         <extracomment>Undo history entry name; shown after Undo and Redo in the Edit menu</extracomment>
-        <translation>Odrezať</translation>
+        <translation>Orezať</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="750"/>
         <source>Trim items right</source>
-        <translation type="unfinished"/>
+        <translation>Orezať položku vpravo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="750"/>
         <source>Trim clip right</source>
-        <translation type="unfinished"/>
+        <translation>Orezať strih vpravo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="811"/>
         <source>Changed speed to: %1%</source>
-        <translation>Zmenená výška na: %1%</translation>
+        <translation>Zmenená rýchlosť na: %1%</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="814"/>
         <source>Stretch Left</source>
-        <translation>Predĺžiť doľava</translation>
+        <translation>Natiahnuť doľava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="815"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1197"/>
         <source>Stretch items left</source>
-        <translation>Predĺžiť položky doľava</translation>
+        <translation>Natiahnuť položky doľava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="815"/>
@@ -23692,23 +23745,23 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="817"/>
         <source>Stretch Right</source>
-        <translation>Predĺžiť doprava</translation>
+        <translation>Natiahnuť doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="818"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1228"/>
         <source>Stretch items right</source>
-        <translation>Predĺžiť položky doprava</translation>
+        <translation>Natiahnuť položky doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="818"/>
         <source>Stretch clips right</source>
-        <translation>Predĺžiť položky doprava</translation>
+        <translation>Natiahnuť strihy doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="839"/>
         <source>Created new mono track</source>
-        <translation type="unfinished"/>
+        <translation>Vytvorená nová mono stopa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="839"/>
@@ -23718,7 +23771,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="848"/>
         <source>Created new stereo track</source>
-        <translation type="unfinished"/>
+        <translation>Vytvorená nová stereo stopa</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="848"/>
@@ -23728,7 +23781,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="858"/>
         <source>Created label track</source>
-        <translation type="unfinished"/>
+        <translation>Vytvorená stopa popisku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="858"/>
@@ -23739,13 +23792,13 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="866"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="866"/>
         <source>Delete track</source>
-        <translation>Vymazať stopu</translation>
+        <translation>Zmazať stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="875"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="875"/>
         <source>Duplicate track</source>
-        <translation>Duplikovať stopu</translation>
+        <translation>Vytvoriť kópiu stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="884"/>
@@ -23753,7 +23806,7 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="891"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="891"/>
         <source>Move track</source>
-        <translation type="unfinished"/>
+        <translation>Presunúť stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="938"/>
@@ -23765,41 +23818,41 @@ Chcete pokračovať?</translation>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="952"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="952"/>
         <source>Changed track format</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený formát stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="961"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="961"/>
         <source>Changed track rate</source>
-        <translation type="unfinished"/>
+        <translation>Zmenená frekvencia stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="970"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="971"/>
         <source>Swapped stereo channels</source>
-        <translation type="unfinished"/>
+        <translation>Prehodené stereo kanály</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="980"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="981"/>
         <source>Split stereo tracks to L/R mono</source>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť stereo stopy na Ľ/P mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="990"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="991"/>
         <source>Split stereo tracks to center mono</source>
-        <translation type="unfinished"/>
+        <translation>Rozdeliť stereo stopy na stredovú mono stopu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1000"/>
         <source>Mixed stereo tracks down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Zmiešané stereo stopy zredukované na mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1001"/>
         <source>Mix stereo down to mono</source>
-        <translation type="unfinished"/>
+        <translation>Zmiešať stereo na mono</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1010"/>
@@ -23810,33 +23863,33 @@ Chcete pokračovať?</translation>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1020"/>
         <source>Resampled audio track(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Presnímaná audio stopa</numerusform><numerusform>Presnímané audio stopy</numerusform><numerusform>Presnímané audio stopy</numerusform><numerusform>Presnímané audio stopy</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1043"/>
         <source>Rendered all audio in track ‘%1’</source>
-        <translation type="unfinished"/>
+        <translation>Prekreslené všetky audio stopy v stope &apos;%1&apos;</translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1049"/>
         <source>Mixed and rendered %n tracks into one new stereo track</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Zmiešaná a prekreslená %n stopa do jednej novej stereo stopy</numerusform><numerusform>Zmiešané a prekreslené %n stôp do jednej novej stereo stopy</numerusform><numerusform>Zmiešaných a prekreslených %n stôp do jednej novej stereo stopy</numerusform><numerusform>Zmiešaných a prekreslených %n stôp do jednej novej stereo stopy</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1050"/>
         <source>Mixed and rendered %n tracks into one new mono track</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Zmiešaná a prekreslená %n stopa do jednej novej mono stopy</numerusform><numerusform>Zmiešané a prekreslené %n stopy do jednej novej mono stopy</numerusform><numerusform>Zmiešaných a prekreslených %n stôp do jednej novej mono stopy</numerusform><numerusform>Zmiešaných a prekreslených %n stôp do jednej novej mono stopy</numerusform></translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1051"/>
         <source>Mix and render</source>
-        <translation type="unfinished"/>
+        <translation>Zmiešať a prekresliť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1061"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1071"/>
         <source>Label added</source>
-        <translation type="unfinished"/>
+        <translation>Pridaný popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1061"/>
@@ -23847,122 +23900,122 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1079"/>
         <source>Label title changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený názov popisku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1079"/>
         <source>Changed label title</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený názov popisku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1088"/>
         <source>Label low frequency changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený popisok nízkej frekvencie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1089"/>
         <source>Change label low frequency</source>
-        <translation type="unfinished"/>
+        <translation>Zmeniť popisok nízkej frekvencie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1098"/>
         <source>Label high frequency changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený popisok vysokej frekvencie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1099"/>
         <source>Change label high frequency</source>
-        <translation type="unfinished"/>
+        <translation>Zmeniť popisok vysokej frekvencie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1113"/>
         <source>Cut label</source>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1130"/>
         <source>Remove label</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1147"/>
         <source>Remove multiple labels</source>
-        <translation type="unfinished"/>
+        <translation>Odstrániť viacnásobné popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1167"/>
         <source>Move labels</source>
-        <translation type="unfinished"/>
+        <translation>Presunúť popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1167"/>
         <source>Labels moved</source>
-        <translation type="unfinished"/>
+        <translation>Presunuté popisky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1176"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1208"/>
         <source>Label stretched</source>
-        <translation type="unfinished"/>
+        <translation>Popisok natiahnutý</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1176"/>
         <source>Stretch label left</source>
-        <translation type="unfinished"/>
+        <translation>Natiahnuť popisok doľava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1197"/>
         <source>Stretch labels left</source>
-        <translation type="unfinished"/>
+        <translation>Natiahnuť popisky doľava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1198"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1230"/>
         <source>Stretch</source>
-        <translation>Roztiahnuť</translation>
+        <translation>Natiahnuť</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1208"/>
         <source>Stretch label right</source>
-        <translation type="unfinished"/>
+        <translation>Natiahnúť popisok doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1228"/>
         <source>Stretch labels right</source>
-        <translation type="unfinished"/>
+        <translation>Natiahnuť popisky doprava</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1319"/>
         <source>Cut multiple items</source>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť viacnásobnú položku</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1321"/>
         <source>Cut multiple clips</source>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť viacnásobný strih</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1323"/>
         <source>Cut multiple labels</source>
-        <translation type="unfinished"/>
+        <translation>Vystrihnúť viacnásobný popisok</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1407"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1407"/>
         <source>Items grouped</source>
-        <translation type="unfinished"/>
+        <translation>Zoskupiť položky</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1416"/>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1416"/>
         <source>Items ungrouped</source>
-        <translation type="unfinished"/>
+        <translation>Zrušiť zoskupenie položiek</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1434"/>
         <source>Joined %1 seconds at %2</source>
         <extracomment>History entry. %1 is a duration in seconds, %2 is the position in seconds it starts at</extracomment>
-        <translation type="unfinished"/>
+        <translation>Spojené pred %1 sekundami o %2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1437"/>
@@ -23973,29 +24026,29 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1442"/>
         <source>Duplicated</source>
-        <translation>Duplikované</translation>
+        <translation>Vytvorená kópia</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1444"/>
         <source>Duplicate</source>
         <extracomment>Undo history entry name; shown after Undo and Redo in the Edit menu</extracomment>
-        <translation>Duplikovať</translation>
+        <translation>Vytvoriť kópiu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1449"/>
         <source>Split-deleted clips</source>
-        <translation type="unfinished"/>
+        <translation>Rozdelené a odstránené strihy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1449"/>
         <source>Split delete</source>
-        <translation type="unfinished"/>
+        <translation>Zmazať rozdelenie</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/trackeditoperationcontroller.cpp" line="1457"/>
         <source>Delete %1 seconds at %2</source>
         <extracomment>History entry. %1 is a duration in seconds, %2 is the position in seconds it starts at</extracomment>
-        <translation type="unfinished"/>
+        <translation>Zmazať %1 sekúnd v %2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackediterrors.h" line="41"/>
@@ -24010,27 +24063,27 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3trackeditproject.cpp" line="506"/>
         <source>Tempo changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenené tempo</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3trackeditproject.cpp" line="531"/>
         <source>Upper time signature changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený horný taktový predpis</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3trackeditproject.cpp" line="536"/>
         <source>Lower time signature changed</source>
-        <translation type="unfinished"/>
+        <translation>Zmenený dolný taktový predpis</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/au3/au3interactionutils.cpp" line="320"/>
         <source>Resampling…</source>
-        <translation type="unfinished"/>
+        <translation>Presnímkovať…</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="162"/>
         <source>offset</source>
-        <translation type="unfinished"/>
+        <translation>posuv</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="216"/>
@@ -24046,12 +24099,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="239"/>
         <source>From</source>
-        <translation type="unfinished"/>
+        <translation>Z</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="257"/>
         <source>To</source>
-        <translation type="unfinished"/>
+        <translation>Na</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="280"/>
@@ -24066,12 +24119,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="314"/>
         <source>Track count</source>
-        <translation type="unfinished"/>
+        <translation>Počet stôp</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="327"/>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>Režim</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="346"/>
@@ -24081,54 +24134,54 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="148"/>
         <source>%1 + %2 s</source>
-        <translation type="unfinished"/>
+        <translation>%1 + %2 s</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="150"/>
         <source>%1 - %2 s</source>
         <extracomment>Part of a macro step summary: a time before a time point. %1 is the time point, for example &quot;Project end&quot;. %2 is a number of seconds. &quot;s&quot; is the abbreviation for seconds</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 - %2 s</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="156"/>
         <location filename="../../src/trackedit/internal/selectstep.h" line="43"/>
         <source>Whole project</source>
-        <translation type="unfinished"/>
+        <translation>Celý projekt</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="159"/>
         <source>%1 to %2</source>
         <extracomment>Part of a macro step summary: a time range. %1 is the start time, %2 is the end time, for example &quot;Selection start + 1.000 s&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1 do %2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="168"/>
         <source>all tracks</source>
-        <translation type="unfinished"/>
+        <translation>všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="172"/>
         <source>track %1</source>
         <extracomment>Part of a macro step summary: one track to select. %1 is the track number</extracomment>
-        <translation type="unfinished"/>
+        <translation>stopa %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="174"/>
         <source>tracks %1-%2</source>
         <extracomment>Part of a macro step summary: a range of tracks to select. %1 is the first track number, %2 is the last track number</extracomment>
-        <translation type="unfinished"/>
+        <translation>stopy %1–%2</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="177"/>
         <source>add %1</source>
         <extracomment>Part of a macro step summary: add tracks to the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>pridať %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="179"/>
         <source>remove %1</source>
         <extracomment>Part of a macro step summary: remove tracks from the current selection. %1 is the tracks, for example &quot;track 2&quot; or &quot;tracks 2-4&quot;</extracomment>
-        <translation type="unfinished"/>
+        <translation>odstrániť %1</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.cpp" line="295"/>
@@ -24139,12 +24192,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="27"/>
         <source>Project start</source>
-        <translation type="unfinished"/>
+        <translation>Začiatok projektu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="28"/>
         <source>Project end</source>
-        <translation type="unfinished"/>
+        <translation>Koniec projektu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="29"/>
@@ -24159,17 +24212,17 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="44"/>
         <source>Custom range</source>
-        <translation type="unfinished"/>
+        <translation>Vlastný rozsah</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="57"/>
         <source>All tracks</source>
-        <translation type="unfinished"/>
+        <translation>Všetky stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/internal/selectstep.h" line="58"/>
         <source>Track range</source>
-        <translation type="unfinished"/>
+        <translation>Rozsah stopy</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/trackeditcommands.h" line="202"/>
@@ -24197,7 +24250,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="23"/>
         <source>Delete preference</source>
-        <translation>Zmazať nastavenie</translation>
+        <translation>Zmazať predvoľbu</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="45"/>
@@ -24207,7 +24260,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="57"/>
         <source>Preferences</source>
-        <translation>Nastavenia</translation>
+        <translation>Predvoľby</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="58"/>
@@ -24232,7 +24285,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorPanel.qml" line="82"/>
         <source>When closing the gap, do the following</source>
-        <translation>Pri uzatváraní medzery sprav toto</translation>
+        <translation>Pri uzatváraní medzery urobte toto</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/PasteBehaviorPanel.qml" line="15"/>
@@ -24262,12 +24315,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/view/deletebehaviorpanelmodel.cpp" line="76"/>
         <source>Leave gap</source>
-        <translation>Nechať medzeru</translation>
+        <translation>Ponechať medzeru</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/view/deletebehaviorpanelmodel.cpp" line="79"/>
         <source>Close gap (ripple)</source>
-        <translation>Zavrieť medzeru (pretrhnúť)</translation>
+        <translation>Zavrieť medzeru (odtrhnúť)</translation>
     </message>
     <message>
         <location filename="../../src/trackedit/view/pastebehaviorpanelmodel.cpp" line="61"/>
@@ -24295,7 +24348,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/trackedit/qml/Audacity/TrackEdit/CustomRateDialog.qml" line="54"/>
         <source>New sample rate (Hz):</source>
-        <translation>Nová vzorkovacia rýchlosť (Hz):</translation>
+        <translation>Nová snímková frekvencia (Hz):</translation>
     </message>
 </context>
 <context>
@@ -24316,17 +24369,17 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="88"/>
         <source>Zoom in</source>
-        <translation>Zmenšiť</translation>
+        <translation>Priblížiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="110"/>
         <source>Zoom out</source>
-        <translation>Zväčšiť</translation>
+        <translation>Oddialiť</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="129"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="147"/>
@@ -24364,7 +24417,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/projectscene/view/trackspanel/trackspanelcontextmenumodel.cpp" line="28"/>
         <source>Fit tracks to height</source>
-        <translation type="unfinished"/>
+        <translation>Prispôsobiť stopy výške</translation>
     </message>
 </context>
 <context>
@@ -24404,23 +24457,23 @@ Chcete pokračovať?</translation>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/FilePicker.qml" line="136"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/selectmultipledirectoriesmodel.cpp" line="127"/>
         <source>Choose directory</source>
-        <translation>Vybrať adresár</translation>
+        <translation>Vybrať priečinok</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesTopPanel.qml" line="44"/>
         <source>Directories actions</source>
         <extracomment>Accessibility description of the button group at the top of the &quot;Choose Directories&quot; dialog</extracomment>
-        <translation>Akcie adresárov</translation>
+        <translation>Akcie priečinkov</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesTopPanel.qml" line="57"/>
         <source>Directories</source>
-        <translation>Adresáre</translation>
+        <translation>Priečinky</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesTopPanel.qml" line="62"/>
         <source>Add directory</source>
-        <translation>Pridať adresár</translation>
+        <translation>Pridať priečinok</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesView.qml" line="77"/>
@@ -24430,7 +24483,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/DirectoriesView.qml" line="103"/>
         <source>Directories list</source>
-        <translation>Zoznam adresárov</translation>
+        <translation>Zoznam priečinkov</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="76"/>
@@ -24439,7 +24492,7 @@ Chcete pokračovať?</translation>
         <source>checked</source>
         <comment>checkstate</comment>
         <extracomment>Describes the 'on' state of a toggle-able ui item.</extracomment>
-        <translation>začiarknuté</translation>
+        <translation>zaškrtnuté</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="78"/>
@@ -24448,7 +24501,7 @@ Chcete pokračovať?</translation>
         <source>unchecked</source>
         <comment>checkstate</comment>
         <extracomment>Describes the 'off' state of a toggle-able ui item.</extracomment>
-        <translation>nezačiarknuté</translation>
+        <translation>nezaškrtnuté</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="82"/>
@@ -24469,7 +24522,7 @@ Chcete pokračovať?</translation>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/MenuButton.qml" line="50"/>
         <source>Menu</source>
         <extracomment>a type of ui item</extracomment>
-        <translation>Menu</translation>
+        <translation>Ponuka</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListHeaderItem.qml" line="54"/>
@@ -24546,38 +24599,38 @@ Chcete pokračovať?</translation>
         <location filename="../../muse/framework/ui/internal/themeconverter.cpp" line="82"/>
         <source>White</source>
         <extracomment>The name of the high contrast light ui theme</extracomment>
-        <translation>Biela</translation>
+        <translation>Biele</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/internal/themeconverter.cpp" line="85"/>
         <source>Black</source>
         <extracomment>The name of the high contrast dark ui theme</extracomment>
-        <translation>Čierna</translation>
+        <translation>Čierne</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/qml/Muse/Ui/navigationpanel.cpp" line="149"/>
         <source>direction is horizontal</source>
-        <translation>smer je vodorovný</translation>
+        <translation>smer je horizontálny</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/qml/Muse/Ui/navigationpanel.cpp" line="150"/>
         <source>direction is vertical</source>
-        <translation>smer je zvislý</translation>
+        <translation>smer je vertikálny</translation>
     </message>
     <message>
         <location filename="../../muse/framework/ui/qml/Muse/Ui/navigationpanel.cpp" line="151"/>
         <source>direction is both</source>
-        <translation>oba smery</translation>
+        <translation>smer je obojstranný</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListSectionItem.qml" line="47"/>
         <source>expanded</source>
-        <translation type="unfinished"/>
+        <translation>rozšírené</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/internal/ValueListSectionItem.qml" line="48"/>
         <source>collapsed</source>
-        <translation type="unfinished"/>
+        <translation>zvinuté</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/Utils.mjs" line="39"/>
@@ -24598,37 +24651,39 @@ Chcete pokračovať?</translation>
 <context>
     <name>uicomponents</name>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="17"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="14"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="19"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="16"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="45"/>
         <source>bar</source>
+        <extracomment>A musical measure in the time display.</extracomment>
         <translation>takt</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="49"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="51"/>
         <source>beat</source>
+        <extracomment>One beat within a musical measure.</extracomment>
         <translation>doba</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="18"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="16"/>
         <source>seconds</source>
         <translation>sekúnd</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="20"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="19"/>
         <source>seconds + milliseconds</source>
         <translation>sekundy + milisekundy</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="23"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="22"/>
         <source>hh:mm:ss</source>
         <translation>hh:mm:ss</translation>
     </message>
@@ -24638,79 +24693,75 @@ Chcete pokračovať?</translation>
         <translation>dd:hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="28"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="29"/>
         <source>hh:mm:ss + hundredths</source>
         <translation>hh:mm:ss + stotiny</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="159"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="31"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="32"/>
         <source>hh:mm:ss + milliseconds</source>
         <translation>hh:mm:ss + milisekundy</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="35"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="36"/>
         <source>hh:mm:ss + samples</source>
-        <translation>hh:mm:ss + vzorky</translation>
+        <translation>hh:mm:ss + snímky</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="38"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="39"/>
         <source>samples</source>
-        <translation>vzorky</translation>
+        <translation>snímok</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="41"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="43"/>
         <source>hh:mm:ss + film frames (24 fps)</source>
-        <translation>hh:mm:ss + filmových snímok (24 fps)</translation>
+        <translation>hh:mm:ss + filmových snímok (24 sním/s)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="46"/>
         <source>Film frames (24 fps)</source>
-        <translation>Filmové snímky (24 fps)</translation>
+        <translation>Filmové snímky (24 sním/s)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="48"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="50"/>
         <source>hh:mm:ss + NTSC drop frames</source>
         <translation>hh:mm:ss + NTSC upustené snímky</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="51"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="53"/>
         <source>hh:mm:ss + NTSC non-drop frames</source>
         <translation>hh:mm:ss + NTSC neupustené snímky</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="54"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="56"/>
         <source>NTSC frames</source>
         <translation>NTSC snímky</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="57"/>
-        <source>hh:mm:ss + PAL frames (25 fps)</source>
-        <translation>hh:mm:ss + PAL snímky (25 fps)</translation>
-    </message>
-    <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
+        <source>hh:mm:ss + PAL frames (25 fps)</source>
+        <translation>hh:mm:ss + PAL snímky (25 sním/s)</translation>
+    </message>
+    <message>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="63"/>
         <source>PAL frames (25 fps)</source>
-        <translation>PAL snímky (25 fps)</translation>
+        <translation>PAL snímky (25 sním/s)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="64"/>
-        <source>hh:mm:ss + CDDA frames (25 fps)</source>
-        <translation>hh:mm:ss + CDDA snímky (25 fps)</translation>
-    </message>
-    <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="70"/>
         <source>CDDA frames (75 fps)</source>
-        <translation>CDDA snímky (75 fps)</translation>
+        <translation>CDDA snímky (75 sním/s)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="71"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="75"/>
         <source>bar:beat</source>
+        <extracomment>Musical time in measures and beats.</extracomment>
         <translation>takt:doba</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="74"/>
+        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="79"/>
         <source>bar:beat:tick</source>
+        <extracomment>Musical time in measures, beats and sixteenth notes.</extracomment>
         <translation>takt:doba:tykot</translation>
     </message>
     <message>
@@ -24741,7 +24792,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="141"/>
         <source>Open</source>
-        <translation>Otvorená</translation>
+        <translation>Otvoriť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="142"/>
@@ -24771,7 +24822,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="147"/>
         <source>Retry</source>
-        <translation>Skúsiť znova</translation>
+        <translation>Opakovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="148"/>
@@ -24781,7 +24832,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="149"/>
         <source>Close</source>
-        <translation>Zatvoriť</translation>
+        <translation>Zavrieť</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="150"/>
@@ -24806,12 +24857,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="154"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="155"/>
         <source>Restore defaults</source>
-        <translation>Obnoviť predvolené</translation>
+        <translation>Obnoviť pôvodné</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="156"/>
@@ -24821,7 +24872,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="157"/>
         <source>Next</source>
-        <translation>Ďalej</translation>
+        <translation>Ďalší</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="158"/>
@@ -24836,7 +24887,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="160"/>
         <source>Clear</source>
-        <translation>Vyčistiť</translation>
+        <translation>Zmazať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="161"/>
@@ -24846,7 +24897,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
         <source>Step %1 of %2</source>
-        <translation type="unfinished"/>
+        <translation>Krok %1 z %2</translation>
     </message>
 </context>
 <context>
@@ -24854,7 +24905,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="104"/>
         <source>%1 %2 is available!</source>
-        <translation type="unfinished"/>
+        <translation>%1 %2 je dostupné!</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="120"/>
@@ -24875,13 +24926,13 @@ Chcete pokračovať?</translation>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="90"/>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="229"/>
         <source>Install update</source>
-        <translation>Inštalovať aktualizáciu</translation>
+        <translation>Nainštalovať aktualizáciu</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AppReleaseInfoBottomPanel.qml" line="90"/>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="229"/>
         <source>Restart &amp; update</source>
-        <translation type="unfinished"/>
+        <translation>Reštartovať a aktualizovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/ReleaseNotesView.qml" line="80"/>
@@ -24901,17 +24952,17 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="210"/>
         <source>Updated to %1 %2</source>
-        <translation type="unfinished"/>
+        <translation>Aktualizované na %1 %2</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="222"/>
         <source>%1 %2 is now ready to install.</source>
-        <translation type="unfinished"/>
+        <translation>%1 %2 je teraz pripravené na inštaláciu.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="225"/>
         <source>New update available</source>
-        <translation type="unfinished"/>
+        <translation>Dostupná nová aktualizácia</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="228"/>
@@ -24944,7 +24995,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="316"/>
         <source>Restart to finish updating</source>
-        <translation type="unfinished"/>
+        <translation>Reštarovať pre ukončenie aktualizácie</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="317"/>
@@ -24954,7 +25005,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/update/internal/appupdatescenario.cpp" line="323"/>
         <source>Restart</source>
-        <translation>Obnoviť</translation>
+        <translation>Reštartovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/appupdatemodel.cpp" line="33"/>
@@ -24970,17 +25021,17 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AutoUpdateSetting.qml" line="46"/>
         <source>Download and install future %1 updates automatically</source>
-        <translation type="unfinished"/>
+        <translation>Automaticky sťahovať a inštalovať budúce aktualizácie %1</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/qml/Muse/Update/internal/AutoUpdateSetting.qml" line="60"/>
         <source>You can change this anytime in &lt;b&gt;Preferences &gt; General&lt;/b&gt;.</source>
-        <translation type="unfinished"/>
+        <translation>Toto nastavenie môžete kedykoľvek zmeniť v ponuke &lt;b&gt;Predvoľby &gt; Všeobecné&lt;/b&gt;.</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdateservice.cpp" line="401"/>
         <source>Preparing %1 %2</source>
-        <translation type="unfinished"/>
+        <translation>Príprava %1 %2</translation>
     </message>
     <message>
         <location filename="../../muse/framework/update/internal/appupdateservice.cpp" line="505"/>
@@ -25016,13 +25067,13 @@ Chcete pokračovať?</translation>
         <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="52"/>
         <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="53"/>
         <source>Open FX editor</source>
-        <translation type="unfinished"/>
+        <translation>Otvoriť FX editor</translation>
     </message>
     <message>
         <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="65"/>
         <location filename="../../muse/framework/vst/internal/vstcommandsregister.cpp" line="66"/>
         <source>Open instrument editor</source>
-        <translation type="unfinished"/>
+        <translation>Otvoriť editor nástrojov</translation>
     </message>
 </context>
 <context>
@@ -25071,7 +25122,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../au3/libraries/au3-vst3/VST3Wrapper.cpp" line="758"/>
         <source>Unable to apply VST3 preset file %1</source>
-        <translation>Nie je možné použiť súbor predvolieb VST3 %1</translation>
+        <translation>Nemožno použiť súbor predvolieb VST3 %1</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-vst3/VST3Wrapper.cpp" line="759"/>
@@ -25090,12 +25141,12 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/TimeStretching.cpp" line="22"/>
         <source>Pre-processing</source>
-        <translation>Spracovanie</translation>
+        <translation>Predbežné spracovanie</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/TimeStretching.cpp" line="38"/>
         <source>Rendering Clip</source>
-        <translation>Vykresľujem strih</translation>
+        <translation>Prekresľujem strih</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveChannelViewConstants.cpp" line="111"/>
@@ -25105,7 +25156,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveClip.cpp" line="1653"/>
         <source>Resampling failed.</source>
-        <translation>Prevzorkovanie zlyhalo.</translation>
+        <translation>Presnímkovanie zlyhalo.</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveClip.cpp" line="1654"/>
@@ -25121,7 +25172,7 @@ Chcete pokračovať?</translation>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveTrack.cpp" line="684"/>
         <source>Wave Track</source>
-        <translation>Vlnová Stopa</translation>
+        <translation>Stopa zvukovej  vlny</translation>
     </message>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveTrack.cpp" line="846"/>
@@ -25136,7 +25187,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
     <message>
         <location filename="../../au3/libraries/au3-wave-track/WaveTrack.cpp" line="2964"/>
         <source>A track has a corrupted sample sequence.</source>
-        <translation>Stopa má poškodenú sekvenciu vzoriek.</translation>
+        <translation>Stopa má poškodenú sekvenciu snímok.</translation>
     </message>
 </context>
 <context>
@@ -25169,31 +25220,31 @@ Template for clip name generation on inserting new empty clip</extracomment>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="205"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="228"/>
         <source>-48 dB (PCM range of 8 bit samples)</source>
-        <translation>-48 dB (PCM rozsah 8 bitových vzoriek)</translation>
+        <translation>-48 dB (PCM rozsah 8 bitových snímok)</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="207"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="229"/>
         <source>-60 dB (PCM range of 10 bit samples)</source>
-        <translation>-60 dB (PCM rozsah 10 bitových vzoriek)</translation>
+        <translation>-60 dB (PCM rozsah 10 bitových snímok)</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="209"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="230"/>
         <source>-72 dB (PCM range of 12 bit samples)</source>
-        <translation>-72 dB (PCM rozsah 12 bitových vzoriek)</translation>
+        <translation>-72 dB (PCM rozsah 12 bitových snímok)</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="211"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="231"/>
         <source>-84 dB (PCM range of 14 bit samples)</source>
-        <translation>-84 dB (PCM rozsah 14 bitových vzoriek)</translation>
+        <translation>-84 dB (PCM rozsah 14 bitových snímok)</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="213"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="232"/>
         <source>-96 dB (PCM range of 16 bit samples)</source>
-        <translation>-96 dB (PCM rozsah 16 bitových vzoriek)</translation>
+        <translation>-96 dB (PCM rozsah 16 bitových snímok)</translation>
     </message>
     <message>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="215"/>
@@ -25205,7 +25256,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
         <location filename="../../src/playback/view/common/metermodel.cpp" line="217"/>
         <location filename="../../au3/libraries/au3-wave-track-settings/WaveformSettings.cpp" line="234"/>
         <source>-145 dB (PCM range of 24 bit samples)</source>
-        <translation>-145 dB (PCM rozsah 24 bitových vzoriek)</translation>
+        <translation>-145 dB (PCM rozsah 24 bitových snímok)</translation>
     </message>
 </context>
 <context>
@@ -25234,7 +25285,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/internal/WorkspacesView.qml" line="170"/>
         <source>Reset</source>
-        <translation>Vynulovať</translation>
+        <translation>Resetovať</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/NewWorkspaceDialog.qml" line="34"/>
@@ -25270,7 +25321,7 @@ Template for clip name generation on inserting new empty clip</extracomment>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="221"/>
         <source>This action will reset your workspace to its factory default layout and cannot be undone. Do you want to continue?</source>
-        <translation>Táto akcia obnoví váš pracovný priestor na predvolené výrobné rozloženie a nedá sa vrátiť späť. Chcete pokračovať?</translation>
+        <translation>Táto akcia obnoví váš pracovný priestor na pôvodné továrenské rozloženie a nedá sa vrátiť späť. Chcete pokračovať?</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="224"/>
@@ -25281,12 +25332,12 @@ Template for clip name generation on inserting new empty clip</extracomment>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="225"/>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="228"/>
         <source>Reset workspace</source>
-        <translation>Obnoviť pracovný priestor</translation>
+        <translation>Resetovať pracovný priestor</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="259"/>
         <source>Name cannot be empty</source>
-        <translation>Meno nemôže byť prázdne</translation>
+        <translation>Názov nemôže byť prázdny</translation>
     </message>
     <message>
         <location filename="../../muse/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="270"/>
