@@ -3,13 +3,14 @@
  */
 #pragma once
 
+#include <array>
+
 #include <QDate>
 #include <QPixmap>
 #include <QSet>
 #include <QString>
 
 #include "io/path.h"
-#include "translation.h"
 
 namespace au::project {
 struct ProjectMeta
@@ -93,16 +94,6 @@ inline static const std::array<MemberPtr, 7> kStdMembers = {
     &project::ProjectMeta::year,
     &project::ProjectMeta::genre,
     &project::ProjectMeta::comments,
-};
-
-static std::map<std::string, std::string> LABEL_MAP {
-    { ARTIST_TAG,       muse::trc("metadata", "Artist name") },
-    { TITLE_TAG,        muse::trc("metadata", "Track title") },
-    { ALBUM_TAG,        muse::trc("metadata", "Album title") },
-    { TRACK_NUMBER_TAG, muse::trc("metadata", "Track number") },
-    { GENRE_TAG,        muse::trc("metadata", "Genre") },
-    { YEAR_TAG,         muse::trc("metadata", "Year") },
-    { COMMENTS_TAG,     muse::trc("metadata", "Comments") },
 };
 
 // Cloud-related tags

@@ -8,8 +8,8 @@ StyledPopupView {
 
     padding: 8
     margins: 8
-    contentWidth: contentRect.width
-    contentHeight: contentRect.height
+    contentWidth: Math.ceil(Math.max(fontMetrics.advanceWidth("00.0 " + root.kHzUnit), label.implicitWidth))
+    contentHeight: Math.ceil(label.implicitHeight)
 
     placementPolicies: PopupView.PreferAbove
     openPolicies: PopupView.NoActivateFocus
@@ -17,11 +17,7 @@ StyledPopupView {
     property real freq: 0
     property real gain: 0
 
-    property rect contentRect: {
-        let rect = fontMetrics.boundingRect("00.0 kHz")
-        rect.height = rect.height * 2
-        return rect
-    }
+    readonly property string kHzUnit: qsTrc("effects/units", "kHz")
 
     property int decimalPlaces: 1
 
@@ -30,9 +26,9 @@ StyledPopupView {
 
     function freqLabel(f) {
         if (f >= 1000) {
-            return (f / 1000).toFixed(root.decimalPlaces) + " kHz"
+            return (f / 1000).toFixed(root.decimalPlaces) + " " + root.kHzUnit
         }
-        return Math.round(f) + " Hz"
+        return Math.round(f) + " " + qsTrc("effects/units", "Hz")
     }
 
     Item {
@@ -44,7 +40,7 @@ StyledPopupView {
             id: label
 
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.freqLabel(root.freq) + "\n" + root.gain.toFixed(root.decimalPlaces) + " dB"
+            text: root.freqLabel(root.freq) + "\n" + root.gain.toFixed(root.decimalPlaces) + " " + qsTrc("global", "dB")
         }
     }
 

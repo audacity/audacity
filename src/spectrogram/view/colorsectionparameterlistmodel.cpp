@@ -106,11 +106,10 @@ QString ColorSectionParameterListModel::controlUnits(Control control) const
 {
     switch (control) {
     case ColorGain:
-        return { "dB" };
     case ColorRange:
-        return { "dB" };
+        return muse::qtrc("global", "dB");
     case ColorHighBoost:
-        return { "dB/dec" };
+        return muse::qtrc("spectrogram/preferences", "dB/dec");
     default:
         assert(false);
         return {};

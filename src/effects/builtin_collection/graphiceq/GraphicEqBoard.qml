@@ -78,8 +78,8 @@ Item {
         id: sharedEqTooltip
 
         value: prv.tooltipFader ? prv.tooltipFader.value : 0
-        unitText: "dB"
-        sizingText: "-60.0dB"
+        unitText: qsTrc("global", "dB")
+        sizingText: "-60.0" + sharedEqTooltip.unitText
     }
 
     GraphicEqGridLines {

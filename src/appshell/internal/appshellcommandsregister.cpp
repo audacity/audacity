@@ -59,9 +59,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         APP_ZOOM_WINDOW_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for the macOS Zoom command. It maximizes the active window or restores its previous size.
         TranslatableString("command", "Zoom window"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: The Zoom command maximizes or restores the window. Full screen is a separate command.
         TranslatableString("command_description", "Make the window fill the screen, or restore its size"),
         InputSchema(),
         Decoration(),
@@ -149,9 +149,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     },
     CommandInfo{
         APP_EDITING_PREFERENCES_COMMAND,
-        //: Command title: shown as a menu item or a button label; keep it short
+        //: Short title for the command that opens the Audio editing page in Preferences.
         TranslatableString("command", "Editing"),
-        //: Command description: shown as a tooltip; can be a full sentence
+        //: The Audio editing page controls what happens when users delete or paste audio or apply effects.
         TranslatableString("command_description", "Open editing preferences"),
         InputSchema(),
         Decoration(),

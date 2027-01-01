@@ -58,7 +58,7 @@ class ExportPreferencesModel : public QObject, public muse::async::Asyncable, pu
     Q_PROPERTY(QString directoryPath READ directoryPath NOTIFY directoryPathChanged)
 
     Q_PROPERTY(QString currentFormat READ currentFormat NOTIFY currentFormatChanged)
-    Q_PROPERTY(QStringList formatsList READ formatsList NOTIFY formatsListChanged)
+    Q_PROPERTY(QVariantList formatsList READ formatsList NOTIFY formatsListChanged)
 
     Q_PROPERTY(importexport::ExportChannelsPref::ExportChannels exportChannelsType READ exportChannelsType NOTIFY exportChannelsTypeChanged)
     Q_PROPERTY(int maxExportChannels READ maxExportChannels NOTIFY maxExportChannelsChanged)
@@ -111,7 +111,7 @@ public:
 
     QString currentFormat() const;
     Q_INVOKABLE void setCurrentFormat(const QString& format);
-    QStringList formatsList() const;
+    QVariantList formatsList() const;
 
     importexport::ExportChannelsPref::ExportChannels exportChannelsType() const;
     Q_INVOKABLE void setExportChannelsType(importexport::ExportChannelsPref::ExportChannels type);

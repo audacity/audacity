@@ -6,6 +6,7 @@
 #include <QAbstractListModel>
 #include <QQuickItem>
 
+#include "framework/global/types/translatablestring.h"
 #include "framework/uicomponents/qml/Muse/UiComponents/menuitem.h"
 
 #include "uicomponents/types/numerictypes.h"
@@ -16,7 +17,7 @@
 namespace au::uicomponents {
 struct NumericViewFormat {
     NumericViewFormatType type = NumericViewFormatType::Undefined;
-    QString title;
+    muse::TranslatableString title;
     QString formatStr;
 
     bool isValid() const
@@ -30,7 +31,9 @@ class NumericViewModel : public QAbstractListModel
     Q_OBJECT
 
     Q_PROPERTY(double value READ value WRITE setValue NOTIFY valueChanged FINAL)
-    Q_PROPERTY(QString valueString READ valueString NOTIFY valueChanged FINAL)
+    Q_PROPERTY(QString valueString READ valueString NOTIFY valueStringChanged FINAL)
+    Q_PROPERTY(QString unit READ unit NOTIFY valueStringChanged FINAL)
+    Q_PROPERTY(QString unitAtZero READ unitAtZero NOTIFY currentFormatChanged FINAL)
 
     Q_PROPERTY(double sampleRate READ sampleRate WRITE setSampleRate FINAL)
     Q_PROPERTY(double tempo READ tempo WRITE setTempo FINAL)
@@ -53,6 +56,8 @@ public:
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
     QString valueString() const;
+    QString unit() const { return m_unit; }
+    QString unitAtZero() const;
 
     double value() const;
     virtual void setValue(double value);
@@ -73,7 +78,7 @@ public:
     void setCurrentFormat(int format);
 
     QString currentFormatStr() const;
-    void setCurrentFormatStr(const QString& formatStr);
+    void setCurrentFormatStr(const QString& formatId);
 
     muse::uicomponents::MenuItemList availableFormats();
     QVariantList availableFormats_property();
@@ -86,6 +91,7 @@ public:
 
 signals:
     void valueChanged();
+    void valueStringChanged();
     void availableFormatsChanged();
     void currentFormatChanged();
     void currentEditedFieldIndexChanged();
@@ -99,6 +105,7 @@ protected:
 
     double m_value = -1.0;
     QString m_valueString;
+    QString m_unit;
     NumericViewFormatType m_currentFormat = NumericViewFormatType::Undefined;
 
     std::shared_ptr<TimecodeFormatter> m_formatter;

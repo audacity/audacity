@@ -97,8 +97,8 @@ Item {
                 id: tooltip
 
                 value: root.value
-                unitText: "dB"
-                sizingText: "-60.0dB"
+                unitText: qsTrc("global", "dB")
+                sizingText: "-60.0" + tooltip.unitText
 
                 // A rather long showDelay, so that the user falls less often
                 // in the situation described above - if the tooltip hasn't yet

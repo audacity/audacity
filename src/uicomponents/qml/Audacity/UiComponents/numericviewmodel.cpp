@@ -17,7 +17,7 @@ muse::uicomponents::MenuItemList makeMenuItemList(const QList<NumericViewFormat>
     for (const NumericViewFormat& format : formats) {
         auto* item = new muse::uicomponents::MenuItem(parent);
         item->setId(QString::number(static_cast<int>(format.type)));
-        item->setTitle(muse::TranslatableString::untranslatable(format.title));
+        item->setTitle(format.title);
         item->setCheckable(true);
 
         list << item;
@@ -76,7 +76,12 @@ QHash<int, QByteArray> NumericViewModel::roleNames() const
 
 QString NumericViewModel::valueString() const
 {
-    return m_valueString;
+    return m_unit.isEmpty() ? m_valueString : m_valueString + ' ' + m_unit;
+}
+
+QString NumericViewModel::unitAtZero() const
+{
+    return m_unit.isEmpty() ? QString() : m_formatter->valueToString(0.0, true).unit;
 }
 
 double NumericViewModel::value() const
@@ -141,19 +146,13 @@ void NumericViewModel::setCurrentFormat(int format)
 
 QString NumericViewModel::currentFormatStr() const
 {
-    NumericViewFormat current = currentViewFormat();
-    if (!current.isValid()) {
-        return QString();
-    }
-
-    return current.title;
+    return currentViewFormat().title.str.toQString();
 }
 
-void NumericViewModel::setCurrentFormatStr(const QString& title)
+void NumericViewModel::setCurrentFormatStr(const QString& formatId)
 {
-    for (int i = 0; i < m_availableViewFormats.size(); ++i) {
-        NumericViewFormat format = m_availableViewFormats[i];
-        if (format.title == title) {
+    for (const NumericViewFormat& format : m_availableViewFormats) {
+        if (format.title.str.toQString() == formatId) {
             setCurrentFormat(static_cast<int>(format.type));
             return;
         }
@@ -268,7 +267,9 @@ void NumericViewModel::updateValueString(bool toNearest)
         return;
     }
 
-    QString newValueString = m_formatter->valueToString(m_value, toNearest).valueString;
+    const auto result = m_formatter->valueToString(m_value, toNearest);
+    const QString& newValueString = result.valueString;
+    m_unit = result.unit;
 
     if (newValueString.size() != m_valueString.size()) {
         beginResetModel();
@@ -284,6 +285,7 @@ void NumericViewModel::updateValueString(bool toNearest)
     }
 
     m_fieldsInteractionController->setValueString(m_valueString);
+    emit valueStringChanged();
 }
 
 const NumericViewFormat& NumericViewModel::currentViewFormat() const

@@ -5,10 +5,10 @@
 
 #include "framework/global/types/translatablestring.h"
 
-#include "au3-effects/EffectBase.h" // NYQUIST_PROMPT_ID
+#include "au3-effects/EffectBase.h"
 
 namespace au::effects {
-const ComponentInterfaceSymbol NyquistPromptEffect::Symbol { NYQUIST_PROMPT_ID };
+const ComponentInterfaceSymbol NyquistPromptEffect::Symbol { NYQUIST_PROMPT_ID, NYQUIST_PROMPT_NAME };
 
 NyquistPromptEffect::NyquistPromptEffect()
     : NyquistBase(NYQUIST_PROMPT_ID) {}

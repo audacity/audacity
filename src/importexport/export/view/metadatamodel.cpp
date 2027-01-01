@@ -2,6 +2,7 @@
  * Audacity: A Digital Audio Editor
  */
 
+#include <iterator>
 #include <QFile>
 
 #include "global/translation.h"
@@ -30,10 +31,21 @@ QVariant MetadataModel::data(const QModelIndex& index, int role) const
         return {};
     }
 
-    if (row < int(kStdTags.size())) {
+    if (row < int(project::kStdMembers.size())) {
         // Standard tags
         if (role == RoleTag) {
-            return QString::fromStdString(project::LABEL_MAP[kStdTags[row]]);
+            // The order must match project::kStdMembers.
+            static constexpr const char* labels[] = {
+                QT_TRANSLATE_NOOP("metadata", "Track title"),
+                QT_TRANSLATE_NOOP("metadata", "Artist name"),
+                QT_TRANSLATE_NOOP("metadata", "Album title"),
+                QT_TRANSLATE_NOOP("metadata", "Track number"),
+                QT_TRANSLATE_NOOP("metadata", "Year"),
+                QT_TRANSLATE_NOOP("metadata", "Genre"),
+                QT_TRANSLATE_NOOP("metadata", "Comments"),
+            };
+            static_assert(std::size(labels) == project::kStdMembers.size());
+            return muse::qtrc("metadata", labels[row]);
         }
         if (role == RoleValue) {
             return QString::fromStdString(m_meta.*(project::kStdMembers[row]));
@@ -43,7 +55,7 @@ QVariant MetadataModel::data(const QModelIndex& index, int role) const
     }
 
     // Additional tags
-    const int extra = row - int(kStdTags.size());
+    const int extra = row - int(project::kStdMembers.size());
     const QString& key = m_additionalKeys[extra];
     if (role == RoleTag) {
         return key;
@@ -61,7 +73,7 @@ int MetadataModel::rowCount(const QModelIndex& parent) const
         return 0;
     }
 
-    return int(kStdTags.size()) + m_additionalKeys.size();
+    return int(project::kStdMembers.size()) + m_additionalKeys.size();
 }
 
 QHash<int, QByteArray> MetadataModel::roleNames() const
@@ -107,7 +119,7 @@ bool MetadataModel::isStandardTag(const int index)
     // first 9 tags are always standard tags
     // NOTE: this still works if you reorder tags in the UI
     // but use sourceRowIndex
-    if (index < int(kStdTags.size())) {
+    if (index < int(project::kStdMembers.size())) {
         return true;
     }
 

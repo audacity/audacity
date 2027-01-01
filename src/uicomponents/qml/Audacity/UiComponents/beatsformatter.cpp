@@ -41,11 +41,13 @@ static constexpr std::array<size_t, 3> UPPER_BOUNDS {
 
 static QString barString()
 {
+    //: A musical measure in the time display.
     return muse::qtrc("uicomponents", "bar");
 }
 
 static QString beatString()
 {
+    //: One beat within a musical measure.
     return muse::qtrc("uicomponents", "beat");
 }
 
