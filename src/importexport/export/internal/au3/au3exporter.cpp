@@ -342,6 +342,10 @@ muse::Ret Au3Exporter::runExport(Au3Project& project, const wxFileName& wxfilena
             processor.reset(); // Windows doesn't remove open files
             if (removeFile) {
                 ::wxRemoveFile(actualFilename.GetFullPath());
+                // WavPack may have written a correction file
+                if (temporary && ::wxFileExists(temporary->GetFullPath() + wxT("c"))) {
+                    ::wxRemoveFile(temporary->GetFullPath() + wxT("c"));
+                }
             }
         });
 

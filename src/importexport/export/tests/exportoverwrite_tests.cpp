@@ -38,6 +38,7 @@ const std::string NEW_CONTENTS = "from this export";
 //! What the fake exporter does after it has opened the file
 struct FakeExport {
     std::string name;
+    bool correctionFile = false;
     std::function<bool()> initialize = [] { return true; };
     std::function<ExportResult()> process = [] { return ExportResult::Success; };
 };
@@ -48,6 +49,7 @@ FakeExport s_fakeExport;
 class FakeExportProcessor final : public ExportProcessor
 {
     std::ofstream m_file;
+    std::ofstream m_correctionFile;
 public:
     bool Initialize(AudacityProject&, const Parameters&, const wxFileNameWrapper& filename, double, double, bool, double, unsigned,
                     MixerOptions::Downmix*, const Tags*) override
@@ -57,6 +59,9 @@ public:
             throw ExportException(wxT("Cannot open the file"));
         }
         m_file << NEW_CONTENTS << std::flush;
+        if (s_fakeExport.correctionFile) {
+            m_correctionFile.open(au3::wxToStdString(filename.GetFullPath() + wxT("c")), std::ios::binary);
+        }
         return s_fakeExport.initialize();
     }
 
@@ -182,6 +187,9 @@ TEST_P(ExportOverwriteTests, KeepsTheFile)
 
 INSTANTIATE_TEST_SUITE_P(Endings, ExportOverwriteTests, ::testing::Values(
                              FakeExport { .name = "Cancelled", .process = [] { return ExportResult::Cancelled; } },
+                             //! WavPack may write a correction file as well, with a "c" at the end of the name
+                             FakeExport { .name = "CancelledWithCorrectionFile", .correctionFile = true,
+                                          .process = [] { return ExportResult::Cancelled; } },
                              FakeExport { .name = "Error", .process = [] { return ExportResult::Error; } },
                              FakeExport { .name = "NotInitialized", .initialize = [] { return false; } },
                              //! For example, a WAV file that would be larger than 4 GB
