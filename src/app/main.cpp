@@ -16,6 +16,7 @@
 #include "framework/global/internal/applicationeventcontroller.h"
 #include "framework/multiwindows/singleinstance.h"
 
+#include "muse_app_config.h"
 #include "muse_framework_config.h"
 
 #if (defined (_MSCVER) || defined (_MSC_VER))

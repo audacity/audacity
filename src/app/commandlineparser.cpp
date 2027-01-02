@@ -12,6 +12,7 @@
 #include "global/io/dir.h"
 #include "project/types/projecttypes.h"
 
+#include "muse_app_config.h"
 #include "muse_framework_config.h"
 
 #include "log.h"
